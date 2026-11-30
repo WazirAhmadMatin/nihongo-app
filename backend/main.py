@@ -248,12 +248,36 @@ def _brief(w: dict) -> dict:
                               "example_jp", "example_en", "example_target")}
 
 
+def quiz_order(pool: list[str], history: dict, total: int, missed_only: bool = False) -> list[str]:
+    """Order of words for one quiz, so you get through all the words as fast as possible:
+    words you've never been quizzed on first, then the ones asked longest ago.
+    Every 5th question is a word you got wrong last time (if there is one)."""
+    new = [w for w in pool if w not in history]
+    random.shuffle(new)
+    old = sorted((w for w in pool if w in history), key=lambda w: history[w][0])
+    missed = [w for w in old if not history[w][1]]
+    if missed_only:
+        return (missed or old)[:total]
+    order, used = [], set()
+    while len(order) < total and (new or old or missed):
+        if len(order) % 5 == 4 and missed:
+            src = missed
+        else:
+            src = new or old or missed
+        w = src.pop(0)
+        if w not in used:
+            used.add(w)
+            order.append(w)
+    return order
+
+
 def next_card(uid: int, q: dict) -> dict:
-    """Pick the next word, remember it (and its options) in the saved session, return the card."""
-    unseen = [wid for wid in q["pool"] if wid not in q["seen"]]
-    pool = unseen or q["pool"]
-    weights = [min(1 + 2 * q["wrong"].get(wid, 0), 5) for wid in pool]   # missed words come up more
-    wid = random.choices(pool, weights=weights, k=1)[0]
+    """Take the next word in this quiz's order, remember it (and its options), return the card."""
+    order = q.get("order") or []
+    if q["done"] < len(order):
+        wid = order[q["done"]]
+    else:                                   # pool smaller than the number of questions: repeat
+        wid = random.choice(q["pool"])
     q["seen"].append(wid)
     w = BY_ID[wid]
     q["current"] = {"word_id": wid, "choices": make_choice_details(w, q["mode"])}
@@ -279,13 +303,29 @@ def quiz_start(req: QuizStartRequest, uid: int = Depends(me)):
         if req.missed_only:
             raise HTTPException(404, "No missed words yet. Nice!")
         raise HTTPException(404, "No words found for this selection.")
-    q = {"mode": req.mode, "pool": [w["id"] for w in pool], "total": max(1, min(req.total, 100)),
+    total = max(1, min(req.total, 100))
+    history = userdb.quiz_history(uid)
+    ids = [w["id"] for w in pool]
+    q = {"mode": req.mode, "pool": ids, "total": total,
+         "order": quiz_order(ids, history, total, req.missed_only),
          "time_limit": max(0, min(req.time_limit or 0, 300)),
          "done": 0, "correct": 0, "streak": 0, "seen": [], "history": [],
          "wrong": {k: v for k, v in wrong.items() if k in BY_ID}, "current": None}
     card = next_card(uid, q)
     userdb.save_quiz(uid, q)
     return card
+
+
+@app.get("/quiz/progress")
+def quiz_progress(level: Optional[str] = None, topic: Optional[int] = None, mode: str = "meaning",
+                  uid: int = Depends(me)):
+    """How many words of this selection you've already met in quizzes."""
+    if mode not in QUIZ_MODES:
+        raise HTTPException(400, "Unknown quiz type.")
+    ids = [w["id"] for w in mode_pool(filter_words(level, topic), mode)]
+    history = userdb.quiz_history(uid)
+    seen = sum(1 for i in ids if i in history)
+    return {"seen": seen, "total": len(ids), "missed": sum(1 for i in ids if i in history and not history[i][1])}
 
 
 @app.post("/quiz/answer")
@@ -324,7 +364,7 @@ def quiz_answer(req: AnswerRequest, uid: int = Depends(me)):
         "quiz_correct": q["correct"], "finished": finished,
     }
     if finished:
-        result["summary"] = _summary(q)
+        result["summary"] = _summary(q, uid)
         userdb.delete_quiz(uid)
     else:
         result["next_card"] = next_card(uid, q)
@@ -332,8 +372,12 @@ def quiz_answer(req: AnswerRequest, uid: int = Depends(me)):
     return result
 
 
-def _summary(q: dict) -> dict:
+def _summary(q: dict, uid: int = None) -> dict:
     hist = q["history"]
+    coverage = None
+    if uid is not None:
+        history = userdb.quiz_history(uid)
+        coverage = {"seen": sum(1 for i in q["pool"] if i in history), "total": len(q["pool"])}
     times = [h["ms"] for h in hist if not h["timed_out"]]
     return {
         "correct": q["correct"], "total": q["done"], "mode": q["mode"],
@@ -341,6 +385,7 @@ def _summary(q: dict) -> dict:
         "time_limit": q["time_limit"],
         "avg_ms": round(sum(times) / len(times)) if times else None,
         "timed_out": sum(1 for h in hist if h["timed_out"]),
+        "coverage": coverage,
         "history": hist,
     }
 
@@ -351,7 +396,7 @@ def quiz_stop(uid: int = Depends(me)):
     userdb.delete_quiz(uid)
     if not q:
         return {"stopped": True, "summary": {"correct": 0, "total": 0, "pct": 0, "history": []}}
-    return {"stopped": True, "summary": _summary(q)}
+    return {"stopped": True, "summary": _summary(q, uid)}
 
 # ── Stats ──────────────────────────────────────────────────────────────────────
 @app.get("/stats")

@@ -327,7 +327,9 @@ async def on_button(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
 # ── Quiz polls ─────────────────────────────────────────────────────────────────
 async def send_quiz_poll(ctx, chat_id: int, user: dict, left: int):
     pool = [w for w in vocab.filter_words(user["level"]) if len(w["english"]) <= 100]
-    w = random.choice(pool)
+    seen = userdb.quiz_history(user["user_id"])
+    fresh = [w for w in pool if w["id"] not in seen]          # words not quizzed yet first
+    w = random.choice(fresh or pool)
     choices = [c[:100] for c in make_choices(w, "meaning")]
     correct = choices.index(w["english"][:100])
     question = f"What does {w['kanji']}" + (f"【{w['reading']}】" if w["reading"] else "") + " mean?"

@@ -2,7 +2,7 @@
 Read-only JLPT vocabulary (N5–N1), shared by the API and the bot.
 Source: data/jlpt_vocab.sqlite (table `vocab`).
 """
-import os, re, sqlite3
+import json, os, re, sqlite3
 from typing import Optional
 
 _BASE     = os.path.dirname(os.path.abspath(__file__))
@@ -61,8 +61,22 @@ def _load() -> list[dict]:
     return words
 
 
+def _load_traps() -> dict:
+    """Precomputed close-but-wrong meanings per word (tools/build_traps.py)."""
+    if not os.path.exists(DB_PATH):
+        return {}
+    con = sqlite3.connect(DB_PATH)
+    try:
+        return {wid: json.loads(ids) for wid, ids in con.execute("SELECT word_id, ids FROM traps")}
+    except sqlite3.OperationalError:
+        return {}
+    finally:
+        con.close()
+
+
 WORDS: list[dict]      = _load()
 BY_ID: dict[str, dict] = {w["id"]: w for w in WORDS}
+TRAPS: dict            = _load_traps()
 
 
 def filter_words(level: Optional[str] = None, topic: Optional[int] = None) -> list[dict]:

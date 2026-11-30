@@ -134,6 +134,7 @@ export default function QuizEnd({ summary, onAgain, onReset }) {
   const pace = []
   if (s.avg_ms) pace.push(`${secs(s.avg_ms)} s per question on average`)
   if (s.timed_out) pace.push(`${s.timed_out} ran out of time`)
+  const cov = s.coverage
 
   function jumpTo(i) {
     if (show === 'Mistakes' && hist[i].correct) setShow('All')
@@ -145,6 +146,17 @@ export default function QuizEnd({ summary, onAgain, onReset }) {
       <div className="score">
         <b>{s.correct}</b><span>of {s.total} right ({s.pct}%)</span>
         <p className="muted" style={{ fontSize: 14, marginTop: 4 }}>{verdict}{pace.length ? ` ${pace.join(', ')}.` : ''}</p>
+        {cov && cov.total > 0 && (
+          <div style={{ maxWidth: 260, margin: '12px auto 0' }}>
+            <div className="bar" role="img" aria-label={`${cov.seen} of ${cov.total} words met`}>
+              <span style={{ width: `${(cov.seen / cov.total) * 100}%`, background: 'var(--right)' }} />
+            </div>
+            <p className="muted" style={{ fontSize: 13, marginTop: 4 }}>
+              {cov.seen >= cov.total ? `You've met every word in this set (${cov.total.toLocaleString()}).`
+                : `${cov.seen.toLocaleString()} of ${cov.total.toLocaleString()} words met. ${(cov.total - cov.seen).toLocaleString()} to go.`}
+            </p>
+          </div>
+        )}
       </div>
 
       {hist.length > 0 && (
