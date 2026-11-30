@@ -299,7 +299,7 @@ def quiz_start(req: QuizStartRequest, uid: int = Depends(me)):
     pool = mode_pool(words, req.mode)
     if not pool:
         if req.mode == "cloze":
-            raise HTTPException(404, "Fill-in-the-blank needs example sentences, which only N4 has for now.")
+            raise HTTPException(404, "Fill-in-the-blank sentences are ready for N5 and N4 so far. N3, N2 and N1 are coming soon.")
         if req.missed_only:
             raise HTTPException(404, "No missed words yet. Nice!")
         raise HTTPException(404, "No words found for this selection.")

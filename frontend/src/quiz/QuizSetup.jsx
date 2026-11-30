@@ -6,7 +6,7 @@ export const MODES = [
   { id: 'meaning', label: 'Meaning', desc: 'See the word, choose the English' },
   { id: 'reverse', label: 'Reverse', desc: 'See the English, choose the word' },
   { id: 'reading', label: 'Reading', desc: 'See the kanji, choose the hiragana, like the JLPT' },
-  { id: 'cloze',   label: 'Fill in the blank', desc: 'Choose the missing word in a sentence (N4 only for now)' },
+  { id: 'cloze',   label: 'Fill in the blank', desc: 'Choose the missing word in a sentence (N5 and N4 for now; N3–N1 coming)' },
 ]
 
 function Check({ on }) {
@@ -84,7 +84,7 @@ export default function QuizSetup({ settings, onChange, onStart, loading }) {
       <Seg options={[5, 10, 20]} value={count} onChange={n => set('count', n)} />
 
       <h2 className="group-title">Time per question</h2>
-      <Seg options={[0, 30, 20, 10]} value={timeLimit} onChange={t => set('timeLimit', t)}
+      <Seg options={[0, 30, 20, 10, 5]} value={timeLimit} onChange={t => set('timeLimit', t)}
         label={t => t ? `${t} s` : 'No limit'} />
       <p className="note">If time runs out, the question counts as wrong.</p>
 
