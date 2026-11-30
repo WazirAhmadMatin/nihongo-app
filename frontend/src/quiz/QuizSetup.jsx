@@ -6,7 +6,7 @@ export const MODES = [
   { id: 'meaning', label: 'Meaning', desc: 'See the word, choose the English' },
   { id: 'reverse', label: 'Reverse', desc: 'See the English, choose the word' },
   { id: 'reading', label: 'Reading', desc: 'See the kanji, choose the hiragana, like the JLPT' },
-  { id: 'cloze',   label: 'Fill in the blank', desc: 'Choose the missing word in a sentence (N5–N2 for now; N1 coming)' },
+  { id: 'cloze',   label: 'Fill in the blank', desc: 'Choose the missing word in a sentence' },
 ]
 
 function Check({ on }) {
