@@ -12,9 +12,11 @@ from collections import defaultdict
 from typing import Optional
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-import userdb, vocab
+import alerts, userdb, vocab
 from auth import current_user, DEV_MODE
 from vocab import WORDS, BY_ID, LEVELS, filter_words, public
 from quizlib import norm, mode_pool, answer_of, make_choice_details
@@ -44,6 +46,18 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.add_middleware(GZipMiddleware, minimum_size=1000)   # word lists shrink to about a fifth
+
+
+@app.exception_handler(Exception)
+async def on_unexpected_error(request: Request, exc: Exception):
+    """Anything we didn't plan for: tell the admin, give the user a clear message."""
+    alerts.report(f"{request.method} {request.url.path}", exc)
+    return JSONResponse({"detail": "Something went wrong on our side. Please try again in a minute."},
+                        status_code=500)
+
+
+STATIC = {"Cache-Control": "public, max-age=3600, s-maxage=86400"}   # same for everyone, changes only on deploy
 
 QUIZ_MODES = ("meaning", "reverse", "reading", "cloze")
 
@@ -103,7 +117,8 @@ def get_levels():
     counts = defaultdict(int)
     for w in WORDS:
         counts[w["level"]] += 1
-    return {"levels": [{"level": lv, "count": counts[lv]} for lv in LEVELS if counts[lv]]}
+    return JSONResponse({"levels": [{"level": lv, "count": counts[lv]} for lv in LEVELS if counts[lv]]},
+                        headers=STATIC)
 
 
 @app.get("/topics")
@@ -116,7 +131,8 @@ def get_topics(level: str):
         e = topics.setdefault(t, {"topic_no": t, "topic_ja": w["topic_ja"],
                                   "topic_en": w["topic_en"], "count": 0})
         e["count"] += 1
-    return {"level": level.upper(), "topics": [topics[k] for k in sorted(topics)]}
+    return JSONResponse({"level": level.upper(), "topics": [topics[k] for k in sorted(topics)]},
+                        headers=STATIC)
 
 
 @app.get("/words")
@@ -156,6 +172,17 @@ def get_word(word_id: str, uid: int = Depends(me)):
     if not w:
         raise HTTPException(404, "Word not found.")
     return public(w)
+
+class ClientError(BaseModel):
+    message: str
+    where: Optional[str] = None
+
+
+@app.post("/client-error")
+def client_error(err: ClientError):
+    """The app reports crashes that happen on the user's phone."""
+    alerts.report("app (phone)", detail=f"{err.message[:500]}\n{(err.where or '')[:300]}")
+    return {"ok": True}
 
 # ── Me / settings ──────────────────────────────────────────────────────────────
 @app.get("/me")

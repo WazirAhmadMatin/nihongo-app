@@ -89,6 +89,14 @@ GitHub pauses scheduled workflows in a repository with no activity for 60 days; 
 
 ---
 
+## Tests and error alerts
+
+- **Tests:** `pip install -r backend/requirements-dev.txt`, then `cd backend && python -m pytest -q tests`.
+  GitHub runs them on every push (SQLite and Postgres) and builds the frontend; a red ✗ means something broke.
+- **Error alerts:** add `ADMIN_CHAT_ID` (your Telegram id; send `/myid` to the bot) to the API project on Vercel.
+  Server errors, bot crashes and app crashes on phones are then sent to you on Telegram (max once per 10 min per problem).
+- **Bot schedule:** if the 15-minute job fails twice in a row, GitHub emails you.
+
 ## 3. API
 
 All endpoints except `/health`, `/levels` and `/topics` need the `X-Telegram-Init-Data` header. The frontend sends it automatically.

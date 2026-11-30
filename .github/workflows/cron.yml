@@ -22,4 +22,7 @@ jobs:
           if [ -z "$API_URL" ] || [ -z "$CRON_SECRET" ]; then
             echo "Set the API_URL and CRON_SECRET repository secrets first."; exit 1
           fi
-          curl -fsS --max-time 120 -H "Authorization: Bearer $CRON_SECRET" "$API_URL/cron"
+          # Retry twice so a slow wake-up of the free server isn't reported as an error.
+          # If it still fails, this run turns red and GitHub emails you.
+          curl -fsS --max-time 120 --retry 2 --retry-delay 15 --retry-all-errors \
+               -H "Authorization: Bearer $CRON_SECRET" "$API_URL/cron"

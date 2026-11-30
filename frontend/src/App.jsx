@@ -1,12 +1,14 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, lazy, Suspense } from 'react'
 import { useTelegram } from './hooks/useTelegram'
 import { api } from './api'
 import HomeScreen  from './tabs/HomeScreen'
-import QuizTab     from './tabs/QuizTab'
-import WordsTab    from './tabs/WordsTab'
-import ReviewTab   from './tabs/ReviewTab'
-import StatsTab    from './tabs/StatsTab'
-import SettingsTab from './tabs/SettingsTab'
+
+// Only the home screen is in the first download; each section loads when opened
+const QuizTab     = lazy(() => import('./tabs/QuizTab'))
+const WordsTab    = lazy(() => import('./tabs/WordsTab'))
+const ReviewTab   = lazy(() => import('./tabs/ReviewTab'))
+const StatsTab    = lazy(() => import('./tabs/StatsTab'))
+const SettingsTab = lazy(() => import('./tabs/SettingsTab'))
 
 const TITLES = { review: 'Review', quiz: 'Quiz', words: 'Word list', stats: 'Progress', settings: 'Settings' }
 
@@ -60,12 +62,14 @@ export default function App() {
       )}
 
       <main>
+        <Suspense fallback={<div className="loading jp">読み込み中…</div>}>
         {path === null       && <HomeScreen me={me} error={error} onOpen={open} />}
         {path === 'review'   && <ReviewTab onDone={goHome} />}
         {path === 'quiz'     && <QuizTab key={missed ? 'missed' : 'all'} defaultLevel={me?.user?.level || 'N4'} presetMissed={missed} />}
         {path === 'words'    && <WordsTab />}
         {path === 'stats'    && <StatsTab onQuizMissed={() => { setMissed(true); open('quiz') }} />}
         {path === 'settings' && <SettingsTab onSaved={loadMe} />}
+        </Suspense>
       </main>
     </div>
   )
