@@ -561,3 +561,14 @@ def load_quiz(user_id: int) -> Optional[dict]:
 def delete_quiz(user_id: int):
     with _lock, conn() as c:
         c.execute("DELETE FROM quiz_sessions WHERE user_id=?", (user_id,))
+
+
+def quiz_history(user_id: int) -> dict:
+    """{word_id: (last time asked, last answer right?)} for quizzes in the app and the bot."""
+    out = {}
+    with conn() as c:
+        for r in c.execute("""SELECT word_id, ts, correct FROM reviews
+                              WHERE user_id=? AND (kind LIKE ? OR kind=?) ORDER BY ts""",
+                           (user_id, "quiz:%", "bot:poll")):
+            out[r[0]] = (r[1], bool(r[2]))
+    return out

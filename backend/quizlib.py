@@ -10,7 +10,7 @@ to be close to the right one:
 """
 import random, re
 
-from vocab import WORDS, LEVELS, filter_words
+from vocab import WORDS, LEVELS, BY_ID, TRAPS, filter_words
 
 
 def norm(s: str) -> str:
@@ -97,24 +97,37 @@ def reading_traps(r: str) -> list[tuple[str, str]]:
     return uniq
 
 # ── Choices ───────────────────────────────────────────────────────────────────
-def _similar_pools(word: dict, mode: str, same_lv: list[dict]) -> list[list[dict]]:
+def _traps(word: dict, mode: str, top: int = 8) -> list[dict]:
+    """Close-but-wrong words for this word (precomputed), best first, a little shuffled."""
+    ids = TRAPS.get(word["id"], [])[:top]
+    ok = {w["id"] for w in mode_pool([BY_ID[i] for i in ids if i in BY_ID], mode)}
+    picks = [BY_ID[i] for i in ids if i in ok]
+    best, rest = picks[:1], picks[1:]          # the closest trap always, the rest varied
+    random.shuffle(rest)
+    return best + rest
+
+
+def _similar_pools(word: dict, mode: str, same_lv: list[dict]) -> list[tuple[list[dict], int]]:
+    """(pool, how many to take at most), in order of preference."""
     pos = set(word["pos_list"])
     kj = _kanji(word["kanji"])
     same_pos = [w for w in same_lv if set(w["pos_list"]) & pos]
     same_topic_pos = [w for w in same_pos if w["topic_no"] == word["topic_no"]]
     shares_kanji = ([w for w in mode_pool(WORDS, mode) if w["id"] != word["id"]
                      and _kanji(w["kanji"]) & kj and set(w["pos_list"]) & pos] if kj else [])
-    if mode == "reverse":           # look-alike words first: 案内 / 案外
-        return [shares_kanji, same_topic_pos, same_pos]
-    if mode == "cloze":             # same form: inflected vs dictionary form
+    traps = _traps(word, mode)
+    if mode == "meaning":           # related meanings: "export" vs "import"
+        return [(traps, 3), (same_topic_pos, 3), (shares_kanji, 3), (same_pos, 3)]
+    if mode == "reverse":           # a look-alike word plus words with related meanings
+        return [(shares_kanji, 1), (traps, 3), (same_topic_pos, 3), (same_pos, 3)]
+    if mode == "cloze":             # same form (inflected or not), related meaning first
         infl = word["example_target"] != word["kanji"].strip("〜~")
-        match = [w for w in same_pos if (w["example_target"] != w["kanji"].strip("〜~")) == infl]
-        return [[w for w in match if w["topic_no"] == word["topic_no"]], match, same_pos]
-    if mode == "reading":
-        r = word["reading"]
-        close = [w for w in same_lv if abs(len(w["reading"]) - len(r)) <= 1 and set(w["reading"]) & set(r)]
-        return [[w for w in shares_kanji if w["reading"]], close]
-    return [same_topic_pos, shares_kanji, same_pos]      # meaning
+        form = lambda ws: [w for w in ws if (w["example_target"] != w["kanji"].strip("〜~")) == infl]
+        return [(form(traps), 2), (form([w for w in same_pos if w["topic_no"] == word["topic_no"]]), 3),
+                (form(same_pos), 3), (same_pos, 3)]
+    r = word["reading"]             # reading
+    close = [w for w in same_lv if abs(len(w["reading"]) - len(r)) <= 1 and set(w["reading"]) & set(r)]
+    return [([w for w in shares_kanji if w["reading"]], 1), (close, 3)]
 
 
 def make_choice_details(word: dict, mode: str, n: int = 4) -> list[dict]:
@@ -122,11 +135,11 @@ def make_choice_details(word: dict, mode: str, n: int = 4) -> list[dict]:
     correct = answer_of(word, mode)
     level = word["level"] if word["level"] in LEVELS else "N4"
     same_lv = mode_pool([w for w in filter_words(level) if w["id"] != word["id"]], mode)
-    used = {norm(correct)}
+    used = {norm(re.sub(r"\([^)]*\)", "", correct))}
     picks: list[dict] = []
 
     def add(text, why, wid=None):
-        k = norm(text)
+        k = norm(re.sub(r"\([^)]*\)", "", text))          # "(my) wife" and "wife" count as the same
         if k and k not in used and len(picks) < n - 1:
             used.add(k)
             picks.append({"text": text, "correct": False, "why": why, "word_id": wid})
@@ -134,13 +147,18 @@ def make_choice_details(word: dict, mode: str, n: int = 4) -> list[dict]:
     if mode == "reading":
         for text, why in reading_traps(correct)[:2]:      # two traps …
             add(text, why)
-    for pool in _similar_pools(word, mode, same_lv) + [same_lv, mode_pool(WORDS, mode)]:
-        pool = list(pool)                                 # … the rest real, similar words
-        random.shuffle(pool)
+    pools = _similar_pools(word, mode, same_lv) + [(same_lv, n), (mode_pool(WORDS, mode), n)]
+    for pool, take in pools:                              # … the rest real, similar words
+        pool = list(pool)
+        if not (pool and TRAPS.get(word["id"]) and pool[0]["id"] in TRAPS[word["id"]]):
+            random.shuffle(pool)                          # trap lists keep their order
+        got = 0
         for w in pool:
-            add(answer_of(w, mode), _why(w, mode), w["id"])
-            if len(picks) >= n - 1:
+            if len(picks) >= n - 1 or got >= take:
                 break
+            before = len(picks)
+            add(answer_of(w, mode), _why(w, mode), w["id"])
+            got += len(picks) - before
         if len(picks) >= n - 1:
             break
     if mode == "reading":

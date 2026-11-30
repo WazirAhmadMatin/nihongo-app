@@ -17,6 +17,12 @@ export default function QuizSetup({ settings, onChange, onStart, loading }) {
   const { mode, level, topic, missed, count, retry, timeLimit } = settings
   const set = (k, v) => onChange({ ...settings, [k]: v })
   const [topics, setTopics] = useState([])
+  const [prog,   setProg]   = useState(null)
+
+  useEffect(() => {
+    setProg(null)
+    api.quizProgress({ level, topic: missed ? null : topic, mode }).then(setProg).catch(() => {})
+  }, [level, topic, mode, missed])
 
   useEffect(() => {
     setTopics([])
@@ -63,6 +69,16 @@ export default function QuizSetup({ settings, onChange, onStart, loading }) {
           </label>
         )}
       </div>
+
+      {prog && prog.total > 0 && (
+        <p className="note">
+          {missed
+            ? `${prog.missed} words to fix in this set.`
+            : prog.seen >= prog.total
+              ? `You've met all ${prog.total.toLocaleString()} words here. Now the ones you saw longest ago come first.`
+              : `You've met ${prog.seen.toLocaleString()} of ${prog.total.toLocaleString()} words here. New ones come first, with a word you missed every fifth question.`}
+        </p>
+      )}
 
       <h2 className="group-title">Questions</h2>
       <Seg options={[5, 10, 20]} value={count} onChange={n => set('count', n)} />
