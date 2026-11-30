@@ -56,9 +56,9 @@ export const api = {
   delMyWord:   (id)                      => del(`/mywords/${encodeURIComponent(id)}`),
 
   // quiz
-  quizStart:  ({ level, topic = null, total = 10, mode = 'meaning', missed_only = false }) =>
-                post('/quiz/start', { level, topic, total, mode, missed_only }),
-  quizAnswer: (answer) => post('/quiz/answer', { answer }),
+  quizStart:  ({ level, topic = null, total = 10, mode = 'meaning', missed_only = false, time_limit = 0 }) =>
+                post('/quiz/start', { level, topic, total, mode, missed_only, time_limit }),
+  quizAnswer: (answer, { timed_out = false, ms = null } = {}) => post('/quiz/answer', { answer, timed_out, ms }),
   quizStop:   ()       => post('/quiz/stop'),
 
   // stats

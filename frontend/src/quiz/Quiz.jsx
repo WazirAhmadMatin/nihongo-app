@@ -8,7 +8,7 @@ import QuizEnd from './QuizEnd'
 
 export default function Quiz({ defaultLevel = 'N4', presetMissed = false }) {
   const [settings, setSettings] = useState({
-    mode: 'meaning', level: defaultLevel, topic: null, missed: presetMissed, count: 10, retry: false,
+    mode: 'meaning', level: defaultLevel, topic: null, missed: presetMissed, count: 10, retry: false, timeLimit: 30,
   })
   const [phase,    setPhase]    = useState('setup')        // setup | question | end
   const [question, setQuestion] = useState(null)
@@ -19,8 +19,8 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false }) {
   async function start() {
     setLoading(true)
     try {
-      const { mode, level, topic, missed, count } = settings
-      const q = await api.quizStart({ level, topic: missed ? null : topic, total: count, mode, missed_only: missed })
+      const { mode, level, topic, missed, count, timeLimit } = settings
+      const q = await api.quizStart({ level, topic: missed ? null : topic, total: count, mode, missed_only: missed, time_limit: timeLimit })
       setQuestion(q); setSummary(null)
       setProgress({ done: 0, total: q.quiz_total, correct: 0 })
       setPhase('question')
@@ -28,8 +28,8 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false }) {
     finally { setLoading(false) }
   }
 
-  async function answer(choice) {
-    const r = await api.quizAnswer(choice)
+  async function answer(choice, extra) {
+    const r = await api.quizAnswer(choice, extra)
     setProgress({ done: r.quiz_done, total: r.quiz_total, correct: r.quiz_correct })
     return r
   }
@@ -39,9 +39,11 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false }) {
     else { setQuestion(r.next_card); window.scrollTo(0, 0) }
   }
 
+  // Ending early still shows the results for the questions answered so far
   async function stop() {
-    await api.quizStop().catch(() => {})
-    setPhase('setup')
+    const r = await api.quizStop().catch(() => null)
+    if (r?.summary?.total) { setSummary(r.summary); setPhase('end') }
+    else setPhase('setup')
   }
 
   if (phase === 'setup') return <QuizSetup settings={settings} onChange={setSettings} onStart={start} loading={loading} />

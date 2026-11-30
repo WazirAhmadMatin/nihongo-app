@@ -7,7 +7,7 @@ Storage:
   • otherwise                         → SQLite file data/users.sqlite (set USER_DB to move it)
 Used by both the API (main.py) and the bot (bot.py).
 """
-import os, re, sqlite3, threading, time
+import json, os, re, sqlite3, threading, time
 from contextlib import contextmanager
 from datetime import date, datetime, timedelta
 from typing import Optional
@@ -94,6 +94,11 @@ CREATE TABLE IF NOT EXISTS my_words (
     reading    TEXT,
     meaning    TEXT,
     created_at {FLOAT}
+);
+CREATE TABLE IF NOT EXISTS quiz_sessions (
+    user_id  {BIGINT} PRIMARY KEY,
+    data     TEXT,
+    updated  {FLOAT}
 );
 CREATE TABLE IF NOT EXISTS polls (
     poll_id  TEXT PRIMARY KEY,
@@ -536,3 +541,23 @@ def pop_poll(poll_id: str) -> Optional[dict]:
 def known_word_ids(user_id: int) -> set:
     with conn() as c:
         return {r[0] for r in c.execute("SELECT word_id FROM cards WHERE user_id=?", (user_id,))}
+
+
+# ── Quiz in progress (kept in the DB: a serverless instance can restart mid-quiz) ─
+def save_quiz(user_id: int, data: dict):
+    blob = json.dumps(data, ensure_ascii=False)
+    with _lock, conn() as c:
+        c.execute("""INSERT INTO quiz_sessions(user_id, data, updated) VALUES (?,?,?)
+                     ON CONFLICT(user_id) DO UPDATE SET data=excluded.data, updated=excluded.updated""",
+                  (user_id, blob, time.time()))
+
+
+def load_quiz(user_id: int) -> Optional[dict]:
+    with conn() as c:
+        row = c.execute("SELECT data FROM quiz_sessions WHERE user_id=?", (user_id,)).fetchone()
+    return json.loads(row[0]) if row else None
+
+
+def delete_quiz(user_id: int):
+    with _lock, conn() as c:
+        c.execute("DELETE FROM quiz_sessions WHERE user_id=?", (user_id,))
