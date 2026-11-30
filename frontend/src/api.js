@@ -8,12 +8,23 @@ function authHeaders() {
   return dev ? { 'X-Dev-User': dev } : {}
 }
 
+const wait = ms => new Promise(r => setTimeout(r, ms))
+
 async function req(method, path, body) {
-  const res = await fetch(`${BASE}${path}`, {
+  const send = () => fetch(`${BASE}${path}`, {
     method,
     headers: { 'Content-Type': 'application/json', ...authHeaders() },
     body: body ? JSON.stringify(body) : undefined,
   })
+  let res
+  try {
+    res = await send()
+  } catch {
+    // The free server may be waking up: try a read once more before giving up
+    if (method !== 'GET') throw new Error('No connection. Check your internet and try again.')
+    await wait(1500)
+    try { res = await send() } catch { throw new Error('No connection. Check your internet and try again.') }
+  }
   if (!res.ok) {
     const err = await res.json().catch(() => ({ detail: 'Network error' }))
     throw new Error(err.detail || 'Request failed')
@@ -71,4 +82,15 @@ export const api = {
   stats:       () => get('/stats'),
   leaderboard: () => get('/leaderboard'),
   reset:       () => post('/reset'),
+}
+
+// Crashes on the phone are sent to the server, which alerts the admin (at most 3 per visit)
+let reported = 0
+export function reportError(message, where = '') {
+  if (reported >= 3) return
+  reported += 1
+  fetch(`${BASE}/client-error`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message: String(message).slice(0, 500), where: `${where} ${location.hash}`.slice(0, 300) }),
+  }).catch(() => {})
 }

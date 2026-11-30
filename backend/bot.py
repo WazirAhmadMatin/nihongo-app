@@ -334,7 +334,7 @@ async def send_quiz_poll(ctx, chat_id: int, user: dict, left: int):
     correct = choices.index(w["english"][:100])
     question = f"What does {w['kanji']}" + (f"【{w['reading']}】" if w["reading"] else "") + " mean?"
     msg = await ctx.bot.send_poll(
-        chat_id, question, choices, type="quiz", correct_option_id=correct, is_anonymous=False,
+        chat_id, question, choices, type="quiz", correct_option_ids=[correct], is_anonymous=False,
         explanation=(w["example_jp"] + "\n" + w["example_en"])[:200] if w["example_jp"] else None,
     )
     userdb.save_poll(msg.poll.id, user["user_id"], chat_id, w["id"], correct, left - 1)
@@ -409,6 +409,27 @@ async def run_scheduled(bot) -> dict:
             log.warning("notify %s failed: %s", user["user_id"], e)
     return sent
 
+async def myid_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
+    """Shows your Telegram id (put it in ADMIN_CHAT_ID to get error alerts)."""
+    await update.message.reply_text(f"Your Telegram id: {update.effective_user.id}")
+
+
+async def on_error(update: object, ctx: ContextTypes.DEFAULT_TYPE):
+    """A command or button crashed: alert the admin and apologise to the user."""
+    import alerts
+    what = ""
+    if isinstance(update, Update):
+        if update.message and update.message.text:
+            what = f"message: {update.message.text[:60]}"
+        elif update.callback_query:
+            what = f"button: {update.callback_query.data}"
+    alerts.report("bot", ctx.error, detail=what)
+    if isinstance(update, Update) and update.effective_chat:
+        try:
+            await ctx.bot.send_message(update.effective_chat.id, "Sorry, something went wrong. Please try again.")
+        except Exception:
+            pass
+
 # ── Setup ──────────────────────────────────────────────────────────────────────
 async def post_init(app: Application):
     await app.bot.set_my_commands([BotCommand(c, d[:256]) for c, d in COMMANDS])
@@ -432,12 +453,14 @@ def build_app(polling: bool = True) -> Application:
         "stats": stats_cmd, "leaderboard": leaderboard_cmd, "settings": settings_cmd,
         "level": level_cmd, "perday": perday_cmd, "time": time_cmd, "reminders": reminders_cmd,
         "name": name_cmd, "exam": exam_cmd, "add": add_cmd, "mywords": mywords_cmd,
+        "myid": myid_cmd,
     }
     for name, fn in handlers.items():
         app.add_handler(CommandHandler(name, fn))
     app.add_handler(CallbackQueryHandler(on_button))
     app.add_handler(PollAnswerHandler(on_poll_answer))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND & filters.ChatType.PRIVATE, lookup))
+    app.add_error_handler(on_error)
     if polling:
         app.job_queue.run_repeating(scheduler, interval=60, first=10)
     return app
