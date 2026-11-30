@@ -17,7 +17,7 @@ from pydantic import BaseModel
 import userdb, vocab
 from auth import current_user, DEV_MODE
 from vocab import WORDS, BY_ID, LEVELS, filter_words, public
-from quizlib import norm, mode_pool, answer_of, make_choices
+from quizlib import norm, mode_pool, answer_of, make_choice_details
 
 @asynccontextmanager
 async def lifespan(_app):
@@ -46,7 +46,6 @@ app.add_middleware(
 )
 
 QUIZ_MODES = ("meaning", "reverse", "reading", "cloze")
-quizzes: dict = {}          # active quiz per user (short-lived, in memory)
 
 
 def me(tg_user: dict = Depends(current_user)) -> int:
@@ -61,9 +60,12 @@ class QuizStartRequest(BaseModel):
     total: int = 10
     mode: str = "meaning"
     missed_only: bool = False
+    time_limit: int = 0          # seconds per question, 0 = no limit
 
 class AnswerRequest(BaseModel):
-    answer: str
+    answer: Optional[str] = None
+    timed_out: bool = False
+    ms: Optional[int] = None
 
 class GradeRequest(BaseModel):
     word_id: str
@@ -90,7 +92,8 @@ class SettingsRequest(BaseModel):
 # ── Words ──────────────────────────────────────────────────────────────────────
 @app.get("/health")
 def health():
-    storage = "postgres" if userdb.IS_PG else ("temporary (/tmp)" if userdb.DB_PATH.startswith("/tmp") else "sqlite")
+    temporary = os.environ.get("VERCEL") and not userdb.IS_PG and "USER_DB" not in os.environ
+    storage = "postgres" if userdb.IS_PG else ("temporary (/tmp)" if temporary else "sqlite")
     return {"status": "ok", "words_loaded": len(WORDS), "dev_mode": DEV_MODE, "storage": storage,
             "bot_webhook_ready": bool(os.getenv("BOT_TOKEN") and os.getenv("CRON_SECRET"))}
 
@@ -240,22 +243,22 @@ def card_payload(w: dict, mode: str) -> dict:
     return base
 
 
-def pick_word(q: dict, words: list[dict]) -> dict:
-    """Prefer words not seen in this quiz; words answered wrong before come up more often."""
-    unseen = [w for w in words if w["id"] not in q["seen"]]
-    pool = unseen or words
-    weights = [min(1 + 2 * q["wrong"].get(w["id"], 0), 5) for w in pool]
-    w = random.choices(pool, weights=weights, k=1)[0]
-    q["seen"].add(w["id"])
-    return w
+def _brief(w: dict) -> dict:
+    return {k: w[k] for k in ("id", "kanji", "reading", "romaji", "english", "hint", "level",
+                              "example_jp", "example_en", "example_target")}
 
 
-def next_card(uid: int) -> dict:
-    q = quizzes[uid]
-    w = pick_word(q, q["pool"])
-    q["word"] = w
-    return {"card_number": q["done"] + 1, "quiz_total": q["total"],
-            **card_payload(w, q["mode"]), "choices": make_choices(w, q["mode"])}
+def next_card(uid: int, q: dict) -> dict:
+    """Pick the next word, remember it (and its options) in the saved session, return the card."""
+    unseen = [wid for wid in q["pool"] if wid not in q["seen"]]
+    pool = unseen or q["pool"]
+    weights = [min(1 + 2 * q["wrong"].get(wid, 0), 5) for wid in pool]   # missed words come up more
+    wid = random.choices(pool, weights=weights, k=1)[0]
+    q["seen"].append(wid)
+    w = BY_ID[wid]
+    q["current"] = {"word_id": wid, "choices": make_choice_details(w, q["mode"])}
+    return {"card_number": q["done"] + 1, "quiz_total": q["total"], "time_limit": q["time_limit"],
+            **card_payload(w, q["mode"]), "choices": [c["text"] for c in q["current"]["choices"]]}
 
 
 @app.post("/quiz/start")
@@ -276,19 +279,25 @@ def quiz_start(req: QuizStartRequest, uid: int = Depends(me)):
         if req.missed_only:
             raise HTTPException(404, "No missed words yet. Nice!")
         raise HTTPException(404, "No words found for this selection.")
-    quizzes[uid] = {"mode": req.mode, "pool": pool, "total": max(1, min(req.total, 100)),
-                    "done": 0, "correct": 0, "streak": 0, "seen": set(), "wrong": wrong, "word": None}
-    return next_card(uid)
+    q = {"mode": req.mode, "pool": [w["id"] for w in pool], "total": max(1, min(req.total, 100)),
+         "time_limit": max(0, min(req.time_limit or 0, 300)),
+         "done": 0, "correct": 0, "streak": 0, "seen": [], "history": [],
+         "wrong": {k: v for k, v in wrong.items() if k in BY_ID}, "current": None}
+    card = next_card(uid, q)
+    userdb.save_quiz(uid, q)
+    return card
 
 
 @app.post("/quiz/answer")
 def quiz_answer(req: AnswerRequest, uid: int = Depends(me)):
-    q = quizzes.get(uid)
-    if not q or not q["word"]:
-        raise HTTPException(400, "No active quiz.")
-    w, mode = q["word"], q["mode"]
+    q = userdb.load_quiz(uid)
+    if not q or not q.get("current"):
+        raise HTTPException(400, "No active quiz. Start a new one.")
+    w, mode = BY_ID[q["current"]["word_id"]], q["mode"]
+    choices = q["current"]["choices"]
     answer = answer_of(w, mode)
-    ok = norm(req.answer) == norm(answer)
+    timed_out = bool(req.timed_out)
+    ok = (not timed_out) and norm(req.answer or "") == norm(answer)
     userdb.record_quiz(uid, w["id"], ok, f"quiz:{mode}")
     q["done"] += 1
     if ok:
@@ -297,27 +306,52 @@ def quiz_answer(req: AnswerRequest, uid: int = Depends(me)):
     else:
         q["streak"] = 0
         q["wrong"][w["id"]] = q["wrong"].get(w["id"], 0) + 1
+    # explanations for every option, for the answer feedback and the review
+    detailed = []
+    for c in choices:
+        cw = BY_ID.get(c["word_id"]) if c.get("word_id") else None
+        detailed.append({"text": c["text"], "correct": c["correct"], "why": c["why"],
+                         "word": _brief(cw) if cw and not c["correct"] else None})
+    q["history"].append({
+        "n": q["done"], "card": card_payload(w, mode), "word": _brief(w), "answer": answer,
+        "picked": None if timed_out else req.answer, "correct": ok, "timed_out": timed_out,
+        "ms": max(0, min(int(req.ms or 0), 600000)), "choices": detailed,
+    })
     finished = q["done"] >= q["total"]
     result = {
-        "correct": ok, "answer": answer, "word": public(w),
+        "correct": ok, "answer": answer, "word": public(w), "choices": detailed, "timed_out": timed_out,
         "streak": q["streak"], "quiz_done": q["done"], "quiz_total": q["total"],
         "quiz_correct": q["correct"], "finished": finished,
     }
     if finished:
-        result["summary"] = {"correct": q["correct"], "total": q["total"],
-                             "pct": round(q["correct"] / q["total"] * 100)}
-        quizzes.pop(uid, None)
+        result["summary"] = _summary(q)
+        userdb.delete_quiz(uid)
     else:
-        result["next_card"] = next_card(uid)
+        result["next_card"] = next_card(uid, q)
+        userdb.save_quiz(uid, q)
     return result
+
+
+def _summary(q: dict) -> dict:
+    hist = q["history"]
+    times = [h["ms"] for h in hist if not h["timed_out"]]
+    return {
+        "correct": q["correct"], "total": q["done"], "mode": q["mode"],
+        "pct": round(q["correct"] / q["done"] * 100) if q["done"] else 0,
+        "time_limit": q["time_limit"],
+        "avg_ms": round(sum(times) / len(times)) if times else None,
+        "timed_out": sum(1 for h in hist if h["timed_out"]),
+        "history": hist,
+    }
 
 
 @app.post("/quiz/stop")
 def quiz_stop(uid: int = Depends(me)):
-    q = quizzes.pop(uid, None) or {"correct": 0, "done": 0}
-    return {"stopped": True, "summary": {
-        "correct": q["correct"], "total": q["done"],
-        "pct": round(q["correct"] / q["done"] * 100) if q["done"] else 0}}
+    q = userdb.load_quiz(uid)
+    userdb.delete_quiz(uid)
+    if not q:
+        return {"stopped": True, "summary": {"correct": 0, "total": 0, "pct": 0, "history": []}}
+    return {"stopped": True, "summary": _summary(q)}
 
 # ── Stats ──────────────────────────────────────────────────────────────────────
 @app.get("/stats")
@@ -336,7 +370,7 @@ def reset(uid: int = Depends(me)):
     with userdb._lock, userdb.conn() as c:
         for t in ("cards", "reviews", "activity"):
             c.execute(f"DELETE FROM {t} WHERE user_id=?", (uid,))
-    quizzes.pop(uid, None)
+    userdb.delete_quiz(uid)
     return {"reset": True}
 
 

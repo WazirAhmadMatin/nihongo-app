@@ -14,7 +14,7 @@ function Check({ on }) {
 }
 
 export default function QuizSetup({ settings, onChange, onStart, loading }) {
-  const { mode, level, topic, missed, count, retry } = settings
+  const { mode, level, topic, missed, count, retry, timeLimit } = settings
   const set = (k, v) => onChange({ ...settings, [k]: v })
   const [topics, setTopics] = useState([])
 
@@ -66,6 +66,11 @@ export default function QuizSetup({ settings, onChange, onStart, loading }) {
 
       <h2 className="group-title">Questions</h2>
       <Seg options={[5, 10, 20]} value={count} onChange={n => set('count', n)} />
+
+      <h2 className="group-title">Time per question</h2>
+      <Seg options={[0, 30, 20, 10]} value={timeLimit} onChange={t => set('timeLimit', t)}
+        label={t => t ? `${t} s` : 'No limit'} />
+      <p className="note">If time runs out, the question counts as wrong.</p>
 
       <h2 className="group-title">When I answer wrong</h2>
       <div className="group">
