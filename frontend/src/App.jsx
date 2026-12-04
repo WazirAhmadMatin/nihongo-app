@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, lazy, Suspense } from 'react'
 import { useTelegram } from './hooks/useTelegram'
 import { api } from './api'
+import { LangContext, useDocumentLang, LANGS } from './i18n'
 import HomeScreen  from './tabs/HomeScreen'
 
 // Only the home screen is in the first download; each section loads when opened
@@ -10,12 +11,22 @@ const ReviewTab   = lazy(() => import('./tabs/ReviewTab'))
 const StatsTab    = lazy(() => import('./tabs/StatsTab'))
 const SettingsTab = lazy(() => import('./tabs/SettingsTab'))
 
-const TITLES = { review: 'Review', quiz: 'Quiz', words: 'Word list', stats: 'Progress', settings: 'Settings' }
+const PATHS = ['review', 'quiz', 'words', 'stats', 'settings']
+const TITLES = {
+  en: { review: 'Review', quiz: 'Quiz', words: 'Word list', stats: 'Progress', settings: 'Settings' },
+  fa: { review: 'مرور', quiz: 'آزمونک', words: 'فهرست واژه‌ها', stats: 'پیشرفت', settings: 'تنظیمات' },
+}
+
+// Language before the server answers: last choice on this device, else Telegram's language
+function initialLang() {
+  try { const l = localStorage.getItem('lang'); if (LANGS[l]) return l } catch { /* storage off */ }
+  return window.Telegram?.WebApp?.initDataUnsafe?.user?.language_code === 'fa' ? 'fa' : 'en'
+}
 
 // Bot buttons open the app at #review / #stats; Telegram can also pass start_param
 function initialPath() {
   const p = (window.location.hash || '').slice(1) || window.Telegram?.WebApp?.initDataUnsafe?.start_param || ''
-  return TITLES[p] ? p : null
+  return PATHS.includes(p) ? p : null
 }
 
 export default function App() {
@@ -25,9 +36,18 @@ export default function App() {
   const [me,     setMe]     = useState(null)
   const [missed, setMissed] = useState(false)
   const [error,  setError]  = useState(null)
+  const [lang,   setLangState] = useState(initialLang)
+  useDocumentLang(lang)
+
+  const remember = l => { setLangState(l); try { localStorage.setItem('lang', l) } catch { /* storage off */ } }
+  // Pick a language: applies at once, then saved for the app and the bot
+  const setLang = useCallback(l => {
+    remember(l)
+    api.saveSettings({ lang: l }).then(() => setMe(m => m && { ...m, user: { ...m.user, lang: l } })).catch(() => {})
+  }, [])
 
   const loadMe = useCallback(() => {
-    api.me().then(d => { setMe(d); setError(null) }).catch(e => setError(e.message))
+    api.me().then(d => { setMe(d); setError(null); if (LANGS[d.user?.lang]) remember(d.user.lang) }).catch(e => setError(e.message))
   }, [])
   useEffect(() => { loadMe() }, [loadMe])
 
@@ -51,12 +71,13 @@ export default function App() {
   if (!ready) return <div className="loading jp">読み込み中…</div>
 
   return (
+    <LangContext.Provider value={{ lang, setLang }}>
     <div className="app">
       {path && (
         <header className="topbar">
           {/* Inside Telegram, its native back button is used instead */}
-          {inTelegram ? <span /> : <button className="back" onClick={goHome}>‹ Home</button>}
-          <div className="topbar-title">{TITLES[path]}</div>
+          {inTelegram ? <span /> : <button className="back" onClick={goHome}>{lang === 'fa' ? '› خانه' : '‹ Home'}</button>}
+          <div className="topbar-title">{TITLES[lang][path]}</div>
           <span />
         </header>
       )}
@@ -72,5 +93,6 @@ export default function App() {
         </Suspense>
       </main>
     </div>
+    </LangContext.Provider>
   )
 }

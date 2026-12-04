@@ -53,7 +53,8 @@ CREATE TABLE IF NOT EXISTS users (
     exam_date      TEXT,
     chat_id        {BIGINT},
     last_word_day  TEXT,
-    last_remind_day TEXT
+    last_remind_day TEXT,
+    lang           TEXT    DEFAULT 'en'
 );
 CREATE TABLE IF NOT EXISTS cards (
     user_id     {BIGINT},
@@ -129,7 +130,13 @@ SETTINGS = {
     "tz":            lambda v: v if _valid_tz(v) else None,
     "public_name":   lambda v: (str(v).strip()[:24] or None) if v else None,
     "exam_date":     lambda v: date.fromisoformat(v).isoformat() if v else None,
+    "lang":          lambda v: v if v in LANGS else None,
 }
+LANGS = ("en", "fa")
+
+
+def lang_of(user: Optional[dict]) -> str:
+    return (user or {}).get("lang") if (user or {}).get("lang") in LANGS else "en"
 
 
 def _hhmm(v):
@@ -216,6 +223,11 @@ def init():
             c.execute("PRAGMA journal_mode=WAL")
         for stmt in [x.strip() for x in ddl.split(";") if x.strip()]:
             c.execute(stmt)
+        # columns added after the first release (CREATE TABLE IF NOT EXISTS skips old tables)
+        if IS_PG:
+            c.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS lang TEXT DEFAULT 'en'")
+        elif "lang" not in [r[1] for r in c.execute("PRAGMA table_info(users)")]:
+            c.execute("ALTER TABLE users ADD COLUMN lang TEXT DEFAULT 'en'")
 
 
 init()
@@ -252,7 +264,7 @@ def update_settings(user_id: int, **values) -> dict:
                 clean[k] = SETTINGS[k](v)
             except Exception:
                 raise ValueError(f"Invalid value for {k}")
-            if clean[k] is None and k in ("level", "tz"):
+            if clean[k] is None and k in ("level", "tz", "lang"):
                 raise ValueError(f"Invalid value for {k}")
     if clean:
         with _lock, conn() as c:

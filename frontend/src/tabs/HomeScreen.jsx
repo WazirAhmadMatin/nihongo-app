@@ -1,8 +1,10 @@
-import { Row, plural } from '../levels'
+import { Row, Seg } from '../levels'
+import { useT, LANGS } from '../i18n'
 
-function greeting() {
+function greeting(t) {
   const h = new Date().getHours()
-  return h < 5 ? 'こんばんは' : h < 11 ? 'おはよう' : h < 18 ? 'こんにちは' : 'こんばんは'
+  const [evening, morning, day] = t('greet')
+  return h < 5 ? evening : h < 11 ? morning : h < 18 ? day : evening
 }
 
 function daysUntil(iso) {
@@ -12,43 +14,47 @@ function daysUntil(iso) {
 }
 
 export default function HomeScreen({ me, error, onOpen }) {
+  const { t, lang, setLang, fa } = useT()
   const name = me?.user?.first_name && me.user.first_name !== 'Dev' ? `、${me.user.first_name}` : ''
-  const t = me?.today
-  const todo = t ? t.due + t.new : 0
+  const today = me?.today
+  const todo = today ? today.due + today.new : 0
   const streak = me?.streak
   const exam = daysUntil(me?.user?.exam_date)
 
-  let summary = 'Loading your day…'
-  if (error) summary = error === 'Open this app from Telegram.' ? 'Open this app from the bot in Telegram to see your words.' : `Couldn't load your words: ${error}`
-  else if (t) summary = todo
-    ? [t.due && plural(t.due, 'review'), t.new && plural(t.new, 'new word')].filter(Boolean).join(' and ') + ' today.'
-    : t.done ? `Done for today: ${plural(t.done, 'answer')}. New words come tomorrow.` : 'Nothing to review right now.'
+  let summary = t('loadingDay')
+  if (error) summary = error === 'Open this app from Telegram.' ? t('openFromTelegram') : t('loadFailed', error)
+  else if (today) summary = todo
+    ? t('todayTodo', today.due, today.new)
+    : today.done ? t('doneToday', today.done) : t('nothingToReview')
 
   const extras = []
-  if (streak?.current) extras.push(`${plural(streak.current, 'day')} in a row${streak.studied_today ? '' : ', study today to keep it'}`)
-  if (exam != null) extras.push(exam === 0 ? 'JLPT is today. 頑張って!' : `JLPT in ${plural(exam, 'day')}`)
+  if (streak?.current) extras.push(t('streakLine', streak.current, streak.studied_today))
+  if (exam != null) extras.push(exam === 0 ? t('examToday') : t('examIn', exam))
 
   return (
     <div className="screen">
-      <h1 className="greeting">{greeting()}{name}</h1>
+      <h1 className="greeting"><span className="jp" dir="ltr">{greeting(t)}{name}</span></h1>
       <p className="lede">{summary}</p>
 
       <button className="btn" disabled={!todo} onClick={() => onOpen('review')}>
-        {todo ? 'Start reviewing' : 'All caught up'}
+        {todo ? t('startReviewing') : t('allCaughtUp')}
       </button>
       {extras.length > 0 && <p className="note" style={{ textAlign: 'center' }}>{extras.join('. ')}.</p>}
 
-      <h2 className="group-title">Practice</h2>
+      <h2 className="group-title">{t('practice')}</h2>
       <div className="group">
-        <Row title="Quiz" sub="Meanings, readings and fill-in-the-blank" onClick={() => onOpen('quiz')} />
-        <Row title="Word list" sub="All 9,205 words, by level and topic" onClick={() => onOpen('words')} />
+        <Row title={t('titles.quiz')} sub={t('quizSub')} onClick={() => onOpen('quiz')} />
+        <Row title={t('titles.words')} sub={t('wordsSub')} onClick={() => onOpen('words')} />
       </div>
 
-      <h2 className="group-title">You</h2>
+      <h2 className="group-title">{t('you')}</h2>
       <div className="group">
-        <Row title="Progress" sub="Streak, calendar and this week's ranking" onClick={() => onOpen('stats')} />
-        <Row title="Settings" sub="Level, new words per day, my words" onClick={() => onOpen('settings')} />
+        <Row title={t('titles.stats')} sub={t('statsSub')} onClick={() => onOpen('stats')} />
+        <Row title={t('titles.settings')} sub={t('settingsSub')} onClick={() => onOpen('settings')} />
       </div>
+
+      <h2 className="group-title">{fa ? 'زبان / Language' : 'Language / زبان'}</h2>
+      <Seg options={Object.keys(LANGS)} value={lang} onChange={setLang} label={l => LANGS[l]} />
     </div>
   )
 }

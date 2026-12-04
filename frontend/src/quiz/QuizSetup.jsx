@@ -1,14 +1,9 @@
 import { useState, useEffect } from 'react'
 import { api } from '../api'
-import { LEVELS, LEVEL_LABEL, Seg } from '../levels'
+import { LEVELS, levelLabel, Seg } from '../levels'
+import { useT } from '../i18n'
 
-export const MODES = [
-  { id: 'meaning', label: 'Meaning', desc: 'See the word, choose the English' },
-  { id: 'persian', label: 'Persian meaning', desc: 'See the word, choose the Persian (فارسی)' },
-  { id: 'reverse', label: 'Reverse', desc: 'See the English, choose the word' },
-  { id: 'reading', label: 'Reading', desc: 'See the kanji, choose the hiragana, like the JLPT' },
-  { id: 'cloze',   label: 'Fill in the blank', desc: 'Choose the missing word in a sentence' },
-]
+export const MODES = ['meaning', 'reverse', 'reading', 'cloze']
 
 function Check({ on }) {
   return <span aria-hidden style={{ color: 'var(--accent)', fontWeight: 700, width: 18 }}>{on ? '✓' : ''}</span>
@@ -19,6 +14,7 @@ export default function QuizSetup({ settings, onChange, onStart, loading }) {
   const set = (k, v) => onChange({ ...settings, [k]: v })
   const [topics, setTopics] = useState([])
   const [prog,   setProg]   = useState(null)
+  const { t, num, fa } = useT()
 
   useEffect(() => {
     setProg(null)
@@ -33,39 +29,39 @@ export default function QuizSetup({ settings, onChange, onStart, loading }) {
 
   return (
     <div className="screen">
-      <h2 className="group-title">Type</h2>
+      <h2 className="group-title">{t('type')}</h2>
       <div className="group">
         {MODES.map(m => (
-          <button key={m.id} className="row" onClick={() => set('mode', m.id)} aria-pressed={mode === m.id}>
+          <button key={m} className="row" onClick={() => set('mode', m)} aria-pressed={mode === m}>
             <div className="row-main">
-              <div className="row-title">{m.label}</div>
-              <div className="row-sub">{m.desc}</div>
+              <div className="row-title">{t(`modes.${m}`)[0]}</div>
+              <div className="row-sub">{t(`modes.${m}`)[1]}</div>
             </div>
-            <Check on={mode === m.id} />
+            <Check on={mode === m} />
           </button>
         ))}
       </div>
 
-      <h2 className="group-title">Level</h2>
-      <Seg options={LEVELS} value={level} label={l => LEVEL_LABEL[l]}
+      <h2 className="group-title">{t('level')}</h2>
+      <Seg options={LEVELS} value={level} label={l => levelLabel(l, t)}
         onChange={l => onChange({ ...settings, level: l, topic: null })} />
 
-      <h2 className="group-title">Words</h2>
+      <h2 className="group-title">{t('words')}</h2>
       <div className="group">
         <button className="row" onClick={() => set('missed', false)}>
-          <div className="row-main"><div className="row-title">All words</div></div><Check on={!missed} />
+          <div className="row-main"><div className="row-title">{t('allWords')}</div></div><Check on={!missed} />
         </button>
         <button className="row" onClick={() => set('missed', true)}>
           <div className="row-main">
-            <div className="row-title">Only words I've missed</div>
+            <div className="row-title">{t('onlyMissed')}</div>
           </div><Check on={missed} />
         </button>
         {topics.length > 0 && !missed && (
           <label className="row">
-            <div className="row-main"><div className="row-title">Topic</div></div>
+            <div className="row-main"><div className="row-title">{t('topic')}</div></div>
             <select value={topic ?? ''} onChange={e => set('topic', e.target.value === '' ? null : Number(e.target.value))}>
-              <option value="">Any topic</option>
-              {topics.map(t => <option key={t.topic_no} value={t.topic_no}>{t.topic_ja}（{t.topic_en}）</option>)}
+              <option value="">{t('anyTopic')}</option>
+              {topics.map(tp => <option key={tp.topic_no} value={tp.topic_no}>{fa ? tp.topic_ja : `${tp.topic_ja}（${tp.topic_en}）`}</option>)}
             </select>
           </label>
         )}
@@ -74,36 +70,34 @@ export default function QuizSetup({ settings, onChange, onStart, loading }) {
       {prog && prog.total > 0 && (
         <p className="note">
           {missed
-            ? `${prog.missed} words to fix in this set.`
-            : prog.seen >= prog.total
-              ? `You've met all ${prog.total.toLocaleString()} words here. Now the ones you saw longest ago come first.`
-              : `You've met ${prog.seen.toLocaleString()} of ${prog.total.toLocaleString()} words here. New ones come first, with a word you missed every fifth question.`}
+            ? t('toFix', prog.missed)
+            : prog.seen >= prog.total ? t('metAll', prog.total) : t('metSome', prog.seen, prog.total)}
         </p>
       )}
 
-      <h2 className="group-title">Questions</h2>
-      <Seg options={[5, 10, 20]} value={count} onChange={n => set('count', n)} />
+      <h2 className="group-title">{t('questions')}</h2>
+      <Seg options={[5, 10, 20]} value={count} onChange={n => set('count', n)} label={num} />
 
-      <h2 className="group-title">Time per question</h2>
-      <Seg options={[0, 30, 20, 10, 5]} value={timeLimit} onChange={t => set('timeLimit', t)}
-        label={t => t ? `${t} s` : 'No limit'} />
-      <p className="note">If time runs out, the question counts as wrong.</p>
+      <h2 className="group-title">{t('timePerQ')}</h2>
+      <Seg options={[0, 30, 20, 10, 5]} value={timeLimit} onChange={s => set('timeLimit', s)}
+        label={s => s ? t('secs', s) : t('noLimit')} />
+      <p className="note">{t('timeoutNote')}</p>
 
-      <h2 className="group-title">When I answer wrong</h2>
+      <h2 className="group-title">{t('whenWrong')}</h2>
       <div className="group">
         <button className="row" onClick={() => set('retry', false)}>
-          <div className="row-main"><div className="row-title">Show me the answer</div></div><Check on={!retry} />
+          <div className="row-main"><div className="row-title">{t('showAnswer')}</div></div><Check on={!retry} />
         </button>
         <button className="row" onClick={() => set('retry', true)}>
           <div className="row-main">
-            <div className="row-title">Let me try again</div>
-            <div className="row-sub">Only your first answer counts toward your score</div>
+            <div className="row-title">{t('tryAgain')}</div>
+            <div className="row-sub">{t('tryAgainSub')}</div>
           </div><Check on={retry} />
         </button>
       </div>
 
       <div style={{ marginTop: 24 }}>
-        <button className="btn" onClick={onStart} disabled={loading}>{loading ? 'Starting…' : 'Start quiz'}</button>
+        <button className="btn" onClick={onStart} disabled={loading}>{loading ? t('starting') : t('startQuiz')}</button>
       </div>
     </div>
   )

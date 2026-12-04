@@ -52,6 +52,7 @@ def _load() -> list[dict]:
             "topic_en":       d["topic_en"] or "",
             "example_jp":     d["example_ja"] or "",
             "example_en":     d["example_en"] or "",
+            "example_fa":     d.get("example_fa") or "",
             "example_target": d["example_target"] or "",
             "also_in":        _split(d["also_in"]),
             "has_kanji":      bool(_KANJI_RE.search(d["word"] or "")),

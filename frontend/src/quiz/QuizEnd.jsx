@@ -1,18 +1,20 @@
 // Results: score, a time-per-question chart, and a review of every answer with explanations.
 import { useState, useRef } from 'react'
-import { Example, Seg, Fa } from '../levels'
+import { Example, Seg } from '../levels'
+import { useT, meaningOf, exampleOf } from '../i18n'
 
 const secs = ms => (ms / 1000).toFixed(ms < 10000 ? 1 : 0)
 
 // What the question showed, for the review list
 function Asked({ card }) {
-  if (card.mode === 'reverse') return <span style={{ fontSize: 17, fontWeight: 600 }}>{card.english}</span>
-  if (card.mode === 'cloze') return <span className="jp" style={{ fontSize: 18 }}>{card.sentence}</span>
+  if (card.mode === 'reverse') return <span style={{ fontSize: 17, fontWeight: 600 }}>{card.meaning ?? card.english}</span>
+  if (card.mode === 'cloze') return <span className="jp" dir="ltr" style={{ fontSize: 18 }}>{card.sentence}</span>
   return <span className="jp">{card.kanji}</span>
 }
 
 // Column chart: seconds per question. Blue = right, orange = wrong, hatched = out of time.
 function TimeChart({ history, limit, onPick }) {
+  const { t, num } = useT()
   const [tip, setTip] = useState(null)
   const wrap = useRef(null)
   const n = history.length
@@ -33,7 +35,7 @@ function TimeChart({ history, limit, onPick }) {
 
   return (
     <div className="chart" ref={wrap} style={{ position: 'relative' }} onMouseLeave={() => setTip(null)}>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img"
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" direction="ltr"
         aria-label={`Seconds per question for ${n} questions`}>
         <defs>
           <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -44,13 +46,13 @@ function TimeChart({ history, limit, onPick }) {
         {ticks.map(t => (
           <g key={t}>
             <line x1={padL} x2={W} y1={y(t)} y2={y(t)} stroke="var(--line)" strokeWidth="1" />
-            <text x={padL - 6} y={y(t) + 4} textAnchor="end">{t}s</text>
+            <text x={padL - 6} y={y(t) + 4} textAnchor="end">{num(t)}</text>
           </g>
         ))}
         {limit > 0 && limit < top + 0.01 && (
           <g>
             <line x1={padL} x2={W} y1={y(limit)} y2={y(limit)} stroke="var(--hint)" strokeWidth="1" />
-            <text x={W} y={y(limit) - 4} textAnchor="end">limit {limit}s</text>
+            <text x={W} y={y(limit) - 4} textAnchor="end">{t('limitS', limit)}</text>
           </g>
         )}
         {history.map((h, i) => {
@@ -64,63 +66,62 @@ function TimeChart({ history, limit, onPick }) {
             <g key={i}>
               <path d={d} fill={fill} />
               {(n <= 12 || (i + 1) % 5 === 0 || i === 0) && (
-                <text x={x + bw / 2} y={H - 6} textAnchor="middle">{i + 1}</text>
+                <text x={x + bw / 2} y={H - 6} textAnchor="middle">{num(i + 1)}</text>
               )}
               {/* bigger hit target than the mark */}
               <rect className="bar-hit" x={padL + i * slot} y={padT} width={slot} height={plotH + padB}
                 onMouseEnter={e => show(h, i, e)} onClick={e => { show(h, i, e); onPick(i) }}
                 tabIndex={0} onFocus={e => show(h, i, e)} onBlur={() => setTip(null)}
-                aria-label={`Question ${i + 1}: ${h.timed_out ? 'out of time' : h.correct ? 'right' : 'wrong'}, ${h.timed_out ? limit : secs(h.ms)} seconds`} />
+                aria-label={`${num(i + 1)}: ${h.timed_out ? t('outOfTime') : h.correct ? t('rightL') : t('wrongL')}, ${t('secs', h.timed_out ? limit : Number(secs(h.ms)))}`} />
             </g>
           )
         })}
       </svg>
       {tip && (
         <div className="tip" style={{ left: tip.x, top: tip.y - 6 }}>
-          {tip.i + 1}. {tip.h.word.kanji}: {tip.h.timed_out ? 'out of time' : `${tip.h.correct ? 'right' : 'wrong'}, ${secs(tip.h.ms)} s`}
+          {num(tip.i + 1)}. <bdi className="jp">{tip.h.word.kanji}</bdi>: {tip.h.timed_out ? t('outOfTime') : `${tip.h.correct ? t('rightL') : t('wrongL')}, ${t('secs', Number(secs(tip.h.ms)))}`}
         </div>
       )}
       <div className="legend">
-        <span><i style={{ background: 'var(--right)' }} />Right</span>
-        <span><i style={{ background: 'var(--wrong)' }} />Wrong</span>
-        {history.some(h => h.timed_out) && <span><i style={{ background: 'repeating-linear-gradient(45deg, var(--wrong) 0 2px, transparent 2px 4px)' }} />Out of time</span>}
+        <span><i style={{ background: 'var(--right)' }} />{t('rightL')}</span>
+        <span><i style={{ background: 'var(--wrong)' }} />{t('wrongL')}</span>
+        {history.some(h => h.timed_out) && <span><i style={{ background: 'repeating-linear-gradient(45deg, var(--wrong) 0 2px, transparent 2px 4px)' }} />{t('outOfTime')}</span>}
       </div>
     </div>
   )
 }
 
 function ReviewItem({ h, refEl }) {
-  const status = h.timed_out ? 'Out of time' : h.correct ? 'Right' : 'Wrong'
+  const { t, lang } = useT()
+  const status = h.timed_out ? t('outOfTime') : h.correct ? t('rightL') : t('wrongL')
   return (
     <div className="review-item" ref={refEl}>
       <div className="review-q">
-        <span><span className="muted" style={{ fontSize: 13, marginRight: 8 }}>{h.n}.</span><Asked card={h.card} /></span>
+        <span><span className="muted" style={{ fontSize: 13, marginInlineEnd: 8 }}>{h.n}.</span><Asked card={h.card} /></span>
         <span className="row-sub" style={{ whiteSpace: 'nowrap', color: h.correct ? 'var(--hint)' : 'var(--text)', fontWeight: h.correct ? 400 : 600 }}>
-          {status}{!h.timed_out && h.ms ? `, ${secs(h.ms)} s` : ''}
+          {status}{!h.timed_out && h.ms ? `${lang === 'fa' ? '، ' : ', '}${t('secs', Number(secs(h.ms)))}` : ''}
         </span>
       </div>
       <p className="row-sub" style={{ margin: '2px 0 8px' }}>
-        {h.word.reading ? `${h.word.reading}: ` : ''}{h.word.english}
-        {h.word.persian && <><br /><Fa text={h.word.persian} /></>}
+        {h.word.reading && <bdi className="jp">{h.word.reading}</bdi>}{h.word.reading ? ': ' : ''}{meaningOf(h.word, lang)}
       </p>
       <div className="review-opts">
         {h.choices.map(c => {
           const picked = !c.correct && c.text === h.picked
           return (
             <div key={c.text} className={`review-opt ${c.correct ? 'is-right' : ''} ${picked ? 'is-picked' : ''}`}>
-              {h.card.mode === 'persian' ? <Fa text={c.text} />
-                : <span className={h.card.mode === 'meaning' ? '' : 'jp'}>{c.text}</span>}
-              {c.correct && <span className="tag">correct answer{h.picked === c.text ? ', your answer' : ''}</span>}
-              {picked && <span className="tag">your answer</span>}
+              <bdi className={h.card.mode === 'meaning' ? '' : 'jp'}>{c.text}</bdi>
+              {c.correct && <span className="tag">{h.picked === c.text ? t('correctYours') : t('correctAnswer')}</span>}
+              {picked && <span className="tag">{t('yourAnswer')}</span>}
               {!c.correct && c.why && <div className="why">{c.why}</div>}
             </div>
           )
         })}
       </div>
       {h.word.example_jp && (
-        <p className="example-en" style={{ marginTop: 6 }}>
-          <span className="jp" style={{ color: 'var(--text)', fontSize: 15 }}><Example text={h.word.example_jp} target={h.word.example_target} /></span>
-          <br />{h.word.example_en}
+        <p className="example-en" dir="auto" style={{ marginTop: 6 }}>
+          <span className="jp" dir="ltr" style={{ color: 'var(--text)', fontSize: 15, display: 'block' }}><Example text={h.word.example_jp} target={h.word.example_target} /></span>
+          {exampleOf(h.word, lang)}
         </p>
       )}
     </div>
@@ -129,16 +130,17 @@ function ReviewItem({ h, refEl }) {
 
 export default function QuizEnd({ summary, onAgain, onReset }) {
   const s = summary
+  const { t, num, lang } = useT()
   const hist = s.history || []
   const mistakes = hist.filter(h => !h.correct)
   const [show, setShow] = useState(mistakes.length ? 'Mistakes' : 'All')
   const refs = useRef([])
   const list = show === 'Mistakes' ? mistakes : hist
 
-  const verdict = s.pct >= 80 ? 'Very good.' : s.pct >= 60 ? 'Not bad. Keep going.' : 'These need more practice.'
+  const verdict = s.pct >= 80 ? t('verdictGood') : s.pct >= 60 ? t('verdictOk') : t('verdictBad')
   const pace = []
-  if (s.avg_ms) pace.push(`${secs(s.avg_ms)} s per question on average`)
-  if (s.timed_out) pace.push(`${s.timed_out} ran out of time`)
+  if (s.avg_ms) pace.push(t('avgPace', Number(secs(s.avg_ms))))
+  if (s.timed_out) pace.push(t('ranOut', s.timed_out))
   const cov = s.coverage
 
   function jumpTo(i) {
@@ -149,16 +151,15 @@ export default function QuizEnd({ summary, onAgain, onReset }) {
   return (
     <div className="screen">
       <div className="score">
-        <b>{s.correct}</b><span>of {s.total} right ({s.pct}%)</span>
-        <p className="muted" style={{ fontSize: 14, marginTop: 4 }}>{verdict}{pace.length ? ` ${pace.join(', ')}.` : ''}</p>
+        <b>{num(s.correct)}</b><span>{t('ofRight', s.correct, s.total, s.pct)}</span>
+        <p className="muted" style={{ fontSize: 14, marginTop: 4 }}>{verdict}{pace.length ? ` ${pace.join(lang === 'fa' ? '، ' : ', ')}.` : ''}</p>
         {cov && cov.total > 0 && (
           <div style={{ maxWidth: 260, margin: '12px auto 0' }}>
-            <div className="bar" role="img" aria-label={`${cov.seen} of ${cov.total} words met`}>
+            <div className="bar" role="img" aria-label={t('metOf', cov.seen, cov.total, cov.total - cov.seen)}>
               <span style={{ width: `${(cov.seen / cov.total) * 100}%`, background: 'var(--right)' }} />
             </div>
             <p className="muted" style={{ fontSize: 13, marginTop: 4 }}>
-              {cov.seen >= cov.total ? `You've met every word in this set (${cov.total.toLocaleString()}).`
-                : `${cov.seen.toLocaleString()} of ${cov.total.toLocaleString()} words met. ${(cov.total - cov.seen).toLocaleString()} to go.`}
+              {cov.seen >= cov.total ? t('metEvery', cov.total) : t('metOf', cov.seen, cov.total, cov.total - cov.seen)}
             </p>
           </div>
         )}
@@ -166,30 +167,30 @@ export default function QuizEnd({ summary, onAgain, onReset }) {
 
       {hist.length > 0 && (
         <div className="group chart-wrap" style={{ marginTop: 10 }}>
-          <div className="chart-title">Time per question</div>
-          <div className="chart-sub">Tap a bar to see that question below.</div>
+          <div className="chart-title">{t('timeChart')}</div>
+          <div className="chart-sub">{t('tapBar')}</div>
           <TimeChart history={hist} limit={s.time_limit} onPick={jumpTo} />
         </div>
       )}
 
       <div className="stack" style={{ marginTop: 16 }}>
-        <button className="btn" onClick={onAgain}>Same quiz again</button>
-        <button className="btn-plain" onClick={onReset}>Change settings</button>
+        <button className="btn" onClick={onAgain}>{t('sameAgain')}</button>
+        <button className="btn-plain" onClick={onReset}>{t('changeSettings')}</button>
       </div>
 
       {hist.length > 0 && (
         <>
-          <h2 className="group-title" style={{ marginTop: 28 }}>Review</h2>
+          <h2 className="group-title" style={{ marginTop: 28 }}>{t('review')}</h2>
           <Seg options={['Mistakes', 'All']} value={show} onChange={setShow}
-            label={o => o === 'Mistakes' ? `Mistakes (${mistakes.length})` : `All (${hist.length})`} />
+            label={o => o === 'Mistakes' ? t('mistakes', mistakes.length) : t('allN', hist.length)} />
           {list.length ? (
             <div className="group" style={{ marginTop: 12 }}>
               {list.map(h => <ReviewItem key={h.n} h={h} refEl={el => (refs.current[h.n - 1] = el)} />)}
             </div>
           ) : (
-            <p className="empty">No mistakes. Every answer was right.</p>
+            <p className="empty">{t('noMistakes')}</p>
           )}
-          <p className="note">Words you missed come up more often in your next quizzes.</p>
+          <p className="note">{t('missedComeBack')}</p>
         </>
       )}
     </div>

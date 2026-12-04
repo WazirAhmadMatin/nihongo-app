@@ -1,11 +1,13 @@
 // Shared level constants and small display helpers.
+import { useT } from './i18n'
 
 export const LEVELS = [null, 'N5', 'N4', 'N3', 'N2', 'N1']
-export const LEVEL_LABEL = { null: 'All', N5: 'N5', N4: 'N4', N3: 'N3', N2: 'N2', N1: 'N1', MY: 'Mine' }
+export const levelLabel = (l, t) => l == null ? t('all') : l === 'MY' ? t('mine') : l
 
 export function LevelTag({ level }) {
+  const { t } = useT()
   if (!level) return null
-  return <span className="lv" style={{ '--lv': `var(--${level})` }}>{level === 'MY' ? 'My word' : level}</span>
+  return <span className="lv" style={{ '--lv': `var(--${level})` }}>{level === 'MY' ? t('myWord') : level}</span>
 }
 
 // Example sentence with the target word marked.
@@ -38,18 +40,12 @@ export function Row({ title, sub, value, onClick, children, chevron = !!onClick 
       </div>
       {value != null && <div className="row-value">{value}</div>}
       {children}
-      {chevron && <span className="chev" aria-hidden>›</span>}
+      {chevron && <span className="chev" aria-hidden>{document.documentElement.dir === 'rtl' ? '‹' : '›'}</span>}
     </Tag>
   )
 }
 
 // Big card word: shrink long words so they stay on one or two lines
-// Persian meaning: right-to-left, kept apart from the English around it
-export function Fa({ text, className = '', style }) {
-  if (!text) return null
-  return <span className={`fa ${className}`} dir="rtl" lang="fa" style={style}>{text}</span>
-}
-
 export function wordSize(text = '') {
   const n = [...text].length
   return n <= 3 ? 64 : n <= 4 ? 56 : n <= 5 ? 48 : n <= 6 ? 42 : n <= 8 ? 34 : 28

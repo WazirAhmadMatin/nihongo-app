@@ -12,6 +12,7 @@ What it does
   • Quiz polls right in the chat (/quiz)
   • Dictionary: send any word (日本語, kana, romaji or English) to look it up
   • Personal words (/add), stats, leaderboard, settings
+  • English or Persian (/language): every message follows the user's choice
 """
 import html, logging, os, random
 from datetime import datetime
@@ -34,22 +35,19 @@ TOKEN      = os.getenv("BOT_TOKEN")
 WEBAPP_URL = os.getenv("WEBAPP_URL", "https://your-frontend-domain.com")
 E = html.escape
 
-COMMANDS = [
-    ("start",       "Open the app"),
-    ("today",       "Today's reviews and streak"),
-    ("word",        "A new word now"),
-    ("quiz",        "Quiz in the chat, e.g. /quiz 5"),
-    ("stats",       "Your progress"),
-    ("leaderboard", "This week's top learners"),
-    ("add",         "Add your own word: /add 猫舌 ねこじた can't handle hot food"),
-    ("mywords",     "Your own words"),
-    ("settings",    "Level, words per day, leaderboard name"),
-    ("help",        "All commands"),
-]
+from botstr import STR, tr, lang                         # noqa: E402
+from quizlib import meaning_of                           # noqa: E402
+
+COMMANDS = STR["en"]["commands"]
 
 # ── Helpers ────────────────────────────────────────────────────────────────────
-def open_app_button(text="🇯🇵 Open Nihongo", path=""):
-    return InlineKeyboardButton(text, web_app=WebAppInfo(url=WEBAPP_URL + path))
+def open_app_button(user, text=None, path=""):
+    return InlineKeyboardButton(text or tr(user, "open_app"), web_app=WebAppInfo(url=WEBAPP_URL + path))
+
+
+def lang_buttons():
+    return InlineKeyboardMarkup([[InlineKeyboardButton("English", callback_data="lang:en"),
+                                  InlineKeyboardButton("فارسی", callback_data="lang:fa")]])
 
 
 def user_of(update: Update) -> dict:
@@ -59,23 +57,27 @@ def user_of(update: Update) -> dict:
                               chat.id if chat and chat.type == "private" else None)
 
 
-def word_card(w: dict, title: str = "") -> str:
+def plural(user, n, one, many):
+    return tr(user, one if n == 1 else many)
+
+
+def word_card(w: dict, user=None, title: str = "") -> str:
+    fa = lang(user) == "fa"
     lines = []
     if title:
         lines.append(f"<b>{E(title)}</b>\n")
     head = f"<b>{E(w['kanji'])}</b>"
     if w["reading"]:
         head += f"  【{E(w['reading'])}】"
-    if w.get("romaji"):
+    if w.get("romaji") and not fa:
         head += f"  <i>{E(w['romaji'])}</i>"
     lines.append(head)
-    meaning = E(w["english"])
-    if w.get("hint"):
+    meaning = E(meaning_of(w, lang(user)))
+    if w.get("hint") and not fa:
         meaning += f"  <i>({E(w['hint'])})</i>"
     lines.append(f"→ {meaning}")
-    if w.get("persian"):
-        lines.append(f"→ {E(w['persian'])}")
-    meta = " · ".join(x for x in (w["level"], w.get("pos"), w.get("topic_en")) if x)
+    meta = " · ".join(x for x in (w["level"], None if fa else w.get("pos"),
+                                  w.get("topic_ja") if fa else w.get("topic_en")) if x)
     if meta:
         lines.append(f"<code>{E(meta)}</code>")
     if w.get("example_jp"):
@@ -83,12 +85,13 @@ def word_card(w: dict, title: str = "") -> str:
         t = w.get("example_target")
         if t and t in w["example_jp"]:
             ex = ex.replace(E(t), f"<u>{E(t)}</u>", 1)
-        lines.append(f"\n📝 {ex}\n<i>{E(w['example_en'])}</i>")
+        tr_ex = (w.get("example_fa") or w["example_en"]) if fa else w["example_en"]
+        lines.append(f"\n📝 {ex}\n<i>{E(tr_ex)}</i>")
     return "\n".join(lines)
 
 
-def add_button(word_id: str):
-    return InlineKeyboardButton("➕ Add to my reviews", callback_data=f"add:{word_id}")
+def add_button(user, word_id: str):
+    return InlineKeyboardButton(tr(user, "add_btn"), callback_data=f"add:{word_id}")
 
 
 def pick_new_word(user: dict) -> dict:
@@ -100,24 +103,24 @@ def pick_new_word(user: dict) -> dict:
     return random.choice(with_ex or pool)
 
 
-async def send_word(bot, chat_id: int, w: dict, title: str):
-    await bot.send_message(chat_id, word_card(w, title), parse_mode=ParseMode.HTML,
-                           reply_markup=InlineKeyboardMarkup([[add_button(w["id"])]]))
+async def send_word(bot, chat_id: int, w: dict, title: str, user=None):
+    await bot.send_message(chat_id, word_card(w, user, title), parse_mode=ParseMode.HTML,
+                           reply_markup=InlineKeyboardMarkup([[add_button(user, w["id"])]]))
 
 
 def today_text(user: dict) -> str:
     q = userdb.queue(user["user_id"], limit=0)
     s = userdb.streak(user["user_id"], user)
-    lines = [f"📅 <b>Today</b>  ({E(user['level'])})",
-             f"• Reviews due: <b>{q['due']}</b>",
-             f"• New words left: <b>{q['new']}</b>",
-             f"• Done today: <b>{q['done_today']}</b>",
-             f"🔥 Streak: <b>{s['current']}</b> day{'s' if s['current'] != 1 else ''}"
-             + ("" if s["studied_today"] or not s["current"] else "  (study today to keep it!)")]
+    lines = [tr(user, "today", level=E(user["level"])),
+             tr(user, "due", n=q["due"]),
+             tr(user, "new_left", n=q["new"]),
+             tr(user, "done_today", n=q["done_today"]),
+             tr(user, "streak", n=s["current"], days=plural(user, s["current"], "day", "days"))
+             + ("" if s["studied_today"] or not s["current"] else tr(user, "keep_it"))]
     if user.get("exam_date"):
         left = (datetime.fromisoformat(user["exam_date"]).date() - userdb.today(user)).days
         if left >= 0:
-            lines.append(f"🎯 Exam in <b>{left}</b> day{'s' if left != 1 else ''}")
+            lines.append(tr(user, "exam_in", n=left, days=plural(user, left, "day", "days")))
     return "\n".join(lines)
 
 # ── Commands ───────────────────────────────────────────────────────────────────
@@ -125,116 +128,115 @@ async def start(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     user = user_of(update)
     name = E(update.effective_user.first_name or "")
     await update.message.reply_text(
-        f"🌸 <b>こんにちは {name}!</b>\n\n"
-        "I'm your Japanese vocabulary coach (JLPT N5–N1, 9,000+ words).\n\n"
-        "• Tap <b>Open Nihongo</b> for reviews, quizzes and stats\n"
-        "• /word for a new word any time\n"
-        "• Send me any word — 財布, さいふ, saifu or wallet — to look it up\n"
-        "• /quiz for a quick quiz right here\n\n"
-        f"Your level is <b>{user['level']}</b>. Change it with /settings.",
-        parse_mode=ParseMode.HTML,
-        reply_markup=InlineKeyboardMarkup([[open_app_button()]]),
+        tr(user, "welcome", name=name, level=user["level"]), parse_mode=ParseMode.HTML,
+        reply_markup=InlineKeyboardMarkup([[open_app_button(user)],
+                                           *lang_buttons().inline_keyboard]),
     )
 
 
 async def help_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
-    user_of(update)
-    text = "\n".join(f"/{c} — {E(d)}" for c, d in COMMANDS)
-    text += ("\n\n<b>Settings</b>\n/level N3\n/name Matin  (show on leaderboard; /name off to hide)\n"
-             "/exam 2026-12-06\n/perday 15  (new words per day)\n\n"
-             "Send any word to look it up.")
+    user = user_of(update)
+    text = "\n".join(f"/{c}: {E(d)}" for c, d in tr(user, "commands"))
+    text += tr(user, "help_extra")
     await update.message.reply_text(text, parse_mode=ParseMode.HTML)
+
+
+async def language_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
+    user = user_of(update)
+    if ctx.args and ctx.args[0].lower() in ("en", "fa", "english", "persian", "farsi", "فارسی"):
+        code = "en" if ctx.args[0].lower() in ("en", "english") else "fa"
+        user = userdb.update_settings(user["user_id"], lang=code)
+        return await update.message.reply_text(tr(user, "lang_set"))
+    await update.message.reply_text(tr(user, "choose_lang"), reply_markup=lang_buttons())
 
 
 async def today_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     user = user_of(update)
     await update.message.reply_text(today_text(user), parse_mode=ParseMode.HTML,
-                                     reply_markup=InlineKeyboardMarkup([[open_app_button("▶️ Start reviews", "#review")]]))
+                                    reply_markup=InlineKeyboardMarkup([[open_app_button(user, tr(user, "start_reviews"), "#review")]]))
 
 
 async def word_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     user = user_of(update)
-    await send_word(ctx.bot, update.effective_chat.id, pick_new_word(user), "✨ New word")
+    await send_word(ctx.bot, update.effective_chat.id, pick_new_word(user), tr(user, "new_word"), user)
 
 
 async def stats_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     user = user_of(update)
     s = userdb.stats(user["user_id"])
-    lines = [f"📊 <b>Your progress</b>",
-             f"🔥 Streak {s['streak']['current']} (best {s['streak']['best']})",
-             f"✅ {s['total_reviews']} answers · {s['accuracy']}% correct", ""]
+    lines = [tr(user, "progress"),
+             tr(user, "streak_best", n=s["streak"]["current"], best=s["streak"]["best"]),
+             tr(user, "answers_pct", n=s["total_reviews"], pct=s["accuracy"]), ""]
     for lv in s["levels"]:
         if lv["learning"] or lv["mastered"] or lv["level"] == user["level"]:
             done = lv["learning"] + lv["mastered"]
             bar = "▓" * round(10 * done / lv["total"]) + "░" * (10 - round(10 * done / lv["total"]))
-            lines.append(f"<code>{lv['level']} {bar}</code> {lv['mastered']} mastered · {lv['learning']} learning / {lv['total']}")
+            lines.append(f"<code>{lv['level']} {bar}</code> "
+                         + tr(user, "level_line", mastered=lv["mastered"], learning=lv["learning"], total=lv["total"]))
     if s["most_missed"]:
-        lines.append("\n<b>Needs practice:</b> " + "、".join(E(m["kanji"]) for m in s["most_missed"][:6]))
+        lines.append(tr(user, "needs_practice") + "、".join(E(m["kanji"]) for m in s["most_missed"][:6]))
     await update.message.reply_text("\n".join(lines), parse_mode=ParseMode.HTML,
-                                    reply_markup=InlineKeyboardMarkup([[open_app_button("📈 Full stats", "#stats")]]))
+                                    reply_markup=InlineKeyboardMarkup([[open_app_button(user, tr(user, "full_stats"), "#stats")]]))
 
 
 async def leaderboard_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     user = user_of(update)
     lb = userdb.leaderboard(user["user_id"])
     if not lb["board"]:
-        text = "🏆 Nobody is on the leaderboard yet.\nJoin with /name YourName"
+        text = tr(user, "lb_empty")
     else:
         medals = {1: "🥇", 2: "🥈", 3: "🥉"}
-        rows = [f"{medals.get(e['rank'], str(e['rank']) + '.')} {E(e['name'])} — {e['week']} answers · 🔥{e['streak']}"
-                + (" ← you" if e["me"] else "") for e in lb["board"]]
-        text = "🏆 <b>This week</b>\n" + "\n".join(rows)
+        rows = [tr(user, "lb_row", medal=medals.get(e["rank"], str(e["rank"]) + "."), name=E(e["name"]),
+                   n=e["week"], streak=e["streak"]) + (tr(user, "lb_you") if e["me"] else "") for e in lb["board"]]
+        text = tr(user, "lb_title") + "\n".join(rows)
         if lb["me"] and not lb["me"]["public"]:
-            text += "\n\nYou're hidden. Join with /name YourName"
+            text += tr(user, "lb_hidden")
     await update.message.reply_text(text, parse_mode=ParseMode.HTML)
 
 
 async def settings_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     u = user_of(update)
-    text = (f"⚙️ <b>Settings</b>\n"
-            f"Level: <b>{u['level']}</b>  → /level N3\n"
-            f"New words/day: <b>{u['new_per_day']}</b>  → /perday 15\n"
-            f"Leaderboard name: <b>{E(u['public_name'] or 'hidden')}</b>  → /name Matin\n"
-            f"Exam date: <b>{u['exam_date'] or 'not set'}</b>  → /exam 2026-12-06")
+    text = tr(u, "settings", level=u["level"], perday=u["new_per_day"],
+              name=E(u["public_name"] or tr(u, "hidden")), exam=u["exam_date"] or tr(u, "not_set"))
     await update.message.reply_text(text, parse_mode=ParseMode.HTML)
 
 
-async def _set(update: Update, ok_text: str, **values):
+async def _set(update: Update, ok_key: str, fmt: dict = None, **values):
     user = user_of(update)
     try:
         userdb.update_settings(user["user_id"], **values)
-        await update.message.reply_text(f"✅ {ok_text}")
+        await update.message.reply_text("✅ " + tr(user, ok_key, **(fmt or {})))
     except ValueError:
-        await update.message.reply_text("Hmm, that value doesn't look right. See /settings for examples.")
+        await update.message.reply_text(tr(user, "bad_value"))
 
 
 async def level_cmd(update, ctx):
     if not ctx.args or ctx.args[0].upper() not in vocab.LEVELS:
-        return await update.message.reply_text("Usage: /level N5 | N4 | N3 | N2 | N1")
-    await _set(update, f"Level set to {ctx.args[0].upper()}", level=ctx.args[0].upper())
+        return await update.message.reply_text(tr(user_of(update), "usage_level"))
+    await _set(update, "level_set", {"level": ctx.args[0].upper()}, level=ctx.args[0].upper())
 
 
 async def perday_cmd(update, ctx):
     if not ctx.args or not ctx.args[0].isdigit():
-        return await update.message.reply_text("Usage: /perday 10")
-    await _set(update, f"{int(ctx.args[0])} new words per day", new_per_day=int(ctx.args[0]))
+        return await update.message.reply_text(tr(user_of(update), "usage_perday"))
+    await _set(update, "perday_set", {"n": int(ctx.args[0])}, new_per_day=int(ctx.args[0]))
 
 
 async def name_cmd(update, ctx):
     if not ctx.args:
-        return await update.message.reply_text("Usage: /name YourName  (or /name off to hide)")
+        return await update.message.reply_text(tr(user_of(update), "usage_name"))
     name = " ".join(ctx.args)
     if name.lower() == "off":
-        return await _set(update, "You're hidden from the leaderboard", public_name=None)
-    await _set(update, f"You're on the leaderboard as {name[:24]}", public_name=name)
+        return await _set(update, "name_off", public_name=None)
+    await _set(update, "name_set", {"name": name[:24]}, public_name=name)
 
 
 async def exam_cmd(update, ctx):
     if not ctx.args:
-        return await update.message.reply_text("Usage: /exam 2026-12-06  (or /exam off)")
+        return await update.message.reply_text(tr(user_of(update), "usage_exam"))
     if ctx.args[0] == "off":
-        return await _set(update, "Exam countdown removed", exam_date=None)
-    await _set(update, f"Exam date set to {ctx.args[0]}", exam_date=ctx.args[0])
+        return await _set(update, "exam_off", exam_date=None)
+    await _set(update, "exam_set", {"date": ctx.args[0]}, exam_date=ctx.args[0])
 
 
 async def add_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
@@ -250,8 +252,7 @@ async def add_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     else:
         bits = raw.split(" ", 2)
         if len(bits) < 2:
-            return await update.message.reply_text(
-                "Usage: /add 猫舌 ねこじた can't handle hot food\n(the reading is optional: /add 猫舌 can't handle hot food)")
+            return await update.message.reply_text(tr(user, "usage_add"))
         if len(bits) == 3 and all("぀" <= ch <= "ヿ" for ch in bits[1]):
             word, reading, meaning = bits
         else:
@@ -261,19 +262,18 @@ async def add_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     except ValueError as e:
         return await update.message.reply_text(str(e))
     await update.message.reply_text(
-        f"✅ Added <b>{E(w['kanji'])}</b>{' 【' + E(w['reading']) + '】' if w['reading'] else ''} = {E(w['english'])}\n"
-        "It's in today's reviews.", parse_mode=ParseMode.HTML)
+        tr(user, "added", word=E(w["kanji"]), reading=(" 【" + E(w["reading"]) + "】") if w["reading"] else "",
+           meaning=E(w["english"])), parse_mode=ParseMode.HTML)
 
 
 async def mywords_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     user = user_of(update)
     words = userdb.my_words(user["user_id"])
     if not words:
-        return await update.message.reply_text("No personal words yet. Add one: /add 猫舌 ねこじた can't handle hot food")
-    lines = [f"• <b>{E(w['kanji'])}</b>{' 【' + E(w['reading']) + '】' if w['reading'] else ''} — {E(w['english'])}"
-             + (f" / {E(w['persian'])}" if w.get('persian') else "")
+        return await update.message.reply_text(tr(user, "no_mywords"))
+    lines = [f"• <b>{E(w['kanji'])}</b>{' 【' + E(w['reading']) + '】' if w['reading'] else ''}: {E(w['english'])}"
              for w in words[-40:]]
-    await update.message.reply_text(f"📒 <b>My words</b> ({len(words)})\n" + "\n".join(lines),
+    await update.message.reply_text(tr(user, "mywords", n=len(words)) + "\n".join(lines),
                                     parse_mode=ParseMode.HTML)
 
 # ── Dictionary lookup (any plain text) ────────────────────────────────────────
@@ -286,11 +286,10 @@ async def lookup(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     mine = [w for w in userdb.my_words(user["user_id"]) if q in (w["kanji"], w["reading"])]
     hits = (mine + hits)[:3]
     if not hits:
-        return await update.message.reply_text(
-            f"🔍 No match for “{q}”.\nAdd it yourself: /add {q} <reading> <meaning>")
+        return await update.message.reply_text(tr(user, "no_match", q=q))
     for w in hits:
-        markup = None if w.get("custom") else InlineKeyboardMarkup([[add_button(w["id"])]])
-        await update.message.reply_text(word_card(w), parse_mode=ParseMode.HTML, reply_markup=markup)
+        markup = None if w.get("custom") else InlineKeyboardMarkup([[add_button(user, w["id"])]])
+        await update.message.reply_text(word_card(w, user), parse_mode=ParseMode.HTML, reply_markup=markup)
 
 
 async def on_button(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
@@ -299,27 +298,33 @@ async def on_button(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     kind, _, arg = q.data.partition(":")
     if kind == "add":
         added = userdb.add_card(user["user_id"], arg)
-        await q.answer("Added to today's reviews ✅" if added else "Already in your reviews")
+        await q.answer(tr(user, "added_toast") if added else tr(user, "already"))
     elif kind == "quiz":
         await q.answer()
         await send_quiz_poll(ctx, update.effective_chat.id, user, left=int(arg or 5))
+    elif kind == "lang" and arg in userdb.LANGS:
+        user = userdb.update_settings(user["user_id"], lang=arg)
+        await q.answer()
+        await ctx.bot.send_message(update.effective_chat.id, tr(user, "lang_set"))
     else:
         await q.answer()
 
 # ── Quiz polls ─────────────────────────────────────────────────────────────────
 async def send_quiz_poll(ctx, chat_id: int, user: dict, left: int):
-    pool = [w for w in vocab.filter_words(user["level"]) if len(w["english"]) <= 100]
+    lg = lang(user)
+    pool = [w for w in vocab.filter_words(user["level"]) if len(meaning_of(w, lg)) <= 100]
     seen = userdb.quiz_history(user["user_id"])
     fresh = [w for w in pool if w["id"] not in seen]          # words not quizzed yet first
     w = random.choice(fresh or pool)
-    details = make_choice_details(w, "meaning", last=userdb.last_choices(user["user_id"], w["id"], "poll"))
+    details = make_choice_details(w, "meaning", last=userdb.last_choices(user["user_id"], w["id"], "poll"), lang=lg)
     userdb.save_last_choices(user["user_id"], w["id"], "poll", details)
     choices = [c["text"][:100] for c in details]
     correct = next(i for i, c in enumerate(details) if c["correct"])
-    question = f"What does {w['kanji']}" + (f"【{w['reading']}】" if w["reading"] else "") + " mean?"
+    question = tr(user, "poll_q", word=w["kanji"] + (f"【{w['reading']}】" if w["reading"] else ""))
+    ex_tr = (w.get("example_fa") or w["example_en"]) if lg == "fa" else w["example_en"]
     msg = await ctx.bot.send_poll(
         chat_id, question, choices, type="quiz", correct_option_ids=[correct], is_anonymous=False,
-        explanation=(w["example_jp"] + "\n" + w["example_en"])[:200] if w["example_jp"] else None,
+        explanation=(w["example_jp"] + "\n" + ex_tr)[:200] if w["example_jp"] else None,
     )
     userdb.save_poll(msg.poll.id, user["user_id"], chat_id, w["id"], correct, left - 1)
 
@@ -328,7 +333,8 @@ async def quiz_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     user = user_of(update)
     n = int(ctx.args[0]) if ctx.args and ctx.args[0].isdigit() else 5
     n = max(1, min(n, 20))
-    await update.message.reply_text(f"🃏 {n} question{'s' if n > 1 else ''} from {user['level']}. Go!")
+    await update.message.reply_text(tr(user, "quiz_go", n=n, questions=plural(user, n, "question", "questions"),
+                                       level=user["level"]))
     await send_quiz_poll(ctx, update.effective_chat.id, user, left=n)
 
 
@@ -341,19 +347,19 @@ async def on_poll_answer(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         return
     ok = ans.option_ids[0] == info["correct"]
     userdb.record_quiz(info["user_id"], info["word_id"], ok, "bot:poll")
+    user = userdb.get_user(info["user_id"])
     if info["left_n"] > 0:
-        user = userdb.get_user(info["user_id"])
         await send_quiz_poll(ctx, info["chat_id"], user, info["left_n"])
     else:
-        await ctx.bot.send_message(info["chat_id"], "🎉 Quiz done! Another round?",
+        await ctx.bot.send_message(info["chat_id"], tr(user, "quiz_done"),
                                    reply_markup=InlineKeyboardMarkup([[
-                                       InlineKeyboardButton("🃏 5 more", callback_data="quiz:5"),
-                                       open_app_button("📈 Stats", "#stats")]]))
+                                       InlineKeyboardButton(tr(user, "five_more"), callback_data="quiz:5"),
+                                       open_app_button(user, tr(user, "stats_btn"), "#stats")]]))
 
 # ── Scheduled messages ─────────────────────────────────────────────────────────
 async def myid_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     """Shows your Telegram id (put it in ADMIN_CHAT_ID to get error alerts)."""
-    await update.message.reply_text(f"Your Telegram id: {update.effective_user.id}")
+    await update.message.reply_text(tr(user_of(update), "your_id", id=update.effective_user.id))
 
 
 async def on_error(update: object, ctx: ContextTypes.DEFAULT_TYPE):
@@ -368,13 +374,16 @@ async def on_error(update: object, ctx: ContextTypes.DEFAULT_TYPE):
     alerts.report("bot", ctx.error, detail=what)
     if isinstance(update, Update) and update.effective_chat:
         try:
-            await ctx.bot.send_message(update.effective_chat.id, "Sorry, something went wrong. Please try again.")
+            user = userdb.get_user(update.effective_user.id) if update.effective_user else None
+            await ctx.bot.send_message(update.effective_chat.id, tr(user, "sorry"))
         except Exception:
             pass
 
 # ── Setup ──────────────────────────────────────────────────────────────────────
 async def post_init(app: Application):
     await app.bot.set_my_commands([BotCommand(c, d[:256]) for c, d in COMMANDS])
+    # Telegram shows these to people whose Telegram app is in Persian
+    await app.bot.set_my_commands([BotCommand(c, d[:256]) for c, d in STR["fa"]["commands"]], language_code="fa")
     # The blue button next to the message box opens the Mini App (no BotFather setup needed)
     if WEBAPP_URL.startswith("https://") and "your-frontend" not in WEBAPP_URL:
         await app.bot.set_chat_menu_button(
@@ -395,7 +404,7 @@ def build_app(polling: bool = True) -> Application:
         "stats": stats_cmd, "leaderboard": leaderboard_cmd, "settings": settings_cmd,
         "level": level_cmd, "perday": perday_cmd,
         "name": name_cmd, "exam": exam_cmd, "add": add_cmd, "mywords": mywords_cmd,
-        "myid": myid_cmd,
+        "myid": myid_cmd, "language": language_cmd,
     }
     for name, fn in handlers.items():
         app.add_handler(CommandHandler(name, fn))

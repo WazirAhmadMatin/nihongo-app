@@ -1,4 +1,6 @@
 """Quiz: every mode and level, timer, wrong-answer review, new words first."""
+import re
+
 import pytest
 
 import main, userdb
@@ -20,7 +22,7 @@ def test_every_mode_works_at_every_level(client, user, mode, level):
     card = r.json()
     assert card["time_limit"] == 5 and len(card["choices"]) == 4 and len(set(card["choices"])) == 4
     if mode == "cloze":
-        assert "＿＿" in card["sentence"] and card["example_en"]
+        assert "＿＿" in card["sentence"] and card["example_tr"]
 
     client.post("/quiz/answer", json={"answer": "definitely wrong", "ms": 1000}, headers=h)
     client.post("/quiz/answer", json={"timed_out": True, "ms": 5000}, headers=h)
@@ -106,11 +108,26 @@ def test_layout_memory_is_per_user(user):
     assert userdb.last_choices(uid + 1, w["id"], "meaning") is None
 
 
-def test_persian_quiz_asks_for_the_persian_meaning(client, user):
+@pytest.mark.parametrize("mode", main.QUIZ_MODES)
+def test_persian_users_get_everything_in_persian(client, user, mode):
     uid, h = user
-    card = client.post("/quiz/start", json={"level": "N5", "mode": "persian", "total": 1}, headers=h).json()
-    assert card["kanji"] and "english" not in card
+    assert client.put("/me/settings", json={"lang": "fa"}, headers=h).json()["user"]["lang"] == "fa"
+    card = client.post("/quiz/start", json={"level": "N4", "mode": mode, "total": 1}, headers=h).json()
     w = main.BY_ID[card["id"]]
-    assert w["persian"] in card["choices"]
-    d = client.post("/quiz/answer", json={"answer": w["persian"]}, headers=h).json()
-    assert d["correct"] and d["word"]["persian"] == w["persian"]
+    assert "english" not in card and "example_en" not in card
+    if mode == "meaning":
+        assert w["persian"] in card["choices"] and w["english"] not in card["choices"]
+    if mode == "reverse":
+        assert card["meaning"] == w["persian"]
+    if mode == "cloze":
+        assert card["example_tr"] == (w["example_fa"] or w["example_en"])
+    wrong = next(c["text"] for c in userdb.load_quiz(uid)["current"]["choices"] if not c["correct"])
+    s = client.post("/quiz/answer", json={"answer": wrong}, headers=h).json()["summary"]
+    why = next(c["why"] for c in s["history"][0]["choices"] if c["text"] == wrong)
+    assert re.search(r"[\u0600-\u06FF]", why), why          # explanation written in Persian
+
+
+def test_language_setting_is_checked(client, user):
+    _, h = user
+    assert client.put("/me/settings", json={"lang": "de"}, headers=h).status_code == 400
+    assert client.get("/me", headers=h).json()["user"]["lang"] == "en"
