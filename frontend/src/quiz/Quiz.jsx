@@ -1,6 +1,6 @@
 // Quiz flow:  QuizSetup → QuizQuestion × N → QuizEnd
 // (component structure based on caike/React-QuizComponent)
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { api } from '../api'
 import QuizSetup, { loadLast } from './QuizSetup'
 import { useT } from '../i18n'
@@ -9,6 +9,7 @@ import QuizEnd from './QuizEnd'
 import { prefetchCats } from './catStock'
 import { useFocus } from '../hooks/useTelegram'
 import Trail from '../Trail'
+import { music } from '../music'
 
 export default function Quiz({ defaultLevel = 'N4', presetMissed = false }) {
   // Start from the last quiz's settings when there are some (the level of the user, if new)
@@ -23,6 +24,9 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false }) {
   const [loading,  setLoading]  = useState(false)
   const { t, serverMsg } = useT()
   useFocus(phase === 'question')
+  // the competitive track while answering, calm again for setup and results
+  useEffect(() => { music.setScene(phase === 'question' ? 'quiz' : 'calm') }, [phase])
+  useEffect(() => () => music.setScene('calm'), [])
 
   // start(): with the current settings; start(s): with these (e.g. "Same as last time").
   // QuizEnd's button passes a click event, which is ignored.

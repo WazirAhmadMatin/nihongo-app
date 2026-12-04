@@ -2,6 +2,7 @@
 import { useT } from '../i18n'
 import { CatFace } from '../quiz/Cat'
 import Icon from '../Icon'
+import SoundToggle from '../SoundToggle'
 
 function greeting(t) {
   const h = new Date().getHours()
@@ -40,6 +41,7 @@ export default function HomeScreen({ me, error, onOpen }) {
           <h1 className="greeting"><span className="jp" dir="ltr">{greeting(t)}{name}</span></h1>
         </div>
         <div className="head-actions">
+          <SoundToggle />
           <button className="icon-btn" onClick={() => setLang(lang === 'fa' ? 'en' : 'fa')}
             aria-label={t('language')} title={t('language')}>{lang === 'fa' ? 'EN' : 'فا'}</button>
           <button className="icon-btn" onClick={() => onOpen('settings')} aria-label={t('titles.settings')}>

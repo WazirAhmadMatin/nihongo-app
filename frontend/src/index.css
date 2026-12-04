@@ -639,3 +639,7 @@ mark { background: color-mix(in srgb, var(--sun) 45%, transparent); color: inher
 }
 .wizard-foot .back-btn { width: 56px; flex: none; }
 @media (prefers-reduced-motion: reduce) { .step { animation: none; } .dots button { transition: none; } }
+.topbar-end { display: flex; justify-content: flex-end; }
+.icon-btn.small { width: 36px; height: 36px; border-radius: 12px; box-shadow: 0 2px 0 var(--edge-soft); }
+.icon-btn.small .icon { width: 19px; height: 19px; }
+.icon-btn[aria-pressed="false"] { color: var(--hint); }
