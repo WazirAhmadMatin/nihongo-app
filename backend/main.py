@@ -304,7 +304,10 @@ def next_card(uid: int, q: dict) -> dict:
         wid = random.choice(q["pool"])
     q["seen"].append(wid)
     w = BY_ID[wid]
-    q["current"] = {"word_id": wid, "choices": make_choice_details(w, q["mode"])}
+    # Never the same layout twice in a row: the right answer moves, earlier wrong options are swapped
+    choices = make_choice_details(w, q["mode"], last=userdb.last_choices(uid, wid, q["mode"]))
+    userdb.save_last_choices(uid, wid, q["mode"], choices)
+    q["current"] = {"word_id": wid, "choices": choices}
     return {"card_number": q["done"] + 1, "quiz_total": q["total"], "time_limit": q["time_limit"],
             **card_payload(w, q["mode"]), "choices": [c["text"] for c in q["current"]["choices"]]}
 
@@ -437,7 +440,7 @@ def get_leaderboard(uid: int = Depends(me)):
 def reset(uid: int = Depends(me)):
     """Delete all of this user's progress (keeps settings and personal words)."""
     with userdb._lock, userdb.conn() as c:
-        for t in ("cards", "reviews", "activity"):
+        for t in ("cards", "reviews", "activity", "last_choices"):
             c.execute(f"DELETE FROM {t} WHERE user_id=?", (uid,))
     userdb.delete_quiz(uid)
     return {"reset": True}

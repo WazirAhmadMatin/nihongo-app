@@ -109,6 +109,13 @@ CREATE TABLE IF NOT EXISTS polls (
     left_n   INTEGER,
     created  {FLOAT}
 );
+CREATE TABLE IF NOT EXISTS last_choices (
+    user_id  {BIGINT},
+    word_id  TEXT,
+    mode     TEXT,
+    data     TEXT,
+    PRIMARY KEY (user_id, word_id, mode)
+);
 """
 TYPES = ({"BIGINT": "BIGINT", "FLOAT": "DOUBLE PRECISION", "SERIAL": "BIGSERIAL PRIMARY KEY"} if IS_PG else
          {"BIGINT": "INTEGER", "FLOAT": "REAL", "SERIAL": "INTEGER PRIMARY KEY AUTOINCREMENT"})
@@ -544,6 +551,23 @@ def known_word_ids(user_id: int) -> set:
 
 
 # ── Quiz in progress (kept in the DB: a serverless instance can restart mid-quiz) ─
+def last_choices(user_id: int, word_id: str, mode: str) -> Optional[dict]:
+    """How this word's options were shown to this user last time: {"pos": 2, "wrong": [...]}."""
+    with conn() as c:
+        row = c.execute("SELECT data FROM last_choices WHERE user_id=? AND word_id=? AND mode=?",
+                        (user_id, word_id, mode)).fetchone()
+    return json.loads(row[0]) if row else None
+
+
+def save_last_choices(user_id: int, word_id: str, mode: str, choices: list[dict]):
+    data = {"pos": next(i for i, ch in enumerate(choices) if ch["correct"]),
+            "wrong": [ch["text"] for ch in choices if not ch["correct"]]}
+    with _lock, conn() as c:
+        c.execute("""INSERT INTO last_choices(user_id, word_id, mode, data) VALUES (?,?,?,?)
+                     ON CONFLICT(user_id, word_id, mode) DO UPDATE SET data=excluded.data""",
+                  (user_id, word_id, mode, json.dumps(data, ensure_ascii=False)))
+
+
 def save_quiz(user_id: int, data: dict):
     blob = json.dumps(data, ensure_ascii=False)
     with _lock, conn() as c:

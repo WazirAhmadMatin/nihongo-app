@@ -130,17 +130,37 @@ def _similar_pools(word: dict, mode: str, same_lv: list[dict]) -> list[tuple[lis
     return [([w for w in shares_kanji if w["reading"]], 1), (close, 3)]
 
 
-def make_choice_details(word: dict, mode: str, n: int = 4) -> list[dict]:
-    """Options as dicts: {text, correct, why, word_id}. `why` explains each wrong option."""
+def make_choice_details(word: dict, mode: str, n: int = 4, last: dict | None = None) -> list[dict]:
+    """Options as dicts: {text, correct, why, word_id}. `why` explains each wrong option.
+
+    `last` is how this word was shown to the same user before ({"pos", "wrong"}): the right
+    answer then goes to a different place, and the earlier wrong options are swapped for
+    new ones as long as there are enough others."""
+    last = last or {}
+    key = lambda t: norm(re.sub(r"\([^)]*\)", "", t))      # "(my) wife" and "wife" count as the same
+    seen_before = {key(t) for t in last.get("wrong", [])}
+    picks = _pick_wrong(word, mode, n, avoid=seen_before)
+    if len(picks) < n - 1:                                 # small pool: reuse some earlier options
+        picks = _pick_wrong(word, mode, n, avoid=set(), start=picks)
+    random.shuffle(picks)
+    spots = [i for i in range(n) if i != last.get("pos")] or list(range(n))
+    choices = list(picks)
+    choices.insert(random.choice(spots), {"text": answer_of(word, mode), "correct": True, "why": None,
+                                          "word_id": word["id"]})
+    return choices
+
+
+def _pick_wrong(word: dict, mode: str, n: int, avoid: set, start: list | None = None) -> list[dict]:
     correct = answer_of(word, mode)
     level = word["level"] if word["level"] in LEVELS else "N4"
     same_lv = mode_pool([w for w in filter_words(level) if w["id"] != word["id"]], mode)
-    used = {norm(re.sub(r"\([^)]*\)", "", correct))}
-    picks: list[dict] = []
+    key = lambda t: norm(re.sub(r"\([^)]*\)", "", t))
+    picks: list[dict] = list(start or [])
+    used = {key(correct)} | {key(p["text"]) for p in picks}
 
     def add(text, why, wid=None):
-        k = norm(re.sub(r"\([^)]*\)", "", text))          # "(my) wife" and "wife" count as the same
-        if k and k not in used and len(picks) < n - 1:
+        k = key(text)
+        if k and k not in used and k not in avoid and len(picks) < n - 1:
             used.add(k)
             picks.append({"text": text, "correct": False, "why": why, "word_id": wid})
 
@@ -164,9 +184,7 @@ def make_choice_details(word: dict, mode: str, n: int = 4) -> list[dict]:
     if mode == "reading":
         for text, why in reading_traps(correct):
             add(text, why)
-    choices = picks + [{"text": correct, "correct": True, "why": None, "word_id": word["id"]}]
-    random.shuffle(choices)
-    return choices
+    return picks
 
 
 def make_choices(word: dict, mode: str, n: int = 4) -> list[str]:

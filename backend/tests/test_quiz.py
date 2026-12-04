@@ -73,3 +73,34 @@ def test_stop_and_missed_only(client, user):
 def test_bad_mode(client, user):
     _, h = user
     assert client.post("/quiz/start", json={"mode": "nope"}, headers=h).status_code == 400
+
+
+@pytest.mark.parametrize("mode", main.QUIZ_MODES)
+def test_same_word_never_shows_the_same_layout_twice(user, mode):
+    """Going back to a word: the right answer moves and the wrong options change."""
+    uid, _ = user
+    wid = next(w["id"] for w in main.mode_pool(main.filter_words("N4"), mode))
+    q = {"mode": mode, "order": [wid] * 30, "pool": [wid], "done": 0, "total": 30,
+         "time_limit": 0, "seen": []}
+    prev, fresh = None, []
+    for i in range(30):
+        q["done"] = i
+        card = main.next_card(uid, q)
+        pos = next(k for k, c in enumerate(q["current"]["choices"]) if c["correct"])
+        wrong = {c["text"] for c in q["current"]["choices"] if not c["correct"]}
+        assert len(card["choices"]) == 4 and len(set(card["choices"])) == 4
+        if prev:
+            assert pos != prev[0], "right answer stayed in the same place"
+            fresh.append(len(wrong - prev[1]))
+        prev = (pos, wrong)
+    assert sum(fresh) / len(fresh) >= 2, f"wrong options barely changed: {fresh}"
+
+
+def test_layout_memory_is_per_user(user):
+    uid, _ = user
+    w = main.BY_ID["N4-0100"]
+    first = main.make_choice_details(w, "meaning")
+    userdb.save_last_choices(uid, w["id"], "meaning", first)
+    assert userdb.last_choices(uid, w["id"], "meaning")["pos"] == next(
+        i for i, c in enumerate(first) if c["correct"])
+    assert userdb.last_choices(uid + 1, w["id"], "meaning") is None

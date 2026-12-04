@@ -24,7 +24,7 @@ from telegram.ext import (Application, ApplicationBuilder, CallbackQueryHandler,
 
 load_dotenv()
 import userdb, vocab                                     # noqa: E402  (after load_dotenv)
-from quizlib import make_choices                         # noqa: E402
+from quizlib import make_choice_details                  # noqa: E402
 
 logging.basicConfig(format="%(asctime)s [%(levelname)s] %(message)s", level=logging.INFO)
 logging.getLogger("httpx").setLevel(logging.WARNING)
@@ -309,8 +309,10 @@ async def send_quiz_poll(ctx, chat_id: int, user: dict, left: int):
     seen = userdb.quiz_history(user["user_id"])
     fresh = [w for w in pool if w["id"] not in seen]          # words not quizzed yet first
     w = random.choice(fresh or pool)
-    choices = [c[:100] for c in make_choices(w, "meaning")]
-    correct = choices.index(w["english"][:100])
+    details = make_choice_details(w, "meaning", last=userdb.last_choices(user["user_id"], w["id"], "poll"))
+    userdb.save_last_choices(user["user_id"], w["id"], "poll", details)
+    choices = [c["text"][:100] for c in details]
+    correct = next(i for i, c in enumerate(details) if c["correct"])
     question = f"What does {w['kanji']}" + (f"【{w['reading']}】" if w["reading"] else "") + " mean?"
     msg = await ctx.bot.send_poll(
         chat_id, question, choices, type="quiz", correct_option_ids=[correct], is_anonymous=False,
