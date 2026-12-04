@@ -104,3 +104,13 @@ def test_layout_memory_is_per_user(user):
     assert userdb.last_choices(uid, w["id"], "meaning")["pos"] == next(
         i for i, c in enumerate(first) if c["correct"])
     assert userdb.last_choices(uid + 1, w["id"], "meaning") is None
+
+
+def test_persian_quiz_asks_for_the_persian_meaning(client, user):
+    uid, h = user
+    card = client.post("/quiz/start", json={"level": "N5", "mode": "persian", "total": 1}, headers=h).json()
+    assert card["kanji"] and "english" not in card
+    w = main.BY_ID[card["id"]]
+    assert w["persian"] in card["choices"]
+    d = client.post("/quiz/answer", json={"answer": w["persian"]}, headers=h).json()
+    assert d["correct"] and d["word"]["persian"] == w["persian"]

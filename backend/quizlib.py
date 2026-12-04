@@ -4,7 +4,7 @@ Question building shared by the API quiz and the bot's quiz polls.
 make_choice_details() returns the options *with an explanation for every wrong one*,
 so the results screen can say why an answer was wrong. Wrong options are chosen
 to be close to the right one:
-  • meaning / reverse / cloze: same topic and part of speech, or words that share a kanji
+  • meaning / persian / reverse / cloze: same topic and part of speech, or words that share a kanji
   • reading: JLPT-style traps (long vowel, small っ, voiced/unvoiced kana, small ゃゅょ)
     mixed with real readings of similar words
 """
@@ -24,11 +24,13 @@ def mode_pool(words: list[dict], mode: str) -> list[dict]:
     if mode == "cloze":
         return [w for w in words if w["example_jp"] and w["example_target"]
                 and w["example_target"] in w["example_jp"]]
+    if mode == "persian":
+        return [w for w in words if w.get("persian")]
     return [w for w in words if w["english"]]
 
 
 def answer_of(w: dict, mode: str) -> str:
-    return {"meaning": w["english"], "reverse": w["kanji"],
+    return {"meaning": w["english"], "persian": w.get("persian", ""), "reverse": w["kanji"],
             "reading": w["reading"], "cloze": w["example_target"]}[mode]
 
 
@@ -44,6 +46,8 @@ def _why(w: dict, mode: str) -> str:
     """Why a real word is the wrong answer."""
     if mode == "meaning":
         return f"“{w['english']}” is {_label(w)}."
+    if mode == "persian":
+        return f"«\u2068{w['persian']}\u2069» is {_label(w)} ({w['english']})."   # isolated: RTL inside LTR
     if mode == "reverse":
         return f"{_label(w)} means “{w['english']}”."
     if mode == "reading":
@@ -116,7 +120,7 @@ def _similar_pools(word: dict, mode: str, same_lv: list[dict]) -> list[tuple[lis
     shares_kanji = ([w for w in mode_pool(WORDS, mode) if w["id"] != word["id"]
                      and _kanji(w["kanji"]) & kj and set(w["pos_list"]) & pos] if kj else [])
     traps = _traps(word, mode)
-    if mode == "meaning":           # related meanings: "export" vs "import"
+    if mode in ("meaning", "persian"):  # related meanings: "export" vs "import"
         return [(traps, 3), (same_topic_pos, 3), (shares_kanji, 3), (same_pos, 3)]
     if mode == "reverse":           # a look-alike word plus words with related meanings
         return [(shares_kanji, 1), (traps, 3), (same_topic_pos, 3), (same_pos, 3)]

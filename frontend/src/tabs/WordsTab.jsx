@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { api } from '../api'
-import { LEVELS, LEVEL_LABEL, Example, LevelTag, Seg } from '../levels'
+import { LEVELS, LEVEL_LABEL, Example, LevelTag, Seg, Fa } from '../levels'
 
 const PAGE_SIZE = 50
 const FILTERS = [...LEVELS, 'MY']
@@ -18,9 +18,9 @@ function WordRow({ w, open, onToggle }) {
           <span className="jp" style={{ fontSize: 19, fontWeight: 600 }}>{w.kanji}</span>
           {w.reading && <span className="jp muted" style={{ fontSize: 14, marginLeft: 8 }}>{w.reading}</span>}
         </div>
-        <div className="muted" style={{ fontSize: 14, textAlign: 'right', maxWidth: '45%',
-          overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: open ? 'normal' : 'nowrap' }}>
-          {w.english}
+        <div className="muted" style={{ fontSize: 14, textAlign: 'right', maxWidth: '45%', minWidth: 0 }}>
+          <div className="clip" style={{ whiteSpace: open ? 'normal' : 'nowrap' }}>{w.english}</div>
+          {w.persian && <div className="clip fa" dir="rtl" lang="fa" style={{ whiteSpace: open ? 'normal' : 'nowrap' }}>{w.persian}</div>}
         </div>
       </div>
       {open && (

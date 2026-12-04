@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { api } from '../api'
-import { plural } from '../levels'
+import { plural, Fa } from '../levels'
 
 const WEEKS = 18
 
@@ -94,6 +94,7 @@ export default function StatsTab({ onQuizMissed }) {
                 <span className="jp" style={{ fontSize: 20, fontWeight: 600, minWidth: 64 }}>{w.kanji}</span>
                 <div className="row-main">
                   <div className="row-sub" style={{ marginTop: 0 }}>{w.reading ? `${w.reading}: ` : ''}{w.english}</div>
+                  <Fa text={w.persian} className="row-sub" />
                 </div>
                 <span className="row-value">{w.count}×</span>
               </div>

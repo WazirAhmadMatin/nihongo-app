@@ -283,7 +283,7 @@ def now_hhmm(user: dict) -> str:
 def _custom_word(row) -> dict:
     return {
         "id": f"U{row['id']}", "level": "MY", "kanji": row["word"],
-        "reading": row["reading"] or "", "romaji": "", "english": row["meaning"],
+        "reading": row["reading"] or "", "romaji": "", "english": row["meaning"], "persian": "",
         "hint": "", "pos": "", "pos_list": [], "topic_no": None, "topic_ja": "",
         "topic_en": "My words", "example_jp": "", "example_en": "", "example_target": "",
         "also_in": [], "has_kanji": bool(vocab._KANJI_RE.search(row["word"])),
@@ -497,7 +497,7 @@ def stats(user_id: int) -> dict:
         "exam_date": exam,
         "exam_days_left": (date.fromisoformat(exam) - t).days if exam else None,
         "most_missed": [
-            {**{k: w[k] for k in ("id", "kanji", "reading", "english", "level")}, "count": m["n"]}
+            {**{k: w.get(k, "") for k in ("id", "kanji", "reading", "english", "persian", "level")}, "count": m["n"]}
             for m in missed if (w := get_word(user_id, m["word_id"]))
         ],
         "today": t.isoformat(),

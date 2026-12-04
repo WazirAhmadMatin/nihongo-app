@@ -44,6 +44,12 @@ export function Row({ title, sub, value, onClick, children, chevron = !!onClick 
 }
 
 // Big card word: shrink long words so they stay on one or two lines
+// Persian meaning: right-to-left, kept apart from the English around it
+export function Fa({ text, className = '', style }) {
+  if (!text) return null
+  return <span className={`fa ${className}`} dir="rtl" lang="fa" style={style}>{text}</span>
+}
+
 export function wordSize(text = '') {
   const n = [...text].length
   return n <= 3 ? 64 : n <= 4 ? 56 : n <= 5 ? 48 : n <= 6 ? 42 : n <= 8 ? 34 : 28

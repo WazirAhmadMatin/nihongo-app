@@ -1,10 +1,11 @@
 import { useState, useEffect, useRef } from 'react'
-import { Example, LevelTag, wordSize } from '../levels'
+import { Example, LevelTag, wordSize, Fa } from '../levels'
 import QuizQuestionButton from './QuizQuestionButton'
 
 const JP_CHOICES = new Set(['reverse', 'reading', 'cloze'])
 const ASK = {
   meaning: 'What does it mean?',
+  persian: 'What does it mean in Persian?',
   reverse: 'Which word is it?',
   reading: 'How is it read?',
   cloze:   'Which word fills the blank?',
@@ -19,14 +20,15 @@ function Prompt({ q, w }) {
           <div className="tango-meaning" style={{ fontSize: 22, marginTop: 22 }}>{q.english}</div>
           {q.hint && <div className="tango-hint">{q.hint}</div>}
           {w && <><div className="tango-word" style={{ fontSize: Math.min(40, wordSize(w.kanji)) }}>{w.kanji}</div>
-            {w.reading && <div className="tango-reading">{w.reading}</div>}</>}
+            {w.reading && <div className="tango-reading">{w.reading}</div>}
+            <Fa text={w.persian} className="tango-fa" /></>}
         </>
       )
     case 'reading':
       return (
         <>
           <div className="tango-word" style={{ fontSize: wordSize(q.kanji) }}>{q.kanji}</div>
-          {w && <div className="tango-meaning">{w.english}</div>}
+          {w && <><div className="tango-meaning">{w.english}</div><Fa text={w.persian} className="tango-fa" /></>}
         </>
       )
     case 'cloze':
@@ -37,14 +39,15 @@ function Prompt({ q, w }) {
           </p>
           <p className="example-en" style={{ textAlign: 'center' }}>{q.example_en}</p>
           {w && <div className="tango-hint" style={{ marginTop: 8 }}>{w.kanji}{w.reading ? `（${w.reading}）` : ''}: {w.english}</div>}
+          {w && <Fa text={w.persian} className="tango-fa" style={{ fontSize: 15 }} />}
         </>
       )
-    default: // meaning
+    default: // meaning, persian
       return (
         <>
           <div className="tango-word" style={{ fontSize: wordSize(q.kanji) }}>{q.kanji}</div>
           {q.reading && <div className="tango-reading">{q.reading}</div>}
-          {w && <div className="tango-meaning">{w.english}</div>}
+          {w && <><div className="tango-meaning">{w.english}</div><Fa text={w.persian} className="tango-fa" /></>}
           {q.example_jp && (
             <>
               <hr className="tango-rule" />
@@ -147,16 +150,17 @@ export default function QuizQuestion({ question, onAnswer, onNext, retry }) {
     return 'idle'
   }
 
+  const ans = t => question.mode === 'persian' ? <Fa text={t} /> : t
   let feedback = null
   const lastWrong = !solved && tried.length ? tried[tried.length - 1] : (solved && !result.correct && picked !== result.answer ? picked : null)
   if (!solved && tried.length) feedback = <><b className="no">Not that one.</b> {whyOf(lastWrong)} Try again.</>
   else if (solved) {
     const w = result.word
     const detail = [w.reading, w.romaji].filter(Boolean).join(', ')
-    if (result.timed_out) feedback = <><b className="no">Time's up.</b> The answer is {result.answer}: {w.kanji}{detail ? ` (${detail})` : ''}.</>
+    if (result.timed_out) feedback = <><b className="no">Time's up.</b> The answer is {ans(result.answer)}: {w.kanji}{detail ? ` (${detail})` : ''}.</>
     else if (result.correct) feedback = <><b className="ok">Right.</b> {w.kanji}{detail ? ` (${detail})` : ''}</>
     else if (tried.length && picked === result.answer) feedback = <><b className="no">Got it on try {tried.length + 1}.</b> It still counts as a miss.</>
-    else feedback = <><b className="no">The answer is {result.answer}.</b> {whyOf(lastWrong)}</>
+    else feedback = <><b className="no">The answer is {ans(result.answer)}.</b> {whyOf(lastWrong)}</>
   }
 
   return (
@@ -170,7 +174,7 @@ export default function QuizQuestion({ question, onAnswer, onNext, retry }) {
       <h2 className="group-title" style={{ marginTop: limit ? 4 : 0 }}>{ASK[question.mode]}</h2>
       <div className="group">
         {question.choices.map(c => (
-          <QuizQuestionButton key={c} text={c} state={stateOf(c)} jp={JP_CHOICES.has(question.mode)}
+          <QuizQuestionButton key={c} text={c} state={stateOf(c)} jp={JP_CHOICES.has(question.mode)} fa={question.mode === 'persian'}
             onClick={handleClick} disabled={solved || busy || tried.includes(c)} />
         ))}
       </div>

@@ -59,7 +59,7 @@ async def on_unexpected_error(request: Request, exc: Exception):
 
 STATIC = {"Cache-Control": "public, max-age=3600, s-maxage=86400"}   # same for everyone, changes only on deploy
 
-QUIZ_MODES = ("meaning", "reverse", "reading", "cloze")
+QUIZ_MODES = ("meaning", "persian", "reverse", "reading", "cloze")
 
 
 def me(tg_user: dict = Depends(current_user)) -> int:
@@ -140,7 +140,7 @@ def get_words(level: Optional[str] = None, topic: Optional[int] = None,
         words = userdb.my_words(uid)
         if search:
             q = search.lower()
-            words = [w for w in words if q in w["kanji"] or q in w["reading"] or q in w["english"].lower()]
+            words = [w for w in words if q in w["kanji"] or q in w["reading"] or q in w["english"].lower() or q in w.get("persian", "")]
     elif search:
         words = vocab.search(search, level)
         if topic is not None:
@@ -254,7 +254,7 @@ def remove_my_word(word_id: str, uid: int = Depends(me)):
 def card_payload(w: dict, mode: str) -> dict:
     """Only what the question needs; the rest arrives with the answer."""
     base = {"id": w["id"], "level": w["level"], "pos": w["pos"], "topic_en": w["topic_en"], "mode": mode}
-    if mode == "meaning":
+    if mode in ("meaning", "persian"):
         base.update(kanji=w["kanji"], reading=w["reading"], romaji=w["romaji"],
                     example_jp=w["example_jp"], example_target=w["example_target"])
     elif mode == "reverse":
@@ -268,7 +268,7 @@ def card_payload(w: dict, mode: str) -> dict:
 
 
 def _brief(w: dict) -> dict:
-    return {k: w[k] for k in ("id", "kanji", "reading", "romaji", "english", "hint", "level",
+    return {k: w[k] for k in ("id", "kanji", "reading", "romaji", "english", "persian", "hint", "level",
                               "example_jp", "example_en", "example_target")}
 
 

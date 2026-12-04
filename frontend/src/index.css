@@ -29,6 +29,7 @@
   --line: color-mix(in srgb, var(--hint) 28%, transparent);
 
   --jp: 'Klee One', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+  --fa: 'Vazirmatn', 'Noto Naskh Arabic', 'Segoe UI', Tahoma, 'Geeza Pro', sans-serif;
   --ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Noto Sans JP', Roboto, sans-serif;
 
   /* level inks: only used for the small level tag */
@@ -56,6 +57,11 @@ button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: none; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .jp { font-family: var(--jp); }
+.fa { font-family: var(--fa); unicode-bidi: isolate; }
+.clip { overflow: hidden; text-overflow: ellipsis; }
+.tango-fa { display: block; text-align: center; font-size: 18px; margin-top: 4px; }
+.choice.fa-choice { font-family: var(--fa); font-size: 17px; }
+.choice.fa-choice .row-main { direction: rtl; text-align: right; }
 
 /* ── Frame ─────────────────────────────────────────────────── */
 .app { max-width: 560px; margin: 0 auto; min-height: 100vh; }

@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import { api } from '../api'
-import { Example, LevelTag, plural, wordSize } from '../levels'
+import { Example, LevelTag, plural, wordSize, Fa } from '../levels'
 
 // Again / Hard / Good / Easy. `nextDays` mirrors the server's schedule so each
 // button can say roughly when the word comes back.
@@ -128,6 +128,7 @@ export default function ReviewTab({ onDone }) {
           <>
             {w.reading && <div className="tango-reading">{w.reading}</div>}
             <div className="tango-meaning">{w.english}</div>
+            <Fa text={w.persian} className="tango-fa" />
             {w.hint && <div className="tango-hint">{w.hint}</div>}
             {w.example_jp && (
               <>

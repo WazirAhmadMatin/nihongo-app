@@ -1,6 +1,6 @@
 // Results: score, a time-per-question chart, and a review of every answer with explanations.
 import { useState, useRef } from 'react'
-import { Example, Seg } from '../levels'
+import { Example, Seg, Fa } from '../levels'
 
 const secs = ms => (ms / 1000).toFixed(ms < 10000 ? 1 : 0)
 
@@ -99,12 +99,17 @@ function ReviewItem({ h, refEl }) {
           {status}{!h.timed_out && h.ms ? `, ${secs(h.ms)} s` : ''}
         </span>
       </div>
+      <p className="row-sub" style={{ margin: '2px 0 8px' }}>
+        {h.word.reading ? `${h.word.reading}: ` : ''}{h.word.english}
+        {h.word.persian && <><br /><Fa text={h.word.persian} /></>}
+      </p>
       <div className="review-opts">
         {h.choices.map(c => {
           const picked = !c.correct && c.text === h.picked
           return (
             <div key={c.text} className={`review-opt ${c.correct ? 'is-right' : ''} ${picked ? 'is-picked' : ''}`}>
-              <span className={h.card.mode === 'meaning' ? '' : 'jp'}>{c.text}</span>
+              {h.card.mode === 'persian' ? <Fa text={c.text} />
+                : <span className={h.card.mode === 'meaning' ? '' : 'jp'}>{c.text}</span>}
               {c.correct && <span className="tag">correct answer{h.picked === c.text ? ', your answer' : ''}</span>}
               {picked && <span className="tag">your answer</span>}
               {!c.correct && c.why && <div className="why">{c.why}</div>}

@@ -73,6 +73,8 @@ def word_card(w: dict, title: str = "") -> str:
     if w.get("hint"):
         meaning += f"  <i>({E(w['hint'])})</i>"
     lines.append(f"→ {meaning}")
+    if w.get("persian"):
+        lines.append(f"→ {E(w['persian'])}")
     meta = " · ".join(x for x in (w["level"], w.get("pos"), w.get("topic_en")) if x)
     if meta:
         lines.append(f"<code>{E(meta)}</code>")
@@ -269,6 +271,7 @@ async def mywords_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     if not words:
         return await update.message.reply_text("No personal words yet. Add one: /add 猫舌 ねこじた can't handle hot food")
     lines = [f"• <b>{E(w['kanji'])}</b>{' 【' + E(w['reading']) + '】' if w['reading'] else ''} — {E(w['english'])}"
+             + (f" / {E(w['persian'])}" if w.get('persian') else "")
              for w in words[-40:]]
     await update.message.reply_text(f"📒 <b>My words</b> ({len(words)})\n" + "\n".join(lines),
                                     parse_mode=ParseMode.HTML)
