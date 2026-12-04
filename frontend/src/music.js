@@ -1,6 +1,8 @@
+import { QUIZ_TRACKS, stressTier } from './quizTracks'
+
 // Background music, composed in code with the Web Audio API (no files to download).
 //   'calm'  home and the other screens: slow lo-fi chords, soft beat, pentatonic melody
-//   'quiz'  while answering: fast, driving chiptune in A minor
+//   'quiz'  while answering: one of 24 tracks in 4 stress tiers, chosen from the quiz's difficulty
 // Plus two short jingles for the results: win() and lose().
 //
 // Browsers only allow sound after the user has tapped something, so the music starts
@@ -76,31 +78,20 @@ const CALM = {
   },
 }
 
-const QUIZ = {
-  bpm: 142,
-  // Am → F → G → E, one bar each
-  roots: [45, 41, 43, 40],
-  arps: [[69, 72, 76, 72], [65, 69, 72, 69], [67, 71, 74, 71], [64, 68, 71, 68]],
-  lead: [81, null, 79, 81, null, 84, 83, null, 81, null, 79, null, 76, null, 79, 81,
-         77, null, 76, 77, null, 81, 79, null, 77, null, 76, null, 72, null, 74, 76,
-         79, null, 77, 79, null, 83, 81, null, 79, null, 77, null, 74, null, 76, 79,
-         80, null, 80, 81, null, 83, 80, null, 76, null, null, null, 80, 83, 86, 88],
-  step(bus, t, i, s) {
-    const bar = Math.floor(i / 16) % 4, inBar = i % 16, phrase = Math.floor(i / 64) % 2
-    const root = QUIZ.roots[bar]
-    // driving octave bass on every 8th
-    if (inBar % 2 === 0) tone(bus, t, root + (inBar % 4 ? 12 : 0), s * 1.6, { type: 'square', peak: .07, a: .005, d: .08, sus: .4, r: .05, cutoff: 900 })
-    // fast arpeggio
-    tone(bus, t, QUIZ.arps[bar][i % 4] + (inBar >= 8 ? 12 : 0), s * .8, { type: 'square', peak: .025, a: .003, d: .05, sus: .2, r: .04, cutoff: 3500 })
-    // four-on-the-floor + snare on 2 and 4 + 16th hats
-    if (inBar % 4 === 0) kick(bus, t, .45)
-    if (inBar === 4 || inBar === 12) noise(bus, t, .14, { peak: .14, bp: 2200 })
-    noise(bus, t, .03, { peak: inBar % 2 ? .012 : .025 })
-    // lead melody on the second phrase, so it builds
-    const note = QUIZ.lead[i % 64]
-    if (phrase === 1 && note) tone(bus, t, note, s * 1.4, { type: 'sawtooth', peak: .03, a: .005, d: .1, sus: .5, r: .08, cutoff: 2600 })
-    if (inBar === 0 && bar === 0) noise(bus, t, .6, { peak: .05, hp: 5000 })            // crash at the top
-  },
+// The quiz track is one of 24 (quizTracks.js), picked by how hard the quiz is.
+const KIT = { tone, noise, kick }
+let quizSong = QUIZ_TRACKS[0], urgent = false
+const QUIZ = { get bpm() { return quizSong.bpm }, step: (bus, t, i, s) => quizSong.step(bus, t, i, s, KIT, urgent) }
+
+function pickQuizTrack(tier) {
+  let last = null
+  try { last = localStorage.getItem('lastQuizTrack') } catch { /* storage off */ }
+  const pool = QUIZ_TRACKS.filter(q => q.tier === tier)
+  const choices = pool.length > 1 ? pool.filter(q => q.name !== last) : pool
+  quizSong = choices[Math.floor(Math.random() * choices.length)]
+  try { localStorage.setItem('lastQuizTrack', quizSong.name) } catch { /* storage off */ }
+  pos.quiz.i = 0
+  listeners.forEach(f => f(enabled))
 }
 
 const SONGS = { calm: CALM, quiz: QUIZ }
@@ -161,7 +152,15 @@ if (typeof window !== 'undefined') {
 }
 
 export const music = {
-  setScene(name) { scene = name; apply() },
+  // setScene('quiz', settings) picks a quiz track for those settings (time limit, level, type)
+  setScene(name, quizSettings) {
+    if (name === 'quiz' && scene !== 'quiz') pickQuizTrack(stressTier(quizSettings))
+    if (name !== 'quiz') urgent = false
+    scene = name; apply()
+  },
+  // the question's timer is nearly out: a fast tick over the quiz track
+  setUrgent(on) { urgent = !!on },
+  nowPlaying: () => (scene === 'quiz' ? quizSong.name : null),
   isOn: () => enabled,
   toggle() {
     enabled = !enabled
@@ -197,8 +196,10 @@ export async function renderPreview(name, seconds = 20) {
     if (name === 'win' || name === 'lose') {
       const was = enabled; enabled = true; music[name](); enabled = was
     } else {
-      const song = SONGS[name], bus = ctx.createGain(), s = 60 / song.bpm / 4
-      bus.gain.value = VOLUME[name]; bus.connect(master)
+      const q = name.startsWith('quiz:') ? QUIZ_TRACKS[Number(name.slice(5))] : null
+      const song = q ? { bpm: q.bpm, step: (b, t, i, st) => q.step(b, t, i, st, KIT, false) } : SONGS[name]
+      const bus = ctx.createGain(), s = 60 / song.bpm / 4
+      bus.gain.value = VOLUME[q ? 'quiz' : name]; bus.connect(master)
       for (let i = 0, t = .05; t < seconds - .5; i++, t += s) song.step(bus, t, i, s)
     }
     return await ctx.startRendering()

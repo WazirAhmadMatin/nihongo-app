@@ -25,7 +25,12 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false }) {
   const { t, serverMsg } = useT()
   useFocus(phase === 'question')
   // the competitive track while answering, calm again for setup and results
-  useEffect(() => { music.setScene(phase === 'question' ? 'quiz' : 'calm') }, [phase])
+  // harder settings (short timer, high level, reading/fill-in) get a more stressful track
+  const [nowPlaying, setNowPlaying] = useState(null)
+  useEffect(() => {
+    music.setScene(phase === 'question' ? 'quiz' : 'calm', settings)
+    setNowPlaying(music.isOn() ? music.nowPlaying() : null)
+  }, [phase])
   useEffect(() => () => music.setScene('calm'), [])
 
   // start(): with the current settings; start(s): with these (e.g. "Same as last time").
@@ -73,6 +78,7 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false }) {
       <Trail pct={(progress.done / progress.total) * 100} mood={progress.done && progress.correct / progress.done < .5 ? 'unsure' : 'hello'} />
       <div className="counter">
         <span>{t(`modes.${question.mode}`)?.[0]}</span>
+        {nowPlaying && <span className="now-playing" dir="ltr">♪ {nowPlaying}</span>}
         <span>{t('of', question.card_number, progress.total)}</span>
       </div>
 
