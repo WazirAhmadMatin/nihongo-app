@@ -1,5 +1,9 @@
 // Random cat GIF for the quiz results screen.
 //
+// First choice: a GIPHY cat from the server's stock (see backend/gifs.py), fetched
+// and preloaded while the quiz runs (catStock.js), so it appears at once.
+// If there is none, the app's own GIFs below are used.
+//
 // GIFs live in src/assets/cats/win/ and src/assets/cats/lose/. Vite finds every
 // .gif/.webp there at build time, so adding a cat means dropping a file in the
 // folder: no list to edit. The file name gives the alt text: "dance-01.gif"
@@ -8,7 +12,8 @@
 // One cat is picked when a result is shown (not on every render), never the same
 // one twice in a row within a category when there is a choice. If a category has
 // no GIFs, or a GIF fails to load, the drawn cat (Cat.jsx) is shown instead.
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { prefetchCats, takeCat } from './catStock'
 import Cat from './Cat'
 import { useT } from '../i18n'
 
@@ -57,32 +62,52 @@ export function pickCat(kind, skip = [], avoid = remembered(kind), rand = Math.r
   return cat
 }
 
-// mood: 'proud' | 'unsure' | 'cry'  (the drawn cat's face, used as the fallback)
+// mood: 'proud' | 'unsure' | 'cry'  (the drawn cat's face, used as the last fallback)
+// Order: a GIPHY cat preloaded during the quiz → the app's own GIFs → the drawn cat.
 export default function ResultCat({ win, mood, caption }) {
   const { lang } = useT()
   const kind = win ? 'win' : 'lose'
-  // Chosen once, when this result is shown. A new result mounts a new ResultCat.
-  const [before] = useState(() => remembered(kind))   // the cat from the previous result
-  const [cat, setCat] = useState(() => pickCat(kind, [], before))
-  const [failed, setFailed] = useState([])
+  const [cat, setCat] = useState(null)        // { url, alt, giphy } once chosen; null while choosing
+  const [drawn, setDrawn] = useState(false)
   const [loaded, setLoaded] = useState(false)
+  const failed = useRef([])
+  const before = useRef(remembered(kind))     // the local cat from the previous result
+  const chosen = useRef(false)
 
-  if (!cat) return <Cat mood={mood} caption={caption} />
+  function showLocal(skip = []) {
+    const c = pickCat(kind, skip, before.current)
+    if (c) setCat({ url: c.url, alt: altFor(c.name, kind, lang), local: c })
+    else setDrawn(true)
+  }
+
+  // Chosen once, when this result is shown. A new result mounts a new ResultCat.
+  useEffect(() => {
+    if (chosen.current) return
+    chosen.current = true
+    takeCat(kind).then(item => {
+      if (item) setCat({ url: item.webp, gif: item.gif, alt: item.title || altFor('', kind, lang), giphy: true })
+      else showLocal()
+      prefetchCats()                          // get the next result's cats ready
+    })
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   function broken() {
-    const skip = [...failed, cat.url]
-    setFailed(skip)
     setLoaded(false)
-    setCat(pickCat(kind, skip, before))
+    if (cat.giphy && cat.gif && cat.url !== cat.gif) return setCat({ ...cat, url: cat.gif })   // WebP refused: try the GIF
+    if (cat.local) failed.current.push(cat.local.url)
+    showLocal(failed.current)
   }
+
+  if (drawn) return <Cat mood={mood} caption={caption} />
 
   return (
     <figure className={`cat gif-cat ${win ? 'is-win' : 'is-lose'}`}>
       <div className={`gif-frame ${loaded ? 'is-loaded' : ''}`}>
-        <img key={cat.url} src={cat.url} alt={altFor(cat.name, kind, lang)}
+        {cat && <img key={cat.url} src={cat.url} alt={cat.alt}
           width="240" height="240" decoding="async"
-          onLoad={() => setLoaded(true)} onError={broken} />
+          onLoad={() => setLoaded(true)} onError={broken} />}
       </div>
+      {cat?.giphy && <div className="giphy-credit">Powered by GIPHY</div>}
       <figcaption>{caption}</figcaption>
     </figure>
   )

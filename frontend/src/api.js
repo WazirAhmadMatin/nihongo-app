@@ -71,6 +71,7 @@ export const api = {
                 post('/quiz/start', { level, topic, total, mode, missed_only, time_limit }),
   quizAnswer: (answer, { timed_out = false, ms = null } = {}) => post('/quiz/answer', { answer, timed_out, ms }),
   quizStop:   ()       => post('/quiz/stop'),
+  cats:       avoid    => get(`/cats?avoid=${encodeURIComponent(avoid.join(','))}`),
   quizProgress: ({ level, topic, mode }) => {
     const p = new URLSearchParams({ mode })
     if (level) p.set('level', level)

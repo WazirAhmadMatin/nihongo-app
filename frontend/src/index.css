@@ -286,3 +286,4 @@ mark { background: color-mix(in srgb, var(--accent) 18%, transparent); color: in
   .gif-frame, .gif-cat.is-win .gif-frame.is-loaded { animation: none; }
 }
 .gif-cat figcaption { margin-top: 12px; }
+.giphy-credit { margin-top: 4px; font-size: 11px; color: var(--hint); letter-spacing: .02em; }

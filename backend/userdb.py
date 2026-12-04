@@ -110,6 +110,11 @@ CREATE TABLE IF NOT EXISTS polls (
     left_n   INTEGER,
     created  {FLOAT}
 );
+CREATE TABLE IF NOT EXISTS gif_stock (
+    kind     TEXT PRIMARY KEY,
+    data     TEXT,
+    fetched  {FLOAT}
+);
 CREATE TABLE IF NOT EXISTS last_choices (
     user_id  {BIGINT},
     word_id  TEXT,

@@ -1,5 +1,18 @@
 # Cat animations on the quiz results screen
 
+## Where the cats come from
+
+1. **GIPHY (main source).** The backend keeps a stock of up to 320 "win" cats and 320 "lose" cats from GIPHY in the `gif_stock` table (`backend/gifs.py`).
+   - Searches: win uses "cat dance", "happy cat", "cat party" and others; lose uses "sad cat", "crying cat", "angry cat" and others. Only rating G GIFs are used.
+   - The stock is filled the first time it's needed. All searches run at once, taking about 1–2 s.
+   - It's refreshed every day at 03:17 UTC by the Vercel cron in `backend/vercel.json`, which calls `/cats/refresh`.
+   - When a quiz starts, the app asks `/cats` for a few picks and preloads one win cat and one lose cat while the user answers. The results screen then shows the cat instantly.
+   - The "Powered by GIPHY" line under the cat is required by GIPHY's terms. Keep it.
+   - **Setup:** create a free key at https://developers.giphy.com (Create an App → API). In Vercel, open the **backend** project → Settings → Environment Variables. Add `GIPHY_API_KEY`, then redeploy. `CRON_SECRET` must also be set for the daily refresh.
+   - Searches live in `QUERIES` in `backend/gifs.py`. Change them to change the kind of cats. The new stock arrives at the next refresh, or straight away if you open `/cats/refresh?key=<CRON_SECRET>`.
+2. **The app's own GIFs** (below). These are used when GIPHY isn't set up, isn't reachable, or its cat hasn't loaded within 1.2 s.
+3. **The drawn cat face**, if neither of the above works.
+
 When a quiz ends, the results screen shows a random animated cat:
 
 - **win** (60% or more right): a dancing, jumping, partying or happy cat
