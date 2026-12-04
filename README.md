@@ -10,7 +10,7 @@ A Telegram bot + Mini App for learning JLPT vocabulary (N5–N1, 9,205 words).
 - **Settings and personal words ("My words").**
 
 **In the chat (bot)**
-- **Word of the day** at your chosen time, and an evening reminder when reviews are waiting or your streak is at risk.
+- **A new word whenever you ask** (`/word`), and today's reviews and streak (`/today`).
 - **`/quiz`:** quiz polls right in the chat.
 - **Dictionary:** send `財布`, `さいふ`, `saifu` or `wallet` to look it up, then tap ➕ to add it to your reviews.
 - **Other commands:** `/add`, `/mywords`, `/today`, `/stats`, `/leaderboard`, `/settings`.
@@ -68,15 +68,13 @@ In a normal browser (outside Telegram), the backend must run with `DEV_MODE=1`. 
 | Frontend (Mini App) | Vercel project, root `frontend` | free |
 | API + bot (webhook) | Vercel project, root `backend` | free |
 | User progress | Neon Postgres (`DATABASE_URL`) | free, no card |
-| Daily words and reminders | GitHub Actions calling `/cron` every 15 min (`.github/workflows/cron.yml`) | free |
 
 1. **Neon:** create a project and copy the connection string (`postgresql://…`).
 2. **Vercel → New Project → this repo, Root Directory `backend`.** Set these environment variables:
-   `BOT_TOKEN`, `DATABASE_URL` (from Neon), `CRON_SECRET` (any long random text), and `WEBAPP_URL` (the frontend URL, from step 3).
+   `BOT_TOKEN`, `DATABASE_URL` (from Neon), `CRON_SECRET` (any long random text, used once in step 4), and `WEBAPP_URL` (the frontend URL, from step 3).
 3. **Vercel → New Project → this repo, Root Directory `frontend`.** Set `VITE_API_URL` to the backend URL.
 4. Open `https://<backend>/telegram/setup?key=<CRON_SECRET>` once. This connects Telegram to the bot.
-5. **GitHub → Settings → Secrets and variables → Actions.** Add `API_URL` (the backend URL) and `CRON_SECRET`.
-6. **BotFather → Menu Button.** Set it to the frontend URL.
+5. **BotFather → Menu Button.** Set it to the frontend URL.
 
 Check `https://<backend>/health`: it should show `"storage": "postgres"` and `"dev_mode": false`.
 
@@ -95,7 +93,6 @@ GitHub pauses scheduled workflows in a repository with no activity for 60 days; 
   GitHub runs them on every push (SQLite and Postgres) and builds the frontend; a red ✗ means something broke.
 - **Error alerts:** add `ADMIN_CHAT_ID` (your Telegram id; send `/myid` to the bot) to the API project on Vercel.
   Server errors, bot crashes and app crashes on phones are then sent to you on Telegram (max once per 10 min per problem).
-- **Bot schedule:** if the 15-minute job fails twice in a row, GitHub emails you.
 
 ## 3. API
 
@@ -106,13 +103,12 @@ All endpoints except `/health`, `/levels` and `/topics` need the `X-Telegram-Ini
 | GET | `/health` | Status, word count, storage type |
 | POST | `/telegram/webhook` | Telegram updates (webhook mode) |
 | GET | `/telegram/setup?key=…` | Register the webhook and bot commands |
-| GET | `/cron?key=…` | Send due words of the day and reminders |
 | GET | `/levels` | Words per level |
 | GET | `/topics?level=N4` | The book's topics for a level |
 | GET | `/words?level=N4&topic=3&search=saifu&limit=50&offset=0` | Paged word list (`level=MY` = personal words) |
 | GET | `/words/{id}` | One word |
 | GET | `/me` | Settings, today's counts, streak |
-| PUT | `/me/settings` | `{level, new_per_day, word_time, reminder_time, notify, public_name, exam_date, tz}` |
+| PUT | `/me/settings` | `{level, new_per_day, public_name, exam_date, tz}` |
 | GET | `/review/queue` | Today's cards (due first, then new) |
 | POST | `/review/grade` | `{word_id, grade}`, where grade 0 = Again, 1 = Hard, 2 = Good, 3 = Easy |
 | POST | `/review/add` | `{word_id}`: put a word in the reviews |

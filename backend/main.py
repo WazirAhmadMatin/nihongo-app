@@ -96,9 +96,6 @@ class MyWordRequest(BaseModel):
 class SettingsRequest(BaseModel):
     level: Optional[str] = None
     new_per_day: Optional[int] = None
-    word_time: Optional[str] = None
-    reminder_time: Optional[str] = None
-    notify: Optional[bool] = None
     tz: Optional[str] = None
     public_name: Optional[str] = None
     exam_date: Optional[str] = None
@@ -190,8 +187,8 @@ def get_me(uid: int = Depends(me)):
     user = userdb.get_user(uid)
     q = userdb.queue(uid, limit=0)
     return {
-        "user": {k: user[k] for k in ("user_id", "first_name", "level", "new_per_day", "word_time",
-                                      "reminder_time", "notify", "tz", "public_name", "exam_date")},
+        "user": {k: user[k] for k in ("user_id", "first_name", "level", "new_per_day",
+                                      "tz", "public_name", "exam_date")},
         "today": {"due": q["due"], "new": q["new"], "done": q["done_today"]},
         "streak": userdb.streak(uid, user),
     }
@@ -446,9 +443,8 @@ def reset(uid: int = Depends(me)):
     return {"reset": True}
 
 
-# ── Telegram webhook + scheduled messages (free serverless hosting) ───────────
-# 1. Set BOT_TOKEN and CRON_SECRET.  2. Open /telegram/setup?key=<CRON_SECRET> once.
-# 3. Have something call /cron?key=<CRON_SECRET> every ~15 min (GitHub Actions: .github/workflows/cron.yml).
+# ── Telegram webhook (free serverless hosting) ────────────────────────────────
+# Set BOT_TOKEN and CRON_SECRET, then open /telegram/setup?key=<CRON_SECRET> once.
 CRON_SECRET = os.getenv("CRON_SECRET", "")
 _tg = {"app": None, "loop": None}
 
@@ -503,11 +499,3 @@ async def telegram_setup(request: Request, key: Optional[str] = None):
     return {"ok": True, "webhook": info.url, "pending_updates": info.pending_update_count,
             "menu_button": bot.WEBAPP_URL if bot.WEBAPP_URL.startswith("https://") else "not set (add WEBAPP_URL)"}
 
-
-@app.get("/cron")
-async def cron(request: Request, key: Optional[str] = None):
-    """Send words of the day and reminders that are due. Call every ~15 minutes."""
-    _check_key(key, request)
-    import bot
-    app_ = await _bot_app()
-    return {"ok": True, **(await bot.run_scheduled(app_.bot))}

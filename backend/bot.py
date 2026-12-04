@@ -2,21 +2,19 @@
 bot.py — Nihongo Telegram bot
 
 Three ways to run it (all share the same user database with the API):
-  • Webhook (free hosting, e.g. Vercel): Telegram calls POST /telegram/webhook on the API,
-    and a scheduler (GitHub Actions) calls GET /cron every 15 min for daily messages.
+  • Webhook (free hosting, e.g. Vercel): Telegram calls POST /telegram/webhook on the API
   • Inside the API process with polling: RUN_BOT=1 (start.sh)
   • On its own with polling: python bot.py
 
 What it does
   • Opens the Mini App
-  • Word of the day at each user's chosen time
-  • Evening reminder when reviews are due / the streak is at risk
+  • A new word whenever you ask (/word)
   • Quiz polls right in the chat (/quiz)
   • Dictionary: send any word (日本語, kana, romaji or English) to look it up
   • Personal words (/add), stats, leaderboard, settings
 """
 import html, logging, os, random
-from datetime import datetime, timedelta
+from datetime import datetime
 from dotenv import load_dotenv
 from telegram import (BotCommand, InlineKeyboardButton, InlineKeyboardMarkup, MenuButtonWebApp,
                       Update, WebAppInfo)
@@ -34,7 +32,6 @@ log = logging.getLogger("bot")
 
 TOKEN      = os.getenv("BOT_TOKEN")
 WEBAPP_URL = os.getenv("WEBAPP_URL", "https://your-frontend-domain.com")
-NOTIFY_WINDOW = timedelta(hours=3)   # send a scheduled message at most this late
 E = html.escape
 
 COMMANDS = [
@@ -46,7 +43,7 @@ COMMANDS = [
     ("leaderboard", "This week's top learners"),
     ("add",         "Add your own word: /add 猫舌 ねこじた can't handle hot food"),
     ("mywords",     "Your own words"),
-    ("settings",    "Level, times, reminders"),
+    ("settings",    "Level, words per day, leaderboard name"),
     ("help",        "All commands"),
 ]
 
@@ -129,8 +126,7 @@ async def start(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         f"🌸 <b>こんにちは {name}!</b>\n\n"
         "I'm your Japanese vocabulary coach (JLPT N5–N1, 9,000+ words).\n\n"
         "• Tap <b>Open Nihongo</b> for reviews, quizzes and stats\n"
-        f"• Every day at {user['word_time']} I'll send you a new word\n"
-        f"• At {user['reminder_time']} I'll remind you if reviews are waiting\n"
+        "• /word for a new word any time\n"
         "• Send me any word — 財布, さいふ, saifu or wallet — to look it up\n"
         "• /quiz for a quick quiz right here\n\n"
         f"Your level is <b>{user['level']}</b>. Change it with /settings.",
@@ -142,8 +138,7 @@ async def start(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
 async def help_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     user_of(update)
     text = "\n".join(f"/{c} — {E(d)}" for c, d in COMMANDS)
-    text += ("\n\n<b>Settings</b>\n/level N3\n/time word 08:00\n/time reminder 20:30\n"
-             "/reminders on|off\n/name Matin  (show on leaderboard; /name off to hide)\n"
+    text += ("\n\n<b>Settings</b>\n/level N3\n/name Matin  (show on leaderboard; /name off to hide)\n"
              "/exam 2026-12-06\n/perday 15  (new words per day)\n\n"
              "Send any word to look it up.")
     await update.message.reply_text(text, parse_mode=ParseMode.HTML)
@@ -197,9 +192,6 @@ async def settings_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     text = (f"⚙️ <b>Settings</b>\n"
             f"Level: <b>{u['level']}</b>  → /level N3\n"
             f"New words/day: <b>{u['new_per_day']}</b>  → /perday 15\n"
-            f"Word of the day: <b>{u['word_time']}</b>  → /time word 08:00\n"
-            f"Reminder: <b>{u['reminder_time']}</b>  → /time reminder 20:00\n"
-            f"Notifications: <b>{'on' if u['notify'] else 'off'}</b>  → /reminders on|off\n"
             f"Leaderboard name: <b>{E(u['public_name'] or 'hidden')}</b>  → /name Matin\n"
             f"Exam date: <b>{u['exam_date'] or 'not set'}</b>  → /exam 2026-12-06")
     await update.message.reply_text(text, parse_mode=ParseMode.HTML)
@@ -224,19 +216,6 @@ async def perday_cmd(update, ctx):
     if not ctx.args or not ctx.args[0].isdigit():
         return await update.message.reply_text("Usage: /perday 10")
     await _set(update, f"{int(ctx.args[0])} new words per day", new_per_day=int(ctx.args[0]))
-
-
-async def time_cmd(update, ctx):
-    if len(ctx.args) != 2 or ctx.args[0] not in ("word", "reminder"):
-        return await update.message.reply_text("Usage: /time word 08:00  or  /time reminder 20:30")
-    field = "word_time" if ctx.args[0] == "word" else "reminder_time"
-    await _set(update, f"{ctx.args[0].title()} time set to {ctx.args[1]}", **{field: ctx.args[1]})
-
-
-async def reminders_cmd(update, ctx):
-    if not ctx.args or ctx.args[0] not in ("on", "off"):
-        return await update.message.reply_text("Usage: /reminders on  or  /reminders off")
-    await _set(update, f"Notifications {ctx.args[0]}", notify=ctx.args[0] == "on")
 
 
 async def name_cmd(update, ctx):
@@ -367,48 +346,6 @@ async def on_poll_answer(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
                                        open_app_button("📈 Stats", "#stats")]]))
 
 # ── Scheduled messages ─────────────────────────────────────────────────────────
-def _due_now(user: dict, hhmm: str) -> bool:
-    """True if the user's local time is within NOTIFY_WINDOW after hhmm."""
-    now = datetime.strptime(userdb.now_hhmm(user), "%H:%M")
-    at = datetime.strptime(hhmm, "%H:%M")
-    return timedelta(0) <= now - at < NOTIFY_WINDOW
-
-
-async def scheduler(ctx: ContextTypes.DEFAULT_TYPE):
-    await run_scheduled(ctx.bot)
-
-
-async def run_scheduled(bot) -> dict:
-    """Send due words of the day and reminders. Safe to call often: each is sent once a day."""
-    sent = {"words": 0, "reminders": 0}
-    for user in userdb.all_users():
-        if not user["notify"] or not user["chat_id"]:
-            continue
-        day = userdb.today(user).isoformat()
-        try:
-            if user["last_word_day"] != day and _due_now(user, user["word_time"]):
-                userdb.mark_sent(user["user_id"], "last_word_day", day)
-                await send_word(bot, user["chat_id"], pick_new_word(user), "🌅 Word of the day")
-                sent["words"] += 1
-
-            if user["last_remind_day"] != day and _due_now(user, user["reminder_time"]):
-                userdb.mark_sent(user["user_id"], "last_remind_day", day)
-                q = userdb.queue(user["user_id"], limit=0)
-                s = userdb.streak(user["user_id"], user)
-                if q["due"] or (s["current"] and not s["studied_today"]):
-                    parts = []
-                    if q["due"]:
-                        parts.append(f"🔔 You have <b>{q['due']}</b> review{'s' if q['due'] != 1 else ''} waiting.")
-                    if s["current"] and not s["studied_today"]:
-                        parts.append(f"🔥 Your {s['current']}-day streak ends tonight. A few reviews will keep it!")
-                    await bot.send_message(
-                        user["chat_id"], "\n".join(parts), parse_mode=ParseMode.HTML,
-                        reply_markup=InlineKeyboardMarkup([[open_app_button("▶️ Review now", "#review")]]))
-                    sent["reminders"] += 1
-        except Exception as e:                     # blocked bot, deleted chat, etc.
-            log.warning("notify %s failed: %s", user["user_id"], e)
-    return sent
-
 async def myid_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     """Shows your Telegram id (put it in ADMIN_CHAT_ID to get error alerts)."""
     await update.message.reply_text(f"Your Telegram id: {update.effective_user.id}")
@@ -440,18 +377,18 @@ async def post_init(app: Application):
 
 
 def build_app(polling: bool = True) -> Application:
-    """polling=True: long-running bot with its own scheduler.
+    """polling=True: long-running bot (python bot.py).
     polling=False: webhook mode, updates are fed in by the API (see main.py)."""
     if not TOKEN:
         raise RuntimeError("BOT_TOKEN is not set")
-    builder = ApplicationBuilder().token(TOKEN).post_init(post_init)
+    builder = ApplicationBuilder().token(TOKEN).post_init(post_init).job_queue(None)
     if not polling:
-        builder = builder.updater(None).job_queue(None)
+        builder = builder.updater(None)
     app = builder.build()
     handlers = {
         "start": start, "help": help_cmd, "today": today_cmd, "word": word_cmd, "quiz": quiz_cmd,
         "stats": stats_cmd, "leaderboard": leaderboard_cmd, "settings": settings_cmd,
-        "level": level_cmd, "perday": perday_cmd, "time": time_cmd, "reminders": reminders_cmd,
+        "level": level_cmd, "perday": perday_cmd,
         "name": name_cmd, "exam": exam_cmd, "add": add_cmd, "mywords": mywords_cmd,
         "myid": myid_cmd,
     }
@@ -461,8 +398,6 @@ def build_app(polling: bool = True) -> Application:
     app.add_handler(PollAnswerHandler(on_poll_answer))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND & filters.ChatType.PRIVATE, lookup))
     app.add_error_handler(on_error)
-    if polling:
-        app.job_queue.run_repeating(scheduler, interval=60, first=10)
     return app
 
 
