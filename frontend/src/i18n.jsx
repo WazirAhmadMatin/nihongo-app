@@ -57,6 +57,10 @@ const STR = {
     whenWrong: 'When I answer wrong', showAnswer: 'Show me the answer', tryAgain: 'Let me try again',
     tryAgainSub: 'Only your first answer counts toward your score',
     starting: 'Starting…', startQuiz: 'Start quiz',
+    stepOf: (a, b) => `Step ${a} of ${b}`, next: 'Next', back: 'Back',
+    qWhat: 'What do you want to practice?', qLevel: 'Which level?', qWords: 'Which words?', qSession: 'How many, and how fast?',
+    lastTime: 'Same as last time', nQuestions: n => `${n} questions`, nWords: n => `${n} words`,
+    levelDesc: { all: 'Every level mixed', N5: 'Beginner', N4: 'Elementary', N3: 'Intermediate', N2: 'Upper intermediate', N1: 'Advanced' },
 
     // quiz question
     of: (a, b) => `${a} of ${b}`, endQuiz: 'End quiz',
@@ -175,6 +179,10 @@ const STR = {
     whenWrong: 'وقتی اشتباه جواب می‌دهم', showAnswer: 'جواب را نشانم بده', tryAgain: 'بگذار دوباره امتحان کنم',
     tryAgainSub: 'فقط جواب اول در امتیاز حساب می‌شود',
     starting: 'در حال شروع…', startQuiz: 'شروع آزمونک',
+    stepOf: (a, b) => `مرحله ${a} از ${b}`, next: 'بعدی', back: 'قبلی',
+    qWhat: 'چه چیزی را تمرین کنیم؟', qLevel: 'کدام سطح؟', qWords: 'کدام واژه‌ها؟', qSession: 'چند سؤال و با چه سرعتی؟',
+    lastTime: 'مثل دفعه قبل', nQuestions: n => `${n} سؤال`, nWords: n => `${n} واژه`,
+    levelDesc: { all: 'همه سطح‌ها با هم', N5: 'مبتدی', N4: 'پایه', N3: 'متوسط', N2: 'بالاتر از متوسط', N1: 'پیشرفته' },
 
     of: (a, b) => `${a} از ${b}`, endQuiz: 'پایان آزمونک',
     ask: { meaning: 'معنی آن چیست؟', reverse: 'کدام واژه است؟', reading: 'چطور خوانده می‌شود؟', cloze: 'کدام واژه جای خالی را پر می‌کند؟' },

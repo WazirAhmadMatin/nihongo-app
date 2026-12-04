@@ -584,3 +584,58 @@ mark { background: color-mix(in srgb, var(--sun) 45%, transparent); color: inher
 }
 .pill.is-done { background: var(--mint-soft); color: var(--ok); }
 .pill:active:not(:disabled) { transform: scale(.96); }
+
+/* ── Quiz setup as pages ───────────────────────────────────── */
+.wizard { padding-bottom: 120px; }
+.wizard-head { display: flex; align-items: center; justify-content: space-between; margin: 8px 4px 0; font-size: 13px; font-weight: 600; }
+.dots { display: flex; gap: 6px; }
+.dots button {
+  width: 10px; height: 10px; border-radius: 999px; background: var(--edge-soft);
+  transition: width .25s cubic-bezier(.3, 1.4, .5, 1), background .2s;
+}
+.dots button.done { background: color-mix(in srgb, var(--accent) 45%, var(--edge-soft)); }
+.dots button[aria-selected="true"] { width: 28px; background: var(--accent); }
+.step-title { font-family: var(--display); font-size: 26px; font-weight: 700; line-height: 1.2; margin: 18px 4px 16px; }
+.mini-title { font-family: var(--display); font-size: 16px; font-weight: 600; margin: 20px 6px 8px; }
+.step { animation: step-fwd .32s cubic-bezier(.2, .9, .3, 1) both; }
+.step-back { animation-name: step-back; }
+@keyframes step-fwd { from { opacity: 0; transform: translateX(36px) } to { opacity: 1; transform: none } }
+@keyframes step-back { from { opacity: 0; transform: translateX(-36px) } to { opacity: 1; transform: none } }
+[dir=rtl] .step { animation-name: step-back; }
+[dir=rtl] .step-back { animation-name: step-fwd; }
+
+.options { display: grid; gap: 10px; }
+.option {
+  display: flex; align-items: center; gap: 14px; width: 100%; min-height: 68px; padding: 12px 16px; text-align: start;
+  background: var(--surface); border: 2px solid var(--edge-soft); border-radius: var(--r-md);
+  box-shadow: 0 4px 0 var(--edge-soft); transition: transform .08s, box-shadow .08s, background .15s, border-color .15s;
+}
+.option:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--edge-soft); }
+.option[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); box-shadow: 0 4px 0 var(--accent); }
+.option-glyph {
+  width: 44px; height: 44px; border-radius: 14px; flex: none; display: grid; place-items: center;
+  background: var(--sunken); color: var(--accent); font-family: var(--jp); font-size: 22px; font-weight: 600;
+}
+[data-theme="dark"] .option-glyph { color: var(--link); }
+.option[aria-pressed="true"] .option-glyph { background: var(--surface); }
+.option-main { flex: 1; min-width: 0; }
+.option-main b { display: block; font-family: var(--display); font-size: 17px; font-weight: 700; }
+.option-main span { display: block; font-size: 13px; color: var(--hint); line-height: 1.35; margin-top: 1px; }
+.option-aside { font-size: 12px; color: var(--hint); font-weight: 600; white-space: nowrap; }
+.option.quick { background: var(--sun-soft); border-color: var(--edge); box-shadow: 0 4px 0 var(--drop); margin-bottom: 6px; }
+[data-theme="dark"] .option.quick { border-color: var(--edge-soft); }
+.option.quick .option-glyph { background: var(--sun); color: #3a2a00; }
+.lv-badge {
+  width: 100%; height: 100%; border-radius: 14px; display: grid; place-items: center;
+  background: var(--lv); color: #fff; font-family: var(--display); font-size: 16px; font-weight: 700;
+}
+[dir=rtl] .flip, .flip-back { transform: scaleX(-1); }
+[dir=rtl] .flip-back { transform: none; }
+
+.wizard-foot {
+  position: fixed; z-index: 9; left: 50%; transform: translateX(-50%);
+  bottom: calc(92px + env(safe-area-inset-bottom)); width: min(528px, calc(100% - 32px));
+  display: flex; gap: 10px;
+}
+.wizard-foot .back-btn { width: 56px; flex: none; }
+@media (prefers-reduced-motion: reduce) { .step { animation: none; } .dots button { transition: none; } }
