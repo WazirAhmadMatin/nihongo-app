@@ -2,10 +2,13 @@ import { useState, useEffect, useCallback } from 'react'
 import { api } from '../api'
 import { Example, LevelTag, wordSize } from '../levels'
 import { useT, meaningOf, exampleOf } from '../i18n'
+import { useFocus } from '../hooks/useTelegram'
+import { CatFace } from '../quiz/Cat'
+import Trail from '../Trail'
 
 // Again / Hard / Good / Easy. `nextDays` mirrors the server's schedule so each
 // button can say roughly when the word comes back.
-const GRADES = [{ g: 0, cls: 'again' }, { g: 1, cls: '' }, { g: 2, cls: 'good' }, { g: 3, cls: '' }]
+const GRADES = [{ g: 0, cls: 'again' }, { g: 1, cls: 'hard' }, { g: 2, cls: 'good' }, { g: 3, cls: 'easy' }]
 
 function nextDays(interval, g, t) {
   const ivl = interval || 0
@@ -43,6 +46,7 @@ export default function ReviewTab({ onDone }) {
 
   const item = queue[0]
   const w = item?.word
+  useFocus(!!w)
 
   function reveal() {
     if (shown || !w) return
@@ -96,6 +100,7 @@ export default function ReviewTab({ onDone }) {
   if (!w) return (
     <div className="screen">
       <div className="empty">
+        <CatFace mood={session.done ? 'proud' : 'sleep'} size={130} />
         <span className="jp">お疲れさまでした</span>
         {session.done ? t('allDone', session.done, session.again) : t('nothingDue')}
         <br />{t('moreToday')}
@@ -107,7 +112,7 @@ export default function ReviewTab({ onDone }) {
   const pct = session.total ? (session.done / session.total) * 100 : 0
   return (
     <div className="screen">
-      <div className="progress" aria-hidden><div style={{ width: `${pct}%` }} /></div>
+      <Trail pct={pct} mood={shown ? 'hello' : 'unsure'} />
       <div className="counter">
         <span>{item.is_new ? t('newWord') : t('reviewL')}</span>
         <span>{t('left', queue.length)}</span>

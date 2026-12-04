@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { api } from '../api'
 import { LEVELS, Seg } from '../levels'
 import { useT, LANGS } from '../i18n'
+import Icon from '../Icon'
 
 export default function SettingsTab({ onSaved }) {
   const [u,      setU]      = useState(null)
@@ -101,7 +102,7 @@ export default function SettingsTab({ onSaved }) {
         <label className="row"><div className="row-main"><div className="row-title">{t('meaning')}</div></div>
           <input type="text" placeholder={t('meaningPh')} dir="auto" value={form.meaning} required
             onChange={e => setForm(f => ({ ...f, meaning: e.target.value }))} /></label>
-        <button className="row" type="submit"><div className="row-main"><div className="row-title" style={{ color: 'var(--link)' }}>{t('addWord')}</div></div></button>
+        <button className="row" type="submit"><Icon name="plus" style={{ color: 'var(--link)' }} /><div className="row-main"><div className="row-title" style={{ color: 'var(--link)', fontWeight: 600 }}>{t('addWord')}</div></div></button>
       </form>
       <p className="note">{t('myWordsNote')}</p>
 

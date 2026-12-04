@@ -2,15 +2,19 @@
 // (component structure based on caike/React-QuizComponent)
 import { useState } from 'react'
 import { api } from '../api'
-import QuizSetup from './QuizSetup'
+import QuizSetup, { loadLast } from './QuizSetup'
 import { useT } from '../i18n'
 import QuizQuestion from './QuizQuestion'
 import QuizEnd from './QuizEnd'
 import { prefetchCats } from './catStock'
+import { useFocus } from '../hooks/useTelegram'
+import Trail from '../Trail'
 
 export default function Quiz({ defaultLevel = 'N4', presetMissed = false }) {
-  const [settings, setSettings] = useState({
-    mode: 'meaning', level: defaultLevel, topic: null, missed: presetMissed, count: 10, retry: false, timeLimit: 30,
+  // Start from the last quiz's settings when there are some (the level of the user, if new)
+  const [settings, setSettings] = useState(() => {
+    const last = presetMissed ? null : loadLast()
+    return last || { mode: 'meaning', level: defaultLevel, topic: null, missed: presetMissed, count: 10, retry: false, timeLimit: 30 }
   })
   const [phase,    setPhase]    = useState('setup')        // setup | question | end
   const [question, setQuestion] = useState(null)
@@ -18,16 +22,23 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false }) {
   const [summary,  setSummary]  = useState(null)
   const [loading,  setLoading]  = useState(false)
   const { t, serverMsg } = useT()
+  useFocus(phase === 'question')
 
-  async function start() {
+  // start(): with the current settings; start(s): with these (e.g. "Same as last time").
+  // QuizEnd's button passes a click event, which is ignored.
+  async function start(given) {
+    const s = given?.mode ? given : settings
+    if (s !== settings) setSettings(s)
     setLoading(true)
     try {
-      const { mode, level, topic, missed, count, timeLimit } = settings
+      const { mode, level, topic, missed, count, timeLimit } = s
+      try { localStorage.setItem('quizLast', JSON.stringify(s)) } catch { /* storage off */ }
       const q = await api.quizStart({ level, topic: missed ? null : topic, total: count, mode, missed_only: missed, time_limit: timeLimit })
       setQuestion(q); setSummary(null)
       prefetchCats()             // the results cat loads while the user answers
       setProgress({ done: 0, total: q.quiz_total, correct: 0 })
       setPhase('question')
+      window.scrollTo(0, 0)
     } catch (e) { alert(serverMsg(e.message)) }
     finally { setLoading(false) }
   }
@@ -55,7 +66,7 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false }) {
 
   return (
     <div className="screen">
-      <div className="progress" aria-hidden><div style={{ width: `${(progress.done / progress.total) * 100}%` }} /></div>
+      <Trail pct={(progress.done / progress.total) * 100} mood={progress.done && progress.correct / progress.done < .5 ? 'unsure' : 'hello'} />
       <div className="counter">
         <span>{t(`modes.${question.mode}`)?.[0]}</span>
         <span>{t('of', question.card_number, progress.total)}</span>

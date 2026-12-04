@@ -19,9 +19,9 @@ export function Example({ text, target }) {
 }
 
 // Segmented control
-export function Seg({ options, value, onChange, label = o => o }) {
+export function Seg({ options, value, onChange, label = o => o, scroll = false }) {
   return (
-    <div className="seg" role="group">
+    <div className={`seg ${scroll ? 'scroll' : ''}`} role="group">
       {options.map(o => (
         <button key={String(o)} aria-pressed={value === o} onClick={() => onChange(o)}>{label(o)}</button>
       ))}

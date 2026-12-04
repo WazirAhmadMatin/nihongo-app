@@ -1,9 +1,10 @@
 // Results: a random cat GIF (or the drawn cat) that reacts to the score, then a closed "Result analysis" section
 // (words met, time-per-question chart, review of every answer) that opens on tap.
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { Example, Seg } from '../levels'
 import { useT, meaningOf, exampleOf } from '../i18n'
 import ResultCat from './ResultCat'
+import { Confetti, CountUp } from './Reveal'
 
 const secs = ms => (ms / 1000).toFixed(ms < 10000 ? 1 : 0)
 
@@ -137,6 +138,7 @@ export default function QuizEnd({ summary, onAgain, onReset }) {
   const mistakes = hist.filter(h => !h.correct)
   const [show, setShow] = useState(mistakes.length ? 'Mistakes' : 'All')
   const [open, setOpen] = useState(false)
+  useEffect(() => { window.scrollTo(0, 0) }, [])   // the reveal starts at the top, wherever "End quiz" was tapped
   const refs = useRef([])
   const list = show === 'Mistakes' ? mistakes : hist
 
@@ -153,19 +155,25 @@ export default function QuizEnd({ summary, onAgain, onReset }) {
   }
 
   return (
-    <div className="screen">
-      <ResultCat win={s.pct >= 60} mood={mood} caption={t(`cat_${mood}`)} />
-      <div className="score">
-        <b>{num(s.correct)}</b><span>{t('ofRight', s.correct, s.total, s.pct)}</span>
-        <p className="muted" style={{ fontSize: 14, marginTop: 4 }}>{verdict}{pace.length ? ` ${pace.join(lang === 'fa' ? '، ' : ', ')}.` : ''}</p>
+    <div className={`screen reveal ${s.pct >= 60 ? 'is-win' : 'is-lose'}`}>
+      {s.pct >= 60 && <Confetti count={s.pct >= 80 ? 48 : 26} />}
+      <div className="reveal-hero">
+        <ResultCat win={s.pct >= 60} mood={mood} />
+      </div>
+
+      <h2 className="reveal-caption rv-pop" style={{ '--d': '.3s' }}>{t(`cat_${mood}`)}</h2>
+
+      <div className="score rv" style={{ '--d': '.45s' }}>
+        <b><CountUp value={s.correct} delay={500} format={num} /></b><span>{t('ofRight', s.correct, s.total, s.pct)}</span>
+        <p className="muted rv" style={{ '--d': '.9s', fontSize: 14, marginTop: 4 }}>{verdict}{pace.length ? ` ${pace.join(lang === 'fa' ? '، ' : ', ')}.` : ''}</p>
       </div>
 
       <div className="stack" style={{ marginTop: 16 }}>
-        <button className="btn" onClick={onAgain}>{t('sameAgain')}</button>
-        <button className="btn-plain" onClick={onReset}>{t('changeSettings')}</button>
+        <button className="btn rv" style={{ '--d': '1s' }} onClick={onAgain}>{t('sameAgain')}</button>
+        <button className="btn-plain rv" style={{ '--d': '1.08s' }} onClick={onReset}>{t('changeSettings')}</button>
       </div>
 
-      <button className="analysis-toggle" aria-expanded={open} aria-controls="analysis" onClick={() => setOpen(o => !o)}>
+      <button className="analysis-toggle rv" style={{ '--d': '1.16s' }} aria-expanded={open} aria-controls="analysis" onClick={() => setOpen(o => !o)}>
         <span>{t(open ? 'hideAnalysis' : 'showAnalysis')}</span>
         <svg className="chev" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </button>
