@@ -153,9 +153,12 @@ function compose(tier, k) {
 export const QUIZ_TRACKS = [1, 2, 3, 4].flatMap(tier => [0, 1, 2, 3, 4, 5].map(k => compose(tier, k)))
 
 // How stressful a quiz should sound, 1–4, from its settings.
+// The panic tracks (tier 4) are only for 5 seconds per question. Every other quiz gets
+// the normal tracks (tiers 1–3): calmer or more tense with the time, level and quiz type.
 export function stressTier({ timeLimit = 0, level = null, mode = 'meaning' } = {}) {
-  const time = { 0: 0, 30: 0, 20: 1, 10: 2, 5: 3 }[timeLimit] ?? 1
+  if (timeLimit === 5) return 4
+  const time = { 0: 0, 30: 0, 20: 1, 10: 2 }[timeLimit] ?? 1
   const lvl = { N5: 0, N4: 0, N3: 1, N2: 1.5, N1: 2 }[level] ?? 1
   const md = { meaning: 0, reverse: .5, reading: 1, cloze: 1 }[mode] ?? 0
-  return Math.min(4, 1 + Math.floor((time + lvl + md) / 1.5))
+  return Math.min(3, 1 + Math.floor((time + lvl + md) / 1.5))
 }
