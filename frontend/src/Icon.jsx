@@ -13,6 +13,8 @@ const P = {
   search: <><circle cx="10.5" cy="10.5" r="6" /><path d="m15 15 5 5" /></>,
   plus:   <><path d="M12 5v14M5 12h14" /></>,
   chev:   <><path d="m9.5 6 6 6-6 6" /></>,
+  sound:  <><path d="M4.5 9.5h3l4.5-4v13l-4.5-4h-3z" /><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /></>,
+  mute:   <><path d="M4.5 9.5h3l4.5-4v13l-4.5-4h-3z" /><path d="m16 9.5 5 5M21 9.5l-5 5" /></>,
   trophy: <><path d="M8 4.5h8v5a4 4 0 0 1-8 0z" /><path d="M8 6.5H5.5a2.5 2.5 0 0 0 2.7 3.5M16 6.5h2.5a2.5 2.5 0 0 1-2.7 3.5M12 13.5v3.5M8.5 20h7M9.5 17h5" /></>,
   target: <><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="4" /><circle cx="12" cy="12" r=".6" /></>,
   sparkle:<><path d="M12 4v4M12 16v4M4 12h4M16 12h4M7 7l2 2M15 15l2 2M17 7l-2 2M9 15l-2 2" /></>,

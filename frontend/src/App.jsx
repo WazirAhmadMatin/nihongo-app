@@ -4,6 +4,8 @@ import { api } from './api'
 import { LangContext, useDocumentLang, LANGS } from './i18n'
 import HomeScreen  from './tabs/HomeScreen'
 import Icon from './Icon'
+import SoundToggle from './SoundToggle'
+import { music } from './music'
 
 // Only the home screen is in the first download; each section loads when opened
 const QuizTab     = lazy(() => import('./tabs/QuizTab'))
@@ -53,6 +55,9 @@ export default function App() {
     api.saveSettings({ lang: l }).then(() => setMe(m => m && { ...m, user: { ...m.user, lang: l } })).catch(() => {})
   }, [])
 
+  // calm music everywhere; the quiz switches to its own track while questions are on screen
+  useEffect(() => { music.setScene('calm') }, [])
+
   const loadMe = useCallback(() => {
     api.me().then(d => { setMe(d); setError(null); if (LANGS[d.user?.lang]) remember(d.user.lang) }).catch(e => setError(e.message))
   }, [])
@@ -97,7 +102,7 @@ export default function App() {
           {/* Inside Telegram, its native back button is used instead */}
           {inTelegram || path !== 'settings' ? <span /> : <button className="back" onClick={goHome}>{lang === 'fa' ? '› خانه' : '‹ Home'}</button>}
           <div className="topbar-title">{TITLES[lang][path]}</div>
-          <span />
+          <div className="topbar-end"><SoundToggle className="icon-btn small" /></div>
         </header>
       )}
 

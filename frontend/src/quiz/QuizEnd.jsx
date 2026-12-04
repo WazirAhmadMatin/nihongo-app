@@ -5,6 +5,7 @@ import { Example, Seg } from '../levels'
 import { useT, meaningOf, exampleOf } from '../i18n'
 import ResultCat from './ResultCat'
 import { Confetti, CountUp } from './Reveal'
+import { music } from '../music'
 
 const secs = ms => (ms / 1000).toFixed(ms < 10000 ? 1 : 0)
 
@@ -138,7 +139,11 @@ export default function QuizEnd({ summary, onAgain, onReset }) {
   const mistakes = hist.filter(h => !h.correct)
   const [show, setShow] = useState(mistakes.length ? 'Mistakes' : 'All')
   const [open, setOpen] = useState(false)
-  useEffect(() => { window.scrollTo(0, 0) }, [])   // the reveal starts at the top, wherever "End quiz" was tapped
+  useEffect(() => {
+    window.scrollTo(0, 0)
+    const j = setTimeout(() => (s.pct >= 60 ? music.win() : music.lose()), 350)   // jingle with the reveal
+    return () => clearTimeout(j)
+  }, [])   // the reveal starts at the top, wherever "End quiz" was tapped
   const refs = useRef([])
   const list = show === 'Mistakes' ? mistakes : hist
 
