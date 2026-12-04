@@ -1,9 +1,9 @@
-// Results: a cat that reacts to the score, then a closed "Result analysis" section
+// Results: a random cat GIF (or the drawn cat) that reacts to the score, then a closed "Result analysis" section
 // (words met, time-per-question chart, review of every answer) that opens on tap.
 import { useState, useRef } from 'react'
 import { Example, Seg } from '../levels'
 import { useT, meaningOf, exampleOf } from '../i18n'
-import Cat from './Cat'
+import ResultCat from './ResultCat'
 
 const secs = ms => (ms / 1000).toFixed(ms < 10000 ? 1 : 0)
 
@@ -154,7 +154,7 @@ export default function QuizEnd({ summary, onAgain, onReset }) {
 
   return (
     <div className="screen">
-      <Cat mood={mood} caption={t(`cat_${mood}`)} />
+      <ResultCat win={s.pct >= 60} mood={mood} caption={t(`cat_${mood}`)} />
       <div className="score">
         <b>{num(s.correct)}</b><span>{t('ofRight', s.correct, s.total, s.pct)}</span>
         <p className="muted" style={{ fontSize: 14, marginTop: 4 }}>{verdict}{pace.length ? ` ${pace.join(lang === 'fa' ? '، ' : ', ')}.` : ''}</p>
