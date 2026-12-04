@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { api } from '../api'
 import { useT, meaningOf } from '../i18n'
+import Icon from '../Icon'
 
 const WEEKS = 18
 
@@ -53,11 +54,11 @@ export default function StatsTab({ onQuizMissed }) {
   const exam = s.exam_days_left
   return (
     <div className="screen">
-      <div className="group figures" style={{ marginTop: 8 }}>
-        <div className="figure"><b>{num(s.streak.current)}</b><span>{t('dayStreak')}</span></div>
-        <div className="figure"><b>{num(s.streak.best)}</b><span>{t('bestStreak')}</span></div>
-        <div className="figure"><b>{num(s.total_reviews)}</b><span>{t('answers')}</span></div>
-        <div className="figure"><b>{num(s.accuracy)}{lang === 'fa' ? '٪' : '%'}</b><span>{t('correct')}</span></div>
+      <div className="figures" style={{ marginTop: 8 }}>
+        <div className="figure f-sun"><Icon name="flame" /><b>{num(s.streak.current)}</b><span>{t('dayStreak')}</span></div>
+        <div className="figure f-sakura"><Icon name="trophy" /><b>{num(s.streak.best)}</b><span>{t('bestStreak')}</span></div>
+        <div className="figure f-sky"><Icon name="cards" /><b>{num(s.total_reviews)}</b><span>{t('answers')}</span></div>
+        <div className="figure f-mint"><Icon name="target" /><b>{num(s.accuracy)}{lang === 'fa' ? '٪' : '%'}</b><span>{t('correct')}</span></div>
       </div>
       {exam != null && exam >= 0 && (
         <p className="note">{exam === 0 ? t('examIsToday') : t('examIsIn', exam, s.exam_date)}</p>
@@ -74,7 +75,7 @@ export default function StatsTab({ onQuizMissed }) {
         {s.levels.map(lv => (
           <div className="row" key={lv.level} style={{ display: 'block' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <span className="lv" style={{ '--lv': `var(--${lv.level})`, fontSize: 15 }}>{lv.level}</span>
+              <span className="lv" style={{ '--lv': `var(--${lv.level})`, fontSize: 14 }}>{lv.level}</span>
               <span className="row-sub">{t('knownOf', lv.mastered, lv.learning, lv.total)}</span>
             </div>
             <div className="bar" dir="ltr">
@@ -100,7 +101,8 @@ export default function StatsTab({ onQuizMissed }) {
               </div>
             ))}
             <button className="row" onClick={onQuizMissed}>
-              <div className="row-main"><div className="row-title" style={{ color: 'var(--link)' }}>{t('quizMe')}</div></div>
+              <div className="row-main"><div className="row-title" style={{ color: 'var(--link)', fontWeight: 600 }}>{t('quizMe')}</div></div>
+              <Icon name="quiz" style={{ color: 'var(--link)' }} />
             </button>
           </div>
         </>
@@ -110,7 +112,7 @@ export default function StatsTab({ onQuizMissed }) {
       <div className="group">
         {lb?.board.length ? lb.board.map(e => (
           <div className="row" key={e.rank}>
-            <span className="muted" style={{ width: 22 }}>{num(e.rank)}</span>
+            <span className={`rank ${e.rank <= 3 ? `r${e.rank}` : ''}`}>{num(e.rank)}</span>
             <div className="row-main"><div className="row-title" style={{ fontWeight: e.me ? 600 : 400 }}><bdi>{e.name}</bdi>{e.me ? t('youMark') : ''}</div></div>
             <span className="row-value">{t('nAnswers', e.week)}</span>
           </div>

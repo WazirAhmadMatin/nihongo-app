@@ -169,13 +169,13 @@ export default function QuizQuestion({ question, onAnswer, onNext, retry }) {
       {limit > 0 && <Timer limit={limit} running={!result} onTimeout={timeUp} />}
 
       <h2 className="group-title" style={{ marginTop: limit ? 4 : 0 }}>{t(`ask.${question.mode}`)}</h2>
-      <div className="group">
+      <div className="choices">
         {question.choices.map(c => (
           <QuizQuestionButton key={c} text={c} state={stateOf(c)} jp={JP_CHOICES.has(question.mode)} fa={fa && question.mode === 'meaning'}
             onClick={handleClick} disabled={solved || busy || tried.includes(c)} />
         ))}
       </div>
-      {feedback && <p className="feedback" role="status">{feedback}</p>}
+      {feedback && <p className={`feedback ${solved && result.correct ? 'is-ok' : 'is-no'}`} role="status">{feedback}</p>}
     </>
   )
 }

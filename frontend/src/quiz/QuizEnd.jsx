@@ -1,6 +1,6 @@
 // Results: a random cat GIF (or the drawn cat) that reacts to the score, then a closed "Result analysis" section
 // (words met, time-per-question chart, review of every answer) that opens on tap.
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { Example, Seg } from '../levels'
 import { useT, meaningOf, exampleOf } from '../i18n'
 import ResultCat from './ResultCat'
@@ -138,6 +138,7 @@ export default function QuizEnd({ summary, onAgain, onReset }) {
   const mistakes = hist.filter(h => !h.correct)
   const [show, setShow] = useState(mistakes.length ? 'Mistakes' : 'All')
   const [open, setOpen] = useState(false)
+  useEffect(() => { window.scrollTo(0, 0) }, [])   // the reveal starts at the top, wherever "End quiz" was tapped
   const refs = useRef([])
   const list = show === 'Mistakes' ? mistakes : hist
 

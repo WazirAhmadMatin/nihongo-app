@@ -7,6 +7,8 @@ import { useT } from '../i18n'
 import QuizQuestion from './QuizQuestion'
 import QuizEnd from './QuizEnd'
 import { prefetchCats } from './catStock'
+import { useFocus } from '../hooks/useTelegram'
+import Trail from '../Trail'
 
 export default function Quiz({ defaultLevel = 'N4', presetMissed = false }) {
   const [settings, setSettings] = useState({
@@ -18,6 +20,7 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false }) {
   const [summary,  setSummary]  = useState(null)
   const [loading,  setLoading]  = useState(false)
   const { t, serverMsg } = useT()
+  useFocus(phase === 'question')
 
   async function start() {
     setLoading(true)
@@ -28,6 +31,7 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false }) {
       prefetchCats()             // the results cat loads while the user answers
       setProgress({ done: 0, total: q.quiz_total, correct: 0 })
       setPhase('question')
+      window.scrollTo(0, 0)
     } catch (e) { alert(serverMsg(e.message)) }
     finally { setLoading(false) }
   }
@@ -55,7 +59,7 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false }) {
 
   return (
     <div className="screen">
-      <div className="progress" aria-hidden><div style={{ width: `${(progress.done / progress.total) * 100}%` }} /></div>
+      <Trail pct={(progress.done / progress.total) * 100} mood={progress.done && progress.correct / progress.done < .5 ? 'unsure' : 'hello'} />
       <div className="counter">
         <span>{t(`modes.${question.mode}`)?.[0]}</span>
         <span>{t('of', question.card_number, progress.total)}</span>

@@ -3,6 +3,7 @@ import { useTelegram } from './hooks/useTelegram'
 import { api } from './api'
 import { LangContext, useDocumentLang, LANGS } from './i18n'
 import HomeScreen  from './tabs/HomeScreen'
+import Icon from './Icon'
 
 // Only the home screen is in the first download; each section loads when opened
 const QuizTab     = lazy(() => import('./tabs/QuizTab'))
@@ -12,6 +13,12 @@ const StatsTab    = lazy(() => import('./tabs/StatsTab'))
 const SettingsTab = lazy(() => import('./tabs/SettingsTab'))
 
 const PATHS = ['review', 'quiz', 'words', 'stats', 'settings']
+// Bottom tab bar (settings opens from the gear on Home)
+const TABS = [[null, 'home'], ['review', 'cards'], ['quiz', 'quiz'], ['words', 'book'], ['stats', 'chart']]
+const TAB_LABELS = {
+  en: { home: 'Home', review: 'Review', quiz: 'Quiz', words: 'Words', stats: 'Progress' },
+  fa: { home: 'خانه', review: 'مرور', quiz: 'آزمونک', words: 'واژه‌ها', stats: 'پیشرفت' },
+}
 const TITLES = {
   en: { review: 'Review', quiz: 'Quiz', words: 'Word list', stats: 'Progress', settings: 'Settings' },
   fa: { review: 'مرور', quiz: 'آزمونک', words: 'فهرست واژه‌ها', stats: 'پیشرفت', settings: 'تنظیمات' },
@@ -58,7 +65,18 @@ export default function App() {
     window.scrollTo(0, 0)
   }, [loadMe])
 
-  const open = p => { setPath(p); window.scrollTo(0, 0) }
+  const open = p => {
+    if (p === null) return goHome()
+    setPath(p); window.scrollTo(0, 0)
+    history.replaceState(null, '', `#${p}`)
+  }
+
+  // #review, #quiz … in the address also switch screens after start (links, the browser's back)
+  useEffect(() => {
+    const onHash = () => { const p = window.location.hash.slice(1); setPath(PATHS.includes(p) ? p : null) }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
 
   // Telegram's own back button
   useEffect(() => {
@@ -69,6 +87,7 @@ export default function App() {
   }, [path, tg, goHome])
 
   if (!ready) return <div className="loading jp">読み込み中…</div>
+  // (the tab bar hides itself while a quiz or review is in progress: see useFocus)
 
   return (
     <LangContext.Provider value={{ lang, setLang }}>
@@ -76,7 +95,7 @@ export default function App() {
       {path && (
         <header className="topbar">
           {/* Inside Telegram, its native back button is used instead */}
-          {inTelegram ? <span /> : <button className="back" onClick={goHome}>{lang === 'fa' ? '› خانه' : '‹ Home'}</button>}
+          {inTelegram || path !== 'settings' ? <span /> : <button className="back" onClick={goHome}>{lang === 'fa' ? '› خانه' : '‹ Home'}</button>}
           <div className="topbar-title">{TITLES[lang][path]}</div>
           <span />
         </header>
@@ -92,6 +111,16 @@ export default function App() {
         {path === 'settings' && <SettingsTab onSaved={loadMe} />}
         </Suspense>
       </main>
+
+      <nav className="tabbar" aria-label={lang === 'fa' ? 'بخش‌ها' : 'Sections'}>
+        {TABS.map(([p, icon]) => (
+          <button key={icon} className="tab" aria-current={path === p || (p === null && path === 'settings') ? 'page' : undefined}
+            onClick={() => { window.Telegram?.WebApp?.HapticFeedback?.selectionChanged?.(); open(p) }}>
+            <Icon name={icon} size={22} />
+            {TAB_LABELS[lang][p ?? 'home']}
+          </button>
+        ))}
+      </nav>
     </div>
     </LangContext.Provider>
   )

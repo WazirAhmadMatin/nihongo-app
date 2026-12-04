@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client'
 import App from './App.jsx'
 import { BASE, reportError } from './api'
 import '@fontsource-variable/vazirmatn'
+import '@fontsource-variable/fredoka'
 import './index.css'
 
 // Wake the server while the app is still starting (free hosting sleeps when idle)

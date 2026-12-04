@@ -2,11 +2,14 @@ import { useState, useEffect } from 'react'
 import { api } from '../api'
 import { LEVELS, levelLabel, Seg } from '../levels'
 import { useT } from '../i18n'
+import Icon from '../Icon'
 
 export const MODES = ['meaning', 'reverse', 'reading', 'cloze']
 
+const GLYPH = { meaning: '意', reverse: '語', reading: 'よ', cloze: '□' }
+
 function Check({ on }) {
-  return <span aria-hidden style={{ color: 'var(--accent)', fontWeight: 700, width: 18 }}>{on ? '✓' : ''}</span>
+  return <span aria-hidden className={`check-dot ${on ? 'on' : ''}`}>{on && <Icon name="check" size={15} stroke={3} />}</span>
 }
 
 export default function QuizSetup({ settings, onChange, onStart, loading }) {
@@ -30,20 +33,18 @@ export default function QuizSetup({ settings, onChange, onStart, loading }) {
   return (
     <div className="screen">
       <h2 className="group-title">{t('type')}</h2>
-      <div className="group">
+      <div className="modes">
         {MODES.map(m => (
-          <button key={m} className="row" onClick={() => set('mode', m)} aria-pressed={mode === m}>
-            <div className="row-main">
-              <div className="row-title">{t(`modes.${m}`)[0]}</div>
-              <div className="row-sub">{t(`modes.${m}`)[1]}</div>
-            </div>
-            <Check on={mode === m} />
+          <button key={m} className="mode" onClick={() => set('mode', m)} aria-pressed={mode === m}>
+            <span className="glyph" aria-hidden>{GLYPH[m]}</span>
+            <b>{t(`modes.${m}`)[0]}</b>
+            <span>{t(`modes.${m}`)[1]}</span>
           </button>
         ))}
       </div>
 
       <h2 className="group-title">{t('level')}</h2>
-      <Seg options={LEVELS} value={level} label={l => levelLabel(l, t)}
+      <Seg scroll options={LEVELS} value={level} label={l => levelLabel(l, t)}
         onChange={l => onChange({ ...settings, level: l, topic: null })} />
 
       <h2 className="group-title">{t('words')}</h2>
@@ -97,7 +98,7 @@ export default function QuizSetup({ settings, onChange, onStart, loading }) {
       </div>
 
       <div style={{ marginTop: 24 }}>
-        <button className="btn" onClick={onStart} disabled={loading}>{loading ? t('starting') : t('startQuiz')}</button>
+        <button className="btn" onClick={onStart} disabled={loading}><Icon name="quiz" />{loading ? t('starting') : t('startQuiz')}</button>
       </div>
     </div>
   )

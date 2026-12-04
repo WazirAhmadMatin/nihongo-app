@@ -1,5 +1,7 @@
-import { Row, Seg } from '../levels'
-import { useT, LANGS } from '../i18n'
+// Home: the study-buddy cat with today's plan, streak and exam chips, and the sections.
+import { useT } from '../i18n'
+import { CatFace } from '../quiz/Cat'
+import Icon from '../Icon'
 
 function greeting(t) {
   const h = new Date().getHours()
@@ -14,7 +16,7 @@ function daysUntil(iso) {
 }
 
 export default function HomeScreen({ me, error, onOpen }) {
-  const { t, lang, setLang, fa } = useT()
+  const { t, lang, setLang, num } = useT()
   const name = me?.user?.first_name && me.user.first_name !== 'Dev' ? `、${me.user.first_name}` : ''
   const today = me?.today
   const todo = today ? today.due + today.new : 0
@@ -24,37 +26,70 @@ export default function HomeScreen({ me, error, onOpen }) {
   let summary = t('loadingDay')
   if (error) summary = error === 'Open this app from Telegram.' ? t('openFromTelegram') : t('loadFailed', error)
   else if (today) summary = todo
-    ? t('todayTodo', today.due, today.new)
+    ? t('todayTodo', today.due || null, today.new || null)   // null, not 0: a formatted "0" would count as text
     : today.done ? t('doneToday', today.done) : t('nothingToReview')
 
-  const extras = []
-  if (streak?.current) extras.push(t('streakLine', streak.current, streak.studied_today))
-  if (exam != null) extras.push(exam === 0 ? t('examToday') : t('examIn', exam))
+  // The cat's mood follows the day
+  const mood = error ? 'unsure' : !today ? 'hello' : todo ? 'hello' : today.done ? 'proud' : 'sleep'
+  const headline = error ? t('buddyOops') : todo || !today ? t('buddyGo') : today.done ? t('buddyDone') : t('buddyRest')
 
   return (
     <div className="screen">
-      <h1 className="greeting"><span className="jp" dir="ltr">{greeting(t)}{name}</span></h1>
-      <p className="lede">{summary}</p>
+      <header className="home-head">
+        <div>
+          <h1 className="greeting"><span className="jp" dir="ltr">{greeting(t)}{name}</span></h1>
+        </div>
+        <div className="head-actions">
+          <button className="icon-btn" onClick={() => setLang(lang === 'fa' ? 'en' : 'fa')}
+            aria-label={t('language')} title={t('language')}>{lang === 'fa' ? 'EN' : 'فا'}</button>
+          <button className="icon-btn" onClick={() => onOpen('settings')} aria-label={t('titles.settings')}>
+            <Icon name="gear" />
+          </button>
+        </div>
+      </header>
 
-      <button className="btn" disabled={!todo} onClick={() => onOpen('review')}>
-        {todo ? t('startReviewing') : t('allCaughtUp')}
-      </button>
-      {extras.length > 0 && <p className="note" style={{ textAlign: 'center' }}>{extras.join('. ')}.</p>}
+      <section className="buddy">
+        <div className="buddy-top">
+          <CatFace mood={mood} size={104} />
+          <div className="bubble" role="status"><b>{headline}</b>{summary}</div>
+        </div>
+        {todo || !today ? (
+          <button className="btn" disabled={!todo} onClick={() => onOpen('review')}>
+            {t('startReviewing')}{todo > 0 && <span className="count">{num(todo)}</span>}
+          </button>
+        ) : (
+          <button className="btn" onClick={() => onOpen('quiz')}>{t('takeQuiz')}</button>
+        )}
+      </section>
+
+      {(streak || exam != null) && (
+        <div className="chips">
+          {streak && (
+            <span className={`chip c-sun ${streak.studied_today ? 'is-lit' : ''}`}>
+              <Icon name="flame" size={20} />{streak.current ? t('streakChip', streak.current) : t('streakStart')}
+            </span>
+          )}
+          {exam != null && (
+            <span className="chip c-sakura"><Icon name="flag" size={20} />{exam === 0 ? t('examToday') : t('examIn', exam)}</span>
+          )}
+        </div>
+      )}
 
       <h2 className="group-title">{t('practice')}</h2>
-      <div className="group">
-        <Row title={t('titles.quiz')} sub={t('quizSub')} onClick={() => onOpen('quiz')} />
-        <Row title={t('titles.words')} sub={t('wordsSub')} onClick={() => onOpen('words')} />
+      <div className="tiles">
+        <button className="tile t-sakura" onClick={() => onOpen('quiz')}>
+          <span className="tile-icon"><Icon name="quiz" size={24} /></span>
+          <div><b>{t('titles.quiz')}</b><span>{t('quizSub')}</span></div>
+        </button>
+        <button className="tile t-mint" onClick={() => onOpen('words')}>
+          <span className="tile-icon"><Icon name="book" size={24} /></span>
+          <div><b>{t('titles.words')}</b><span>{t('wordsSub')}</span></div>
+        </button>
+        <button className="tile t-sky wide" onClick={() => onOpen('stats')}>
+          <span className="tile-icon"><Icon name="chart" size={24} /></span>
+          <div><b>{t('titles.stats')}</b><span>{t('statsSub')}</span></div>
+        </button>
       </div>
-
-      <h2 className="group-title">{t('you')}</h2>
-      <div className="group">
-        <Row title={t('titles.stats')} sub={t('statsSub')} onClick={() => onOpen('stats')} />
-        <Row title={t('titles.settings')} sub={t('settingsSub')} onClick={() => onOpen('settings')} />
-      </div>
-
-      <h2 className="group-title">{fa ? 'زبان / Language' : 'Language / زبان'}</h2>
-      <Seg options={Object.keys(LANGS)} value={lang} onChange={setLang} label={l => LANGS[l]} />
     </div>
   )
 }

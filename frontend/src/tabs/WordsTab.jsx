@@ -2,6 +2,8 @@ import { useState, useEffect, useRef } from 'react'
 import { api } from '../api'
 import { LEVELS, levelLabel, Example, LevelTag, Seg } from '../levels'
 import { useT, meaningOf, exampleOf } from '../i18n'
+import Icon from '../Icon'
+import { CatFace } from '../quiz/Cat'
 
 const PAGE_SIZE = 50
 const FILTERS = [...LEVELS, 'MY']
@@ -36,8 +38,8 @@ function WordRow({ w, open, onToggle }) {
           )}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 8 }}>
             <span className="row-sub"><LevelTag level={w.level} />{w.topic_en ? `  ${w.topic_ja ? (fa ? w.topic_ja : `${w.topic_ja}（${w.topic_en}）`) : w.topic_en}` : ''}</span>
-            <button className="btn-text" onClick={addToReviews} disabled={inReviews}
-              style={{ color: inReviews ? 'var(--hint)' : undefined }}>
+            <button className={`pill ${inReviews ? 'is-done' : ''}`} onClick={addToReviews} disabled={inReviews}>
+              <Icon name={inReviews ? 'check' : 'plus'} size={16} stroke={2.6} />
               {inReviews ? t('inReviews') : t('addToReviews')}
             </button>
           </div>
@@ -87,12 +89,15 @@ export default function WordsTab() {
 
   return (
     <div className="screen">
-      <input className="search" type="search" placeholder={t('searchPh')} dir="auto"
-        value={search} onChange={e => setSearch(e.target.value)} autoCorrect="off" spellCheck={false}
-        aria-label={t('searchLabel')} />
+      <div className="searchbox">
+        <Icon name="search" size={20} />
+        <input className="search" type="search" placeholder={t('searchPh')} dir="auto"
+          value={search} onChange={e => setSearch(e.target.value)} autoCorrect="off" spellCheck={false}
+          aria-label={t('searchLabel')} />
+      </div>
 
       <div style={{ marginTop: 12 }}>
-        <Seg options={FILTERS} value={level} onChange={setLevel} label={l => levelLabel(l, t)} />
+        <Seg scroll options={FILTERS} value={level} onChange={setLevel} label={l => levelLabel(l, t)} />
       </div>
 
       {topics.length > 0 && (
@@ -111,6 +116,7 @@ export default function WordsTab() {
 
       {!loading && !error && words.length === 0 && (
         <div className="empty">
+          <CatFace mood="unsure" size={110} />
           {level === 'MY' ? t('noMyWords') : t('noMatch')}
         </div>
       )}

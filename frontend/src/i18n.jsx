@@ -33,6 +33,9 @@ const STR = {
     statsSub: "Streak, calendar and this week's ranking",
     settingsSub: 'Language, level, new words per day, my words',
     language: 'Language',
+    buddyGo: "Let's study!", buddyDone: 'Great work today!', buddyRest: 'All quiet. Nap time…', buddyOops: 'Hmm…',
+    streakChip: n => `${n}-day streak`, streakStart: 'Start a streak today',
+    takeQuiz: 'Take a quiz instead', switchLang: 'فارسی',
 
     // levels
     all: 'All', mine: 'Mine', myWord: 'My word',
@@ -150,6 +153,9 @@ const STR = {
     statsSub: 'روزهای پیاپی، تقویم و رتبه‌بندی این هفته',
     settingsSub: 'زبان، سطح، واژه تازه در روز، واژه‌های من',
     language: 'زبان',
+    buddyGo: 'بیا درس بخوانیم!', buddyDone: 'امروز عالی بودی!', buddyRest: 'خبری نیست. وقت چرت است…', buddyOops: 'هوم…',
+    streakChip: n => `${n} روز پیاپی`, streakStart: 'زنجیره را از امروز شروع کنید',
+    takeQuiz: 'به‌جایش آزمونک بدهید', switchLang: 'English',
 
     all: 'همه', mine: 'مال من', myWord: 'واژه من',
 
