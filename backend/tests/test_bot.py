@@ -52,13 +52,9 @@ def test_bot_crash_alerts_admin_and_apologises(client, user, monkeypatch):
     assert any("Sorry" in p.get("text", "") for ep, p in calls if ep == "sendMessage")
 
 
-def test_cron_needs_key_and_sends_once(client, user):
+
+def test_scheduled_messages_are_gone(client, user):
+    assert client.get("/cron?key=s3cret").status_code in (404, 405)
     uid, _ = user
-    assert client.get("/cron").status_code == 403
-    replies_to(client, update(300, "/start", uid))
-    now = userdb.now_hhmm(userdb.get_user(uid))
-    userdb.update_settings(uid, word_time=now, reminder_time=now)
-    first = client.get("/cron", headers={"Authorization": "Bearer s3cret"}).json()
-    second = client.get("/cron?key=s3cret").json()
-    assert first["ok"] and first["words"] >= 1
-    assert second["words"] == 0
+    for i, cmd in enumerate(["/time word 08:00", "/reminders off"], 400):
+        assert not [c for c in replies_to(client, update(i, cmd, uid)) if c[0] == "sendMessage"]

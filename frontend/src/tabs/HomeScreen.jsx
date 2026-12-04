@@ -47,7 +47,7 @@ export default function HomeScreen({ me, error, onOpen }) {
       <h2 className="group-title">You</h2>
       <div className="group">
         <Row title="Progress" sub="Streak, calendar and this week's ranking" onClick={() => onOpen('stats')} />
-        <Row title="Settings" sub="Level, new words per day, reminders, my words" onClick={() => onOpen('settings')} />
+        <Row title="Settings" sub="Level, new words per day, my words" onClick={() => onOpen('settings')} />
       </div>
     </div>
   )

@@ -20,9 +20,9 @@ export default function SettingsTab({ onSaved }) {
   async function save() {
     setSaving(true)
     try {
-      const { level, new_per_day, word_time, reminder_time, notify, public_name, exam_date } = u
-      await api.saveSettings({ level, new_per_day: Number(new_per_day), word_time, reminder_time,
-                               notify: !!notify, public_name: public_name || null, exam_date: exam_date || null })
+      const { level, new_per_day, public_name, exam_date } = u
+      await api.saveSettings({ level, new_per_day: Number(new_per_day),
+                               public_name: public_name || null, exam_date: exam_date || null })
       setSaved(true)
       onSaved?.()
     } catch (e) { alert(e.message) }
@@ -69,22 +69,6 @@ export default function SettingsTab({ onSaved }) {
         </label>
       </div>
 
-      <h2 className="group-title">Messages from the bot</h2>
-      <div className="group">
-        <label className="row">
-          <div className="row-main"><div className="row-title">Send messages</div></div>
-          <input type="checkbox" checked={!!u.notify} onChange={e => set('notify', e.target.checked)}
-            style={{ width: 22, height: 22, accentColor: 'var(--accent)' }} />
-        </label>
-        <label className="row">
-          <div className="row-main"><div className="row-title">Word of the day</div></div>
-          <input type="time" value={u.word_time} onChange={e => set('word_time', e.target.value)} />
-        </label>
-        <label className="row">
-          <div className="row-main"><div className="row-title">Review reminder</div><div className="row-sub">Only sent when reviews are waiting</div></div>
-          <input type="time" value={u.reminder_time} onChange={e => set('reminder_time', e.target.value)} />
-        </label>
-      </div>
 
       <h2 className="group-title">Weekly ranking</h2>
       <div className="group">
