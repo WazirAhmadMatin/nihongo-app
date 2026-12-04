@@ -11,8 +11,8 @@ The caption under the cat still follows three moods: 80%+, 60–79% and below 60
 
 ```
 frontend/src/assets/cats/
-  win/   dance-01.gif  dance-02.gif  jump-01.gif  party-01.gif  happy-01.gif  celebration-01.gif
-  lose/  crying-01.gif crying-02.gif angry-01.gif angry-02.gif grumpy-01.gif  sad-01.gif  disappointed-01.gif
+  win/   dance-01.gif
+  lose/  (empty for now: a loss shows the drawn cat face until GIFs are added)
 ```
 
 The code is in `frontend/src/quiz/ResultCat.jsx`. The results screen that uses it is `frontend/src/quiz/QuizEnd.jsx`.
@@ -62,12 +62,8 @@ Nothing crashes either way: a broken file is skipped and another one is tried, a
 
 ## The current GIFs: source and licence
 
-All 13 GIFs were drawn for this app by `tools/make_cat_gifs.py`, which draws each frame in code (SVG) and joins the frames with ffmpeg. They are the project's own artwork, so you can use them freely in the app.
-
-To redraw them, run `pip install cairosvg`, then `python3 tools/make_cat_gifs.py` (this also needs ffmpeg). To add a new animation, write a function in that script and list it in `ANIMS`.
-
 | File | Source | Licence |
 |---|---|---|
-| win/*.gif, lose/*.gif (13 files) | `tools/make_cat_gifs.py`, made for this project | Project's own |
+| win/dance-01.gif | Viral "dancing kitten" meme GIF, supplied by the app owner | **Unknown.** The rights belong to whoever filmed the kitten. Added at the owner's request. Replace it if anyone objects or if the app is published more widely. |
 
-When you add GIFs from elsewhere, add a row for each file with its page URL, author and licence. Pixabay Content License, CC0 and public domain need no credit. CC BY needs the author's name, and the name shown here is enough.
+When you add a GIF, add a row with its page URL, author and licence. Pixabay Content License, CC0 and public domain need no credit. CC BY needs the author's name, and the name shown here is enough.
