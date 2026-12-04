@@ -63,7 +63,7 @@ export default function Cat({ mood, caption }) {
         </g>
         <Mouth mood={mood} />
       </svg>
-      <figcaption>{caption}</figcaption>
+      {caption && <figcaption>{caption}</figcaption>}
     </figure>
   )
 }

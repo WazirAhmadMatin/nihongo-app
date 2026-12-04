@@ -108,7 +108,7 @@ export default function ResultCat({ win, mood, caption }) {
           onLoad={() => setLoaded(true)} onError={broken} />}
       </div>
       {cat?.giphy && <div className="giphy-credit">Powered by GIPHY</div>}
-      <figcaption>{caption}</figcaption>
+      {caption && <figcaption>{caption}</figcaption>}
     </figure>
   )
 }

@@ -287,3 +287,61 @@ mark { background: color-mix(in srgb, var(--accent) 18%, transparent); color: in
 }
 .gif-cat figcaption { margin-top: 12px; }
 .giphy-credit { margin-top: 4px; font-size: 11px; color: var(--hint); letter-spacing: .02em; }
+
+/* ── Results reveal: big cat, then caption, count-up score, buttons ── */
+.reveal-hero {
+  position: relative; margin: -8px -16px 0; overflow: hidden;
+  border-radius: 0 0 28px 28px;
+  background: color-mix(in srgb, #f5c84c 22%, var(--surface));
+}
+.reveal.is-lose .reveal-hero { background: color-mix(in srgb, #6fb7f2 22%, var(--surface)); }
+.reveal-hero .cat { margin: 0; position: relative; }
+.reveal-hero .gif-frame {
+  width: 100%; aspect-ratio: auto; height: min(50vh, 420px); border-radius: 0; background-color: transparent;
+}
+.reveal-hero .gif-frame.is-loaded { background: #000; }
+.reveal-hero .gif-cat.is-win .gif-frame.is-loaded { animation: none; }
+.reveal-hero > .cat:not(.gif-cat) { height: min(50vh, 420px); display: grid; place-items: center; }
+.reveal-hero > .cat:not(.gif-cat) svg { width: min(62vw, 260px); height: auto; }
+.reveal-hero .giphy-credit {
+  position: absolute; right: 12px; bottom: 10px; margin: 0; padding: 3px 8px; border-radius: 999px;
+  background: rgba(0, 0, 0, .45); color: #fff; font-size: 10px;
+}
+:root[dir="rtl"] .reveal-hero .giphy-credit { right: auto; left: 12px; }
+
+/* entrance of the whole hero: wins zoom in, losses shake */
+.reveal.is-win .reveal-hero { animation: hero-in .6s cubic-bezier(.2, .9, .3, 1) both; }
+.reveal.is-lose .reveal-hero { animation: hero-in .45s ease-out both, hero-shake .5s .45s ease-in-out both; }
+@keyframes hero-in { from { transform: scale(1.06); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes hero-shake {
+  0%, 100% { transform: none } 15% { transform: translateX(-10px) rotate(-1deg) } 30% { transform: translateX(9px) rotate(1deg) }
+  45% { transform: translateX(-7px) } 60% { transform: translateX(5px) } 75% { transform: translateX(-3px) }
+}
+
+.reveal-caption {
+  margin: 20px 8px 0; text-align: center; font-size: 24px; line-height: 1.25; font-weight: 800; letter-spacing: -.01em;
+}
+.reveal .score { padding-top: 8px; }
+.reveal .score b { display: inline-block; min-width: 1ch; }
+
+/* staged entrances: set --d (delay) per element */
+.rv { animation: rv-up .5s cubic-bezier(.2, .9, .3, 1.15) both; animation-delay: var(--d, 0s); }
+.rv-pop { animation: rv-pop .55s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: var(--d, 0s); }
+@keyframes rv-up { from { opacity: 0; transform: translateY(18px) } to { opacity: 1; transform: none } }
+@keyframes rv-pop { 0% { opacity: 0; transform: scale(.5) } 70% { opacity: 1; transform: scale(1.08) } 100% { transform: none } }
+
+/* confetti over the whole screen, falls once */
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 20; }
+.confetti i {
+  position: absolute; top: -16px; display: block;
+  animation-name: confetti-fall; animation-timing-function: cubic-bezier(.25, .4, .5, 1); animation-fill-mode: both;
+}
+@keyframes confetti-fall {
+  0% { transform: translate(0, 0) rotate(0); opacity: 1 }
+  85% { opacity: 1 }
+  100% { transform: translate(var(--drift), 105vh) rotate(var(--rot)); opacity: 0 }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-hero, .rv, .rv-pop { animation: none !important; }
+}
