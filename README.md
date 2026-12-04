@@ -71,7 +71,7 @@ In a normal browser (outside Telegram), the backend must run with `DEV_MODE=1`. 
 
 1. **Neon:** create a project and copy the connection string (`postgresql://…`).
 2. **Vercel → New Project → this repo, Root Directory `backend`.** Set these environment variables:
-   `BOT_TOKEN`, `DATABASE_URL` (from Neon), `CRON_SECRET` (any long random text, used once in step 4), and `WEBAPP_URL` (the frontend URL, from step 3).
+   `BOT_TOKEN`, `DATABASE_URL` (from Neon), `CRON_SECRET` (any long random text, used in step 4 and by the daily cat-GIF refresh), `WEBAPP_URL` (the frontend URL, from step 3), and `GIPHY_API_KEY` (free from developers.giphy.com, for the results-screen cats; optional).
 3. **Vercel → New Project → this repo, Root Directory `frontend`.** Set `VITE_API_URL` to the backend URL.
 4. Open `https://<backend>/telegram/setup?key=<CRON_SECRET>` once. This connects Telegram to the bot.
 5. **BotFather → Menu Button.** Set it to the frontend URL.

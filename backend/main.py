@@ -16,7 +16,9 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-import alerts, userdb, vocab
+import alerts, gifs, userdb, vocab
+import logging
+log = logging.getLogger("api")
 from auth import current_user, DEV_MODE
 from vocab import WORDS, BY_ID, LEVELS, filter_words, public
 from quizlib import norm, mode_pool, answer_of, make_choice_details, meaning_of
@@ -433,6 +435,28 @@ def quiz_stop(uid: int = Depends(me)):
     if not q:
         return {"stopped": True, "summary": {"correct": 0, "total": 0, "pct": 0, "history": []}}
     return {"stopped": True, "summary": _summary(q, uid)}
+
+# ── Cat GIFs for the results screen (GIPHY) ───────────────────────────────────
+@app.get("/cats")
+def get_cats(avoid: str = "", n: int = 3):
+    """A few random win and lose cats. The app preloads one of each during the quiz."""
+    skip = {a for a in avoid.split(",") if a}
+    n = max(1, min(n, 5))
+    try:
+        return {"win": gifs.pick("win", n, skip), "lose": gifs.pick("lose", n, skip), "source": "giphy"}
+    except Exception as e:   # GIPHY or the DB having a bad moment must never break the results screen
+        log.warning("cats failed: %s", e)
+        return {"win": [], "lose": [], "source": "giphy"}
+
+
+@app.get("/cats/refresh")
+def refresh_cats(request: Request, key: Optional[str] = None):
+    """Daily cron (vercel.json): re-fill the GIF stock. Needs CRON_SECRET."""
+    _check_key(key, request)
+    if not gifs.api_key():
+        raise HTTPException(503, "GIPHY_API_KEY is not set.")
+    return {k: len(gifs.refresh(k)) for k in ("win", "lose")}
+
 
 # ── Stats ──────────────────────────────────────────────────────────────────────
 @app.get("/stats")

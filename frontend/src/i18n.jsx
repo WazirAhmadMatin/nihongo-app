@@ -65,6 +65,8 @@ const STR = {
 
     // quiz end
     ofRight: (c, t, p) => `of ${t} right (${p}%)`,
+    cat_proud: 'Nailed it. Smug cat approves.', cat_unsure: 'Hmm… almost.', cat_cry: 'Why is Japanese like this…',
+    showAnalysis: 'Show result analysis', hideAnalysis: 'Hide result analysis', wordsMet: 'Words met in this level',
     verdictGood: 'Very good.', verdictOk: 'Not bad. Keep going.', verdictBad: 'These need more practice.',
     avgPace: s => `${s} s per question on average`, ranOut: n => `${n} ran out of time`,
     metEvery: n => `You've met every word in this set (${n}).`,
@@ -176,6 +178,8 @@ const STR = {
     secondsLeft: n => `${n} ثانیه مانده`,
 
     ofRight: (c, t, p) => `از ${t} درست (${p}٪)`,
+    cat_proud: 'عالی بود! گربه راضی است.', cat_unsure: 'هوم… نزدیک بود.', cat_cry: 'چرا ژاپنی این‌قدر سخت است…',
+    showAnalysis: 'نمایش تحلیل نتیجه', hideAnalysis: 'بستن تحلیل نتیجه', wordsMet: 'واژه‌های دیده‌شده در این سطح',
     verdictGood: 'خیلی خوب.', verdictOk: 'بد نیست. ادامه بدهید.', verdictBad: 'این‌ها تمرین بیشتری لازم دارند.',
     avgPace: s => `به‌طور میانگین ${s} ثانیه برای هر سؤال`, ranOut: n => `${n} سؤال وقتش تمام شد`,
     metEvery: n => `همه واژه‌های این مجموعه را دیده‌اید (${n}).`,

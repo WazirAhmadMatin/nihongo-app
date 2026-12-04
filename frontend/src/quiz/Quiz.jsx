@@ -6,6 +6,7 @@ import QuizSetup from './QuizSetup'
 import { useT } from '../i18n'
 import QuizQuestion from './QuizQuestion'
 import QuizEnd from './QuizEnd'
+import { prefetchCats } from './catStock'
 
 export default function Quiz({ defaultLevel = 'N4', presetMissed = false }) {
   const [settings, setSettings] = useState({
@@ -24,6 +25,7 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false }) {
       const { mode, level, topic, missed, count, timeLimit } = settings
       const q = await api.quizStart({ level, topic: missed ? null : topic, total: count, mode, missed_only: missed, time_limit: timeLimit })
       setQuestion(q); setSummary(null)
+      prefetchCats()             // the results cat loads while the user answers
       setProgress({ done: 0, total: q.quiz_total, correct: 0 })
       setPhase('question')
     } catch (e) { alert(serverMsg(e.message)) }

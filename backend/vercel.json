@@ -1,0 +1,3 @@
+{
+  "crons": [{ "path": "/cats/refresh", "schedule": "17 3 * * *" }]
+}
