@@ -40,6 +40,7 @@ def _load() -> list[dict]:
             "reading":        reading,
             "romaji":         d["romaji"] or "",
             "english":        d["meaning"] or "",
+            "persian":        d.get("persian") or "",
             "hint":           d["hint"] or "",
             "pos":            ", ".join(_split(d["pos"])),
             "pos_list":       _split(d["pos"]),
@@ -51,6 +52,7 @@ def _load() -> list[dict]:
             "topic_en":       d["topic_en"] or "",
             "example_jp":     d["example_ja"] or "",
             "example_en":     d["example_en"] or "",
+            "example_fa":     d.get("example_fa") or "",
             "example_target": d["example_target"] or "",
             "also_in":        _split(d["also_in"]),
             "has_kanji":      bool(_KANJI_RE.search(d["word"] or "")),
@@ -96,12 +98,12 @@ def search(q: str, level: Optional[str] = None, limit: int = 0) -> list[dict]:
     exact, prefix, part = [], [], []
     for w in filter_words(level):
         fields = [w["kanji"], w["reading"], w["romaji"].lower()]
-        meanings = [m.strip() for m in re.split(r"[,/;]", w["english"].lower())]
+        meanings = [m.strip() for m in re.split(r"[,/;،]", w["english"].lower() + "," + w["persian"])]
         if q in fields or q in meanings:
             exact.append(w)
         elif any(f.startswith(q) for f in fields if f) or any(m.startswith(q) for m in meanings):
             prefix.append(w)
-        elif q in w["kanji"] or q in w["reading"] or q in w["english"].lower():
+        elif q in w["kanji"] or q in w["reading"] or q in w["english"].lower() or q in w["persian"]:
             part.append(w)
     out = exact + prefix + part
     return out[:limit] if limit else out

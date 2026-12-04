@@ -1,0 +1,272 @@
+// Interface text in English and Persian. The user picks the language in Settings
+// (or on the home screen); in Persian the whole app runs right-to-left in Vazirmatn.
+import { createContext, useContext, useEffect } from 'react'
+
+export const LANGS = { en: 'English', fa: 'فارسی' }
+
+const enPlural = (n, word, many = word + 's') => `${n} ${n === 1 ? word : many}`
+
+// Strings are plain text or functions of (n, …). `num` formats numbers for the language.
+const STR = {
+  en: {
+    loading: 'Loading…',
+    home: 'Home',
+    titles: { review: 'Review', quiz: 'Quiz', words: 'Word list', stats: 'Progress', settings: 'Settings' },
+    crashed: 'Something went wrong.', reload: 'Reload',
+    noConnection: 'No connection. Check your internet and try again.',
+
+    // home
+    greet: ['こんばんは', 'おはよう', 'こんにちは'],
+    loadingDay: 'Loading your day…',
+    openFromTelegram: 'Open this app from the bot in Telegram to see your words.',
+    loadFailed: e => `Couldn't load your words: ${e}`,
+    todayTodo: (due, nw) => [due && enPlural(due, 'review'), nw && enPlural(nw, 'new word')].filter(Boolean).join(' and ') + ' today.',
+    doneToday: n => `Done for today: ${enPlural(n, 'answer')}. New words come tomorrow.`,
+    nothingToReview: 'Nothing to review right now.',
+    streakLine: (n, today) => `${enPlural(n, 'day')} in a row${today ? '' : ', study today to keep it'}`,
+    examToday: 'JLPT is today. 頑張って!',
+    examIn: n => `JLPT in ${enPlural(n, 'day')}`,
+    startReviewing: 'Start reviewing', allCaughtUp: 'All caught up',
+    practice: 'Practice', you: 'You',
+    quizSub: 'Meanings, readings and fill-in-the-blank',
+    wordsSub: 'All 9,205 words, by level and topic',
+    statsSub: "Streak, calendar and this week's ranking",
+    settingsSub: 'Language, level, new words per day, my words',
+    language: 'Language',
+
+    // levels
+    all: 'All', mine: 'Mine', myWord: 'My word',
+
+    // quiz setup
+    modes: {
+      meaning: ['Meaning', 'See the word, choose the English'],
+      reverse: ['Reverse', 'See the English, choose the word'],
+      reading: ['Reading', 'See the kanji, choose the hiragana, like the JLPT'],
+      cloze:   ['Fill in the blank', 'Choose the missing word in a sentence'],
+    },
+    type: 'Type', level: 'Level', words: 'Words', allWords: 'All words', onlyMissed: "Only words I've missed",
+    topic: 'Topic', anyTopic: 'Any topic',
+    toFix: n => `${n} words to fix in this set.`,
+    metAll: n => `You've met all ${n} words here. Now the ones you saw longest ago come first.`,
+    metSome: (a, b) => `You've met ${a} of ${b} words here. New ones come first, with a word you missed every fifth question.`,
+    questions: 'Questions', timePerQ: 'Time per question', noLimit: 'No limit', secs: n => `${n} s`,
+    timeoutNote: 'If time runs out, the question counts as wrong.',
+    whenWrong: 'When I answer wrong', showAnswer: 'Show me the answer', tryAgain: 'Let me try again',
+    tryAgainSub: 'Only your first answer counts toward your score',
+    starting: 'Starting…', startQuiz: 'Start quiz',
+
+    // quiz question
+    of: (a, b) => `${a} of ${b}`, endQuiz: 'End quiz',
+    ask: { meaning: 'What does it mean?', reverse: 'Which word is it?', reading: 'How is it read?', cloze: 'Which word fills the blank?' },
+    notThat: 'Not that one.', again: 'Try again.',
+    timesUp: "Time's up.", answerIs: 'The answer is', right: 'Right.',
+    gotItOnTry: n => `Got it on try ${n}.`, stillMiss: 'It still counts as a miss.',
+    secondsLeft: n => `${n} seconds left`,
+
+    // quiz end
+    ofRight: (c, t, p) => `of ${t} right (${p}%)`,
+    verdictGood: 'Very good.', verdictOk: 'Not bad. Keep going.', verdictBad: 'These need more practice.',
+    avgPace: s => `${s} s per question on average`, ranOut: n => `${n} ran out of time`,
+    metEvery: n => `You've met every word in this set (${n}).`,
+    metOf: (a, b, c) => `${a} of ${b} words met. ${c} to go.`,
+    timeChart: 'Time per question', tapBar: 'Tap a bar to see that question below.',
+    sameAgain: 'Same quiz again', changeSettings: 'Change settings',
+    review: 'Review', mistakes: n => `Mistakes (${n})`, allN: n => `All (${n})`,
+    noMistakes: 'No mistakes. Every answer was right.',
+    missedComeBack: 'Words you missed come up more often in your next quizzes.',
+    rightL: 'Right', wrongL: 'Wrong', outOfTime: 'Out of time',
+    correctAnswer: 'correct answer', yourAnswer: 'your answer', correctYours: 'correct answer, your answer',
+    limitS: n => `limit ${n}s`,
+
+    // review
+    grades: ['Again', 'Hard', 'Good', 'Easy'],
+    nextToday: 'today', nextTomorrow: 'tomorrow', nextDays: n => `${n} days`, nextMonths: n => `${n} mo`, nextYears: n => `${n} yr`,
+    loadingCards: 'Loading your cards…', cardsFailed: e => `Couldn't load your cards: ${e}`, retry: 'Try again',
+    allDone: (n, a) => `That's everything for today: ${enPlural(n, 'answer')}${a ? `, ${a} to look at again` : ''}.`,
+    nothingDue: 'Nothing is due right now.',
+    moreToday: 'New words arrive tomorrow. For more today, raise "New words per day" in Settings or take a quiz.',
+    backHome: 'Back to home', newWord: 'New word', reviewL: 'Review', left: n => `${n} left`,
+    sayIt: 'Say the reading and meaning, then tap the card.', showAnswerBtn: 'Show answer',
+
+    // words
+    searchPh: '財布, さいふ, saifu or wallet', searchLabel: 'Search words',
+    wordCount: n => `${n} ${n === 1 ? 'word' : 'words'}. Tap one for its example.`,
+    wordsFailed: e => `Couldn't load words: ${e}`,
+    noMyWords: 'No words of your own yet. Add them in Settings, or send /add to the bot.',
+    noMatch: 'No word matches that. Try the reading in hiragana or the English meaning.',
+    showMore: n => `Show more (${n} left)`,
+    inReviews: 'In your reviews', addToReviews: 'Add to reviews',
+
+    // stats
+    dayStreak: 'day streak', bestStreak: 'best streak', answers: 'answers', correct: 'correct',
+    examIsToday: 'Your JLPT is today. 頑張って!', examIsIn: (n, d) => `Your JLPT is in ${enPlural(n, 'day')} (${d}).`,
+    lastWeeks: n => `Last ${n} weeks`, calNote: 'Each square is a day. Darker means more answers.',
+    byLevel: 'Words by level', knownOf: (k, l, t) => `${k} known, ${l} learning, of ${t}`,
+    knownNote: 'A word counts as known once its next review is three weeks or more away.',
+    missMost: 'Words you miss most', quizMe: 'Quiz me on these',
+    thisWeek: 'This week', youMark: ' (you)', nAnswers: n => enPlural(n, 'answer'),
+    nobody: 'Nobody has joined the ranking yet.',
+    hiddenRank: "You're hidden from the ranking. Add a display name in Settings to join.",
+    resetBtn: 'Reset my progress', resetConfirm: "Delete all your progress: reviews, streak and stats? This can't be undone.",
+    statsFailed: e => `Couldn't load your progress: ${e}`,
+
+    // settings
+    study: 'Study', myLevel: 'My level', myLevelSub: 'New words come from this level',
+    perDay: 'New words per day', examDate: 'JLPT date',
+    ranking: 'Weekly ranking', displayName: 'Display name', hidden: 'Hidden',
+    rankingNote: 'Leave it empty to stay out of the ranking.',
+    saving: 'Saving…', saved: 'Saved', save: 'Save settings',
+    myWords: 'My words', word: 'Word', reading: 'Reading', meaning: 'Meaning',
+    meaningPh: "can't handle hot food", addWord: 'Add word',
+    myWordsNote: 'Words from class, work or anime. They go straight into your reviews.',
+    del: 'Delete', delConfirm: w => `Delete ${w}?`,
+    settingsFailed: e => `Couldn't load your settings: ${e}`,
+    langNote: 'Meanings, sentences and all the menus switch to this language. The bot follows too.',
+  },
+
+  fa: {
+    loading: 'در حال بارگذاری…',
+    home: 'خانه',
+    titles: { review: 'مرور', quiz: 'آزمونک', words: 'فهرست واژه‌ها', stats: 'پیشرفت', settings: 'تنظیمات' },
+    crashed: 'مشکلی پیش آمد.', reload: 'بارگذاری دوباره',
+    noConnection: 'اتصال برقرار نیست. اینترنت را بررسی کنید و دوباره امتحان کنید.',
+
+    greet: ['こんばんは', 'おはよう', 'こんにちは'],
+    loadingDay: 'در حال آماده کردن برنامه امروز…',
+    openFromTelegram: 'برای دیدن واژه‌هایتان، این برنامه را از ربات در تلگرام باز کنید.',
+    loadFailed: e => `واژه‌ها بارگذاری نشدند: ${e}`,
+    todayTodo: (due, nw) => [due && `${due} مرور`, nw && `${nw} واژه تازه`].filter(Boolean).join(' و ') + ' برای امروز.',
+    doneToday: n => `کار امروز تمام شد: ${n} پاسخ. واژه‌های تازه فردا می‌آیند.`,
+    nothingToReview: 'فعلاً چیزی برای مرور نیست.',
+    streakLine: (n, today) => `${n} روز پشت سر هم${today ? '' : '؛ امروز هم بخوانید تا قطع نشود'}`,
+    examToday: 'آزمون JLPT امروز است. 頑張って!',
+    examIn: n => `${n} روز تا آزمون JLPT`,
+    startReviewing: 'شروع مرور', allCaughtUp: 'همه را مرور کرده‌اید',
+    practice: 'تمرین', you: 'شما',
+    quizSub: 'معنی، خوانش و جای خالی',
+    wordsSub: 'همه ۹٬۲۰۵ واژه، بر اساس سطح و موضوع',
+    statsSub: 'روزهای پیاپی، تقویم و رتبه‌بندی این هفته',
+    settingsSub: 'زبان، سطح، واژه تازه در روز، واژه‌های من',
+    language: 'زبان',
+
+    all: 'همه', mine: 'مال من', myWord: 'واژه من',
+
+    modes: {
+      meaning: ['معنی', 'واژه را ببینید، معنی فارسی را انتخاب کنید'],
+      reverse: ['برعکس', 'معنی فارسی را ببینید، واژه ژاپنی را انتخاب کنید'],
+      reading: ['خوانش', 'کانجی را ببینید، هیراگانا را انتخاب کنید، مثل JLPT'],
+      cloze:   ['جای خالی', 'واژه جاافتاده در جمله را انتخاب کنید'],
+    },
+    type: 'نوع', level: 'سطح', words: 'واژه‌ها', allWords: 'همه واژه‌ها', onlyMissed: 'فقط واژه‌هایی که اشتباه زده‌ام',
+    topic: 'موضوع', anyTopic: 'همه موضوع‌ها',
+    toFix: n => `${n} واژه در این مجموعه باید درست شود.`,
+    metAll: n => `همه ${n} واژه این‌جا را دیده‌اید. حالا آن‌هایی که زودتر دیده‌اید اول می‌آیند.`,
+    metSome: (a, b) => `${a} واژه از ${b} واژه این‌جا را دیده‌اید. واژه‌های تازه اول می‌آیند و هر پنج سؤال یک بار، واژه‌ای که اشتباه زده‌اید.`,
+    questions: 'تعداد سؤال', timePerQ: 'زمان هر سؤال', noLimit: 'نامحدود', secs: n => `${n} ثانیه`,
+    timeoutNote: 'اگر زمان تمام شود، سؤال غلط حساب می‌شود.',
+    whenWrong: 'وقتی اشتباه جواب می‌دهم', showAnswer: 'جواب را نشانم بده', tryAgain: 'بگذار دوباره امتحان کنم',
+    tryAgainSub: 'فقط جواب اول در امتیاز حساب می‌شود',
+    starting: 'در حال شروع…', startQuiz: 'شروع آزمونک',
+
+    of: (a, b) => `${a} از ${b}`, endQuiz: 'پایان آزمونک',
+    ask: { meaning: 'معنی آن چیست؟', reverse: 'کدام واژه است؟', reading: 'چطور خوانده می‌شود؟', cloze: 'کدام واژه جای خالی را پر می‌کند؟' },
+    notThat: 'این نیست.', again: 'دوباره امتحان کنید.',
+    timesUp: 'وقت تمام شد.', answerIs: 'جواب:', right: 'درست است.',
+    gotItOnTry: n => `در بار ${n} درست زدید.`, stillMiss: 'باز هم اشتباه حساب می‌شود.',
+    secondsLeft: n => `${n} ثانیه مانده`,
+
+    ofRight: (c, t, p) => `از ${t} درست (${p}٪)`,
+    verdictGood: 'خیلی خوب.', verdictOk: 'بد نیست. ادامه بدهید.', verdictBad: 'این‌ها تمرین بیشتری لازم دارند.',
+    avgPace: s => `به‌طور میانگین ${s} ثانیه برای هر سؤال`, ranOut: n => `${n} سؤال وقتش تمام شد`,
+    metEvery: n => `همه واژه‌های این مجموعه را دیده‌اید (${n}).`,
+    metOf: (a, b, c) => `${a} از ${b} واژه دیده شده. ${c} واژه مانده.`,
+    timeChart: 'زمان هر سؤال', tapBar: 'روی یک ستون بزنید تا آن سؤال را پایین ببینید.',
+    sameAgain: 'همین آزمونک دوباره', changeSettings: 'تغییر تنظیمات',
+    review: 'مرور پاسخ‌ها', mistakes: n => `اشتباه‌ها (${n})`, allN: n => `همه (${n})`,
+    noMistakes: 'بدون اشتباه. همه جواب‌ها درست بود.',
+    missedComeBack: 'واژه‌هایی که اشتباه زدید در آزمونک‌های بعدی بیشتر می‌آیند.',
+    rightL: 'درست', wrongL: 'غلط', outOfTime: 'وقت تمام شد',
+    correctAnswer: 'جواب درست', yourAnswer: 'جواب شما', correctYours: 'جواب درست، جواب شما',
+    limitS: n => `حد ${n} ثانیه`,
+
+    grades: ['دوباره', 'سخت', 'خوب', 'آسان'],
+    nextToday: 'امروز', nextTomorrow: 'فردا', nextDays: n => `${n} روز`, nextMonths: n => `${n} ماه`, nextYears: n => `${n} سال`,
+    loadingCards: 'در حال بارگذاری کارت‌ها…', cardsFailed: e => `کارت‌ها بارگذاری نشدند: ${e}`, retry: 'دوباره امتحان کنید',
+    allDone: (n, a) => `کار امروز تمام شد: ${n} پاسخ${a ? `، ${a} واژه برای نگاه دوباره` : ''}.`,
+    nothingDue: 'فعلاً چیزی برای مرور نیست.',
+    moreToday: 'واژه‌های تازه فردا می‌آیند. اگر امروز بیشتر می‌خواهید، «واژه تازه در روز» را در تنظیمات بیشتر کنید یا آزمونک بدهید.',
+    backHome: 'برگشت به خانه', newWord: 'واژه تازه', reviewL: 'مرور', left: n => `${n} مانده`,
+    sayIt: 'خوانش و معنی را بگویید، بعد روی کارت بزنید.', showAnswerBtn: 'نشان دادن جواب',
+
+    searchPh: '財布، さいふ، saifu یا کیف پول', searchLabel: 'جستجوی واژه',
+    wordCount: n => `${n} واژه. برای دیدن مثال روی یکی بزنید.`,
+    wordsFailed: e => `واژه‌ها بارگذاری نشدند: ${e}`,
+    noMyWords: 'هنوز واژه‌ای از خودتان ندارید. در تنظیمات اضافه کنید یا به ربات /add بفرستید.',
+    noMatch: 'واژه‌ای پیدا نشد. خوانش را با هیراگانا یا معنی را به فارسی بنویسید.',
+    showMore: n => `نمایش بیشتر (${n} مانده)`,
+    inReviews: 'در مرورهای شما', addToReviews: 'افزودن به مرور',
+
+    dayStreak: 'روز پیاپی', bestStreak: 'بهترین رکورد', answers: 'پاسخ', correct: 'درست',
+    examIsToday: 'آزمون JLPT شما امروز است. 頑張って!', examIsIn: (n, d) => `${n} روز تا آزمون JLPT شما (${d}).`,
+    lastWeeks: n => `${n} هفته گذشته`, calNote: 'هر مربع یک روز است. پررنگ‌تر یعنی پاسخ بیشتر.',
+    byLevel: 'واژه‌ها بر اساس سطح', knownOf: (k, l, t) => `${k} بلدم، ${l} در حال یادگیری، از ${t}`,
+    knownNote: 'واژه وقتی «بلدم» حساب می‌شود که مرور بعدی‌اش سه هفته یا بیشتر بعد باشد.',
+    missMost: 'واژه‌هایی که بیشتر اشتباه می‌زنید', quizMe: 'از همین‌ها آزمونک بگیر',
+    thisWeek: 'این هفته', youMark: ' (شما)', nAnswers: n => `${n} پاسخ`,
+    nobody: 'هنوز کسی در رتبه‌بندی نیست.',
+    hiddenRank: 'شما در رتبه‌بندی پنهان هستید. برای شرکت، در تنظیمات یک نام نمایشی بگذارید.',
+    resetBtn: 'پاک کردن پیشرفت من', resetConfirm: 'همه پیشرفت شما (مرورها، روزهای پیاپی و آمار) پاک شود؟ این کار برگشت‌پذیر نیست.',
+    statsFailed: e => `پیشرفت شما بارگذاری نشد: ${e}`,
+
+    study: 'مطالعه', myLevel: 'سطح من', myLevelSub: 'واژه‌های تازه از این سطح می‌آیند',
+    perDay: 'واژه تازه در روز', examDate: 'تاریخ آزمون JLPT',
+    ranking: 'رتبه‌بندی هفتگی', displayName: 'نام نمایشی', hidden: 'پنهان',
+    rankingNote: 'اگر خالی بگذارید، در رتبه‌بندی نمی‌آیید.',
+    saving: 'در حال ذخیره…', saved: 'ذخیره شد', save: 'ذخیره تنظیمات',
+    myWords: 'واژه‌های من', word: 'واژه', reading: 'خوانش', meaning: 'معنی',
+    meaningPh: 'غذای داغ نمی‌تواند بخورد', addWord: 'افزودن واژه',
+    myWordsNote: 'واژه‌هایی از کلاس، کار یا انیمه. مستقیم به مرورهای شما اضافه می‌شوند.',
+    del: 'حذف', delConfirm: w => `${w} حذف شود؟`,
+    settingsFailed: e => `تنظیمات بارگذاری نشد: ${e}`,
+    langNote: 'معنی‌ها، جمله‌ها و همه منوها به این زبان می‌شوند. ربات هم همین‌طور.',
+  },
+}
+
+// Server messages, for the Persian interface
+const SERVER_FA = {
+  'No missed words yet. Nice!': 'هنوز واژه اشتباهی ندارید. آفرین!',
+  'No words found for this selection.': 'برای این انتخاب واژه‌ای پیدا نشد.',
+  'No fill-in-the-blank sentences for this selection yet.': 'برای این انتخاب هنوز جمله جای خالی نیست.',
+  'No active quiz. Start a new one.': 'آزمونک فعالی نیست. یکی تازه شروع کنید.',
+  'Open this app from Telegram.': 'این برنامه را از تلگرام باز کنید.',
+  'No connection. Check your internet and try again.': STR.fa.noConnection,
+}
+
+export const LangContext = createContext({ lang: 'en', setLang: () => {} })
+
+export function useT() {
+  const { lang, setLang } = useContext(LangContext)
+  const S = STR[lang] || STR.en
+  const fmt = lang === 'fa' ? new Intl.NumberFormat('fa-IR') : new Intl.NumberFormat('en-US')
+  const num = n => (typeof n === 'number' ? fmt.format(n) : n)
+  // t('key', …args): numbers in args are formatted for the language
+  const t = (key, ...args) => {
+    const v = key.split('.').reduce((o, k) => o?.[k], S)
+    return typeof v === 'function' ? v(...args.map(num)) : v ?? key
+  }
+  const serverMsg = m => (lang === 'fa' && SERVER_FA[m]) || m
+  return { t, lang, setLang, num, serverMsg, fa: lang === 'fa' }
+}
+
+// Meaning and example translation of a word in the chosen language
+export function meaningOf(w, lang) { return lang === 'fa' ? (w.persian || w.english) : w.english }
+export function exampleOf(w, lang) { return lang === 'fa' ? (w.example_fa || w.example_en) : w.example_en }
+
+// Puts the page in the language's direction and font
+export function useDocumentLang(lang) {
+  useEffect(() => {
+    const root = document.documentElement
+    root.lang = lang
+    root.dir = lang === 'fa' ? 'rtl' : 'ltr'
+  }, [lang])
+}

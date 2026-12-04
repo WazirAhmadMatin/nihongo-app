@@ -19,7 +19,7 @@ from pydantic import BaseModel
 import alerts, userdb, vocab
 from auth import current_user, DEV_MODE
 from vocab import WORDS, BY_ID, LEVELS, filter_words, public
-from quizlib import norm, mode_pool, answer_of, make_choice_details
+from quizlib import norm, mode_pool, answer_of, make_choice_details, meaning_of
 
 @asynccontextmanager
 async def lifespan(_app):
@@ -99,6 +99,7 @@ class SettingsRequest(BaseModel):
     tz: Optional[str] = None
     public_name: Optional[str] = None
     exam_date: Optional[str] = None
+    lang: Optional[str] = None
 
 # ── Words ──────────────────────────────────────────────────────────────────────
 @app.get("/health")
@@ -140,7 +141,7 @@ def get_words(level: Optional[str] = None, topic: Optional[int] = None,
         words = userdb.my_words(uid)
         if search:
             q = search.lower()
-            words = [w for w in words if q in w["kanji"] or q in w["reading"] or q in w["english"].lower()]
+            words = [w for w in words if q in w["kanji"] or q in w["reading"] or q in w["english"].lower() or q in w.get("persian", "")]
     elif search:
         words = vocab.search(search, level)
         if topic is not None:
@@ -188,7 +189,7 @@ def get_me(uid: int = Depends(me)):
     q = userdb.queue(uid, limit=0)
     return {
         "user": {k: user[k] for k in ("user_id", "first_name", "level", "new_per_day",
-                                      "tz", "public_name", "exam_date")},
+                                      "tz", "public_name", "exam_date", "lang")},
         "today": {"due": q["due"], "new": q["new"], "done": q["done_today"]},
         "streak": userdb.streak(uid, user),
     }
@@ -251,25 +252,31 @@ def remove_my_word(word_id: str, uid: int = Depends(me)):
     return {"deleted": True}
 
 # ── Quiz ───────────────────────────────────────────────────────────────────────
-def card_payload(w: dict, mode: str) -> dict:
+def example_tr(w: dict, lang: str = "en") -> str:
+    """Translation of the example sentence in the user's language."""
+    return (w.get("example_fa") or w["example_en"]) if lang == "fa" else w["example_en"]
+
+
+def card_payload(w: dict, mode: str, lang: str = "en") -> dict:
     """Only what the question needs; the rest arrives with the answer."""
-    base = {"id": w["id"], "level": w["level"], "pos": w["pos"], "topic_en": w["topic_en"], "mode": mode}
+    base = {"id": w["id"], "level": w["level"], "pos": w["pos"], "topic_en": w["topic_en"],
+            "topic_ja": w["topic_ja"], "mode": mode, "lang": lang}
     if mode == "meaning":
         base.update(kanji=w["kanji"], reading=w["reading"], romaji=w["romaji"],
                     example_jp=w["example_jp"], example_target=w["example_target"])
     elif mode == "reverse":
-        base.update(english=w["english"], hint=w["hint"])
+        base.update(meaning=meaning_of(w, lang), hint=w["hint"] if lang == "en" else "")
     elif mode == "reading":
         base.update(kanji=w["kanji"])
     elif mode == "cloze":
         base.update(sentence=w["example_jp"].replace(w["example_target"], "＿＿", 1),
-                    example_en=w["example_en"])
+                    example_tr=example_tr(w, lang))
     return base
 
 
 def _brief(w: dict) -> dict:
-    return {k: w[k] for k in ("id", "kanji", "reading", "romaji", "english", "hint", "level",
-                              "example_jp", "example_en", "example_target")}
+    return {k: w[k] for k in ("id", "kanji", "reading", "romaji", "english", "persian", "hint", "level",
+                              "example_jp", "example_en", "example_fa", "example_target")}
 
 
 def quiz_order(pool: list[str], history: dict, total: int, missed_only: bool = False) -> list[str]:
@@ -305,11 +312,12 @@ def next_card(uid: int, q: dict) -> dict:
     q["seen"].append(wid)
     w = BY_ID[wid]
     # Never the same layout twice in a row: the right answer moves, earlier wrong options are swapped
-    choices = make_choice_details(w, q["mode"], last=userdb.last_choices(uid, wid, q["mode"]))
+    choices = make_choice_details(w, q["mode"], last=userdb.last_choices(uid, wid, q["mode"]),
+                                  lang=q.get("lang", "en"))
     userdb.save_last_choices(uid, wid, q["mode"], choices)
     q["current"] = {"word_id": wid, "choices": choices}
     return {"card_number": q["done"] + 1, "quiz_total": q["total"], "time_limit": q["time_limit"],
-            **card_payload(w, q["mode"]), "choices": [c["text"] for c in q["current"]["choices"]]}
+            **card_payload(w, q["mode"], q.get("lang", "en")), "choices": [c["text"] for c in q["current"]["choices"]]}
 
 
 @app.post("/quiz/start")
@@ -333,7 +341,7 @@ def quiz_start(req: QuizStartRequest, uid: int = Depends(me)):
     total = max(1, min(req.total, 100))
     history = userdb.quiz_history(uid)
     ids = [w["id"] for w in pool]
-    q = {"mode": req.mode, "pool": ids, "total": total,
+    q = {"mode": req.mode, "lang": userdb.lang_of(userdb.get_user(uid)), "pool": ids, "total": total,
          "order": quiz_order(ids, history, total, req.missed_only),
          "time_limit": max(0, min(req.time_limit or 0, 300)),
          "done": 0, "correct": 0, "streak": 0, "seen": [], "history": [],
@@ -362,7 +370,8 @@ def quiz_answer(req: AnswerRequest, uid: int = Depends(me)):
         raise HTTPException(400, "No active quiz. Start a new one.")
     w, mode = BY_ID[q["current"]["word_id"]], q["mode"]
     choices = q["current"]["choices"]
-    answer = answer_of(w, mode)
+    lang = q.get("lang", "en")
+    answer = answer_of(w, mode, lang)
     timed_out = bool(req.timed_out)
     ok = (not timed_out) and norm(req.answer or "") == norm(answer)
     userdb.record_quiz(uid, w["id"], ok, f"quiz:{mode}")
@@ -380,7 +389,7 @@ def quiz_answer(req: AnswerRequest, uid: int = Depends(me)):
         detailed.append({"text": c["text"], "correct": c["correct"], "why": c["why"],
                          "word": _brief(cw) if cw and not c["correct"] else None})
     q["history"].append({
-        "n": q["done"], "card": card_payload(w, mode), "word": _brief(w), "answer": answer,
+        "n": q["done"], "card": card_payload(w, mode, lang), "word": _brief(w), "answer": answer,
         "picked": None if timed_out else req.answer, "correct": ok, "timed_out": timed_out,
         "ms": max(0, min(int(req.ms or 0), 600000)), "choices": detailed,
     })
@@ -407,7 +416,7 @@ def _summary(q: dict, uid: int = None) -> dict:
         coverage = {"seen": sum(1 for i in q["pool"] if i in history), "total": len(q["pool"])}
     times = [h["ms"] for h in hist if not h["timed_out"]]
     return {
-        "correct": q["correct"], "total": q["done"], "mode": q["mode"],
+        "correct": q["correct"], "total": q["done"], "mode": q["mode"], "lang": q.get("lang", "en"),
         "pct": round(q["correct"] / q["done"] * 100) if q["done"] else 0,
         "time_limit": q["time_limit"],
         "avg_ms": round(sum(times) / len(times)) if times else None,

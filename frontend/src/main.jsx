@@ -2,6 +2,7 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App.jsx'
 import { BASE, reportError } from './api'
+import '@fontsource-variable/vazirmatn'
 import './index.css'
 
 // Wake the server while the app is still starting (free hosting sleeps when idle)
@@ -19,8 +20,8 @@ class ErrorBoundary extends React.Component {
     if (!this.state.failed) return this.props.children
     return (
       <div className="loading">
-        <p>Something went wrong.</p>
-        <button className="btn" onClick={() => location.reload()}>Reload</button>
+        <p>{document.documentElement.lang === 'fa' ? 'مشکلی پیش آمد.' : 'Something went wrong.'}</p>
+        <button className="btn" onClick={() => location.reload()}>{document.documentElement.lang === 'fa' ? 'بارگذاری دوباره' : 'Reload'}</button>
       </div>
     )
   }

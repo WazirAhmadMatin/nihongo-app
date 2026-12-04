@@ -2,7 +2,8 @@
 // (component structure based on caike/React-QuizComponent)
 import { useState } from 'react'
 import { api } from '../api'
-import QuizSetup, { MODES } from './QuizSetup'
+import QuizSetup from './QuizSetup'
+import { useT } from '../i18n'
 import QuizQuestion from './QuizQuestion'
 import QuizEnd from './QuizEnd'
 
@@ -15,6 +16,7 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false }) {
   const [progress, setProgress] = useState({ done: 0, total: 0, correct: 0 })
   const [summary,  setSummary]  = useState(null)
   const [loading,  setLoading]  = useState(false)
+  const { t, serverMsg } = useT()
 
   async function start() {
     setLoading(true)
@@ -24,7 +26,7 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false }) {
       setQuestion(q); setSummary(null)
       setProgress({ done: 0, total: q.quiz_total, correct: 0 })
       setPhase('question')
-    } catch (e) { alert(e.message) }
+    } catch (e) { alert(serverMsg(e.message)) }
     finally { setLoading(false) }
   }
 
@@ -49,19 +51,18 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false }) {
   if (phase === 'setup') return <QuizSetup settings={settings} onChange={setSettings} onStart={start} loading={loading} />
   if (phase === 'end')   return <QuizEnd summary={summary} onAgain={start} onReset={() => setPhase('setup')} />
 
-  const mode = MODES.find(m => m.id === question.mode)
   return (
     <div className="screen">
       <div className="progress" aria-hidden><div style={{ width: `${(progress.done / progress.total) * 100}%` }} /></div>
       <div className="counter">
-        <span>{mode?.label}</span>
-        <span>{question.card_number} of {progress.total}</span>
+        <span>{t(`modes.${question.mode}`)?.[0]}</span>
+        <span>{t('of', question.card_number, progress.total)}</span>
       </div>
 
       <QuizQuestion key={question.card_number} question={question} onAnswer={answer} onNext={next} retry={settings.retry} />
 
       <div style={{ marginTop: 28, textAlign: 'center' }}>
-        <button className="btn-text btn-danger" onClick={stop}>End quiz</button>
+        <button className="btn-text btn-danger" onClick={stop}>{t('endQuiz')}</button>
       </div>
     </div>
   )

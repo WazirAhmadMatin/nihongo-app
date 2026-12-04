@@ -27,9 +27,17 @@ def mode_pool(words: list[dict], mode: str) -> list[dict]:
     return [w for w in words if w["english"]]
 
 
-def answer_of(w: dict, mode: str) -> str:
-    return {"meaning": w["english"], "reverse": w["kanji"],
+def meaning_of(w: dict, lang: str = "en") -> str:
+    """The word's meaning in the user's language (English or Persian)."""
+    return (w.get("persian") or w["english"]) if lang == "fa" else w["english"]
+
+
+def answer_of(w: dict, mode: str, lang: str = "en") -> str:
+    return {"meaning": meaning_of(w, lang), "reverse": w["kanji"],
             "reading": w["reading"], "cloze": w["example_target"]}[mode]
+
+
+ISO = lambda s: f"\u2068{s}\u2069"      # keeps Japanese/English runs in order inside Persian text
 
 
 def _kanji(s: str) -> set:
@@ -40,8 +48,19 @@ def _label(w: dict) -> str:
     return f"{w['kanji']}【{w['reading']}】" if w.get("reading") else w["kanji"]
 
 
-def _why(w: dict, mode: str) -> str:
+def _why(w: dict, mode: str, lang: str = "en") -> str:
     """Why a real word is the wrong answer."""
+    if lang == "fa":
+        fa = meaning_of(w, "fa")
+        if mode == "meaning":
+            return f"«{fa}» معنی {ISO(_label(w))} است."
+        if mode == "reverse":
+            return f"{ISO(_label(w))} یعنی «{fa}»."
+        if mode == "reading":
+            return f"{ISO(w['reading'])} خوانش {ISO(w['kanji'])} است ({fa})."
+        if w["example_target"] == w["kanji"]:
+            return f"{ISO(w['example_target'])} یعنی «{fa}» که به این جمله نمی‌خورد."
+        return f"{ISO(w['example_target'])} از {ISO(_label(w))} به معنی «{fa}» است که به این جمله نمی‌خورد."
     if mode == "meaning":
         return f"“{w['english']}” is {_label(w)}."
     if mode == "reverse":
@@ -65,28 +84,49 @@ _SMALL = {"ゃ": "や", "ゅ": "ゆ", "ょ": "よ"}
 _DOUBLE_OK = set("かきくけこさしすせそたちつてとぱぴぷぺぽ")
 
 
-def reading_traps(r: str) -> list[tuple[str, str]]:
+_TRAP_FA = {
+    "long_missing": "کشش صدا جا افتاده: {a} است، نه {b}.",
+    "no_tsu":       "\u2068っ\u2069 کوچک جا افتاده.",
+    "extra_tsu":    "این واژه \u2068っ\u2069 کوچک ندارد.",
+    "voice":        "{a} است، نه {b}.",
+    "small":        "{a} کوچک است، نه {b} بزرگ.",
+    "extra_long":   "کشش صدا ندارد: {a} است، نه {b}.",
+}
+_TRAP_EN = {
+    "long_missing": "The long vowel is missing: it's {a}, not {b}.",
+    "no_tsu":       "The small っ is missing.",
+    "extra_tsu":    "There's no small っ in this word.",
+    "voice":        "It's {a}, not {b}.",
+    "small":        "It's a small {a}, not a big {b}.",
+    "extra_long":   "There's no long vowel: it's {a}, not {b}.",
+}
+
+
+def reading_traps(r: str, lang: str = "en") -> list[tuple[str, str]]:
     """Misreadings of r, each with an explanation. JLPT 漢字読み distractors look like these."""
+    T = _TRAP_FA if lang == "fa" else _TRAP_EN
+    iso = ISO if lang == "fa" else (lambda s: s)
+    msg = lambda k, a="", b="": T[k].format(a=iso(a), b=iso(b))
     out = []
     for i, ch in enumerate(r):
         prev = r[i - 1] if i else ""
         mora = r[i - 2:i] if i >= 2 and prev in _SMALL else prev          # しょ, not ょ
         if ch == "う" and prev and (prev in _O_ROW or prev in _U_ROW):        # こう→こ
-            out.append((r[:i] + r[i + 1:], f"The long vowel is missing: it's {mora}う, not {mora}."))
+            out.append((r[:i] + r[i + 1:], msg("long_missing", mora + "う", mora)))
         if ch == "い" and prev in _E_ROW:                                      # せい→せ
-            out.append((r[:i] + r[i + 1:], f"The long vowel is missing: it's {mora}い, not {mora}."))
+            out.append((r[:i] + r[i + 1:], msg("long_missing", mora + "い", mora)))
         if ch == "っ":
-            out.append((r[:i] + r[i + 1:], "The small っ is missing."))
+            out.append((r[:i] + r[i + 1:], msg("no_tsu")))
         elif i and ch in _DOUBLE_OK and prev not in "っんー" and "っ" not in r:
-            out.append((r[:i] + "っ" + r[i:], "There's no small っ in this word."))
+            out.append((r[:i] + "っ" + r[i:], msg("extra_tsu")))
         if ch in _VOICE:
-            out.append((r[:i] + _VOICE[ch] + r[i + 1:], f"It's {ch}, not {_VOICE[ch]}."))
+            out.append((r[:i] + _VOICE[ch] + r[i + 1:], msg("voice", ch, _VOICE[ch])))
         if ch in _SMALL:
-            out.append((r[:i] + _SMALL[ch] + r[i + 1:], f"It's a small {ch}, not a big {_SMALL[ch]}."))
+            out.append((r[:i] + _SMALL[ch] + r[i + 1:], msg("small", ch, _SMALL[ch])))
     for i, ch in enumerate(r):                                                 # こ→こう
         nxt = r[i + 1] if i + 1 < len(r) else ""
         if ch in _O_ROW and nxt not in "うおー":
-            out.append((r[:i + 1] + "う" + r[i + 1:], f"There's no long vowel: it's {ch}, not {ch}う."))
+            out.append((r[:i + 1] + "う" + r[i + 1:], msg("extra_long", ch, ch + "う")))
             break
     seen, uniq = {r}, []
     for text, why in out:
@@ -130,7 +170,8 @@ def _similar_pools(word: dict, mode: str, same_lv: list[dict]) -> list[tuple[lis
     return [([w for w in shares_kanji if w["reading"]], 1), (close, 3)]
 
 
-def make_choice_details(word: dict, mode: str, n: int = 4, last: dict | None = None) -> list[dict]:
+def make_choice_details(word: dict, mode: str, n: int = 4, last: dict | None = None,
+                        lang: str = "en") -> list[dict]:
     """Options as dicts: {text, correct, why, word_id}. `why` explains each wrong option.
 
     `last` is how this word was shown to the same user before ({"pos", "wrong"}): the right
@@ -139,19 +180,20 @@ def make_choice_details(word: dict, mode: str, n: int = 4, last: dict | None = N
     last = last or {}
     key = lambda t: norm(re.sub(r"\([^)]*\)", "", t))      # "(my) wife" and "wife" count as the same
     seen_before = {key(t) for t in last.get("wrong", [])}
-    picks = _pick_wrong(word, mode, n, avoid=seen_before)
+    picks = _pick_wrong(word, mode, n, avoid=seen_before, lang=lang)
     if len(picks) < n - 1:                                 # small pool: reuse some earlier options
-        picks = _pick_wrong(word, mode, n, avoid=set(), start=picks)
+        picks = _pick_wrong(word, mode, n, avoid=set(), start=picks, lang=lang)
     random.shuffle(picks)
     spots = [i for i in range(n) if i != last.get("pos")] or list(range(n))
     choices = list(picks)
-    choices.insert(random.choice(spots), {"text": answer_of(word, mode), "correct": True, "why": None,
+    choices.insert(random.choice(spots), {"text": answer_of(word, mode, lang), "correct": True, "why": None,
                                           "word_id": word["id"]})
     return choices
 
 
-def _pick_wrong(word: dict, mode: str, n: int, avoid: set, start: list | None = None) -> list[dict]:
-    correct = answer_of(word, mode)
+def _pick_wrong(word: dict, mode: str, n: int, avoid: set, start: list | None = None,
+                lang: str = "en") -> list[dict]:
+    correct = answer_of(word, mode, lang)
     level = word["level"] if word["level"] in LEVELS else "N4"
     same_lv = mode_pool([w for w in filter_words(level) if w["id"] != word["id"]], mode)
     key = lambda t: norm(re.sub(r"\([^)]*\)", "", t))
@@ -165,7 +207,7 @@ def _pick_wrong(word: dict, mode: str, n: int, avoid: set, start: list | None = 
             picks.append({"text": text, "correct": False, "why": why, "word_id": wid})
 
     if mode == "reading":
-        for text, why in reading_traps(correct)[:2]:      # two traps …
+        for text, why in reading_traps(correct, lang)[:2]:      # two traps …
             add(text, why)
     pools = _similar_pools(word, mode, same_lv) + [(same_lv, n), (mode_pool(WORDS, mode), n)]
     for pool, take in pools:                              # … the rest real, similar words
@@ -177,15 +219,15 @@ def _pick_wrong(word: dict, mode: str, n: int, avoid: set, start: list | None = 
             if len(picks) >= n - 1 or got >= take:
                 break
             before = len(picks)
-            add(answer_of(w, mode), _why(w, mode), w["id"])
+            add(answer_of(w, mode, lang), _why(w, mode, lang), w["id"])
             got += len(picks) - before
         if len(picks) >= n - 1:
             break
     if mode == "reading":
-        for text, why in reading_traps(correct):
+        for text, why in reading_traps(correct, lang):
             add(text, why)
     return picks
 
 
-def make_choices(word: dict, mode: str, n: int = 4) -> list[str]:
-    return [c["text"] for c in make_choice_details(word, mode, n)]
+def make_choices(word: dict, mode: str, n: int = 4, lang: str = "en") -> list[str]:
+    return [c["text"] for c in make_choice_details(word, mode, n, lang=lang)]

@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react'
 import { api } from '../api'
-import { plural } from '../levels'
+import { useT, meaningOf } from '../i18n'
 
 const WEEKS = 18
 
 // Study calendar: one square per day, last WEEKS weeks, Monday first
-function Calendar({ days, today }) {
+function Calendar({ days, today, label }) {
   const counts = Object.fromEntries(days.map(d => [d.day, d.reviews]))
   const end = new Date(today + 'T00:00:00')
   const first = new Date(end)
@@ -24,101 +24,102 @@ function Calendar({ days, today }) {
     }
     cols.push(<div key={c}>{col}</div>)
   }
-  return <div className="cal" aria-label="Study calendar">{cols}</div>
+  return <div className="cal" dir="ltr" aria-label={label}>{cols}</div>
 }
 
 export default function StatsTab({ onQuizMissed }) {
   const [s,   setS]   = useState(null)
   const [lb,  setLb]  = useState(null)
   const [err, setErr] = useState(null)
+  const { t, num, lang, serverMsg } = useT()
 
   async function load() {
     try {
       const [a, b] = await Promise.all([api.stats(), api.leaderboard()])
       setS(a); setLb(b)
-    } catch (e) { setErr(e.message) }
+    } catch (e) { setErr(serverMsg(e.message)) }
   }
   useEffect(() => { load() }, [])
 
   async function doReset() {
-    if (!confirm("Delete all your progress: reviews, streak and stats? This can't be undone.")) return
+    if (!confirm(t('resetConfirm'))) return
     await api.reset()
     load()
   }
 
-  if (err) return <div className="empty">Couldn't load your progress: {err}</div>
-  if (!s)  return <div className="empty">Loading…</div>
+  if (err) return <div className="empty">{t('statsFailed', err)}</div>
+  if (!s)  return <div className="empty">{t('loading')}</div>
 
   const exam = s.exam_days_left
   return (
     <div className="screen">
       <div className="group figures" style={{ marginTop: 8 }}>
-        <div className="figure"><b>{s.streak.current}</b><span>day streak</span></div>
-        <div className="figure"><b>{s.streak.best}</b><span>best streak</span></div>
-        <div className="figure"><b>{s.total_reviews}</b><span>answers</span></div>
-        <div className="figure"><b>{s.accuracy}%</b><span>correct</span></div>
+        <div className="figure"><b>{num(s.streak.current)}</b><span>{t('dayStreak')}</span></div>
+        <div className="figure"><b>{num(s.streak.best)}</b><span>{t('bestStreak')}</span></div>
+        <div className="figure"><b>{num(s.total_reviews)}</b><span>{t('answers')}</span></div>
+        <div className="figure"><b>{num(s.accuracy)}{lang === 'fa' ? '٪' : '%'}</b><span>{t('correct')}</span></div>
       </div>
       {exam != null && exam >= 0 && (
-        <p className="note">{exam === 0 ? 'Your JLPT is today. 頑張って!' : `Your JLPT is in ${plural(exam, 'day')} (${s.exam_date}).`}</p>
+        <p className="note">{exam === 0 ? t('examIsToday') : t('examIsIn', exam, s.exam_date)}</p>
       )}
 
-      <h2 className="group-title">Last {WEEKS} weeks</h2>
+      <h2 className="group-title">{t('lastWeeks', WEEKS)}</h2>
       <div className="group">
-        <Calendar days={s.heatmap} today={s.today} />
-        <p className="note" style={{ textAlign: 'center', margin: '0 0 12px' }}>Each square is a day. Darker means more answers.</p>
+        <Calendar days={s.heatmap} today={s.today} label={t('lastWeeks', WEEKS)} />
+        <p className="note" style={{ textAlign: 'center', margin: '0 0 12px' }}>{t('calNote')}</p>
       </div>
 
-      <h2 className="group-title">Words by level</h2>
+      <h2 className="group-title">{t('byLevel')}</h2>
       <div className="group">
         {s.levels.map(lv => (
           <div className="row" key={lv.level} style={{ display: 'block' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
               <span className="lv" style={{ '--lv': `var(--${lv.level})`, fontSize: 15 }}>{lv.level}</span>
-              <span className="row-sub">{lv.mastered} known, {lv.learning} learning, of {lv.total.toLocaleString()}</span>
+              <span className="row-sub">{t('knownOf', lv.mastered, lv.learning, lv.total)}</span>
             </div>
-            <div className="bar">
+            <div className="bar" dir="ltr">
               <span style={{ width: `${(lv.mastered / lv.total) * 100}%`, background: `var(--${lv.level})` }} />
               <span style={{ width: `${(lv.learning / lv.total) * 100}%`, background: `color-mix(in srgb, var(--${lv.level}) 35%, transparent)` }} />
             </div>
           </div>
         ))}
       </div>
-      <p className="note">A word counts as known once its next review is three weeks or more away.</p>
+      <p className="note">{t('knownNote')}</p>
 
       {s.most_missed.length > 0 && (
         <>
-          <h2 className="group-title">Words you miss most</h2>
+          <h2 className="group-title">{t('missMost')}</h2>
           <div className="group">
             {s.most_missed.map(w => (
               <div className="row" key={w.id}>
-                <span className="jp" style={{ fontSize: 20, fontWeight: 600, minWidth: 64 }}>{w.kanji}</span>
+                <bdi className="jp" style={{ fontSize: 20, fontWeight: 600, minWidth: 64 }}>{w.kanji}</bdi>
                 <div className="row-main">
-                  <div className="row-sub" style={{ marginTop: 0 }}>{w.reading ? `${w.reading}: ` : ''}{w.english}</div>
+                  <div className="row-sub" style={{ marginTop: 0 }}>{w.reading && <bdi className="jp">{w.reading}</bdi>}{w.reading ? ': ' : ''}{meaningOf(w, lang)}</div>
                 </div>
-                <span className="row-value">{w.count}×</span>
+                <span className="row-value">{num(w.count)}×</span>
               </div>
             ))}
             <button className="row" onClick={onQuizMissed}>
-              <div className="row-main"><div className="row-title" style={{ color: 'var(--link)' }}>Quiz me on these</div></div>
+              <div className="row-main"><div className="row-title" style={{ color: 'var(--link)' }}>{t('quizMe')}</div></div>
             </button>
           </div>
         </>
       )}
 
-      <h2 className="group-title">This week</h2>
+      <h2 className="group-title">{t('thisWeek')}</h2>
       <div className="group">
         {lb?.board.length ? lb.board.map(e => (
           <div className="row" key={e.rank}>
-            <span className="muted" style={{ width: 22 }}>{e.rank}</span>
-            <div className="row-main"><div className="row-title" style={{ fontWeight: e.me ? 600 : 400 }}>{e.name}{e.me ? ' (you)' : ''}</div></div>
-            <span className="row-value">{plural(e.week, 'answer')}</span>
+            <span className="muted" style={{ width: 22 }}>{num(e.rank)}</span>
+            <div className="row-main"><div className="row-title" style={{ fontWeight: e.me ? 600 : 400 }}><bdi>{e.name}</bdi>{e.me ? t('youMark') : ''}</div></div>
+            <span className="row-value">{t('nAnswers', e.week)}</span>
           </div>
-        )) : <div className="row"><div className="row-main row-sub">Nobody has joined the ranking yet.</div></div>}
+        )) : <div className="row"><div className="row-main row-sub">{t('nobody')}</div></div>}
       </div>
-      {lb?.me && !lb.me.public && <p className="note">You're hidden from the ranking. Add a display name in Settings to join.</p>}
+      {lb?.me && !lb.me.public && <p className="note">{t('hiddenRank')}</p>}
 
       <div style={{ marginTop: 32, textAlign: 'center' }}>
-        <button className="btn-text btn-danger" onClick={doReset}>Reset my progress</button>
+        <button className="btn-text btn-danger" onClick={doReset}>{t('resetBtn')}</button>
       </div>
     </div>
   )

@@ -1,26 +1,22 @@
 import { useState, useEffect, useCallback } from 'react'
 import { api } from '../api'
-import { Example, LevelTag, plural, wordSize } from '../levels'
+import { Example, LevelTag, wordSize } from '../levels'
+import { useT, meaningOf, exampleOf } from '../i18n'
 
 // Again / Hard / Good / Easy. `nextDays` mirrors the server's schedule so each
 // button can say roughly when the word comes back.
-const GRADES = [
-  { g: 0, label: 'Again', cls: 'again' },
-  { g: 1, label: 'Hard',  cls: '' },
-  { g: 2, label: 'Good',  cls: 'good' },
-  { g: 3, label: 'Easy',  cls: '' },
-]
+const GRADES = [{ g: 0, cls: 'again' }, { g: 1, cls: '' }, { g: 2, cls: 'good' }, { g: 3, cls: '' }]
 
-function nextDays(interval, g) {
+function nextDays(interval, g, t) {
   const ivl = interval || 0
-  if (g === 0) return 'today'
+  if (g === 0) return t('nextToday')
   let d
   if (ivl < 1) d = g === 3 ? 4 : 1
   else if (g === 1) d = Math.max(ivl * 1.2, ivl + 1)
   else if (g === 2) d = Math.max(ivl * 2.5, ivl + 1)
   else d = Math.max(ivl * 3.25, ivl + 2)
   d = Math.round(d)
-  return d === 1 ? 'tomorrow' : d < 30 ? `${d} days` : d < 365 ? `${Math.round(d / 30)} mo` : `${Math.round(d / 365)} yr`
+  return d === 1 ? t('nextTomorrow') : d < 30 ? t('nextDays', d) : d < 365 ? t('nextMonths', Math.round(d / 30)) : t('nextYears', Math.round(d / 365))
 }
 
 export default function ReviewTab({ onDone }) {
@@ -31,6 +27,7 @@ export default function ReviewTab({ onDone }) {
   const [error,   setError]   = useState(null)
   const [session, setSession] = useState({ done: 0, again: 0, total: 0 })
   const [busy,    setBusy]    = useState(false)
+  const { t, lang, serverMsg } = useT()
 
   const load = useCallback(async () => {
     setLoading(true); setError(null)
@@ -38,7 +35,7 @@ export default function ReviewTab({ onDone }) {
       const d = await api.reviewQueue(30)
       setQueue(d.items)
       setSession(s => ({ ...s, total: s.done + d.items.length }))
-    } catch (e) { setError(e.message) }
+    } catch (e) { setError(serverMsg(e.message)) }
     finally { setLoading(false) }
   }, [])
 
@@ -68,7 +65,7 @@ export default function ReviewTab({ onDone }) {
         if (g === 0) rest.splice(Math.min(rest.length, 4), 0, { ...item, is_new: false, interval: 0 })
         return rest
       })
-    } catch (e) { alert(e.message) }
+    } catch (e) { alert(serverMsg(e.message)) }
     finally { setBusy(false) }
   }
 
@@ -88,11 +85,11 @@ export default function ReviewTab({ onDone }) {
     if (!loading && queue.length === 0 && session.done > 0) load()
   }, [queue.length])
 
-  if (loading && !w) return <div className="empty">Loading your cards…</div>
+  if (loading && !w) return <div className="empty">{t('loadingCards')}</div>
   if (error) return (
     <div className="screen">
-      <div className="empty">Couldn't load your cards: {error}</div>
-      <button className="btn-plain" onClick={load}>Try again</button>
+      <div className="empty">{t('cardsFailed', error)}</div>
+      <button className="btn-plain" onClick={load}>{t('retry')}</button>
     </div>
   )
 
@@ -100,12 +97,10 @@ export default function ReviewTab({ onDone }) {
     <div className="screen">
       <div className="empty">
         <span className="jp">お疲れさまでした</span>
-        {session.done
-          ? `That's everything for today: ${plural(session.done, 'answer')}${session.again ? `, ${session.again} to look at again` : ''}.`
-          : 'Nothing is due right now.'}
-        <br />New words arrive tomorrow. For more today, raise "New words per day" in Settings or take a quiz.
+        {session.done ? t('allDone', session.done, session.again) : t('nothingDue')}
+        <br />{t('moreToday')}
       </div>
-      <button className="btn" onClick={onDone}>Back to home</button>
+      <button className="btn" onClick={onDone}>{t('backHome')}</button>
     </div>
   )
 
@@ -114,12 +109,12 @@ export default function ReviewTab({ onDone }) {
     <div className="screen">
       <div className="progress" aria-hidden><div style={{ width: `${pct}%` }} /></div>
       <div className="counter">
-        <span>{item.is_new ? 'New word' : 'Review'}</span>
-        <span>{queue.length} left</span>
+        <span>{item.is_new ? t('newWord') : t('reviewL')}</span>
+        <span>{t('left', queue.length)}</span>
       </div>
 
       <div className={`tango ${turning ? 'turn' : ''}`} onClick={reveal}
-        role={shown ? undefined : 'button'} aria-label={shown ? undefined : 'Show the answer'}
+        role={shown ? undefined : 'button'} aria-label={shown ? undefined : t('showAnswerBtn')}
         style={{ cursor: shown ? 'default' : 'pointer' }}>
         <div className="tango-meta"><LevelTag level={w.level} /></div>
         <div className="tango-word" style={{ fontSize: wordSize(w.kanji) }}>{w.kanji}</div>
@@ -127,18 +122,18 @@ export default function ReviewTab({ onDone }) {
         {shown ? (
           <>
             {w.reading && <div className="tango-reading">{w.reading}</div>}
-            <div className="tango-meaning">{w.english}</div>
-            {w.hint && <div className="tango-hint">{w.hint}</div>}
+            <div className="tango-meaning">{meaningOf(w, lang)}</div>
+            {w.hint && lang === 'en' && <div className="tango-hint">{w.hint}</div>}
             {w.example_jp && (
               <>
                 <hr className="tango-rule" />
-                <p className="example-jp"><Example text={w.example_jp} target={w.example_target} /></p>
-                <p className="example-en">{w.example_en}</p>
+                <p className="example-jp" dir="ltr"><Example text={w.example_jp} target={w.example_target} /></p>
+                <p className="example-en" dir="auto">{exampleOf(w, lang)}</p>
               </>
             )}
           </>
         ) : (
-          <p className="tango-prompt">Say the reading and meaning, then tap the card.</p>
+          <p className="tango-prompt">{t('sayIt')}</p>
         )}
       </div>
 
@@ -146,12 +141,12 @@ export default function ReviewTab({ onDone }) {
         <div className="grades">
           {GRADES.map(b => (
             <button key={b.g} className={`grade ${b.cls}`} onClick={() => grade(b.g)} disabled={busy}>
-              {b.label}<small>{nextDays(item.interval, b.g)}</small>
+              {t('grades')[b.g]}<small>{nextDays(item.interval, b.g, t)}</small>
             </button>
           ))}
         </div>
       ) : (
-        <button className="btn" onClick={reveal}>Show answer</button>
+        <button className="btn" onClick={reveal}>{t('showAnswerBtn')}</button>
       )}
     </div>
   )

@@ -39,3 +39,26 @@ def test_no_repeated_sentences_within_a_level():
             dupes.append((seen[key], w["id"]))
         seen[key] = w["id"]
     assert not dupes, dupes[:10]
+
+
+def test_every_word_has_a_persian_meaning():
+    missing = [w["id"] for w in WORDS if not w["persian"].strip()]
+    assert not missing, f"{len(missing)} words without Persian, e.g. {missing[:10]}"
+
+
+def test_persian_is_in_persian_script():
+    import re
+    latin = re.compile(r"[A-Za-z]")
+    allowed = {"PIN"}                       # kept as-is, like the English term
+    bad = [w["id"] for w in WORDS
+           if not re.search(r"[؀-ۿ]", w["persian"])
+           or any(m not in allowed for m in latin.findall(w["persian"]) and re.findall(r"[A-Za-z]+", w["persian"]))]
+    assert not bad, bad[:10]
+
+
+def test_every_example_sentence_has_a_persian_translation():
+    import re
+    missing = [w["id"] for w in WORDS if not w["example_fa"].strip()]
+    assert not missing, f"{len(missing)} sentences without Persian, e.g. {missing[:10]}"
+    not_persian = [w["id"] for w in WORDS if not re.search(r"[؀-ۿ]", w["example_fa"])]
+    assert not not_persian, not_persian[:10]

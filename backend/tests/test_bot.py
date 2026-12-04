@@ -58,3 +58,21 @@ def test_scheduled_messages_are_gone(client, user):
     uid, _ = user
     for i, cmd in enumerate(["/time word 08:00", "/reminders off"], 400):
         assert not [c for c in replies_to(client, update(i, cmd, uid)) if c[0] == "sendMessage"]
+
+
+def test_persian_users_get_persian_replies(client, user):
+    import re
+    uid, _ = user
+    calls = replies_to(client, update(500, "/language fa", uid))
+    assert userdb.get_user(uid)["lang"] == "fa"
+    fa = re.compile(r"[؀-ۿ]")
+    for i, text in enumerate(["/start", "/help", "/today", "/stats", "/settings", "財布", "/quiz 1"], 510):
+        for ep, p in replies_to(client, update(i, text, uid)):
+            body = p.get("text") or p.get("question") or ""
+            if ep in ("sendMessage", "sendPoll"):
+                assert fa.search(body), f"{text}: {body[:80]}"
+            if ep == "sendPoll":
+                options = [o if isinstance(o, str) else o.get("text") for o in p["options"]]
+                assert all(fa.search(o) for o in options), options
+    replies_to(client, update(530, "/language en", uid))
+    assert userdb.get_user(uid)["lang"] == "en"
