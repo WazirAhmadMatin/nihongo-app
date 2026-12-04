@@ -244,3 +244,29 @@ mark { background: color-mix(in srgb, var(--accent) 18%, transparent); color: in
 .review-opt.is-picked::before { content: '✕'; color: var(--wrong); }
 .review-opt.is-right { font-weight: 600; }
 .tag { font-size: 12px; color: var(--hint); margin-inline-start: 6px; font-weight: 400; }
+
+/* Results cat */
+.cat { margin: 8px auto 0; text-align: center; }
+.cat svg { display: block; margin: 0 auto; animation: cat-pop .45s cubic-bezier(.2, 1.4, .4, 1) both; }
+.cat figcaption {
+  margin-top: 6px; font-size: 20px; font-weight: 800; letter-spacing: -.01em; color: var(--text);
+}
+.cat-cry .tear { animation: tear 1.6s ease-in infinite; }
+.cat-cry .tear.t2 { animation-delay: .8s; }
+@keyframes cat-pop { from { transform: scale(.6) rotate(-6deg); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes tear { 0% { transform: translateY(0); opacity: 1 } 80% { opacity: 1 } 100% { transform: translateY(10px); opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .cat svg, .cat-cry .tear { animation: none; } }
+
+/* Result analysis, closed until tapped */
+.analysis-toggle {
+  display: flex; align-items: center; justify-content: space-between; width: 100%;
+  margin-top: 22px; padding: 14px 16px; border: 0; border-radius: 12px;
+  background: var(--surface); color: var(--link);
+  font: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
+}
+.analysis-toggle .chev { flex: none; transition: transform .2s; color: var(--hint); }
+.analysis-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .analysis-toggle .chev { transition: none; } }
+.analysis-toggle:focus-visible { outline: 2px solid var(--right); outline-offset: 2px; }
+.cov-card { margin-top: 12px; padding: 14px 16px; }
+.cov-card .chart-title { margin-bottom: 8px; }

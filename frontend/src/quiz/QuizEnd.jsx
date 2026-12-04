@@ -1,7 +1,9 @@
-// Results: score, a time-per-question chart, and a review of every answer with explanations.
+// Results: a cat that reacts to the score, then a closed "Result analysis" section
+// (words met, time-per-question chart, review of every answer) that opens on tap.
 import { useState, useRef } from 'react'
 import { Example, Seg } from '../levels'
 import { useT, meaningOf, exampleOf } from '../i18n'
+import Cat from './Cat'
 
 const secs = ms => (ms / 1000).toFixed(ms < 10000 ? 1 : 0)
 
@@ -134,9 +136,11 @@ export default function QuizEnd({ summary, onAgain, onReset }) {
   const hist = s.history || []
   const mistakes = hist.filter(h => !h.correct)
   const [show, setShow] = useState(mistakes.length ? 'Mistakes' : 'All')
+  const [open, setOpen] = useState(false)
   const refs = useRef([])
   const list = show === 'Mistakes' ? mistakes : hist
 
+  const mood = s.pct >= 80 ? 'proud' : s.pct >= 60 ? 'unsure' : 'cry'
   const verdict = s.pct >= 80 ? t('verdictGood') : s.pct >= 60 ? t('verdictOk') : t('verdictBad')
   const pace = []
   if (s.avg_ms) pace.push(t('avgPace', Number(secs(s.avg_ms))))
@@ -150,48 +154,60 @@ export default function QuizEnd({ summary, onAgain, onReset }) {
 
   return (
     <div className="screen">
+      <Cat mood={mood} caption={t(`cat_${mood}`)} />
       <div className="score">
         <b>{num(s.correct)}</b><span>{t('ofRight', s.correct, s.total, s.pct)}</span>
         <p className="muted" style={{ fontSize: 14, marginTop: 4 }}>{verdict}{pace.length ? ` ${pace.join(lang === 'fa' ? '، ' : ', ')}.` : ''}</p>
-        {cov && cov.total > 0 && (
-          <div style={{ maxWidth: 260, margin: '12px auto 0' }}>
-            <div className="bar" role="img" aria-label={t('metOf', cov.seen, cov.total, cov.total - cov.seen)}>
-              <span style={{ width: `${(cov.seen / cov.total) * 100}%`, background: 'var(--right)' }} />
-            </div>
-            <p className="muted" style={{ fontSize: 13, marginTop: 4 }}>
-              {cov.seen >= cov.total ? t('metEvery', cov.total) : t('metOf', cov.seen, cov.total, cov.total - cov.seen)}
-            </p>
-          </div>
-        )}
       </div>
-
-      {hist.length > 0 && (
-        <div className="group chart-wrap" style={{ marginTop: 10 }}>
-          <div className="chart-title">{t('timeChart')}</div>
-          <div className="chart-sub">{t('tapBar')}</div>
-          <TimeChart history={hist} limit={s.time_limit} onPick={jumpTo} />
-        </div>
-      )}
 
       <div className="stack" style={{ marginTop: 16 }}>
         <button className="btn" onClick={onAgain}>{t('sameAgain')}</button>
         <button className="btn-plain" onClick={onReset}>{t('changeSettings')}</button>
       </div>
 
-      {hist.length > 0 && (
-        <>
-          <h2 className="group-title" style={{ marginTop: 28 }}>{t('review')}</h2>
-          <Seg options={['Mistakes', 'All']} value={show} onChange={setShow}
-            label={o => o === 'Mistakes' ? t('mistakes', mistakes.length) : t('allN', hist.length)} />
-          {list.length ? (
-            <div className="group" style={{ marginTop: 12 }}>
-              {list.map(h => <ReviewItem key={h.n} h={h} refEl={el => (refs.current[h.n - 1] = el)} />)}
+      <button className="analysis-toggle" aria-expanded={open} aria-controls="analysis" onClick={() => setOpen(o => !o)}>
+        <span>{t(open ? 'hideAnalysis' : 'showAnalysis')}</span>
+        <svg className="chev" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </button>
+
+      {open && (
+        <div id="analysis">
+          {cov && cov.total > 0 && (
+            <div className="group cov-card">
+              <div className="chart-title">{t('wordsMet')}</div>
+              <div className="bar" role="img" aria-label={t('metOf', cov.seen, cov.total, cov.total - cov.seen)}>
+                <span style={{ width: `${(cov.seen / cov.total) * 100}%`, background: 'var(--right)' }} />
+              </div>
+              <p className="muted" style={{ fontSize: 13, marginTop: 6 }}>
+                {cov.seen >= cov.total ? t('metEvery', cov.total) : t('metOf', cov.seen, cov.total, cov.total - cov.seen)}
+              </p>
             </div>
-          ) : (
-            <p className="empty">{t('noMistakes')}</p>
           )}
-          <p className="note">{t('missedComeBack')}</p>
-        </>
+
+          {hist.length > 0 && (
+            <div className="group chart-wrap" style={{ marginTop: 10 }}>
+              <div className="chart-title">{t('timeChart')}</div>
+              <div className="chart-sub">{t('tapBar')}</div>
+              <TimeChart history={hist} limit={s.time_limit} onPick={jumpTo} />
+            </div>
+          )}
+
+          {hist.length > 0 && (
+            <>
+              <h2 className="group-title" style={{ marginTop: 28 }}>{t('review')}</h2>
+              <Seg options={['Mistakes', 'All']} value={show} onChange={setShow}
+                label={o => o === 'Mistakes' ? t('mistakes', mistakes.length) : t('allN', hist.length)} />
+              {list.length ? (
+                <div className="group" style={{ marginTop: 12 }}>
+                  {list.map(h => <ReviewItem key={h.n} h={h} refEl={el => (refs.current[h.n - 1] = el)} />)}
+                </div>
+              ) : (
+                <p className="empty">{t('noMistakes')}</p>
+              )}
+              <p className="note">{t('missedComeBack')}</p>
+            </>
+          )}
+        </div>
       )}
     </div>
   )
