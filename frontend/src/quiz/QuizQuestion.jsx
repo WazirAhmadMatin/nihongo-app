@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { Example, LevelTag, wordSize } from '../levels'
 import { useT, meaningOf, exampleOf } from '../i18n'
 import QuizQuestionButton from './QuizQuestionButton'
+import { music } from '../music'
 
 const JP_CHOICES = new Set(['reverse', 'reading', 'cloze'])
 
@@ -74,6 +75,9 @@ function Timer({ limit, running, onTimeout }) {
     return () => cancelAnimationFrame(raf)
   }, [running])
   const low = left <= Math.min(5000, limit * 300)
+  // the music ticks faster while time is nearly out
+  useEffect(() => { music.setUrgent(running && low) }, [running, low])
+  useEffect(() => () => music.setUrgent(false), [])
   return (
     <>
       <div className={`timer ${low ? 'low' : ''}`} role="timer" aria-label={t('secondsLeft', Math.ceil(left / 1000))}>
