@@ -7,12 +7,29 @@ import Icon from './Icon'
 import SoundToggle from './SoundToggle'
 import { music } from './music'
 
-// Only the home screen is in the first download; each section loads when opened
-const QuizTab     = lazy(() => import('./tabs/QuizTab'))
-const WordsTab    = lazy(() => import('./tabs/WordsTab'))
-const ReviewTab   = lazy(() => import('./tabs/ReviewTab'))
-const StatsTab    = lazy(() => import('./tabs/StatsTab'))
-const SettingsTab = lazy(() => import('./tabs/SettingsTab'))
+// Only the home screen is in the first download; each section loads when opened.
+// After a new deploy, an app left open still points at the old section files,
+// which no longer exist. Then reload once to pick up the new version.
+function reloadOnce(err) {
+  const key = 'reloadedForUpdate'
+  let done = false
+  try { done = sessionStorage.getItem(key) === location.hash } catch {}
+  if (done) throw err                                   // already tried: show the error
+  try { sessionStorage.setItem(key, location.hash) } catch {}
+  location.reload()
+  return new Promise(() => {})                          // keep showing the loader meanwhile
+}
+const page = load => lazy(() => load().then(m => {
+  try { sessionStorage.removeItem('reloadedForUpdate') } catch {}
+  return m
+}, reloadOnce))
+window.addEventListener('vite:preloadError', e => { e.preventDefault(); reloadOnce(e.payload) })
+
+const QuizTab     = page(() => import('./tabs/QuizTab'))
+const WordsTab    = page(() => import('./tabs/WordsTab'))
+const ReviewTab   = page(() => import('./tabs/ReviewTab'))
+const StatsTab    = page(() => import('./tabs/StatsTab'))
+const SettingsTab = page(() => import('./tabs/SettingsTab'))
 
 const PATHS = ['review', 'quiz', 'words', 'stats', 'settings']
 // Bottom tab bar (settings opens from the gear on Home)
