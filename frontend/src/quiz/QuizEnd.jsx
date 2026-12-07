@@ -1,5 +1,5 @@
 // Results: a random cat GIF (or the drawn cat) that reacts to the score, then a closed "Result analysis" section
-// (words met, time-per-question chart, review of every answer) that opens on tap.
+// (score tiles, time-per-question chart, one compact row per answer) that opens on tap.
 import { useState, useRef, useEffect } from 'react'
 import { Example, Seg } from '../levels'
 import { useT, meaningOf, exampleOf } from '../i18n'
@@ -95,38 +95,59 @@ function TimeChart({ history, limit, onPick }) {
   )
 }
 
-function ReviewItem({ h, refEl }) {
+// One answer as a compact row: the word, what you picked, the time.
+// Tap it to see every option with why it was wrong, and the example sentence.
+function AnswerRow({ h, refEl, open, onToggle }) {
   const { t, lang } = useT()
-  const status = h.timed_out ? t('outOfTime') : h.correct ? t('rightL') : t('wrongL')
+  const state = h.timed_out ? 'late' : h.correct ? 'right' : 'wrong'
+  const jpOpt = h.card.mode !== 'meaning'
   return (
-    <div className="review-item" ref={refEl}>
-      <div className="review-q">
-        <span><span className="muted" style={{ fontSize: 13, marginInlineEnd: 8 }}>{h.n}.</span><Asked card={h.card} /></span>
-        <span className="row-sub" style={{ whiteSpace: 'nowrap', color: h.correct ? 'var(--hint)' : 'var(--text)', fontWeight: h.correct ? 400 : 600 }}>
-          {status}{!h.timed_out && h.ms ? `${lang === 'fa' ? '، ' : ', '}${t('secs', Number(secs(h.ms)))}` : ''}
+    <div className={`ans ans-${state} ${open ? 'is-open' : ''}`} ref={refEl}>
+      <button className="ans-head" aria-expanded={open} onClick={onToggle}>
+        <span className="ans-mark" aria-label={state === 'late' ? t('outOfTime') : state === 'right' ? t('rightL') : t('wrongL')}>
+          {state === 'right' ? '✓' : state === 'late' ? '⏱' : '✕'}
         </span>
-      </div>
-      <p className="row-sub" style={{ margin: '2px 0 8px' }}>
-        {h.word.reading && <bdi className="jp">{h.word.reading}</bdi>}{h.word.reading ? ': ' : ''}{meaningOf(h.word, lang)}
-      </p>
-      <div className="review-opts">
-        {h.choices.map(c => {
-          const picked = !c.correct && c.text === h.picked
-          return (
-            <div key={c.text} className={`review-opt ${c.correct ? 'is-right' : ''} ${picked ? 'is-picked' : ''}`}>
-              <bdi className={h.card.mode === 'meaning' ? '' : 'jp'}>{c.text}</bdi>
-              {c.correct && <span className="tag">{h.picked === c.text ? t('correctYours') : t('correctAnswer')}</span>}
-              {picked && <span className="tag">{t('yourAnswer')}</span>}
-              {!c.correct && c.why && <div className="why">{c.why}</div>}
+        <span className="ans-main">
+          <span className="ans-word"><Asked card={h.card} /></span>
+          {/* the right answer, in full */}
+          <span className="ans-sub">
+            {h.card.mode === 'reverse' ? (
+              <><bdi className="jp">{h.word.kanji}</bdi>{h.word.reading && h.word.reading !== h.word.kanji && <>{' · '}<bdi className="jp">{h.word.reading}</bdi></>}</>
+            ) : (
+              <>{h.word.reading && h.word.reading !== h.word.kanji && <><bdi className="jp">{h.word.reading}</bdi>{' · '}</>}{meaningOf(h.word, lang)}</>
+            )}
+          </span>
+          {!h.correct && (
+            <span className="ans-picked">
+              {h.timed_out ? t('noAnswer') : <>{t('youPicked')} <s><bdi className={jpOpt ? 'jp' : ''}>{h.picked}</bdi></s></>}
+            </span>
+          )}
+        </span>
+        <span className="ans-time">{h.timed_out ? '' : t('secs', Number(secs(h.ms)))}</span>
+        <svg className="chev" width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </button>
+      {open && (
+        <div className="ans-more">
+          <ul className="ans-opts">
+            {h.choices.map(c => {
+              const picked = c.text === h.picked
+              return (
+                <li key={c.text} className={c.correct ? 'is-right' : picked ? 'is-picked' : ''}>
+                  <bdi className={jpOpt ? 'jp' : ''}>{c.text}</bdi>
+                  {c.correct && <span className="tag">{picked ? t('correctYours') : t('correctAnswer')}</span>}
+                  {!c.correct && picked && <span className="tag">{t('yourAnswer')}</span>}
+                  {!c.correct && c.why && <div className="why">{c.why}</div>}
+                </li>
+              )
+            })}
+          </ul>
+          {h.word.example_jp && (
+            <div className="ans-ex">
+              <p className="jp" dir="ltr"><Example text={h.word.example_jp} target={h.word.example_target} /></p>
+              <p dir="auto">{exampleOf(h.word, lang)}</p>
             </div>
-          )
-        })}
-      </div>
-      {h.word.example_jp && (
-        <p className="example-en" dir="auto" style={{ marginTop: 6 }}>
-          <span className="jp" dir="ltr" style={{ color: 'var(--text)', fontSize: 15, display: 'block' }}><Example text={h.word.example_jp} target={h.word.example_target} /></span>
-          {exampleOf(h.word, lang)}
-        </p>
+          )}
+        </div>
       )}
     </div>
   )
@@ -139,6 +160,7 @@ export default function QuizEnd({ summary, onAgain, onReset }) {
   const mistakes = hist.filter(h => !h.correct)
   const [show, setShow] = useState(mistakes.length ? 'Mistakes' : 'All')
   const [open, setOpen] = useState(false)
+  const [openRow, setOpenRow] = useState(null)
   useEffect(() => {
     window.scrollTo(0, 0)
     const j = setTimeout(() => (s.pct >= 60 ? music.win() : music.lose()), 350)   // jingle with the reveal
@@ -156,6 +178,7 @@ export default function QuizEnd({ summary, onAgain, onReset }) {
 
   function jumpTo(i) {
     if (show === 'Mistakes' && hist[i].correct) setShow('All')
+    setOpenRow(i + 1)
     setTimeout(() => refs.current[i]?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50)
   }
 
@@ -184,21 +207,30 @@ export default function QuizEnd({ summary, onAgain, onReset }) {
       </button>
 
       {open && (
-        <div id="analysis">
-          {cov && cov.total > 0 && (
-            <div className="group cov-card">
-              <div className="chart-title">{t('wordsMet')}</div>
-              <div className="bar" role="img" aria-label={t('metOf', cov.seen, cov.total, cov.total - cov.seen)}>
-                <span style={{ width: `${(cov.seen / cov.total) * 100}%`, background: 'var(--right)' }} />
-              </div>
-              <p className="muted" style={{ fontSize: 13, marginTop: 6 }}>
-                {cov.seen >= cov.total ? t('metEvery', cov.total) : t('metOf', cov.seen, cov.total, cov.total - cov.seen)}
-              </p>
+        <div id="analysis" className="analysis">
+          {/* the quiz at a glance */}
+          <div className="stat-tiles">
+            <div className="stat">
+              <b>{num(s.correct)}<small>/{num(s.total)}</small></b>
+              <span>{t('rightL')}</span>
+              <div className="bar"><span style={{ width: `${s.pct}%`, background: 'var(--right)' }} /></div>
             </div>
-          )}
+            <div className="stat">
+              <b>{s.avg_ms ? num(Number(secs(s.avg_ms))) : '–'}<small>{t('sUnit')}</small></b>
+              <span>{t('avgTime')}</span>
+              {s.timed_out > 0 && <em>{t('ranOut', s.timed_out)}</em>}
+            </div>
+            {cov && cov.total > 0 && (
+              <div className="stat">
+                <b>{num(cov.seen)}<small>/{num(cov.total)}</small></b>
+                <span>{t('wordsMetShort')}</span>
+                <div className="bar"><span style={{ width: `${(cov.seen / cov.total) * 100}%`, background: 'var(--mint)' }} /></div>
+              </div>
+            )}
+          </div>
 
           {hist.length > 0 && (
-            <div className="group chart-wrap" style={{ marginTop: 10 }}>
+            <div className="group chart-wrap">
               <div className="chart-title">{t('timeChart')}</div>
               <div className="chart-sub">{t('tapBar')}</div>
               <TimeChart history={hist} limit={s.time_limit} onPick={jumpTo} />
@@ -207,12 +239,16 @@ export default function QuizEnd({ summary, onAgain, onReset }) {
 
           {hist.length > 0 && (
             <>
-              <h2 className="group-title" style={{ marginTop: 28 }}>{t('review')}</h2>
-              <Seg options={['Mistakes', 'All']} value={show} onChange={setShow}
-                label={o => o === 'Mistakes' ? t('mistakes', mistakes.length) : t('allN', hist.length)} />
+              <div className="ans-top">
+                <h2 className="group-title">{t('review')}</h2>
+                <Seg options={['Mistakes', 'All']} value={show} onChange={setShow}
+                  label={o => o === 'Mistakes' ? t('mistakes', mistakes.length) : t('allN', hist.length)} />
+              </div>
               {list.length ? (
-                <div className="group" style={{ marginTop: 12 }}>
-                  {list.map(h => <ReviewItem key={h.n} h={h} refEl={el => (refs.current[h.n - 1] = el)} />)}
+                <div className="group ans-list">
+                  {list.map(h => <AnswerRow key={h.n} h={h} open={openRow === h.n}
+                    onToggle={() => setOpenRow(r => r === h.n ? null : h.n)}
+                    refEl={el => (refs.current[h.n - 1] = el)} />)}
                 </div>
               ) : (
                 <p className="empty">{t('noMistakes')}</p>

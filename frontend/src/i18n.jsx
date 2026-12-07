@@ -88,6 +88,8 @@ const STR = {
     rightL: 'Right', wrongL: 'Wrong', outOfTime: 'Out of time',
     correctAnswer: 'correct answer', yourAnswer: 'your answer', correctYours: 'correct answer, your answer',
     limitS: n => `limit ${n}s`,
+    avgTime: 'Avg time', sUnit: ' s', wordsMetShort: 'Words met',
+    youPicked: 'You picked', noAnswer: 'No answer',
 
     // review
     grades: ['Again', 'Hard', 'Good', 'Easy'],
@@ -210,6 +212,8 @@ const STR = {
     rightL: 'درست', wrongL: 'غلط', outOfTime: 'وقت تمام شد',
     correctAnswer: 'جواب درست', yourAnswer: 'جواب شما', correctYours: 'جواب درست، جواب شما',
     limitS: n => `حد ${n} ثانیه`,
+    avgTime: 'میانگین زمان', sUnit: ' ث', wordsMetShort: 'واژه‌های دیده‌شده',
+    youPicked: 'انتخاب شما', noAnswer: 'بی‌جواب',
 
     grades: ['دوباره', 'سخت', 'خوب', 'آسان'],
     nextToday: 'امروز', nextTomorrow: 'فردا', nextDays: n => `${n} روز`, nextMonths: n => `${n} ماه`, nextYears: n => `${n} سال`,

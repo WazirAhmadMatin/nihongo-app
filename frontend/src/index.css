@@ -493,8 +493,50 @@ mark { background: color-mix(in srgb, var(--sun) 45%, transparent); color: inher
 .analysis-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) { .analysis-toggle .chev { transition: none; } }
 .analysis-toggle:focus-visible { outline: 2px solid var(--right); outline-offset: 2px; }
-.cov-card { margin-top: 12px; padding: 14px 16px; }
-.cov-card .chart-title { margin-bottom: 8px; }
+/* the analysis itself */
+.analysis { margin-top: 14px; }
+.analysis > * + * { margin-top: 12px; }
+.stat-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 10px; }
+.stat { background: var(--surface); border: 2px solid var(--edge-soft); border-radius: var(--r-md); padding: 12px 12px 12px; min-width: 0; }
+.stat b { display: block; font-family: var(--display); font-size: 26px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stat b small { font-size: 15px; font-weight: 600; color: var(--hint); }
+.stat > span { display: block; font-size: 12.5px; color: var(--hint); margin-top: 2px; line-height: 1.3; }
+.stat em { display: block; font-style: normal; font-size: 12px; color: var(--wrong); margin-top: 4px; }
+.stat .bar { height: 6px; margin-top: 8px; }
+.ans-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px !important; }
+.ans-top .group-title { margin: 0 6px; }
+.ans-top .seg { flex: 0 1 230px; }
+.ans + .ans { border-top: 1px solid var(--line); }
+.ans-head { display: flex; align-items: flex-start; gap: 12px; width: 100%; padding: 12px 14px; text-align: start; cursor: pointer; background: none; color: inherit; }
+.ans-head:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.ans-mark { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 800; margin-top: 2px; }
+.ans-right .ans-mark { background: var(--sky-soft); color: var(--right); }
+.ans-wrong .ans-mark { background: #fde6d6; color: var(--wrong); }
+.ans-late .ans-mark { background: var(--sunken); color: var(--hint); font-size: 12px; }
+[data-theme="dark"] .ans-wrong .ans-mark { background: rgba(224, 113, 44, .18); }
+[data-theme="dark"] .ans-right .ans-mark { background: rgba(63, 127, 232, .2); }
+.ans-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.ans-word { font-size: 20px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.ans-word .jp { font-size: 21px; }
+.ans-sub { font-size: 15px; color: var(--text); overflow-wrap: anywhere; }
+.ans-picked { font-size: 14px; margin-top: 4px; color: var(--hint); }
+.ans-picked s { color: var(--wrong); text-decoration-thickness: 1.5px; }
+.ans-time { flex: none; font-size: 13px; color: var(--hint); font-variant-numeric: tabular-nums; margin-top: 5px; }
+.ans-head .chev { flex: none; color: var(--hint); margin-top: 8px; transition: transform .2s; }
+.ans.is-open .ans-head .chev { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .ans-head .chev { transition: none; } }
+.ans-more { padding: 0 14px 14px 52px; }
+[dir=rtl] .ans-more { padding: 0 52px 14px 14px; }
+.ans-opts { list-style: none; margin: 0; padding: 0; border-inline-start: 2px solid var(--line); }
+.ans-opts li { position: relative; padding: 5px 0; padding-inline-start: 26px; font-size: 15px; }
+.ans-opts li::before { position: absolute; inset-inline-start: 8px; top: 5px; font-weight: 700; font-size: 13px; }
+.ans-opts li.is-right { font-weight: 600; }
+.ans-opts li.is-right::before { content: '✓'; color: var(--right); }
+.ans-opts li.is-picked::before { content: '✕'; color: var(--wrong); }
+.ans-opts .why { font-weight: 400; font-size: 13px; }
+.ans-ex { margin-top: 10px; background: var(--sunken); border-radius: var(--r-sm); padding: 10px 12px; }
+.ans-ex p { margin: 0; font-size: 14px; color: var(--hint); }
+.ans-ex p.jp { font-size: 16px; color: var(--text); margin-bottom: 2px; }
 
 /* Random cat GIF on the results screen. Fixed square, so nothing jumps while it loads. */
 .gif-frame {
