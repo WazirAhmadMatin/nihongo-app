@@ -53,9 +53,18 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false }) {
   }
 
   async function answer(choice, extra) {
+    // move the progress bar at once; the server's numbers replace it when they arrive
+    const k = question?.reveal
+    if (k) setProgress(p => ({ ...p, done: p.done + 1, correct: p.correct + (!extra?.timed_out && choice === k.answer ? 1 : 0) }))
     const r = await api.quizAnswer(choice, extra)
     setProgress({ done: r.quiz_done, total: r.quiz_total, correct: r.quiz_correct })
     return r
+  }
+
+  // the answer couldn't be saved (no connection): say so and go back to the setup
+  function answerFailed() {
+    alert(t('answerFailed'))
+    setPhase('setup')
   }
 
   function next(r) {
@@ -82,7 +91,7 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false }) {
         <span>{t('of', question.card_number, progress.total)}</span>
       </div>
 
-      <QuizQuestion key={question.card_number} question={question} onAnswer={answer} onNext={next} retry={settings.retry} />
+      <QuizQuestion key={question.card_number} question={question} onAnswer={answer} onNext={next} onError={answerFailed} retry={settings.retry} />
 
       <div style={{ marginTop: 28, textAlign: 'center' }}>
         <button className="btn-text btn-danger" onClick={stop}>{t('endQuiz')}</button>

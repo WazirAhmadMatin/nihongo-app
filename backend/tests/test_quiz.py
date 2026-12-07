@@ -131,3 +131,22 @@ def test_language_setting_is_checked(client, user):
     _, h = user
     assert client.put("/me/settings", json={"lang": "de"}, headers=h).status_code == 400
     assert client.get("/me", headers=h).json()["user"]["lang"] == "en"
+
+
+@pytest.mark.parametrize("mode", ["meaning", "reverse", "reading", "cloze"])
+@pytest.mark.parametrize("lang", ["en", "fa"])
+def test_answer_key_matches_the_server(client, user, mode, lang):
+    """The app marks answers from the question's answer key; it must agree with the server every time."""
+    uid, h = user
+    client.post("/settings", json={"lang": lang}, headers=h)
+    card = client.post("/quiz/start", json={"level": "N4", "mode": mode, "total": 4}, headers=h).json()
+    for i in range(4):
+        key = card["reveal"]
+        assert key["answer"] in card["choices"] and len(key["why"]) == len(card["choices"])
+        assert key["word"]["id"] == card["id"]
+        pick = card["choices"][i % len(card["choices"])]
+        d = client.post("/quiz/answer", json={"answer": pick, "ms": 500}, headers=h).json()
+        assert d["correct"] == (pick == key["answer"]) and d["answer"] == key["answer"]
+        if d["finished"]:
+            break
+        card = d["next_card"]
