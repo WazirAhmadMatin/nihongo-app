@@ -37,6 +37,7 @@ const STR = {
     streakChip: n => `${n}-day streak`, streakStart: 'Start a streak today',
     takeQuiz: 'Take a quiz instead', switchLang: 'فارسی',
     musicOn: 'Turn music on', musicOff: 'Turn music off',
+    answerFailed: "Your answer couldn't be saved. Check your connection and start the quiz again.",
 
     // levels
     all: 'All', mine: 'Mine', myWord: 'My word',
@@ -162,6 +163,7 @@ const STR = {
     streakChip: n => `${n} روز پیاپی`, streakStart: 'زنجیره را از امروز شروع کنید',
     takeQuiz: 'به‌جایش آزمونک بدهید', switchLang: 'English',
     musicOn: 'روشن کردن موسیقی', musicOff: 'خاموش کردن موسیقی',
+    answerFailed: 'پاسخ شما ذخیره نشد. اتصال اینترنت را بررسی کنید و آزمونک را دوباره شروع کنید.',
 
     all: 'همه', mine: 'مال من', myWord: 'واژه من',
 

@@ -318,8 +318,12 @@ def next_card(uid: int, q: dict) -> dict:
                                   lang=q.get("lang", "en"))
     userdb.save_last_choices(uid, wid, q["mode"], choices)
     q["current"] = {"word_id": wid, "choices": choices}
+    lang = q.get("lang", "en")
     return {"card_number": q["done"] + 1, "quiz_total": q["total"], "time_limit": q["time_limit"],
-            **card_payload(w, q["mode"], q.get("lang", "en")), "choices": [c["text"] for c in q["current"]["choices"]]}
+            **card_payload(w, q["mode"], lang), "choices": [c["text"] for c in q["current"]["choices"]],
+            # what the app needs to mark the answer the moment it is tapped (the server still records
+            # and checks it); a determined user could read this, which is fine for a study quiz
+            "reveal": {"answer": answer_of(w, q["mode"], lang), "why": [c["why"] for c in choices], "word": public(w)}}
 
 
 @app.post("/quiz/start")

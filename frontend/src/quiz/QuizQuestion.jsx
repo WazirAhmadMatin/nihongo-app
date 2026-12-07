@@ -95,7 +95,7 @@ function Timer({ limit, running, onTimeout }) {
  *  - retry: "let me try again": a wrong pick is crossed out and you choose again
  *  - question.time_limit: seconds for the first answer (0 = no limit)
  */
-export default function QuizQuestion({ question, onAnswer, onNext, retry }) {
+export default function QuizQuestion({ question, onAnswer, onNext, onError, retry }) {
   const [result, setResult] = useState(null)
   const [tried,  setTried]  = useState([])
   const [picked, setPicked] = useState(null)
@@ -109,21 +109,42 @@ export default function QuizQuestion({ question, onAnswer, onNext, retry }) {
 
   const whyOf = choice => result?.choices?.find(c => c.text === choice)?.why
 
-  function finish(r, delay) {
+  // The server's reply (next question or results) arrives in the background while the feedback shows.
+  const reply = useRef(null)
+
+  // Mark the answer straight away from the question's answer key; without one (older server) wait for the reply.
+  function localResult(choice, timedOut) {
+    const k = question.reveal
+    if (!k) return null
+    return {
+      correct: !timedOut && choice === k.answer, answer: k.answer, word: k.word, timed_out: !!timedOut,
+      choices: question.choices.map((text, i) => ({ text, why: k.why?.[i] })),
+    }
+  }
+
+  function send(choice, extra) {
+    // No automatic retry: if a first try did reach the server, a second would count for the next question.
+    reply.current = onAnswer(choice, extra)
+    reply.current.catch(() => {})
+    return reply.current
+  }
+
+  function finish(delay) {
     setSolved(true)
-    timer.current = setTimeout(() => onNext(r), delay)
+    const shownAt = performance.now()
+    reply.current.then(r => {
+      timer.current = setTimeout(() => onNext(r), Math.max(0, delay - (performance.now() - shownAt)))
+    }).catch(() => onError?.())
   }
 
   async function timeUp() {
     if (result || busy) return
-    setBusy(true)
-    try {
-      const r = await onAnswer(null, { timed_out: true, ms: limit * 1000 })
-      setResult(r); setPicked(null)
-      window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred?.('warning')
-      finish(r, 3000)
-    } catch { /* ignore */ }
-    finally { setBusy(false) }
+    let r = localResult(null, true)
+    const pending = send(null, { timed_out: true, ms: limit * 1000 })
+    if (!r) { setBusy(true); try { r = await pending } catch { setBusy(false); return } setBusy(false) }
+    setResult(r); setPicked(null)
+    window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred?.('warning')
+    finish(3000)
   }
 
   async function handleClick(choice) {
@@ -131,15 +152,19 @@ export default function QuizQuestion({ question, onAnswer, onNext, retry }) {
     setPicked(choice)
     let r = result
     if (!r) {
-      setBusy(true)
       const ms = Math.round(performance.now() - started.current)
-      try { r = await onAnswer(choice, { ms }) } catch { setPicked(null); setBusy(false); return }
+      const pending = send(choice, { ms })          // only the first pick is recorded, as before
+      r = localResult(choice)
+      if (!r) {
+        setBusy(true)
+        try { r = await pending } catch { setPicked(null); setBusy(false); return }
+        setBusy(false)
+      }
       setResult(r)
-      setBusy(false)
     }
     const isRight = choice === r.answer
     window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred?.(isRight ? 'success' : 'error')
-    if (isRight || !retry) finish(r, isRight && !tried.length ? 1300 : 3500)
+    if (isRight || !retry) finish(isRight && !tried.length ? 1300 : 3500)
     else setTried(t => [...t, choice])
   }
 
