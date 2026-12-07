@@ -72,6 +72,9 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: var(--bg); color: var(--text); }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { overflow-x: clip; min-width: 300px; }
+img, svg, video { max-width: 100%; }
 body {
   font: 16px/1.45 var(--ui);
   -webkit-font-smoothing: antialiased;
@@ -96,7 +99,13 @@ button { cursor: pointer; background: none; border: none; }
 .icon { display: block; flex: none; }
 
 /* ── Frame ─────────────────────────────────────────────────── */
-.app { max-width: 560px; margin: 0 auto; min-height: 100vh; padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
+.app {
+  max-width: 560px; margin: 0 auto;
+  min-height: 100vh; min-height: var(--tg-viewport-stable-height, 100dvh);
+  padding-bottom: calc(86px + env(safe-area-inset-bottom));
+  /* phones in landscape: keep clear of the notch and rounded corners */
+  padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right);
+}
 body.focus .app { padding-bottom: 0; }
 .topbar {
   position: sticky; top: 0; z-index: 5;
@@ -108,7 +117,7 @@ body.focus .app { padding-bottom: 0; }
 .topbar-title { text-align: center; font-family: var(--display); font-weight: 600; font-size: 19px; }
 .back { color: var(--link); font-size: 16px; font-weight: 600; padding: 8px; text-align: start; }
 .screen { padding: 8px 16px 40px; }
-.loading { display: grid; place-items: center; min-height: 100vh; color: var(--hint); gap: 12px; }
+.loading { display: grid; place-items: center; min-height: 100vh; min-height: 100dvh; color: var(--hint); gap: 12px; }
 
 /* bottom tab bar */
 .tabbar {
@@ -690,3 +699,66 @@ mark { background: color-mix(in srgb, var(--sun) 45%, transparent); color: inher
   font-size: 12px; color: var(--accent); padding: 0 8px;
 }
 [data-theme="dark"] .now-playing { color: var(--link); }
+
+
+/* ── Every screen size ─────────────────────────────────────────
+   Small phones (iPhone SE, older Android), phones in landscape,
+   tablets and desktop Telegram. */
+
+/* small phones: 359px wide or less */
+@media (max-width: 359px) {
+  .screen { padding-inline: 12px; }
+  .topbar { grid-template-columns: 76px 1fr 76px; padding: 0 4px; }
+  .back { font-size: 15px; white-space: nowrap; padding-inline: 4px; }
+  .greeting { font-size: 24px; white-space: nowrap; }
+  .home-head { gap: 6px; }
+  .icon-btn { width: 38px; height: 38px; border-radius: 12px; }
+  .step-title { font-size: 22px; }
+  .grades { gap: 6px; }
+  .grade { height: 58px; font-size: 14px; }
+  .grade small { font-size: 11px; }
+  .choice { min-height: 52px; padding: 10px 14px; font-size: 16px; }
+  .score b { font-size: 46px; }
+  .reveal-hero { margin-inline: -12px; }
+  .stat-tiles { gap: 8px; }
+  .stat { padding: 10px; }
+  .stat b { font-size: 22px; }
+  .ans-head { gap: 10px; padding: 12px 10px; }
+  .ans-more { padding-inline: 46px 10px; }
+  [dir=rtl] .ans-more { padding-inline: 10px 46px; }
+  .ans-top { flex-wrap: wrap; }
+  .ans-top .seg { flex: 1 1 100%; }
+  .row select, .row input { max-width: 62%; }
+  .tab { font-size: 10.5px; }
+}
+
+/* short screens: phones held sideways */
+@media (max-height: 500px) and (orientation: landscape) {
+  .app { padding-bottom: calc(62px + env(safe-area-inset-bottom)); }
+  .topbar { height: 46px; }
+  .tabbar { padding: 4px; border-radius: 18px; bottom: calc(6px + env(safe-area-inset-bottom)); }
+  .tab { flex-direction: row; justify-content: center; gap: 6px; padding: 6px 4px; border-radius: 14px; }
+  /* too short for a floating Next button: put it after the options */
+  .wizard-foot { position: static; transform: none; width: auto; margin-top: 18px; }
+  .wizard { padding-bottom: 24px; }
+  .tango { margin-block: 12px 14px; }
+  .tango-word { margin-top: 6px; }
+  .reveal-hero .gif-frame { height: 62vh; }
+  .reveal-hero .cat svg { max-height: 52vh; width: auto; }
+  .gif-frame { width: min(200px, 40vh); }
+  .grade { height: 54px; }
+  /* keep the grade buttons in reach when the card is taller than the screen */
+  .grades { position: sticky; bottom: calc(8px + env(safe-area-inset-bottom)); z-index: 4; }
+}
+
+/* tablets, desktop Telegram and wide windows */
+@media (min-width: 700px) {
+  .app { max-width: 640px; }
+  .tabbar { width: min(620px, calc(100% - 40px)); }
+  .wizard-foot { width: min(608px, calc(100% - 32px)); }
+  .screen { padding-inline: 20px; }
+  .reveal-hero { margin-inline: -20px; }
+}
+@media (min-width: 700px) and (min-height: 700px) {
+  .greeting { font-size: 34px; }
+}
