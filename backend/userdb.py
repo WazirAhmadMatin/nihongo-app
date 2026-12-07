@@ -9,6 +9,7 @@ Used by both the API (main.py) and the bot (bot.py).
 """
 import json, os, re, sqlite3, threading, time
 from contextlib import contextmanager
+from contextvars import ContextVar
 from datetime import date, datetime, timedelta
 from typing import Optional
 from zoneinfo import ZoneInfo
@@ -205,15 +206,75 @@ def _get_pool():
     return _pool
 
 
+# One connection and one transaction per API request (see request_scope), opened on first use.
+# Each trip to Neon crosses the network, so a request that used to open 5-7 transactions
+# (each with its own pool check, BEGIN and COMMIT) now pays for that once.
+_req = ContextVar("userdb_request", default=None)
+
+
+class _Scope:
+    def __init__(self):
+        self.c = None          # the open connection, once something needs it
+        self._close = None
+
+    def get(self):
+        if self.c is None:
+            if IS_PG:
+                cm = _get_pool().connection()
+                self.c, self._close = _PG(cm.__enter__()), cm.__exit__
+            else:
+                self.c = _sqlite()
+                self._close = None
+        return self.c
+
+    def end(self, ok: bool):
+        if self.c is None:
+            return
+        if IS_PG:
+            exc = (None, None, None) if ok else (RuntimeError, RuntimeError("request failed"), None)
+            self._close(*exc)                   # the pool commits on success, rolls back on error
+        else:
+            try:
+                self.c.commit() if ok else self.c.rollback()
+            finally:
+                self.c.close()
+        self.c = None
+
+
+@contextmanager
+def request_scope():
+    """Wrap one API request: every conn() inside shares a single transaction."""
+    scope = _Scope()
+    token = _req.set(scope)
+    ok = False
+    try:
+        yield scope
+        ok = True
+    finally:
+        _req.reset(token)
+        scope.end(ok)
+
+
+def _sqlite():
+    os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
+    # a request's work runs on a worker thread, its start and end on the event loop's: share it,
+    # one step at a time (never two threads at once)
+    c = sqlite3.connect(DB_PATH, timeout=10, check_same_thread=False)
+    c.row_factory = sqlite3.Row
+    return c
+
+
 @contextmanager
 def conn():
+    scope = _req.get()
+    if scope is not None:                       # inside a request: share its transaction
+        yield scope.get()
+        return
     if IS_PG:
         with _get_pool().connection() as raw:   # commits on success, rolls back on error
             yield _PG(raw)
         return
-    os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
-    c = sqlite3.connect(DB_PATH, timeout=10)
-    c.row_factory = sqlite3.Row
+    c = _sqlite()
     try:
         yield c
         c.commit()
@@ -471,6 +532,11 @@ def streak(user_id: int, user: dict = None) -> dict:
     with conn() as c:
         days = [date.fromisoformat(r[0]) for r in c.execute(
             "SELECT day FROM activity WHERE user_id=? AND reviews>0 ORDER BY day", (user_id,))]
+    return _streak_from(days, user)
+
+
+def _streak_from(days: list, user: dict) -> dict:
+    """Current and best run of study days, from a sorted list of dates."""
     s = set(days)
     t = today(user)
     cur, d = 0, t if t in s else t - timedelta(days=1)
@@ -528,14 +594,31 @@ def leaderboard(user_id: int, limit: int = 20) -> dict:
                             FROM users u LEFT JOIN activity a ON a.user_id=u.user_id AND a.day>=?
                             WHERE u.public_name IS NOT NULL OR u.user_id=?
                             GROUP BY u.user_id, u.public_name ORDER BY wk DESC""", (since, user_id)).fetchall()
-    board, me = [], None
+    # only the people shown need a streak: the top `limit` public names, and you
+    shown, n_public = [], 0
     for i, r in enumerate(rows, 1):
+        public = r["public_name"] is not None
+        if (public and n_public < limit) or r["user_id"] == user_id:
+            shown.append((i, r))
+        n_public += public
+    # their study days and time zones in two queries, not two per person
+    ids = [r["user_id"] for _, r in shown]
+    days, users = {u: [] for u in ids}, {}
+    if ids:
+        marks = ",".join("?" * len(ids))
+        with conn() as c:
+            for r in c.execute(f"SELECT user_id, day FROM activity WHERE reviews>0 AND user_id IN ({marks}) ORDER BY day", ids):
+                days[r[0]].append(date.fromisoformat(r[1]))
+            users = {r["user_id"]: dict(r) for r in c.execute(f"SELECT * FROM users WHERE user_id IN ({marks})", ids)}
+    board, me = [], None
+    for i, r in shown:
+        uid = r["user_id"]
         entry = {"rank": i, "name": r["public_name"] or "You (hidden)", "week": int(r["wk"]),
-                 "streak": streak(r["user_id"])["current"], "me": r["user_id"] == user_id,
+                 "streak": _streak_from(days[uid], users.get(uid) or {})["current"], "me": uid == user_id,
                  "public": r["public_name"] is not None}
         if entry["me"]:
             me = entry
-        if entry["public"] and len(board) < limit:
+        if entry["public"]:
             board.append(entry)
     return {"board": board, "me": me}
 

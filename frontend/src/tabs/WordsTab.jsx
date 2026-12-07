@@ -11,9 +11,10 @@ const FILTERS = [...LEVELS, 'MY']
 function WordRow({ w, open, onToggle }) {
   const [inReviews, setInReviews] = useState(w.in_reviews)
   const { t, lang, fa, serverMsg } = useT()
-  async function addToReviews(e) {
+  function addToReviews(e) {
     e.stopPropagation()
-    try { await api.addReview(w.id); setInReviews(true) } catch (err) { alert(serverMsg(err.message)) }
+    setInReviews(true)   // show it added now; undo if the server says no
+    api.addReview(w.id).catch(err => { setInReviews(false); alert(serverMsg(err.message)) })
   }
   return (
     <div className="row" onClick={onToggle} style={{ flexDirection: 'column', alignItems: 'stretch', cursor: 'pointer' }}>
