@@ -16,7 +16,7 @@ function Prompt({ q, w }) {
         <>
           <div className="tango-meaning" style={{ fontSize: 22, marginTop: 22 }}>{q.meaning}</div>
           {q.hint && <div className="tango-hint">{q.hint}</div>}
-          {w && <><div className="tango-word jp" style={{ fontSize: Math.min(40, wordSize(w.kanji)) }}>{w.kanji}</div>
+          {w && <><div className="tango-word jp" style={{ fontSize: wordSize(w.kanji, 40) }}>{w.kanji}</div>
             {w.reading && <div className="tango-reading">{w.reading}</div>}</>}
         </>
       )
