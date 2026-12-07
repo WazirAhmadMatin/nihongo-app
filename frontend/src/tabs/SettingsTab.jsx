@@ -41,10 +41,15 @@ export default function SettingsTab({ onSaved }) {
     } catch (e) { alert(serverMsg(e.message)) }
   }
 
-  async function delWord(w) {
+  function delWord(w) {
     if (!confirm(t('delConfirm', w.kanji))) return
-    await api.delMyWord(w.id)
+    // remove it from the list now; put it back where it was if the delete fails
+    const before = words
     setWords(ws => ws.filter(x => x.id !== w.id))
+    api.delMyWord(w.id).catch(e => {
+      setWords(ws => before.filter(x => x.id === w.id || ws.some(y => y.id === x.id)))
+      alert(serverMsg(e.message))
+    })
   }
 
   if (err) return <div className="empty">{t('settingsFailed', err)}</div>

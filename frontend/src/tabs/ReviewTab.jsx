@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { api } from '../api'
 import { Example, LevelTag, wordSize } from '../levels'
 import { useT, meaningOf, exampleOf } from '../i18n'
@@ -28,21 +28,37 @@ export default function ReviewTab({ onDone }) {
   const [turning, setTurning] = useState(false)
   const [loading, setLoading] = useState(true)
   const [error,   setError]   = useState(null)
-  const [session, setSession] = useState({ done: 0, again: 0, total: 0 })
-  const [busy,    setBusy]    = useState(false)
+  const [session, setSession] = useState({ done: 0, again: 0 })
   const { t, lang, serverMsg } = useT()
 
-  const load = useCallback(async () => {
-    setLoading(true); setError(null)
+  // Grades are saved in the background so the next card shows at once.
+  // `saving` holds the request still running for each word; grades for the
+  // same word go one after another so the server sees them in order.
+  const saving   = useRef(new Map())
+  const graded   = useRef(new Set())   // every word graded this visit; "Again" cards come back locally
+  const fetching = useRef(false)
+  const queueNow = useRef(queue)
+  queueNow.current = queue
+
+  // Ask the server for due cards and add the ones we don't already hold.
+  // Words already graded this visit are skipped, so a card whose grade is
+  // still saving (or just saved) never comes back twice.
+  const fetchMore = useCallback(async (first = false) => {
+    if (fetching.current) return
+    fetching.current = true
+    if (first || queueNow.current.length === 0) { setLoading(true); setError(null) }
     try {
       const d = await api.reviewQueue(30)
-      setQueue(d.items)
-      setSession(s => ({ ...s, total: s.done + d.items.length }))
-    } catch (e) { setError(serverMsg(e.message)) }
-    finally { setLoading(false) }
+      setQueue(q => {
+        const have = new Set([...q.map(x => x.word.id), ...graded.current])
+        return [...q, ...d.items.filter(x => !have.has(x.word.id))]
+      })
+    } catch (e) {
+      if (queueNow.current.length === 0) setError(serverMsg(e.message))
+    } finally { fetching.current = false; setLoading(false) }
   }, [])
 
-  useEffect(() => { load() }, [load])
+  useEffect(() => { fetchMore(true) }, [fetchMore])
 
   const item = queue[0]
   const w = item?.word
@@ -55,22 +71,27 @@ export default function ReviewTab({ onDone }) {
     setTimeout(() => setTurning(false), 340)
   }
 
-  async function grade(g) {
-    if (!item || busy) return
-    setBusy(true)
-    try {
-      await api.grade(w.id, g)
-      window.Telegram?.WebApp?.HapticFeedback?.impactOccurred?.(g === 0 ? 'medium' : 'light')
-      setSession(s => ({ done: s.done + 1, again: s.again + (g === 0 ? 1 : 0), total: s.total + (g === 0 ? 1 : 0) }))
-      setShown(false)
-      setQueue(q => {
-        const rest = q.slice(1)
-        // "Again": see it once more a few cards later
-        if (g === 0) rest.splice(Math.min(rest.length, 4), 0, { ...item, is_new: false, interval: 0 })
-        return rest
-      })
-    } catch (e) { alert(serverMsg(e.message)) }
-    finally { setBusy(false) }
+  function grade(g) {
+    if (!item || !shown) return
+    window.Telegram?.WebApp?.HapticFeedback?.impactOccurred?.(g === 0 ? 'medium' : 'light')
+    // move on now
+    setSession(s => ({ done: s.done + 1, again: s.again + (g === 0 ? 1 : 0) }))
+    setShown(false)
+    setQueue(q => {
+      const rest = q.slice(1)
+      // "Again": see it once more a few cards later
+      if (g === 0) rest.splice(Math.min(rest.length, 4), 0, { ...item, is_new: false, interval: 0 })
+      return rest
+    })
+    // save in the background; if it fails, say so and put the card back
+    const id = w.id
+    graded.current.add(id)
+    const p = (saving.current.get(id) || Promise.resolve()).then(() => api.grade(id, g)).catch(e => {
+      alert(serverMsg(e.message))
+      setSession(s => ({ done: s.done - 1, again: s.again - (g === 0 ? 1 : 0) }))
+      setQueue(q => [item, ...q.filter(x => x.word.id !== id)])
+    }).finally(() => { if (saving.current.get(id) === p) saving.current.delete(id) })
+    saving.current.set(id, p)
   }
 
   // Keyboard: space shows the answer, 1–4 grade (handy in Telegram Desktop)
@@ -84,16 +105,16 @@ export default function ReviewTab({ onDone }) {
     return () => window.removeEventListener('keydown', onKey)
   })
 
-  // Ran out: ask the server whether anything else is due
+  // Running low: fetch the next batch while the last few cards are still showing
   useEffect(() => {
-    if (!loading && queue.length === 0 && session.done > 0) load()
+    if (session.done > 0 && queue.length <= 5) fetchMore()
   }, [queue.length])
 
-  if (loading && !w) return <div className="empty">{t('loadingCards')}</div>
+  if ((loading || fetching.current) && !w) return <div className="empty">{t('loadingCards')}</div>
   if (error) return (
     <div className="screen">
       <div className="empty">{t('cardsFailed', error)}</div>
-      <button className="btn-plain" onClick={load}>{t('retry')}</button>
+      <button className="btn-plain" onClick={() => fetchMore(true)}>{t('retry')}</button>
     </div>
   )
 
@@ -109,7 +130,8 @@ export default function ReviewTab({ onDone }) {
     </div>
   )
 
-  const pct = session.total ? (session.done / session.total) * 100 : 0
+  const total = session.done + queue.length
+  const pct = total ? (session.done / total) * 100 : 0
   return (
     <div className="screen">
       <Trail pct={pct} mood={shown ? 'hello' : 'unsure'} />
@@ -145,7 +167,7 @@ export default function ReviewTab({ onDone }) {
       {shown ? (
         <div className="grades">
           {GRADES.map(b => (
-            <button key={b.g} className={`grade ${b.cls}`} onClick={() => grade(b.g)} disabled={busy}>
+            <button key={b.g} className={`grade ${b.cls}`} onClick={() => grade(b.g)}>
               {t('grades')[b.g]}<small>{nextDays(item.interval, b.g, t)}</small>
             </button>
           ))}

@@ -51,6 +51,22 @@ app.add_middleware(
 app.add_middleware(GZipMiddleware, minimum_size=1000)   # word lists shrink to about a fifth
 
 
+class OneTransactionPerRequest:
+    """All database work in a request shares one connection and one transaction (userdb.request_scope),
+    opened only if the request touches the database. Fewer trips to Neon = faster answers."""
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        with userdb.request_scope():
+            await self.app(scope, receive, send)
+
+
+app.add_middleware(OneTransactionPerRequest)
+
+
 @app.exception_handler(Exception)
 async def on_unexpected_error(request: Request, exc: Exception):
     """Anything we didn't plan for: tell the admin, give the user a clear message."""
