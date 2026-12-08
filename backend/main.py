@@ -583,6 +583,7 @@ async def run_reminders(request: Request, key: Optional[str] = None):
     from botstr import tr
     from telegram import InlineKeyboardMarkup
     from telegram.constants import ParseMode
+    from telegram.error import Forbidden
     app_ = await _bot_app()
     sent = failed = 0
     for user in userdb.all_users():
@@ -602,7 +603,10 @@ async def run_reminders(request: Request, key: Optional[str] = None):
                 await app_.bot.send_message(user["chat_id"], text, parse_mode=ParseMode.HTML,
                                             reply_markup=InlineKeyboardMarkup([[button]]))
                 sent += 1
-        except Exception as e:                    # a user who blocked the bot must not stop the rest
+        except Forbidden:                         # blocked the bot: remember it, carry on
+            failed += 1
+            userdb.set_blocked(user["user_id"])
+        except Exception as e:                    # one failure must not stop the rest
             failed += 1
             log.warning("reminder for %s failed: %s", user["user_id"], e)
     return {"ok": True, "sent": sent, "failed": failed}

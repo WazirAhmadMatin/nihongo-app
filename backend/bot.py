@@ -20,6 +20,7 @@ from dotenv import load_dotenv
 from telegram import (BotCommand, InlineKeyboardButton, InlineKeyboardMarkup, MenuButtonWebApp,
                       Update, WebAppInfo)
 from telegram.constants import ParseMode
+from telegram.error import Forbidden
 from telegram.ext import (Application, ApplicationBuilder, CallbackQueryHandler, CommandHandler,
                           ContextTypes, MessageHandler, PollAnswerHandler, filters)
 
@@ -385,7 +386,8 @@ async def admin_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
             f"👥 Users: <b>{n['users']}</b> (new today {n['new_today']}, this week {n['new_week']})\n"
             f"📚 Ever studied: {n['studied']}\n"
             f"🔥 Active today: {n['active_today']} · last 7 days: {n['active_week']}\n"
-            f"✍️ Answers so far: {n['answers']}\n\n"
+            f"✍️ Answers so far: {n['answers']}\n"
+            f"🚫 Blocked the bot: {n['blocked']}\n\n"
             f"<b>Newest</b>\n{who}")
     await update.message.reply_text(text, parse_mode="HTML")
 
@@ -441,16 +443,27 @@ async def on_broadcast_button(update: Update, ctx: ContextTypes.DEFAULT_TYPE, ar
     await q.answer("Sending…")
     await q.edit_message_reply_markup(None)            # no double sends from a second tap
     parts = _broadcast_parts(preview)
-    sent = failed = 0
+    sent, blocked, failed = [], [], []
     for u in _broadcast_targets():
+        name = html.escape(userdb.display_name(u))
         try:
             await ctx.bot.send_message(u["user_id"], parts["fa" if lang(u) == "fa" else "en"])
-            sent += 1
-        except Exception as e:                       # blocked the bot, deleted account…
-            failed += 1
+            sent.append(name)
+            if u.get("blocked_at"):
+                userdb.set_blocked(u["user_id"], False)
+        except Forbidden:                            # blocked the bot or deleted the account
+            blocked.append(name)
+            userdb.set_blocked(u["user_id"])
+        except Exception as e:                       # anything else: say what
+            failed.append(f"{name}: {html.escape(str(e))[:80]}")
             log.info("broadcast to %s failed: %s", u["user_id"], e)
         await asyncio.sleep(0.05)                   # stay well under Telegram's limit
-    await ctx.bot.send_message(chat, f"✅ Sent to {sent} users." + (f" {failed} couldn't get it (blocked the bot)." if failed else ""))
+    report = [f"✅ <b>Sent to {len(sent)}</b>"] + [f"• {n}" for n in sent]
+    if blocked:
+        report += ["", f"🚫 <b>Blocked the bot: {len(blocked)}</b>"] + [f"• {n}" for n in blocked]
+    if failed:
+        report += ["", f"⚠️ <b>Failed: {len(failed)}</b>"] + [f"• {n}" for n in failed]
+    await ctx.bot.send_message(chat, "\n".join(report)[:4000], parse_mode="HTML")
 
 
 async def on_error(update: object, ctx: ContextTypes.DEFAULT_TYPE):

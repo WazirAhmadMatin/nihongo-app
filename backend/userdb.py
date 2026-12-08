@@ -322,10 +322,15 @@ def init():
         for stmt in [x.strip() for x in ddl.split(";") if x.strip()]:
             c.execute(stmt)
         # columns added after the first release (CREATE TABLE IF NOT EXISTS skips old tables)
+        added = (("lang", "TEXT DEFAULT 'en'"), ("blocked_at", TYPES["FLOAT"]))
         if IS_PG:
-            c.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS lang TEXT DEFAULT 'en'")
-        elif "lang" not in [r[1] for r in c.execute("PRAGMA table_info(users)")]:
-            c.execute("ALTER TABLE users ADD COLUMN lang TEXT DEFAULT 'en'")
+            for col, typ in added:
+                c.execute(f"ALTER TABLE users ADD COLUMN IF NOT EXISTS {col} {typ}")
+        else:
+            have = [r[1] for r in c.execute("PRAGMA table_info(users)")]
+            for col, typ in added:
+                if col not in have:
+                    c.execute(f"ALTER TABLE users ADD COLUMN {col} {typ}")
 
 
 init()
@@ -343,6 +348,8 @@ def ensure_user(user_id: int, first_name: str = None, username: str = None,
             for k, v in (("first_name", first_name), ("username", username), ("chat_id", chat_id)):
                 if v is not None and row[k] != v:
                     sets.append(f"{k}=?"); args.append(v)
+            if row["blocked_at"]:                     # they're back: no longer blocked
+                sets.append("blocked_at=NULL")
             if sets:
                 c.execute(f"UPDATE users SET {', '.join(sets)} WHERE user_id=?", (*args, user_id))
         return dict(c.execute("SELECT * FROM users WHERE user_id=?", (user_id,)).fetchone())
@@ -386,6 +393,17 @@ def today(user: dict) -> date:
     return datetime.now(ZoneInfo(user.get("tz") or DEFAULT_TZ)).date()
 
 
+def set_blocked(user_id: int, blocked: bool = True):
+    """Telegram refused a message: the user blocked the bot (or deleted their account)."""
+    with conn() as c:
+        c.execute("UPDATE users SET blocked_at=? WHERE user_id=?", (time.time() if blocked else None, user_id))
+
+
+def display_name(u: dict) -> str:
+    name = u.get("first_name") or "?"
+    return f"{name} (@{u['username']})" if u.get("username") else name
+
+
 def app_numbers() -> dict:
     """For the admin's /admin command: how many people use the app (days in Tokyo time)."""
     tz = ZoneInfo(DEFAULT_TZ)
@@ -403,6 +421,7 @@ def app_numbers() -> dict:
             "active_today": one("SELECT count(DISTINCT user_id) FROM activity WHERE day = ?", day.isoformat()),
             "active_week": one("SELECT count(DISTINCT user_id) FROM activity WHERE day >= ?", week),
             "answers": one("SELECT coalesce(sum(reviews), 0) FROM activity"),
+            "blocked": one("SELECT count(*) FROM users WHERE blocked_at IS NOT NULL"),
         }
         out["latest"] = [dict(r) for r in c.execute(
             "SELECT first_name, username, created_at FROM users ORDER BY created_at DESC LIMIT 5")]
