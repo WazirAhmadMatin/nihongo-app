@@ -88,3 +88,33 @@ def test_admin_numbers_only_for_the_owner(client, user, monkeypatch):
     assert sent and "Users: <b>" in sent[0]["text"] and "Newest" in sent[0]["text"]
     n = userdb.app_numbers()
     assert n["users"] >= 1 and n["new_today"] >= 1 and isinstance(n["latest"], list)
+
+
+def button(n, data, uid, reply_text):
+    """A tap on an inline button under a bot message that replies to `reply_text`."""
+    chat = {"id": uid, "type": "private"}
+    bot_user = {"id": 1, "is_bot": True, "first_name": "Bot"}
+    msg = {"message_id": 500 + n, "date": int(time.time()), "chat": chat, "from": bot_user, "text": "Preview",
+           "reply_to_message": {"message_id": 400 + n, "date": int(time.time()), "chat": chat, "from": bot_user, "text": reply_text}}
+    return {"update_id": n, "callback_query": {"id": str(n), "chat_instance": "x", "data": data, "message": msg,
+                                               "from": {"id": uid, "is_bot": False, "first_name": "M"}}}
+
+
+def test_broadcast_owner_only_with_preview_and_languages(client, user, monkeypatch):
+    uid, _ = user
+    fa_uid = uid + 7
+    replies_to(client, update(300, "/start", uid))
+    replies_to(client, update(301, "/start", fa_uid))
+    userdb.update_settings(fa_uid, lang="fa")
+    text = "The app is updated!\n---\nبرنامه به‌روز شد!"
+    monkeypatch.setenv("ADMIN_CHAT_ID", str(uid + 1))
+    assert not [c for c in replies_to(client, update(302, f"/broadcast {text}", uid)) if c[0] == "sendMessage"]
+    assert not [c for c in replies_to(client, button(303, "bc:send", uid, text)) if c[0] == "sendMessage"]
+    monkeypatch.setenv("ADMIN_CHAT_ID", str(uid))
+    pv = [p for ep, p in replies_to(client, update(304, f"/broadcast {text}", uid)) if ep == "sendMessage"]
+    assert pv[0]["text"] == text and "Send it to" in pv[1]["text"]           # preview, then the question
+    assert not [c for c in replies_to(client, button(305, "bc:cancel", uid, text)) if c[0] == "sendMessage"]
+    calls = replies_to(client, button(306, "bc:send", uid, text))
+    got = {p["chat_id"]: p["text"] for ep, p in calls if ep == "sendMessage"}
+    assert got[uid] == "The app is updated!" and got[fa_uid] == "برنامه به‌روز شد!"
+    assert any(ep == "editMessageText" and "Sent to" in p["text"] for ep, p in calls)

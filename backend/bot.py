@@ -14,7 +14,7 @@ What it does
   • Personal words (/add), stats, leaderboard, settings
   • English or Persian (/language): every message follows the user's choice
 """
-import html, logging, os, random
+import asyncio, html, logging, os, random
 from datetime import datetime
 from dotenv import load_dotenv
 from telegram import (BotCommand, InlineKeyboardButton, InlineKeyboardMarkup, MenuButtonWebApp,
@@ -302,6 +302,8 @@ async def on_button(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     elif kind == "quiz":
         await q.answer()
         await send_quiz_poll(ctx, update.effective_chat.id, user, left=int(arg or 5))
+    elif kind == "bc":
+        await on_broadcast_button(update, ctx, arg)
     elif kind == "lang" and arg in userdb.LANGS:
         user = userdb.update_settings(user["user_id"], lang=arg)
         await q.answer()
@@ -362,10 +364,14 @@ async def myid_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(tr(user_of(update), "your_id", id=update.effective_user.id))
 
 
+def _is_admin(update: Update) -> bool:
+    admin = os.getenv("ADMIN_CHAT_ID", "").strip()
+    return bool(admin) and str(update.effective_user.id) == admin
+
+
 async def admin_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     """Only for the owner (ADMIN_CHAT_ID): how many people use the app. Anyone else gets no reply."""
-    admin = os.getenv("ADMIN_CHAT_ID", "").strip()
-    if not admin or str(update.effective_user.id) != admin:
+    if not _is_admin(update):
         return
     import html
     from datetime import datetime
@@ -382,6 +388,65 @@ async def admin_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
             f"✍️ Answers so far: {n['answers']}\n\n"
             f"<b>Newest</b>\n{who}")
     await update.message.reply_text(text, parse_mode="HTML")
+
+
+# ── Announcements (owner only) ─────────────────────────────────────────────────
+# /broadcast <text> shows a preview with Send / Cancel. Nothing goes out until Send.
+# A line with just --- splits it: the part above goes to English users, below to Persian.
+BC_SPLIT = "\n---\n"
+
+
+def _broadcast_parts(text: str) -> dict:
+    en, _, fa = text.partition(BC_SPLIT)
+    return {"en": en.strip(), "fa": (fa or en).strip()}
+
+
+def _broadcast_targets() -> list[dict]:
+    """Everyone who started the bot and hasn't turned messages off."""
+    return [u for u in userdb.all_users() if u.get("notify", 1)]
+
+
+async def broadcast_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
+    if not _is_admin(update):
+        return
+    text = (update.message.text or "").partition(" ")[2].strip()
+    if not text:
+        await update.message.reply_text(
+            "Send /broadcast followed by your message.\n"
+            "Optional: put a line with just --- between the English and the Persian text.")
+        return
+    n = len(_broadcast_targets())
+    preview = await update.message.reply_text(text)   # exactly what will be sent
+    # the buttons reply to the preview, so Send knows which text to send (no state kept between requests)
+    await preview.reply_text(
+        f"⬆️ Preview. Send it to {n} users?",
+        reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton(f"Send to {n}", callback_data="bc:send"),
+                                            InlineKeyboardButton("Cancel", callback_data="bc:cancel")]]))
+
+
+async def on_broadcast_button(update: Update, ctx: ContextTypes.DEFAULT_TYPE, arg: str):
+    q = update.callback_query
+    if not _is_admin(update):
+        await q.answer(); return
+    if arg != "send":
+        await q.answer("Cancelled"); await q.edit_message_text("Cancelled. Nothing was sent."); return
+    # the button sits under the confirmation; the text is the preview message right above it
+    preview = q.message.reply_to_message.text if q.message and q.message.reply_to_message else None
+    if not preview:
+        await q.answer("Preview not found: send /broadcast again", show_alert=True); return
+    await q.answer("Sending…")
+    await q.edit_message_text("Sending…")
+    parts = _broadcast_parts(preview)
+    sent = failed = 0
+    for u in _broadcast_targets():
+        try:
+            await ctx.bot.send_message(u["user_id"], parts["fa" if lang(u) == "fa" else "en"])
+            sent += 1
+        except Exception as e:                       # blocked the bot, deleted account…
+            failed += 1
+            log.info("broadcast to %s failed: %s", u["user_id"], e)
+        await asyncio.sleep(0.05)                   # stay well under Telegram's limit
+    await q.edit_message_text(f"✅ Sent to {sent} users." + (f" {failed} couldn't get it (blocked the bot)." if failed else ""))
 
 
 async def on_error(update: object, ctx: ContextTypes.DEFAULT_TYPE):
@@ -427,7 +492,7 @@ def build_app(polling: bool = True) -> Application:
         "level": level_cmd, "perday": perday_cmd,
         "name": name_cmd, "exam": exam_cmd, "add": add_cmd, "mywords": mywords_cmd,
         "myid": myid_cmd, "language": language_cmd,
-        "admin": admin_cmd,                       # not in the command menu: owner only
+        "admin": admin_cmd, "broadcast": broadcast_cmd,   # not in the command menu: owner only
     }
     for name, fn in handlers.items():
         app.add_handler(CommandHandler(name, fn))
