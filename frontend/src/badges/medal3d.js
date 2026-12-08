@@ -7,6 +7,7 @@
 import * as THREE from 'three'
 import { CSS3DRenderer, CSS3DObject } from 'three/examples/jsm/renderers/CSS3DRenderer.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
+import { OUTLINES, RIBBON_TAIL, FAMILY_RIBBON, BADGE_FAMILY } from './frames'
 
 const METAL = {
   bronze: { rim: '#d3874a', light: '#f7dcc3' },
@@ -16,9 +17,13 @@ const METAL = {
   locked: { rim: '#a7adb8', light: '#e4e6ea' },
 }
 const INK = '#3b2a1e'
-const R = 1.5             // coin radius (world units)
-const RF = R * 0.8        // face radius
-const H = 0.09            // half thickness of the face
+const U = 1.25            // frame units → world units (the face circle has radius 0.8 frame units)
+const R = U * 1.08        // about how far the frame reaches
+const RF = U * 0.8        // face radius
+const DEPTH = 0.16        // frame thickness before the bevel
+const BEVEL = 0.07
+const H = DEPTH / 2 + BEVEL   // front surface of the frame
+const LIFT = 0.3          // the coin sits a little high so the ribbons fit below
 const FACE_PX = 240       // size of the face element before CSS3D scales it
 
 const easeOutCubic = p => 1 - Math.pow(1 - p, 3)
@@ -90,7 +95,7 @@ export function webglAvailable() {
   } catch { return false }
 }
 
-export function createMedal(container, { face, tier = 'gold', locked = false, intro = true, size = 220, onReady } = {}) {
+export function createMedal(container, { id = '', face, tier = 'gold', locked = false, intro = true, size = 220, onReady } = {}) {
   const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
   const m = METAL[locked ? 'locked' : tier] || METAL.gold
   const disposables = []
@@ -111,7 +116,7 @@ export function createMedal(container, { face, tier = 'gold', locked = false, in
   const scene = new THREE.Scene()
   const cssScene = new THREE.Scene()
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100)
-  camera.position.set(0, 0, 7.4)
+  camera.position.set(0, 0.12, 7.7)
 
   const pmrem = new THREE.PMREMGenerator(gl)
   const env = keep(pmrem.fromScene(new RoomEnvironment(), 0.04).texture)
@@ -123,37 +128,78 @@ export function createMedal(container, { face, tier = 'gold', locked = false, in
   scene.add(key, glint, new THREE.AmbientLight('#ffffff', 0.35))
 
   // sunburst
-  const rays = new THREE.Mesh(keep(new THREE.PlaneGeometry(6.4, 6.4)),
+  const rays = new THREE.Mesh(keep(new THREE.PlaneGeometry(7.4, 7.4)),
     keep(new THREE.MeshBasicMaterial({ map: keep(raysTexture(m)), transparent: true, depthWrite: false, opacity: locked ? 0 : 0.85 })))
-  rays.position.z = -1.2
+  rays.position.set(0, LIFT, -1.2)
   scene.add(rays)
 
-  // the coin: a raised, polished rim around flat faces
+  // the coin: a bevelled metal frame shaped by tier, ribbons behind, gems on top
   const coin = new THREE.Group()
-  const metal = keep(new THREE.MeshStandardMaterial({ color: m.rim, metalness: 1, roughness: locked ? 0.55 : 0.22, envMapIntensity: 1.3 }))
-  const profile = [
-    [RF - 0.01, H], [RF + 0.03, H + 0.07], [R - 0.12, H + 0.12], [R - 0.03, H + 0.06], [R, 0],
-    [R - 0.03, -H - 0.06], [R - 0.12, -H - 0.12], [RF + 0.03, -H - 0.07], [RF - 0.01, -H],
-  ].map(([x, y]) => new THREE.Vector2(x, y))
-  const rimGeo = keep(new THREE.LatheGeometry(profile, 128))
-  rimGeo.rotateX(Math.PI / 2)
-  coin.add(new THREE.Mesh(rimGeo, metal))
+  const metal = keep(new THREE.MeshStandardMaterial({ color: m.rim, metalness: 1, roughness: locked ? 0.55 : 0.2, envMapIntensity: 1.35 }))
+  const shape = new THREE.Shape(OUTLINES[tier]().map(([x, y]) => new THREE.Vector2(x * U, -y * U)))
+  const frameGeo = keep(new THREE.ExtrudeGeometry(shape, { depth: DEPTH, bevelEnabled: true, bevelThickness: BEVEL,
+    bevelSize: 0.06, bevelSegments: 4, curveSegments: 1 }))
+  frameGeo.translate(0, 0, -DEPTH / 2)
+  coin.add(new THREE.Mesh(frameGeo, metal))
+  // a raised ring around the face, on both sides
+  const ringGeo = keep(new THREE.TorusGeometry(RF * 1.04, 0.055, 16, 120))
+  const ringF = new THREE.Mesh(ringGeo, metal); ringF.position.z = H
+  const ringB = new THREE.Mesh(ringGeo, metal); ringB.position.z = -H
+  coin.add(ringF, ringB)
   // front plate (under the live face) and back stamp
   const frontMat = keep(new THREE.MeshStandardMaterial({ color: m.light, metalness: 0.2, roughness: 0.6 }))
   const front = new THREE.Mesh(keep(new THREE.CircleGeometry(RF, 96)), frontMat)
-  front.position.z = H
+  front.position.z = H + 0.003
   const back = new THREE.Mesh(keep(new THREE.CircleGeometry(RF, 96)),
     keep(new THREE.MeshStandardMaterial({ map: keep(backTexture(m)), metalness: 0.35, roughness: 0.45 })))
-  back.position.z = -H
+  back.position.z = -H - 0.003
   back.rotation.y = Math.PI
   coin.add(front, back)
+
+  // ribbon tails in the family's colour
+  const [ribbonColor] = locked ? ['#b7bcc6'] : (FAMILY_RIBBON[BADGE_FAMILY[id]] || FAMILY_RIBBON.streak)
+  // ribbons keep their exact colour (no lighting or tone mapping to wash them out)
+  const ribbonMat = keep(new THREE.MeshBasicMaterial({ color: ribbonColor, side: THREE.DoubleSide, toneMapped: false }))
+  const ribbons = new THREE.Group()
+  for (const side of [1, -1]) {
+    const tail = new THREE.Shape(RIBBON_TAIL.map(([x, y]) => new THREE.Vector2(x * side * U, -y * U)))
+    const g = keep(new THREE.ExtrudeGeometry(tail, { depth: 0.04, bevelEnabled: false }))
+    const mesh = new THREE.Mesh(g, ribbonMat)
+    mesh.position.z = -0.14
+    ribbons.add(mesh)
+  }
+  coin.add(ribbons)
+
+  // gems that catch the light
+  const gems = []
+  const gem = (color, x, y, s = 1, geo = null) => {
+    const mat = keep(new THREE.MeshPhysicalMaterial({ color, metalness: 0, roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.05,
+      emissive: color, emissiveIntensity: 0.25, flatShading: true }))
+    const mesh = new THREE.Mesh(geo || keep(new THREE.OctahedronGeometry(0.19 * s)), mat)
+    mesh.scale.y = geo ? 1 : 1.25
+    if (geo) mesh.scale.setScalar(1.6)
+    mesh.position.set(x * U, -y * U, H + 0.06)
+    coin.add(mesh)
+    gems.push(mesh)
+  }
+  if (!locked) {
+    if (tier === 'gold') { gem('#ff5d73', 0, -0.97, 1.15); gem('#5ab0ff', -0.34, -0.92, 0.8); gem('#46d49a', 0.34, -0.92, 0.8) }
+    if (tier === 'silver') gem('#bfe3ff', 0, -0.93, 1)
+    if (tier === 'sakura') {
+      const heart = new THREE.Shape()
+      heart.moveTo(0, -0.1); heart.bezierCurveTo(-0.02, -0.06, -0.15, 0.0, -0.13, 0.08)
+      heart.bezierCurveTo(-0.11, 0.15, -0.03, 0.15, 0, 0.09); heart.bezierCurveTo(0.03, 0.15, 0.11, 0.15, 0.13, 0.08)
+      heart.bezierCurveTo(0.15, 0.0, 0.02, -0.06, 0, -0.1)
+      gem('#ff4f8b', 0, -1.06, 1, keep(new THREE.ExtrudeGeometry(heart, { depth: 0.06, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.02, bevelSegments: 2 })))
+    }
+  }
   scene.add(coin)
 
   // live face, in the same 3D space
   face.style.width = face.style.height = `${FACE_PX}px`
   const faceObj = new CSS3DObject(face)
   faceObj.scale.setScalar((RF * 2) / FACE_PX)
-  faceObj.position.z = H + 0.005
+  faceObj.position.z = H + 0.008
   const cssCoin = new THREE.Group()
   cssCoin.add(faceObj)
   cssScene.add(cssCoin)
@@ -167,7 +213,7 @@ export function createMedal(container, { face, tier = 'gold', locked = false, in
   const sparkMat = keep(new THREE.PointsMaterial({ map: keep(sparkTexture()), size: 0.42, color: m.rim,
     transparent: true, depthWrite: false, opacity: 0 }))
   const sparks = new THREE.Points(sparkGeo, sparkMat)
-  sparks.position.z = 0.4
+  sparks.position.set(0, LIFT, 0.4)
   scene.add(sparks)
   let burstAt = -1
   function burst(t) {
@@ -212,7 +258,7 @@ export function createMedal(container, { face, tier = 'gold', locked = false, in
       }
     }
     coin.rotation.set(rx, ry + extraSpin, 0)
-    coin.position.z = z
+    coin.position.set(0, LIFT, z)
     coin.scale.setScalar(sc)
     cssCoin.rotation.copy(coin.rotation)
     cssCoin.position.copy(coin.position)
@@ -220,6 +266,8 @@ export function createMedal(container, { face, tier = 'gold', locked = false, in
     // the face hides when the coin shows its back
     const n = new THREE.Vector3(0, 0, 1).applyEuler(coin.rotation)
     face.style.visibility = n.z > 0.02 ? 'visible' : 'hidden'
+    gems.forEach((g, i) => { g.material.emissiveIntensity = 0.25 + 0.35 * Math.max(0, Math.sin(t * 2.4 + i * 2.1)) })
+    ribbons.rotation.x = still ? 0 : 0.06 * Math.sin(t * 2.2)
     // a glint sliding across the metal
     glint.position.set(Math.sin(t * 0.8) * 3.2, Math.cos(t * 0.6) * 1.6 + 1, 3)
     if (!still) rays.rotation.z = t * 0.15

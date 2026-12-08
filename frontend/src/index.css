@@ -751,6 +751,11 @@ mark { background: color-mix(in srgb, var(--sun) 45%, transparent); color: inher
 .m-breathe { transform-origin: 50% 100%; animation: m-breathe 3s ease-in-out infinite; }
 .m-flutter { transform-origin: center; animation: m-flutter .35s ease-in-out infinite alternate; }
 .m-toes { transform-origin: 50% 100%; animation: m-toes 2.4s ease-in-out infinite; }
+.m-shine { animation: m-shine 3.6s ease-in-out infinite; }
+.m-gem { transform-origin: center; animation: m-gem 2.2s ease-in-out infinite; }
+.m-gem.g2 { animation-delay: .7s; } .m-gem.g3 { animation-delay: 1.4s; }
+@keyframes m-shine { 0%, 55% { transform: rotate(25deg) translateX(-20px) } 100% { transform: rotate(25deg) translateX(150px) } }
+@keyframes m-gem { 0%, 100% { transform: scale(1); filter: brightness(1) } 50% { transform: scale(1.12); filter: brightness(1.35) } }
 @keyframes m-blink { 0%, 92%, 100% { transform: scaleY(1) } 95% { transform: scaleY(.1) } }
 @keyframes m-flicker { from { transform: scale(1, 1) skewX(-3deg) } to { transform: scale(.94, 1.08) skewX(3deg) } }
 @keyframes m-twinkle { 0%, 100% { transform: scale(.6) rotate(0); opacity: .6 } 50% { transform: scale(1.15) rotate(45deg); opacity: 1 } }

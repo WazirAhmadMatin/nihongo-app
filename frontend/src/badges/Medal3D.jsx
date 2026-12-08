@@ -19,7 +19,7 @@ export default function Medal3D({ id, tier = 'gold', level = 1, locked = false, 
     if (failed || !box.current) return
     let medal
     try {
-      medal = createMedal(box.current, { face, tier, locked, intro, size })
+      medal = createMedal(box.current, { id, face, tier, locked, intro, size })
     } catch {
       setFailed(true)
       return
