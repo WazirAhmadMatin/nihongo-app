@@ -40,6 +40,13 @@ def counter(uid, key):
         return rewards._counters(c, uid).get(key, 0)
 
 
+@pytest.fixture(autouse=True)
+def no_random_topic_explorer(monkeypatch):
+    """A quiz's 10 random words can come from 10 topics and earn Topic Explorer by chance.
+    These tests count exact badges, so that rule is off here (test_waves tests it on its own)."""
+    monkeypatch.setattr(rewards, "SIMPLE", [r for r in rewards.SIMPLE if r[1] != "topic_explorer"])
+
+
 def play_quiz(client, h, *, right=10, total=10, secs=5, mode="meaning", ms=1000):
     """A full quiz answering the first `right` questions correctly. Returns the last response."""
     card = client.post("/quiz/start", json={"level": "N5", "mode": mode, "total": total, "time_limit": secs},
