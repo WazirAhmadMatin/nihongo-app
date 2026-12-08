@@ -63,7 +63,7 @@ const STR = {
 
     // badges, paw points, Nap Days
     badgesTitle: 'Badges', badgesCount: (n, total) => `${n} of ${total}`,
-    pawPoints: 'Paw points', napDays: 'Nap Days', notYet: 'not earned yet', close: 'Close',
+    pawPoints: 'Paw points', napDays: 'Nap Days', spinTip: 'Drag or tap the medal to spin it.', notYet: 'not earned yet', close: 'Close',
     walletHelp: 'Badges give paw points. Spend them to save a streak. You get a Nap Day for every 7 days in a row (up to 2); if you miss a day, it keeps your streak.',
     newBadge: 'New badge!', levelUp: n => `Level ${n}!`, levelN: n => `Level ${n}`, plusPaw: n => `+${n} paw points`,
     nice: 'Nice!', nextBadge: n => `Next (${n} more)`,
@@ -211,7 +211,7 @@ const STR = {
     starting: 'در حال شروع…', startQuiz: 'شروع آزمونک',
 
     badgesTitle: 'نشان‌ها', badgesCount: (n, total) => `${n} از ${total}`,
-    pawPoints: 'امتیاز پنجه', napDays: 'روز چرت', notYet: 'هنوز نگرفته‌اید', close: 'بستن',
+    pawPoints: 'امتیاز پنجه', napDays: 'روز چرت', spinTip: 'نشان را بکشید یا لمس کنید تا بچرخد.', notYet: 'هنوز نگرفته‌اید', close: 'بستن',
     walletHelp: 'نشان‌ها امتیاز پنجه می‌دهند؛ با آن می‌توانید روزهای پیاپی را نجات دهید. برای هر ۷ روز پیاپی یک «روز چرت» می‌گیرید (حداکثر ۲)؛ اگر روزی نخوانید، روزهای پیاپی را نگه می‌دارد.',
     newBadge: 'نشان تازه!', levelUp: n => `سطح ${n}!`, levelN: n => `سطح ${n}`, plusPaw: n => `${n} امتیاز پنجه گرفتید`,
     nice: 'عالی!', nextBadge: n => `بعدی (${n} تای دیگر)`,

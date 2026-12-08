@@ -1,9 +1,14 @@
 // The "New badge!" card. Any API answer with new_badges queues them here (api.js);
 // they show one at a time, each until it's tapped away.
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { useT } from '../i18n'
 import BadgeArt from './BadgeArt'
 import { badgeText, TIER, TIER_POINTS } from './badges'
+
+// the 3D coin downloads only when a badge is about to show; if it can't load
+// (offline, or an old version after a deploy) the flat medal is used
+export const Medal3D = lazy(() => import('./Medal3D').catch(() => ({ default: ({ fallback }) => fallback })))
+export const preload3D = () => import('./Medal3D').catch(() => {})
 
 const shown = new Set()        // the same badge from two parallel requests shows once
 let waiting = []               // badges that arrived before the pop-up was on screen
@@ -19,11 +24,24 @@ window.addEventListener('badges', e => {
     return true
   })
   if (!fresh.length) return
+  preload3D()
   setTimeout(() => (deliver ? deliver(fresh) : waiting.push(...fresh)), delay)
 })
 
 export function showBadges(items, delay = 300) {
   window.dispatchEvent(new CustomEvent('badges', { detail: { items, delay } }))
+}
+
+// smaller coin on short screens (phones held sideways)
+const coinSize = () => (window.innerHeight < 380 ? 120 : window.innerHeight < 540 ? 150 : 210)
+
+function FlatMedal({ b, tier }) {
+  return (
+    <>
+      <div className="bp-rays" aria-hidden="true" />
+      <BadgeArt id={b.id} tier={tier} size={132} level={b.level || 1} className="bp-art" />
+    </>
+  )
 }
 
 export default function BadgePopup() {
@@ -65,8 +83,10 @@ export default function BadgePopup() {
   return (
     <div className="bp-backdrop" onClick={next}>
       <div className={`bp-card tier-${tier}`} role="dialog" aria-modal="true" aria-labelledby="bp-title" onClick={e => e.stopPropagation()}>
-        <div className="bp-rays" aria-hidden="true" />
-        <BadgeArt id={b.id} tier={tier} size={132} level={b.level || 1} className="bp-art" />
+        <Suspense fallback={<FlatMedal b={b} tier={tier} />}>
+          <Medal3D key={`${b.id}:${b.level || 1}`} id={b.id} tier={tier} level={b.level || 1} size={coinSize()}
+            fallback={<FlatMedal b={b} tier={tier} />} />
+        </Suspense>
         <p className="bp-kicker">{kicker}</p>
         <h2 id="bp-title" className="bp-title">{title}</h2>
         {jp && <p className="bp-jp jp" lang="ja">{jp}</p>}
