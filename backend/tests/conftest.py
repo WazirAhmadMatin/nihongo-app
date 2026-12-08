@@ -25,6 +25,7 @@ from telegram.request import BaseRequest      # noqa: E402
 import bot, main                              # noqa: E402
 
 TG_CALLS: list[tuple[str, dict]] = []         # every Bot API call the bot tried to make
+TG_BLOCKED: set[int] = set()                   # chats that "blocked the bot": sendMessage answers 403
 
 
 class FakeTG(BaseRequest):
@@ -39,6 +40,9 @@ class FakeTG(BaseRequest):
         ep = url.rsplit("/", 1)[-1]
         p = request_data.parameters if request_data else {}
         TG_CALLS.append((ep, p))
+        if ep == "sendMessage" and p.get("chat_id") in TG_BLOCKED:
+            return 403, json.dumps({"ok": False, "error_code": 403,
+                                    "description": "Forbidden: bot was blocked by the user"}).encode()
         msg = {"message_id": len(TG_CALLS), "date": int(time.time()),
                "chat": {"id": p.get("chat_id", 1), "type": "private"}}
         opts = [{"text": o if isinstance(o, str) else o.get("text", ""), "voter_count": 0,

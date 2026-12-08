@@ -2,7 +2,7 @@
 import time
 
 import alerts, bot, main, userdb
-from conftest import TG_CALLS
+from conftest import TG_CALLS, TG_BLOCKED
 
 
 def update(n, text, uid):
@@ -122,4 +122,25 @@ def test_broadcast_owner_only_with_preview_and_languages(client, user, monkeypat
             got.setdefault(p["chat_id"], p["text"])                     # first message each user got
     assert got[uid] == "The app is updated!" and got[fa_uid] == "برنامه به‌روز شد!"
     assert any(ep == "editMessageReplyMarkup" for ep, p in calls)            # buttons gone: no double send
-    assert any(ep == "sendMessage" and p["chat_id"] == uid and "Sent to" in p["text"] for ep, p in calls)
+    report = [p["text"] for ep, p in calls if ep == "sendMessage" and "Sent to" in p["text"]][0]
+    assert "Blocked" not in report and "• M" in report                        # names, not just a count
+
+
+def test_broadcast_names_who_blocked_and_admin_counts_it(client, user, monkeypatch):
+    uid, _ = user
+    gone = uid + 9
+    replies_to(client, update(320, "/start", uid))
+    replies_to(client, update(321, "/start", gone))
+    monkeypatch.setenv("ADMIN_CHAT_ID", str(uid))
+    TG_BLOCKED.add(gone)
+    try:
+        calls = replies_to(client, button(322, "bc:send", uid, "Hello"))
+    finally:
+        TG_BLOCKED.discard(gone)
+    report = [p["text"] for ep, p in calls if ep == "sendMessage" and "Sent to" in p["text"]][0]
+    assert "Blocked the bot: 1" in report and report.count("• ") >= 2
+    assert userdb.get_user(gone)["blocked_at"]
+    admin = [p["text"] for ep, p in replies_to(client, update(323, "/admin", uid)) if ep == "sendMessage"][0]
+    assert "Blocked the bot: 1" in admin
+    replies_to(client, update(324, "/start", gone))                          # they came back
+    assert not userdb.get_user(gone)["blocked_at"]
