@@ -786,6 +786,72 @@ mark { background: color-mix(in srgb, var(--sun) 45%, transparent); color: inher
 @keyframes m-breathe { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.03, .98) } }
 @keyframes m-flutter { from { transform: scaleX(1) } to { transform: scaleX(.3) } }
 @keyframes m-toes { 0%, 70%, 100% { transform: scale(1) } 80% { transform: scale(1.06, .94) } 90% { transform: scale(.98, 1.03) } }
+.m-drift { animation: m-drift 6s ease-in-out infinite alternate; }
+.m-drift.d2 { animation-duration: 8s; animation-direction: alternate-reverse; }
+.m-star { transform-origin: center; animation: m-twinkle 2.2s ease-in-out infinite; }
+.m-check { stroke-dasharray: 12; stroke-dashoffset: 12; animation: m-check 3.2s ease-out infinite; }
+.m-write { transform-origin: 0% 100%; animation: m-write .5s ease-in-out infinite alternate; }
+.m-glow { animation: m-gleam 1.6s ease-in-out infinite; }
+.m-tailwag { animation: m-tailwag 1.4s ease-in-out infinite alternate; }
+.m-shades { animation: m-shades 3.6s ease-in-out infinite; }
+.m-trail { animation: m-dash 1s linear infinite; }
+.m-pounce { transform-origin: 30% 100%; animation: m-pounce 2.4s cubic-bezier(.3, 1.4, .5, 1) infinite; }
+.m-bubble { transform-origin: center; animation: m-bubble 2.6s ease-in infinite; }
+.m-bubble.b2 { animation-delay: .8s; } .m-bubble.b3 { animation-delay: 1.4s; }
+.m-wash { transform-origin: 30% 100%; animation: m-wash .45s ease-in-out infinite alternate; }
+.m-rollby { animation: m-rollby 2.4s ease-in-out infinite alternate; }
+.m-bat { transform-origin: 0% 60%; animation: m-bat 1.2s ease-in-out infinite; }
+.m-puff { transform-origin: center; animation: m-puff 1s ease-out infinite; }
+.m-puff.p2 { animation-delay: .33s; } .m-puff.p3 { animation-delay: .66s; }
+.m-gallop { transform-origin: center; animation: m-gallop .36s ease-in-out infinite alternate; }
+.m-gallop.fast { animation-duration: .24s; }
+.m-legs-a { transform-origin: center; animation: m-legs .36s ease-in-out infinite alternate; }
+.m-legs-b { transform-origin: center; animation: m-legs .36s ease-in-out infinite alternate-reverse; }
+.m-gallop.fast .m-legs-a, .m-gallop.fast .m-legs-b { animation-duration: .24s; }
+.m-skate { animation: m-skate 1.8s ease-in-out infinite; }
+.m-wheel { transform-origin: center; animation: m-roll .5s linear infinite; stroke-dasharray: 4 3; }
+.m-hand { transform-origin: 50% 100%; animation: m-roll 1.2s steps(12) infinite; }
+.m-surf { transform-origin: center; animation: m-surf 1.6s ease-in-out infinite alternate; }
+.m-lick { transform-origin: 50% 0%; animation: m-lick .9s ease-in-out infinite; }
+.m-word { animation: m-word 3s ease-in-out infinite; }
+.m-word.w2 { animation-delay: 1s; } .m-word.w3 { animation-delay: 2s; }
+.m-drop { animation: m-drop 1.4s ease-in infinite; }
+.m-drop.d2 { animation-delay: .45s; } .m-drop.d3 { animation-delay: .9s; }
+.m-flap { transform-origin: center; animation: m-flap 1.2s ease-in-out infinite alternate; }
+.m-ember { animation: m-ember 2s ease-out infinite; }
+.m-ember.e2 { animation-delay: .6s; } .m-ember.e3 { animation-delay: 1.2s; }
+.m-rise { animation: m-rise 2.4s ease-in-out infinite; }
+.m-splash { animation: m-splash 1.6s ease-out infinite; }
+.m-splash.s2 { animation-delay: .5s; } .m-splash.s3 { animation-delay: 1s; }
+.m-leap { transform-origin: 50% 100%; animation: m-leap 2.2s ease-in-out infinite; }
+.m-sweat { animation: m-drop 1.6s ease-in infinite; }
+.m-plume { transform-origin: 50% 100%; animation: m-sway .6s ease-in-out infinite alternate; }
+.m-flex { transform-origin: 0% 100%; animation: m-flex 1.6s ease-in-out infinite; }
+.m-raysin { transform-origin: center; animation: m-roll 18s linear infinite; }
+@keyframes m-drift { from { transform: translateX(-4px) } to { transform: translateX(5px) } }
+@keyframes m-check { 0%, 8% { stroke-dashoffset: 12 } 25%, 85% { stroke-dashoffset: 0 } 100% { stroke-dashoffset: 0; opacity: 0 } }
+@keyframes m-write { from { transform: rotate(-6deg) } to { transform: rotate(6deg) translateY(-1px) } }
+@keyframes m-tailwag { from { transform: rotate(-10deg) } to { transform: rotate(12deg) } }
+@keyframes m-shades { 0%, 70%, 100% { transform: translateY(0) } 78% { transform: translateY(-3px) } 86% { transform: translateY(0) } }
+@keyframes m-pounce { 0%, 100% { transform: translate(0, 0) } 45% { transform: translate(4px, -6px) } 60% { transform: translate(5px, -7px) rotate(-4deg) } }
+@keyframes m-bubble { 0% { transform: translateY(6px) scale(.4); opacity: 0 } 20% { opacity: 1 } 100% { transform: translateY(-14px) scale(1.1); opacity: 0 } }
+@keyframes m-wash { from { transform: rotate(-8deg) } to { transform: rotate(6deg) } }
+@keyframes m-rollby { from { transform: translateX(0) } to { transform: translateX(-6px) } }
+@keyframes m-bat { 0%, 60%, 100% { transform: rotate(0) } 75% { transform: rotate(-22deg) } }
+@keyframes m-puff { 0% { transform: scale(.3); opacity: 1 } 100% { transform: translateX(-8px) scale(1.3); opacity: 0 } }
+@keyframes m-gallop { from { transform: translateY(1px) rotate(-3deg) } to { transform: translateY(-2px) rotate(3deg) } }
+@keyframes m-legs { from { transform: scaleX(1.12) } to { transform: scaleX(.8) } }
+@keyframes m-skate { 0%, 100% { transform: translate(0, 0) rotate(0) } 25% { transform: translate(2px, -2px) rotate(-3deg) } 50% { transform: translate(4px, 0) rotate(0) } 75% { transform: translate(2px, -1px) rotate(2deg) } }
+@keyframes m-surf { from { transform: translate(-2px, 2px) rotate(-3deg) } to { transform: translate(3px, -3px) rotate(3deg) } }
+@keyframes m-lick { 0%, 100% { transform: scaleY(.4) } 50% { transform: scaleY(1.1) } }
+@keyframes m-word { 0%, 100% { transform: translateY(0); opacity: .55 } 50% { transform: translateY(-3px); opacity: 1 } }
+@keyframes m-drop { 0% { transform: translate(0, 0); opacity: 0 } 20% { opacity: 1 } 100% { transform: translate(5px, 12px); opacity: 0 } }
+@keyframes m-flap { from { transform: scaleX(1) } to { transform: scaleX(1.08) } }
+@keyframes m-ember { 0% { transform: translateY(0); opacity: 1 } 100% { transform: translateY(-24px); opacity: 0 } }
+@keyframes m-rise { 0%, 100% { transform: translateY(2px) } 50% { transform: translateY(-3px) } }
+@keyframes m-splash { 0% { transform: translateY(0) scale(.5); opacity: 1 } 100% { transform: translate(-4px, -10px) scale(1.2); opacity: 0 } }
+@keyframes m-leap { 0%, 100% { transform: translateY(4px) rotate(-3deg) } 50% { transform: translateY(-4px) rotate(3deg) } }
+@keyframes m-flex { 0%, 60%, 100% { transform: rotate(0) } 70% { transform: rotate(-10deg) scale(1.05) } 80% { transform: rotate(0) scale(1.1) } }
 /* locked badges and reduced motion stay still */
 .badge-art.is-locked *, .is-still * { animation: none !important; }
 @media (prefers-reduced-motion: reduce) {

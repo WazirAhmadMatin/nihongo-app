@@ -1,6 +1,7 @@
 // Badge pictures: a medallion in the tier's colour with a small drawing in the
 // cat's own style (same ink and fur colours as quiz/Cat.jsx). All original art.
 import { OUTLINES, RIBBON_TAIL, FAMILY_RIBBON, BADGE_FAMILY, svgPath } from './frames'
+import { SCENES } from './scenes'
 
 const INK = '#3b2a1e', FUR = '#f2b36b', PINK = '#f29aa4', WHITE = '#fffefb'
 const FLAME = '#ff8a3d', FLAME2 = '#ffd166', SKY = '#6fb7f2', MINT = '#3cc08f', GOLD = '#f5c84c', SAKURA = '#ff8fb5'
@@ -262,6 +263,9 @@ const GLYPHS = {
   mode_speed: () => <><Speed x={26} y={58} /><Head x={60} y={58} s={1.1} /></>,
   mode_flash: () => <><Head x={44} y={60} s={1.1} fur="#f4c36a" spots tears /><Bolt x={78} y={28} s={1.1} /></>,
 }
+
+// the badges themselves are little scenes (scenes.jsx)
+Object.assign(GLYPHS, SCENES)
 
 // Just the drawing, without the medallion (quiz setup, small places).
 export function Glyph({ id, size = 40 }) {
