@@ -90,3 +90,20 @@ def test_alerts_off_without_admin(monkeypatch):
 def main_client_no_raise():
     from fastapi.testclient import TestClient
     return TestClient(main.app, raise_server_exceptions=False)
+
+
+def test_parallel_grades_do_not_lock_up(client, user):
+    """The app saves review grades in parallel. With one transaction per request,
+    an old process-wide lock made two such requests wait for each other forever."""
+    from concurrent.futures import ThreadPoolExecutor, wait
+    _, h = user
+    items = client.get("/review/queue", headers=h).json()["items"]
+    pool = ThreadPoolExecutor(max_workers=10)
+    futs = [pool.submit(client.post, "/review/grade", json={"word_id": it["word"]["id"], "grade": 3}, headers=h)
+            for it in items]
+    done, not_done = wait(futs, timeout=20)
+    pool.shutdown(wait=False)          # don't wait for stuck threads: fail instead of hanging
+    assert not not_done, "grades locked up"
+    assert {f.result().status_code for f in done} == {200}
+    badges = [b["id"] for f in done for b in f.result().json()["new_badges"]]
+    assert badges.count("inbox_zero") == 1

@@ -7,6 +7,8 @@ import { api } from '../api'
 import { LEVELS, levelLabel, Seg } from '../levels'
 import { useT } from '../i18n'
 import Icon from '../Icon'
+import { Glyph } from '../badges/BadgeArt'
+import { TIMER_MODES, timerMode } from '../badges/badges'
 
 export const MODES = ['meaning', 'reverse', 'reading', 'cloze']
 const GLYPH = { meaning: '意', reverse: '語', reading: 'よ', cloze: '□' }
@@ -80,7 +82,7 @@ export default function QuizSetup({ settings, onChange, onStart, loading }) {
     go(step + (forward ? 1 : -1))
   }
 
-  const describe = s => [t(`modes.${s.mode}`)[0], levelLabel(s.level, t), t('nQuestions', s.count)].join(fa ? '، ' : ', ')
+  const describe = s => [t(`modes.${s.mode}`)[0], levelLabel(s.level, t), t('nQuestions', s.count), timerMode(s.timeLimit || 0, lang).name].join(fa ? '، ' : ', ')
   const allCount = Object.values(counts).reduce((a, b) => a + b, 0)
 
   let body
@@ -141,8 +143,16 @@ export default function QuizSetup({ settings, onChange, onStart, loading }) {
       <Seg options={[5, 10, 20]} value={count} onChange={n => set('count', n)} label={num} />
 
       <h3 className="mini-title">{t('timePerQ')}</h3>
-      <Seg options={[0, 30, 20, 10, 5]} value={timeLimit} onChange={s => set('timeLimit', s)}
-        label={s => s ? t('secs', s) : t('noLimit')} />
+      <div className="options compact">
+        {TIMER_MODES.map(m => {
+          const tm = timerMode(m.secs, lang)
+          return (
+            <Option key={m.secs} selected={timeLimit === m.secs} glyph={<Glyph id={m.glyph} size={36} />}
+              title={tm.name} sub={tm.sub} aside={m.secs ? t('secs', m.secs) : t('noLimit')}
+              onClick={() => set('timeLimit', m.secs)} />
+          )
+        })}
+      </div>
       <p className="note">{t('timeoutNote')}</p>
 
       <h3 className="mini-title">{t('whenWrong')}</h3>

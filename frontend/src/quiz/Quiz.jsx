@@ -6,14 +6,16 @@ import QuizSetup, { loadLast } from './QuizSetup'
 import { useT } from '../i18n'
 import QuizQuestion from './QuizQuestion'
 import QuizEnd from './QuizEnd'
+import { rescuePreset } from '../badges/RescueCard'
 import { prefetchCats } from './catStock'
 import { useFocus } from '../hooks/useTelegram'
 import Trail from '../Trail'
 import { music } from '../music'
 
-export default function Quiz({ defaultLevel = 'N4', presetMissed = false }) {
+export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset = null }) {
   // Start from the last quiz's settings when there are some (the level of the user, if new)
   const [settings, setSettings] = useState(() => {
+    if (preset) return preset
     const last = presetMissed ? null : loadLast()
     return last || { mode: 'meaning', level: defaultLevel, topic: null, missed: presetMissed, count: 10, retry: false, timeLimit: 30 }
   })
@@ -21,7 +23,9 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false }) {
   const [question, setQuestion] = useState(null)
   const [progress, setProgress] = useState({ done: 0, total: 0, correct: 0 })
   const [summary,  setSummary]  = useState(null)
+  const [rewards,  setRewards]  = useState(null)        // paw points and streak rescue, after the last answer
   const [loading,  setLoading]  = useState(false)
+  const [auto,     setAuto]     = useState(!!preset)      // starting a rescue quiz by itself
   const { t, serverMsg } = useT()
   useFocus(phase === 'question')
   // the competitive track while answering, calm again for setup and results
@@ -32,6 +36,8 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false }) {
     setNowPlaying(music.isOn() ? music.nowPlaying() : null)
   }, [phase])
   useEffect(() => () => music.setScene('calm'), [])
+  // opened from the streak rescue card: go straight to the challenge quiz
+  useEffect(() => { if (preset) start(preset) }, [])
 
   // start(): with the current settings; start(s): with these (e.g. "Same as last time").
   // QuizEnd's button passes a click event, which is ignored.
@@ -41,7 +47,8 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false }) {
     setLoading(true)
     try {
       const { mode, level, topic, missed, count, timeLimit } = s
-      try { localStorage.setItem('quizLast', JSON.stringify(s)) } catch { /* storage off */ }
+      // a rescue challenge doesn't replace your own last settings
+      if (!s.rescue) try { localStorage.setItem('quizLast', JSON.stringify(s)) } catch { /* storage off */ }
       const q = await api.quizStart({ level, topic: missed ? null : topic, total: count, mode, missed_only: missed, time_limit: timeLimit })
       setQuestion(q); setSummary(null)
       prefetchCats()             // the results cat loads while the user answers
@@ -49,7 +56,7 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false }) {
       setPhase('question')
       window.scrollTo(0, 0)
     } catch (e) { alert(serverMsg(e.message)) }
-    finally { setLoading(false) }
+    finally { setLoading(false); setAuto(false) }
   }
 
   async function answer(choice, extra) {
@@ -68,19 +75,22 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false }) {
   }
 
   function next(r) {
-    if (r.finished) { setSummary(r.summary); setPhase('end') }
+    if (r.finished) { setSummary(r.summary); setRewards(r.rewards || null); setPhase('end') }
     else { setQuestion(r.next_card); window.scrollTo(0, 0) }
   }
 
   // Ending early still shows the results for the questions answered so far
   async function stop() {
     const r = await api.quizStop().catch(() => null)
+    setRewards(null)
     if (r?.summary?.total) { setSummary(r.summary); setPhase('end') }
     else setPhase('setup')
   }
 
+  if (phase === 'setup' && auto) return <div className="loading">{t('starting')}</div>
   if (phase === 'setup') return <QuizSetup settings={settings} onChange={setSettings} onStart={start} loading={loading} />
-  if (phase === 'end')   return <QuizEnd summary={summary} onAgain={start} onReset={() => setPhase('setup')} />
+  if (phase === 'end')   return <QuizEnd summary={summary} rewards={settings.rescue ? rewards : null} onAgain={start}
+                                  onRescueNext={() => start(rescuePreset(rewards.rescue, settings.level))} onReset={() => setPhase('setup')} />
 
   return (
     <div className="screen">
