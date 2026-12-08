@@ -6,16 +6,19 @@ import { Medal3D, preload3D } from './BadgePopup'
 import { useT } from '../i18n'
 import BadgeArt, { Glyph } from './BadgeArt'
 import { FAMILIES, FAMILY_NAMES, RANKS, badgeText } from './badges'
-import { FAMILY_RIBBON } from './frames'
+import { FAMILY_RIBBON, BADGE_FAMILY } from './frames'
 
 // "word_collector:3" means that badge at level 3 or higher
 const split = n => { const [id, lv] = n.split(':'); return [id, Number(lv || 1)] }
 const ownsNeed = (owned, n) => { const [id, lv] = split(n); return (owned[id]?.level || 0) >= lv }
 function needName(n, lang, t, owned) {
   const [id, lv] = split(n)
-  const hidden = owned && !owned[id]
-  return badgeText(id, lang, hidden).name + (lv > 1 ? ` (${t('levelN', lv)})` : '')
+  const hidden = owned && !owned[id] && SECRETISH(id)
+  return (hidden ? '???' : badgeText(id, lang).name) + (lv > 1 ? ` (${t('levelN', lv)})` : '')
 }
+// secret badges and the combos made of them: their names stay hidden until earned
+const SECRET_COMBOS = ['trickster_cat', 'night_king', 'lucky_charm']
+const SECRETISH = id => BADGE_FAMILY[id] === 'secret' || SECRET_COMBOS.includes(id)
 const TRIAL_PRESET = { mode: 'meaning', level: 'N1', topic: null, missed: false, count: 100, retry: false, timeLimit: 5, trial: true }
 
 function Detail({ id, data, onClose }) {
@@ -273,9 +276,7 @@ export default function BadgeShelf({ data, onStartQuiz }) {
         {tab === 'secret' && <p className="panel-note">{t('secretHelp')}</p>}
         <div className="room-grid">
           {sorted.map(id => <Tile key={id} id={id} data={data} onOpen={setOpen} />)}
-          {tab === 'secret' && (
-            <div className="tile-badge is-secret is-mystery" aria-hidden="true"><SecretArt size={52} /><span className="tile-name">???</span></div>
-          )}
+
         </div>
       </div>
 

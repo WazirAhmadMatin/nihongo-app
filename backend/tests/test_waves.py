@@ -205,8 +205,8 @@ def test_secret_badges_hidden_until_found_and_jokes_give_no_points(client, user,
     for _ in range(10):
         client.post("/events", json={"name": "cat_tap", "value": "1"}, headers=h)
     cat = client.get("/badges", headers=h).json()["catalog"]
-    assert [k for k, c in cat.items() if c["secret"]] == ["pet_the_cat"]
-    assert "trickster_cat" in cat
+    assert [k for k, c in cat.items() if c["secret"]] == ["pet_the_cat"]       # only what was found
+    assert "trickster_cat" not in cat and "annoyed_cat" not in cat
     assert rewards.POINTS["zero_hero"] == 0 and rewards.POINTS["sleepy_brain"] == 0
 
 
