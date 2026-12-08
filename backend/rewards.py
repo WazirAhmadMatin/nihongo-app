@@ -977,12 +977,20 @@ def badges(uid: int) -> dict:
                 prog[bid] = (max([int(v) for k, v in f.counters.items() if k.startswith("seasonal:")] or [0]), 4)
             else:
                 prog[bid] = (sum(1 for x in BADGES[bid][2] if has(f.owned, x)), len(BADGES[bid][2]))
+        # secret badges stay out of the list (and the count) until they're found
+        # (and so do the combos built from them, until the first secret is found)
+        found = any(BADGES[b][0] == "secret" for b in f.owned if b in BADGES)
+        def visible(bid, fam, needs):
+            if fam == "secret":
+                return bid in f.owned
+            return found or bid in f.owned or not any(BADGES[n.split(":")[0]][0] == "secret" for n in needs)
+        shown = {bid: b for bid, b in BADGES.items() if visible(bid, b[0], b[2])}
         return {
             "owned": f.owned,
             "catalog": {bid: {"family": fam, "tier": tier, "needs": list(needs), "secret": fam == "secret",
                               "points": POINTS.get(bid, TIERS[tier])}
-                        for bid, (fam, tier, needs) in BADGES.items()},
-            "progress": {bid: {"value": min(v, g), "goal": g} for bid, (v, g) in prog.items()},
+                        for bid, (fam, tier, needs) in shown.items()},
+            "progress": {bid: {"value": min(v, g), "goal": g} for bid, (v, g) in prog.items() if bid in shown},
             "phoenix_levels": PHOENIX_LEVELS, "word_levels": WORD_LEVELS,
             "rank": rank(f.owned), "trial": trial_state(f),
             "streak": f.streak, "new_badges": new, **summary(f),

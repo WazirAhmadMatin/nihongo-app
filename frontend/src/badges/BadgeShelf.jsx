@@ -258,7 +258,7 @@ export default function BadgeShelf({ data, onStartQuiz }) {
             <button key={f} id={`tab-${f}`} role="tab" aria-selected={f === tab} aria-controls="room-panel" tabIndex={f === tab ? 0 : -1}
               className="room-tab" style={{ '--fam': (FAMILY_RIBBON[f] || ['#6c63ff'])[0] }} onClick={() => pick(f)}>
               <span className="tab-dot" aria-hidden="true" />{FAMILY_NAMES[lang][f]}
-              <span className="tab-count">{num(n)}/{num(fl.length)}</span>
+              <span className="tab-count">{f === 'secret' ? num(n) : `${num(n)}/${num(fl.length)}`}</span>
             </button>
           )
         })}
@@ -267,12 +267,15 @@ export default function BadgeShelf({ data, onStartQuiz }) {
       <div id="room-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className={`room-panel fam-${tab}`} style={{ '--fam': color }}>
         <div className="panel-head">
           <b>{FAMILY_NAMES[lang][tab]}</b>
-          <span>{tab === 'secret' ? t('secretCount', num(got), num(list.length)) : t('badgesCount', num(got), num(list.length))}</span>
+          <span>{tab === 'secret' ? t('secretCount', num(got)) : t('badgesCount', num(got), num(list.length))}</span>
         </div>
-        <span className="room-bar is-fam" aria-hidden="true"><span style={{ width: pct(got, list.length) }} /></span>
+        {tab !== 'secret' && <span className="room-bar is-fam" aria-hidden="true"><span style={{ width: pct(got, list.length) }} /></span>}
         {tab === 'secret' && <p className="panel-note">{t('secretHelp')}</p>}
-        <div className={`room-grid ${tab === 'secret' ? 'is-secret' : ''}`}>
-          {sorted.map(id => <Tile key={id} id={id} data={data} onOpen={setOpen} size={tab === 'secret' ? 54 : 64} />)}
+        <div className="room-grid">
+          {sorted.map(id => <Tile key={id} id={id} data={data} onOpen={setOpen} />)}
+          {tab === 'secret' && (
+            <div className="tile-badge is-secret is-mystery" aria-hidden="true"><SecretArt size={52} /><span className="tile-name">???</span></div>
+          )}
         </div>
       </div>
 
