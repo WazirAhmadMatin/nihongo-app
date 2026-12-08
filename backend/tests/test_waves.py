@@ -196,11 +196,18 @@ def test_ranks(client, user, clock):
     assert r["id"] == "house_cat" and r["next"]["id"] == "ninja"
 
 
-def test_secret_badges_are_marked_and_jokes_give_no_points(client, user, clock):
+def test_secret_badges_hidden_until_found_and_jokes_give_no_points(client, user, clock):
     _, h = user
+    b = client.get("/badges", headers=h).json()
+    assert not any(c["secret"] for c in b["catalog"].values())        # none found: none listed, no count
+    assert "lucky_cat" not in b["progress"] and "warm_paws" in b["catalog"]
+    assert "trickster_cat" not in b["catalog"] and "ninja_cat" in b["catalog"]      # secret combos wait too
+    for _ in range(10):
+        client.post("/events", json={"name": "cat_tap", "value": "1"}, headers=h)
     cat = client.get("/badges", headers=h).json()["catalog"]
-    assert cat["lucky_cat"]["secret"] and not cat["warm_paws"]["secret"]
-    assert cat["zero_hero"]["points"] == 0 and cat["sleepy_brain"]["points"] == 0
+    assert [k for k, c in cat.items() if c["secret"]] == ["pet_the_cat"]
+    assert "trickster_cat" in cat
+    assert rewards.POINTS["zero_hero"] == 0 and rewards.POINTS["sleepy_brain"] == 0
 
 
 # ── Seasonal ───────────────────────────────────────────────────────────────────

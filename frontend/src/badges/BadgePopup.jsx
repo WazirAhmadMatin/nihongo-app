@@ -3,7 +3,8 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { useT } from '../i18n'
 import BadgeArt from './BadgeArt'
-import { badgeText, TIER, TIER_POINTS } from './badges'
+import { badgeText, TIER, TIER_POINTS, POINTS } from './badges'
+import { BADGE_FAMILY } from './frames'
 
 // the 3D coin downloads only when a badge is about to show; if it can't load
 // (offline, or an old version after a deploy) the flat medal is used
@@ -76,7 +77,8 @@ export default function BadgePopup() {
   else {
     const tx = badgeText(b.id, lang)
     title = tx.name; jp = tx.jp; body = tx.hint
-    points = TIER_POINTS[tier]
+    points = POINTS[b.id] ?? TIER_POINTS[tier]
+    if (BADGE_FAMILY[b.id] === 'secret') { kicker = t('secretFound'); body = `${body} ${t('secretMore')}` }
     if (b.level > 1) kicker = t('levelUp', b.level)
   }
 
@@ -91,7 +93,7 @@ export default function BadgePopup() {
         <h2 id="bp-title" className="bp-title">{title}</h2>
         {jp && <p className="bp-jp jp" lang="ja">{jp}</p>}
         <p className="bp-body">{body}</p>
-        {points && <p className="bp-points">{t('plusPaw', num(points))}</p>}
+        {points > 0 && <p className="bp-points">{t('plusPaw', num(points))}</p>}
         <button ref={btn} className="btn" onClick={next}>
           {queue.length > 1 ? t('nextBadge', queue.length - 1) : t('nice')}
         </button>

@@ -1248,3 +1248,7 @@ mark { background: color-mix(in srgb, var(--sun) 45%, transparent); color: inher
 .legend-text .btn { margin-top: 6px; }
 @media (max-width: 360px) { .legend-card { flex-direction: column; text-align: center; } .legend-text { align-items: stretch; } }
 @media (prefers-reduced-motion: reduce) { .legend-card::after, .room-bar > span { animation: none; transition: none; } }
+.tile-badge.is-mystery { cursor: default; opacity: .75; }
+.tile-badge.is-mystery .secret-art { animation: mystery 3s ease-in-out infinite; }
+@keyframes mystery { 50% { transform: translateY(-3px) rotate(-6deg); } }
+@media (prefers-reduced-motion: reduce) { .tile-badge.is-mystery .secret-art { animation: none; } }
