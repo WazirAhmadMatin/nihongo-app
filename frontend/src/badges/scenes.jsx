@@ -195,6 +195,21 @@ function Paw({ x, y, s = 1, fill = FUR, rot = 0 }) {
   )
 }
 
+// An arm from the shoulder to a paw: a soft curve, outlined like the rest of the cat.
+function Arm({ from, to, bend = 0, fur = FUR, s = 1, paw = true }) {
+  const [x1, y1] = from, [x2, y2] = to
+  const mx = (x1 + x2) / 2 - (y2 - y1) * bend, my = (y1 + y2) / 2 + (x2 - x1) * bend
+  const d = `M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}`
+  const ang = Math.atan2(y2 - my, x2 - mx) * 180 / Math.PI + 90
+  return (
+    <g>
+      <path d={d} fill="none" stroke={INK} strokeWidth={8 * s} strokeLinecap="round" />
+      <path d={d} fill="none" stroke={fur} strokeWidth={4.6 * s} strokeLinecap="round" />
+      {paw && <Paw x={x2} y={y2} s={0.5 * s} rot={ang} fill={fur} />}
+    </g>
+  )
+}
+
 // ── The scenes ─────────────────────────────────────────────────────────────────
 export const SCENES = {
   // warming its paws at a little campfire
@@ -207,7 +222,7 @@ export const SCENES = {
       <Flame x={68} y={64} s={0.52} />
       <Spark x={60} y={44} s={0.45} delay={0.2} /><Spark x={78} y={48} s={0.4} delay={0.9} />
       <Sitting x={36} y={70} s={0.85} tail="left" paws={false} />
-      <Paw x={50} y={64} s={0.75} rot={80} /><Paw x={48} y={71} s={0.75} rot={95} />
+      <Arm from={[42, 64]} to={[54, 62]} bend={0.15} s={0.9} /><Arm from={[42, 70]} to={[53, 71]} bend={-0.1} s={0.9} />
       <Kitty x={35} y={50} s={0.62} eyes="happy" mouth="smile" />
       <path className="m-steam" d="M52 56 q2 -4 0 -8 M57 58 q2 -4 0 -8" fill="none" stroke="#ff9a5a" strokeWidth="1.8" strokeLinecap="round" />
     </Scene>
@@ -227,7 +242,7 @@ export const SCENES = {
       <Sitting x={30} y={78} s={0.8} paws={false} />
       <Kitty x={30} y={60} s={0.6} eyes="happy" mouth="smile" />
       <g className="m-write"><path d="M40 70 L54 56" stroke="#f2b630" strokeWidth="4" strokeLinecap="round" /><path d="M40 70 L54 56" stroke={INK} strokeWidth="1" strokeLinecap="round" opacity=".5" /><path d="M54 56 l2 -2" stroke={PINK} strokeWidth="4" strokeLinecap="round" /></g>
-      <Paw x={41} y={70} s={0.6} rot={-30} />
+      <Arm from={[34, 74]} to={[41, 70]} bend={0.2} s={0.85} />
     </Scene>
   ),
 
@@ -238,16 +253,16 @@ export const SCENES = {
       <circle cx="69" cy="26" r="1.6" fill="#f0e2a0" /><circle cx="74" cy="31" r="1.2" fill="#f0e2a0" />
       <Sitting x={38} y={74} s={0.8} />
       <Kitty x={37} y={56} s={0.6} eyes="up" mouth="o" />
-      <path d="M48 64 Q58 56 62 46" {...ink} />
-      <g className="m-sway">
+
+      <g transform="translate(6 -4)"><g className="m-sway">
         <path d="M62 46 v4" {...ink} />
         <rect x="57" y="49" width="10" height="3" rx="1" fill={INK} />
         <ellipse cx="62" cy="58" rx="8" ry="8.5" fill="#ff6b5b" stroke={INK} strokeWidth="2" />
         <ellipse cx="62" cy="58" rx="8" ry="8.5" fill="#ffd166" opacity=".35" className="m-glow" />
         <path d="M55 55 q7 2 14 0 M55 61 q7 2 14 0" fill="none" stroke={INK} strokeWidth="1" opacity=".5" />
         <rect x="57" y="65" width="10" height="3" rx="1" fill={INK} />
-      </g>
-      <Paw x={50} y={64} s={0.55} rot={-40} />
+      </g></g>
+      <Arm from={[44, 68]} to={[67, 41]} bend={0.18} s={0.85} />
     </Scene>
   ),
 
@@ -309,13 +324,22 @@ export const SCENES = {
   // mid-air pounce on a star
   perfect_pounce: () => (
     <Scene k="perfect_pounce" bg="sky" ground="grass">
-      <path d="M18 80 Q30 44 56 40" fill="none" stroke="#fff" strokeWidth="2.4" strokeDasharray="3 5" strokeLinecap="round" className="m-trail" />
+      <path className="m-trail" d="M16 82 Q24 62 38 60" fill="none" stroke="#fff" strokeWidth="2.4" strokeDasharray="3 5" strokeLinecap="round" />
       <g className="m-pounce">
-        <g transform="rotate(-28 46 52)"><Running x={42} y={56} s={0.8} /></g>
-        <Kitty x={56} y={42} s={0.55} eyes="star" mouth="smile" tilt={-15} />
+        {/* tail and back legs trail behind */}
+        <path d="M34 66 C24 66 18 60 16 54" fill="none" stroke={INK} strokeWidth="7" strokeLinecap="round" />
+        <path d="M34 66 C24 66 18 60 16 54" fill="none" stroke={FUR} strokeWidth="3.6" strokeLinecap="round" />
+        <Arm from={[38, 68]} to={[28, 78]} bend={-0.1} s={0.8} />
+        <Arm from={[42, 70]} to={[34, 82]} bend={-0.1} s={0.8} />
+        <ellipse cx="46" cy="60" rx="15" ry="9.5" fill={FUR} stroke={INK} strokeWidth="2.4" transform="rotate(-32 46 60)" />
+        <ellipse cx="48" cy="61" rx="7" ry="5" fill={BELLY} transform="rotate(-32 48 61)" />
+        {/* front paws reach for the star */}
+        <Arm from={[54, 52]} to={[66, 36]} bend={0.1} s={0.8} />
+        <Arm from={[56, 56]} to={[70, 42]} bend={0.1} s={0.8} />
+        <Kitty x={55} y={44} s={0.5} eyes="star" mouth="smile" tilt={-20} />
       </g>
       <g className="m-starhop">
-        <path d="M72 16 l3.8 7.8 8.6 1.2 -6.2 6 1.5 8.5 -7.7 -4 -7.7 4 1.5 -8.5 -6.2 -6 8.6 -1.2z" fill={GOLD} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+        <path d="M74 14 l3.8 7.8 8.6 1.2 -6.2 6 1.5 8.5 -7.7 -4 -7.7 4 1.5 -8.5 -6.2 -6 8.6 -1.2z" fill={GOLD} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
       </g>
     </Scene>
   ),
@@ -350,7 +374,7 @@ export const SCENES = {
       </g>
       <Sitting x={36} y={66} s={0.85} />
       <Kitty x={35} y={47} s={0.66} eyes="star" mouth="o" />
-      <g className="m-bat"><Paw x={54} y={60} s={0.6} rot={-70} /></g>
+      <g className="m-bat"><Arm from={[44, 62]} to={[58, 60]} bend={0.2} s={0.85} /></g>
     </Scene>
   ),
 
@@ -359,7 +383,7 @@ export const SCENES = {
     <Scene k="comeback_cat" bg="sky">
       <path d="M34 92 L40 22 M58 92 L64 22" stroke="#a0683a" strokeWidth="3.4" strokeLinecap="round" />
       <path d="M36 78 h23 M37 64 h24 M38 50 h24 M39 36 h24" stroke="#a0683a" strokeWidth="2.6" strokeLinecap="round" />
-      <path d="M64 22 v-10" {...ink} /><path className="m-flag" d="M64 12 l12 3.5 -12 3.5 z" fill={MINT} stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M63 30 v-12" {...ink} /><path className="m-flag" style={{ transformOrigin: '100% 50%' }} d="M63 18 l-11 3.5 11 3.5 z" fill={MINT} stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
       <g className="m-climb">
         <ellipse cx="50" cy="62" rx="10" ry="12" fill={FUR} stroke={INK} strokeWidth="2.2" />
         <Paw x={41} y={50} s={0.5} /><Paw x={60} y={48} s={0.5} />
@@ -428,7 +452,7 @@ export const SCENES = {
       <Kitty x={40} y={45} s={0.66} eyes="happy" mouth="tongue" />
       <path d="M44 70 h36 C78 84 72 88 62 88 C52 88 46 84 44 70 Z" fill={SKY} stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
       <path d="M50 74 C52 80 56 82 62 82" fill="none" stroke="#fff" strokeWidth="2" opacity=".6" strokeLinecap="round" />
-      <Paw x={46} y={70} s={0.55} rot={30} />
+      <Arm from={[44, 62]} to={[50, 72]} bend={-0.25} s={0.85} />
       <Spark x={74} y={52} s={0.6} /><Spark x={84} y={66} s={0.4} delay={0.7} fill="#fff" /><Spark x={62} y={36} s={0.45} delay={1.2} />
     </Scene>
   ),
@@ -447,7 +471,7 @@ export const SCENES = {
       <g className="m-sweep" style={{ transformOrigin: '0% 0%' }}>
         <path d="M50 40 L62 74" stroke="#a0683a" strokeWidth="3.6" strokeLinecap="round" />
         <path d="M54 72 L70 72 L72 84 L54 84 Z" fill={GOLD} stroke={INK} strokeWidth="2" strokeLinejoin="round" transform="rotate(-20 62 78)" />
-        <Paw x={52} y={50} s={0.5} rot={20} />
+        <Arm from={[44, 60]} to={[54, 52]} bend={0.2} s={0.8} />
       </g>
     </Scene>
   ),
@@ -522,21 +546,20 @@ export const SCENES = {
         <circle className="m-splash" cx="38" cy="82" r="2.4" /><circle className="m-splash s2" cx="46" cy="86" r="1.8" /><circle className="m-splash s3" cx="30" cy="86" r="1.6" />
       </g>
       <g className="m-leap">
-        {/* tail fin */}
-        <path d="M46 82 L34 92 L40 80 L32 74 Z" fill={FLAME} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
-        {/* body */}
-        <path d="M46 82 C40 70 44 56 56 46 C62 41 66 38 70 36 C76 38 78 44 74 52 C68 62 58 72 54 84 Z" fill="#ff7a45" stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
-        <g fill="#fff"><ellipse cx="56" cy="58" rx="5" ry="3.4" transform="rotate(-40 56 58)" /><ellipse cx="50" cy="72" rx="3.6" ry="2.6" transform="rotate(-60 50 72)" /></g>
-        <path d="M58 66 q4 3 8 0 M54 76 q3 2 6 0" fill="none" stroke={INK} strokeWidth="1.3" strokeLinecap="round" opacity=".6" />
-        {/* side fins */}
-        <path d="M62 60 L74 64 L66 56 Z M52 66 L44 72 L48 62 Z" fill="#ffb27a" stroke={INK} strokeWidth="1.6" strokeLinejoin="round" />
-        {/* head with cat ears and whiskers */}
-        <circle cx="70" cy="34" r="9" fill="#ff7a45" stroke={INK} strokeWidth="2.4" />
-        <path d="M63 29 L63 20 L69 26 Z M77 29 L78 20 L71 26 Z" fill="#ff7a45" stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
-        <circle cx="66.5" cy="33" r="2" fill={INK} /><circle cx="73.5" cy="33" r="2" fill={INK} />
-        <circle cx="66" cy="32.3" r=".7" fill="#fff" /><circle cx="73" cy="32.3" r=".7" fill="#fff" />
-        <path d="M68 38 q2 2 4 0" fill="none" stroke={INK} strokeWidth="1.4" strokeLinecap="round" />
-        <path d="M78 36 l7 -1 M78 39 l7 2 M62 36 l-7 -1" stroke={INK} strokeWidth="1.2" strokeLinecap="round" />
+        <g transform="rotate(-52 52 58)">
+          {/* tail, fins, body */}
+          <path d="M31 58 L18 47 L23 58 L18 69 Z" fill={FLAME} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+          <path d="M46 48 L54 39 L61 49 Z" fill="#ffb27a" stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
+          <path d="M30 58 C36 46 60 43 75 52 C79 55 79 59 75 62 C60 71 36 70 30 58 Z" fill="#ff7a45" stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
+          <path d="M55 64 L58 73 L64 64 Z" fill="#ffb27a" stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
+          <g fill="#fff"><ellipse cx="46" cy="54" rx="6" ry="3.6" /><ellipse cx="38" cy="62" rx="3.4" ry="2.4" /><ellipse cx="58" cy="61" rx="3" ry="2" /></g>
+          <path d="M50 52 q3 6 0 12 M56 51 q3 7 0 14" fill="none" stroke={INK} strokeWidth="1.2" opacity=".35" />
+          {/* head: cat ears, eye, whiskers */}
+          <path d="M64 48 L65 39 L70 46 Z M70 47 L74 40 L75 49 Z" fill="#ff7a45" stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
+          <circle cx="70" cy="54" r="2.4" fill={INK} /><circle cx="69.3" cy="53.2" r=".8" fill="#fff" />
+          <path d="M74 58 q1.5 1.6 3 0" fill="none" stroke={INK} strokeWidth="1.3" strokeLinecap="round" />
+          <path d="M76 56 l8 -3 M76 59 l8 2" stroke={INK} strokeWidth="1.2" strokeLinecap="round" />
+        </g>
       </g>
     </Scene>
   ),
@@ -544,26 +567,28 @@ export const SCENES = {
   // on top of the mountain, flag planted
   never_give_up: () => (
     <Scene k="never_give_up" bg="sky">
-      <path d="M8 90 L44 42 L56 56 L64 46 L94 90 Z" fill="#cdd5e3" stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
-      <path d="M38 50 L44 42 L50 50 L46 48 L42 51 Z" fill="#fff" />
-      <path d="M52 40 V18" {...ink} />
-      <path className="m-flag" d="M52 18 L68 22 L52 27 Z" fill="#ff5d8f" stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
-      <Sitting x={42} y={54} s={0.55} />
-      <Kitty x={42} y={42} s={0.44} eyes="happy" mouth="smile" />
-      <path className="m-sweat" d="M30 36 q-2 4 0 5 q2 -1 0 -5z" fill={SKY} stroke={INK} strokeWidth="1" />
-      <Paw x={50} y={40} s={0.42} rot={-20} />
+      <path d="M8 92 L44 48 L54 58 L62 50 L94 92 Z" fill="#cdd5e3" stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
+      <path d="M38 56 L44 48 L50 56 L46 54 L42 57 Z" fill="#fff" />
+      <path d="M60 58 V20" {...ink} strokeWidth="2.6" />
+      <path className="m-flag" d="M60 20 L74 24 L60 29 Z" fill="#ff5d8f" stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
+      <Sitting x={46} y={56} s={0.7} tail="left" />
+      <Arm from={[50, 52]} to={[59, 42]} bend={0.15} s={0.8} />
+      <Kitty x={45} y={40} s={0.52} eyes="happy" mouth="smile" />
+      <path className="m-sweat" d="M30 32 q-2 4 0 5 q2 -1 0 -5z" fill={SKY} stroke={INK} strokeWidth="1" />
     </Scene>
   ),
 
   // a knight's helmet and an iron paw
   iron_paws: () => (
     <Scene k="iron_paws" bg="sky">
-      <path d="M68 40 L88 46 C88 66 80 78 68 86 C56 78 48 66 48 46 Z" fill="#aab4c8" stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
-      <path className="m-gleam" d="M68 44 L84 49 C84 64 78 74 68 81" fill="none" stroke="#fff" strokeWidth="2" opacity=".6" />
+      <path d="M66 44 L82 49 C82 66 76 76 66 83 C56 76 50 66 50 49 Z" fill="#aab4c8" stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
+      <path className="m-gleam" d="M66 48 L78 52 C78 64 74 72 66 78" fill="none" stroke="#fff" strokeWidth="2" opacity=".6" />
+      <Paw x={66} y={62} s={0.5} fill="#e7ebf4" />
       <Sitting x={40} y={76} s={0.85} />
       <Kitty x={40} y={56} s={0.66} eyes="focus" mouth="grin">
-        <path d="M-21 -6 C-21 -26 21 -26 21 -6 L21 -2 L-21 -2 Z" fill="#c3ccda" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
-        <path d="M-21 -6 h42" stroke={INK} strokeWidth="1.6" />
+        <path d="M-20 -9 C-20 -28 20 -28 20 -9 Z" fill="#c3ccda" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+        <path d="M-22 -9 h44" stroke={INK} strokeWidth="3" strokeLinecap="round" />
+        <path d="M-14 -16 q4 -6 10 -7" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" opacity=".8" />
         <path d="M0 -24 v-6" stroke={RED} strokeWidth="4" strokeLinecap="round" className="m-plume" />
       </Kitty>
       <g className="m-flex">

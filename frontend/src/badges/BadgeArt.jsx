@@ -297,8 +297,10 @@ function Gems({ tier }) {
     </g>
   )
   if (tier === 'sakura') return (
-    <path className="m-gem" d="M50 9 C47 4 40 4 40.5 10 C41 14 50 19 50 19 C50 19 59 14 59.5 10 C60 4 53 4 50 9 Z"
-      fill="#ff4f8b" stroke={INK} strokeWidth="1.8" strokeLinejoin="round" transform="translate(0 -12)" />
+    <g transform="translate(0 -12)">
+      <path className="m-gem" d="M50 9 C47 4 40 4 40.5 10 C41 14 50 19 50 19 C50 19 59 14 59.5 10 C60 4 53 4 50 9 Z"
+        fill="#ff4f8b" stroke={INK} strokeWidth="1.8" strokeLinejoin="round" />
+    </g>
   )
   if (tier === 'silver') return (
     <path className="m-gem" d="M50 -2 l2.6 5.4 5.9 .8 -4.3 4.1 1 5.8 -5.2 -2.8 -5.2 2.8 1 -5.8 -4.3 -4.1 5.9 -.8 z"

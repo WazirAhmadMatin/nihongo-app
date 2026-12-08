@@ -722,7 +722,7 @@ mark { background: color-mix(in srgb, var(--sun) 45%, transparent); color: inher
 .m-speed { animation: m-speed .5s linear infinite; }
 .m-pop { transform-origin: center; animation: m-pop 2.6s ease-in-out infinite; }
 .m-sway { transform-origin: 50% 0%; animation: m-sway 2.8s ease-in-out infinite alternate; }
-.m-petal { transform-origin: center; animation: m-petal 3.6s ease-in infinite; opacity: 0; }
+.m-petal { transform-origin: center; animation: m-petal 3.6s ease-in infinite; }
 .m-petal.p2 { animation-delay: 1.2s; } .m-petal.p3 { animation-delay: 2.4s; }
 .m-wave { transform-origin: 50% 100%; animation: m-wave 1s ease-in-out infinite alternate; }
 .m-twitch { transform-origin: 100% 50%; animation: m-twitch 3s ease-in-out infinite; }
@@ -789,7 +789,7 @@ mark { background: color-mix(in srgb, var(--sun) 45%, transparent); color: inher
 .m-drift { animation: m-drift 6s ease-in-out infinite alternate; }
 .m-drift.d2 { animation-duration: 8s; animation-direction: alternate-reverse; }
 .m-star { transform-origin: center; animation: m-twinkle 2.2s ease-in-out infinite; }
-.m-check { stroke-dasharray: 12; stroke-dashoffset: 12; animation: m-check 3.2s ease-out infinite; }
+.m-check { stroke-dasharray: 12; animation: m-check 3.2s ease-out infinite; }
 .m-write { transform-origin: 0% 100%; animation: m-write .5s ease-in-out infinite alternate; }
 .m-glow { animation: m-gleam 1.6s ease-in-out infinite; }
 .m-tailwag { animation: m-tailwag 1.4s ease-in-out infinite alternate; }
@@ -829,7 +829,7 @@ mark { background: color-mix(in srgb, var(--sun) 45%, transparent); color: inher
 .m-flex { transform-origin: 0% 100%; animation: m-flex 1.6s ease-in-out infinite; }
 .m-raysin { transform-origin: center; animation: m-roll 18s linear infinite; }
 @keyframes m-drift { from { transform: translateX(-4px) } to { transform: translateX(5px) } }
-@keyframes m-check { 0%, 8% { stroke-dashoffset: 12 } 25%, 85% { stroke-dashoffset: 0 } 100% { stroke-dashoffset: 0; opacity: 0 } }
+@keyframes m-check { 0%, 8% { stroke-dashoffset: 12 } 25%, 100% { stroke-dashoffset: 0 } }
 @keyframes m-write { from { transform: rotate(-6deg) } to { transform: rotate(6deg) translateY(-1px) } }
 @keyframes m-tailwag { from { transform: rotate(-10deg) } to { transform: rotate(12deg) } }
 @keyframes m-shades { 0%, 70%, 100% { transform: translateY(0) } 78% { transform: translateY(-3px) } 86% { transform: translateY(0) } }
