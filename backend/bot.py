@@ -416,10 +416,11 @@ async def broadcast_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
             "Optional: put a line with just --- between the English and the Persian text.")
         return
     n = len(_broadcast_targets())
-    preview = await update.message.reply_text(text)   # exactly what will be sent
-    # the buttons reply to the preview, so Send knows which text to send (no state kept between requests)
-    await preview.reply_text(
-        f"⬆️ Preview. Send it to {n} users?",
+    await update.message.reply_text(f"⬇️ Preview below. Tap Send to send it to {n} users.")
+    # the buttons sit on the preview itself, so Send reads the text from the message it's on
+    # (no state kept between requests)
+    await update.message.reply_text(
+        text, do_quote=False,
         reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton(f"Send to {n}", callback_data="bc:send"),
                                             InlineKeyboardButton("Cancel", callback_data="bc:cancel")]]))
 
@@ -428,14 +429,17 @@ async def on_broadcast_button(update: Update, ctx: ContextTypes.DEFAULT_TYPE, ar
     q = update.callback_query
     if not _is_admin(update):
         await q.answer(); return
+    chat = update.effective_chat.id
     if arg != "send":
-        await q.answer("Cancelled"); await q.edit_message_text("Cancelled. Nothing was sent."); return
-    # the button sits under the confirmation; the text is the preview message right above it
-    preview = q.message.reply_to_message.text if q.message and q.message.reply_to_message else None
+        await q.answer("Cancelled")
+        await q.edit_message_reply_markup(None)
+        await ctx.bot.send_message(chat, "Cancelled. Nothing was sent.")
+        return
+    preview = getattr(q.message, "text", None)        # the buttons are on the preview itself
     if not preview:
         await q.answer("Preview not found: send /broadcast again", show_alert=True); return
     await q.answer("Sending…")
-    await q.edit_message_text("Sending…")
+    await q.edit_message_reply_markup(None)            # no double sends from a second tap
     parts = _broadcast_parts(preview)
     sent = failed = 0
     for u in _broadcast_targets():
@@ -446,7 +450,7 @@ async def on_broadcast_button(update: Update, ctx: ContextTypes.DEFAULT_TYPE, ar
             failed += 1
             log.info("broadcast to %s failed: %s", u["user_id"], e)
         await asyncio.sleep(0.05)                   # stay well under Telegram's limit
-    await q.edit_message_text(f"✅ Sent to {sent} users." + (f" {failed} couldn't get it (blocked the bot)." if failed else ""))
+    await ctx.bot.send_message(chat, f"✅ Sent to {sent} users." + (f" {failed} couldn't get it (blocked the bot)." if failed else ""))
 
 
 async def on_error(update: object, ctx: ContextTypes.DEFAULT_TYPE):
