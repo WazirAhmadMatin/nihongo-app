@@ -76,3 +76,15 @@ def test_persian_users_get_persian_replies(client, user):
                 assert all(fa.search(o) for o in options), options
     replies_to(client, update(530, "/language en", uid))
     assert userdb.get_user(uid)["lang"] == "en"
+
+
+def test_admin_numbers_only_for_the_owner(client, user, monkeypatch):
+    uid, _ = user
+    replies_to(client, update(200, "/start", uid))
+    monkeypatch.setenv("ADMIN_CHAT_ID", str(uid + 1))
+    assert not [c for c in replies_to(client, update(201, "/admin", uid)) if c[0] == "sendMessage"]   # not the owner: silence
+    monkeypatch.setenv("ADMIN_CHAT_ID", str(uid))
+    sent = [p for ep, p in replies_to(client, update(202, "/admin", uid)) if ep == "sendMessage"]
+    assert sent and "Users: <b>" in sent[0]["text"] and "Newest" in sent[0]["text"]
+    n = userdb.app_numbers()
+    assert n["users"] >= 1 and n["new_today"] >= 1 and isinstance(n["latest"], list)

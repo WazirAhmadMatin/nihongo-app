@@ -362,6 +362,28 @@ async def myid_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(tr(user_of(update), "your_id", id=update.effective_user.id))
 
 
+async def admin_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
+    """Only for the owner (ADMIN_CHAT_ID): how many people use the app. Anyone else gets no reply."""
+    admin = os.getenv("ADMIN_CHAT_ID", "").strip()
+    if not admin or str(update.effective_user.id) != admin:
+        return
+    import html
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    n = userdb.app_numbers()
+    tz = ZoneInfo(userdb.DEFAULT_TZ)
+    who = "\n".join(
+        f"• {html.escape(u['first_name'] or '?')}" + (f" (@{html.escape(u['username'])})" if u.get("username") else "")
+        + f" · {datetime.fromtimestamp(u['created_at'] or 0, tz):%b %d}" for u in n["latest"]) or "-"
+    text = (f"<b>Nihongo app</b>\n"
+            f"👥 Users: <b>{n['users']}</b> (new today {n['new_today']}, this week {n['new_week']})\n"
+            f"📚 Ever studied: {n['studied']}\n"
+            f"🔥 Active today: {n['active_today']} · last 7 days: {n['active_week']}\n"
+            f"✍️ Answers so far: {n['answers']}\n\n"
+            f"<b>Newest</b>\n{who}")
+    await update.message.reply_text(text, parse_mode="HTML")
+
+
 async def on_error(update: object, ctx: ContextTypes.DEFAULT_TYPE):
     """A command or button crashed: alert the admin and apologise to the user."""
     import alerts
@@ -405,6 +427,7 @@ def build_app(polling: bool = True) -> Application:
         "level": level_cmd, "perday": perday_cmd,
         "name": name_cmd, "exam": exam_cmd, "add": add_cmd, "mywords": mywords_cmd,
         "myid": myid_cmd, "language": language_cmd,
+        "admin": admin_cmd,                       # not in the command menu: owner only
     }
     for name, fn in handlers.items():
         app.add_handler(CommandHandler(name, fn))
