@@ -681,7 +681,7 @@ def trial_state(f: Facts) -> dict:
     need = ["lightning_cheetah", "unbroken_thread", "year_cat", "grad_n1", "iron_paws:2", *COMBOS]
     missing = [n for n in need if not has(f.owned, n)]
     month = f.today.year * 100 + f.today.month
-    return {"ready": not missing, "missing": missing, "tried_this_month": f.n("trial_month") == month,
+    return {"ready": not missing, "missing": missing, "need": len(need), "tried_this_month": f.n("trial_month") == month,
             "won": "maneki_legend" in f.owned, **TRIAL}
 
 

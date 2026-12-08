@@ -1127,3 +1127,124 @@ mark { background: color-mix(in srgb, var(--sun) 45%, transparent); color: inher
 @keyframes pet-shake { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
 @keyframes pet-float { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-22px); } }
 @media (prefers-reduced-motion: reduce) { .pet-cat .cat-face, .pet-heart { animation: none; } }
+
+/* ── badge room ─────────────────────────────────────────────── */
+.room { --gold: #f5c84c; }
+.room .group-title { margin-bottom: 10px; }
+.room-kicker { font-size: 12.5px; color: var(--hint); font-weight: 600; }
+.room-sub { font-size: 12.5px; color: var(--hint); }
+.room-title { font-family: var(--display); font-size: 17px; font-weight: 600; margin: 22px 4px 10px; }
+.room-bar { display: block; height: 7px; border-radius: 999px; background: var(--sunken); overflow: hidden; margin: 6px 0 4px; }
+.room-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--accent); transition: width .6s cubic-bezier(.2,.8,.2,1); }
+.room-bar.is-gold > span { background: linear-gradient(90deg, #f5c84c, #e8a317); }
+.room-bar.is-fam > span { background: var(--fam); }
+
+.room-hero {
+  padding: 16px; border-radius: var(--r-lg, 20px); background: var(--surface); border: 2px solid var(--edge-soft);
+  box-shadow: 0 6px 0 -2px color-mix(in srgb, var(--edge-soft) 80%, transparent);
+}
+.room-rank { display: flex; align-items: center; gap: 14px; }
+.rank-stamp {
+  flex: none; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%;
+  font-size: 21px; font-weight: 700; line-height: 1.02; text-align: center; padding: 0 0 2px;
+  color: #c93636; border: 3px solid currentColor; box-shadow: inset 0 0 0 3px var(--surface), inset 0 0 0 5px currentColor;
+  background: color-mix(in srgb, currentColor 7%, var(--surface)); transform: rotate(-8deg);
+}
+.rank-stamp > span { display: block; width: 2.1em; overflow-wrap: anywhere; word-break: break-all; }
+.rank-ninja .rank-stamp { color: #7c5ce0; }
+.rank-shogun .rank-stamp { color: #1f6fb5; }
+.rank-legend .rank-stamp { color: #c9971a; }
+.rank-legend { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 12%, var(--surface)); }
+.room-rank .rank-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.room-rank .rank-text b { font-family: var(--display); font-size: 22px; line-height: 1.15; }
+.rank-ladder { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 14px 0 0; padding: 0; }
+.rank-ladder li {
+  position: relative; text-align: center; font-size: 11px; font-weight: 700; color: var(--hint); padding-top: 12px; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.rank-ladder li::before { content: ''; position: absolute; top: 0; inset-inline: 0; height: 6px; border-radius: 999px; background: var(--sunken); }
+.rank-ladder li.is-past::before { background: color-mix(in srgb, var(--accent) 55%, var(--sunken)); }
+.rank-ladder li.is-now::before { background: var(--accent); }
+.rank-ladder li.is-now { color: var(--text, inherit); }
+.room-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+.room-stats > div {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px; border-radius: var(--r-md);
+  background: color-mix(in srgb, var(--sunken) 60%, transparent); min-width: 0;
+}
+.room-stats b { font-family: var(--display); font-size: 20px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.room-stats small { font-size: 12px; color: var(--hint); font-weight: 600; }
+.room-stats span { font-size: 11.5px; color: var(--hint); text-align: center; line-height: 1.2; }
+.room-help { margin-top: 10px; padding: 4px 2px; font-size: 13px; color: var(--accent); background: none; border: 0; font-weight: 600; cursor: pointer; text-align: start; }
+.room-help-text { margin: 4px 2px 0; font-size: 13px; color: var(--hint); line-height: 1.45; }
+
+.near-list { display: grid; gap: 8px; }
+.near-card {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--r-md); text-align: start; width: 100%;
+  background: var(--surface); border: 2px solid var(--edge-soft); cursor: pointer;
+}
+.near-card:active { transform: scale(.99); }
+.near-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.near-text b { font-size: 14.5px; }
+
+.room-tabs {
+  display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 8px; margin: 0 -2px; scrollbar-width: none;
+  scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+}
+.room-tabs::-webkit-scrollbar { display: none; }
+.room-tab {
+  flex: none; scroll-snap-align: start; display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px;
+  font-size: 13.5px; font-weight: 600; white-space: nowrap; cursor: pointer;
+  background: var(--surface); border: 2px solid var(--edge-soft); color: inherit;
+}
+.tab-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--fam); flex: none; }
+.tab-count { font-size: 12px; color: var(--hint); font-variant-numeric: tabular-nums; }
+.room-tab[aria-selected="true"] { background: var(--fam); border-color: var(--fam); color: #fff; }
+.room-tab[aria-selected="true"] .tab-dot { background: #fff; }
+.room-tab[aria-selected="true"] .tab-count { color: rgba(255, 255, 255, .85); }
+.room-tab:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.room-panel {
+  padding: 14px 12px 10px; border-radius: var(--r-lg, 20px); background: var(--surface);
+  border: 2px solid color-mix(in srgb, var(--fam) 45%, var(--edge-soft)); border-top-width: 6px;
+}
+.panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 4px; }
+.panel-head b { font-family: var(--display); font-size: 18px; }
+.panel-head span { font-size: 13px; color: var(--hint); font-weight: 600; font-variant-numeric: tabular-nums; }
+.room-panel > .room-bar { margin: 6px 4px 10px; }
+.panel-note { font-size: 13px; color: var(--hint); margin: 0 4px 8px; }
+.room-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 4px 2px; }
+.room-grid.is-secret { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); }
+.tile-badge {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 2px 6px; border-radius: var(--r-md);
+  background: none; border: 0; cursor: pointer; color: inherit; transition: background .15s;
+}
+.tile-badge:hover { background: color-mix(in srgb, var(--fam) 8%, transparent); }
+.tile-badge:active .badge-art { transform: scale(.94); }
+.tile-name {
+  font-size: 12px; font-weight: 600; line-height: 1.2; text-align: center; min-height: 2.4em;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere;
+}
+.tile-badge.is-locked .tile-name { color: var(--hint); font-weight: 500; }
+.tile-badge.is-secret .tile-name { min-height: 1.2em; letter-spacing: .1em; }
+.tile-bar { display: block; width: 52px; height: 4px; border-radius: 999px; overflow: hidden; }
+.tile-bar > span { display: block; height: 100%; background: var(--fam); }
+.tile-badge.is-locked .tile-bar:has(span) { background: var(--sunken); }
+
+.legend-card {
+  display: flex; align-items: center; gap: 14px; margin-top: 22px; padding: 16px; border-radius: var(--r-lg, 20px);
+  background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--gold) 28%, var(--surface)), var(--surface) 70%);
+  border: 2px solid var(--gold); position: relative; overflow: hidden;
+}
+.legend-card::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .35) 50%, transparent 65%); transform: translateX(-100%);
+  animation: legend-shine 5s ease-in-out infinite 1s;
+}
+@keyframes legend-shine { 0%, 70% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+.legend-art { flex: none; background: none; border: 0; padding: 0; cursor: pointer; }
+.legend-text { flex: 1; min-width: 0; display: flex; flex-direction: column; position: relative; z-index: 1; }
+.legend-text h3 { font-family: var(--display); font-size: 20px; margin: 0; }
+.legend-text p { font-size: 13px; margin: 4px 0 6px; line-height: 1.4; }
+.legend-text .btn { margin-top: 6px; }
+@media (max-width: 360px) { .legend-card { flex-direction: column; text-align: center; } .legend-text { align-items: stretch; } }
+@media (prefers-reduced-motion: reduce) { .legend-card::after, .room-bar > span { animation: none; transition: none; } }
