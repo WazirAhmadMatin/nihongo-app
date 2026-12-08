@@ -1,6 +1,7 @@
 // The Badges shelf on the Progress screen: paw points, Nap Days, and every badge
 // by family. Locked ones are grey with how close you are; tap one for details.
-import { useEffect, useRef, useState } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
+import { Medal3D, preload3D } from './BadgePopup'
 import { useT } from '../i18n'
 import BadgeArt, { Glyph } from './BadgeArt'
 import { FAMILIES, FAMILY_NAMES, badgeText } from './badges'
@@ -23,7 +24,11 @@ function Detail({ id, data, onClose }) {
   return (
     <div className="bp-backdrop" onClick={onClose}>
       <div className={`bp-card is-detail tier-${meta.tier}`} role="dialog" aria-modal="true" aria-labelledby="bd-title" onClick={e => e.stopPropagation()}>
-        <BadgeArt id={id} tier={meta.tier} size={120} locked={!own} level={own?.level || 1} />
+        <Suspense fallback={<BadgeArt id={id} tier={meta.tier} size={120} locked={!own} level={own?.level || 1} />}>
+          <Medal3D id={id} tier={meta.tier} locked={!own} level={own?.level || 1} size={180} label={tx.name}
+            fallback={<BadgeArt id={id} tier={meta.tier} size={120} locked={!own} level={own?.level || 1} />} />
+        </Suspense>
+        {own && <p className="bd-tip">{t('spinTip')}</p>}
         <h2 id="bd-title" className="bp-title">{tx.name}</h2>
         <p className="bp-jp jp" lang="ja">{tx.jp}</p>
         <p className="bp-body">{tx.hint}</p>
@@ -50,6 +55,7 @@ export default function BadgeShelf({ data }) {
   const { t, lang, num } = useT()
   const [open, setOpen] = useState(null)
   const ids = Object.keys(data.catalog)
+  useEffect(() => { preload3D() }, [])         // ready before a badge is tapped
   const earned = ids.filter(id => data.owned[id]).length
 
   return (
