@@ -1,4 +1,5 @@
 import { QUIZ_TRACKS, stressTier } from './quizTracks'
+import { api } from './api'
 
 // Background music, composed in code with the Web Audio API (no files to download).
 //   'calm'  home and the other screens: slow lo-fi chords, soft beat, pentatonic melody
@@ -90,6 +91,7 @@ function pickQuizTrack(tier) {
   const choices = pool.length > 1 ? pool.filter(q => q.name !== last) : pool
   quizSong = choices[Math.floor(Math.random() * choices.length)]
   try { localStorage.setItem('lastQuizTrack', quizSong.name) } catch { /* storage off */ }
+  if (enabled) api.event('track', quizSong.name, quizSong.tier)     // DJ Cat / Panic Lover count heard tracks
   pos.quiz.i = 0
   listeners.forEach(f => f(enabled))
 }

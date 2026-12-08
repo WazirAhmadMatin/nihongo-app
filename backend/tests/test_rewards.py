@@ -13,6 +13,7 @@ def clock(monkeypatch):
     """Move the app's clock: clock(day) makes `day` today for everyone."""
     now = {"d": D}
     monkeypatch.setattr(userdb, "today", lambda user: now["d"])
+    monkeypatch.setattr(userdb, "now_hhmm", lambda user: "15:00")     # no time-of-day badges by accident
     def set_(d):
         now["d"] = d
     return set_
@@ -95,22 +96,23 @@ def test_year_cat_waits_without_iron_paws(client, user, clock):
 def test_perfect_flash_quiz(client, user, clock):
     uid, h = user
     r = play_quiz(client, h, right=10, secs=5, ms=1000)
-    assert ids(r["new_badges"]) == ["sharp_whiskers", "perfect_pounce", "quick_kitten", "cheetah_cub", "cheetah"]
-    assert r["rewards"]["paw"] == 10 + 25 + 10 + 25 + 50 + 5 + 1   # badges, perfect quiz, today's study
+    assert set(ids(r["new_badges"])) == {"sharp_whiskers", "perfect_pounce", "quick_kitten", "cheetah_cub", "cheetah",
+                                         "calm_under_fire", "first_step"}
+    assert r["rewards"]["paw"] == 10 + 25 + 10 + 25 + 50 + 50 + 10 + 5 + 1   # badges, perfect quiz, today's study
 
 
 def test_eighty_percent_untimed(client, user, clock):
     _, h = user
     r = play_quiz(client, h, right=8, secs=0)
-    assert ids(r["new_badges"]) == ["sharp_whiskers"]
+    assert set(ids(r["new_badges"])) == {"sharp_whiskers", "first_step"}
     r = play_quiz(client, h, right=7, secs=0)
-    assert r["new_badges"] == []
+    assert "sharp_whiskers" not in ids(r["new_badges"])      # already owned; 70% wouldn't earn it anyway
 
 
 def test_short_quiz_does_not_count(client, user, clock):
     _, h = user
     r = play_quiz(client, h, total=5, right=5, secs=5)
-    assert r["new_badges"] == [] and r["rewards"]["paw"] == 1
+    assert ids(r["new_badges"]) == ["first_step"] and r["rewards"]["paw"] == 1 + 10
 
 
 def test_slow_flash_quiz_is_not_a_cheetah(client, user, clock):

@@ -2,6 +2,8 @@
 // cat's own style (same ink and fur colours as quiz/Cat.jsx). All original art.
 import { OUTLINES, RIBBON_TAIL, FAMILY_RIBBON, BADGE_FAMILY, svgPath } from './frames'
 import { SCENES } from './scenes'
+import { SCENES3 } from './scenes3'
+import { SCENES4 } from './scenes4'
 
 const INK = '#3b2a1e', FUR = '#f2b36b', PINK = '#f29aa4', WHITE = '#fffefb'
 const FLAME = '#ff8a3d', FLAME2 = '#ffd166', SKY = '#6fb7f2', MINT = '#3cc08f', GOLD = '#f5c84c', SAKURA = '#ff8fb5'
@@ -265,7 +267,7 @@ const GLYPHS = {
 }
 
 // the badges themselves are little scenes (scenes.jsx)
-Object.assign(GLYPHS, SCENES)
+Object.assign(GLYPHS, SCENES, SCENES3, SCENES4)
 
 // Just the drawing, without the medallion (quiz setup, small places).
 export function Glyph({ id, size = 40 }) {

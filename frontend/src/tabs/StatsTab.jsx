@@ -29,7 +29,7 @@ function Calendar({ days, today, label }) {
   return <div className="cal" dir="ltr" aria-label={label}>{cols}</div>
 }
 
-export default function StatsTab({ onQuizMissed }) {
+export default function StatsTab({ onQuizMissed, onStartQuiz }) {
   const [s,   setS]   = useState(null)
   const [lb,  setLb]  = useState(null)
   const [bd,  setBd]  = useState(null)
@@ -66,7 +66,7 @@ export default function StatsTab({ onQuizMissed }) {
         <p className="note">{exam === 0 ? t('examIsToday') : t('examIsIn', exam, s.exam_date)}</p>
       )}
 
-      {bd && <BadgeShelf data={bd} />}
+      {bd && <BadgeShelf data={bd} onStartQuiz={onStartQuiz} />}
 
       <h2 className="group-title">{t('lastWeeks', WEEKS)}</h2>
       <div className="group">

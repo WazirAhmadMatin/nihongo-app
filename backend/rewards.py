@@ -46,7 +46,106 @@ BADGES = {
     "phoenix_cat":       ("rescue",   "silver", ()),
     "dragon_cat":        ("rescue",   "sakura", ()),
     "never_give_up":     ("rescue",   "gold",   ()),
+
+    # ── wave 3 ──
+    # challenge: harder quizzes
+    "grad_n5":           ("challenge", "bronze", ()),
+    "grad_n4":           ("challenge", "silver", ("grad_n5",)),
+    "grad_n3":           ("challenge", "gold",   ("grad_n4",)),
+    "grad_n2":           ("challenge", "gold",   ("grad_n3",)),
+    "grad_n1":           ("challenge", "sakura", ("grad_n2",)),
+    "calm_under_fire":   ("challenge", "gold",   ()),
+    "four_seasons":      ("challenge", "gold",   ()),
+    "kanji_hunter":      ("challenge", "silver", ()),
+    # topics
+    "topic_explorer":    ("topics",   "bronze", ()),
+    "topic_master":      ("topics",   "silver", ()),
+    "foodie_cat":        ("topics",   "gold",   ("topic_master",)),
+    "traveller_cat":     ("topics",   "gold",   ("topic_master",)),
+    "curious_cat":       ("topics",   "bronze", ()),
+    # goals
+    "goal_setter":       ("goals",    "bronze", ()),
+    "countdown_cat":     ("goals",    "gold",   ("goal_setter",)),
+    "exam_ready":        ("goals",    "sakura", ()),
+    # combos: own these badges together
+    "ninja_cat":         ("combo",    "sakura", ("cheetah", "perfect_pounce", "monthly_master")),
+    "samurai_cat":       ("combo",    "sakura", ("unbroken_thread", "calm_under_fire", "grad_n3")),
+    "scholar_cat":       ("combo",    "sakura", ("four_seasons", "kanji_hunter", "word_collector:3")),
+    "phoenix_master":    ("combo",    "sakura", ("phoenix_cat:3", "never_give_up", "dragon_cat")),
+    "shadow_cat":        ("combo",    "sakura", ("night_owl", "early_bird", "hundred_days")),
+    "sensei_cat":        ("combo",    "sakura", ("elephant_cat", "topic_master", "scholar_cat")),
+    "festival_cat":      ("combo",    "sakura", ()),          # 4 seasonal badges in one year
+
+    # ── wave 4 ──
+    "new_year_cat":      ("seasonal", "silver", ()),
+    "sakura_season":     ("seasonal", "gold",   ()),
+    "summer_festival":   ("seasonal", "silver", ()),
+    "tsukimi_cat":       ("seasonal", "silver", ()),
+    "weekend_warrior":   ("seasonal", "gold",   ()),
+    "jlpt_day":          ("seasonal", "silver", ()),
+    "first_step":        ("fun",      "bronze", ()),
+    "word_collector":    ("fun",      "silver", ()),          # levels at 100, 500, 1,000, 5,000 words
+    "night_owl":         ("fun",      "bronze", ()),
+    "early_bird":        ("fun",      "bronze", ()),
+    # secret: hidden until earned
+    "butterfingers":     ("secret",   "bronze", ()),
+    "lucky_cat":         ("secret",   "silver", ()),
+    "dj_cat":            ("secret",   "gold",   ()),
+    "night_marathon":    ("secret",   "bronze", ()),
+    "comeback_kid":      ("secret",   "gold",   ()),
+    "midnight_cat":      ("secret",   "silver", ()),
+    "lunch_break":       ("secret",   "bronze", ()),
+    "friday_13":         ("secret",   "silver", ()),
+    "cat_day":           ("secret",   "silver", ()),
+    "birthday_cat":      ("secret",   "silver", ()),
+    "lucky_seven":       ("secret",   "silver", ()),
+    "same_again":        ("secret",   "silver", ()),
+    "zero_hero":         ("secret",   "bronze", ()),
+    "phoenix_quiz":      ("secret",   "gold",   ()),
+    "photo_finish":      ("secret",   "gold",   ()),
+    "lightning_paws":    ("secret",   "silver", ()),
+    "overthinker":       ("secret",   "bronze", ()),
+    "hat_trick":         ("secret",   "gold",   ()),
+    "marathon_cat":      ("secret",   "sakura", ()),
+    "cat_lover":         ("secret",   "bronze", ()),
+    "crazy_cat_lover":   ("secret",   "gold",   ("cat_lover",)),
+    "silent_study":      ("secret",   "bronze", ()),
+    "panic_lover":       ("secret",   "silver", ()),
+    "pet_the_cat":       ("secret",   "bronze", ()),
+    "annoyed_cat":       ("secret",   "bronze", ("pet_the_cat",)),
+    "detective":         ("secret",   "bronze", ()),
+    "night_mode":        ("secret",   "bronze", ()),
+    "explorer":          ("secret",   "bronze", ()),
+    "analyst":           ("secret",   "silver", ()),
+    "rewind":            ("secret",   "bronze", ()),
+    "same_mistake":      ("secret",   "bronze", ()),
+    "nemesis":           ("secret",   "gold",   ()),
+    "quitter_not":       ("secret",   "silver", ()),
+    "sleepy_brain":      ("secret",   "bronze", ()),
+    "regular":           ("secret",   "silver", ()),
+    "habit_cat":         ("secret",   "gold",   ()),
+    "first_anniversary": ("secret",   "sakura", ()),
+    "trickster_cat":     ("combo",    "sakura", ("zero_hero", "phoenix_quiz", "annoyed_cat")),
+    "night_king":        ("combo",    "sakura", ("midnight_cat", "night_mode", "sleepy_brain")),
+    "lucky_charm":       ("combo",    "sakura", ("lucky_seven", "cat_day", "friday_13")),
+    # the top one
+    "maneki_legend":     ("legend",   "sakura", ()),
 }
+COMBOS = [b for b, (fam, _, _) in BADGES.items() if fam == "combo"]
+# points that differ from the tier: combos are worth more; joke badges give none
+POINTS = {**{b: 150 for b in COMBOS}, "maneki_legend": 1000,
+          **{b: 0 for b in ("zero_hero", "sleepy_brain", "night_marathon", "butterfingers", "same_mistake")}}
+WORD_LEVELS = (100, 500, 1000, 5000)       # Word Collector levels
+IRON_LEVELS = (100, 200)                  # Iron Paws levels (days with no Nap Day or rescue)
+RANKS = [(0, "kitten"), (3, "street_cat"), (10, "house_cat"), (20, "ninja"), (35, "shogun")]
+FOOD = {"Food", "Eating", "Café", "Restaurant 1", "Restaurant 2", "Shops & Restaurants"}
+TRAVEL = {"Travel", "Sightseeing", "Train Station", "Transport & Roads", "Cities", "Mountains & Sea", "Around Town"}
+SEASONAL = ["new_year_cat", "sakura_season", "summer_festival", "tsukimi_cat", "weekend_warrior", "jlpt_day"]
+TSUKIMI = {date(2026, 9, 25), date(2027, 9, 15), date(2028, 10, 3), date(2029, 9, 22), date(2030, 9, 12),
+           date(2031, 10, 1), date(2032, 9, 19)}       # the harvest moon (中秋の名月)
+APP_BIRTHDAY = (4, 30)                                # the app's first day, 2026-04-30
+SCREENS = {"home", "review", "quiz", "words", "stats", "settings"}
+TRIAL = dict(level="N1", total=100, secs=5, pct=95)   # Maneki Legend's Final Trial
 PHOENIX_LEVELS = (1, 3, 10, 25)        # rescues for each level of Phoenix Cat
 
 STREAK_GOALS = {"warm_paws": 3, "one_week": 7, "monthly_master": 30, "hundred_days": 100, "year_cat": 365}
@@ -124,8 +223,18 @@ def _award(c, uid, owned, bid, new, level=1):
                          (level, time.time(), uid, bid, level)).fetchone():
             return
     owned[bid] = {"level": level, "at": time.time()}
-    _paw(c, uid, f"badge:{bid}:{level}", TIERS[BADGES[bid][1]])
+    _paw(c, uid, f"badge:{bid}:{level}", POINTS.get(bid, TIERS[BADGES[bid][1]]))
     new.append({"id": bid, "level": level})
+
+
+def has(owned, need: str) -> bool:
+    """need is a badge id, or "id:level" for a level of a levelled badge."""
+    bid, _, lv = need.partition(":")
+    return owned.get(bid, {}).get("level", 0) >= int(lv or 1)
+
+
+def needs_met(owned, bid) -> bool:
+    return all(has(owned, n) for n in BADGES[bid][2])
 
 
 class Facts:
@@ -162,11 +271,16 @@ class Facts:
         return self.c.execute("SELECT COUNT(*) FROM cards WHERE user_id=? AND ivl>=?",
                               (self.uid, userdb.MASTERED_DAYS)).fetchone()[0]
 
+    @cached_property
+    def met_ids(self):
+        """Every word you've answered, in a quiz or a review."""
+        return {r[0] for r in self.c.execute("SELECT DISTINCT word_id FROM reviews WHERE user_id=?", (self.uid,))}
+
     def n(self, key):
         return int(self.counters.get(key, 0))
 
     def refresh(self):
-        for k in ("counters", "_days", "streak", "pure_best", "known"):
+        for k in ("counters", "_days", "streak", "pure_best", "known", "met_ids"):
             self.__dict__.pop(k, None)
 
 
@@ -176,8 +290,9 @@ class Facts:
 def _streak_rules(f: Facts, new: list):
     c, uid, owned = f.c, f.uid, f.owned
     best = f.streak["best"]
-    if f.pure_best >= 100:
-        _award(c, uid, owned, "iron_paws", new)
+    for lv, goal in enumerate(IRON_LEVELS, 1):
+        if f.pure_best >= goal:
+            _award(c, uid, owned, "iron_paws", new, level=lv)
     for bid, goal in STREAK_GOALS.items():
         if best >= goal and all(p in owned for p in BADGES[bid][2]):
             _award(c, uid, owned, bid, new)
@@ -256,6 +371,11 @@ def check_all(f: Facts, new: list):
     _daily(f, new)
     _streak_rules(f, new)            # again: a badge above may unlock a streak one (and back)
     _quiz_rules(f, new)
+    _calendar_rules(f)
+    _words_rules(f, new)
+    _wave_rules(f, new)
+    _quiz_rules(f, new)              # combos and graduates can unlock these (and back)
+    _wave_rules(f, new)
 
 
 # ── Missed days: Nap Day first, then a rescue challenge ───────────────────────
@@ -358,6 +478,268 @@ def pay_rescue(uid: int) -> dict:
         return {"ok": True, "new_badges": new, "paw": paw_balance(c, uid), "streak": f.streak}
 
 
+# ── Waves 3 and 4 ──────────────────────────────────────────────────────────────
+import vocab as _vocab
+
+_TOPICS = None
+
+
+def topics() -> dict:
+    """(level, topic number) → (topic name, word ids)."""
+    global _TOPICS
+    if _TOPICS is None:
+        t = {}
+        for w in _vocab.BY_ID.values():
+            if w.get("topic_no") is None:
+                continue
+            k = (w["level"], int(w["topic_no"]))
+            t.setdefault(k, [w.get("topic_en") or "", []])[1].append(w["id"])
+        _TOPICS = t
+    return _TOPICS
+
+
+def _set_once(f: Facts, key, value=1):
+    """Set a counter if it isn't already at least `value` (no write when nothing changes)."""
+    if f.n(key) < value:
+        _set(f.c, f.uid, key, value)
+        f.counters[key] = value
+
+
+def _bump(f: Facts, key, n=1):
+    cur = f.n(key)                     # read first: the cached counters don't include this add yet
+    _add(f.c, f.uid, key, n)
+    f.counters[key] = cur + n
+
+
+def jlpt_days(year: int) -> set:
+    """The JLPT is held on the first Sunday of July and of December."""
+    out = set()
+    for m in (7, 12):
+        d = date(year, m, 1)
+        out.add(d + timedelta(days=(6 - d.weekday()) % 7))
+    return out
+
+
+def _hour(user) -> int:
+    try:
+        return int(userdb.now_hhmm(user)[:2])
+    except Exception:
+        return 12
+
+
+def _study_moment(f: Facts):
+    """Something was studied just now: time-of-day, special days and habits."""
+    t, h, day = f.today, _hour(f.user), f.today.isoformat()
+    if not f.n("first_step"):
+        _set_once(f, "first_step")
+    if h >= 23:
+        _set_once(f, "night_owl")
+    if 4 <= h < 7:
+        _set_once(f, "early_bird")
+    if h < 4 and _once(f.c, f.uid, f"nm:{day}"):
+        _bump(f, "nm_days")
+    if h == 12 and _once(f.c, f.uid, f"lunch:{day}"):
+        _bump(f, "lunch_days")
+    if _once(f.c, f.uid, f"habit:{day}"):            # the first study of the day
+        same = f.n("habit_hour") == h and f.n("habit_last") == t.toordinal() - 1
+        _set(f.c, f.uid, "habit_run", f.n("habit_run") + 1 if same else 1)
+        _set(f.c, f.uid, "habit_hour", h)
+        _set(f.c, f.uid, "habit_last", t.toordinal())
+        f.refresh()
+    md = (t.month, t.day)
+    for key, hit in (("new_year_cat", md == (1, 1)), ("cat_day", md == (2, 22)), ("birthday_cat", md == APP_BIRTHDAY),
+                     ("summer_festival", t.month == 8 and 13 <= t.day <= 16), ("tsukimi_cat", t in TSUKIMI),
+                     ("friday_13", t.day == 13 and t.weekday() == 4), ("jlpt_day", t in jlpt_days(t.year))):
+        if hit:
+            _set_once(f, key)
+
+
+def _word_studied(f: Facts, word_id: str, correct: bool):
+    """Topics explored and mastered (every word of a topic answered right at least once)."""
+    w = _vocab.BY_ID.get(word_id)
+    if not w or w.get("topic_no") is None:
+        return
+    k = (w["level"], int(w["topic_no"]))
+    if _once(f.c, f.uid, f"topic:{k[0]}:{k[1]}"):
+        _bump(f, "topics_n")
+    if not correct or f.n(f"tm:{k[0]}:{k[1]}"):
+        return
+    name, ids = topics()[k]
+    marks = ",".join("?" * len(ids))
+    right = f.c.execute(f"SELECT COUNT(DISTINCT word_id) FROM reviews WHERE user_id=? AND correct=1 AND word_id IN ({marks})",
+                        (f.uid, *ids)).fetchone()[0]
+    if right >= len(ids) and _once(f.c, f.uid, f"tm:{k[0]}:{k[1]}"):
+        _bump(f, "tmastered")
+        if name in FOOD:
+            _bump(f, "tm_food")
+        if name in TRAVEL:
+            _bump(f, "tm_travel")
+
+
+# counter → (badge, goal) for badges that are just "reach this count"
+SIMPLE = [
+    ("flash100", "calm_under_fire", 1), ("kanji80", "kanji_hunter", 1), ("topics_n", "topic_explorer", 10),
+    ("tmastered", "topic_master", 1), ("tm_food", "foodie_cat", 3), ("tm_travel", "traveller_cat", 3),
+    ("examples", "curious_cat", 100), ("countdown", "countdown_cat", 1), ("exam_ready", "exam_ready", 1),
+    ("first_step", "first_step", 1), ("night_owl", "night_owl", 1), ("early_bird", "early_bird", 1),
+    ("new_year_cat", "new_year_cat", 1), ("sakura_season", "sakura_season", 1), ("summer_festival", "summer_festival", 1),
+    ("tsukimi_cat", "tsukimi_cat", 1), ("weekend_warrior", "weekend_warrior", 1), ("jlpt_day", "jlpt_day", 1),
+    ("butterfingers", "butterfingers", 1), ("lucky_cat", "lucky_cat", 1), ("tracks", "dj_cat", 24),
+    ("nm_days", "night_marathon", 5), ("comeback_kid", "comeback_kid", 1), ("midnight_cat", "midnight_cat", 1),
+    ("lunch_days", "lunch_break", 5), ("friday_13", "friday_13", 1), ("cat_day", "cat_day", 1),
+    ("birthday_cat", "birthday_cat", 1), ("lucky7", "lucky_seven", 7), ("same_again", "same_again", 1),
+    ("zero_hero", "zero_hero", 1), ("phoenix_quiz", "phoenix_quiz", 1), ("photo_finish", "photo_finish", 1),
+    ("lightning_paws", "lightning_paws", 1), ("overthinker", "overthinker", 1), ("hat_trick", "hat_trick", 1),
+    ("marathon_cat", "marathon_cat", 1), ("gifs", "cat_lover", 50), ("gifs", "crazy_cat_lover", 200),
+    ("silent", "silent_study", 20), ("panic_tracks", "panic_lover", 6), ("cat_taps", "pet_the_cat", 10),
+    ("cat_taps", "annoyed_cat", 50), ("searches", "detective", 50), ("dark_days", "night_mode", 7),
+    ("explorer", "explorer", 1), ("analysis", "analyst", 30), ("chart_taps", "rewind", 10),
+    ("same_mistake", "same_mistake", 1), ("nemesis", "nemesis", 1), ("quitter_not", "quitter_not", 1),
+    ("sleepy_brain", "sleepy_brain", 1), ("opens", "regular", 100), ("habit_run", "habit_cat", 7),
+    ("anniversary", "first_anniversary", 1),
+]
+GOAL = {b: (k, g) for k, b, g in SIMPLE}
+
+
+def _wave_rules(f: Facts, new: list):
+    c, uid, owned = f.c, f.uid, f.owned
+    for lv in ("n5", "n4", "n3", "n2", "n1"):          # each level needs the one before
+        if f.n(f"grad_{lv}") and needs_met(owned, f"grad_{lv}"):
+            _award(c, uid, owned, f"grad_{lv}", new)
+    if f.n("modes80") & 15 == 15:
+        _award(c, uid, owned, "four_seasons", new)
+    if f.user.get("exam_date"):
+        _award(c, uid, owned, "goal_setter", new)
+    for key, bid, goal in SIMPLE:
+        if f.n(key) >= goal and needs_met(owned, bid):
+            before = len(new)
+            _award(c, uid, owned, bid, new)
+            if len(new) > before and bid in SEASONAL:      # Festival Cat: 4 of these in one year
+                _bump(f, f"seasonal:{f.today.year}")
+    _combo_rules(f, new)
+
+
+def _combo_rules(f: Facts, new: list):
+    c, uid, owned = f.c, f.uid, f.owned
+    for bid in COMBOS:                       # scholar_cat comes before sensei_cat in BADGES
+        if bid == "festival_cat":
+            if any(int(v) >= 4 for k, v in f.counters.items() if k.startswith("seasonal:")):
+                _award(c, uid, owned, bid, new)
+        elif needs_met(owned, bid):
+            _award(c, uid, owned, bid, new)
+
+
+def _calendar_rules(f: Facts):
+    """Patterns over your study days: Sakura Season, Weekend Warrior, Countdown Cat."""
+    days = set(f._days[0])
+    if not days:
+        return
+    if not f.n("sakura_season"):
+        for y in {d.year for d in days}:
+            if any(all(date(y, 4, s0 + i) in days for i in range(7)) for s0 in range(1, 9)):
+                _set_once(f, "sakura_season")
+                break
+    if not f.n("weekend_warrior"):
+        sats = sorted(d for d in days if d.weekday() == 5 and d + timedelta(days=1) in days)
+        run = 0
+        for i, d in enumerate(sats):
+            run = run + 1 if i and d - sats[i - 1] == timedelta(days=7) else 1
+            if run >= 4:
+                _set_once(f, "weekend_warrior")
+                break
+    exam = f.user.get("exam_date")
+    if exam and not f.n("countdown"):
+        e = date.fromisoformat(exam)
+        if f.today >= e and all(e - timedelta(days=k) in days for k in range(1, 31)):
+            _set_once(f, "countdown")
+
+
+def _words_rules(f: Facts, new: list):
+    """Word Collector levels and Exam Ready (every word of your level met)."""
+    met = f.met_ids
+    for lv, goal in enumerate(WORD_LEVELS, 1):
+        if len(met) >= goal:
+            _award(f.c, f.uid, f.owned, "word_collector", new, level=lv)
+    level = f.user.get("level")
+    if level and not f.n("exam_ready"):
+        ids = [w["id"] for w in _vocab.filter_words(level)]
+        if ids and all(i in met for i in ids):
+            _set_once(f, "exam_ready")
+
+
+def rank(owned: dict) -> dict:
+    if "maneki_legend" in owned:
+        return {"id": "legend", "count": len(owned), "next": None}
+    n = len(owned)
+    cur = [r for t, r in RANKS if n >= t][-1]
+    nxt = next(((t, r) for t, r in RANKS if t > n), None)
+    return {"id": cur, "count": n, "next": {"id": nxt[1], "at": nxt[0]} if nxt else None}
+
+
+def trial_state(f: Facts) -> dict:
+    """Maneki Legend's Final Trial: open once you own its badges; one try a month."""
+    need = ["lightning_cheetah", "unbroken_thread", "year_cat", "grad_n1", "iron_paws:2", *COMBOS]
+    missing = [n for n in need if not has(f.owned, n)]
+    month = f.today.year * 100 + f.today.month
+    return {"ready": not missing, "missing": missing, "tried_this_month": f.n("trial_month") == month,
+            "won": "maneki_legend" in f.owned, **TRIAL}
+
+
+def start_trial(uid: int) -> dict:
+    with conn() as c:
+        f = Facts(c, uid)
+        st = trial_state(f)
+        if st["won"]:
+            raise ValueError("You already are a Maneki Legend.")
+        if not st["ready"]:
+            raise ValueError("The Final Trial opens once you own all the badges it needs.")
+        if st["tried_this_month"]:
+            raise ValueError("One try a month: the Final Trial opens again next month.")
+        _set(c, uid, "trial_month", f.today.year * 100 + f.today.month)
+        return st
+
+
+def on_event(uid: int, name: str, value: str = "", tier: int = 0) -> dict:
+    """Things only the app sees: cat GIFs, music tracks, taps, screens, dark mode…"""
+    import hashlib
+    with conn() as c:
+        f = Facts(c, uid)
+        day = f.today.isoformat()
+        value = (value or "")[:200]
+        if name == "gif" and value and _once(c, uid, "gif:" + hashlib.sha1(value.encode()).hexdigest()[:12]):
+            _bump(f, "gifs")
+        elif name == "track" and value and _once(c, uid, "track:" + value[:60]):
+            _bump(f, "tracks")
+            if int(tier) == 4:
+                _bump(f, "panic_tracks")
+        elif name == "silent_quiz":
+            _bump(f, "silent")
+        elif name == "cat_tap":
+            _bump(f, "cat_taps", max(1, min(10, int(value or 1) if str(value).isdigit() else 1)))
+        elif name == "dark" and _once(c, uid, f"dark:{day}"):
+            _bump(f, "dark_days")
+        elif name == "screen" and value in SCREENS and _once(c, uid, f"scr:{day}:{value}"):
+            _bump(f, f"scr:{day}")
+            if f.n(f"scr:{day}") >= len(SCREENS):
+                _set_once(f, "explorer")
+        elif name == "analysis":
+            _bump(f, "analysis")
+        elif name == "chart_tap":
+            _bump(f, "chart_taps")
+        elif name == "example":
+            _bump(f, "examples")
+        else:
+            return {"new_badges": []}
+        new = []
+        _wave_rules(f, new)
+        return {"new_badges": new}
+
+
+def on_search(uid: int):
+    with conn() as c:
+        _add(c, uid, "searches", 1)
+
+
 # ── Events from the app ────────────────────────────────────────────────────────
 def on_open(uid: int, user: dict = None) -> dict:
     """App opened (/me): settle a missed day, check every badge once a day."""
@@ -365,19 +747,51 @@ def on_open(uid: int, user: dict = None) -> dict:
         f = Facts(c, uid, user)
         events = settle(f)
         new = []
+        _bump(f, "opens")
+        t = f.today
+        if t in jlpt_days(t.year) or f.user.get("exam_date") == t.isoformat():
+            _set_once(f, "jlpt_day")
+        created = f.user.get("created_at") or 0
+        if created and time.time() - created >= 365 * 86400:
+            _set_once(f, "anniversary")
         # every badge once a day, and again once you've studied that day
-        if _once(c, uid, f"full:{f.today.isoformat()}:{int(f.streak['studied_today'])}"):
+        if _once(c, uid, f"full:{t.isoformat()}:{int(f.streak['studied_today'])}"):
             check_all(f, new)
-        return {**events, "new_badges": new, **summary(f)}
+        else:
+            _wave_rules(f, new)
+        return {**events, "new_badges": new, **summary(f), "rank": rank(f.owned)["id"]}
 
 
 def summary(f: Facts) -> dict:
     return {"paw": paw_balance(f.c, f.uid), "naps": f.n("naps"), "rescue": rescue_status(f)}
 
 
-def on_answer(uid: int, q: dict, ok: bool, word_id: str):
-    """Every quiz answer: the run of right answers across quizzes, and Comeback Cat."""
+def on_answer(uid: int, q: dict, ok: bool, word_id: str, ms: int = 0, timed_out: bool = False):
+    """Every quiz answer. Only counts things here: badges are given when the quiz
+    ends, so nothing pops up in the middle of a quiz."""
     with conn() as c:
+        f = Facts(c, uid)
+        limit = int(q.get("time_limit") or 0) * 1000
+        w = _vocab.BY_ID.get(word_id) or {}
+        prior_wrong = int(q.get("wrong", {}).get(word_id, 0))
+        if not q.get("_moment"):                       # once per quiz is enough for time-of-day
+            q["_moment"] = 1
+            _study_moment(f)
+        _word_studied(f, word_id, ok)
+        # Butterfingers: three easy N5 words wrong in a row
+        q["n5_wrong"] = q.get("n5_wrong", 0) + 1 if (not ok and w.get("level") == "N5") else 0
+        if q["n5_wrong"] >= 3:
+            _set_once(f, "butterfingers")
+        if ok and limit and ms >= limit - 500:
+            _set_once(f, "lucky_cat")
+        if ok and not timed_out and 0 < ms < 500:
+            _set_once(f, "lightning_paws")
+        if ok and limit in (20000, 30000) and ms >= limit - 1000:
+            _set_once(f, "overthinker")
+        if not ok and prior_wrong + 1 >= 5:
+            _set_once(f, "same_mistake")
+        if ok and prior_wrong >= 10:
+            _set_once(f, "nemesis")
         q["run"] = q.get("run", 0) + 1 if ok else 0
         _set(c, uid, "run", q["run"])
         if q["run"] > q.get("best_run", 0):
@@ -399,7 +813,13 @@ def on_quiz_start(uid: int) -> dict:
     return {"run": int(cs.get("run", 0)), "best_run": int(cs.get("best_run", 0))}
 
 
-def on_quiz_end(uid: int, s: dict, mode: str) -> list:
+def on_quiz_stop(uid: int, answered: int):
+    if answered:
+        with conn() as c:
+            _add(c, uid, "stops", 1)
+
+
+def on_quiz_end(uid: int, s: dict, mode: str, q: dict = None) -> list:
     """A quiz finished: accuracy and speed badges, perfect-quiz points, rescue progress."""
     with conn() as c:
         f = Facts(c, uid)
@@ -427,14 +847,70 @@ def on_quiz_end(uid: int, s: dict, mode: str) -> list:
                     if bit:
                         _set(c, uid, "rescue_modes", f.n("rescue_modes") | bit)
             f.refresh()
+        _quiz_end_waves(f, s, mode, q or {})
         _quiz_rules(f, new)
         _streak_rules(f, new)
         _daily(f, new)
         _try_complete(f, new)
+        _calendar_rules(f)
+        _wave_rules(f, new)
+        if (q or {}).get("trial") and s["total"] >= TRIAL["total"] and s["pct"] >= TRIAL["pct"]:
+            _award(c, uid, f.owned, "maneki_legend", new)
         return {"new_badges": new, **summary(f)}
 
 
-def on_grade(uid: int, user: dict, g: int, old_card: dict | None, new_interval: float) -> dict:
+def _quiz_end_waves(f: Facts, s: dict, mode: str, q: dict):
+    """Waves 3 and 4: what a finished quiz counts towards."""
+    total, right, pct, limit = s["total"], s["correct"], s["pct"], int(s.get("time_limit") or 0)
+    hist = s.get("history") or []
+    level = q.get("level")
+    day, h = f.today.isoformat(), _hour(f.user)
+    if total >= 20 and pct >= 90 and level in ("N5", "N4", "N3", "N2", "N1"):
+        _set_once(f, f"grad_{level.lower()}")
+    if total >= QUIZ_MIN:
+        if 0 < limit <= FLASH and pct == 100:
+            _set_once(f, "flash100")
+        if pct >= 80 and MODE_BITS.get(mode):
+            _set_once(f, "modes80", f.n("modes80") | MODE_BITS[mode])
+        if pct >= 80 and mode == "reading" and level in ("N3", "N2", "N1"):
+            _set_once(f, "kanji80")
+        half = total // 2
+        if sum(1 for x in hist[:half] if x.get("correct")) <= 2 and all(x.get("correct") for x in hist[total - half:]):
+            _set_once(f, "comeback_kid")
+        if pct == 100:
+            _bump(f, f"h3:{day}")
+            if f.n(f"h3:{day}") >= 3:
+                _set_once(f, "hat_trick")
+    if total >= 5:
+        if limit and right == total and all(x.get("ms", 0) >= limit * 1000 - 1000 for x in hist):
+            _set_once(f, "photo_finish")
+        if right == 0:
+            _set_once(f, "zero_hero")
+        if pct == 100 and f.n("last_total") >= 5 and f.n("last_pct") == 0:
+            _set_once(f, "phoenix_quiz")
+        if 1 <= h < 5 and pct < 50:
+            _set_once(f, "sleepy_brain")
+        score = right * 1000 + total
+        run = f.n("same_run") + 1 if f.n("last_score") == score else 1
+        _set(f.c, f.uid, "same_run", run)
+        _set(f.c, f.uid, "last_score", score)
+        if run >= 5:
+            _set_once(f, "same_again")
+        _set(f.c, f.uid, "last_pct", pct)
+        _set(f.c, f.uid, "last_total", total)
+    if total == 10 and right == 7:
+        _bump(f, "lucky7")
+    if total >= 20 and f.n("stops") >= 3:
+        _set_once(f, "quitter_not")
+    if userdb.now_hhmm(f.user) == "00:00":
+        _set_once(f, "midnight_cat")
+    today = f.c.execute("SELECT COALESCE(reviews,0) FROM activity WHERE user_id=? AND day=?", (f.uid, day)).fetchone()
+    if today and today[0] >= 500:
+        _set_once(f, "marathon_cat")
+    f.refresh()
+
+
+def on_grade(uid: int, user: dict, g: int, old_card: dict | None, new_interval: float, word_id: str = "") -> dict:
     """A review was graded: Inbox Zero, Old Friend, Long Memory, the day's streak."""
     with conn() as c:
         f = Facts(c, uid, user)
@@ -458,10 +934,15 @@ def on_grade(uid: int, user: dict, g: int, old_card: dict | None, new_interval: 
         _review_rules(f, new)
         if new_interval >= userdb.MASTERED_DAYS:
             _memory_rules(f, new)
+        if _once(c, uid, f"moment:{day.isoformat()}:{_hour(f.user)}"):
+            _study_moment(f)
+        _word_studied(f, word_id, g > 0)
         if _once(c, uid, f"streakday:{day.isoformat()}"):
             _streak_rules(f, new)
             _quiz_rules(f, new)
             _daily(f, new)
+            _calendar_rules(f)
+        _wave_rules(f, new)
         _try_complete(f, new)
         return {"new_badges": new}
 
@@ -475,8 +956,9 @@ def badges(uid: int) -> dict:
         check_all(f, new)
         n, best = f.n, f.streak["best"]
         prog = {bid: (best, g) for bid, g in STREAK_GOALS.items()}
+        iron_lv = f.owned.get("iron_paws", {}).get("level", 0)
         prog.update({
-            "iron_paws": (f.pure_best, 100),
+            "iron_paws": (f.pure_best, IRON_LEVELS[min(iron_lv, len(IRON_LEVELS) - 1)]),
             "sharp_whiskers": (n("q80"), 1), "perfect_pounce": (n("q100"), 1), "clean_paws": (n("q100"), 5),
             "unbroken_thread": (n("best_run"), 50), "comeback_cat": (n("comeback"), 20),
             "quick_kitten": (n("flash80"), 1), "cheetah_cub": (n("flash90"), 1),
@@ -486,11 +968,22 @@ def badges(uid: int) -> dict:
             "phoenix_cat": (n("rescues_played"), next((g for g in PHOENIX_LEVELS if g > n("rescues_played")), PHOENIX_LEVELS[-1])),
             "dragon_cat": (n("dragon_played"), 1),
             "never_give_up": (1 if n("never_give_up_after") else 0, 1),
+            "four_seasons": (bin(n("modes80") & 15).count("1"), 4),
+            "word_collector": (len(f.met_ids), next((g for g in WORD_LEVELS if g > len(f.met_ids)), WORD_LEVELS[-1])),
+            **{bid: (n(k), g) for bid, (k, g) in GOAL.items()},
         })
+        for bid in COMBOS:
+            if bid == "festival_cat":
+                prog[bid] = (max([int(v) for k, v in f.counters.items() if k.startswith("seasonal:")] or [0]), 4)
+            else:
+                prog[bid] = (sum(1 for x in BADGES[bid][2] if has(f.owned, x)), len(BADGES[bid][2]))
         return {
             "owned": f.owned,
-            "catalog": {bid: {"family": fam, "tier": tier, "needs": list(needs)} for bid, (fam, tier, needs) in BADGES.items()},
+            "catalog": {bid: {"family": fam, "tier": tier, "needs": list(needs), "secret": fam == "secret",
+                              "points": POINTS.get(bid, TIERS[tier])}
+                        for bid, (fam, tier, needs) in BADGES.items()},
             "progress": {bid: {"value": min(v, g), "goal": g} for bid, (v, g) in prog.items()},
-            "phoenix_levels": PHOENIX_LEVELS,
+            "phoenix_levels": PHOENIX_LEVELS, "word_levels": WORD_LEVELS,
+            "rank": rank(f.owned), "trial": trial_state(f),
             "streak": f.streak, "new_badges": new, **summary(f),
         }

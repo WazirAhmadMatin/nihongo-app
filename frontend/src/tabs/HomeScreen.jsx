@@ -5,6 +5,30 @@ import Icon from '../Icon'
 import SoundToggle from '../SoundToggle'
 import RescueCard from '../badges/RescueCard'
 import { Glyph } from '../badges/BadgeArt'
+import { useRef, useState } from 'react'
+import { api } from '../api'
+
+// Tap the cat: it purrs (or, after many taps, gets grumpy). Taps go to the server in batches.
+function PetCat({ mood }) {
+  const [react, setReact] = useState(null)
+  const taps = useRef({ n: 0, total: 0, timer: null, back: null })
+  function tap() {
+    const s = taps.current
+    s.n++; s.total++
+    setReact(s.total >= 30 ? 'grumpy' : 'purr')
+    clearTimeout(s.back); s.back = setTimeout(() => setReact(null), 900)
+    clearTimeout(s.timer)
+    const send = () => { while (s.n > 0) { const k = Math.min(10, s.n); s.n -= k; api.event('cat_tap', k) } }
+    if (s.n >= 10) send(); else s.timer = setTimeout(send, 1200)
+  }
+  return (
+    <button type="button" className={`pet-cat ${react ? 'is-' + react : ''}`} onClick={tap} aria-label="にゃ">
+      <CatFace mood={react === 'grumpy' ? 'unsure' : react === 'purr' ? 'proud' : mood} size={104} />
+      {react === 'purr' && <span className="pet-heart" aria-hidden="true">♥</span>}
+      {react === 'grumpy' && <span className="pet-heart is-grumpy" aria-hidden="true">💢</span>}
+    </button>
+  )
+}
 
 function greeting(t) {
   const h = new Date().getHours()
@@ -54,7 +78,7 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
 
       <section className="buddy">
         <div className="buddy-top">
-          <CatFace mood={mood} size={104} />
+          <PetCat mood={mood} />
           <div className="bubble" role="status"><b>{headline}</b>{summary}</div>
         </div>
         {todo || !today ? (

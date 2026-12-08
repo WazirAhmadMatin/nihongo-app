@@ -93,6 +93,12 @@ class QuizStartRequest(BaseModel):
     mode: str = "meaning"
     missed_only: bool = False
     time_limit: int = 0          # seconds per question, 0 = no limit
+    trial: bool = False          # Maneki Legend's Final Trial
+
+class EventRequest(BaseModel):
+    name: str
+    value: str = ""
+    tier: int = 0
 
 class AnswerRequest(BaseModel):
     answer: Optional[str] = None
@@ -155,6 +161,8 @@ def get_topics(level: str):
 def get_words(level: Optional[str] = None, topic: Optional[int] = None,
               search: Optional[str] = None, limit: int = 100, offset: int = 0,
               uid: int = Depends(me)):
+    if search and search.strip() and offset == 0:
+        rewards.on_search(uid)               # Detective: searched the word list 50 times
     if level and level.upper() == "MY":
         words = userdb.my_words(uid)
         if search:
@@ -211,7 +219,7 @@ def get_me(uid: int = Depends(me)):
                                       "tz", "public_name", "exam_date", "lang")},
         "today": {"due": q["due"], "new": q["new"], "done": q["done_today"]},
         "streak": userdb.streak(uid, user),
-        "rewards": {k: r.get(k) for k in ("paw", "naps", "rescue", "nap_used")},
+        "rewards": {k: r.get(k) for k in ("paw", "naps", "rescue", "nap_used", "rank")},
         "new_badges": r["new_badges"],
     }
 
@@ -245,7 +253,7 @@ def review_grade(req: GradeRequest, uid: int = Depends(me)):
     except ValueError as e:
         raise HTTPException(400, str(e))
     old = res.pop("_old")
-    res.update(rewards.on_grade(uid, userdb.get_user(uid), req.grade, old, res["interval"]))
+    res.update(rewards.on_grade(uid, userdb.get_user(uid), req.grade, old, res["interval"], req.word_id))
     return res
 
 
@@ -352,6 +360,13 @@ def next_card(uid: int, q: dict) -> dict:
 def quiz_start(req: QuizStartRequest, uid: int = Depends(me)):
     if req.mode not in QUIZ_MODES:
         raise HTTPException(400, f"mode must be one of {', '.join(QUIZ_MODES)}")
+    if req.trial:                # the Final Trial has fixed rules, and one try a month
+        try:
+            t = rewards.start_trial(uid)
+        except ValueError as e:
+            raise HTTPException(400, str(e))
+        req = req.model_copy(update={"level": t["level"], "total": t["total"], "time_limit": t["secs"],
+                                     "topic": None, "missed_only": False})
     wrong = userdb.wrong_counts(uid)
     if req.missed_only:
         words = [w for wid in wrong if (w := BY_ID.get(wid))]
@@ -376,6 +391,8 @@ def quiz_start(req: QuizStartRequest, uid: int = Depends(me)):
          "wrong": {k: v for k, v in wrong.items() if k in BY_ID}, "current": None}
     order = q["order"]
     q["missed_before"] = {wid: 1 for wid in order if wid in wrong}     # for Comeback Cat
+    q["level"] = req.level.upper() if req.level and not req.missed_only and req.topic is None else None
+    q["trial"] = bool(req.trial)
     q.update(rewards.on_quiz_start(uid))                                # right answers in a row so far
     card = next_card(uid, q)
     userdb.save_quiz(uid, q)
@@ -406,7 +423,7 @@ def quiz_answer(req: AnswerRequest, uid: int = Depends(me)):
     timed_out = bool(req.timed_out)
     ok = (not timed_out) and norm(req.answer or "") == norm(answer)
     userdb.record_quiz(uid, w["id"], ok, f"quiz:{mode}")
-    rewards.on_answer(uid, q, ok, w["id"])
+    rewards.on_answer(uid, q, ok, w["id"], max(0, min(int(req.ms or 0), 600000)), timed_out)
     q["done"] += 1
     if ok:
         q["correct"] += 1
@@ -433,7 +450,7 @@ def quiz_answer(req: AnswerRequest, uid: int = Depends(me)):
     }
     if finished:
         result["summary"] = _summary(q, uid)
-        r = rewards.on_quiz_end(uid, result["summary"], mode)
+        r = rewards.on_quiz_end(uid, result["summary"], mode, q)
         result["new_badges"] = r.pop("new_badges")
         result["rewards"] = r
         userdb.delete_quiz(uid)
@@ -465,6 +482,7 @@ def _summary(q: dict, uid: int = None) -> dict:
 def quiz_stop(uid: int = Depends(me)):
     q = userdb.load_quiz(uid)
     userdb.delete_quiz(uid)
+    rewards.on_quiz_stop(uid, (q or {}).get("done", 0))
     if not q:
         return {"stopped": True, "summary": {"correct": 0, "total": 0, "pct": 0, "history": []}}
     return {"stopped": True, "summary": _summary(q, uid)}
@@ -500,6 +518,12 @@ def get_stats(uid: int = Depends(me)):
 @app.get("/badges")
 def get_badges(uid: int = Depends(me)):
     return rewards.badges(uid)
+
+
+@app.post("/events")
+def post_event(req: EventRequest, uid: int = Depends(me)):
+    """Small things only the app sees (cat GIFs, music tracks, taps…) for the fun badges."""
+    return rewards.on_event(uid, req.name[:30], req.value, req.tier)
 
 
 @app.post("/rescue/pay")
