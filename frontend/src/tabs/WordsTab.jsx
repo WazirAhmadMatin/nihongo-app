@@ -125,7 +125,7 @@ export default function WordsTab() {
       {words.length > 0 && (
         <div className="group">
           {words.map(w => (
-            <WordRow key={w.id} w={w} open={openId === w.id} onToggle={() => setOpenId(openId === w.id ? null : w.id)} />
+            <WordRow key={w.id} w={w} open={openId === w.id} onToggle={() => { if (openId !== w.id && w.example_jp) api.event('example'); setOpenId(openId === w.id ? null : w.id) }} />
           ))}
         </div>
       )}

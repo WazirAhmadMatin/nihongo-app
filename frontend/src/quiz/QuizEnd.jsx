@@ -7,6 +7,7 @@ import { useT, meaningOf, exampleOf } from '../i18n'
 import ResultCat from './ResultCat'
 import { Confetti, CountUp } from './Reveal'
 import { music } from '../music'
+import { api } from '../api'
 
 const secs = ms => (ms / 1000).toFixed(ms < 10000 ? 1 : 0)
 
@@ -211,7 +212,7 @@ export default function QuizEnd({ summary, rewards, onAgain, onReset, onRescueNe
         <button className="btn-plain rv" style={{ '--d': '1.08s' }} onClick={onReset}>{t('changeSettings')}</button>
       </div>
 
-      <button className="analysis-toggle rv" style={{ '--d': '1.16s' }} aria-expanded={open} aria-controls="analysis" onClick={() => setOpen(o => !o)}>
+      <button className="analysis-toggle rv" style={{ '--d': '1.16s' }} aria-expanded={open} aria-controls="analysis" onClick={() => { if (!open) api.event('analysis'); setOpen(o => !o) }}>
         <span>{t(open ? 'hideAnalysis' : 'showAnalysis')}</span>
         <svg className="chev" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </button>
@@ -243,7 +244,7 @@ export default function QuizEnd({ summary, rewards, onAgain, onReset, onRescueNe
             <div className="group chart-wrap">
               <div className="chart-title">{t('timeChart')}</div>
               <div className="chart-sub">{t('tapBar')}</div>
-              <TimeChart history={hist} limit={s.time_limit} onPick={jumpTo} />
+              <TimeChart history={hist} limit={s.time_limit} onPick={i => { api.event('chart_tap'); jumpTo(i) }} />
             </div>
           )}
 

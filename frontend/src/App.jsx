@@ -86,6 +86,16 @@ export default function App() {
   }, [])
   useEffect(() => { loadMe() }, [loadMe])
 
+  // Explorer and Night Mode: which screens were opened today, and dark mode (once a day each, server-side)
+  const signedIn = !!me
+  useEffect(() => {
+    if (!signedIn) return
+    api.event('screen', path || 'home')
+  }, [path, signedIn])
+  useEffect(() => {
+    if (signedIn && document.documentElement.getAttribute('data-theme') === 'dark') api.event('dark')
+  }, [signedIn])
+
   const goHome = useCallback(() => {
     setPath(null); setMissed(false); setPreset(null)
     loadMe()
@@ -138,7 +148,8 @@ export default function App() {
         {path === 'quiz'     && <QuizTab key={missed ? 'missed' : preset ? `rescue-${preset.n}` : 'all'} defaultLevel={me?.user?.level || 'N4'}
                                   presetMissed={missed} preset={preset} />}
         {path === 'words'    && <WordsTab />}
-        {path === 'stats'    && <StatsTab onQuizMissed={() => { setMissed(true); open('quiz') }} />}
+        {path === 'stats'    && <StatsTab onQuizMissed={() => { setMissed(true); open('quiz') }}
+                                  onStartQuiz={p => open('quiz', { ...p, n: Date.now() })} />}
         {path === 'settings' && <SettingsTab onSaved={loadMe} />}
         </Suspense>
       </main>

@@ -48,8 +48,8 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
     try {
       const { mode, level, topic, missed, count, timeLimit } = s
       // a rescue challenge doesn't replace your own last settings
-      if (!s.rescue) try { localStorage.setItem('quizLast', JSON.stringify(s)) } catch { /* storage off */ }
-      const q = await api.quizStart({ level, topic: missed ? null : topic, total: count, mode, missed_only: missed, time_limit: timeLimit })
+      if (!s.rescue && !s.trial) try { localStorage.setItem('quizLast', JSON.stringify(s)) } catch { /* storage off */ }
+      const q = await api.quizStart({ level, topic: missed ? null : topic, total: count, mode, missed_only: missed, time_limit: timeLimit, trial: !!s.trial })
       setQuestion(q); setSummary(null)
       prefetchCats()             // the results cat loads while the user answers
       setProgress({ done: 0, total: q.quiz_total, correct: 0 })
@@ -75,7 +75,10 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
   }
 
   function next(r) {
-    if (r.finished) { setSummary(r.summary); setRewards(r.rewards || null); setPhase('end') }
+    if (r.finished) {
+      setSummary(r.summary); setRewards(r.rewards || null); setPhase('end')
+      if (!music.isOn()) api.event('silent_quiz')     // Silent Study
+    }
     else { setQuestion(r.next_card); window.scrollTo(0, 0) }
   }
 

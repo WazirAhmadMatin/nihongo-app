@@ -16,6 +16,7 @@ import { useEffect, useRef, useState } from 'react'
 import { prefetchCats, takeCat } from './catStock'
 import Cat from './Cat'
 import { useT } from '../i18n'
+import { api } from '../api'
 
 const urls = folder => Object.entries(folder)
   .sort(([a], [b]) => a.localeCompare(b))
@@ -105,7 +106,7 @@ export default function ResultCat({ win, mood, caption }) {
       <div className={`gif-frame ${loaded ? 'is-loaded' : ''}`}>
         {cat && <img key={cat.url} src={cat.url} alt={cat.alt}
           width="240" height="240" decoding="async"
-          onLoad={() => setLoaded(true)} onError={broken} />}
+          onLoad={() => { setLoaded(true); api.event('gif', cat.gif || cat.url) }} onError={broken} />}
       </div>
       {cat?.giphy && <div className="giphy-credit">Powered by GIPHY</div>}
       {caption && <figcaption>{caption}</figcaption>}

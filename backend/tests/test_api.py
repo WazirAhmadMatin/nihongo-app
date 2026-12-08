@@ -107,3 +107,17 @@ def test_parallel_grades_do_not_lock_up(client, user):
     assert {f.result().status_code for f in done} == {200}
     badges = [b["id"] for f in done for b in f.result().json()["new_badges"]]
     assert badges.count("inbox_zero") == 1
+
+
+def test_events_and_final_trial(client, user):
+    uid, h = user
+    for _ in range(10):
+        assert client.post("/events", json={"name": "cat_tap", "value": "1"}, headers=h).status_code == 200
+    b = client.get("/badges", headers=h).json()
+    assert "pet_the_cat" in b["owned"] and b["catalog"]["pet_the_cat"]["secret"]
+    assert b["rank"]["id"] == "kitten" and b["trial"]["ready"] is False
+    # unknown events are ignored, oversized values are cut
+    assert client.post("/events", json={"name": "nope", "value": "x" * 5000}, headers=h).json()["new_badges"] == []
+    # the Final Trial stays shut until every badge it needs is owned
+    r = client.post("/quiz/start", json={"level": "N4", "total": 10, "mode": "meaning", "trial": True}, headers=h)
+    assert r.status_code == 400

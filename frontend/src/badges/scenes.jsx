@@ -3,13 +3,14 @@
 // Drawn in a 100×100 box; the visible face is the circle at (50, 50), radius 38.
 // Classes starting with m- animate (index.css).
 
-const INK = '#3b2a1e', FUR = '#f2b36b', PINK = '#f29aa4', BELLY = '#fff1de', WHITE = '#fffefb'
-const CHEETAH = '#f4c36a', GREY = '#c9d1de'
-const SAKURA = '#ff8fb5', GOLD = '#f5c84c', FLAME = '#ff8a3d', FLAME2 = '#ffd166', SKY = '#6fb7f2', MINT = '#3cc08f', RED = '#ff5d5d'
-const ink = { fill: 'none', stroke: INK, strokeWidth: 2.4, strokeLinecap: 'round', strokeLinejoin: 'round' }
+export const INK = '#3b2a1e', FUR = '#f2b36b', PINK = '#f29aa4', BELLY = '#fff1de', WHITE = '#fffefb'
+export const C = {}
+export const CHEETAH = '#f4c36a', GREY = '#c9d1de'
+export const SAKURA = '#ff8fb5', GOLD = '#f5c84c', FLAME = '#ff8a3d', FLAME2 = '#ffd166', SKY = '#6fb7f2', MINT = '#3cc08f', RED = '#ff5d5d'
+export const ink = { fill: 'none', stroke: INK, strokeWidth: 2.4, strokeLinecap: 'round', strokeLinejoin: 'round' }
 
 // ── Backgrounds ────────────────────────────────────────────────────────────────
-const BGS = {
+export const BGS = {
   sky:     ['#bfe3ff', '#eef8ff'],
   night:   ['#2b2f6b', '#4c4f9e'],
   sunset:  ['#ffcf8a', '#ffe9d1'],
@@ -21,7 +22,7 @@ const BGS = {
   mint:    ['#c9f2e2', '#f1fcf7'],
 }
 
-function Clouds() {
+export function Clouds() {
   return (
     <g fill="#fff" opacity=".95">
       <g className="m-drift"><ellipse cx="26" cy="28" rx="9" ry="4.5" /><ellipse cx="32" cy="25" rx="6" ry="4.5" /></g>
@@ -30,7 +31,7 @@ function Clouds() {
   )
 }
 
-function Stars() {
+export function Stars() {
   return (
     <g fill="#fff">
       {[[22, 26, 1.6], [34, 18, 1.1], [70, 20, 1.4], [80, 34, 1.1], [60, 30, 0.9], [28, 40, 0.9]].map(([x, y, r], i) => (
@@ -40,7 +41,7 @@ function Stars() {
   )
 }
 
-function Scene({ k, bg = 'sky', ground = null, children, extra = null }) {
+export function Scene({ k, bg = 'sky', ground = null, children, extra = null }) {
   const [top, bottom] = BGS[bg]
   return (
     <g>
@@ -122,7 +123,7 @@ export function Kitty({ x = 50, y = 50, s = 1, fur = FUR, eyes = 'open', mouth =
 }
 
 // Sitting body, centred at (x, y); the head goes on top at about (x, y - 17).
-function Sitting({ x, y, s = 1, fur = FUR, tail = 'right', paws = true }) {
+export function Sitting({ x, y, s = 1, fur = FUR, tail = 'right', paws = true }) {
   const t = tail === 'right' ? 1 : -1
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
@@ -138,7 +139,7 @@ function Sitting({ x, y, s = 1, fur = FUR, tail = 'right', paws = true }) {
 }
 
 // Running body, facing right, centred at (x, y); the head goes at about (x + 15, y - 7).
-function Running({ x, y, s = 1, fur = FUR, spots = false, fast = false }) {
+export function Running({ x, y, s = 1, fur = FUR, spots = false, fast = false }) {
   const leg = { stroke: INK, strokeWidth: 6.5, strokeLinecap: 'round' }
   const legIn = { stroke: fur, strokeWidth: 3.2, strokeLinecap: 'round' }
   return (
@@ -155,7 +156,7 @@ function Running({ x, y, s = 1, fur = FUR, spots = false, fast = false }) {
   )
 }
 
-function Flame({ x, y, s = 1 }) {
+export function Flame({ x, y, s = 1 }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}><g className="m-flicker">
       <path d="M0 -26 C9 -14 18 -6 16 6 C14 18 6 22 0 22 C-6 22 -14 18 -16 6 C-17 -3 -9 -7 -8 -16 C-4 -12 -2 -9 0 -9 C2 -13 1 -19 0 -26 Z" fill={FLAME} stroke={INK} strokeWidth="2.4" strokeLinejoin="round" />
@@ -164,19 +165,19 @@ function Flame({ x, y, s = 1 }) {
   )
 }
 
-function Spark({ x, y, s = 1, fill = GOLD, delay = 0 }) {
+export function Spark({ x, y, s = 1, fill = GOLD, delay = 0 }) {
   return <g transform={`translate(${x} ${y}) scale(${s})`}><path className="m-twinkle" style={{ animationDelay: `${delay}s` }} d="M0 -7 L2 -2 L7 0 L2 2 L0 7 L-2 2 L-7 0 L-2 -2 Z" fill={fill} stroke={INK} strokeWidth="1.1" strokeLinejoin="round" /></g>
 }
 
-function Bolt({ x, y, s = 1, rot = 0 }) {
+export function Bolt({ x, y, s = 1, rot = 0 }) {
   return <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}><path className="m-bolt" d="M4 -18 L-9 3 L-1 3 L-5 18 L9 -4 L1 -4 Z" fill={GOLD} stroke={INK} strokeWidth="2.2" strokeLinejoin="round" /></g>
 }
 
-function SpeedLines({ x, y, color = INK }) {
+export function SpeedLines({ x, y, color = INK }) {
   return <path className="m-speed" d={`M${x} ${y - 8} h-12 M${x + 3} ${y} h-16 M${x} ${y + 8} h-12`} fill="none" stroke={color} strokeWidth="2.4" strokeLinecap="round" />
 }
 
-function Puffs({ x, y }) {
+export function Puffs({ x, y }) {
   return (
     <g fill="#fff" stroke={INK} strokeWidth="1.6">
       <circle className="m-puff" cx={x} cy={y} r="4" />
@@ -186,7 +187,7 @@ function Puffs({ x, y }) {
   )
 }
 
-function Paw({ x, y, s = 1, fill = FUR, rot = 0 }) {
+export function Paw({ x, y, s = 1, fill = FUR, rot = 0 }) {
   return (
     <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`} fill={fill} stroke={INK} strokeWidth="2.2">
       <ellipse cx="0" cy="3" rx="7" ry="6" />
@@ -196,7 +197,7 @@ function Paw({ x, y, s = 1, fill = FUR, rot = 0 }) {
 }
 
 // An arm from the shoulder to a paw: a soft curve, outlined like the rest of the cat.
-function Arm({ from, to, bend = 0, fur = FUR, s = 1, paw = true }) {
+export function Arm({ from, to, bend = 0, fur = FUR, s = 1, paw = true }) {
   const [x1, y1] = from, [x2, y2] = to
   const mx = (x1 + x2) / 2 - (y2 - y1) * bend, my = (y1 + y2) / 2 + (x2 - x1) * bend
   const d = `M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}`

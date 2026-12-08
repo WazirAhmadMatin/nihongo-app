@@ -75,8 +75,8 @@ export const api = {
   delMyWord:   (id)                      => del(`/mywords/${encodeURIComponent(id)}`),
 
   // quiz
-  quizStart:  ({ level, topic = null, total = 10, mode = 'meaning', missed_only = false, time_limit = 0 }) =>
-                post('/quiz/start', { level, topic, total, mode, missed_only, time_limit }),
+  quizStart:  ({ level, topic = null, total = 10, mode = 'meaning', missed_only = false, time_limit = 0, trial = false }) =>
+                post('/quiz/start', { level, topic, total, mode, missed_only, time_limit, trial }),
   quizAnswer: (answer, { timed_out = false, ms = null } = {}) => post('/quiz/answer', { answer, timed_out, ms }),
   quizStop:   ()       => post('/quiz/stop'),
   cats:       avoid    => get(`/cats?avoid=${encodeURIComponent(avoid.join(','))}`),
@@ -90,6 +90,8 @@ export const api = {
   // badges and streak rescue
   badges:      () => get('/badges'),
   payRescue:   () => post('/rescue/pay'),
+  // small things only the app sees (cat taps, tracks, screens…); never blocks or throws
+  event:       (name, value = '', tier = 0) => post('/events', { name, value: String(value), tier }).catch(() => {}),
 
   // stats
   stats:       () => get('/stats'),
