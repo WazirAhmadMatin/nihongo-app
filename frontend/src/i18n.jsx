@@ -4,7 +4,8 @@ import { createContext, useContext, useEffect } from 'react'
 
 export const LANGS = { en: 'English', fa: 'فارسی' }
 
-const enPlural = (n, word, many = word + 's') => `${n} ${n === 1 ? word : many}`
+// n may arrive already formatted ("1", "1,000"), so compare as text
+const enPlural = (n, word, many = word + 's') => `${n} ${String(n) === '1' ? word : many}`
 
 // Strings are plain text or functions of (n, …). `num` formats numbers for the language.
 const STR = {
@@ -59,6 +60,29 @@ const STR = {
     whenWrong: 'When I answer wrong', showAnswer: 'Show me the answer', tryAgain: 'Let me try again',
     tryAgainSub: 'Only your first answer counts toward your score',
     starting: 'Starting…', startQuiz: 'Start quiz',
+
+    // badges, paw points, Nap Days
+    badgesTitle: 'Badges', badgesCount: (n, total) => `${n} of ${total}`,
+    pawPoints: 'Paw points', napDays: 'Nap Days', notYet: 'not earned yet', close: 'Close',
+    walletHelp: 'Badges give paw points. Spend them to save a streak. You get a Nap Day for every 7 days in a row (up to 2); if you miss a day, it keeps your streak.',
+    newBadge: 'New badge!', levelUp: n => `Level ${n}!`, levelN: n => `Level ${n}`, plusPaw: n => `+${n} paw points`,
+    nice: 'Nice!', nextBadge: n => `Next (${n} more)`,
+    earnedOn: d => `Earned ${d}`, progressOf: (v, g) => `${v} of ${g}`, needsFirst: names => `First earn: ${names}.`,
+    napEarnedKicker: 'Nap Day earned!', napEarned: 'Nap Day', napEarnedSub: 'If you miss a day, this keeps your streak safe. You can hold up to 2.',
+    napUsedKicker: 'Streak safe', napUsed: 'Nap Day used', napUsedSub: 'You missed yesterday, so a Nap Day kept your streak going.',
+    rescuedKicker: 'Streak saved!', rescued: 'Welcome back', rescuedSub: 'Yesterday counts again. Keep it going today!',
+    pawChipLabel: n => `${n} paw points`,
+    // streak at risk and rescue
+    streakRisk: n => `Study today to keep your ${n}-day streak!`,
+    napReady: n => String(n) === '1' ? 'A Nap Day is ready if you miss a day.' : `${n} Nap Days ready if you miss a day.`,
+    rescueTitle: n => `Save your ${n}-day streak`,
+    rescueMissed: 'You missed yesterday. Today you can win it back:',
+    rescueQuizzes: (need, mode, q, pct) => `${need === '1' ? '1 quiz' : `${need} quizzes`} in ${mode}, ${q} questions each, ${pct}% or more.`,
+    rescueModes: 'Each in a different quiz type.', rescueReviews: "Then clear today's reviews.",
+    rescueProgress: (d, n) => `${d} of ${n} done`, rescueReviewsLeft: n => `Now clear today's reviews (${n} left).`,
+    startChallenge: 'Start challenge quiz', nextChallenge: 'Next challenge quiz', finishReviews: 'Clear reviews',
+    payPoints: n => `Pay ${n}`, payConfirm: n => `Spend ${n} paw points to save your streak?`,
+    youHave: n => `You have ${n} paw points.`, notEnough: (have, cost) => `You have ${have} paw points; paying needs ${cost}.`,
     stepOf: (a, b) => `Step ${a} of ${b}`, next: 'Next', back: 'Back',
     qWhat: 'What do you want to practice?', qLevel: 'Which level?', qWords: 'Which words?', qSession: 'How many, and how fast?',
     lastTime: 'Same as last time', nQuestions: n => `${n} questions`, nWords: n => `${n} words`,
@@ -185,6 +209,27 @@ const STR = {
     whenWrong: 'وقتی اشتباه جواب می‌دهم', showAnswer: 'جواب را نشانم بده', tryAgain: 'بگذار دوباره امتحان کنم',
     tryAgainSub: 'فقط جواب اول در امتیاز حساب می‌شود',
     starting: 'در حال شروع…', startQuiz: 'شروع آزمونک',
+
+    badgesTitle: 'نشان‌ها', badgesCount: (n, total) => `${n} از ${total}`,
+    pawPoints: 'امتیاز پنجه', napDays: 'روز چرت', notYet: 'هنوز نگرفته‌اید', close: 'بستن',
+    walletHelp: 'نشان‌ها امتیاز پنجه می‌دهند؛ با آن می‌توانید روزهای پیاپی را نجات دهید. برای هر ۷ روز پیاپی یک «روز چرت» می‌گیرید (حداکثر ۲)؛ اگر روزی نخوانید، روزهای پیاپی را نگه می‌دارد.',
+    newBadge: 'نشان تازه!', levelUp: n => `سطح ${n}!`, levelN: n => `سطح ${n}`, plusPaw: n => `${n} امتیاز پنجه گرفتید`,
+    nice: 'عالی!', nextBadge: n => `بعدی (${n} تای دیگر)`,
+    earnedOn: d => `گرفته‌شده در ${d}`, progressOf: (v, g) => `${v} از ${g}`, needsFirst: names => `اول این را بگیرید: ${names}.`,
+    napEarnedKicker: 'روز چرت گرفتید!', napEarned: 'روز چرت', napEarnedSub: 'اگر روزی نخوانید، این روزهای پیاپی‌تان را نگه می‌دارد. حداکثر ۲ تا می‌توانید داشته باشید.',
+    napUsedKicker: 'روزهای پیاپی امن است', napUsed: 'روز چرت استفاده شد', napUsedSub: 'دیروز نخواندید، پس یک روز چرت روزهای پیاپی‌تان را نگه داشت.',
+    rescuedKicker: 'نجات پیدا کرد!', rescued: 'خوش برگشتید', rescuedSub: 'دیروز دوباره حساب می‌شود. امروز هم ادامه دهید!',
+    pawChipLabel: n => `${n} امتیاز پنجه`,
+    streakRisk: n => `امروز بخوانید تا ${n} روز پیاپی‌تان قطع نشود!`,
+    napReady: n => `${n} روز چرت آماده است، اگر روزی نخوانید.`,
+    rescueTitle: n => `${n} روز پیاپی‌تان را نجات دهید`,
+    rescueMissed: 'دیروز نخواندید. امروز می‌توانید برش گردانید:',
+    rescueQuizzes: (need, mode, q, pct) => `${need} آزمونک در ${mode}، هر کدام ${q} سؤال، ${pct}٪ یا بیشتر.`,
+    rescueModes: 'هر کدام از یک نوع متفاوت.', rescueReviews: 'بعد مرورهای امروز را تمام کنید.',
+    rescueProgress: (d, n) => `${d} از ${n} انجام شد`, rescueReviewsLeft: n => `حالا مرورهای امروز را تمام کنید (${n} مانده).`,
+    startChallenge: 'شروع آزمونک چالش', nextChallenge: 'آزمونک چالش بعدی', finishReviews: 'تمام کردن مرورها',
+    payPoints: n => `پرداخت ${n}`, payConfirm: n => `${n} امتیاز پنجه بدهید تا روزهای پیاپی نجات پیدا کند؟`,
+    youHave: n => `${n} امتیاز پنجه دارید.`, notEnough: (have, cost) => `${have} امتیاز پنجه دارید؛ برای پرداخت ${cost} لازم است.`,
     stepOf: (a, b) => `مرحله ${a} از ${b}`, next: 'بعدی', back: 'قبلی',
     qWhat: 'چه چیزی را تمرین کنیم؟', qLevel: 'کدام سطح؟', qWords: 'کدام واژه‌ها؟', qSession: 'چند سؤال و با چه سرعتی؟',
     lastTime: 'مثل دفعه قبل', nQuestions: n => `${n} سؤال`, nWords: n => `${n} واژه`,

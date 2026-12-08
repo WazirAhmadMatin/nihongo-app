@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { api } from '../api'
 import { useT, meaningOf } from '../i18n'
 import Icon from '../Icon'
+import BadgeShelf from '../badges/BadgeShelf'
 
 const WEEKS = 18
 
@@ -31,13 +32,14 @@ function Calendar({ days, today, label }) {
 export default function StatsTab({ onQuizMissed }) {
   const [s,   setS]   = useState(null)
   const [lb,  setLb]  = useState(null)
+  const [bd,  setBd]  = useState(null)
   const [err, setErr] = useState(null)
   const { t, num, lang, serverMsg } = useT()
 
   async function load() {
     try {
-      const [a, b] = await Promise.all([api.stats(), api.leaderboard()])
-      setS(a); setLb(b)
+      const [a, b, c] = await Promise.all([api.stats(), api.leaderboard(), api.badges().catch(() => null)])
+      setS(a); setLb(b); setBd(c)
     } catch (e) { setErr(serverMsg(e.message)) }
   }
   useEffect(() => { load() }, [])
@@ -63,6 +65,8 @@ export default function StatsTab({ onQuizMissed }) {
       {exam != null && exam >= 0 && (
         <p className="note">{exam === 0 ? t('examIsToday') : t('examIsIn', exam, s.exam_date)}</p>
       )}
+
+      {bd && <BadgeShelf data={bd} />}
 
       <h2 className="group-title">{t('lastWeeks', WEEKS)}</h2>
       <div className="group">

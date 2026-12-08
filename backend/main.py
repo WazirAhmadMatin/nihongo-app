@@ -16,7 +16,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-import alerts, gifs, userdb, vocab
+import alerts, gifs, rewards, userdb, vocab
 import logging
 log = logging.getLogger("api")
 from auth import current_user, DEV_MODE
@@ -204,12 +204,15 @@ def client_error(err: ClientError):
 @app.get("/me")
 def get_me(uid: int = Depends(me)):
     user = userdb.get_user(uid)
+    r = rewards.on_open(uid, user)          # first: a Nap Day may keep yesterday in the streak
     q = userdb.queue(uid, limit=0)
     return {
         "user": {k: user[k] for k in ("user_id", "first_name", "level", "new_per_day",
                                       "tz", "public_name", "exam_date", "lang")},
         "today": {"due": q["due"], "new": q["new"], "done": q["done_today"]},
         "streak": userdb.streak(uid, user),
+        "rewards": {k: r.get(k) for k in ("paw", "naps", "rescue", "nap_used")},
+        "new_badges": r["new_badges"],
     }
 
 
@@ -238,9 +241,12 @@ def review_grade(req: GradeRequest, uid: int = Depends(me)):
     if not userdb.get_word(uid, req.word_id):
         raise HTTPException(404, "Word not found.")
     try:
-        return userdb.grade(uid, req.word_id, req.grade)
+        res = userdb.grade(uid, req.word_id, req.grade)
     except ValueError as e:
         raise HTTPException(400, str(e))
+    old = res.pop("_old")
+    res.update(rewards.on_grade(uid, userdb.get_user(uid), req.grade, old, res["interval"]))
+    return res
 
 
 @app.post("/review/add")
@@ -368,6 +374,9 @@ def quiz_start(req: QuizStartRequest, uid: int = Depends(me)):
          "time_limit": max(0, min(req.time_limit or 0, 300)),
          "done": 0, "correct": 0, "streak": 0, "seen": [], "history": [],
          "wrong": {k: v for k, v in wrong.items() if k in BY_ID}, "current": None}
+    order = q["order"]
+    q["missed_before"] = {wid: 1 for wid in order if wid in wrong}     # for Comeback Cat
+    q.update(rewards.on_quiz_start(uid))                                # right answers in a row so far
     card = next_card(uid, q)
     userdb.save_quiz(uid, q)
     return card
@@ -397,6 +406,7 @@ def quiz_answer(req: AnswerRequest, uid: int = Depends(me)):
     timed_out = bool(req.timed_out)
     ok = (not timed_out) and norm(req.answer or "") == norm(answer)
     userdb.record_quiz(uid, w["id"], ok, f"quiz:{mode}")
+    rewards.on_answer(uid, q, ok, w["id"])
     q["done"] += 1
     if ok:
         q["correct"] += 1
@@ -423,6 +433,9 @@ def quiz_answer(req: AnswerRequest, uid: int = Depends(me)):
     }
     if finished:
         result["summary"] = _summary(q, uid)
+        r = rewards.on_quiz_end(uid, result["summary"], mode)
+        result["new_badges"] = r.pop("new_badges")
+        result["rewards"] = r
         userdb.delete_quiz(uid)
     else:
         result["next_card"] = next_card(uid, q)
@@ -484,6 +497,19 @@ def get_stats(uid: int = Depends(me)):
     return userdb.stats(uid)
 
 
+@app.get("/badges")
+def get_badges(uid: int = Depends(me)):
+    return rewards.badges(uid)
+
+
+@app.post("/rescue/pay")
+def rescue_pay(uid: int = Depends(me)):
+    try:
+        return rewards.pay_rescue(uid)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+
 @app.get("/leaderboard")
 def get_leaderboard(uid: int = Depends(me)):
     return userdb.leaderboard(uid)
@@ -493,10 +519,69 @@ def get_leaderboard(uid: int = Depends(me)):
 def reset(uid: int = Depends(me)):
     """Delete all of this user's progress (keeps settings and personal words)."""
     with userdb._lock, userdb.conn() as c:
-        for t in ("cards", "reviews", "activity", "last_choices"):
+        for t in ("cards", "reviews", "activity", "last_choices", "badges", "counters", "paw_ledger", "streak_saves"):
             c.execute(f"DELETE FROM {t} WHERE user_id=?", (uid,))
     userdb.delete_quiz(uid)
     return {"reset": True}
+
+
+# ── Streak reminders (call every 30 minutes: see .github/workflows/reminders.yml) ─
+LAST_CALL = "23:00"
+
+
+def due_reminders(user: dict) -> list[tuple[str, dict]]:
+    """Which streak messages this user should get right now, each at most once a day."""
+    uid = user["user_id"]
+    with userdb.conn() as c:
+        f = rewards.Facts(c, uid, user)
+        settled = rewards.settle(f)
+        day, now = f.today.isoformat(), userdb.now_hhmm(user)
+        st, out = f.streak, []
+        rescue = rewards.rescue_status(f)
+        morning = now >= (user.get("word_time") or "08:00")
+        if settled.get("nap_used") and morning and rewards._once(c, uid, f"msg:nap:{day}"):
+            out.append(("nap_note", {"n": st["current"]}))
+        if rescue and morning and rewards._once(c, uid, f"msg:rescue:{day}"):
+            out.append(("rescue_open", {"n": rescue["streak"], "cost": rescue["cost"], "tier": rescue["tier"]}))
+        if not st["studied_today"] and st["current"] >= 1:
+            if now >= LAST_CALL and rewards._once(c, uid, f"msg:last:{day}"):
+                rewards._once(c, uid, f"msg:risk:{day}")       # no evening message after the last call
+                out.append(("last_call", {"n": st["current"]}))
+            elif now >= (user.get("reminder_time") or "20:00") and rewards._once(c, uid, f"msg:risk:{day}"):
+                out.append(("risk", {"n": st["current"], "naps": f.n("naps")}))
+    return out
+
+
+@app.get("/reminders/run")
+async def run_reminders(request: Request, key: Optional[str] = None):
+    _check_key(key, request)
+    import bot
+    from botstr import tr
+    from telegram import InlineKeyboardMarkup
+    from telegram.constants import ParseMode
+    app_ = await _bot_app()
+    sent = failed = 0
+    for user in userdb.all_users():
+        if not user.get("chat_id") or not user.get("notify"):
+            continue
+        try:
+            for kind, v in due_reminders(user):
+                if kind == "rescue_open":
+                    text = tr(user, kind, n=v["n"], cost=v["cost"], task=tr(user, "rescue_" + v["tier"]))
+                    button = bot.open_app_button(user, tr(user, "save_streak"))
+                elif kind == "risk":
+                    text = tr(user, kind, n=v["n"]) + (tr(user, "risk_nap") if v["naps"] else "")
+                    button = bot.open_app_button(user, tr(user, "keep_streak"), "#review")
+                else:
+                    text = tr(user, kind, n=v["n"])
+                    button = bot.open_app_button(user, tr(user, "keep_streak"), "#review")
+                await app_.bot.send_message(user["chat_id"], text, parse_mode=ParseMode.HTML,
+                                            reply_markup=InlineKeyboardMarkup([[button]]))
+                sent += 1
+        except Exception as e:                    # a user who blocked the bot must not stop the rest
+            failed += 1
+            log.warning("reminder for %s failed: %s", user["user_id"], e)
+    return {"ok": True, "sent": sent, "failed": failed}
 
 
 # ── Telegram webhook (free serverless hosting) ────────────────────────────────

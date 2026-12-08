@@ -2,6 +2,7 @@
 // (score tiles, time-per-question chart, one compact row per answer) that opens on tap.
 import { useState, useRef, useEffect } from 'react'
 import { Example, Seg } from '../levels'
+import { rescueTask } from '../badges/RescueCard'
 import { useT, meaningOf, exampleOf } from '../i18n'
 import ResultCat from './ResultCat'
 import { Confetti, CountUp } from './Reveal'
@@ -153,7 +154,7 @@ function AnswerRow({ h, refEl, open, onToggle }) {
   )
 }
 
-export default function QuizEnd({ summary, onAgain, onReset }) {
+export default function QuizEnd({ summary, rewards, onAgain, onReset, onRescueNext }) {
   const s = summary
   const { t, num, lang } = useT()
   const hist = s.history || []
@@ -196,8 +197,17 @@ export default function QuizEnd({ summary, onAgain, onReset }) {
         <p className="muted rv" style={{ '--d': '.9s', fontSize: 14, marginTop: 4 }}>{verdict}{pace.length ? ` ${pace.join(lang === 'fa' ? '، ' : ', ')}.` : ''}</p>
       </div>
 
+      {rewards?.rescue && (
+        <div className="rescue-note rv" style={{ '--d': '.95s' }} role="status">
+          <b>{t('rescueProgress', rewards.rescue.done, rewards.rescue.need)}</b>
+          <span>{rewards.rescue.done >= rewards.rescue.need ? t('rescueReviewsLeft', rewards.rescue.due || 0) : rescueTask(rewards.rescue, t, lang)}</span>
+        </div>
+      )}
+
       <div className="stack" style={{ marginTop: 16 }}>
-        <button className="btn rv" style={{ '--d': '1s' }} onClick={onAgain}>{t('sameAgain')}</button>
+        {rewards?.rescue && rewards.rescue.done < rewards.rescue.need
+          ? <button className="btn rv" style={{ '--d': '1s' }} onClick={onRescueNext}>{t('nextChallenge')}</button>
+          : <button className="btn rv" style={{ '--d': '1s' }} onClick={onAgain}>{t('sameAgain')}</button>}
         <button className="btn-plain rv" style={{ '--d': '1.08s' }} onClick={onReset}>{t('changeSettings')}</button>
       </div>
 

@@ -29,7 +29,15 @@ async function req(method, path, body) {
     const err = await res.json().catch(() => ({ detail: 'Network error' }))
     throw new Error(err.detail || 'Request failed')
   }
-  return res.json()
+  const data = await res.json()
+  // badges earned by this request: the app shows them (BadgePopup). After a
+  // quiz's last answer, wait for the results reveal to play first.
+  if (data && Array.isArray(data.new_badges) && data.new_badges.length) {
+    window.dispatchEvent(new CustomEvent('badges', {
+      detail: { items: data.new_badges, delay: path.startsWith('/quiz/answer') ? 3200 : 300 },
+    }))
+  }
+  return data
 }
 
 const get  = (path)       => req('GET',    path)
@@ -78,6 +86,10 @@ export const api = {
     if (topic != null) p.set('topic', topic)
     return get(`/quiz/progress?${p}`)
   },
+
+  // badges and streak rescue
+  badges:      () => get('/badges'),
+  payRescue:   () => post('/rescue/pay'),
 
   // stats
   stats:       () => get('/stats'),

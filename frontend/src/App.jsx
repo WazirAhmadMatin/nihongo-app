@@ -6,6 +6,7 @@ import HomeScreen  from './tabs/HomeScreen'
 import Icon from './Icon'
 import SoundToggle from './SoundToggle'
 import { music } from './music'
+import BadgePopup, { showBadges } from './badges/BadgePopup'
 
 // Only the home screen is in the first download; each section loads when opened.
 // After a new deploy, an app left open still points at the old section files,
@@ -61,6 +62,7 @@ export default function App() {
   const [path,   setPath]   = useState(initialPath)
   const [me,     setMe]     = useState(null)
   const [missed, setMissed] = useState(false)
+  const [preset, setPreset] = useState(null)        // quiz settings from the streak rescue card
   const [error,  setError]  = useState(null)
   const [lang,   setLangState] = useState(initialLang)
   useDocumentLang(lang)
@@ -76,19 +78,24 @@ export default function App() {
   useEffect(() => { music.setScene('calm') }, [])
 
   const loadMe = useCallback(() => {
-    api.me().then(d => { setMe(d); setError(null); if (LANGS[d.user?.lang]) remember(d.user.lang) }).catch(e => setError(e.message))
+    api.me().then(d => {
+      setMe(d); setError(null)
+      if (LANGS[d.user?.lang]) remember(d.user.lang)
+      if (d.rewards?.nap_used) showBadges([{ id: 'nap_used', level: 1 }], 600)
+    }).catch(e => setError(e.message))
   }, [])
   useEffect(() => { loadMe() }, [loadMe])
 
   const goHome = useCallback(() => {
-    setPath(null); setMissed(false)
+    setPath(null); setMissed(false); setPreset(null)
     loadMe()
     if (window.location.hash) history.replaceState(null, '', window.location.pathname + window.location.search)
     window.scrollTo(0, 0)
   }, [loadMe])
 
-  const open = p => {
+  const open = (p, quizPreset = null) => {
     if (p === null) return goHome()
+    setPreset(quizPreset)
     setPath(p); window.scrollTo(0, 0)
     history.replaceState(null, '', `#${p}`)
   }
@@ -125,9 +132,11 @@ export default function App() {
 
       <main>
         <Suspense fallback={<div className="loading jp">読み込み中…</div>}>
-        {path === null       && <HomeScreen me={me} error={error} onOpen={open} />}
+        {path === null       && <HomeScreen me={me} error={error} onOpen={open} onReload={loadMe}
+                                  onRescue={(p, where) => where ? open(where) : open('quiz', { ...p, n: Date.now() })} />}
         {path === 'review'   && <ReviewTab onDone={goHome} />}
-        {path === 'quiz'     && <QuizTab key={missed ? 'missed' : 'all'} defaultLevel={me?.user?.level || 'N4'} presetMissed={missed} />}
+        {path === 'quiz'     && <QuizTab key={missed ? 'missed' : preset ? `rescue-${preset.n}` : 'all'} defaultLevel={me?.user?.level || 'N4'}
+                                  presetMissed={missed} preset={preset} />}
         {path === 'words'    && <WordsTab />}
         {path === 'stats'    && <StatsTab onQuizMissed={() => { setMissed(true); open('quiz') }} />}
         {path === 'settings' && <SettingsTab onSaved={loadMe} />}
@@ -143,6 +152,7 @@ export default function App() {
           </button>
         ))}
       </nav>
+      <BadgePopup />
     </div>
     </LangContext.Provider>
   )

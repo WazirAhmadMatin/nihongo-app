@@ -3,6 +3,8 @@ import { useT } from '../i18n'
 import { CatFace } from '../quiz/Cat'
 import Icon from '../Icon'
 import SoundToggle from '../SoundToggle'
+import RescueCard from '../badges/RescueCard'
+import { Glyph } from '../badges/BadgeArt'
 
 function greeting(t) {
   const h = new Date().getHours()
@@ -16,7 +18,7 @@ function daysUntil(iso) {
   return d >= 0 ? d : null
 }
 
-export default function HomeScreen({ me, error, onOpen }) {
+export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
   const { t, lang, setLang, num } = useT()
   const name = me?.user?.first_name && me.user.first_name !== 'Dev' ? `、${me.user.first_name}` : ''
   const today = me?.today
@@ -64,15 +66,22 @@ export default function HomeScreen({ me, error, onOpen }) {
         )}
       </section>
 
+      <RescueCard me={me} onStart={onRescue} onChanged={onReload} />
+
       {(streak || exam != null) && (
         <div className="chips">
-          {streak && (
+          {streak && !me?.rewards?.rescue && (
             <span className={`chip c-sun ${streak.studied_today ? 'is-lit' : ''}`}>
               <Icon name="flame" size={20} />{streak.current ? t('streakChip', streak.current) : t('streakStart')}
             </span>
           )}
           {exam != null && (
             <span className="chip c-sakura"><Icon name="flag" size={20} />{exam === 0 ? t('examToday') : t('examIn', exam)}</span>
+          )}
+          {me?.rewards && (
+            <button className="chip c-paw" onClick={() => onOpen('stats')} aria-label={t('pawChipLabel', me.rewards.paw)}>
+              <Glyph id="paw_points" size={20} />{num(me.rewards.paw)}
+            </button>
           )}
         </div>
       )}

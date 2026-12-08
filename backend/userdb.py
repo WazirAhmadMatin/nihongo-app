@@ -7,8 +7,8 @@ Storage:
   • otherwise                         → SQLite file data/users.sqlite (set USER_DB to move it)
 Used by both the API (main.py) and the bot (bot.py).
 """
-import json, os, re, sqlite3, threading, time
-from contextlib import contextmanager
+import json, os, re, sqlite3, time
+from contextlib import contextmanager, nullcontext
 from contextvars import ContextVar
 from datetime import date, datetime, timedelta
 from typing import Optional
@@ -36,7 +36,12 @@ if not IS_PG and os.environ.get("VERCEL") and "USER_DB" not in os.environ:
     DB_PATH = "/tmp/users.sqlite"
 DEFAULT_TZ   = "Asia/Tokyo"
 MASTERED_DAYS = 21          # interval at which a word counts as "mastered"
-_lock = threading.Lock()
+# Writes used to take this lock around each short transaction. With one transaction per
+# request (request_scope) a process-wide lock would deadlock: request A holds it while
+# waiting for a row that request B changed, and B waits for the lock to finish its own
+# request. Postgres handles concurrent writers itself, and on SQLite each request takes
+# the write lock up front (BEGIN IMMEDIATE), so the lock is no longer needed.
+_lock = nullcontext()
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users (
@@ -115,6 +120,32 @@ CREATE TABLE IF NOT EXISTS gif_stock (
     kind     TEXT PRIMARY KEY,
     data     TEXT,
     fetched  {FLOAT}
+);
+CREATE TABLE IF NOT EXISTS badges (
+    user_id    {BIGINT},
+    badge_id   TEXT,
+    level      INTEGER DEFAULT 1,
+    earned_at  {FLOAT},
+    PRIMARY KEY (user_id, badge_id)
+);
+CREATE TABLE IF NOT EXISTS counters (
+    user_id  {BIGINT},
+    key      TEXT,
+    value    {BIGINT} DEFAULT 0,
+    PRIMARY KEY (user_id, key)
+);
+CREATE TABLE IF NOT EXISTS paw_ledger (
+    user_id  {BIGINT},
+    ref      TEXT,
+    delta    INTEGER,
+    ts       {FLOAT},
+    PRIMARY KEY (user_id, ref)
+);
+CREATE TABLE IF NOT EXISTS streak_saves (
+    user_id  {BIGINT},
+    day      TEXT,
+    kind     TEXT,
+    PRIMARY KEY (user_id, day)
 );
 CREATE TABLE IF NOT EXISTS last_choices (
     user_id  {BIGINT},
@@ -224,6 +255,7 @@ class _Scope:
                 self.c, self._close = _PG(cm.__enter__()), cm.__exit__
             else:
                 self.c = _sqlite()
+                self.c.execute("BEGIN IMMEDIATE")   # requests take turns instead of tripping over each other
                 self._close = None
         return self.c
 
@@ -476,7 +508,7 @@ def grade(user_id: int, word_id: str, g: int) -> dict:
                    new["lapses"], day.isoformat(), time.time()))
         _log(c, user_id, word_id, day, "srs", g, int(g > 0), is_new)
     return {"word_id": word_id, "interval": new["interval"], "due": due.isoformat(),
-            "again": g == 0, "is_new": is_new}
+            "again": g == 0, "is_new": is_new, "_old": old}
 
 
 def _log(c, user_id, word_id, day, kind, grade_, correct, is_new=False):
@@ -527,17 +559,27 @@ def queue(user_id: int, limit: int = 50) -> dict:
             "items": items}
 
 # ── Stats ──────────────────────────────────────────────────────────────────────
+def study_days(c, user_id: int) -> tuple[list, set]:
+    """Days with study, and days kept by a Nap Day or a streak rescue."""
+    days = [date.fromisoformat(r[0]) for r in c.execute(
+        "SELECT day FROM activity WHERE user_id=? AND reviews>0 ORDER BY day", (user_id,))]
+    saved = {date.fromisoformat(r[0]) for r in c.execute(
+        "SELECT day FROM streak_saves WHERE user_id=?", (user_id,))}
+    return days, saved
+
+
 def streak(user_id: int, user: dict = None) -> dict:
     user = user or get_user(user_id) or ensure_user(user_id)
     with conn() as c:
-        days = [date.fromisoformat(r[0]) for r in c.execute(
-            "SELECT day FROM activity WHERE user_id=? AND reviews>0 ORDER BY day", (user_id,))]
-    return _streak_from(days, user)
+        days, saved = study_days(c, user_id)
+    return _streak_from(days, user, saved)
 
 
-def _streak_from(days: list, user: dict) -> dict:
-    """Current and best run of study days, from a sorted list of dates."""
-    s = set(days)
+def _streak_from(days: list, user: dict, saved=()) -> dict:
+    """Current and best run of study days, from a sorted list of dates.
+    Saved days (Nap Day, rescue) keep the run going as if studied."""
+    studied = set(days)
+    s = studied | set(saved)
     t = today(user)
     cur, d = 0, t if t in s else t - timedelta(days=1)
     while d in s:
@@ -545,10 +587,10 @@ def _streak_from(days: list, user: dict) -> dict:
         d -= timedelta(days=1)
     best = run = 0
     prev = None
-    for d in days:
+    for d in sorted(s):
         run = run + 1 if prev and d - prev == timedelta(days=1) else 1
         best, prev = max(best, run), d
-    return {"current": cur, "best": max(best, cur), "studied_today": t in s}
+    return {"current": cur, "best": max(best, cur), "studied_today": t in studied}
 
 
 def stats(user_id: int) -> dict:
@@ -609,12 +651,15 @@ def leaderboard(user_id: int, limit: int = 20) -> dict:
         with conn() as c:
             for r in c.execute(f"SELECT user_id, day FROM activity WHERE reviews>0 AND user_id IN ({marks}) ORDER BY day", ids):
                 days[r[0]].append(date.fromisoformat(r[1]))
+            saved = {u: set() for u in ids}
+            for r in c.execute(f"SELECT user_id, day FROM streak_saves WHERE user_id IN ({marks})", ids):
+                saved[r[0]].add(date.fromisoformat(r[1]))
             users = {r["user_id"]: dict(r) for r in c.execute(f"SELECT * FROM users WHERE user_id IN ({marks})", ids)}
     board, me = [], None
     for i, r in shown:
         uid = r["user_id"]
         entry = {"rank": i, "name": r["public_name"] or "You (hidden)", "week": int(r["wk"]),
-                 "streak": _streak_from(days[uid], users.get(uid) or {})["current"], "me": uid == user_id,
+                 "streak": _streak_from(days[uid], users.get(uid) or {}, saved[uid])["current"], "me": uid == user_id,
                  "public": r["public_name"] is not None}
         if entry["me"]:
             me = entry
