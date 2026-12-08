@@ -977,13 +977,12 @@ def badges(uid: int) -> dict:
                 prog[bid] = (max([int(v) for k, v in f.counters.items() if k.startswith("seasonal:")] or [0]), 4)
             else:
                 prog[bid] = (sum(1 for x in BADGES[bid][2] if has(f.owned, x)), len(BADGES[bid][2]))
-        # secret badges stay out of the list (and the count) until they're found
-        # (and so do the combos built from them, until the first secret is found)
-        found = any(BADGES[b][0] == "secret" for b in f.owned if b in BADGES)
+        # secret badges, and the combos built from them, stay out of the list
+        # (and the count) until the user earns them
         def visible(bid, fam, needs):
-            if fam == "secret":
+            if fam == "secret" or any(BADGES[n.split(":")[0]][0] == "secret" for n in needs):
                 return bid in f.owned
-            return found or bid in f.owned or not any(BADGES[n.split(":")[0]][0] == "secret" for n in needs)
+            return True
         shown = {bid: b for bid, b in BADGES.items() if visible(bid, b[0], b[2])}
         return {
             "owned": f.owned,
