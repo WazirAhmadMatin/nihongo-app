@@ -386,6 +386,29 @@ def today(user: dict) -> date:
     return datetime.now(ZoneInfo(user.get("tz") or DEFAULT_TZ)).date()
 
 
+def app_numbers() -> dict:
+    """For the admin's /admin command: how many people use the app (days in Tokyo time)."""
+    tz = ZoneInfo(DEFAULT_TZ)
+    now = datetime.now(tz)
+    day = now.date()
+    midnight = datetime(day.year, day.month, day.day, tzinfo=tz).timestamp()
+    week = (day - timedelta(days=6)).isoformat()
+    with conn() as c:
+        one = lambda sql, *a: (c.execute(sql, a).fetchone() or [0])[0] or 0
+        out = {
+            "users": one("SELECT count(*) FROM users"),
+            "new_today": one("SELECT count(*) FROM users WHERE created_at >= ?", midnight),
+            "new_week": one("SELECT count(*) FROM users WHERE created_at >= ?", midnight - 6 * 86400),
+            "studied": one("SELECT count(DISTINCT user_id) FROM activity"),
+            "active_today": one("SELECT count(DISTINCT user_id) FROM activity WHERE day = ?", day.isoformat()),
+            "active_week": one("SELECT count(DISTINCT user_id) FROM activity WHERE day >= ?", week),
+            "answers": one("SELECT coalesce(sum(reviews), 0) FROM activity"),
+        }
+        out["latest"] = [dict(r) for r in c.execute(
+            "SELECT first_name, username, created_at FROM users ORDER BY created_at DESC LIMIT 5")]
+    return out
+
+
 def now_hhmm(user: dict) -> str:
     return datetime.now(ZoneInfo(user.get("tz") or DEFAULT_TZ)).strftime("%H:%M")
 
