@@ -1,0 +1,134 @@
+"""
+Cut the app's Nano Banana art (art/ui/*.jpg) into pictures the app uses.
+  • round sheets (pictures in circles): a round picture with a transparent outside
+  • loose sheets (figures on white): each grid cell's figure on a transparent background
+  • the app icon: the rounded square, as PNGs for the browser and Telegram
+Badge-like pictures go to frontend/src/badges/art/ (BadgeArt finds them by id); the rest to
+frontend/src/art/. Run after changing a sheet:  python tools/cut_art.py
+"""
+import os, sys
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+from scipy import ndimage
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, "art", "ui")
+BADGE_OUT = os.path.join(ROOT, "frontend", "src", "badges", "art")
+UI_OUT = os.path.join(ROOT, "frontend", "src", "art")
+PUBLIC = os.path.join(ROOT, "frontend", "public")
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from cut_badges import circles  # noqa: E402
+
+B = "badge:"        # goes with the badge pictures
+ROUND = {           # sheet: (rows, cols, names)
+    "quiz-modes": (3, 3, ["quiz_meaning", "quiz_reverse", "quiz_reading", "quiz_cloze",
+                          B + "mode_nap", B + "mode_stroll", B + "mode_chase", B + "mode_speed", B + "mode_flash"]),
+    "ranks": (2, 3, ["rank_kitten", "rank_street_cat", "rank_house_cat", "rank_ninja", "rank_shogun", "rank_legend"]),
+    "levels-1": (2, 4, [B + x for x in "n5_words n5_ace n5_allround n4_words n4_ace n4_allround n3_words n3_ace".split()]),
+    "levels-2": (2, 4, [B + x for x in "n3_allround n2_words n2_ace n2_allround n1_words n1_ace n1_allround levels_open".split()]),
+}
+LOOSE = {           # sheet: (rows, cols, names, size)
+    "moments": (2, 4, ["done", "notfound", "notebook", "loading", "offline", "noheart", "locked", "opened"], 360),
+    "scenes": (2, 4, [B + "nap_day", B + "nap_used", B + "rescued", "home_morning", "home_study", "home_lunch",
+                      "home_evening", "home_night"], 360),
+    "icons": (2, 4, ["icon_heart", "icon_heart_empty", "icon_paw", "icon_flame", "icon_pillow", "icon_lock",
+                     "icon_sakura", "icon_bell"], 128),
+}
+
+
+def out_path(name):
+    if name.startswith(B):
+        return os.path.join(BADGE_OUT, name[len(B):] + ".webp")
+    return os.path.join(UI_OUT, name + ".webp")
+
+
+def save(img, name, q=82):
+    img.save(out_path(name), quality=q, method=6)
+
+
+def round_sheet(sheet, rows, cols, names, px=320):
+    img = Image.open(os.path.join(SRC, sheet + ".jpg")).convert("RGB")
+    found = circles(img, len(names))
+    found.sort(key=lambda c: c[1])
+    ordered = []
+    for r in range(rows):                                  # rows top to bottom, each left to right
+        ordered += sorted(found[r * cols:(r + 1) * cols], key=lambda c: c[0])
+    rs = [c[2] for c in ordered]
+    assert max(rs) / min(rs) < 1.08, (sheet, rs)
+    for name, (cx, cy, r) in zip(names, ordered):
+        r *= 0.985
+        crop = img.crop((int(cx - r), int(cy - r), int(cx + r), int(cy + r))).resize((px, px), Image.LANCZOS).convert("RGBA")
+        m = Image.new("L", (px * 4, px * 4), 0)
+        ImageDraw.Draw(m).ellipse((0, 0, px * 4 - 1, px * 4 - 1), fill=255)
+        crop.putalpha(m.resize((px, px), Image.LANCZOS))
+        save(crop, name)
+
+
+def transparent(img, holes=False):
+    """The white background (connected to the edge) becomes transparent, with a soft edge.
+    holes: big white areas inside a shape too (the inside of the padlock's shackle)."""
+    a = np.asarray(img).astype(int)
+    white = a.min(axis=2) > 236
+    lab, n = ndimage.label(white)
+    edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+    if holes:
+        sizes = ndimage.sum(white, lab, range(1, n + 1))
+        edge |= {k + 1 for k, sz in enumerate(sizes) if sz > 2500}
+    fg = ~np.isin(lab, list(edge))
+    alpha = Image.fromarray((ndimage.binary_dilation(fg, iterations=1) * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(0.8))
+    out = img.convert("RGBA"); out.putalpha(alpha)
+    return out, fg
+
+
+def loose_sheet(sheet, rows, cols, names, size):
+    img = Image.open(os.path.join(SRC, sheet + ".jpg")).convert("RGB")
+    rgba, fg = transparent(img, holes=sheet == "icons")
+    H, W = fg.shape
+    for i, name in enumerate(names):
+        r, c = divmod(i, cols)
+        y0, y1, x0, x1 = r * H // rows, (r + 1) * H // rows, c * W // cols, (c + 1) * W // cols
+        cell = fg[y0:y1, x0:x1]
+        lab, n = ndimage.label(ndimage.binary_dilation(cell, iterations=3))
+        sizes = ndimage.sum(cell, lab, range(1, n + 1))
+        keep = np.isin(lab, [k + 1 for k, s in enumerate(sizes) if s > 150])       # drop specks
+        ys, xs = np.nonzero(keep)
+        pad = 8
+        box = (x0 + max(0, xs.min() - pad), y0 + max(0, ys.min() - pad),
+               x0 + min(x1 - x0, xs.max() + pad), y0 + min(y1 - y0, ys.max() + pad))
+        piece = rgba.crop(box)
+        w, h = piece.size
+        s = size / max(w, h)
+        piece = piece.resize((max(1, round(w * s)), max(1, round(h * s))), Image.LANCZOS)
+        square = Image.new("RGBA", (size, size), (0, 0, 0, 0))           # centred on a square
+        square.paste(piece, ((size - piece.width) // 2, (size - piece.height) // 2))
+        save(square, name, q=86)
+
+
+def app_icon():
+    img = Image.open(os.path.join(SRC, "app-icon.jpg")).convert("RGB")
+    rgba, fg = transparent(img)
+    ys, xs = np.nonzero(fg)
+    piece = rgba.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
+    os.makedirs(PUBLIC, exist_ok=True)
+    side = max(piece.size)
+    sq = Image.new("RGBA", (side, side), (0, 0, 0, 0)); sq.paste(piece, ((side - piece.width) // 2, (side - piece.height) // 2))
+    for px, name in ((512, "icon-512.png"), (192, "icon-192.png"), (180, "apple-touch-icon.png"), (48, "favicon.png")):
+        sq.resize((px, px), Image.LANCZOS).save(os.path.join(PUBLIC, name), optimize=True)
+    # Telegram bot photo: a full square (no transparent corners), 640 px
+    bg = Image.new("RGB", (side, side), tuple(int(v) for v in np.asarray(img)[ys.min() + side // 2, xs.min() + side // 12]))
+    bg.paste(sq, (0, 0), sq)
+    bg.resize((640, 640), Image.LANCZOS).save(os.path.join(ROOT, "art", "ui", "bot-photo.png"), optimize=True)
+
+
+def main():
+    os.makedirs(UI_OUT, exist_ok=True)
+    for sheet, (r, c, names) in ROUND.items():
+        round_sheet(sheet, r, c, names)
+    for sheet, (r, c, names, size) in LOOSE.items():
+        loose_sheet(sheet, r, c, names, size)
+    app_icon()
+    print(sum(len(v[2]) for v in ROUND.values()) + sum(len(v[2]) for v in LOOSE.values()), "pictures + app icon")
+
+
+if __name__ == "__main__":
+    main()

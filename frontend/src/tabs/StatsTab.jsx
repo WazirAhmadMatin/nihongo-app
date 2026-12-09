@@ -4,6 +4,7 @@ import { useT, meaningOf } from '../i18n'
 import Icon from '../Icon'
 import BadgeShelf from '../badges/BadgeShelf'
 import { useOpenLevels } from '../levels'
+import { Art } from '../art'
 import LevelPath from '../badges/LevelPath'
 
 const WEEKS = 18
@@ -60,7 +61,7 @@ export default function StatsTab({ onQuizMissed, onStartQuiz }) {
   return (
     <div className="screen">
       <div className="figures" style={{ marginTop: 8 }}>
-        <div className="figure f-sun"><Icon name="flame" /><b>{num(s.streak.current)}</b><span>{t('dayStreak')}</span></div>
+        <div className="figure f-sun"><Art id="icon_flame" size={26} /><b>{num(s.streak.current)}</b><span>{t('dayStreak')}</span></div>
         <div className="figure f-sakura"><Icon name="trophy" /><b>{num(s.streak.best)}</b><span>{t('bestStreak')}</span></div>
         <div className="figure f-sky"><Icon name="cards" /><b>{num(s.total_reviews)}</b><span>{t('answers')}</span></div>
         <div className="figure f-mint"><Icon name="target" /><b>{num(s.accuracy)}{lang === 'fa' ? '٪' : '%'}</b><span>{t('correct')}</span></div>

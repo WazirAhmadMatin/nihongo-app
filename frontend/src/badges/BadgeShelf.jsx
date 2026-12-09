@@ -6,6 +6,7 @@ import { Medal3D, preload3D, coinSize, showBadges } from './BadgePopup'
 import { useT } from '../i18n'
 import BadgeArt, { Glyph } from './BadgeArt'
 import { FAMILIES, FAMILY_NAMES, RANKS, badgeText } from './badges'
+import { Art } from '../art'
 import { FAMILY_RIBBON, BADGE_FAMILY } from './frames'
 
 // "word_collector:3" means that badge at level 3 or higher
@@ -107,7 +108,10 @@ function RankHero({ data, earned, total }) {
   return (
     <div className={`room-hero rank-${rank.id}`}>
       <div className="room-rank">
-        <span className="rank-stamp jp" lang="ja" aria-hidden="true"><span>{RANKS[rank.id]?.jp}</span></span>
+        <span className="rank-portrait" aria-hidden="true">
+          <Art id={`rank_${rank.id}`} size={84} />
+          <span className="rank-seal jp" lang="ja">{RANKS[rank.id]?.jp}</span>
+        </span>
         <div className="rank-text">
           <span className="room-kicker">{t('rankLabel')}</span>
           <b>{name(rank.id)}</b>
@@ -123,6 +127,7 @@ function RankHero({ data, earned, total }) {
         <ol className="rank-ladder" aria-label={t('rankLabel')}>
           {LADDER.map((r, i) => (
             <li key={r} className={i < step ? 'is-past' : i === step ? 'is-now' : ''} title={name(r)}>
+              <Art id={`rank_${r}`} size={34} className="ladder-art" />
               <span className="jp" lang="ja">{RANKS[r].jp}</span>
             </li>
           ))}
@@ -131,7 +136,7 @@ function RankHero({ data, earned, total }) {
       <div className="room-stats">
         <div><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M8 2h5l2 8h-5zM20 2h-5l-2 8h5z" fill="#7c5ce0" stroke="#2c2f55" strokeWidth="1.4" strokeLinejoin="round" /><circle cx="14" cy="18" r="8" fill="#f5c84c" stroke="#2c2f55" strokeWidth="1.6" /><path d="M14 13.5l1.3 2.7 3 .4-2.2 2 .6 3-2.7-1.5-2.7 1.5.6-3-2.2-2 3-.4z" fill="#fff6d6" /></svg><b>{num(earned)}<small>/{num(total)}</small></b><span>{t('badgesTitle')}</span></div>
         <div><Glyph id="paw_points" size={28} /><b>{num(data.paw)}</b><span>{t('pawPoints')}</span></div>
-        <div><Glyph id="nap_day" size={28} /><b>{num(data.naps)}</b><span>{t('napDays')}</span></div>
+        <div><Glyph id="nap_icon" size={28} /><b>{num(data.naps)}</b><span>{t('napDays')}</span></div>
       </div>
       <button className="room-help" aria-expanded={help} onClick={() => setHelp(h => !h)}>{t('walletHow')}</button>
       {help && <p className="room-help-text">{t('walletHelp')}</p>}

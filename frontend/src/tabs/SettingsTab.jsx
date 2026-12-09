@@ -4,6 +4,7 @@ import { LEVELS, Seg, useOpenLevels } from '../levels'
 import LevelPath from '../badges/LevelPath'
 import { useT, LANGS } from '../i18n'
 import Icon from '../Icon'
+import { Art } from '../art'
 
 export default function SettingsTab({ onSaved }) {
   const [u,      setU]      = useState(null)
@@ -119,6 +120,7 @@ export default function SettingsTab({ onSaved }) {
       </form>
       <p className="note">{t('myWordsNote')}</p>
 
+      {words.length === 0 && <div className="empty-mini"><Art id="notebook" size={88} /><span>{t('myWordsEmpty')}</span></div>}
       {words.length > 0 && (
         <div className="group" style={{ marginTop: 12 }}>
           {words.map(w => (

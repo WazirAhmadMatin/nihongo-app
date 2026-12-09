@@ -5,6 +5,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { api } from '../api'
 import { useFocus } from '../hooks/useTelegram'
+import { Art } from '../art'
 import { HeartRow, useCountdown, fmtWait } from './Hearts'
 import { LEVELS, levelLabel, Seg, useOpenLevels } from '../levels'
 import LevelPath from '../badges/LevelPath'
@@ -14,7 +15,7 @@ import { Glyph } from '../badges/BadgeArt'
 import { TIMER_MODES, timerMode } from '../badges/badges'
 
 export const MODES = ['meaning', 'reverse', 'reading', 'cloze']
-const GLYPH = { meaning: '意', reverse: '語', reading: 'よ', cloze: '□' }
+const GLYPH = { meaning: 'quiz_meaning', reverse: 'quiz_reverse', reading: 'quiz_reading', cloze: 'quiz_cloze' }
 const STEPS = ['qWhat', 'qLevel', 'qWords', 'qSession']
 
 export function loadLast() {
@@ -115,7 +116,7 @@ export default function QuizSetup({ settings, onChange, onStart, loading, hearts
         </button>
       )}
       {MODES.map(m => (
-        <Option key={m} selected={mode === m} glyph={GLYPH[m]} title={t(`modes.${m}`)[0]} sub={t(`modes.${m}`)[1]}
+        <Option key={m} selected={mode === m} glyph={<Art id={GLYPH[m]} size={44} className="mode-art" />} title={t(`modes.${m}`)[0]} sub={t(`modes.${m}`)[1]}
           onClick={() => pick({ ...settings, mode: m })} />
       ))}
     </div>
@@ -126,7 +127,7 @@ export default function QuizSetup({ settings, onChange, onStart, loading, hearts
         const locked = !!l && !open.includes(l)
         return (
           <Option key={String(l)} selected={level === l} locked={locked}
-            glyph={<span className="lv-badge" style={{ '--lv': l ? `var(--${l})` : 'var(--accent)' }}>{locked ? '🔒' : l || '★'}</span>}
+            glyph={<span className="lv-badge" style={{ '--lv': l ? `var(--${l})` : 'var(--accent)' }}>{locked ? <Art id="icon_lock" size={24} /> : l || '★'}</span>}
             title={l ? levelLabel(l, t) : t('levelDesc.all')} sub={l ? t('levelDesc')[l] : null}
             aside={locked ? t('lockedLevel') : (l ? counts[l] : allCount) ? t('nWords', l ? counts[l] : allCount) : null}
             onClick={() => pick({ ...settings, level: l, topic: null })} />

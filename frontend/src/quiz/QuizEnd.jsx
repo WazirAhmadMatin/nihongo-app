@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from 'react'
 import { Example, Seg } from '../levels'
 import { rescueTask } from '../badges/RescueCard'
 import { OutOfHearts } from './Hearts'
+import { Art } from '../art'
 import { useT, meaningOf, exampleOf } from '../i18n'
 import ResultCat from './ResultCat'
 import { Confetti, CountUp } from './Reveal'
@@ -265,7 +266,7 @@ export default function QuizEnd({ summary, rewards, onAgain, onReset, onRescueNe
                     refEl={el => (refs.current[h.n - 1] = el)} />)}
                 </div>
               ) : (
-                <p className="empty">{t('noMistakes')}</p>
+                <p className="empty"><Art id="done" size={96} />{t('noMistakes')}</p>
               )}
               <p className="note">{t('missedComeBack')}</p>
             </>
