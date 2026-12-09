@@ -3,7 +3,7 @@ import { api } from '../api'
 import { Example, LevelTag, wordSize, useMe } from '../levels'
 import { useT, meaningOf, exampleOf } from '../i18n'
 import { useFocus } from '../hooks/useTelegram'
-import { CatFace } from '../quiz/Cat'
+import { Art } from '../art'
 import Trail from '../Trail'
 
 // Again / Hard / Good / Easy. `nextDays` mirrors the server's schedule so each
@@ -121,10 +121,10 @@ export default function ReviewTab({ onDone }) {
     if (session.done > 0 && queue.length <= 5) fetchMore()
   }, [queue.length])
 
-  if ((loading || fetching.current) && !w) return <div className="empty">{t('loadingCards')}</div>
+  if ((loading || fetching.current) && !w) return <div className="empty"><Art id="loading" size={130} />{t('loadingCards')}</div>
   if (error) return (
     <div className="screen">
-      <div className="empty">{t('cardsFailed', error)}</div>
+      <div className="empty"><Art id="offline" size={140} />{t('cardsFailed', error)}</div>
       <button className="btn-plain" onClick={() => fetchMore(true)}>{t('retry')}</button>
     </div>
   )
@@ -132,7 +132,7 @@ export default function ReviewTab({ onDone }) {
   if (!w) return (
     <div className="screen">
       <div className="empty">
-        <CatFace mood={session.done ? 'proud' : 'sleep'} size={130} />
+        <Art id={session.done ? 'done' : 'home_night'} size={150} />
         <span className="jp">お疲れさまでした</span>
         {session.done ? t('allDone', session.done, session.again) : t('nothingDue')}
         <br />{t('moreToday')}

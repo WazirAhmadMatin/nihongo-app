@@ -1,15 +1,14 @@
 // Home: the study-buddy cat with today's plan, streak and exam chips, and the sections.
 import { useT } from '../i18n'
-import { CatFace } from '../quiz/Cat'
+import { Art, sceneFor } from '../art'
 import Icon from '../Icon'
 import SoundToggle from '../SoundToggle'
 import RescueCard from '../badges/RescueCard'
-import { Glyph } from '../badges/BadgeArt'
 import { useRef, useState } from 'react'
 import { api } from '../api'
 
 // Tap the cat: it purrs (or, after many taps, gets grumpy). Taps go to the server in batches.
-function PetCat({ mood }) {
+function PetCat({ scene }) {
   const [react, setReact] = useState(null)
   const taps = useRef({ n: 0, total: 0, timer: null, back: null })
   function tap() {
@@ -23,7 +22,7 @@ function PetCat({ mood }) {
   }
   return (
     <button type="button" className={`pet-cat ${react ? 'is-' + react : ''}`} onClick={tap} aria-label="にゃ">
-      <CatFace mood={react === 'grumpy' ? 'unsure' : react === 'purr' ? 'proud' : mood} size={104} />
+      <Art id={scene} size={116} className="pet-scene" />
       {react === 'purr' && <span className="pet-heart" aria-hidden="true">♥</span>}
       {react === 'grumpy' && <span className="pet-heart is-grumpy" aria-hidden="true">💢</span>}
     </button>
@@ -56,8 +55,8 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
     ? t('todayTodo', today.due || null, today.new || null)   // null, not 0: a formatted "0" would count as text
     : today.done ? t('doneToday', today.done) : t('nothingToReview')
 
-  // The cat's mood follows the day
-  const mood = error ? 'unsure' : !today ? 'hello' : todo ? 'hello' : today.done ? 'proud' : 'sleep'
+  // The cat's moment follows the day: morning stretch, lunch, study, tea, sleep; all done; offline
+  const scene = sceneFor(new Date().getHours(), { done: !!today && !todo && today.done > 0, error: !!error })
   const headline = error ? t('buddyOops') : todo || !today ? t('buddyGo') : today.done ? t('buddyDone') : t('buddyRest')
 
   return (
@@ -78,7 +77,7 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
 
       <section className="buddy">
         <div className="buddy-top">
-          <PetCat mood={mood} />
+          <PetCat scene={scene} />
           <div className="bubble" role="status"><b>{headline}</b>{summary}</div>
         </div>
         {todo || !today ? (
@@ -96,7 +95,7 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
         <div className="chips">
           {streak && !me?.rewards?.rescue && (
             <span className={`chip c-sun ${streak.studied_today ? 'is-lit' : ''}`}>
-              <Icon name="flame" size={20} />{streak.current ? t('streakChip', streak.current) : t('streakStart')}
+              <Art id="icon_flame" size={20} />{streak.current ? t('streakChip', streak.current) : t('streakStart')}
             </span>
           )}
           {exam != null && (
@@ -104,7 +103,7 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
           )}
           {me?.rewards && (
             <button className="chip c-paw" onClick={() => onOpen('stats')} aria-label={t('pawChipLabel', me.rewards.paw)}>
-              <Glyph id="paw_points" size={20} />{num(me.rewards.paw)}
+              <Art id="icon_paw" size={20} />{num(me.rewards.paw)}
             </button>
           )}
         </div>

@@ -3,6 +3,7 @@ import { useTelegram, confirmLeave } from './hooks/useTelegram'
 import { api } from './api'
 import { LangContext, useDocumentLang, LANGS } from './i18n'
 import { MeContext } from './levels'
+import { Art } from './art'
 import HomeScreen  from './tabs/HomeScreen'
 import Icon from './Icon'
 import SoundToggle from './SoundToggle'
@@ -149,7 +150,7 @@ export default function App() {
       )}
 
       <main>
-        <Suspense fallback={<div className="loading jp">読み込み中…</div>}>
+        <Suspense fallback={<div className="loading jp"><Art id="loading" size={120} />読み込み中…</div>}>
         {path === null       && <HomeScreen me={me} error={error} onOpen={open} onReload={loadMe}
                                   onRescue={(p, where) => where ? open(where) : open('quiz', { ...p, n: Date.now() })} />}
         {path === 'review'   && <ReviewTab onDone={goHome} />}

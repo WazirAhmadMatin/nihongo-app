@@ -5,6 +5,7 @@ import { api } from '../api'
 import { useT } from '../i18n'
 import { useMe, LevelTag } from '../levels'
 import BadgeArt from './BadgeArt'
+import { Art } from '../art'
 import { badgeText, TIER } from './badges'
 
 let cache = null                         // the badge progress, shared by every card on screen
@@ -29,7 +30,7 @@ export default function LevelPath({ compact = false, level = null }) {
   return (
     <div className={`lock-card ${compact ? 'is-compact' : ''}`}>
       <div className="lock-head">
-        <span className="lock-icon" aria-hidden="true">🔒</span>
+        <Art id="locked" size={compact ? 48 : 64} className="lock-art" />
         <div>
           <div className="lock-title">{t('pathTitle', target)}</div>
           <div className="lock-sub">{far ? t('pathFar', L.next, target) : t('pathSub', L.need, from, L.next)}</div>

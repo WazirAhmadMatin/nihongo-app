@@ -3,13 +3,14 @@ import { useEffect, useState } from 'react'
 import { api } from '../api'
 import { useT } from '../i18n'
 import { useMe } from '../levels'
-import { CatFace } from './Cat'
+import { Art, artUrl } from '../art'
 
 export function HeartRow({ hearts, max = 5, small = false }) {
   const { t } = useT()
   return (
     <span className={`hearts ${small ? 'is-small' : ''}`} role="img" aria-label={t('heartsLeft', hearts, max)}>
-      {Array.from({ length: max }, (_, i) => <span key={i} className={i < hearts ? 'h-on' : 'h-off'}>{i < hearts ? '❤️' : '🤍'}</span>)}
+      {Array.from({ length: max }, (_, i) => <img key={i} className={i < hearts ? 'h-on' : 'h-off'} alt=""
+        src={artUrl(i < hearts ? 'icon_heart' : 'icon_heart_empty')} width={small ? 15 : 22} height={small ? 15 : 22} draggable={false} />)}
     </span>
   )
 }
@@ -50,7 +51,7 @@ export function OutOfHearts({ hearts, onRefilled, onBack, ended = false }) {
   }
   return (
     <div className="no-hearts" role="status">
-      {!ended && <CatFace mood="unsure" size={108} />}
+      {!ended && <Art id="noheart" size={150} />}
       <h2>{ended ? t('outOfHeartsEnded') : t('outOfHearts')}</h2>
       <HeartRow hearts={0} max={hearts?.max || 5} />
       <p className="no-hearts-sub">{left != null ? t('nextHeartIn', fmtWait(left, t)) : ''}</p>
