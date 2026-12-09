@@ -91,11 +91,11 @@ function Timer({ limit, running, onTimeout }) {
 /**
  * One question.
  *  - onAnswer(choice, {timed_out, ms}) → Promise<result>: sends the FIRST answer (that's what counts)
- *  - onNext({correct, answer, word, timed_out}): time to move on (the app shows a missed answer on the next card)
+ *  - onNext(): time to move on
  *  - retry: "let me try again": a wrong pick is crossed out and you choose again
  *  - question.time_limit: seconds for the first answer (0 = no limit)
  */
-const RIGHT_MS = 250, WRONG_MS = 450   // a glance at green / red, then the next question
+const RIGHT_MS = 1000   // how long a right answer stays green before the next question
 
 export default function QuizQuestion({ question, onAnswer, onNext, retry }) {
   const [result, setResult] = useState(null)
@@ -108,6 +108,11 @@ export default function QuizQuestion({ question, onAnswer, onNext, retry }) {
   const limit = question.time_limit || 0
   const { t, lang, fa } = useT()
   useEffect(() => () => clearTimeout(timer.current), [])   // stopped mid-question: don't move on
+  const go = useRef(null)
+  // Continue: in view and focused, so Enter (or a tap) moves on
+  useEffect(() => {
+    if (go.current) { go.current.focus({ preventScroll: true }); go.current.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) }
+  }, [solved])
 
   const whyOf = choice => result?.choices?.find(c => c.text === choice)?.why
 
@@ -131,12 +136,12 @@ export default function QuizQuestion({ question, onAnswer, onNext, retry }) {
     return reply.current
   }
 
-  // Move on almost at once: just long enough to see the colours. The next question is usually
-  // already here (sent ahead by the server); the answer is saved in the background.
-  function finish(delay, r) {
+  // Like most quiz apps: a right answer moves on by itself after a moment; after a wrong one (or
+  // time up) you read the right answer and tap Continue. The next question is usually already
+  // here (sent ahead by the server); the answer is saved in the background.
+  function finish(auto) {
     setSolved(true)
-    timer.current = setTimeout(() => onNext({ correct: r.correct && !tried.length, timed_out: r.timed_out,
-      answer: r.answer, word: r.word }), delay)
+    if (auto) timer.current = setTimeout(onNext, RIGHT_MS)
   }
 
   async function timeUp() {
@@ -146,7 +151,7 @@ export default function QuizQuestion({ question, onAnswer, onNext, retry }) {
     if (!r) { setBusy(true); try { r = await pending } catch { setBusy(false); return } setBusy(false) }
     setResult(r); setPicked(null)
     window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred?.('warning')
-    finish(WRONG_MS, r)
+    finish(false)
   }
 
   async function handleClick(choice) {
@@ -166,7 +171,7 @@ export default function QuizQuestion({ question, onAnswer, onNext, retry }) {
     }
     const isRight = choice === r.answer
     window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred?.(isRight ? 'success' : 'error')
-    if (isRight || !retry) finish(isRight ? RIGHT_MS : WRONG_MS, { ...r, correct: isRight && !tried.length })
+    if (isRight || !retry) finish(isRight && !tried.length)
     else setTried(t => [...t, choice])
   }
 
@@ -180,6 +185,7 @@ export default function QuizQuestion({ question, onAnswer, onNext, retry }) {
 
   const ans = a => <bdi className={JP_CHOICES.has(question.mode) ? 'jp' : ''}>{a}</bdi>
   const wordLabel = w => <bdi className="jp">{w.kanji}{[w.reading, fa ? '' : w.romaji].filter(Boolean).length ? ` (${[w.reading, fa ? '' : w.romaji].filter(Boolean).join(', ')})` : ''}</bdi>
+  const waiting = solved && !result.correct          // wrong or time up: wait for Continue
   let feedback = null
   const lastWrong = !solved && tried.length ? tried[tried.length - 1] : (solved && !result.correct && picked !== result.answer ? picked : null)
   if (!solved && tried.length) feedback = <><b className="no">{t('notThat')}</b> {whyOf(lastWrong)} {t('again')}</>
@@ -207,6 +213,7 @@ export default function QuizQuestion({ question, onAnswer, onNext, retry }) {
         ))}
       </div>
       {feedback && <p className={`feedback ${solved && result.correct ? 'is-ok' : 'is-no'}`} role="status">{feedback}</p>}
+      {waiting && <button ref={go} className="btn quiz-continue" onClick={onNext}>{t('continue')}</button>}
     </>
   )
 }
