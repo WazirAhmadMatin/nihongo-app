@@ -74,6 +74,7 @@ export default function ReviewTab({ onDone }) {
 
   function reveal() {
     if (shown || !w) return
+    if (w.example_jp) api.event('example')            // Curious Cat: example sentences read
     setTurning(true)
     setShown(true)
     setTimeout(() => setTurning(false), 340)

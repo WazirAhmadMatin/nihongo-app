@@ -28,14 +28,13 @@ const page = load => lazy(() => load().then(m => {
 window.addEventListener('vite:preloadError', e => { e.preventDefault(); reloadOnce(e.payload) })
 
 const QuizTab     = page(() => import('./tabs/QuizTab'))
-const WordsTab    = page(() => import('./tabs/WordsTab'))
 const ReviewTab   = page(() => import('./tabs/ReviewTab'))
 const StatsTab    = page(() => import('./tabs/StatsTab'))
 const SettingsTab = page(() => import('./tabs/SettingsTab'))
 
-const PATHS = ['review', 'quiz', 'words', 'stats', 'settings']
+const PATHS = ['review', 'quiz', 'stats', 'settings']
 // Bottom tab bar (settings opens from the gear on Home)
-const TABS = [[null, 'home'], ['review', 'cards'], ['quiz', 'quiz'], ['words', 'book'], ['stats', 'chart']]
+const TABS = [[null, 'home'], ['review', 'cards'], ['quiz', 'quiz'], ['stats', 'chart']]
 const TAB_LABELS = {
   en: { home: 'Home', review: 'Review', quiz: 'Quiz', words: 'Words', stats: 'Progress' },
   fa: { home: 'خانه', review: 'مرور', quiz: 'آزمونک', words: 'واژه‌ها', stats: 'پیشرفت' },
@@ -156,7 +155,6 @@ export default function App() {
         {path === 'review'   && <ReviewTab onDone={goHome} />}
         {path === 'quiz'     && <QuizTab key={missed ? 'missed' : preset ? `rescue-${preset.n}` : 'all'} defaultLevel={me?.user?.level || 'N4'}
                                   presetMissed={missed} preset={preset} />}
-        {path === 'words'    && <WordsTab defaultLevel={me?.user?.level || 'N4'} />}
         {path === 'stats'    && <StatsTab onQuizMissed={() => open('quiz', { ...MISSED_QUIZ, n: Date.now() })}
                                   onStartQuiz={p => open('quiz', { ...p, n: Date.now() })} />}
         {path === 'settings' && <SettingsTab onSaved={loadMe} />}

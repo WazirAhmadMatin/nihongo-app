@@ -74,3 +74,68 @@ def test_levels_already_studied_stay_open(client, locked_user):
     client.get("/me", headers=h)
     know(uid, "N2", 1, right=False)
     assert userdb.levels(uid)["unlocked"] == ["N5", "N2"]
+
+
+# ── Every way into a locked level is closed ───────────────────────────────────
+def first(level):
+    return next(w for w in vocab.WORDS if w["level"] == level)
+
+
+def test_no_door_into_a_locked_level(client, locked_user):
+    uid, h = locked_user
+    client.get("/me", headers=h)
+    locked = ("N4", "N3", "N2", "N1")
+    for lv in locked:
+        for body in ({"level": lv, "mode": "meaning"},                       # a plain quiz
+                     {"level": lv, "mode": "reading", "topic": 1},           # a topic of that level
+                     {"level": lv, "mode": "meaning", "missed_only": True},  # missed words of that level
+                     {"level": lv, "mode": "cloze", "time_limit": 5}):
+            r = client.post("/quiz/start", json={**body, "total": 5}, headers=h)
+            assert r.status_code == 403, (lv, body, r.text)
+        assert client.get(f"/words?level={lv}", headers=h).status_code == 403
+        assert client.get(f"/words?level={lv.lower()}", headers=h).status_code == 403    # any spelling
+        assert client.put("/me/settings", json={"level": lv}, headers=h).status_code == 403
+        assert client.post("/review/add", json={"word_id": first(lv)["id"]}, headers=h).status_code == 403
+    # the Final Trial is N1: locked too
+    assert client.post("/quiz/start", json={"trial": True, "mode": "meaning"}, headers=h).status_code in (400, 403)
+    # what is open still works
+    assert client.post("/review/add", json={"word_id": first("N5")["id"]}, headers=h).status_code == 200
+    # "every level mixed", searches and missed words only ever use open levels
+    client.post("/quiz/start", json={"mode": "meaning", "total": 30}, headers=h)
+    assert {vocab.BY_ID[w]["level"] for w in userdb.load_quiz(uid)["pool"]} == {"N5"}
+    for q in ("a", "e", "taberu", "食"):
+        assert {w["level"] for w in client.get(f"/words?search={q}&limit=500", headers=h).json()["words"]} <= {"N5"}
+    # nothing of a locked level reached the study record, so nothing opened by the back door
+    with userdb.conn() as c:
+        levels = {vocab.BY_ID[r[0]]["level"] for r in c.execute("SELECT word_id FROM reviews WHERE user_id=?", (uid,))
+                  if r[0] in vocab.BY_ID}
+    assert levels <= {"N5"} and userdb.levels(uid)["unlocked"] == ["N5"]
+    me = client.get("/me", headers=h).json()
+    assert me["user"]["level"] == "N5" and me["levels"]["unlocked"] == ["N5"]
+
+
+def test_new_review_words_and_bot_stay_on_open_levels(client, locked_user):
+    uid, h = locked_user
+    client.get("/me", headers=h)
+    items = client.get("/review/queue?limit=40", headers=h).json()["items"]
+    assert items and {i["word"]["level"] for i in items} == {"N5"}
+    import bot
+    from tests.test_bot import update, replies_to
+    text = replies_to(client, update(9101, "/level N3", uid))
+    assert "🔒" in str(text) and userdb.get_user(uid)["level"] == "N5"
+
+
+def test_opening_a_level_opens_only_the_next_one(client, locked_user):
+    uid, h = locked_user
+    client.get("/me", headers=h)
+    with userdb.conn() as c:                                    # the four N5 medals
+        for m in ("n5_words", "n5_ace", "n5_allround", "grad_n5"):
+            c.execute("INSERT INTO badges(user_id, badge_id, level, earned_at) VALUES (?,?,1,?)", (uid, m, time.time()))
+    lv = client.get("/me", headers=h).json()["levels"]
+    assert lv["unlocked"] == ["N5", "N4"] and lv["next"] == "N3"
+    assert client.post("/quiz/start", json={"level": "N4", "mode": "meaning", "total": 5}, headers=h).status_code == 200
+    assert client.post("/quiz/start", json={"level": "N3", "mode": "meaning", "total": 5}, headers=h).status_code == 403
+    assert client.put("/me/settings", json={"level": "N4"}, headers=h).status_code == 200
+    with userdb.conn() as c:                                    # losing a medal record later doesn't lock it again
+        c.execute("DELETE FROM badges WHERE user_id=? AND badge_id='n5_ace'", (uid,))
+    assert userdb.levels(uid)["unlocked"] == ["N5", "N4"]
