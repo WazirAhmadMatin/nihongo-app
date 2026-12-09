@@ -102,7 +102,7 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
             <span className="chip c-sakura"><Icon name="flag" size={20} />{exam === 0 ? t('examToday') : t('examIn', exam)}</span>
           )}
           {me?.rewards && (
-            <button className="chip c-paw" onClick={() => onOpen('stats')} aria-label={t('pawChipLabel', me.rewards.paw)}>
+            <button className="chip c-paw" onClick={() => { try { localStorage.setItem('statsView', 'badges') } catch { /* storage off */ } onOpen('stats') }} aria-label={t('pawChipLabel', me.rewards.paw)}>
               <Art id="icon_paw" size={20} />{num(me.rewards.paw)}
             </button>
           )}
