@@ -1252,3 +1252,28 @@ mark { background: color-mix(in srgb, var(--sun) 45%, transparent); color: inher
 .tile-badge.is-mystery .secret-art { animation: mystery 3s ease-in-out infinite; }
 @keyframes mystery { 50% { transform: translateY(-3px) rotate(-6deg); } }
 @media (prefers-reduced-motion: reduce) { .tile-badge.is-mystery .secret-art { animation: none; } }
+
+/* ── the 3D badge moment ── */
+.cele { position: fixed; inset: 0; z-index: 50; }
+.cele-stage {
+  position: absolute; inset: 0; touch-action: none;
+  background: radial-gradient(120% 70% at 50% 22%, #4b3f8f 0%, #2a2c5e 45%, #17183a 100%);
+  animation: bp-fade .25s ease-out both;
+}
+.cele-canvas { display: block; width: 100%; height: 100%; }
+.cele-face { position: absolute; left: -9999px; top: 0; width: 100px; height: 100px; }
+.cele-card {
+  position: absolute; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); width: min(380px, calc(100% - 28px));
+  max-height: 54%; overflow-y: auto; transform: translate(-50%, 120%); opacity: 0; animation: none;
+  transition: transform .55s cubic-bezier(.2, 1.25, .4, 1), opacity .25s;
+}
+.cele-card.is-in { transform: translate(-50%, 0); opacity: 1; }
+.cele-card .bp-kicker { margin-top: 0; }
+.cele-hint { margin: 10px 0 0; font-size: 12.5px; color: var(--hint); }
+@media (min-aspect-ratio: 6/5) {
+  .cele-card { left: auto; right: max(16px, env(safe-area-inset-right)); bottom: 50%; width: min(360px, 46%);
+    max-height: calc(100% - 32px); transform: translate(130%, 50%); }
+  .cele-card.is-in { transform: translate(0, 50%); }
+}
+@media (prefers-reduced-motion: reduce) { .cele-card { transition: none; } }
+.bd-replay { margin-top: 8px !important; font-weight: 600; color: var(--link); }

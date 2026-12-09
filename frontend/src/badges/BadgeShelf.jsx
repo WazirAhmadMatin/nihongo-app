@@ -2,7 +2,7 @@
 // closest to, one collection at a time (tabs), and the Maneki Legend at the end.
 // Tap any badge for details.
 import { Suspense, useEffect, useRef, useState } from 'react'
-import { Medal3D, preload3D, coinSize } from './BadgePopup'
+import { Medal3D, preload3D, coinSize, showBadges } from './BadgePopup'
 import { useT } from '../i18n'
 import BadgeArt, { Glyph } from './BadgeArt'
 import { FAMILIES, FAMILY_NAMES, RANKS, badgeText } from './badges'
@@ -58,7 +58,12 @@ function Detail({ id, data, onClose }) {
           </div>
         )}
         {own ? (
-          <p className="bp-earned">{t('earnedOn', when)}{own.level > 1 ? ` · ${t('levelN', own.level)}` : ''}</p>
+          <>
+            <p className="bp-earned">{t('earnedOn', when)}{own.level > 1 ? ` · ${t('levelN', own.level)}` : ''}</p>
+            <button className="btn-plain bd-replay" onClick={() => { onClose(); showBadges([{ id, level: own.level || 1 }], 250, true) }}>
+              {t('watchAgain')}
+            </button>
+          </>
         ) : (
           <>
             {!meta.secret && prog && prog.goal > 1 && (
