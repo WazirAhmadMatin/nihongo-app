@@ -6,6 +6,7 @@ import SoundToggle from '../SoundToggle'
 import RescueCard from '../badges/RescueCard'
 import { useRef, useState } from 'react'
 import { api } from '../api'
+import Guide, { guideSeen } from '../Guide'
 
 // Tap the cat: it purrs (or, after many taps, gets grumpy). Taps go to the server in batches.
 function PetCat({ scene }) {
@@ -48,6 +49,7 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
   const todo = today ? today.due + today.new : 0
   const streak = me?.streak
   const exam = daysUntil(me?.user?.exam_date)
+  const [guide, setGuide] = useState(() => !guideSeen())      // first visit: how the app works
 
   let summary = t('loadingDay')
   if (error) summary = error === 'Open this app from Telegram.' ? t('openFromTelegram') : t('loadFailed', error)
@@ -66,6 +68,7 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
           <h1 className="greeting"><span className="jp" dir="ltr">{greeting(t)}{name}</span></h1>
         </div>
         <div className="head-actions">
+          <button className="icon-btn help-btn" onClick={() => setGuide(true)} aria-label={t('guideHelp')} title={t('guideHelp')}>?</button>
           <SoundToggle />
           <button className="icon-btn" onClick={() => setLang(lang === 'fa' ? 'en' : 'fa')}
             aria-label={t('language')} title={t('language')}>{lang === 'fa' ? 'EN' : 'فا'}</button>
@@ -108,6 +111,8 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
           )}
         </div>
       )}
+
+      {guide && <Guide onClose={() => setGuide(false)} />}
 
       <h2 className="group-title">{t('practice')}</h2>
       <div className="tiles">

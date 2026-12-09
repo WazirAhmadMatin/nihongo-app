@@ -24,7 +24,7 @@ const B = {
   comeback_cat:      ['Comeback Cat', 'ふっかつ', 'In quizzes, get 20 words right that you had missed before.', 'گربهٔ بازگشته', 'در آزمونک‌ها ۲۰ واژه‌ای را که قبلاً اشتباه زده بودید درست جواب دهید.'],
   quick_kitten:      ['Quick Kitten', 'すばやい子猫', 'Get 80% or more in Flash Mode (10+ questions).', 'بچه‌گربهٔ چابک', 'در حالت برق (۱۰ سؤال یا بیشتر) ۸۰٪ یا بیشتر بگیرید.'],
   cheetah_cub:       ['Cheetah Cub', 'チーターの子', 'In Flash Mode, 90% or more, answering in under 3 s on average.', 'توله‌یوز', 'در حالت برق ۹۰٪ یا بیشتر، با میانگین کمتر از ۳ ثانیه برای هر جواب.'],
-  cheetah:           ['Cheetah', 'チーター', 'In Flash Mode, 100%, answering in under 2.5 s on average.', 'یوزپلنگ', 'در حالت برق ۱۰۰٪، با میانگین کمتر از ۲٫۵ ثانیه برای هر جواب.'],
+  cheetah:           ['Cheetah', 'チーター', 'In Flash Mode, 100%, answering in under 2 s on average.', 'یوزپلنگ', 'در حالت برق ۱۰۰٪، با میانگین کمتر از ۲ ثانیه برای هر جواب.'],
   lightning_cheetah: ['Lightning Cheetah', 'いなずまチーター', 'Do the Cheetah run 10 times.', 'یوز صاعقه', 'شرط یوزپلنگ را ۱۰ بار انجام دهید.'],
   inbox_zero:        ['Inbox Zero', 'からっぽ', "Finish all of a day's reviews and new words.", 'کاسهٔ خالی', 'همهٔ مرورها و واژه‌های تازهٔ یک روز را تمام کنید.'],
   clean_week:        ['Clean Week', 'きれいな一週間', 'Inbox Zero 7 days in a row.', 'هفتهٔ تمیز', '۷ روز پیاپی، کاسهٔ خالی.'],
@@ -243,10 +243,10 @@ export const TIER = {
   maneki_legend: 'sakura',
 }
 // points that differ from the tier (backend POINTS)
-export const POINTS = { maneki_legend: 1000, zero_hero: 0, sleepy_brain: 0, night_marathon: 0, butterfingers: 0, same_mistake: 0,
-  ninja_cat: 150, samurai_cat: 150, scholar_cat: 150, phoenix_master: 150, shadow_cat: 150, sensei_cat: 150, festival_cat: 150,
-  trickster_cat: 150, night_king: 150, lucky_charm: 150 }
-export const TIER_POINTS = { bronze: 10, silver: 25, gold: 50, sakura: 100 }
+export const POINTS = { maneki_legend: 4000, zero_hero: 0, sleepy_brain: 0, night_marathon: 0, butterfingers: 0, same_mistake: 0,
+  ninja_cat: 600, samurai_cat: 600, scholar_cat: 600, phoenix_master: 600, shadow_cat: 600, sensei_cat: 600, festival_cat: 600,
+  trickster_cat: 600, night_king: 600, lucky_charm: 600 }
+export const TIER_POINTS = { bronze: 40, silver: 100, gold: 200, sakura: 400 }       // = backend rewards.TIERS
 
 // `hidden`: a secret badge not earned yet shows only its riddle
 export function badgeText(id, lang, hidden = false) {
@@ -261,8 +261,8 @@ export const BADGE_IDS = Object.keys(B)
 // Timer settings have names. The glyph is drawn by BadgeArt's Glyph.
 export const TIMER_MODES = [
   { secs: 0,  id: 'nap',    glyph: 'mode_nap',    en: ['Nap Mode', 'No timer: take your time'],           fa: ['حالت چرت', 'بدون زمان‌سنج، با خیال راحت'],  jp: 'ひるね' },
-  { secs: 30, id: 'stroll', glyph: 'mode_stroll', en: ['Stroll Mode', '30 seconds a question'],               fa: ['حالت گردش', '۳۰ ثانیه برای هر سؤال'],          jp: 'さんぽ' },
-  { secs: 20, id: 'chase',  glyph: 'mode_chase',  en: ['Chase Mode', '20 seconds a question'],                fa: ['حالت تعقیب', '۲۰ ثانیه برای هر سؤال'],         jp: 'おいかけっこ' },
+  { secs: 20, id: 'stroll', glyph: 'mode_stroll', en: ['Stroll Mode', '20 seconds a question'],               fa: ['حالت گردش', '۲۰ ثانیه برای هر سؤال'],          jp: 'さんぽ' },
+  { secs: 15, id: 'chase',  glyph: 'mode_chase',  en: ['Chase Mode', '15 seconds a question'],                fa: ['حالت تعقیب', '۱۵ ثانیه برای هر سؤال'],         jp: 'おいかけっこ' },
   { secs: 10, id: 'speed',  glyph: 'mode_speed',  en: ['Speed Mode', '10 seconds a question'],                fa: ['حالت سرعت', '۱۰ ثانیه برای هر سؤال'],          jp: 'スピード' },
   { secs: 5,  id: 'flash',  glyph: 'mode_flash',  en: ['Flash Mode', '5 seconds a question, with panic music'], fa: ['حالت برق', '۵ ثانیه برای هر سؤال، با موسیقی پرهیجان'], jp: 'いなずま' },
 ]
