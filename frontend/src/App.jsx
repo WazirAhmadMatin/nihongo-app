@@ -56,6 +56,9 @@ function initialPath() {
   return PATHS.includes(p) ? p : null
 }
 
+// "Quiz me on these" (Progress): straight into a quiz of the words missed most, any level
+const MISSED_QUIZ = { mode: 'meaning', level: null, topic: null, missed: true, count: 10, retry: false, timeLimit: 0 }
+
 export default function App() {
   const { tg, ready } = useTelegram()
   const inTelegram = !!tg?.initData
@@ -148,7 +151,7 @@ export default function App() {
         {path === 'quiz'     && <QuizTab key={missed ? 'missed' : preset ? `rescue-${preset.n}` : 'all'} defaultLevel={me?.user?.level || 'N4'}
                                   presetMissed={missed} preset={preset} />}
         {path === 'words'    && <WordsTab />}
-        {path === 'stats'    && <StatsTab onQuizMissed={() => { setMissed(true); open('quiz') }}
+        {path === 'stats'    && <StatsTab onQuizMissed={() => open('quiz', { ...MISSED_QUIZ, n: Date.now() })}
                                   onStartQuiz={p => open('quiz', { ...p, n: Date.now() })} />}
         {path === 'settings' && <SettingsTab onSaved={loadMe} />}
         </Suspense>

@@ -34,7 +34,7 @@ export function showBadges(items, delay = 300) {
 }
 
 // smaller coin on short screens (phones held sideways)
-const coinSize = () => (window.innerHeight < 380 ? 120 : window.innerHeight < 540 ? 150 : 210)
+export const coinSize = () => (window.innerHeight < 380 ? 120 : window.innerHeight < 540 ? 150 : 210)
 
 function FlatMedal({ b, tier }) {
   return (

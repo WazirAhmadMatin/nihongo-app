@@ -6,7 +6,7 @@ Vocabulary: data/jlpt_vocab.sqlite (read-only, JLPT N5–N1)   → vocab.py
 User data:  data/users.sqlite (progress, reviews, settings)   → userdb.py
 Login:      Telegram Mini App initData, verified in auth.py
 """
-import asyncio, hashlib, hmac, os, random, re
+import asyncio, hashlib, hmac, os, random
 from contextlib import asynccontextmanager
 from collections import defaultdict
 from typing import Optional
@@ -311,7 +311,8 @@ def _brief(w: dict) -> dict:
                               "example_jp", "example_en", "example_fa", "example_target")}
 
 
-def quiz_order(pool: list[str], history: dict, total: int, missed_only: bool = False) -> list[str]:
+def quiz_order(pool: list[str], history: dict, total: int, missed_only: bool = False,
+               wrong: dict | None = None) -> list[str]:
     """Order of words for one quiz, so you get through all the words as fast as possible:
     words you've never been quizzed on first, then the ones asked longest ago.
     Every 5th question is a word you got wrong last time (if there is one)."""
@@ -319,8 +320,9 @@ def quiz_order(pool: list[str], history: dict, total: int, missed_only: bool = F
     random.shuffle(new)
     old = sorted((w for w in pool if w in history), key=lambda w: history[w][0])
     missed = [w for w in old if not history[w][1]]
-    if missed_only:
-        return (missed or old)[:total]
+    if missed_only:      # the words missed most first (the list on Progress), then the rest
+        wrong = wrong or {}
+        return sorted(pool, key=lambda w: (-wrong.get(w, 0), history.get(w, (0,))[0]))[:total]
     order, used = [], set()
     while len(order) < total and (new or old or missed):
         if len(order) % 5 == 4 and missed:
@@ -385,7 +387,7 @@ def quiz_start(req: QuizStartRequest, uid: int = Depends(me)):
     history = userdb.quiz_history(uid)
     ids = [w["id"] for w in pool]
     q = {"mode": req.mode, "lang": userdb.lang_of(userdb.get_user(uid)), "pool": ids, "total": total,
-         "order": quiz_order(ids, history, total, req.missed_only),
+         "order": quiz_order(ids, history, total, req.missed_only, wrong),
          "time_limit": max(0, min(req.time_limit or 0, 300)),
          "done": 0, "correct": 0, "streak": 0, "seen": [], "history": [],
          "wrong": {k: v for k, v in wrong.items() if k in BY_ID}, "current": None}

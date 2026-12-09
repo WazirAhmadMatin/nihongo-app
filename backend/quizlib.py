@@ -218,6 +218,8 @@ def _pick_wrong(word: dict, mode: str, n: int, avoid: set, start: list | None = 
         for w in pool:
             if len(picks) >= n - 1 or got >= take:
                 break
+            if w["kanji"] == word["kanji"]:              # another sense of the same word: could be right too
+                continue
             before = len(picks)
             add(answer_of(w, mode, lang), _why(w, mode, lang), w["id"])
             got += len(picks) - before

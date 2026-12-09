@@ -20,6 +20,10 @@ def _split(v):
     return [p for p in (v or "").split(";") if p]
 
 
+# The books number different senses of one word: いえ① (house), いえ② (no). Show just いえ.
+_SENSE_NO = re.compile("[\u2460-\u2473\u24ea\u2776-\u2793\u3251-\u325f]")
+
+
 def _load() -> list[dict]:
     if not os.path.exists(DB_PATH):
         return []
@@ -30,6 +34,7 @@ def _load() -> list[dict]:
     words = []
     for r in rows:
         d = dict(r)
+        d["word"] = _SENSE_NO.sub("", d["word"] or "").strip()
         reading = d["reading"] or ""
         if reading == d["word"]:
             reading = ""

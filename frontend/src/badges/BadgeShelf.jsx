@@ -2,7 +2,7 @@
 // closest to, one collection at a time (tabs), and the Maneki Legend at the end.
 // Tap any badge for details.
 import { Suspense, useEffect, useRef, useState } from 'react'
-import { Medal3D, preload3D } from './BadgePopup'
+import { Medal3D, preload3D, coinSize } from './BadgePopup'
 import { useT } from '../i18n'
 import BadgeArt, { Glyph } from './BadgeArt'
 import { FAMILIES, FAMILY_NAMES, RANKS, badgeText } from './badges'
@@ -43,7 +43,7 @@ function Detail({ id, data, onClose }) {
       <div className={`bp-card is-detail tier-${meta.tier}`} role="dialog" aria-modal="true" aria-labelledby="bd-title" onClick={e => e.stopPropagation()}>
         {meta.secret && !own ? <SecretArt size={120} /> : (
           <Suspense fallback={<BadgeArt id={id} tier={meta.tier} size={120} locked={!own} level={own?.level || 1} />}>
-            <Medal3D id={id} tier={meta.tier} locked={!own} level={own?.level || 1} size={180} label={tx.name}
+            <Medal3D id={id} tier={meta.tier} locked={!own} level={own?.level || 1} size={Math.min(180, coinSize())} label={tx.name}
               fallback={<BadgeArt id={id} tier={meta.tier} size={120} locked={!own} level={own?.level || 1} />} />
           </Suspense>
         )}

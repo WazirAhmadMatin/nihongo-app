@@ -150,3 +150,9 @@ def test_answer_key_matches_the_server(client, user, mode, lang):
         if d["finished"]:
             break
         card = d["next_card"]
+
+
+def test_missed_quiz_asks_the_most_missed_words_first():
+    order = main.quiz_order(["a", "b", "c", "d"], {"a": (1, 0), "b": (2, 1), "c": (3, 0), "d": (4, 0)}, 3,
+                            missed_only=True, wrong={"a": 1, "b": 5, "c": 3, "d": 1})
+    assert order == ["b", "c", "a"]           # 5, 3, then the 1s by who was asked longest ago
