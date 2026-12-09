@@ -116,11 +116,7 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
           <span className="tile-icon"><Icon name="quiz" size={24} /></span>
           <div><b>{t('titles.quiz')}</b><span>{t('quizSub')}</span></div>
         </button>
-        <button className="tile t-mint" onClick={() => onOpen('words')}>
-          <span className="tile-icon"><Icon name="book" size={24} /></span>
-          <div><b>{t('titles.words')}</b><span>{t('wordsSub')}</span></div>
-        </button>
-        <button className="tile t-sky wide" onClick={() => onOpen('stats')}>
+        <button className="tile t-sky" onClick={() => onOpen('stats')}>
           <span className="tile-icon"><Icon name="chart" size={24} /></span>
           <div><b>{t('titles.stats')}</b><span>{t('statsSub')}</span></div>
         </button>

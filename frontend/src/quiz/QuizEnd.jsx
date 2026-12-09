@@ -261,7 +261,7 @@ export default function QuizEnd({ summary, rewards, onAgain, onReset, onRescueNe
               {list.length ? (
                 <div className="group ans-list">
                   {list.map(h => <AnswerRow key={h.n} h={h} open={openRow === h.n}
-                    onToggle={() => setOpenRow(r => r === h.n ? null : h.n)}
+                    onToggle={() => { if (openRow !== h.n) api.event('explain'); setOpenRow(r => r === h.n ? null : h.n) }}
                     refEl={el => (refs.current[h.n - 1] = el)} />)}
                 </div>
               ) : (

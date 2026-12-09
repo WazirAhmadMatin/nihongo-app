@@ -303,8 +303,10 @@ def hearts_refill(uid: int = Depends(me)):
 
 @app.post("/review/add")
 def review_add(req: WordIdRequest, uid: int = Depends(me)):
-    if not userdb.get_word(uid, req.word_id):
+    w = userdb.get_word(uid, req.word_id)
+    if not w:
         raise HTTPException(404, "Word not found.")
+    check_level(uid, w.get("level"))          # no words from a locked level
     return {"added": userdb.add_card(uid, req.word_id)}
 
 # ── Personal words ─────────────────────────────────────────────────────────────
@@ -446,13 +448,13 @@ def quiz_start(req: QuizStartRequest, uid: int = Depends(me)):
     free = bool(req.trial) or (bool(req.rescue) and bool(rewards.rescue_status_for(uid)))
     if not free and userdb.hearts(uid)["hearts"] <= 0:
         raise HTTPException(403, NO_HEARTS)
+    check_level(uid, req.level)               # a locked level, whatever kind of quiz
     wrong = userdb.wrong_counts(uid)
     if req.missed_only:
         words = [w for wid in wrong if (w := BY_ID.get(wid))]
         if req.level:
             words = [w for w in words if w["level"] == req.level.upper()]
     else:
-        check_level(uid, req.level)
         words = filter_words(req.level, req.topic)
     words = in_open(uid, words)               # "all levels" means the open ones
     pool = mode_pool(words, req.mode)
