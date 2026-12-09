@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { api } from '../api'
-import { LEVELS, Seg, useOpenLevels, LockCard } from '../levels'
+import { LEVELS, Seg, useOpenLevels } from '../levels'
+import LevelPath from '../badges/LevelPath'
 import { useT, LANGS } from '../i18n'
 import Icon from '../Icon'
 
@@ -87,7 +88,7 @@ export default function SettingsTab({ onSaved }) {
       </div>
 
 
-      {open.length < LEVELS.filter(Boolean).length && <LockCard compact />}
+      {open.length < LEVELS.filter(Boolean).length && <LevelPath compact />}
 
       <h2 className="group-title">{t('ranking')}</h2>
       <div className="group">

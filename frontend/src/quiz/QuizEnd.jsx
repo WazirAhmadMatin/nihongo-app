@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { Example, Seg } from '../levels'
 import { rescueTask } from '../badges/RescueCard'
+import { OutOfHearts } from './Hearts'
 import { useT, meaningOf, exampleOf } from '../i18n'
 import ResultCat from './ResultCat'
 import { Confetti, CountUp } from './Reveal'
@@ -155,7 +156,7 @@ function AnswerRow({ h, refEl, open, onToggle }) {
   )
 }
 
-export default function QuizEnd({ summary, rewards, onAgain, onReset, onRescueNext }) {
+export default function QuizEnd({ summary, rewards, onAgain, onReset, onRescueNext, outOfHearts = null, onRefilled }) {
   const s = summary
   const { t, num, lang } = useT()
   const hist = s.history || []
@@ -198,6 +199,8 @@ export default function QuizEnd({ summary, rewards, onAgain, onReset, onRescueNe
         <p className="muted rv" style={{ '--d': '.9s', fontSize: 14, marginTop: 4 }}>{verdict}{pace.length ? ` ${pace.join(lang === 'fa' ? '، ' : ', ')}.` : ''}</p>
       </div>
 
+      {outOfHearts && <OutOfHearts hearts={outOfHearts} ended onRefilled={onRefilled} />}
+
       {rewards?.rescue && (
         <div className="rescue-note rv" style={{ '--d': '.95s' }} role="status">
           <b>{t('rescueProgress', rewards.rescue.done, rewards.rescue.need)}</b>
@@ -205,12 +208,12 @@ export default function QuizEnd({ summary, rewards, onAgain, onReset, onRescueNe
         </div>
       )}
 
-      <div className="stack" style={{ marginTop: 16 }}>
+      {!outOfHearts && <div className="stack" style={{ marginTop: 16 }}>
         {rewards?.rescue && rewards.rescue.done < rewards.rescue.need
           ? <button className="btn rv" style={{ '--d': '1s' }} onClick={onRescueNext}>{t('nextChallenge')}</button>
           : <button className="btn rv" style={{ '--d': '1s' }} onClick={onAgain}>{t('sameAgain')}</button>}
         <button className="btn-plain rv" style={{ '--d': '1.08s' }} onClick={onReset}>{t('changeSettings')}</button>
-      </div>
+      </div>}
 
       <button className="analysis-toggle rv" style={{ '--d': '1.16s' }} aria-expanded={open} aria-controls="analysis" onClick={() => { if (!open) api.event('analysis'); setOpen(o => !o) }}>
         <span>{t(open ? 'hideAnalysis' : 'showAnalysis')}</span>

@@ -49,11 +49,11 @@ BADGES = {
 
     # ── wave 3 ──
     # challenge: harder quizzes
-    "grad_n5":           ("challenge", "bronze", ()),
-    "grad_n4":           ("challenge", "silver", ("grad_n5",)),
-    "grad_n3":           ("challenge", "gold",   ("grad_n4",)),
-    "grad_n2":           ("challenge", "gold",   ("grad_n3",)),
-    "grad_n1":           ("challenge", "sakura", ("grad_n2",)),
+    "grad_n5":           ("path",     "bronze", ()),
+    "grad_n4":           ("path",     "silver", ()),
+    "grad_n3":           ("path",     "gold",   ()),
+    "grad_n2":           ("path",     "gold",   ()),
+    "grad_n1":           ("path",     "sakura", ()),
     "calm_under_fire":   ("challenge", "gold",   ()),
     "four_seasons":      ("challenge", "gold",   ()),
     "kanji_hunter":      ("challenge", "silver", ()),
@@ -131,6 +131,20 @@ BADGES = {
     # the top one
     "maneki_legend":     ("legend",   "sakura", ()),
 }
+# ── Level path ──
+# Every level has four medals; three of them open the next level (userdb.levels):
+#   <lv>_words     know 30% of the level's words (latest answer right)
+#   <lv>_ace       80% or more in 3 quizzes of 10+ questions at the level
+#   <lv>_allround  70% or more at the level in 3 different quiz types (10+ questions)
+#   grad_<lv>      90% or more in a 20-question quiz at the level
+PATH_LEVELS = ("n5", "n4", "n3", "n2", "n1")
+for _lv in PATH_LEVELS:
+    BADGES[f"{_lv}_words"] = ("path", "bronze", ())
+    BADGES[f"{_lv}_ace"] = ("path", "silver", ())
+    BADGES[f"{_lv}_allround"] = ("path", "silver", ())
+PATH = {lv: [f"{lv}_words", f"{lv}_ace", f"{lv}_allround", f"grad_{lv}"] for lv in PATH_LEVELS}
+PATH_WORDS, PATH_ACE, PATH_MODES = 30, 3, 3      # % of words; quizzes at 80%; quiz types at 70%
+PATH_NEED = 3                                    # medals of a level that open the next one
 COMBOS = [b for b, (fam, _, _) in BADGES.items() if fam == "combo"]
 # points that differ from the tier: combos are worth more; joke badges give none
 POINTS = {**{b: 150 for b in COMBOS}, "maneki_legend": 1000,
@@ -149,6 +163,7 @@ TRIAL = dict(level="N1", total=100, secs=5, pct=95)   # Maneki Legend's Final Tr
 PHOENIX_LEVELS = (1, 3, 10, 25)        # rescues for each level of Phoenix Cat
 
 STREAK_GOALS = {"warm_paws": 3, "one_week": 7, "monthly_master": 30, "hundred_days": 100, "year_cat": 365}
+LEVEL_SIZE = {lv: sum(1 for w in userdb.vocab.WORDS if w["level"] == lv) for lv in userdb.vocab.LEVELS}
 QUIZ_MIN = 10                          # questions a quiz needs to count for badges and rescues
 FLASH = 5                              # seconds per question in Flash Mode
 MAX_NAPS = 2
@@ -276,11 +291,16 @@ class Facts:
         """Every word you've answered, in a quiz or a review."""
         return {r[0] for r in self.c.execute("SELECT DISTINCT word_id FROM reviews WHERE user_id=?", (self.uid,))}
 
+    @cached_property
+    def level_known(self):
+        """Words per level whose latest answer (quiz or review) was right."""
+        return userdb.known_per_level(self.c, self.uid)
+
     def n(self, key):
         return int(self.counters.get(key, 0))
 
     def refresh(self):
-        for k in ("counters", "_days", "streak", "pure_best", "known", "met_ids"):
+        for k in ("counters", "_days", "streak", "pure_best", "known", "met_ids", "level_known"):
             self.__dict__.pop(k, None)
 
 
@@ -603,9 +623,16 @@ GOAL = {b: (k, g) for k, b, g in SIMPLE}
 
 def _wave_rules(f: Facts, new: list):
     c, uid, owned = f.c, f.uid, f.owned
-    for lv in ("n5", "n4", "n3", "n2", "n1"):          # each level needs the one before
-        if f.n(f"grad_{lv}") and needs_met(owned, f"grad_{lv}"):
+    for lv in PATH_LEVELS:
+        if f.n(f"grad_{lv}"):
             _award(c, uid, owned, f"grad_{lv}", new)
+        if f.n(f"ace:{lv}") >= PATH_ACE:
+            _award(c, uid, owned, f"{lv}_ace", new)
+        if bin(f.n(f"modes70:{lv}")).count("1") >= PATH_MODES:
+            _award(c, uid, owned, f"{lv}_allround", new)
+        k, total = f.level_known.get(lv.upper(), 0), LEVEL_SIZE[lv.upper()]
+        if total and k * 100 >= total * PATH_WORDS:
+            _award(c, uid, owned, f"{lv}_words", new)
     if f.n("modes80") & 15 == 15:
         _award(c, uid, owned, "four_seasons", new)
     if f.user.get("exam_date"):
@@ -762,6 +789,25 @@ def on_open(uid: int, user: dict = None) -> dict:
         return {**events, "new_badges": new, **summary(f), "rank": rank(f.owned)["id"]}
 
 
+def rescue_status_for(uid: int):
+    with conn() as c:
+        return rescue_status(Facts(c, uid))
+
+
+def paw_of(uid: int) -> int:
+    with conn() as c:
+        return paw_balance(c, uid)
+
+
+def spend_paw(uid: int, cost: int, what: str) -> int:
+    """Take paw points (ValueError if there aren't enough); returns the new balance."""
+    with conn() as c:
+        if paw_balance(c, uid) < cost:
+            raise ValueError("not enough")
+        _paw(c, uid, f"{what}:{time.time():.6f}", -cost)
+        return paw_balance(c, uid)
+
+
 def summary(f: Facts) -> dict:
     return {"paw": paw_balance(f.c, f.uid), "naps": f.n("naps"), "rescue": rescue_status(f)}
 
@@ -867,6 +913,12 @@ def _quiz_end_waves(f: Facts, s: dict, mode: str, q: dict):
     day, h = f.today.isoformat(), _hour(f.user)
     if total >= 20 and pct >= 90 and level in ("N5", "N4", "N3", "N2", "N1"):
         _set_once(f, f"grad_{level.lower()}")
+    plv = (q.get("path_level") or "").lower()          # the level of the words (also a topic quiz)
+    if plv in PATH_LEVELS and total >= QUIZ_MIN:
+        if pct >= 80:
+            _bump(f, f"ace:{plv}")
+        if pct >= 70 and MODE_BITS.get(mode):
+            _set_once(f, f"modes70:{plv}", f.n(f"modes70:{plv}") | MODE_BITS[mode])
     if total >= QUIZ_MIN:
         if 0 < limit <= FLASH and pct == 100:
             _set_once(f, "flash100")
@@ -971,6 +1023,11 @@ def badges(uid: int) -> dict:
             "four_seasons": (bin(n("modes80") & 15).count("1"), 4),
             "word_collector": (len(f.met_ids), next((g for g in WORD_LEVELS if g > len(f.met_ids)), WORD_LEVELS[-1])),
             **{bid: (n(k), g) for bid, (k, g) in GOAL.items()},
+            **{f"{lv}_words": (f.level_known.get(lv.upper(), 0), -(-LEVEL_SIZE[lv.upper()] * PATH_WORDS // 100))
+               for lv in PATH_LEVELS},
+            **{f"{lv}_ace": (n(f"ace:{lv}"), PATH_ACE) for lv in PATH_LEVELS},
+            **{f"{lv}_allround": (bin(n(f"modes70:{lv}")).count("1"), PATH_MODES) for lv in PATH_LEVELS},
+            **{f"grad_{lv}": (n(f"grad_{lv}"), 1) for lv in PATH_LEVELS},
         })
         for bid in COMBOS:
             if bid == "festival_cat":

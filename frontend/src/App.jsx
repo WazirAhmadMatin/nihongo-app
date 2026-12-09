@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, lazy, Suspense } from 'react'
-import { useTelegram } from './hooks/useTelegram'
+import { useTelegram, confirmLeave } from './hooks/useTelegram'
 import { api } from './api'
 import { LangContext, useDocumentLang, LANGS } from './i18n'
 import { MeContext } from './levels'
@@ -86,7 +86,7 @@ export default function App() {
       setMe(d); setError(null)
       if (LANGS[d.user?.lang]) remember(d.user.lang)
       if (d.rewards?.nap_used) showBadges([{ id: 'nap_used', level: 1 }], 600)
-      if (d.levels?.just_unlocked) showBadges([{ id: 'levels_open', level: 1 }], 900)
+      if (d.levels?.just_unlocked) showBadges([{ id: 'levels_open', level: 1, lv: d.levels.just_unlocked }], 900)
     }).catch(e => setError(e.message))
   }, [])
   useEffect(() => { loadMe() }, [loadMe])
@@ -101,18 +101,21 @@ export default function App() {
     if (signedIn && document.documentElement.getAttribute('data-theme') === 'dark') api.event('dark')
   }, [signedIn])
 
-  const goHome = useCallback(() => {
+  const goHome = useCallback(() => confirmLeave(() => {
     setPath(null); setMissed(false); setPreset(null)
     loadMe()
     if (window.location.hash) history.replaceState(null, '', window.location.pathname + window.location.search)
     window.scrollTo(0, 0)
-  }, [loadMe])
+  }), [loadMe])
 
   const open = (p, quizPreset = null) => {
     if (p === null) return goHome()
-    setPreset(quizPreset)
-    setPath(p); window.scrollTo(0, 0)
-    history.replaceState(null, '', `#${p}`)
+    if (p === path && !quizPreset) return                    // already here: nothing to leave
+    confirmLeave(() => {
+      setPreset(quizPreset)
+      setPath(p); window.scrollTo(0, 0)
+      history.replaceState(null, '', `#${p}`)
+    })
   }
 
   // #review, #quiz … in the address also switch screens after start (links, the browser's back)

@@ -4,7 +4,10 @@
 // "Same as last time" on page 1 starts straight away with the previous settings.
 import { useState, useEffect, useRef } from 'react'
 import { api } from '../api'
-import { LEVELS, levelLabel, Seg, useOpenLevels, LockCard } from '../levels'
+import { useFocus } from '../hooks/useTelegram'
+import { HeartRow, useCountdown, fmtWait } from './Hearts'
+import { LEVELS, levelLabel, Seg, useOpenLevels } from '../levels'
+import LevelPath from '../badges/LevelPath'
 import { useT } from '../i18n'
 import Icon from '../Icon'
 import { Glyph } from '../badges/BadgeArt'
@@ -29,11 +32,24 @@ function Option({ selected, onClick, glyph, title, sub, aside, locked = false })
   )
 }
 
-export default function QuizSetup({ settings, onChange, onStart, loading }) {
+// Your hearts before a quiz, and when the next one comes back
+function HeartsLine({ h }) {
+  const { t } = useT()
+  const left = useCountdown(h.next_in ?? null)
+  return (
+    <div className="hearts-line">
+      <HeartRow hearts={h.hearts} max={h.max} small />
+      <span>{h.hearts >= h.max ? t('heartsFull') : t('nextHeartIn', fmtWait(left, t))}</span>
+    </div>
+  )
+}
+
+export default function QuizSetup({ settings, onChange, onStart, loading, hearts }) {
   const { mode, level, topic, missed, count, retry, timeLimit } = settings
   const set = (k, v) => onChange({ ...settings, [k]: v })
   const [step,   setStep]   = useState(0)
   const open = useOpenLevels()
+  useFocus(step > 0)               // the steps' Next button sits where the tab bar is: no tabs to hit by mistake
   const [dir,    setDir]    = useState('fwd')
   const [topics, setTopics] = useState([])
   const [prog,   setProg]   = useState(null)
@@ -114,7 +130,7 @@ export default function QuizSetup({ settings, onChange, onStart, loading }) {
             onClick={() => pick({ ...settings, level: l, topic: null })} />
         )
       })}
-      {open.length < LEVELS.filter(Boolean).length && <LockCard compact />}
+      {open.length < LEVELS.filter(Boolean).length && <LevelPath />}
     </div>
   )
   else if (step === 2) body = (
@@ -180,6 +196,7 @@ export default function QuizSetup({ settings, onChange, onStart, loading }) {
         </div>
         <span className="muted">{t('stepOf', step + 1, STEPS.length)}</span>
       </div>
+      {hearts && <HeartsLine h={hearts} />}
 
       <div key={step} className={`step step-${dir}`}>
         <h2 className="step-title">{t(STEPS[step])}</h2>

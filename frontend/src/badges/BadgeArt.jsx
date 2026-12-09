@@ -10,7 +10,14 @@ import { SCENES4 } from './scenes4'
 const PHOTOS = Object.fromEntries(Object.entries(
   import.meta.glob('./art/*.webp', { eager: true, query: '?url', import: 'default' }),
 ).map(([path, url]) => [path.slice(6, -5), url]))
-PHOTOS.levels_open = PHOTOS.grad_n3          // the "levels opened" moment wears the N3 cap
+PHOTOS.levels_open = PHOTOS.grad_n3          // the "level opened" moment wears the graduate cap
+// level medals share three pictures; the level is written on the medal (LEVEL_MEDAL)
+for (const lv of ['n5', 'n4', 'n3', 'n2', 'n1']) {
+  PHOTOS[`${lv}_words`] = PHOTOS.word_collector
+  PHOTOS[`${lv}_ace`] = PHOTOS.perfect_pounce
+  PHOTOS[`${lv}_allround`] = PHOTOS.four_seasons
+}
+const LEVEL_MEDAL = /^(n[1-5])_(words|ace|allround)$/
 export const badgePhoto = id => PHOTOS[id] || null
 
 const INK = '#3b2a1e', FUR = '#f2b36b', PINK = '#f29aa4', WHITE = '#fffefb'
@@ -320,6 +327,17 @@ function Gems({ tier }) {
   return null
 }
 
+// "N5" on a level medal, over the bottom of the face
+function LevelChip({ id, y }) {
+  const lv = id.slice(0, 2).toUpperCase()
+  return (
+    <g>
+      <rect x={CX - 13} y={y - 8} width="26" height="15" rx="7.5" fill={`var(--${lv}, #3b2a1e)`} stroke={INK} strokeWidth="1.6" />
+      <text x={CX} y={y + 3.4} textAnchor="middle" fontFamily="Fredoka Variable, Fredoka, sans-serif" fontWeight="700" fontSize="10.5" fill="#fff">{lv}</text>
+    </g>
+  )
+}
+
 // The medal: ribbon tails, a frame shaped by tier, the face with its drawing,
 // a gloss, gems, and a shine that sweeps across. `locked` draws it faded with a lock.
 export default function BadgeArt({ id, tier = 'bronze', size = 64, locked = false, level = 1, className = '' }) {
@@ -374,6 +392,7 @@ export default function BadgeArt({ id, tier = 'bronze', size = 64, locked = fals
       {PHOTOS[id] && <circle cx={CX} cy={CY} r="37.6" fill="none" stroke={INK} strokeWidth="2.2" />}
       <path d="M22 38 A30 30 0 0 1 46 15" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity={PHOTOS[id] ? '.35' : '.55'} />
 
+      {LEVEL_MEDAL.test(id) && <LevelChip id={id} y={CY + 24} />}
       <Gems tier={tier} />
       {tier === 'sakura' && !locked && <g fill="#fff" opacity=".9"><circle className="m-gem g2" cx="8" cy="20" r="2" /><circle className="m-gem g3" cx="94" cy="66" r="2" /></g>}
 
@@ -410,6 +429,7 @@ export function BadgeFace({ id, tier = 'bronze', locked = false, level = 1 }) {
       {PHOTOS[id]
         ? <image href={PHOTOS[id]} x="12" y="11" width="76" height="76" preserveAspectRatio="xMidYMid slice" />
         : <g transform="translate(0 -1)">{G ? <G /> : null}</g>}
+      {LEVEL_MEDAL.test(id) && <LevelChip id={id} y={73} />}
       {level > 1 && !locked && (
         <g>
           <circle cx="74" cy="74" r="9" fill={INK} />

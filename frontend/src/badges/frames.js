@@ -61,6 +61,7 @@ export const FAMILY_RIBBON = {
   fun: ['#38c7ff', '#1f8fc0'],
   secret: ['#3b3f5c', '#22253a'],
   legend: ['#f5c84c', '#c9971a'],
+  path: ['#ff8f6b', '#d9603a'],
 }
 
 export const BADGE_FAMILY = {
@@ -70,11 +71,11 @@ export const BADGE_FAMILY = {
   inbox_zero: 'review', clean_week: 'review', long_memory: 'review', elephant_cat: 'review', old_friend: 'review',
   phoenix_cat: 'rescue', dragon_cat: 'rescue', never_give_up: 'rescue', iron_paws: 'rescue',
   nap_day: 'streak', rescued: 'rescue', nap_used: 'streak', levels_open: 'challenge',
-  grad_n5: 'challenge',
-  grad_n4: 'challenge',
-  grad_n3: 'challenge',
-  grad_n2: 'challenge',
-  grad_n1: 'challenge',
+  grad_n5: 'path', n5_words: 'path', n5_ace: 'path', n5_allround: 'path',
+  grad_n4: 'path', n4_words: 'path', n4_ace: 'path', n4_allround: 'path',
+  grad_n3: 'path', n3_words: 'path', n3_ace: 'path', n3_allround: 'path',
+  grad_n2: 'path', n2_words: 'path', n2_ace: 'path', n2_allround: 'path',
+  grad_n1: 'path', n1_words: 'path', n1_ace: 'path', n1_allround: 'path',
   calm_under_fire: 'challenge',
   four_seasons: 'challenge',
   kanji_hunter: 'challenge',

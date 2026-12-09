@@ -1,11 +1,10 @@
-"""Level locks: N5 and N4 open; N3–N1 open once 60% of N5 and 70% of N4 words are known."""
+"""Level ladder: N5 open; three of a level's four medals open the next level."""
 import time
 
-import userdb, vocab
+import rewards, userdb, vocab
 
 
 def know(uid, level, n, right=True):
-    """Record a latest answer for the first n words of a level."""
     ids = [w["id"] for w in vocab.WORDS if w["level"] == level][:n]
     with userdb.conn() as c:
         for i, wid in enumerate(ids):
@@ -13,52 +12,65 @@ def know(uid, level, n, right=True):
                       (uid, wid, time.time() + i * 1e-3, "2026-12-09", "quiz:meaning", 0, 1 if right else 0))
 
 
-def test_new_user_has_n5_and_n4_only(client, locked_user):
+def quiz(client, h, uid, level, mode, total=10, right=None):
+    """Play a quiz at a level, `right` answers right (all if None)."""
+    client.post("/quiz/start", json={"level": level, "mode": mode, "total": total}, headers=h)
+    right = total if right is None else right
+    for i in range(total):
+        s = userdb.load_quiz(uid)
+        ans = next(c["text"] for c in s["current"]["choices"] if c["correct"]) if i < right else "nope"
+        d = client.post("/quiz/answer", json={"answer": ans}, headers=h).json()
+    return d
+
+
+def test_new_user_starts_at_n5_only(client, locked_user):
     uid, h = locked_user
-    lv = client.get("/me", headers=h).json()["levels"]
-    assert lv["unlocked"] == ["N5", "N4"]
-    assert lv["goals"]["N5"]["goal"] == 60 and lv["goals"]["N4"]["goal"] == 70
-    assert lv["goals"]["N5"]["need"] == -(-lv["goals"]["N5"]["total"] * 60 // 100)
-    for path, kw in (("/quiz/start", {"json": {"level": "N3", "mode": "meaning", "total": 3}}),):
-        r = client.post(path, headers=h, **kw)
-        assert r.status_code == 403 and "locked" in r.json()["detail"]
-    assert client.get("/words?level=N2", headers=h).status_code == 403
-    assert client.put("/me/settings", json={"level": "N1"}, headers=h).status_code == 403
-    assert client.put("/me/settings", json={"level": "N5"}, headers=h).status_code == 200
-    # "all levels" means the open ones
+    me = client.get("/me", headers=h).json()
+    assert me["user"]["level"] == "N5"
+    lv = me["levels"]
+    assert lv["unlocked"] == ["N5"] and lv["next"] == "N4" and lv["current"] == "N5" and lv["need"] == 3
+    r = client.post("/quiz/start", json={"level": "N4", "mode": "meaning", "total": 3}, headers=h)
+    assert r.status_code == 403 and "locked" in r.json()["detail"]
+    assert client.get("/words?level=N4", headers=h).status_code == 403
+    assert client.put("/me/settings", json={"level": "N4"}, headers=h).status_code == 403
     words = client.get("/words?search=a&limit=500", headers=h).json()["words"]
-    assert words and {w["level"] for w in words} <= {"N5", "N4"}
-    client.post("/quiz/start", json={"mode": "meaning", "total": 20}, headers=h)
-    assert userdb.load_quiz(uid) and all(vocab.BY_ID[w]["level"] in ("N5", "N4") for w in userdb.load_quiz(uid)["pool"])
+    assert words and {w["level"] for w in words} == {"N5"}
 
 
-def test_passing_n5_and_n4_opens_the_rest_for_good(client, locked_user):
+def test_three_n5_medals_open_n4_then_n4_medals_open_n3(client, locked_user):
     uid, h = locked_user
     client.get("/me", headers=h)
-    g = userdb.levels(uid)["goals"]
-    know(uid, "N5", g["N5"]["need"])
-    know(uid, "N4", g["N4"]["need"] - 1)
+    for mode in ("meaning", "reverse", "cloze"):          # 3 quizzes at 80%+, in 3 quiz types: Ace + All-Rounder
+        d = quiz(client, h, uid, "N5", mode)
+    got = {b["id"] for b in d["new_badges"]}
+    assert {"n5_ace", "n5_allround"} <= got
+    assert userdb.levels(uid)["unlocked"] == ["N5"]          # two medals: not yet
+    d = quiz(client, h, uid, "N5", "meaning", total=20)       # 90%+ in 20 questions: N5 Graduate
+    assert "grad_n5" in {b["id"] for b in d["new_badges"]}
     lv = client.get("/me", headers=h).json()["levels"]
-    assert lv["unlocked"] == ["N5", "N4"] and lv["goals"]["N4"]["known"] == g["N4"]["need"] - 1
-    know(uid, "N4", g["N4"]["need"])                      # one more N4 word right
-    lv = client.get("/me", headers=h).json()["levels"]
-    assert lv["unlocked"] == vocab.LEVELS and lv["just_unlocked"]
-    assert client.get("/me", headers=h).json()["levels"]["just_unlocked"] is False
-    know(uid, "N5", g["N5"]["total"], right=False)          # forgetting words later doesn't lock them again
-    assert userdb.levels(uid)["unlocked"] == vocab.LEVELS
-    assert client.post("/quiz/start", json={"level": "N1", "mode": "meaning", "total": 3}, headers=h).status_code == 200
+    assert lv["unlocked"] == ["N5", "N4"] and lv["just_unlocked"] == "N4" and lv["next"] == "N3"
+    assert client.get("/me", headers=h).json()["levels"]["just_unlocked"] is None
+    # N4 Word Hunter: know 30% of the N4 words
+    know(uid, "N4", -(-rewards.LEVEL_SIZE["N4"] * 30 // 100))
+    for mode in ("meaning", "reverse", "reading"):
+        quiz(client, h, uid, "N4", mode)
+    assert userdb.levels(uid)["unlocked"] == ["N5", "N4", "N3"]
+    shelf = client.get("/badges", headers=h).json()
+    assert shelf["catalog"]["n4_words"]["family"] == "path"
+    assert shelf["progress"]["n3_ace"] == {"value": 0, "goal": 3}
 
 
-def test_a_wrong_latest_answer_does_not_count(client, locked_user):
+def test_a_low_score_or_another_level_does_not_count(client, locked_user):
     uid, h = locked_user
     client.get("/me", headers=h)
-    know(uid, "N5", 10)
-    know(uid, "N5", 4, right=False)                         # the first 4 were then missed
-    assert userdb.levels(uid)["goals"]["N5"]["known"] == 6
+    for mode in ("meaning", "reverse", "cloze"):
+        quiz(client, h, uid, "N5", mode, right=6)             # 60%: no Ace, no All-Rounder
+    owned = userdb.levels(uid)["path"]["N5"]
+    assert owned == []
 
 
 def test_levels_already_studied_stay_open(client, locked_user):
     uid, h = locked_user
     client.get("/me", headers=h)
-    know(uid, "N2", 1, right=False)                          # studied N2 before the locks existed
-    assert userdb.levels(uid)["unlocked"] == ["N5", "N4", "N2"]
+    know(uid, "N2", 1, right=False)
+    assert userdb.levels(uid)["unlocked"] == ["N5", "N2"]

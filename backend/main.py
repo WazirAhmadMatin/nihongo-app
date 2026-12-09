@@ -94,6 +94,7 @@ class QuizStartRequest(BaseModel):
     missed_only: bool = False
     time_limit: int = 0          # seconds per question, 0 = no limit
     trial: bool = False          # Maneki Legend's Final Trial
+    rescue: bool = False         # a streak rescue challenge (costs no hearts)
 
 class EventRequest(BaseModel):
     name: str
@@ -158,7 +159,8 @@ def get_topics(level: str):
                         headers=STATIC)
 
 
-LOCKED_MSG = "This level is locked. Know 60% of the N5 words and 70% of the N4 words to open it."
+LOCKED_MSG = "This level is locked. Earn 3 medals of the level before it to open it."
+NO_HEARTS = "No hearts left. Review your cards to earn one, wait for the next heart, or refill with paw points."
 
 
 def open_levels(uid: int) -> list[str]:
@@ -240,6 +242,7 @@ def get_me(uid: int = Depends(me)):
         "user": {k: user[k] for k in ("user_id", "first_name", "level", "new_per_day",
                                       "tz", "public_name", "exam_date", "lang", "romaji")},
         "levels": userdb.levels(uid, user),
+        "hearts": userdb.hearts(uid, user),
         "today": {"due": q["due"], "new": q["new"], "done": q["done_today"]},
         "streak": userdb.streak(uid, user),
         "rewards": {k: r.get(k) for k in ("paw", "naps", "rescue", "nap_used", "rank")},
@@ -279,7 +282,23 @@ def review_grade(req: GradeRequest, uid: int = Depends(me)):
         raise HTTPException(400, str(e))
     old = res.pop("_old")
     res.update(rewards.on_grade(uid, userdb.get_user(uid), req.grade, old, res["interval"], req.word_id))
+    res["heart_earned"] = userdb.review_heart(uid)          # practice earns hearts back
+    if res["heart_earned"]:
+        res["hearts"] = userdb.hearts(uid)
     return res
+
+
+@app.post("/hearts/refill")
+def hearts_refill(uid: int = Depends(me)):
+    """All hearts back for paw points."""
+    h = userdb.hearts(uid)
+    if h["hearts"] >= h["max"]:
+        return {"hearts": h, "paw": rewards.paw_of(uid)}
+    try:
+        paw = rewards.spend_paw(uid, userdb.REFILL_COST, "refill")
+    except ValueError:
+        raise HTTPException(400, f"Not enough paw points: a refill costs {userdb.REFILL_COST}.")
+    return {"hearts": userdb.change_hearts(uid, h["max"]), "paw": paw}
 
 
 @app.post("/review/add")
@@ -423,6 +442,10 @@ def quiz_start(req: QuizStartRequest, uid: int = Depends(me)):
             raise HTTPException(400, str(e))
         req = req.model_copy(update={"level": t["level"], "total": t["total"], "time_limit": t["secs"],
                                      "topic": None, "missed_only": False})
+    # the Final Trial and a streak rescue have their own rules; every other quiz needs a heart
+    free = bool(req.trial) or (bool(req.rescue) and bool(rewards.rescue_status_for(uid)))
+    if not free and userdb.hearts(uid)["hearts"] <= 0:
+        raise HTTPException(403, NO_HEARTS)
     wrong = userdb.wrong_counts(uid)
     if req.missed_only:
         words = [w for wid in wrong if (w := BY_ID.get(wid))]
@@ -450,7 +473,9 @@ def quiz_start(req: QuizStartRequest, uid: int = Depends(me)):
     order = q["order"]
     q["missed_before"] = {wid: 1 for wid in order if wid in wrong}     # for Comeback Cat
     q["level"] = req.level.upper() if req.level and not req.missed_only and req.topic is None else None
+    q["path_level"] = req.level.upper() if req.level and not req.missed_only else None   # level medals
     q["trial"] = bool(req.trial)
+    q["free"] = free
     q.update(rewards.on_quiz_start(uid))                                # right answers in a row so far
     card = next_card(uid, q)
     userdb.save_quiz(uid, q)
@@ -500,11 +525,16 @@ def quiz_answer(req: AnswerRequest, uid: int = Depends(me)):
         "picked": None if timed_out else req.answer, "correct": ok, "timed_out": timed_out,
         "ms": max(0, min(int(req.ms or 0), 600000)), "choices": detailed,
     })
-    finished = q["done"] >= q["total"]
+    heart = None
+    if not ok and not q.get("free"):
+        heart = userdb.change_hearts(uid, -1)
+    out_of_hearts = bool(heart) and heart["hearts"] <= 0 and q["done"] < q["total"]
+    finished = q["done"] >= q["total"] or out_of_hearts       # no hearts left: the quiz ends here
     result = {
         "correct": ok, "answer": answer, "word": public(w), "choices": detailed, "timed_out": timed_out,
         "streak": q["streak"], "quiz_done": q["done"], "quiz_total": q["total"],
         "quiz_correct": q["correct"], "finished": finished,
+        "hearts": heart or userdb.hearts(uid), "out_of_hearts": out_of_hearts,
     }
     if finished:
         result["summary"] = _summary(q, uid)

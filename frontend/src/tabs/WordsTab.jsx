@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { api } from '../api'
-import { LEVELS, levelLabel, Example, LevelTag, Seg, useOpenLevels, useRomaji, LockCard } from '../levels'
+import { LEVELS, levelLabel, Example, LevelTag, Seg, useOpenLevels, useRomaji } from '../levels'
+import LevelPath from '../badges/LevelPath'
 import { useT, meaningOf, exampleOf } from '../i18n'
 import Icon from '../Icon'
 import { CatFace } from '../quiz/Cat'
@@ -110,7 +111,7 @@ export default function WordsTab({ defaultLevel = 'N4' }) {
           label={l => l === 'MY' || open.includes(l) ? levelLabel(l, t) : `🔒 ${l}`} />
       </div>
 
-      {locked && !searching && <LockCard />}
+      {locked && !searching && <LevelPath level={level} />}
 
       {topics.length > 0 && !searching && (
         <div className="group" style={{ marginTop: 12 }}>
