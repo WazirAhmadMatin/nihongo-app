@@ -26,7 +26,6 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
   const [rewards,  setRewards]  = useState(null)        // paw points and streak rescue, after the last answer
   const [loading,  setLoading]  = useState(false)
   const [auto,     setAuto]     = useState(!!preset)      // starting a rescue quiz by itself
-  const [missed,   setMissed]   = useState(null)          // the answer you just missed, shown on the next card
   // Questions by number: the server sends each one a question ahead, so the next is shown the moment
   // you answer. Answers go out one after another (in order) in the background.
   const cards   = useRef({})
@@ -60,7 +59,7 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
       cards.current = { [q.card_number]: q }
       if (q.upcoming) cards.current[q.upcoming.card_number] = q.upcoming
       chain.current = Promise.resolve(); pending.current = null; failed.current = false
-      setQuestion(q); setSummary(null); setMissed(null)
+      setQuestion(q); setSummary(null)
       prefetchCats()             // the results cat loads while the user answers
       setProgress({ done: 0, total: q.quiz_total, correct: 0 })
       setPhase('question')
@@ -91,8 +90,7 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
     setPhase('setup')
   }
 
-  async function next(last) {
-    setMissed(last && !last.correct ? last : null)
+  async function next() {
     const n = question.card_number
     const ready = n < progress.total && cards.current[n + 1]
     if (ready) { setQuestion(ready); window.scrollTo(0, 0); return }
@@ -129,7 +127,6 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
         <span>{t('of', question.card_number, progress.total)}</span>
       </div>
 
-      {missed && <MissedLine m={missed} />}
       <QuizQuestion key={question.card_number} question={question} onAnswer={answer} onNext={next} retry={settings.retry} />
 
       <div style={{ marginTop: 28, textAlign: 'center' }}>
@@ -139,16 +136,3 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
   )
 }
 
-// The question before this one, if you missed it: its answer, small, above the new question.
-function MissedLine({ m }) {
-  const { t, fa } = useT()
-  const w = m.word || {}
-  const sub = [w.reading, fa ? '' : w.romaji].filter(Boolean).join(', ')
-  return (
-    <p className="missed-line" role="status">
-      <b>{m.timed_out ? t('timesUp') : t('lastOne')}</b>{' '}
-      <bdi className="jp">{w.kanji}</bdi>{sub && <> <span className="muted">({sub})</span></>}
-      {' = '}<bdi>{fa ? (w.persian || w.english) : w.english}</bdi>
-    </p>
-  )
-}
