@@ -237,11 +237,12 @@ def client_error(err: ClientError):
 def get_me(uid: int = Depends(me)):
     user = userdb.get_user(uid)
     r = rewards.on_open(uid, user)          # first: a Nap Day may keep yesterday in the streak
+    levels = userdb.levels(uid, user)       # before the queue: a level that isn't open is put back
     q = userdb.queue(uid, limit=0)
     return {
         "user": {k: user[k] for k in ("user_id", "first_name", "level", "new_per_day",
                                       "tz", "public_name", "exam_date", "lang", "romaji")},
-        "levels": userdb.levels(uid, user),
+        "levels": levels,
         "hearts": userdb.hearts(uid, user),
         "today": {"due": q["due"], "new": q["new"], "done": q["done_today"]},
         "streak": userdb.streak(uid, user),

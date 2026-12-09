@@ -69,11 +69,20 @@ def test_a_low_score_or_another_level_does_not_count(client, locked_user):
     assert owned == []
 
 
-def test_levels_already_studied_stay_open(client, locked_user):
+def test_always_a_ladder_never_gaps(client, locked_user):
     uid, h = locked_user
     client.get("/me", headers=h)
-    know(uid, "N2", 1, right=False)
-    assert userdb.levels(uid)["unlocked"] == ["N5", "N2"]
+    know(uid, "N3", 5)                                       # answers at N3 and N1 (old tests, a bot poll…)
+    know(uid, "N1", 5)
+    with userdb.conn() as c:                                 # and a level saved before the ladder, with a gap
+        c.execute("UPDATE users SET level='N3', unlocked='N4,N2' WHERE user_id=?", (uid,))
+    me = client.get("/me", headers=h).json()
+    assert me["levels"]["unlocked"] == ["N5", "N4"]          # N4 kept; N2 can't open over a locked N3
+    assert me["user"]["level"] == "N4"                       # the saved level moved down to the top open one
+    assert me["levels"]["next"] == "N3" and me["levels"]["current"] == "N4"
+    assert client.post("/quiz/start", json={"level": "N1", "mode": "meaning", "total": 5}, headers=h).status_code == 403
+    client.post("/quiz/start", json={"mode": "meaning", "total": 50}, headers=h)    # mixed: only N5 and N4
+    assert {vocab.BY_ID[w]["level"] for w in userdb.load_quiz(uid)["pool"]} == {"N5", "N4"}
 
 
 # ── Every way into a locked level is closed ───────────────────────────────────

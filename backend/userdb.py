@@ -781,8 +781,8 @@ def delete_quiz(user_id: int):
 
 # ── Level ladder ──────────────────────────────────────────────────────────────
 # N5 is open from the start. Each level has four medals (rewards.PATH); earning three of
-# them opens the next level: N5 → N4 → N3 → N2 → N1. Open levels stay open, and so do
-# levels a user had already studied (or chosen) before the ladder came.
+# them opens the next level: N5 → N4 → N3 → N2 → N1. Always a ladder: a level is open only
+# when every level below it is. Once opened, a level stays open.
 LADDER = vocab.LEVELS                       # N5, N4, N3, N2, N1
 PATH_NEED = 3
 
@@ -801,34 +801,35 @@ def known_per_level(c, user_id: int) -> dict:
 
 
 def levels(user_id: int, user: Optional[dict] = None) -> dict:
-    """{"unlocked": [...], "next": "N4" or None, "path": {"N5": [medal ids owned]…}, "need": 3,
-    "just_unlocked": "N4" or None}"""
+    """{"unlocked": [...], "next": "N4" or None, "current": "N5", "path": {"N5": [medal ids owned]…},
+    "need": 3, "just_unlocked": "N4" or None}"""
     user = user or get_user(user_id) or {}
     with conn() as c:
         owned = {r[0] for r in c.execute("SELECT badge_id FROM badges WHERE user_id=?", (user_id,))}
-        studied = {vocab.BY_ID[r[0]]["level"] for r in c.execute(
-            "SELECT DISTINCT word_id FROM reviews WHERE user_id=?", (user_id,)) if r[0] in vocab.BY_ID}
     kept = {x for x in (user.get("unlocked") or "").split(",") if x}
     path = {lv: [m for m in (f"{lv.lower()}_words", f"{lv.lower()}_ace", f"{lv.lower()}_allround",
                              f"grad_{lv.lower()}") if m in owned] for lv in LADDER}
-    earned = {LADDER[0]}
-    for i, lv in enumerate(LADDER[1:], 1):               # each level opens with 3 medals of the one before
-        if len(path[LADDER[i - 1]]) >= PATH_NEED:
-            earned.add(lv)
-    just = None
-    fresh = earned - kept - {LADDER[0]}
-    if fresh:                                            # remember it: opened levels stay open
-        just = max(fresh, key=LADDER.index)
+    unlocked = [LADDER[0]]
+    for lv in LADDER[1:]:                     # climb: 3 medals of the level below, or opened before
+        if len(path[unlocked[-1]]) >= PATH_NEED or lv in kept:
+            unlocked.append(lv)
+        else:
+            break
+    fresh = [lv for lv in unlocked[1:] if lv not in kept]
+    just = fresh[-1] if fresh else None
+    changes = {}
+    if fresh:                                 # remember it: opened levels stay open
+        changes["unlocked"] = ",".join(unlocked)
+    if user.get("level") and user["level"] not in unlocked:     # a level that isn't open: back to the top open one
+        changes["level"] = unlocked[-1]
+    if changes:
         with _lock, conn() as c:
-            c.execute("UPDATE users SET unlocked=? WHERE user_id=?", (",".join(sorted(earned | kept, key=LADDER.index)), user_id))
-        kept |= earned
-    open_ = {LADDER[0]} | earned | kept | studied | ({user["level"]} if user.get("level") else set())
-    # a level is open only if every level below it is too (no gaps), except ones already studied
-    unlocked = [lv for lv in LADDER if lv in open_]
-    nxt = next((lv for lv in LADDER if lv not in open_), None)
-    cur = LADDER[LADDER.index(nxt) - 1] if nxt else None   # the level whose medals open `nxt`
-    return {"unlocked": unlocked, "next": nxt, "current": cur, "path": path, "need": PATH_NEED,
-            "just_unlocked": just}
+            c.execute(f"UPDATE users SET {', '.join(f'{k}=?' for k in changes)} WHERE user_id=?",
+                      (*changes.values(), user_id))
+        user.update(changes)
+    nxt = LADDER[len(unlocked)] if len(unlocked) < len(LADDER) else None
+    return {"unlocked": unlocked, "next": nxt, "current": unlocked[-1] if nxt else None,
+            "path": path, "need": PATH_NEED, "just_unlocked": just}
 
 
 # ── Hearts ────────────────────────────────────────────────────────────────────
