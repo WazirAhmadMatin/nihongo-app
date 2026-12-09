@@ -705,6 +705,7 @@ mark { background: color-mix(in srgb, var(--sun) 45%, transparent); color: inher
 /* ── Badges, paw points, streak rescue ───────────────────────── */
 .badge-art { display: block; flex: none; }
 .badge-art.is-locked { filter: grayscale(1); opacity: .5; }
+.glyph-photo { border-radius: 50%; object-fit: cover; flex: none; }
 [data-theme="dark"] .badge-art.is-locked { opacity: .42; }
 .options.compact .option { min-height: 0; padding-block: 8px; }
 .options.compact .option-glyph { background: none; width: 42px; height: 42px; }

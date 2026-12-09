@@ -5,6 +5,13 @@ import { SCENES } from './scenes'
 import { SCENES3 } from './scenes3'
 import { SCENES4 } from './scenes4'
 
+// The pictures drawn for each badge (tools/cut_badges.py cuts them from the Nano Banana sheets);
+// the hand-drawn SVG scenes below stay as the fallback for a badge without one.
+const PHOTOS = Object.fromEntries(Object.entries(
+  import.meta.glob('./art/*.webp', { eager: true, query: '?url', import: 'default' }),
+).map(([path, url]) => [path.slice(6, -5), url]))
+export const badgePhoto = id => PHOTOS[id] || null
+
 const INK = '#3b2a1e', FUR = '#f2b36b', PINK = '#f29aa4', WHITE = '#fffefb'
 const FLAME = '#ff8a3d', FLAME2 = '#ffd166', SKY = '#6fb7f2', MINT = '#3cc08f', GOLD = '#f5c84c', SAKURA = '#ff8fb5'
 
@@ -272,6 +279,7 @@ Object.assign(GLYPHS, SCENES, SCENES3, SCENES4)
 // Just the drawing, without the medallion (quiz setup, small places).
 export function Glyph({ id, size = 40 }) {
   const G = GLYPHS[id]
+  if (PHOTOS[id]) return <img className="glyph glyph-photo" src={PHOTOS[id]} width={size} height={size} alt="" loading="lazy" decoding="async" />
   return <svg className="glyph" viewBox="0 0 100 100" width={size} height={size} aria-hidden="true">{G ? <G /> : null}</svg>
 }
 
@@ -330,6 +338,7 @@ export default function BadgeArt({ id, tier = 'bronze', size = 64, locked = fals
           {metal.map((c, i) => <stop key={i} offset={i / (metal.length - 1)} stopColor={c} />)}
         </linearGradient>
         <clipPath id={`bc-${k}`}><path d={outline(tier)} /></clipPath>
+        <clipPath id={`bp-${k}`}><circle cx={CX} cy={CY} r="37" /></clipPath>
       </defs>
 
       {/* ribbon tails */}
@@ -358,8 +367,11 @@ export default function BadgeArt({ id, tier = 'bronze', size = 64, locked = fals
 
       {/* face and drawing */}
       <circle cx={CX} cy={CY} r="38" fill={`url(#bf-${k})`} stroke={INK} strokeWidth="2.2" />
-      <g className="badge-glyph" transform="translate(0 -1)">{G ? <G /> : null}</g>
-      <path d="M22 38 A30 30 0 0 1 46 15" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity=".55" />
+      {PHOTOS[id]
+        ? <image href={PHOTOS[id]} x={CX - 37} y={CY - 37} width="74" height="74" clipPath={`url(#bp-${k})`} preserveAspectRatio="xMidYMid slice" />
+        : <g className="badge-glyph" transform="translate(0 -1)">{G ? <G /> : null}</g>}
+      {PHOTOS[id] && <circle cx={CX} cy={CY} r="37.6" fill="none" stroke={INK} strokeWidth="2.2" />}
+      <path d="M22 38 A30 30 0 0 1 46 15" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity={PHOTOS[id] ? '.35' : '.55'} />
 
       <Gems tier={tier} />
       {tier === 'sakura' && !locked && <g fill="#fff" opacity=".9"><circle className="m-gem g2" cx="8" cy="20" r="2" /><circle className="m-gem g3" cx="94" cy="66" r="2" /></g>}
@@ -394,7 +406,9 @@ export function BadgeFace({ id, tier = 'bronze', locked = false, level = 1 }) {
         </radialGradient>
       </defs>
       <circle cx="50" cy="49" r="38" fill={`url(#${gid})`} />
-      <g transform="translate(0 -1)">{G ? <G /> : null}</g>
+      {PHOTOS[id]
+        ? <image href={PHOTOS[id]} x="12" y="11" width="76" height="76" preserveAspectRatio="xMidYMid slice" />
+        : <g transform="translate(0 -1)">{G ? <G /> : null}</g>}
       {level > 1 && !locked && (
         <g>
           <circle cx="74" cy="74" r="9" fill={INK} />

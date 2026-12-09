@@ -73,10 +73,21 @@ const heartTex = () => canvasTex(128, g => {
   g.fill(); g.stroke()
 })
 // the badge drawing (an SVG string) on a round coin face
-function faceTex(svg, light) {
+function faceTex(svg, light, photo) {
   const tex = canvasTex(512, (g, s) => {
     g.fillStyle = light; g.beginPath(); g.arc(s / 2, s / 2, s / 2, 0, Math.PI * 2); g.fill()
   })
+  if (photo) svg = null          // the badge's own picture (an SVG can't carry it into an image)
+  if (photo) {
+    const img = new Image()
+    img.onload = () => {
+      const g = tex.image.getContext('2d'), s = tex.image.width
+      g.save(); g.beginPath(); g.arc(s / 2, s / 2, s / 2 - 2, 0, Math.PI * 2); g.clip()
+      g.drawImage(img, 0, 0, s, s); g.restore()
+      tex.needsUpdate = true
+    }
+    img.src = photo
+  }
   if (svg) {
     const img = new Image()
     img.onload = () => {
@@ -99,7 +110,7 @@ const backTex = (rim, light) => canvasTex(256, (g, s) => {
 })
 
 // a coin: the face is the badge, a metal rim, two ribbon tails underneath
-function makeCoin({ svg, tier = 'gold', ribbon }) {
+function makeCoin({ svg, photo, tier = 'gold', ribbon }) {
   const [rim, light] = METAL[tier] || METAL.gold
   const R = 0.32
   const g = new THREE.Group()
@@ -107,7 +118,7 @@ function makeCoin({ svg, tier = 'gold', ribbon }) {
   g.add(spin)
   const metal = toon(rim)
   const disc = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 0.09, 48, 1),
-    [metal, new THREE.MeshBasicMaterial({ map: faceTex(svg, light) }), new THREE.MeshBasicMaterial({ map: backTex(rim, light) })])
+    [metal, new THREE.MeshBasicMaterial({ map: faceTex(svg, light, photo) }), new THREE.MeshBasicMaterial({ map: backTex(rim, light) })])
   disc.rotation.x = Math.PI / 2
   // caps: turn the face texture upright
   disc.material[1].map.center.set(0.5, 0.5); disc.material[1].map.rotation = Math.PI / 2
@@ -232,9 +243,9 @@ export function createCelebration(container, { reduced = false, layout = () => '
 
   function show(badge) {
     if (!cat) { pending.push(badge); return }
-    const { svg, tier = 'gold', ribbon, ending: end = 'loaf' } = badge
+    const { svg, photo, tier = 'gold', ribbon, ending: end = 'loaf' } = badge
     if (coin) { oldCoin = coin }
-    coin = makeCoin({ svg, tier, ribbon })
+    coin = makeCoin({ svg, photo, tier, ribbon })
     coin.position.set(0, 6, FLOOR_COIN.z)
     coin.userData.tier = tier
     scene.add(coin)
