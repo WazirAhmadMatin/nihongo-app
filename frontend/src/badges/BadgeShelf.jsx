@@ -7,6 +7,7 @@ import { useT } from '../i18n'
 import BadgeArt, { Glyph } from './BadgeArt'
 import { FAMILIES, FAMILY_NAMES, RANKS, badgeText } from './badges'
 import { Art } from '../art'
+import { useOpenLevels, LevelTag } from '../levels'
 import { FAMILY_RIBBON, BADGE_FAMILY } from './frames'
 
 // "word_collector:3" means that badge at level 3 or higher
@@ -224,6 +225,35 @@ function LegendCard({ data, onOpen, onStart }) {
   )
 }
 
+// Level path: the four medals of each level together, N5 first; levels not open yet folded away
+function PathGroups({ data, onOpen }) {
+  const { t, num } = useT()
+  const open = useOpenLevels()
+  return (
+    <div className="path-groups">
+      {['N5', 'N4', 'N3', 'N2', 'N1'].map(lv => {
+        const ids = [`${lv.toLowerCase()}_words`, `${lv.toLowerCase()}_ace`, `${lv.toLowerCase()}_allround`, `grad_${lv.toLowerCase()}`]
+          .filter(id => data.catalog[id])
+        const got = ids.filter(id => data.owned[id]).length
+        const isOpen = open.includes(lv)
+        return (
+          <section key={lv} className={`path-group ${isOpen ? '' : 'is-locked'}`}>
+            <header>
+              <LevelTag level={lv} />
+              <span>{isOpen ? t('badgesCount', num(got), num(ids.length)) : t('lockedLevel')}</span>
+            </header>
+            {isOpen && (
+              <div className="room-grid is-four">
+                {ids.map(id => <Tile key={id} id={id} data={data} onOpen={onOpen} size={56} />)}
+              </div>
+            )}
+          </section>
+        )
+      })}
+    </div>
+  )
+}
+
 const TAB_KEY = 'badgeTab'
 export default function BadgeShelf({ data, onStartQuiz }) {
   const { t, lang, num } = useT()
@@ -284,10 +314,11 @@ export default function BadgeShelf({ data, onStartQuiz }) {
         </div>
         {tab !== 'secret' && <span className="room-bar is-fam" aria-hidden="true"><span style={{ width: pct(got, list.length) }} /></span>}
         {tab === 'secret' && <p className="panel-note">{t('secretHelp')}</p>}
-        <div className="room-grid">
-          {sorted.map(id => <Tile key={id} id={id} data={data} onOpen={setOpen} />)}
-
-        </div>
+        {tab === 'path' ? <PathGroups data={data} onOpen={setOpen} /> : (
+          <div className="room-grid">
+            {sorted.map(id => <Tile key={id} id={id} data={data} onOpen={setOpen} />)}
+          </div>
+        )}
       </div>
 
       <LegendCard data={data} onOpen={setOpen} onStart={onStartQuiz} />
