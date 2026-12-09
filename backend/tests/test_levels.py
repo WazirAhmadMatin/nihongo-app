@@ -129,7 +129,7 @@ def test_new_review_words_and_bot_stay_on_open_levels(client, locked_user):
     items = client.get("/review/queue?limit=40", headers=h).json()["items"]
     assert items and {i["word"]["level"] for i in items} == {"N5"}
     import bot
-    from tests.test_bot import update, replies_to
+    from test_bot import update, replies_to
     text = replies_to(client, update(9101, "/level N3", uid))
     assert "🔒" in str(text) and userdb.get_user(uid)["level"] == "N5"
 

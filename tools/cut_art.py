@@ -23,6 +23,7 @@ B = "badge:"        # goes with the badge pictures
 ROUND = {           # sheet: (rows, cols, names)
     "quiz-modes": (3, 3, ["quiz_meaning", "quiz_reverse", "quiz_reading", "quiz_cloze",
                           B + "mode_nap", B + "mode_stroll", B + "mode_chase", B + "mode_speed", B + "mode_flash"]),
+    "podium": (1, 3, ["podium_1", "podium_2", "podium_3"]),
     "ranks": (2, 3, ["rank_kitten", "rank_street_cat", "rank_house_cat", "rank_ninja", "rank_shogun", "rank_legend"]),
     "levels-1": (2, 4, [B + x for x in "n5_words n5_ace n5_allround n4_words n4_ace n4_allround n3_words n3_ace".split()]),
     "levels-2": (2, 4, [B + x for x in "n3_allround n2_words n2_ace n2_allround n1_words n1_ace n1_allround levels_open".split()]),
@@ -31,6 +32,7 @@ LOOSE = {           # sheet: (rows, cols, names, size)
     "moments": (2, 4, ["done", "notfound", "notebook", "loading", "offline", "noheart", "locked", "opened"], 360),
     "scenes": (2, 4, [B + "nap_day", B + "nap_used", B + "rescued", "home_morning", "home_study", "home_lunch",
                       "home_evening", "home_night"], 360),
+    "seasons": (1, 4, ["season_spring", "season_summer", "season_autumn", "season_winter"], 360),
     "icons": (2, 4, ["icon_heart", "icon_heart_empty", "icon_paw", "icon_flame", "icon_pillow", "icon_lock",
                      "icon_sakura", "icon_bell"], 128),
 }
@@ -104,6 +106,55 @@ def loose_sheet(sheet, rows, cols, names, size):
         save(square, name, q=86)
 
 
+STICKERS = ["hello", "study", "correct", "zannen", "streak", "oyasumi", "yatta", "arigatou"]
+STICKER_DIR = os.path.join(ROOT, "backend", "data", "stickers")
+
+
+def stickers():
+    """Telegram stickers (512 px PNG): each die-cut figure with a clean white border rebuilt around it
+    (on the white sheet the drawn border can't be told from the background)."""
+    img = Image.open(os.path.join(SRC, "stickers.jpg")).convert("RGB")
+    a = np.asarray(img).astype(int)
+    ink = a.min(axis=2) < 236                                   # everything that isn't white or near white
+    H, W = ink.shape
+    os.makedirs(STICKER_DIR, exist_ok=True)
+    for i, name in enumerate(STICKERS):
+        r, c = divmod(i, 4)
+        y0, y1, x0, x1 = r * H // 2, (r + 1) * H // 2, c * W // 4, (c + 1) * W // 4
+        cell = ndimage.binary_fill_holes(ndimage.binary_closing(ink[y0:y1, x0:x1], iterations=4))
+        lab, n = ndimage.label(cell)
+        sizes = ndimage.sum(cell, lab, range(1, n + 1))
+        cell = np.isin(lab, [k + 1 for k, s in enumerate(sizes) if s > 120])
+        border = ndimage.binary_fill_holes(ndimage.binary_dilation(cell, iterations=14))   # one sticker shape
+        lab, n = ndimage.label(border)                          # only the biggest shape: no bits of a neighbour
+        if n > 1:
+            border = lab == (np.argmax(ndimage.sum(border, lab, range(1, n + 1))) + 1)
+            cell &= border
+        rgb = np.asarray(img)[y0:y1, x0:x1].copy()
+        rgb[border & ~cell] = 255                               # the white border
+        alpha = Image.fromarray((border * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(1.2))
+        piece = Image.fromarray(rgb).convert("RGBA"); piece.putalpha(alpha)
+        ys, xs = np.nonzero(border)
+        piece = piece.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
+        s = 500 / max(piece.size)
+        piece = piece.resize((round(piece.width * s), round(piece.height * s)), Image.LANCZOS)
+        out = Image.new("RGBA", (512, 512), (0, 0, 0, 0))
+        out.paste(piece, ((512 - piece.width) // 2, (512 - piece.height) // 2))
+        out.save(os.path.join(STICKER_DIR, f"{name}.png"), optimize=True)
+        out.resize((160, 160), Image.LANCZOS).save(os.path.join(UI_OUT, f"sticker_{name}.webp"), quality=86, method=6)
+
+
+def share_card():
+    """The link preview (1200 × 630) and the bot's welcome picture (640 × 360)."""
+    img = Image.open(os.path.join(SRC, "share-card.jpg")).convert("RGB")
+    def fit(w, h):
+        r = max(w / img.width, h / img.height)
+        im = img.resize((round(img.width * r), round(img.height * r)), Image.LANCZOS)
+        return im.crop(((im.width - w) // 2, (im.height - h) // 2, (im.width - w) // 2 + w, (im.height - h) // 2 + h))
+    fit(1200, 630).save(os.path.join(PUBLIC, "share.jpg"), quality=86)
+    fit(640, 360).save(os.path.join(ROOT, "art", "ui", "bot-description.jpg"), quality=90)
+
+
 def app_icon():
     img = Image.open(os.path.join(SRC, "app-icon.jpg")).convert("RGB")
     rgba, fg = transparent(img)
@@ -127,6 +178,8 @@ def main():
     for sheet, (r, c, names, size) in LOOSE.items():
         loose_sheet(sheet, r, c, names, size)
     app_icon()
+    stickers()
+    share_card()
     print(sum(len(v[2]) for v in ROUND.values()) + sum(len(v[2]) for v in LOOSE.values()), "pictures + app icon")
 
 

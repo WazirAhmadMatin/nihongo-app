@@ -693,6 +693,8 @@ async def run_reminders(request: Request, key: Optional[str] = None):
                 else:
                     text = tr(user, kind, n=v["n"])
                     button = bot.open_app_button(user, tr(user, "keep_streak"), "#review")
+                if kind in ("risk", "last_call"):         # the cat, pointing at the clock: 勉強しよう!
+                    await bot.send_sticker(app_.bot, user["chat_id"], "study")
                 await app_.bot.send_message(user["chat_id"], text, parse_mode=ParseMode.HTML,
                                             reply_markup=InlineKeyboardMarkup([[button]]))
                 sent += 1
@@ -731,6 +733,16 @@ async def _bot_app():
         await app_.initialize()
         _tg.update(app=app_, loop=loop)
     return _tg["app"]
+
+
+@app.get("/bot/info")
+async def bot_info():
+    """The bot's username, for share links (t.me/<username>)."""
+    try:
+        app_ = await _bot_app()
+        return JSONResponse({"username": app_.bot.username}, headers={"Cache-Control": "public, max-age=86400"})
+    except Exception:
+        return {"username": None}
 
 
 @app.post("/telegram/webhook")

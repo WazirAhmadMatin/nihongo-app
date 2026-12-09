@@ -120,8 +120,9 @@ export default function StatsTab({ onQuizMissed, onStartQuiz }) {
       <h2 className="group-title">{t('thisWeek')}</h2>
       <div className="group">
         {lb?.board.length ? lb.board.map(e => (
-          <div className="row" key={e.rank}>
-            <span className={`rank ${e.rank <= 3 ? `r${e.rank}` : ''}`}>{num(e.rank)}</span>
+          <div className={`row ${e.rank <= 3 ? 'is-podium' : ''}`} key={e.rank}>
+            {e.rank <= 3 ? <Art id={`podium_${e.rank}`} size={44} className="podium-art" alt={num(e.rank)} />
+              : <span className="rank">{num(e.rank)}</span>}
             <div className="row-main"><div className="row-title" style={{ fontWeight: e.me ? 600 : 400 }}><bdi>{e.name}</bdi>{e.me ? t('youMark') : ''}</div></div>
             <span className="row-value">{t('nAnswers', e.week)}</span>
           </div>

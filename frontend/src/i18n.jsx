@@ -44,6 +44,8 @@ const STR = {
     reviewForHearts: 'Review cards to earn hearts', refillFor: n => `Refill all for ${n} 🐾`, youHavePaw: n => `(you have ${n})`,
     heartsHow: 'Each wrong quiz answer costs a heart. One comes back every 4 hours, all of them each new day, and every 10 reviews earn one. Reviews are always free.',
     heartEarned: 'Your reviews earned a heart',
+    shareScore: 'Share my score',
+    shareText: (c, n, p) => `I got ${c} of ${n} right (${p}%) in my Japanese quiz 🐱 Can you beat me?`,
     myWordsEmpty: 'No words of your own yet. Add one below: from class, work or anime.',
     leaveQuiz: 'Leave this quiz? The questions you answered are saved, but the quiz ends.',
     pathTitle: lv => `${lv} is locked`,
@@ -221,6 +223,8 @@ const STR = {
     reviewForHearts: 'با مرور کارت‌ها قلب بگیرید', refillFor: n => `پر کردن همه با ${n} 🐾`, youHavePaw: n => `(شما ${n} دارید)`,
     heartsHow: 'هر پاسخ نادرست در آزمونک یک قلب کم می‌کند. هر ۴ ساعت یکی برمی‌گردد، هر روز تازه همه برمی‌گردند، و هر ۱۰ مرور یک قلب می‌دهد. مرور همیشه رایگان است.',
     heartEarned: 'مرورهایتان یک قلب آورد',
+    shareScore: 'اشتراک امتیازم',
+    shareText: (c, n, p) => `در آزمونک ژاپنی ${c} از ${n} را درست جواب دادم (${p}٪) 🐱 تو می‌توانی بهتر بزنی؟`,
     myWordsEmpty: 'هنوز واژهٔ خودتان را اضافه نکرده‌اید. پایین یکی اضافه کنید: از کلاس، کار یا انیمه.',
     leaveQuiz: 'از این آزمونک خارج می‌شوید؟ پاسخ‌هایتان ذخیره شده‌اند، ولی آزمونک تمام می‌شود.',
     pathTitle: lv => `${lv} قفل است`,
@@ -358,6 +362,8 @@ const STR = {
 // Server messages, for the Persian interface
 const SERVER_FA = {
   'No missed words yet. Nice!': 'هنوز واژه اشتباهی ندارید. آفرین!',
+  'This level is locked. Earn 3 medals of the level before it to open it.': 'این سطح قفل است. ۳ مدال سطح قبلی را بگیرید تا باز شود.',
+  'No hearts left. Review your cards to earn one, wait for the next heart, or refill with paw points.': 'قلبی نمانده. با مرور کارت‌ها قلب بگیرید، منتظر قلب بعدی بمانید یا با امتیاز پنجه پرش کنید.',
   'No words found for this selection.': 'برای این انتخاب واژه‌ای پیدا نشد.',
   'No fill-in-the-blank sentences for this selection yet.': 'برای این انتخاب هنوز جمله جای خالی نیست.',
   'No active quiz. Start a new one.': 'آزمونک فعالی نیست. یکی تازه شروع کنید.',

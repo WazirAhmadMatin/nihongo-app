@@ -157,6 +157,20 @@ function AnswerRow({ h, refEl, open, onToggle }) {
   )
 }
 
+// Share the score in Telegram: a message with a link to the bot (its preview shows the cat)
+async function shareScore(s, t) {
+  let name = null
+  try { name = (await api.botInfo()).username } catch { /* no bot name: the app's address */ }
+  const link = name ? `https://t.me/${name}` : window.location.origin
+  const text = t('shareText', s.correct, s.total, s.pct)
+  const tg = window.Telegram?.WebApp
+  const url = `https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`
+  if (tg?.initData && tg.openTelegramLink) tg.openTelegramLink(url)
+  else if (navigator.share) navigator.share({ text, url: link }).catch(() => {})
+  else window.open(url, '_blank', 'noopener')
+  api.event('share')
+}
+
 export default function QuizEnd({ summary, rewards, onAgain, onReset, onRescueNext, outOfHearts = null, onRefilled }) {
   const s = summary
   const { t, num, lang } = useT()
@@ -214,6 +228,8 @@ export default function QuizEnd({ summary, rewards, onAgain, onReset, onRescueNe
           ? <button className="btn rv" style={{ '--d': '1s' }} onClick={onRescueNext}>{t('nextChallenge')}</button>
           : <button className="btn rv" style={{ '--d': '1s' }} onClick={onAgain}>{t('sameAgain')}</button>}
         <button className="btn-plain rv" style={{ '--d': '1.08s' }} onClick={onReset}>{t('changeSettings')}</button>
+        {s.pct >= 60 && <button className="btn-plain rv share-btn" style={{ '--d': '1.12s' }} onClick={() => shareScore(s, t)}>
+          <Art id="sticker_yatta" size={28} />{t('shareScore')}</button>}
       </div>}
 
       <button className="analysis-toggle rv" style={{ '--d': '1.16s' }} aria-expanded={open} aria-controls="analysis" onClick={() => { if (!open) api.event('analysis'); setOpen(o => !o) }}>

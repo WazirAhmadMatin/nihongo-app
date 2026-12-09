@@ -128,6 +128,7 @@ def today_text(user: dict) -> str:
 async def start(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     user = user_of(update)
     name = E(update.effective_user.first_name or "")
+    await send_sticker(ctx.bot, update.effective_chat.id, "hello")
     await update.message.reply_text(
         tr(user, "welcome", name=name, level=user["level"]), parse_mode=ParseMode.HTML,
         reply_markup=InlineKeyboardMarkup([[open_app_button(user)],
@@ -354,6 +355,7 @@ async def on_poll_answer(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     if info["left_n"] > 0:
         await send_quiz_poll(ctx, info["chat_id"], user, info["left_n"])
     else:
+        await send_sticker(ctx.bot, info["chat_id"], "yatta")
         await ctx.bot.send_message(info["chat_id"], tr(user, "quiz_done"),
                                    reply_markup=InlineKeyboardMarkup([[
                                        InlineKeyboardButton(tr(user, "five_more"), callback_data="quiz:5"),
@@ -368,6 +370,64 @@ async def myid_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
 def _is_admin(update: Update) -> bool:
     admin = os.getenv("ADMIN_CHAT_ID", "").strip()
     return bool(admin) and str(update.effective_user.id) == admin
+
+
+# ── Stickers: our cat (data/stickers, cut by tools/cut_art.py) ────────────────
+STICKERS = {"hello": "👋", "study": "📚", "correct": "✅", "zannen": "😅",
+            "streak": "🔥", "oyasumi": "😴", "yatta": "🎉", "arigatou": "🙏"}
+STICKER_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "stickers")
+_stickers = {"ids": None, "checked": 0.0}
+
+
+def sticker_set_name(bot) -> str:
+    return f"nihongo_cat_by_{bot.username}"
+
+
+async def sticker_ids(bot) -> dict:
+    """{name: file_id} of the bot's sticker set (asked once, then kept; a missing set is asked again
+    after 10 minutes)."""
+    import time
+    if _stickers["ids"] is None and time.time() - _stickers["checked"] > 600:
+        _stickers["checked"] = time.time()
+        try:
+            st = await bot.get_sticker_set(sticker_set_name(bot))
+            _stickers["ids"] = {k: x.file_id for k, x in zip(STICKERS, st.stickers)}
+        except Exception:
+            pass
+    return _stickers["ids"] or {}
+
+
+async def send_sticker(bot, chat_id, name: str):
+    """Send one of the cat stickers, if the set exists; never fails the message it goes with."""
+    try:
+        fid = (await sticker_ids(bot)).get(name)
+        if fid:
+            await bot.send_sticker(chat_id, fid)
+    except Exception as e:
+        log.info("sticker %s not sent: %s", name, e)
+
+
+async def stickers_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
+    """The cat sticker pack: its link for everyone; the owner's first use creates it."""
+    user = user_of(update)
+    bot = ctx.bot
+    if not await sticker_ids(bot) and _is_admin(update):
+        from telegram import InputSticker
+        files = [open(os.path.join(STICKER_DIR, f"{k}.png"), "rb") for k in STICKERS]
+        try:
+            await bot.create_new_sticker_set(
+                update.effective_user.id, sticker_set_name(bot), "Nihongo Cat",
+                [InputSticker(f, [e], format="static") for f, e in zip(files, STICKERS.values())])
+        finally:
+            for f in files:
+                f.close()
+        _stickers.update(ids=None, checked=0.0)
+        await sticker_ids(bot)
+    if await sticker_ids(bot):
+        await send_sticker(bot, update.effective_chat.id, "hello")
+        await update.message.reply_text(tr(user, "stickers", link=f"https://t.me/addstickers/{sticker_set_name(bot)}"))
+    else:
+        await update.message.reply_text(tr(user, "no_stickers"))
 
 
 async def admin_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
@@ -509,6 +569,7 @@ def build_app(polling: bool = True) -> Application:
         "level": level_cmd, "perday": perday_cmd,
         "name": name_cmd, "exam": exam_cmd, "add": add_cmd, "mywords": mywords_cmd,
         "myid": myid_cmd, "language": language_cmd,
+        "stickers": stickers_cmd,
         "admin": admin_cmd, "broadcast": broadcast_cmd,   # not in the command menu: owner only
     }
     for name, fn in handlers.items():

@@ -1362,3 +1362,6 @@ input.switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2
   font-size: 11px; font-weight: 700; color: #fff; background: #c8463c; padding: 1px 7px; border-radius: 6px; }
 .rank-ladder .ladder-art { width: 34px; height: 34px; border-radius: 50%; margin: 0 auto 4px; }
 .rank-ladder li:not(.is-past):not(.is-now) .ladder-art { filter: grayscale(1); opacity: .45; }
+.row.is-podium { padding-top: 6px; padding-bottom: 6px; }
+.podium-art { flex: none; width: 44px; height: 44px; border-radius: 50%; margin-inline-end: 4px; }
+.share-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
