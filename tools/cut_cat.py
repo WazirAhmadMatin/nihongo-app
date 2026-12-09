@@ -112,3 +112,64 @@ for pose, grow in (("sit", 4), ("loaf", 4), ("wave", 11)):
 meta["loaf"]["medal"] = {"x": 240, "y": 442, "r": 56}
 json.dump(meta, open(f"{OUT}/sizes.json", "w"), indent=1)
 print({k: meta[k] for k in ("sit", "loaf", "wave")})
+
+# ── animation strips: frames of one move, side by side on one ground line ──
+# Every frame of a strip is cut to the same height (the strip's tallest top to its lowest
+# bottom), so the frames keep their size and ground line and can be played in sequence.
+STRIPS = {"walk": 6, "look": 5, "lie": 4, "wave": 4, "jump": 5, "tail": 3}
+
+def fg_mask(img):
+    a = np.asarray(img).astype(int)
+    lab, _ = ndimage.label(a.min(axis=2) > 232)
+    edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+    return ~np.isin(lab, list(edge))
+
+def head_width(m):
+    """width of the head: the widest part of the top half, with whiskers (thin lines) removed"""
+    ys = np.nonzero(m.any(axis=1))[0]
+    top = m[ys[0]: ys[0] + (ys[-1] - ys[0]) // 2]
+    solid = ndimage.binary_opening(top, structure=np.ones((9, 9)))
+    return int(max((np.ptp(r.nonzero()[0]) if r.any() else 0) for r in solid))
+
+strips = {}
+for name, n in STRIPS.items():
+    img = Image.open(f"art/cat/seq-{name}.jpg").convert("RGB")
+    fg = fg_mask(img)
+    for grow in (12, 8, 5, 3, 1):           # close frames need less joining of their bits
+        groups, _ = ndimage.label(ndimage.binary_dilation(fg, iterations=grow))
+        boxes = [b for b in ndimage.find_objects(groups) if (b[0].stop - b[0].start) * (b[1].stop - b[1].start) > 20000]
+        if len(boxes) == n: break
+    boxes.sort(key=lambda b: b[1].start)
+    assert len(boxes) == n, (name, len(boxes))
+    top, bottom = min(b[0].start for b in boxes) - 4, max(b[0].stop for b in boxes) + 4
+    alpha = Image.fromarray((ndimage.binary_dilation(fg, iterations=1) * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(0.8))
+    rgba = img.copy(); rgba.putalpha(alpha)
+    SH = 380                                 # frames are shown small: 380 px tall is sharp enough
+    scale = SH / (bottom - top)
+    frames = []
+    for i, b in enumerate(boxes):
+        x0, x1 = b[1].start - 4, b[1].stop + 4
+        part = rgba.crop((x0, top, x1, bottom))
+        # keep only this frame's figure (a neighbour's whisker can reach into the box)
+        main = np.bincount(groups[b][groups[b] > 0]).argmax()          # the figure that fills the box
+        own = (groups[top:bottom, x0:x1] == main)
+        pa = np.asarray(part).copy(); pa[~ndimage.binary_dilation(own, iterations=3), 3] = 0
+        part = Image.fromarray(pa).resize((round(part.width * scale), SH), Image.LANCZOS)
+        part.save(f"{OUT}/{name}-{i + 1}.webp", "WEBP", quality=80, method=6)
+        m = fg[b[0].start:b[0].stop, b[1].start:b[1].stop] & (groups[b] == main)
+        frames.append({"w": part.width, "fig": b[0].stop - b[0].start, "head": head_width(m),
+                       "cx": round(((b[1].start + b[1].stop) / 2 - x0) * scale)})
+    strips[name] = {"orig": bottom - top, "px": SH, "frames": frames}
+meta["strips"] = strips
+json.dump(meta, open(f"{OUT}/sizes.json", "w"), indent=1)
+for k, v in strips.items(): print(k, v["orig"], [(f["w"], f["fig"], f["head"]) for f in v["frames"]])
+
+# faces (blink, purr) on the sitting and lying frames
+FRAME_FITS = {"look-5": (0.948, (0.64, 18, 38)), "lie-4": (0.927, (0.655, 76, 118))}   # from fit_head(frame, "smile")
+for fname in FRAME_FITS:
+    iou, (s, x, y) = FRAME_FITS[fname] or fit_head(fname, "smile")
+    strip, i = fname.split("-")
+    r = 380 / 520                            # the fits were measured on 520-px frames
+    meta["strips"][strip]["frames"][int(i) - 1]["face"] = {"s": round(float(s) * r, 4), "x": round(x * r), "y": round(y * r), "fit": round(float(iou), 3)}
+    print(fname, meta["strips"][strip]["frames"][int(i) - 1]["face"])
+json.dump(meta, open(f"{OUT}/sizes.json", "w"), indent=1)
