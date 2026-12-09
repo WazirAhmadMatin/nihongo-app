@@ -22,3 +22,52 @@ def test_senses_of_one_word_never_mark_each_other_wrong():
 def test_sense_numbers_are_not_shown():
     import re
     assert not [w["id"] for w in vocab.WORDS if re.search("[①-⑳]", w["kanji"])]
+
+
+# ── harder options ──
+import random
+import conj, readings
+from quizlib import _script, mode_pool
+
+
+def test_conjugation():
+    v = lambda k, g: {"kanji": k, "reading": "", "verb_group": g, "pos_list": ["verb"]}
+    assert conj.inflect(v("書く", 1), "te") == "書いて" and conj.inflect(v("行く", 1), "ta") == "行った"
+    assert conj.inflect(v("飲む", 1), "mashou") == "飲みましょう" and conj.inflect(v("泳ぐ", 1), "te") == "泳いで"
+    assert conj.inflect(v("食べる", 2), "nai") == "食べない" and conj.inflect(v("来る", 3), "nai") == "来ない"
+    assert conj.inflect(v("する", 3), "zu") == "せず" and conj.inflect(v("ある", 1), "nai") == "ない"
+    assert conj.inflect(v("振る", 1), "pass_te") == "振られて"
+    suru = {"kanji": "勉強", "reading": "べんきょう", "verb_group": 3, "pos_list": ["noun", "verb"]}
+    assert conj.inflect(suru, "masu") == "勉強します"
+    i = {"kanji": "高い", "reading": "たかい", "verb_group": None, "pos_list": ["i-adjective"]}
+    assert conj.inflect(i, "i_katta") == "高かった" and conj.form_of(i, "高くて") == "i_kute"
+
+
+def test_fill_in_the_blank_options_share_the_answers_form():
+    """飲みましょう among 買いましょう / 作りましょう…: grammar never gives the answer away"""
+    random.seed(1)
+    pool = [w for w in mode_pool(vocab.WORDS, "cloze") if conj.form_of(w, w["example_target"])]
+    same = 0
+    for w in random.sample(pool, 150):
+        f = conj.form_of(w, w["example_target"])
+        wrong = [c for c in make_choice_details(w, "cloze") if not c["correct"]]
+        same += all(c["word_id"] in vocab.BY_ID and conj.form_of(vocab.BY_ID[c["word_id"]], c["text"]) == f for c in wrong)
+    assert same / 150 > 0.9
+
+
+def test_reading_traps_use_other_real_readings_but_never_a_correct_one():
+    w = next(x for x in vocab.WORDS if x["kanji"] == "外来")
+    alts = {a[0] for a in readings.alt_readings(w["kanji"], w["reading"])}
+    assert "げらい" in alts and "そとらい" in alts and "がいらい" not in alts
+    # 上手 is also read うわて: never offered as wrong
+    assert "うわて" not in {a[0] for a in readings.alt_readings("上手", "じょうず")}
+    for _ in range(20):
+        opts = make_choice_details(w, "reading")
+        assert sum(c["correct"] for c in opts) == 1 and all(c["why"] for c in opts if not c["correct"])
+
+
+def test_reverse_options_share_the_answers_script():
+    random.seed(2)
+    for w in random.sample(mode_pool(vocab.WORDS, "reverse"), 120):
+        opts = make_choice_details(w, "reverse")
+        assert _script(w["kanji"]) in {_script(c["text"]) for c in opts if not c["correct"]}
