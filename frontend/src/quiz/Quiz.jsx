@@ -24,7 +24,7 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
     const last = presetMissed ? null : loadLast()
     if ((last?.level && !open.includes(last.level)) || (last && !last.level && open.length < 2))
       return { ...last, level: open.includes(defaultLevel) ? defaultLevel : open[open.length - 1], topic: null }
-    return last || { mode: 'meaning', level: defaultLevel, topic: null, missed: presetMissed, count: 10, retry: false, timeLimit: 30 }
+    return last || { mode: 'meaning', level: defaultLevel, topic: null, missed: presetMissed, count: 10, retry: false, timeLimit: 20 }
   })
   const [phase,    setPhase]    = useState('setup')        // setup | question | end
   const [question, setQuestion] = useState(null)
@@ -114,14 +114,14 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
 
   async function next() {
     const n = question.card_number
-    // no hearts left: the server ends the quiz, so wait for its answer instead of the next card
-    const ready = n < progress.total && !(hearts && hearts.hearts <= 0 && !free) && cards.current[n + 1]
+    const ready = n < progress.total && cards.current[n + 1]     // hearts never stop a quiz once it started
     if (ready) { setQuestion(ready); window.scrollTo(0, 0); return }
     let r
     try { r = await pending.current } catch { return }          // answerFailed has said so
     if (failed.current) return
     if (r.finished) {
       setSummary(r.summary); setRewards(r.rewards || null); setPhase('end')
+      if (r.hearts) setHearts(r.hearts)
       setOutOfHearts(!!r.out_of_hearts); reload?.()
       if (!music.isOn()) api.event('silent_quiz')     // Silent Study
     }
@@ -133,7 +133,7 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
     await chain.current                                  // answers still on their way count first
     const r = await api.quizStop().catch(() => null)
     setRewards(null)
-    if (r?.summary?.total) { setSummary(r.summary); setPhase('end') }
+    if (r?.summary?.total) { setSummary({ ...r.summary, stopped: true }); setPhase('end') }
     else setPhase('setup')
   }
 
@@ -146,7 +146,8 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
   if (phase === 'setup' && auto) return <div className="loading">{t('starting')}</div>
   if (phase === 'setup') return <QuizSetup settings={settings} onChange={setSettings} onStart={start} loading={loading} hearts={hearts} />
   if (phase === 'end')   return <QuizEnd summary={summary} outOfHearts={outOfHearts ? hearts : null}
-                                  onRefilled={h => { setHearts(h); setOutOfHearts(false) }} rewards={settings.rescue ? rewards : null} onAgain={start}
+                                  onRefilled={h => { setHearts(h); setOutOfHearts(false) }} rewards={settings.rescue ? rewards : null} paw={rewards?.quiz_paw}
+                                  pawTotal={rewards?.paw} onAgain={start}
                                   onRescueNext={() => start(rescuePreset(rewards.rescue, settings.level))} onReset={() => setPhase('setup')} />
 
   return (

@@ -530,14 +530,15 @@ def quiz_answer(req: AnswerRequest, uid: int = Depends(me)):
     })
     heart = None
     if not ok and not q.get("free"):
-        heart = userdb.change_hearts(uid, -1)
-    out_of_hearts = bool(heart) and heart["hearts"] <= 0 and q["done"] < q["total"]
-    finished = q["done"] >= q["total"] or out_of_hearts       # no hearts left: the quiz ends here
+        heart = userdb.change_hearts(uid, -1)          # never below 0; the quiz always runs to the end
+    heart = heart or userdb.hearts(uid)
+    finished = q["done"] >= q["total"]
+    out_of_hearts = heart["hearts"] <= 0 and not q.get("free")      # can't start another quiz yet
     result = {
         "correct": ok, "answer": answer, "word": public(w), "choices": detailed, "timed_out": timed_out,
         "streak": q["streak"], "quiz_done": q["done"], "quiz_total": q["total"],
         "quiz_correct": q["correct"], "finished": finished,
-        "hearts": heart or userdb.hearts(uid), "out_of_hearts": out_of_hearts,
+        "hearts": heart, "out_of_hearts": out_of_hearts,
     }
     if finished:
         result["summary"] = _summary(q, uid)

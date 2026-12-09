@@ -334,6 +334,12 @@ def init():
             for col, typ in added:
                 if col not in have:
                     c.execute(f"ALTER TABLE users ADD COLUMN {col} {typ}")
+        # Dec 2026: quizzes pay paw points and every price went ×4, so older balances go ×4 too (once)
+        if c.execute("INSERT INTO counters(user_id, key, value) VALUES (-1, 'migrate:paw_x4', 1) "
+                     "ON CONFLICT(user_id, key) DO NOTHING RETURNING key").fetchone():
+            c.execute("INSERT INTO paw_ledger(user_id, ref, delta, ts) SELECT user_id, 'rescale:x4', 3 * SUM(delta), ? "
+                      "FROM paw_ledger WHERE 1=1 GROUP BY user_id HAVING SUM(delta) > 0 "
+                      "ON CONFLICT(user_id, ref) DO NOTHING", (time.time(),))
 
 
 init()
@@ -836,10 +842,10 @@ def levels(user_id: int, user: Optional[dict] = None) -> dict:
 # Like Duolingo: 5 hearts; a wrong answer in a quiz costs one. One comes back every 4 hours,
 # all of them come back each new day, reviews earn them back (1 per 10 cards), and paw points
 # can buy a full refill. With no hearts left a quiz can't start (reviews are always free).
-HEARTS_MAX = 5
+HEARTS_MAX = 10
 HEART_EVERY = 4 * 3600
 HEART_REVIEWS = 10                              # reviews that earn one heart
-REFILL_COST = 50                                # paw points for a full refill
+REFILL_COST = 100                               # paw points for a full refill
 
 
 def hearts(user_id: int, user: Optional[dict] = None, now: float | None = None) -> dict:

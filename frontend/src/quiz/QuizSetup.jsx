@@ -12,12 +12,18 @@ import { useT } from '../i18n'
 import Icon from '../Icon'
 import { Glyph } from '../badges/BadgeArt'
 import { TIMER_MODES, timerMode } from '../badges/badges'
+import { quizPaw, PAW_FROM } from '../paw'
 
 export const MODES = ['meaning', 'reverse', 'reading', 'cloze']
 const GLYPH = { meaning: 'quiz_meaning', reverse: 'quiz_reverse', reading: 'quiz_reading', cloze: 'quiz_cloze' }
 
 export function loadLast() {
-  try { const s = JSON.parse(localStorage.getItem('quizLast')); return s && MODES.includes(s.mode) ? s : null } catch { return null }
+  try {
+    const s = JSON.parse(localStorage.getItem('quizLast'))
+    if (!s || !MODES.includes(s.mode)) return null
+    if (!TIMER_MODES.some(m => m.secs === (s.timeLimit || 0))) s.timeLimit = 20      // an old timer (30 s): the slowest one now
+    return s
+  } catch { return null }
 }
 
 // Your hearts before a quiz, and when the next one comes back
@@ -28,6 +34,7 @@ function HeartsLine({ h }) {
     <div className="hearts-line">
       <HeartRow hearts={h.hearts} max={h.max} small />
       <span>{h.hearts >= h.max ? t('heartsFull') : t('nextHeartIn', fmtWait(left, t))}</span>
+      <p className="hearts-hint">{h.hearts > 0 ? t('heartsHint') : t('heartsNeedOne')}</p>
     </div>
   )
 }
@@ -156,6 +163,9 @@ export default function QuizSetup({ settings, onChange, onStart, loading, hearts
         <Seg options={[false, true]} value={!!retry} onChange={v => choose({ retry: v })}
           label={v => v ? t('tryAgain') : t('showAnswer')} />
       </Section>
+
+      <p className="qs-paw"><Art id="icon_paw" size={22} />
+        <span>{t('pawPreview', num(quizPaw(PAW_FROM, count, timeLimit || 0).points), num(quizPaw(100, count, timeLimit || 0).points))}</span></p>
 
       <div className="qs-foot">
         <button className="btn qs-start" onClick={() => onStart()} disabled={loading}>

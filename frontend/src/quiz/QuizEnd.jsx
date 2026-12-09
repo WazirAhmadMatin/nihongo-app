@@ -10,8 +10,36 @@ import ResultCat from './ResultCat'
 import { Confetti, CountUp } from './Reveal'
 import { music } from '../music'
 import { api } from '../api'
+import { timerMode } from '../badges/badges'
+import { PAW_FROM } from '../paw'
 
-const secs = ms => (ms / 1000).toFixed(ms < 10000 ? 1 : 0)
+// What the quiz paid in paw points: score, then the bonus (or cut) for its length and timer
+function PawEarned({ paw, total, secs, pct, have, refillCost, stopped }) {
+  const { t, num, lang } = useT()
+  const sign = n => (n > 0 ? '+' : n < 0 ? '−' : '±') + num(Math.abs(n))
+  if (!paw) return (
+    <div className="paw-earned is-none rv" style={{ '--d': '.95s' }} role="status">
+      <Art id="icon_paw" size={36} />
+      <div><b>{stopped ? t('pawStopped') : t('pawNone', PAW_FROM)}</b><span>{t('pawNoneSub')}</span></div>
+    </div>
+  )
+  return (
+    <div className="paw-earned rv" style={{ '--d': '.95s' }} role="status">
+      <Art id="icon_paw" size={40} />
+      <div>
+        <b>{t('plusPaw', num(paw.points))}</b>
+        <ul className="paw-math">
+          <li><span>{t('pawScore', num(pct))}</span><i>{num(paw.base)}</i></li>
+          <li><span>{t('nQuestions', total)}</span><i>{sign(paw.length)}</i></li>
+          <li><span>{timerMode(secs, lang).name}</span><i>{sign(paw.speed)}</i></li>
+        </ul>
+        {have != null && <span className="paw-have">{t('pawHave', num(have), num(refillCost))}</span>}
+      </div>
+    </div>
+  )
+}
+
+const secs = ms => Math.max(1, Math.round(ms / 1000))        // whole seconds, never a fraction
 
 // What the question showed, for the review list
 function Asked({ card }) {
@@ -171,7 +199,7 @@ async function shareScore(s, t) {
   api.event('share')
 }
 
-export default function QuizEnd({ summary, rewards, onAgain, onReset, onRescueNext, outOfHearts = null, onRefilled }) {
+export default function QuizEnd({ summary, rewards, paw, pawTotal, onAgain, onReset, onRescueNext, outOfHearts = null, onRefilled }) {
   const s = summary
   const { t, num, lang } = useT()
   const hist = s.history || []
@@ -213,6 +241,9 @@ export default function QuizEnd({ summary, rewards, onAgain, onReset, onRescueNe
         <b><CountUp value={s.correct} delay={500} format={num} /></b><span>{t('ofRight', s.correct, s.total, s.pct)}</span>
         <p className="muted rv" style={{ '--d': '.9s', fontSize: 14, marginTop: 4 }}>{verdict}{pace.length ? ` ${pace.join(lang === 'fa' ? '، ' : ', ')}.` : ''}</p>
       </div>
+
+      {s.total > 0 && <PawEarned paw={s.stopped ? null : paw} stopped={s.stopped} total={s.total} secs={s.time_limit || 0} pct={s.pct}
+        have={pawTotal} refillCost={outOfHearts?.refill_cost ?? 100} />}
 
       {outOfHearts && <OutOfHearts hearts={outOfHearts} ended onRefilled={onRefilled} />}
 

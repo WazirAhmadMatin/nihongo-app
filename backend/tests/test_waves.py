@@ -166,7 +166,7 @@ def test_combo_needs_all_three(client, user, clock):
     assert "ninja_cat" not in owned(client, h)
     give(uid, "monthly_master")
     d = client.get("/badges", headers=h).json()
-    assert "ninja_cat" in d["owned"] and d["catalog"]["ninja_cat"]["points"] == 150
+    assert "ninja_cat" in d["owned"] and d["catalog"]["ninja_cat"]["points"] == 600
 
 
 def test_scholar_needs_word_collector_level_3(client, user, clock):

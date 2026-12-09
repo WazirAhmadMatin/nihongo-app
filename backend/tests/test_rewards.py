@@ -74,7 +74,7 @@ def test_streak_badges_count_past_days(client, user, clock):
     d = client.get("/badges", headers=h).json()
     assert {"warm_paws", "one_week"} <= set(d["owned"]) and "monthly_master" not in d["owned"]
     assert d["progress"]["monthly_master"] == {"value": 7, "goal": 30}
-    assert d["paw"] == 10 + 25 + 1                    # two badges and today's study point
+    assert d["paw"] == 40 + 100 + 4                   # two badges and today's study points
 
 
 def test_year_cat_needs_iron_paws(client, user, clock):
@@ -105,7 +105,8 @@ def test_perfect_flash_quiz(client, user, clock):
     r = play_quiz(client, h, right=10, secs=5, ms=1000)
     assert set(ids(r["new_badges"])) == {"sharp_whiskers", "perfect_pounce", "quick_kitten", "cheetah_cub", "cheetah",
                                          "calm_under_fire", "first_step"}
-    assert r["rewards"]["paw"] == 10 + 25 + 10 + 25 + 50 + 50 + 10 + 5 + 1   # badges, perfect quiz, today's study
+    assert r["rewards"]["paw"] == 4 * (10 + 25 + 10 + 25 + 50 + 50 + 10) + 120 + 4   # badges, the quiz, today's study
+    assert r["rewards"]["quiz_paw"] == {"points": 120, "base": 96, "length": 0, "speed": 24}
 
 
 def test_eighty_percent_untimed(client, user, clock):
@@ -119,7 +120,7 @@ def test_eighty_percent_untimed(client, user, clock):
 def test_short_quiz_does_not_count(client, user, clock):
     _, h = user
     r = play_quiz(client, h, total=5, right=5, secs=5)
-    assert ids(r["new_badges"]) == ["first_step"] and r["rewards"]["paw"] == 1 + 10
+    assert ids(r["new_badges"]) == ["first_step"] and r["rewards"]["paw"] == 4 + 40 + 60     # 5 questions at 5 s still pay paw points
 
 
 def test_slow_flash_quiz_is_not_a_cheetah(client, user, clock):
@@ -219,7 +220,7 @@ def test_badge_and_points_given_once(client, user, clock):
         rewards._award(c, uid, o1, "warm_paws", new)
         rewards._award(c, uid, o2, "warm_paws", new)       # a second request that hadn't seen the first
         assert ids(new) == ["warm_paws"]
-        assert rewards.paw_balance(c, uid) == 10
+        assert rewards.paw_balance(c, uid) == 40
 
 
 # ── Nap Day ────────────────────────────────────────────────────────────────────
@@ -321,12 +322,12 @@ def test_pay_for_a_rescue(client, user, clock):
     uid, h = user
     studied(uid, *run_of(D - timedelta(days=2), 3))
     client.get("/me", headers=h)
-    assert client.post("/rescue/pay", headers=h).status_code == 400       # 10 points (Warm Paws) < 30
-    give_points(uid, 40)
+    assert client.post("/rescue/pay", headers=h).status_code == 400       # 40 points (Warm Paws) < 120
+    give_points(uid, 160)
     r = client.post("/rescue/pay", headers=h).json()
     assert r["ok"] and r["streak"]["current"] == 4
     assert ids(r["new_badges"]) == ["rescued"]                             # paying doesn't earn Phoenix
-    assert r["paw"] == 10 + 40 - 30
+    assert r["paw"] == 40 + 160 - 120
     assert client.post("/rescue/pay", headers=h).status_code == 400       # nothing left to rescue
 
 
@@ -356,7 +357,7 @@ def test_never_give_up(client, user, clock):
     uid, h = user
     studied(uid, *run_of(D - timedelta(days=2), 5))
     client.get("/me", headers=h)
-    give_points(uid, 30)
+    give_points(uid, 120)
     client.post("/rescue/pay", headers=h)
     studied(uid, D)
     assert "never_give_up" not in owned(client, h)
@@ -450,7 +451,7 @@ def test_rescue_message_in_the_morning(client, user, clock, at):
     assert messages(client, uid) == []
     at("09:00")
     m = messages(client, uid)
-    assert len(m) == 1 and "save it today" in m[0] and "Speed Mode" in m[0] and "30" in m[0]
+    assert len(m) == 1 and "save it today" in m[0] and "Speed Mode" in m[0] and "120" in m[0]
 
 
 def test_nap_message_in_persian(client, user, clock, at):

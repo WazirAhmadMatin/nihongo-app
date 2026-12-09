@@ -1,12 +1,19 @@
-// Hearts: 5 a day; a wrong quiz answer costs one (see backend userdb.hearts).
+// Hearts: 10 a day; a wrong quiz answer costs one (see backend userdb.hearts).
 import { useEffect, useState } from 'react'
 import { api } from '../api'
 import { useT } from '../i18n'
 import { useMe } from '../levels'
 import { Art, artUrl } from '../art'
 
-export function HeartRow({ hearts, max = 5, small = false }) {
-  const { t } = useT()
+export function HeartRow({ hearts, max = 10, small = false }) {
+  const { t, num } = useT()
+  if (small) return (                       // in the quiz bar: one heart and the count
+    <span className="hearts is-small is-count" role="img" aria-label={t('heartsLeft', hearts, max)}>
+      <img className={hearts > 0 ? 'h-on' : 'h-off'} alt="" src={artUrl(hearts > 0 ? 'icon_heart' : 'icon_heart_empty')}
+        width={16} height={16} draggable={false} key={hearts} />
+      <b>{num(hearts)}</b>
+    </span>
+  )
   return (
     <span className={`hearts ${small ? 'is-small' : ''}`} role="img" aria-label={t('heartsLeft', hearts, max)}>
       {Array.from({ length: max }, (_, i) => <img key={i} className={i < hearts ? 'h-on' : 'h-off'} alt=""
@@ -41,7 +48,7 @@ export function OutOfHearts({ hearts, onRefilled, onBack, ended = false }) {
   const left = useCountdown(hearts?.next_in ?? null)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState(null)
-  const cost = hearts?.refill_cost ?? 50
+  const cost = hearts?.refill_cost ?? 100
   const paw = me?.rewards?.paw ?? 0
   async function refill() {
     setBusy(true); setErr(null)
@@ -53,7 +60,7 @@ export function OutOfHearts({ hearts, onRefilled, onBack, ended = false }) {
     <div className="no-hearts" role="status">
       {!ended && <Art id="noheart" size={150} />}
       <h2>{ended ? t('outOfHeartsEnded') : t('outOfHearts')}</h2>
-      <HeartRow hearts={0} max={hearts?.max || 5} />
+      <HeartRow hearts={0} max={hearts?.max || 10} />
       <p className="no-hearts-sub">{left != null ? t('nextHeartIn', fmtWait(left, t)) : ''}</p>
       <div className="no-hearts-ways">
         <button className="btn" onClick={() => { window.location.hash = 'review' }}>{t('reviewForHearts')}</button>

@@ -16,7 +16,7 @@ from userdb import conn, study_days, _streak_from
 
 # ── Catalog ────────────────────────────────────────────────────────────────────
 # id: (family, tier, needs). Names, pictures and hints live in the app (badges.js).
-TIERS = {"bronze": 10, "silver": 25, "gold": 50, "sakura": 100}       # paw points
+TIERS = {"bronze": 40, "silver": 100, "gold": 200, "sakura": 400}      # paw points (whole numbers, ×4 since Dec 2026)
 BADGES = {
     # streak: days in a row
     "warm_paws":         ("streak",   "bronze", ()),
@@ -147,7 +147,7 @@ PATH_WORDS, PATH_ACE, PATH_MODES = 30, 3, 3      # % of words; quizzes at 80%; q
 PATH_NEED = 3                                    # medals of a level that open the next one
 COMBOS = [b for b, (fam, _, _) in BADGES.items() if fam == "combo"]
 # points that differ from the tier: combos are worth more; joke badges give none
-POINTS = {**{b: 150 for b in COMBOS}, "maneki_legend": 1000,
+POINTS = {**{b: 600 for b in COMBOS}, "maneki_legend": 4000,
           **{b: 0 for b in ("zero_hero", "sleepy_brain", "night_marathon", "butterfingers", "same_mistake")}}
 WORD_LEVELS = (100, 500, 1000, 5000)       # Word Collector levels
 IRON_LEVELS = (100, 200)                  # Iron Paws levels (days with no Nap Day or rescue)
@@ -171,13 +171,31 @@ MAX_NAPS = 2
 # Rescue challenge for one missed day, harder for longer streaks
 RESCUES = {
     #          quizzes  max seconds  min %  different modes  reviews cleared  paw cost
-    "quick":   dict(need=1, secs=10, pct=80, modes=False, reviews=False, cost=30),
-    "flash":   dict(need=2, secs=5,  pct=80, modes=False, reviews=False, cost=60),
-    "triple":  dict(need=3, secs=10, pct=80, modes=True,  reviews=False, cost=100),
-    "dragon":  dict(need=3, secs=5,  pct=85, modes=False, reviews=True,  cost=150),
+    "quick":   dict(need=1, secs=10, pct=80, modes=False, reviews=False, cost=120),
+    "flash":   dict(need=2, secs=5,  pct=80, modes=False, reviews=False, cost=240),
+    "triple":  dict(need=3, secs=10, pct=80, modes=True,  reviews=False, cost=400),
+    "dragon":  dict(need=3, secs=5,  pct=85, modes=False, reviews=True,  cost=600),
 }
 MODE_BITS = {"meaning": 1, "reverse": 2, "reading": 4, "cloze": 8}
 RESCUE_EVERY = 7                       # days between rescues
+
+# Paw points for a finished quiz. 75% earns the base unit (16); every 5% more adds one unit.
+# Quiz length and the timer then scale it in quarters, so the result is always a whole number.
+QUIZ_PAW_UNIT, QUIZ_PAW_FROM = 16, 75
+LENGTH_QUARTERS = ((20, 5), (10, 4), (0, 2))                 # 20+ questions ×1¼, 10 ×1, 5 ×½
+SPEED_QUARTERS = ((5, 5), (10, 4), (15, 3), (20, 2))         # 5 s ×1¼, 10 s ×1, 15 s ×¾, 20 s ×½; no timer ×¼
+
+
+def quiz_paw(pct: int, total: int, secs: int) -> dict | None:
+    """Paw points for a quiz: {"points", "base", "length", "speed"} (bonuses as whole +/- points), or None."""
+    if not total or pct < QUIZ_PAW_FROM:
+        return None
+    base = QUIZ_PAW_UNIT * (1 + (min(int(pct), 100) - QUIZ_PAW_FROM) // 5)
+    lq = next(q for n, q in LENGTH_QUARTERS if total >= n)
+    sq = next((q for s, q in SPEED_QUARTERS if 0 < secs <= s), 1)
+    after_len = base * lq // 4                                # base is a multiple of 16: both steps stay whole
+    points = after_len * sq // 4
+    return {"points": points, "base": base, "length": after_len - base, "speed": points - after_len}
 
 
 def rescue_tier(streak_len: int) -> str | None:
@@ -374,7 +392,7 @@ def _daily(f: Facts, new: list):
     if not f.streak["studied_today"]:
         return
     c, uid, day = f.c, f.uid, f.today.isoformat()
-    _paw(c, uid, f"day:{day}", 1)
+    _paw(c, uid, f"day:{day}", 4)
     cur = f.streak["current"]
     if cur >= 7 and cur % 7 == 0 and f.n("naps") < MAX_NAPS and _once(c, uid, f"nap:{day}"):
         _add(c, uid, "naps", 1)
@@ -868,7 +886,7 @@ def on_quiz_stop(uid: int, answered: int):
 
 
 def on_quiz_end(uid: int, s: dict, mode: str, q: dict = None) -> list:
-    """A quiz finished: accuracy and speed badges, perfect-quiz points, rescue progress."""
+    """A quiz finished: accuracy and speed badges, paw points for the score, rescue progress."""
     with conn() as c:
         f = Facts(c, uid)
         new = []
@@ -879,12 +897,11 @@ def on_quiz_end(uid: int, s: dict, mode: str, q: dict = None) -> list:
                 _add(c, uid, "q80")
             if pct == 100:
                 _add(c, uid, "q100")
-                _paw(c, uid, f"perfect:{time.time():.6f}", 5)
             if flash and pct >= 80:
                 _add(c, uid, "flash80")
             if flash and pct >= 90 and avg is not None and avg < 3000:
                 _add(c, uid, "flash90")
-            if flash and pct == 100 and avg is not None and avg < 2500:
+            if flash and pct == 100 and avg is not None and avg < 2000:
                 _add(c, uid, "flash_gold")
             # rescue challenge
             st = rescue_status(f)
@@ -894,7 +911,10 @@ def on_quiz_end(uid: int, s: dict, mode: str, q: dict = None) -> list:
                     _add(c, uid, "rescue_done")
                     if bit:
                         _set(c, uid, "rescue_modes", f.n("rescue_modes") | bit)
-            f.refresh()
+        paw = quiz_paw(s["pct"], s["total"], s.get("time_limit") or 0)
+        if paw and paw["points"]:
+            _paw(c, uid, f"quiz:{time.time():.6f}", paw["points"])
+        f.refresh()
         _quiz_end_waves(f, s, mode, q or {})
         _quiz_rules(f, new)
         _streak_rules(f, new)
@@ -904,7 +924,7 @@ def on_quiz_end(uid: int, s: dict, mode: str, q: dict = None) -> list:
         _wave_rules(f, new)
         if (q or {}).get("trial") and s["total"] >= TRIAL["total"] and s["pct"] >= TRIAL["pct"]:
             _award(c, uid, f.owned, "maneki_legend", new)
-        return {"new_badges": new, **summary(f)}
+        return {"new_badges": new, "quiz_paw": paw, **summary(f)}
 
 
 def _quiz_end_waves(f: Facts, s: dict, mode: str, q: dict):
