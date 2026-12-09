@@ -21,7 +21,8 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
   const [settings, setSettings] = useState(() => {
     if (preset) return preset
     const last = presetMissed ? null : loadLast()
-    if (last?.level && !open.includes(last.level)) return { ...last, level: defaultLevel, topic: null }
+    if ((last?.level && !open.includes(last.level)) || (last && !last.level && open.length < 2))
+      return { ...last, level: open.includes(defaultLevel) ? defaultLevel : open[open.length - 1], topic: null }
     return last || { mode: 'meaning', level: defaultLevel, topic: null, missed: presetMissed, count: 10, retry: false, timeLimit: 30 }
   })
   const [phase,    setPhase]    = useState('setup')        // setup | question | end

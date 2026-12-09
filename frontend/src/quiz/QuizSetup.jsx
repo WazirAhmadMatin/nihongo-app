@@ -54,7 +54,9 @@ export default function QuizSetup({ settings, onChange, onStart, loading, hearts
   const [topics, setTopics] = useState([])
   const [prog,   setProg]   = useState(null)
   const [counts, setCounts] = useState({})
-  const [last]  = useState(loadLast)
+  const [saved] = useState(loadLast)
+  // "Same as last time" only when that quiz can still be played (its level is open; "mixed" needs two)
+  const last = saved && (saved.level ? open.includes(saved.level) : saved.missed || open.length > 1) ? saved : null
   const advance = useRef(null)
   const touch   = useRef(null)
   const { t, num, fa, lang } = useT()
@@ -120,7 +122,7 @@ export default function QuizSetup({ settings, onChange, onStart, loading, hearts
   )
   else if (step === 1) body = (
     <div className="options">
-      {LEVELS.map(l => {
+      {LEVELS.filter(l => l || open.length > 1).map(l => {      // "mixed" only when there's more than one
         const locked = !!l && !open.includes(l)
         return (
           <Option key={String(l)} selected={level === l} locked={locked}
