@@ -69,7 +69,7 @@ export const BADGE_FAMILY = {
   quick_kitten: 'speed', cheetah_cub: 'speed', cheetah: 'speed', lightning_cheetah: 'speed',
   inbox_zero: 'review', clean_week: 'review', long_memory: 'review', elephant_cat: 'review', old_friend: 'review',
   phoenix_cat: 'rescue', dragon_cat: 'rescue', never_give_up: 'rescue', iron_paws: 'rescue',
-  nap_day: 'streak', rescued: 'rescue', nap_used: 'streak',
+  nap_day: 'streak', rescued: 'rescue', nap_used: 'streak', levels_open: 'challenge',
   grad_n5: 'challenge',
   grad_n4: 'challenge',
   grad_n3: 'challenge',

@@ -16,7 +16,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-import alerts, gifs, rewards, userdb, vocab
+import alerts, gifs, rewards, romaji, userdb, vocab
 import logging
 log = logging.getLogger("api")
 from auth import current_user, DEV_MODE
@@ -124,6 +124,7 @@ class SettingsRequest(BaseModel):
     public_name: Optional[str] = None
     exam_date: Optional[str] = None
     lang: Optional[str] = None
+    romaji: Optional[bool] = None
 
 # ── Words ──────────────────────────────────────────────────────────────────────
 @app.get("/health")
@@ -157,10 +158,29 @@ def get_topics(level: str):
                         headers=STATIC)
 
 
+LOCKED_MSG = "This level is locked. Know 60% of the N5 words and 70% of the N4 words to open it."
+
+
+def open_levels(uid: int) -> list[str]:
+    return userdb.levels(uid)["unlocked"]
+
+
+def check_level(uid: int, level: Optional[str]):
+    if level and level.upper() in vocab.LEVELS and level.upper() not in open_levels(uid):
+        raise HTTPException(403, LOCKED_MSG)
+
+
+def in_open(uid: int, words: list[dict]) -> list[dict]:
+    ok = set(open_levels(uid))
+    return [w for w in words if w["level"] in ok]
+
+
 @app.get("/words")
 def get_words(level: Optional[str] = None, topic: Optional[int] = None,
               search: Optional[str] = None, limit: int = 100, offset: int = 0,
               uid: int = Depends(me)):
+    if level and level.upper() != "MY":
+        check_level(uid, level)
     if search and search.strip() and offset == 0:
         rewards.on_search(uid)               # Detective: searched the word list 50 times
     if level and level.upper() == "MY":
@@ -174,6 +194,8 @@ def get_words(level: Optional[str] = None, topic: Optional[int] = None,
             words = [w for w in words if w["topic_no"] == topic]
     else:
         words = filter_words(level, topic)
+    if not level:
+        words = in_open(uid, words)
     limit = max(1, min(limit, 500))
     page = words[offset:offset + limit]
     ids = [w["id"] for w in page]
@@ -216,7 +238,8 @@ def get_me(uid: int = Depends(me)):
     q = userdb.queue(uid, limit=0)
     return {
         "user": {k: user[k] for k in ("user_id", "first_name", "level", "new_per_day",
-                                      "tz", "public_name", "exam_date", "lang")},
+                                      "tz", "public_name", "exam_date", "lang", "romaji")},
+        "levels": userdb.levels(uid, user),
         "today": {"due": q["due"], "new": q["new"], "done": q["done_today"]},
         "streak": userdb.streak(uid, user),
         "rewards": {k: r.get(k) for k in ("paw", "naps", "rescue", "nap_used", "rank")},
@@ -230,6 +253,8 @@ def put_settings(req: SettingsRequest, uid: int = Depends(me)):
     try:
         user = userdb.update_settings(uid, **values)
     except ValueError as e:
+        if str(e) == "locked":
+            raise HTTPException(403, LOCKED_MSG)
         raise HTTPException(400, str(e))
     return {"ok": True, "user": user}
 
@@ -336,6 +361,22 @@ def quiz_order(pool: list[str], history: dict, total: int, missed_only: bool = F
     return order
 
 
+def quiz_romaji(w: dict, mode: str, choices: list[dict]) -> dict:
+    """Rōmaji for an N5 question (shown if the user turned it on): the word (not when the
+    question is its reading), the options, and a fill-in-the-blank sentence without the answer."""
+    out = {"choices": [None if mode == "meaning" else
+                       romaji.of_choice(c["text"], BY_ID.get(c.get("word_id")) if c.get("word_id") else None)
+                       for c in choices]}
+    if mode == "meaning":
+        out["word"] = w.get("romaji") or None
+    ex = romaji.example(w["id"])
+    if mode == "cloze" and ex and ex["target"]:
+        out["sentence"] = [ex["pre"], ex["post"]]
+    if mode == "meaning" and ex:
+        out["example"] = vocab.public(w).get("example_romaji")
+    return out
+
+
 def _make_card(uid: int, q: dict, index: int) -> dict:
     """Build question number index+1 of this quiz: {"payload": what the app shows, "current": the
     word and its options, kept to check the answer}."""
@@ -348,6 +389,7 @@ def _make_card(uid: int, q: dict, index: int) -> dict:
     userdb.save_last_choices(uid, wid, q["mode"], choices)
     payload = {"card_number": index + 1, "quiz_total": q["total"], "time_limit": q["time_limit"],
                **card_payload(w, q["mode"], lang), "choices": [c["text"] for c in choices],
+               **({"roma": quiz_romaji(w, q["mode"], choices)} if w["level"] == "N5" else {}),
                # what the app needs to mark the answer the moment it is tapped (the server still records
                # and checks it); a determined user could read this, which is fine for a study quiz
                "reveal": {"answer": answer_of(w, q["mode"], lang), "why": [c["why"] for c in choices],
@@ -387,7 +429,9 @@ def quiz_start(req: QuizStartRequest, uid: int = Depends(me)):
         if req.level:
             words = [w for w in words if w["level"] == req.level.upper()]
     else:
+        check_level(uid, req.level)
         words = filter_words(req.level, req.topic)
+    words = in_open(uid, words)               # "all levels" means the open ones
     pool = mode_pool(words, req.mode)
     if not pool:
         if req.mode == "cloze":

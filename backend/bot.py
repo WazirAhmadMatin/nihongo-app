@@ -207,8 +207,8 @@ async def _set(update: Update, ok_key: str, fmt: dict = None, **values):
     try:
         userdb.update_settings(user["user_id"], **values)
         await update.message.reply_text("✅ " + tr(user, ok_key, **(fmt or {})))
-    except ValueError:
-        await update.message.reply_text(tr(user, "bad_value"))
+    except ValueError as e:
+        await update.message.reply_text(tr(user, "level_locked" if str(e) == "locked" else "bad_value"))
 
 
 async def level_cmd(update, ctx):

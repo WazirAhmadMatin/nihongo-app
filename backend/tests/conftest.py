@@ -96,6 +96,18 @@ def client():
 
 @pytest.fixture
 def user():
-    """A fresh user id (bigger than 32 bits, like real Telegram ids) and its auth headers."""
+    """A fresh user id (bigger than 32 bits, like real Telegram ids) and its auth headers.
+    Every level is open for it, so tests can use N3–N1 (see `locked_user` for a brand-new one)."""
+    import userdb
+    uid = 7_000_000_000 + random.randint(1, 999_999_999)
+    userdb.ensure_user(uid, "Tester")
+    with userdb.conn() as c:
+        c.execute("UPDATE users SET unlocked=? WHERE user_id=?", (",".join(userdb.LOCKED_LEVELS), uid))
+    return uid, {"X-Telegram-Init-Data": init_data(uid)}
+
+
+@pytest.fixture
+def locked_user():
+    """A brand-new user: only N5 and N4 are open."""
     uid = 7_000_000_000 + random.randint(1, 999_999_999)
     return uid, {"X-Telegram-Init-Data": init_data(uid)}

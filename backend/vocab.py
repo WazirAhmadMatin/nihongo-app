@@ -115,5 +115,11 @@ def search(q: str, level: Optional[str] = None, limit: int = 0) -> list[dict]:
 
 
 def public(w: dict) -> dict:
-    """Word as sent to clients."""
-    return {k: v for k, v in w.items() if k != "pos_list"}
+    """Word as sent to clients (N5 words also with their example sentence in rōmaji)."""
+    out = {k: v for k, v in w.items() if k != "pos_list"}
+    if w.get("level") == "N5":
+        import romaji
+        ex = romaji.example(w["id"])
+        if ex:
+            out["example_romaji"] = " ".join(x for x in (ex["pre"], ex["target"], ex["post"]) if x).replace(" .", ".").replace(" ,", ",")
+    return out

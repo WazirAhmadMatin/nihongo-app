@@ -90,6 +90,7 @@ export default function BadgePopup() {
   if (b.id === 'nap_day')       { kicker = t('napEarnedKicker'); title = t('napEarned'); body = t('napEarnedSub') }
   else if (b.id === 'rescued')  { kicker = t('rescuedKicker');   title = t('rescued');   body = t('rescuedSub') }
   else if (b.id === 'nap_used') { kicker = t('napUsedKicker');   title = t('napUsed');   body = t('napUsedSub') }
+  else if (b.id === 'levels_open') { kicker = t('levelsOpenKicker'); title = t('levelsOpen'); body = t('levelsOpenSub') }
   else {
     const tx = badgeText(b.id, lang)
     title = tx.name; jp = tx.jp; body = tx.hint

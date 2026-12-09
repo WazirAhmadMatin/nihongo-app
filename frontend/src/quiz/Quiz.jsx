@@ -10,13 +10,17 @@ import { rescuePreset } from '../badges/RescueCard'
 import { prefetchCats } from './catStock'
 import { useFocus } from '../hooks/useTelegram'
 import Trail from '../Trail'
+import { useOpenLevels } from '../levels'
 import { music } from '../music'
 
 export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset = null }) {
-  // Start from the last quiz's settings when there are some (the level of the user, if new)
+  const open = useOpenLevels()
+  // Start from the last quiz's settings when there are some (the level of the user, if new);
+  // a level that is locked now goes back to the user's own
   const [settings, setSettings] = useState(() => {
     if (preset) return preset
     const last = presetMissed ? null : loadLast()
+    if (last?.level && !open.includes(last.level)) return { ...last, level: defaultLevel, topic: null }
     return last || { mode: 'meaning', level: defaultLevel, topic: null, missed: presetMissed, count: 10, retry: false, timeLimit: 30 }
   })
   const [phase,    setPhase]    = useState('setup')        // setup | question | end

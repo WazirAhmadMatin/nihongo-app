@@ -150,7 +150,7 @@ export const TIER = {
   quick_kitten: 'bronze', cheetah_cub: 'silver', cheetah: 'gold', lightning_cheetah: 'sakura',
   inbox_zero: 'bronze', clean_week: 'silver', long_memory: 'silver', elephant_cat: 'gold', old_friend: 'gold',
   phoenix_cat: 'silver', dragon_cat: 'sakura', never_give_up: 'gold', iron_paws: 'gold',
-  nap_day: 'gold', rescued: 'sakura', nap_used: 'silver',
+  nap_day: 'gold', rescued: 'sakura', nap_used: 'silver', levels_open: 'sakura',
   grad_n5: 'bronze',
   grad_n4: 'silver',
   grad_n3: 'gold',
