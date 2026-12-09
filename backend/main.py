@@ -336,26 +336,38 @@ def quiz_order(pool: list[str], history: dict, total: int, missed_only: bool = F
     return order
 
 
-def next_card(uid: int, q: dict) -> dict:
-    """Take the next word in this quiz's order, remember it (and its options), return the card."""
+def _make_card(uid: int, q: dict, index: int) -> dict:
+    """Build question number index+1 of this quiz: {"payload": what the app shows, "current": the
+    word and its options, kept to check the answer}."""
     order = q.get("order") or []
-    if q["done"] < len(order):
-        wid = order[q["done"]]
-    else:                                   # pool smaller than the number of questions: repeat
-        wid = random.choice(q["pool"])
-    q["seen"].append(wid)
+    wid = order[index] if index < len(order) else random.choice(q["pool"])   # small pool: repeat
     w = BY_ID[wid]
-    # Never the same layout twice in a row: the right answer moves, earlier wrong options are swapped
-    choices = make_choice_details(w, q["mode"], last=userdb.last_choices(uid, wid, q["mode"]),
-                                  lang=q.get("lang", "en"))
-    userdb.save_last_choices(uid, wid, q["mode"], choices)
-    q["current"] = {"word_id": wid, "choices": choices}
     lang = q.get("lang", "en")
-    return {"card_number": q["done"] + 1, "quiz_total": q["total"], "time_limit": q["time_limit"],
-            **card_payload(w, q["mode"], lang), "choices": [c["text"] for c in q["current"]["choices"]],
-            # what the app needs to mark the answer the moment it is tapped (the server still records
-            # and checks it); a determined user could read this, which is fine for a study quiz
-            "reveal": {"answer": answer_of(w, q["mode"], lang), "why": [c["why"] for c in choices], "word": public(w)}}
+    # Never the same layout twice in a row: the right answer moves, earlier wrong options are swapped
+    choices = make_choice_details(w, q["mode"], last=userdb.last_choices(uid, wid, q["mode"]), lang=lang)
+    userdb.save_last_choices(uid, wid, q["mode"], choices)
+    payload = {"card_number": index + 1, "quiz_total": q["total"], "time_limit": q["time_limit"],
+               **card_payload(w, q["mode"], lang), "choices": [c["text"] for c in choices],
+               # what the app needs to mark the answer the moment it is tapped (the server still records
+               # and checks it); a determined user could read this, which is fine for a study quiz
+               "reveal": {"answer": answer_of(w, q["mode"], lang), "why": [c["why"] for c in choices],
+                          "word": public(w)}}
+    return {"payload": payload, "current": {"word_id": wid, "choices": choices}}
+
+
+def next_card(uid: int, q: dict) -> dict:
+    """Move on to the next question and return it. The one after it is built now too and sent along
+    as "upcoming", so the app can show it the moment an answer is tapped, without waiting for us."""
+    nxt = q.pop("upcoming", None)
+    if not nxt or nxt["payload"]["card_number"] != q["done"] + 1:
+        nxt = _make_card(uid, q, q["done"])
+    q["seen"].append(nxt["current"]["word_id"])
+    q["current"] = nxt["current"]
+    card = dict(nxt["payload"])
+    if q["done"] + 1 < q["total"]:
+        q["upcoming"] = _make_card(uid, q, q["done"] + 1)
+        card["upcoming"] = q["upcoming"]["payload"]
+    return card
 
 
 @app.post("/quiz/start")
@@ -457,7 +469,9 @@ def quiz_answer(req: AnswerRequest, uid: int = Depends(me)):
         result["rewards"] = r
         userdb.delete_quiz(uid)
     else:
-        result["next_card"] = next_card(uid, q)
+        card = next_card(uid, q)
+        result["upcoming"] = card.pop("upcoming", None)
+        result["next_card"] = card
         userdb.save_quiz(uid, q)
     return result
 

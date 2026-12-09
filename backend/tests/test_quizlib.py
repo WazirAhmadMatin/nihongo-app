@@ -71,3 +71,22 @@ def test_reverse_options_share_the_answers_script():
     for w in random.sample(mode_pool(vocab.WORDS, "reverse"), 120):
         opts = make_choice_details(w, "reverse")
         assert _script(w["kanji"]) in {_script(c["text"]) for c in opts if not c["correct"]}
+
+
+def test_options_include_look_and_sound_alikes_but_never_the_same_word():
+    import random
+    from vocab import WORDS, BY_ID
+    from quizlib import same_word, look_alikes, sound_alikes, _kanji, _sound
+    random.seed(7)
+    kikai = next(w for w in WORDS if w["kanji"] == "機会")
+    assert "機械" in [w["kanji"] for w in sound_alikes(kikai, "reverse")]          # きかい / きかい
+    seikatsu = next(w for w in WORDS if w["kanji"] == "生活")
+    kana = next(w for w in WORDS if w["kanji"] == "せいかつ")
+    assert same_word(seikatsu, kana) and kana not in sound_alikes(seikatsu, "meaning")
+    assert all(_kanji(w["kanji"]) & {"生", "活"} for w in look_alikes(seikatsu, "meaning"))
+    hits = 0
+    for w in random.sample([w for w in WORDS if _kanji(w["kanji"])], 150):
+        cs = [BY_ID[c["word_id"]] for c in make_choice_details(w, "reverse") if not c["correct"] and c["word_id"]]
+        assert not any(same_word(w, c) for c in cs)
+        hits += any(_kanji(c["kanji"]) & _kanji(w["kanji"]) or _sound(c) == _sound(w) for c in cs)
+    assert hits > 150 * .6

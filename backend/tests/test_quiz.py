@@ -156,3 +156,19 @@ def test_missed_quiz_asks_the_most_missed_words_first():
     order = main.quiz_order(["a", "b", "c", "d"], {"a": (1, 0), "b": (2, 1), "c": (3, 0), "d": (4, 0)}, 3,
                             missed_only=True, wrong={"a": 1, "b": 5, "c": 3, "d": 1})
     assert order == ["b", "c", "a"]           # 5, 3, then the 1s by who was asked longest ago
+
+
+def test_next_question_is_sent_ahead(client, user):
+    """Each reply carries the question after the next one, so the app never waits between questions."""
+    uid, h = user
+    card = client.post("/quiz/start", json={"level": "N5", "mode": "meaning", "total": 4}, headers=h).json()
+    ahead = card["upcoming"]
+    assert ahead["card_number"] == 2 and "upcoming" not in ahead and ahead["reveal"]["answer"] in ahead["choices"]
+    for n in range(2, 5):
+        d = client.post("/quiz/answer", json={"answer": right_answer(uid)}, headers=h).json()
+        assert d["next_card"] == ahead, "the question shown early must be the one the server checks"
+        assert right_answer(uid) == ahead["reveal"]["answer"]
+        ahead = d["upcoming"]
+        assert (ahead is None) == (n == 4) and (ahead is None or ahead["card_number"] == n + 1)
+    d = client.post("/quiz/answer", json={"answer": right_answer(uid)}, headers=h).json()
+    assert d["finished"] and d["summary"]["correct"] == 4
