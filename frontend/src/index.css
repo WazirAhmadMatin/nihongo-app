@@ -217,7 +217,7 @@ button.row:active { background: var(--sunken); }
 [data-theme="dark"] .seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--text); box-shadow: 0 3px 0 var(--drop); }
 .seg.scroll { overflow-x: auto; scrollbar-width: none; }
 .seg.scroll::-webkit-scrollbar { display: none; }
-.seg.scroll button { flex: 1 0 auto; min-width: 42px; padding: 0 9px; }
+.seg.scroll button { flex: 1 1 auto; min-width: 0; padding: 0 6px; white-space: nowrap; }
 
 /* ── Level tag ─────────────────────────────────────────────── */
 .lv {
