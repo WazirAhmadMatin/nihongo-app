@@ -53,12 +53,10 @@ def event(client, h, name, value="", tier=0):
 
 
 # ── Challenge ──────────────────────────────────────────────────────────────────
-def test_graduates_go_level_by_level(client, user, clock):
-    uid, h = user
-    r = play(client, h, "1" * 18 + "00", level="N4")          # 90% at N4 first
-    assert "grad_n4" not in ids(r["new_badges"])               # needs N5 Graduate
-    r = play(client, h, "1" * 19 + "0", level="N5")
-    assert {"grad_n5", "grad_n4"} <= set(ids(r["new_badges"]))  # N4 was waiting
+def test_graduates_are_level_medals(client, user, clock):
+    uid, h = user                                              # the level ladder decides which level is open,
+    r = play(client, h, "1" * 18 + "00", level="N4")          # so a graduate needs no other graduate
+    assert "grad_n4" in ids(r["new_badges"])
 
 
 def test_graduate_needs_20_questions_and_90_percent(client, user, clock):

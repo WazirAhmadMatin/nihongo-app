@@ -63,7 +63,13 @@ export default function ReviewTab({ onDone }) {
   const item = queue[0]
   const w = item?.word
   useFocus(!!w)
-  const { me } = useMe()
+  const { me, reload } = useMe()
+  const [heartToast, setHeartToast] = useState(0)
+  useEffect(() => {
+    if (!heartToast) return
+    const id = setTimeout(() => setHeartToast(0), 2200)
+    return () => clearTimeout(id)
+  }, [heartToast])
   const roma = !!me?.user?.romaji && w?.level === 'N5'          // rōmaji for N5 words, if turned on
 
   function reveal() {
@@ -88,7 +94,9 @@ export default function ReviewTab({ onDone }) {
     // save in the background; if it fails, say so and put the card back
     const id = w.id
     graded.current.add(id)
-    const p = (saving.current.get(id) || Promise.resolve()).then(() => api.grade(id, g)).catch(e => {
+    const p = (saving.current.get(id) || Promise.resolve()).then(() => api.grade(id, g)).then(r => {
+      if (r?.heart_earned) { setHeartToast(n => n + 1); reload?.() }        // practice earned a heart back
+    }).catch(e => {
       alert(serverMsg(e.message))
       setSession(s => ({ done: s.done - 1, again: s.again - (g === 0 ? 1 : 0) }))
       setQueue(q => [item, ...q.filter(x => x.word.id !== id)])
@@ -142,6 +150,7 @@ export default function ReviewTab({ onDone }) {
         <span>{t('left', queue.length)}</span>
       </div>
 
+      {heartToast > 0 && <div className="heart-toast" role="status">+1 ❤️ {t('heartEarned')}</div>}
       <div className={`tango ${turning ? 'turn' : ''}`} onClick={reveal}
         role={shown ? undefined : 'button'} aria-label={shown ? undefined : t('showAnswerBtn')}
         style={{ cursor: shown ? 'default' : 'pointer' }}>

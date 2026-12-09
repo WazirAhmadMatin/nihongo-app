@@ -23,6 +23,10 @@ if not os.getenv("DATABASE_URL"):
 from fastapi.testclient import TestClient     # noqa: E402
 from telegram.request import BaseRequest      # noqa: E402
 import bot, main                              # noqa: E402
+import userdb                                 # noqa: E402
+
+# Most tests answer wrong on purpose: give them hearts enough (test_hearts sets the real number)
+userdb.HEARTS_MAX = 1_000_000
 
 TG_CALLS: list[tuple[str, dict]] = []         # every Bot API call the bot tried to make
 TG_BLOCKED: set[int] = set()                   # chats that "blocked the bot": sendMessage answers 403
@@ -102,12 +106,12 @@ def user():
     uid = 7_000_000_000 + random.randint(1, 999_999_999)
     userdb.ensure_user(uid, "Tester")
     with userdb.conn() as c:
-        c.execute("UPDATE users SET unlocked=? WHERE user_id=?", (",".join(userdb.LOCKED_LEVELS), uid))
+        c.execute("UPDATE users SET unlocked=? WHERE user_id=?", (",".join(userdb.LADDER), uid))
     return uid, {"X-Telegram-Init-Data": init_data(uid)}
 
 
 @pytest.fixture
 def locked_user():
-    """A brand-new user: only N5 and N4 are open."""
+    """A brand-new user: only N5 is open."""
     uid = 7_000_000_000 + random.randint(1, 999_999_999)
     return uid, {"X-Telegram-Init-Data": init_data(uid)}

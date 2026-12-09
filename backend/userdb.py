@@ -324,7 +324,8 @@ def init():
             c.execute(stmt)
         # columns added after the first release (CREATE TABLE IF NOT EXISTS skips old tables)
         added = (("lang", "TEXT DEFAULT 'en'"), ("blocked_at", TYPES["FLOAT"]),
-                 ("unlocked", "TEXT DEFAULT ''"), ("romaji", "INTEGER DEFAULT 0"))
+                 ("unlocked", "TEXT DEFAULT ''"), ("romaji", "INTEGER DEFAULT 0"),
+                 ("hearts", "INTEGER"), ("hearts_at", TYPES["FLOAT"]), ("hearts_day", "TEXT"))
         if IS_PG:
             for col, typ in added:
                 c.execute(f"ALTER TABLE users ADD COLUMN IF NOT EXISTS {col} {typ}")
@@ -343,8 +344,8 @@ def ensure_user(user_id: int, first_name: str = None, username: str = None,
     with _lock, conn() as c:
         row = c.execute("SELECT * FROM users WHERE user_id=?", (user_id,)).fetchone()
         if not row:
-            c.execute("INSERT INTO users(user_id, first_name, username, created_at, chat_id) "
-                      "VALUES (?,?,?,?,?)", (user_id, first_name, username, time.time(), chat_id))
+            c.execute("INSERT INTO users(user_id, first_name, username, created_at, chat_id, level) "
+                      "VALUES (?,?,?,?,?,?)", (user_id, first_name, username, time.time(), chat_id, LADDER[0]))
         else:
             sets, args = [], []
             for k, v in (("first_name", first_name), ("username", username), ("chat_id", chat_id)):
@@ -778,44 +779,114 @@ def delete_quiz(user_id: int):
         c.execute("DELETE FROM quiz_sessions WHERE user_id=?", (user_id,))
 
 
-# ── Level locks ───────────────────────────────────────────────────────────────
-# N5 and N4 are open from the start. N3, N2 and N1 open together once you know 60% of
-# the N5 words and 70% of the N4 words. A word counts as known when your latest answer to
-# it (a quiz or a review) was right. Once open, levels stay open.
-OPEN_LEVELS = ("N5", "N4")
-UNLOCK_GOALS = {"N5": 60, "N4": 70}
-LOCKED_LEVELS = tuple(lv for lv in vocab.LEVELS if lv not in OPEN_LEVELS)
+# ── Level ladder ──────────────────────────────────────────────────────────────
+# N5 is open from the start. Each level has four medals (rewards.PATH); earning three of
+# them opens the next level: N5 → N4 → N3 → N2 → N1. Open levels stay open, and so do
+# levels a user had already studied (or chosen) before the ladder came.
+LADDER = vocab.LEVELS                       # N5, N4, N3, N2, N1
+PATH_NEED = 3
+
+
+def known_per_level(c, user_id: int) -> dict:
+    """{level: words whose latest answer (quiz or review) was right}"""
+    last = {}
+    for wid, ok in c.execute("SELECT word_id, correct FROM reviews WHERE user_id=? ORDER BY ts", (user_id,)):
+        last[wid] = ok
+    out = {lv: 0 for lv in vocab.LEVELS}
+    for wid, ok in last.items():
+        w = vocab.BY_ID.get(wid)
+        if w and ok and w["level"] in out:
+            out[w["level"]] += 1
+    return out
 
 
 def levels(user_id: int, user: Optional[dict] = None) -> dict:
-    """{"unlocked": [...], "goals": {"N5": {known, total, pct, goal, need}, …}, "just_unlocked": bool}"""
+    """{"unlocked": [...], "next": "N4" or None, "path": {"N5": [medal ids owned]…}, "need": 3,
+    "just_unlocked": "N4" or None}"""
     user = user or get_user(user_id) or {}
-    last = {}
     with conn() as c:
-        for wid, ok in c.execute("SELECT word_id, correct FROM reviews WHERE user_id=? ORDER BY ts", (user_id,)):
-            last[wid] = ok
-    known, studied = {lv: 0 for lv in vocab.LEVELS}, set()
-    for wid, ok in last.items():
-        w = vocab.BY_ID.get(wid)
-        if w and w["level"] in known:
-            studied.add(w["level"])
-            known[w["level"]] += 1 if ok else 0
-    goals = {}
-    for lv, goal in UNLOCK_GOALS.items():
-        total = sum(1 for w in vocab.WORDS if w["level"] == lv)
-        need = -(-total * goal // 100)                       # rounded up
-        goals[lv] = {"known": known[lv], "total": total, "goal": goal, "need": need,
-                     "pct": round(known[lv] / total * 100) if total else 0}
+        owned = {r[0] for r in c.execute("SELECT badge_id FROM badges WHERE user_id=?", (user_id,))}
+        studied = {vocab.BY_ID[r[0]]["level"] for r in c.execute(
+            "SELECT DISTINCT word_id FROM reviews WHERE user_id=?", (user_id,)) if r[0] in vocab.BY_ID}
     kept = {x for x in (user.get("unlocked") or "").split(",") if x}
-    passed = all(g["known"] >= g["need"] for g in goals.values())
-    just = passed and not set(LOCKED_LEVELS) <= kept
-    if just:                                                  # remember it: they stay open
+    path = {lv: [m for m in (f"{lv.lower()}_words", f"{lv.lower()}_ace", f"{lv.lower()}_allround",
+                             f"grad_{lv.lower()}") if m in owned] for lv in LADDER}
+    earned = {LADDER[0]}
+    for i, lv in enumerate(LADDER[1:], 1):               # each level opens with 3 medals of the one before
+        if len(path[LADDER[i - 1]]) >= PATH_NEED:
+            earned.add(lv)
+    just = None
+    fresh = earned - kept - {LADDER[0]}
+    if fresh:                                            # remember it: opened levels stay open
+        just = max(fresh, key=LADDER.index)
         with _lock, conn() as c:
-            c.execute("UPDATE users SET unlocked=? WHERE user_id=?", (",".join(LOCKED_LEVELS), user_id))
-        kept |= set(LOCKED_LEVELS)
-    # levels you already studied (or chose) before the locks came stay open too
-    open_ = set(OPEN_LEVELS) | kept | studied | ({user["level"]} if user.get("level") else set())
-    return {"unlocked": [lv for lv in vocab.LEVELS if lv in open_], "goals": goals, "just_unlocked": just}
+            c.execute("UPDATE users SET unlocked=? WHERE user_id=?", (",".join(sorted(earned | kept, key=LADDER.index)), user_id))
+        kept |= earned
+    open_ = {LADDER[0]} | earned | kept | studied | ({user["level"]} if user.get("level") else set())
+    # a level is open only if every level below it is too (no gaps), except ones already studied
+    unlocked = [lv for lv in LADDER if lv in open_]
+    nxt = next((lv for lv in LADDER if lv not in open_), None)
+    cur = LADDER[LADDER.index(nxt) - 1] if nxt else None   # the level whose medals open `nxt`
+    return {"unlocked": unlocked, "next": nxt, "current": cur, "path": path, "need": PATH_NEED,
+            "just_unlocked": just}
+
+
+# ── Hearts ────────────────────────────────────────────────────────────────────
+# Like Duolingo: 5 hearts; a wrong answer in a quiz costs one. One comes back every 4 hours,
+# all of them come back each new day, reviews earn them back (1 per 10 cards), and paw points
+# can buy a full refill. With no hearts left a quiz can't start (reviews are always free).
+HEARTS_MAX = 5
+HEART_EVERY = 4 * 3600
+HEART_REVIEWS = 10                              # reviews that earn one heart
+REFILL_COST = 50                                # paw points for a full refill
+
+
+def hearts(user_id: int, user: Optional[dict] = None, now: float | None = None) -> dict:
+    """{"hearts", "max", "next_in" (seconds to the next heart, or None when full)}; refills first."""
+    user = user or get_user(user_id) or {}
+    now = now or time.time()
+    day = today(user).isoformat()
+    h, at = user.get("hearts"), user.get("hearts_at") or now
+    h = HEARTS_MAX if h is None else int(h)
+    if user.get("hearts_day") != day:            # a new day: all hearts back
+        h, at = HEARTS_MAX, now
+    elif h < HEARTS_MAX:
+        gained = int((now - at) // HEART_EVERY)
+        if gained:
+            h, at = min(HEARTS_MAX, h + gained), at + gained * HEART_EVERY
+    if h >= HEARTS_MAX:
+        at = now
+    if (h, at, day) != (user.get("hearts"), user.get("hearts_at"), user.get("hearts_day")):
+        with _lock, conn() as c:
+            c.execute("UPDATE users SET hearts=?, hearts_at=?, hearts_day=? WHERE user_id=?", (h, at, day, user_id))
+        if user:
+            user.update(hearts=h, hearts_at=at, hearts_day=day)
+    return {"hearts": h, "max": HEARTS_MAX, "next_in": None if h >= HEARTS_MAX else max(0, int(at + HEART_EVERY - now)),
+            "refill_cost": REFILL_COST}
+
+
+def review_heart(user_id: int) -> bool:
+    """A review was graded: every HEART_REVIEWS reviews earn a heart back (when not full)."""
+    with _lock, conn() as c:
+        c.execute("""INSERT INTO counters(user_id, key, value) VALUES (?, 'heart_reviews', 1)
+                     ON CONFLICT(user_id, key) DO UPDATE SET value=counters.value+1""", (user_id,))
+        n = c.execute("SELECT value FROM counters WHERE user_id=? AND key='heart_reviews'", (user_id,)).fetchone()[0]
+    if n % HEART_REVIEWS or hearts(user_id)["hearts"] >= HEARTS_MAX:
+        return False
+    change_hearts(user_id, +1)
+    return True
+
+
+def change_hearts(user_id: int, delta: int) -> dict:
+    """Lose (negative) or earn hearts; never below 0 or above the maximum."""
+    cur = hearts(user_id)
+    h = max(0, min(HEARTS_MAX, cur["hearts"] + delta))
+    with _lock, conn() as c:
+        if cur["hearts"] >= HEARTS_MAX and h < HEARTS_MAX:      # the refill clock starts now
+            c.execute("UPDATE users SET hearts=?, hearts_at=? WHERE user_id=?", (h, time.time(), user_id))
+        else:
+            c.execute("UPDATE users SET hearts=? WHERE user_id=?", (h, user_id))
+    return hearts(user_id)
 
 
 def quiz_history(user_id: int) -> dict:

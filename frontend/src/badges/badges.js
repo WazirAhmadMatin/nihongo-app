@@ -1,12 +1,12 @@
 // Names and how-to-earn hints for every badge, in English and Persian.
 // The server decides who has earned what (backend/rewards.py); keep the ids in step.
 
-export const FAMILIES = ['legend', 'streak', 'accuracy', 'speed', 'review', 'rescue', 'challenge', 'topics', 'goals', 'combo', 'seasonal', 'fun', 'secret']
+export const FAMILIES = ['legend', 'path', 'streak', 'accuracy', 'speed', 'review', 'rescue', 'challenge', 'topics', 'goals', 'combo', 'seasonal', 'fun', 'secret']
 
 export const FAMILY_NAMES = {
-  en: { legend: 'Legend', streak: 'Every day', accuracy: 'Few mistakes', speed: 'Speed', review: 'Review', rescue: 'Comebacks',
+  en: { legend: 'Legend', path: 'Level path', streak: 'Every day', accuracy: 'Few mistakes', speed: 'Speed', review: 'Review', rescue: 'Comebacks',
         challenge: 'Challenges', topics: 'Topics', goals: 'Goals', combo: 'Combos', seasonal: 'Seasons', fun: 'Fun', secret: 'Secret' },
-  fa: { legend: 'افسانه', streak: 'هر روز', accuracy: 'کم‌اشتباه', speed: 'سرعت', review: 'مرور', rescue: 'بازگشت',
+  fa: { legend: 'افسانه', path: 'مسیر سطح‌ها', streak: 'هر روز', accuracy: 'کم‌اشتباه', speed: 'سرعت', review: 'مرور', rescue: 'بازگشت',
         challenge: 'چالش‌ها', topics: 'موضوع‌ها', goals: 'هدف‌ها', combo: 'ترکیبی', seasonal: 'فصل‌ها', fun: 'سرگرمی', secret: 'مخفی' },
 }
 
@@ -36,6 +36,21 @@ const B = {
   never_give_up:     ['Never Give Up', 'あきらめない', 'Save a streak, then make it your longest ever on a later day.', 'هرگز تسلیم نشو', 'روزهای پیاپی را نجات دهید و بعد، روزی دیگر، به بهترین رکوردتان برسانید.'],
   iron_paws:         ['Iron Paws', 'てつのて', 'Study 100 days in a row with no Nap Day or rescue. Level 2 at 200 days.', 'پنجه‌های آهنی', '۱۰۰ روز پیاپی بخوانید، بدون روز چرت یا نجات. سطح ۲ در ۲۰۰ روز.'],
   // ── wave 3 ──
+  n5_words: ['N5 Word Hunter', 'たんごハンター N5', 'Know 30% of the N5 words (your latest answer right).', 'شکارچی واژهٔ N5', '۳۰٪ واژه‌های N5 را بلد باشید (آخرین پاسخ درست).'],
+  n5_ace: ['N5 Quiz Ace', 'クイズの達人 N5', 'Get 80% or more in 3 N5 quizzes of 10+ questions.', 'استاد آزمونک N5', 'در ۳ آزمونک N5 با ۱۰ سؤال یا بیشتر، ۸۰٪ یا بیشتر بگیرید.'],
+  n5_allround: ['N5 All-Rounder', 'オールラウンダー N5', 'Get 70% or more in 3 different quiz types at N5 (10+ questions).', 'همه‌فن‌حریف N5', 'در ۳ نوع آزمونک مختلف در N5 (۱۰ سؤال یا بیشتر)، ۷۰٪ یا بیشتر بگیرید.'],
+  n4_words: ['N4 Word Hunter', 'たんごハンター N4', 'Know 30% of the N4 words (your latest answer right).', 'شکارچی واژهٔ N4', '۳۰٪ واژه‌های N4 را بلد باشید (آخرین پاسخ درست).'],
+  n4_ace: ['N4 Quiz Ace', 'クイズの達人 N4', 'Get 80% or more in 3 N4 quizzes of 10+ questions.', 'استاد آزمونک N4', 'در ۳ آزمونک N4 با ۱۰ سؤال یا بیشتر، ۸۰٪ یا بیشتر بگیرید.'],
+  n4_allround: ['N4 All-Rounder', 'オールラウンダー N4', 'Get 70% or more in 3 different quiz types at N4 (10+ questions).', 'همه‌فن‌حریف N4', 'در ۳ نوع آزمونک مختلف در N4 (۱۰ سؤال یا بیشتر)، ۷۰٪ یا بیشتر بگیرید.'],
+  n3_words: ['N3 Word Hunter', 'たんごハンター N3', 'Know 30% of the N3 words (your latest answer right).', 'شکارچی واژهٔ N3', '۳۰٪ واژه‌های N3 را بلد باشید (آخرین پاسخ درست).'],
+  n3_ace: ['N3 Quiz Ace', 'クイズの達人 N3', 'Get 80% or more in 3 N3 quizzes of 10+ questions.', 'استاد آزمونک N3', 'در ۳ آزمونک N3 با ۱۰ سؤال یا بیشتر، ۸۰٪ یا بیشتر بگیرید.'],
+  n3_allround: ['N3 All-Rounder', 'オールラウンダー N3', 'Get 70% or more in 3 different quiz types at N3 (10+ questions).', 'همه‌فن‌حریف N3', 'در ۳ نوع آزمونک مختلف در N3 (۱۰ سؤال یا بیشتر)، ۷۰٪ یا بیشتر بگیرید.'],
+  n2_words: ['N2 Word Hunter', 'たんごハンター N2', 'Know 30% of the N2 words (your latest answer right).', 'شکارچی واژهٔ N2', '۳۰٪ واژه‌های N2 را بلد باشید (آخرین پاسخ درست).'],
+  n2_ace: ['N2 Quiz Ace', 'クイズの達人 N2', 'Get 80% or more in 3 N2 quizzes of 10+ questions.', 'استاد آزمونک N2', 'در ۳ آزمونک N2 با ۱۰ سؤال یا بیشتر، ۸۰٪ یا بیشتر بگیرید.'],
+  n2_allround: ['N2 All-Rounder', 'オールラウンダー N2', 'Get 70% or more in 3 different quiz types at N2 (10+ questions).', 'همه‌فن‌حریف N2', 'در ۳ نوع آزمونک مختلف در N2 (۱۰ سؤال یا بیشتر)، ۷۰٪ یا بیشتر بگیرید.'],
+  n1_words: ['N1 Word Hunter', 'たんごハンター N1', 'Know 30% of the N1 words (your latest answer right).', 'شکارچی واژهٔ N1', '۳۰٪ واژه‌های N1 را بلد باشید (آخرین پاسخ درست).'],
+  n1_ace: ['N1 Quiz Ace', 'クイズの達人 N1', 'Get 80% or more in 3 N1 quizzes of 10+ questions.', 'استاد آزمونک N1', 'در ۳ آزمونک N1 با ۱۰ سؤال یا بیشتر، ۸۰٪ یا بیشتر بگیرید.'],
+  n1_allround: ['N1 All-Rounder', 'オールラウンダー N1', 'Get 70% or more in 3 different quiz types at N1 (10+ questions).', 'همه‌فن‌حریف N1', 'در ۳ نوع آزمونک مختلف در N1 (۱۰ سؤال یا بیشتر)، ۷۰٪ یا بیشتر بگیرید.'],
   grad_n5:           ['N5 Graduate', 'ごうかく N5', 'Get 90% or more in a 20-question N5 quiz.', 'فارغ‌التحصیل N5', 'در یک آزمونک ۲۰ سؤالی N5، ۹۰٪ یا بیشتر بگیرید.'],
   grad_n4:           ['N4 Graduate', 'ごうかく N4', 'Get 90% or more in a 20-question N4 quiz.', 'فارغ‌التحصیل N4', 'در یک آزمونک ۲۰ سؤالی N4، ۹۰٪ یا بیشتر بگیرید.'],
   grad_n3:           ['N3 Graduate', 'ごうかく N3', 'Get 90% or more in a 20-question N3 quiz.', 'فارغ‌التحصیل N3', 'در یک آزمونک ۲۰ سؤالی N3، ۹۰٪ یا بیشتر بگیرید.'],
@@ -152,6 +167,7 @@ export const TIER = {
   phoenix_cat: 'silver', dragon_cat: 'sakura', never_give_up: 'gold', iron_paws: 'gold',
   nap_day: 'gold', rescued: 'sakura', nap_used: 'silver', levels_open: 'sakura',
   grad_n5: 'bronze',
+  n5_words: 'bronze', n5_ace: 'silver', n5_allround: 'silver', n4_words: 'bronze', n4_ace: 'silver', n4_allround: 'silver', n3_words: 'bronze', n3_ace: 'silver', n3_allround: 'silver', n2_words: 'bronze', n2_ace: 'silver', n2_allround: 'silver', n1_words: 'bronze', n1_ace: 'silver', n1_allround: 'silver',
   grad_n4: 'silver',
   grad_n3: 'gold',
   grad_n2: 'gold',

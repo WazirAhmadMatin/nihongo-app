@@ -41,3 +41,34 @@ export function useFocus(on) {
     return () => document.body.classList.remove('focus')
   }, [on])
 }
+
+// While a quiz is running, leaving it (a tab, Telegram's back button, closing the app) asks first,
+// so a stray tap never throws a quiz away.
+let leaveMessage = null
+export function useLeaveGuard(on, message) {
+  useEffect(() => {
+    if (!on) return
+    const tg = window.Telegram?.WebApp
+    leaveMessage = message
+    try { tg?.enableClosingConfirmation?.() } catch { /* older Telegram */ }
+    const onUnload = e => { e.preventDefault(); e.returnValue = '' }
+    window.addEventListener('beforeunload', onUnload)
+    return () => {
+      leaveMessage = null
+      try { tg?.disableClosingConfirmation?.() } catch { /* older Telegram */ }
+      window.removeEventListener('beforeunload', onUnload)
+    }
+  }, [on, message])
+}
+
+// Run go() now, or after the user confirms leaving a running quiz.
+export function confirmLeave(go) {
+  if (!leaveMessage) return go()
+  const msg = leaveMessage
+  const tg = window.Telegram?.WebApp
+  const yes = () => { leaveMessage = null; go() }
+  if (tg?.showConfirm && tg.initData) {
+    try { return tg.showConfirm(msg, ok => { if (ok) yes() }) } catch { /* fall through */ }
+  }
+  if (window.confirm(msg)) yes()
+}

@@ -8,9 +8,10 @@ import QuizQuestion from './QuizQuestion'
 import QuizEnd from './QuizEnd'
 import { rescuePreset } from '../badges/RescueCard'
 import { prefetchCats } from './catStock'
-import { useFocus } from '../hooks/useTelegram'
+import { useFocus, useLeaveGuard } from '../hooks/useTelegram'
 import Trail from '../Trail'
-import { useOpenLevels } from '../levels'
+import { useOpenLevels, useMe } from '../levels'
+import { HeartRow, OutOfHearts } from './Hearts'
 import { music } from '../music'
 
 export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset = null }) {
@@ -37,7 +38,13 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
   const pending = useRef(null)
   const failed  = useRef(false)
   const { t, serverMsg } = useT()
+  const { me, reload } = useMe()
+  const [hearts, setHearts] = useState(() => me?.hearts || null)      // {hearts, max, next_in, refill_cost}
+  const [outOfHearts, setOutOfHearts] = useState(false)
+  const free = !!(settings.rescue || settings.trial)                    // rescue and Final Trial cost no hearts
+  useEffect(() => { if (me?.hearts && phase !== 'question') setHearts(me.hearts) }, [me?.hearts])
   useFocus(phase === 'question')
+  useLeaveGuard(phase === 'question', t('leaveQuiz'))
   // the competitive track while answering, calm again for setup and results
   // harder settings (short timer, high level, reading/fill-in) get a more stressful track
   const [nowPlaying, setNowPlaying] = useState(null)
@@ -59,7 +66,7 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
       const { mode, level, topic, missed, count, timeLimit } = s
       // a rescue challenge doesn't replace your own last settings
       if (!s.rescue && !s.trial) try { localStorage.setItem('quizLast', JSON.stringify(s)) } catch { /* storage off */ }
-      const q = await api.quizStart({ level, topic: missed ? null : topic, total: count, mode, missed_only: missed, time_limit: timeLimit, trial: !!s.trial })
+      const q = await api.quizStart({ level, topic: missed ? null : topic, total: count, mode, missed_only: missed, time_limit: timeLimit, trial: !!s.trial, rescue: !!s.rescue })
       cards.current = { [q.card_number]: q }
       if (q.upcoming) cards.current[q.upcoming.card_number] = q.upcoming
       chain.current = Promise.resolve(); pending.current = null; failed.current = false
@@ -68,19 +75,26 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
       setProgress({ done: 0, total: q.quiz_total, correct: 0 })
       setPhase('question')
       window.scrollTo(0, 0)
-    } catch (e) { alert(serverMsg(e.message)) }
+      setOutOfHearts(false)
+    } catch (e) {
+      if (/hearts/i.test(e.message)) { reload?.(); setPhase('nohearts') }
+      else alert(serverMsg(e.message))
+    }
     finally { setLoading(false); setAuto(false) }
   }
 
   function answer(choice, extra) {
     // move the progress bar at once; the server's numbers replace it when they arrive
     const k = question?.reveal
-    if (k) setProgress(p => ({ ...p, done: p.done + 1, correct: p.correct + (!extra?.timed_out && choice === k.answer ? 1 : 0) }))
+    const right = !extra?.timed_out && choice === k?.answer
+    if (k) setProgress(p => ({ ...p, done: p.done + 1, correct: p.correct + (right ? 1 : 0) }))
+    if (k && !right && !free) setHearts(h => h && { ...h, hearts: Math.max(0, h.hearts - 1) })   // at once; the server confirms
     const p = chain.current.then(() => api.quizAnswer(choice, extra))
     chain.current = p.catch(() => {})
     pending.current = p
     p.then(r => {
       setProgress({ done: r.quiz_done, total: r.quiz_total, correct: r.quiz_correct })
+      if (r.hearts) setHearts(r.hearts)
       for (const c of [r.next_card, r.upcoming]) if (c) cards.current[c.card_number] = c
     }).catch(answerFailed)
     return p
@@ -96,13 +110,15 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
 
   async function next() {
     const n = question.card_number
-    const ready = n < progress.total && cards.current[n + 1]
+    // no hearts left: the server ends the quiz, so wait for its answer instead of the next card
+    const ready = n < progress.total && !(hearts && hearts.hearts <= 0 && !free) && cards.current[n + 1]
     if (ready) { setQuestion(ready); window.scrollTo(0, 0); return }
     let r
     try { r = await pending.current } catch { return }          // answerFailed has said so
     if (failed.current) return
     if (r.finished) {
       setSummary(r.summary); setRewards(r.rewards || null); setPhase('end')
+      setOutOfHearts(!!r.out_of_hearts); reload?.()
       if (!music.isOn()) api.event('silent_quiz')     // Silent Study
     }
     else { setQuestion(r.next_card); window.scrollTo(0, 0) }
@@ -117,9 +133,12 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
     else setPhase('setup')
   }
 
+  if (phase === 'nohearts') return <div className="screen"><OutOfHearts hearts={hearts} onBack={() => setPhase('setup')}
+                                     onRefilled={h => { setHearts(h); setPhase('setup') }} /></div>
   if (phase === 'setup' && auto) return <div className="loading">{t('starting')}</div>
-  if (phase === 'setup') return <QuizSetup settings={settings} onChange={setSettings} onStart={start} loading={loading} />
-  if (phase === 'end')   return <QuizEnd summary={summary} rewards={settings.rescue ? rewards : null} onAgain={start}
+  if (phase === 'setup') return <QuizSetup settings={settings} onChange={setSettings} onStart={start} loading={loading} hearts={hearts} />
+  if (phase === 'end')   return <QuizEnd summary={summary} outOfHearts={outOfHearts ? hearts : null}
+                                  onRefilled={h => { setHearts(h); setOutOfHearts(false) }} rewards={settings.rescue ? rewards : null} onAgain={start}
                                   onRescueNext={() => start(rescuePreset(rewards.rescue, settings.level))} onReset={() => setPhase('setup')} />
 
   return (
@@ -128,6 +147,7 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
       <div className="counter">
         <span>{t(`modes.${question.mode}`)?.[0]}</span>
         {nowPlaying && <span className="now-playing" dir="ltr">♪ {nowPlaying}</span>}
+        {hearts && !free && <HeartRow hearts={hearts.hearts} max={hearts.max} small />}
         <span>{t('of', question.card_number, progress.total)}</span>
       </div>
 

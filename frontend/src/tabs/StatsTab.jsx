@@ -3,7 +3,8 @@ import { api } from '../api'
 import { useT, meaningOf } from '../i18n'
 import Icon from '../Icon'
 import BadgeShelf from '../badges/BadgeShelf'
-import { LockCard, useOpenLevels } from '../levels'
+import { useOpenLevels } from '../levels'
+import LevelPath from '../badges/LevelPath'
 
 const WEEKS = 18
 
@@ -77,7 +78,7 @@ export default function StatsTab({ onQuizMissed, onStartQuiz }) {
       </div>
 
       <h2 className="group-title">{t('byLevel')}</h2>
-      {open.length < s.levels.length && <LockCard />}
+      {open.length < s.levels.length && <LevelPath />}
       <div className="group" style={{ marginTop: open.length < s.levels.length ? 12 : undefined }}>
         {s.levels.map(lv => (
           <div className="row" key={lv.level} style={{ display: 'block', opacity: open.includes(lv.level) ? 1 : .5 }}>

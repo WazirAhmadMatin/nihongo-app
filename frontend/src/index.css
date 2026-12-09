@@ -270,7 +270,7 @@ mark { background: color-mix(in srgb, var(--sun) 45%, transparent); color: inher
   background-image: linear-gradient(180deg, rgba(255,255,255,.35) 0 35%, transparent 35%);
 }
 .rider { position: absolute; top: -14px; margin-inline-start: -19px; transition: inset-inline-start .4s cubic-bezier(.3, 1.3, .5, 1); }
-.counter { display: flex; justify-content: space-between; color: var(--hint); font-size: 14px; font-weight: 600; margin: 10px 4px 0; font-family: var(--display); }
+.counter { display: flex; justify-content: space-between; gap: 8px; align-items: center; color: var(--hint); font-size: 14px; font-weight: 600; margin: 10px 4px 0; font-family: var(--display); }
 
 /* grade buttons */
 .grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
@@ -1297,6 +1297,16 @@ mark { background: color-mix(in srgb, var(--sun) 45%, transparent); color: inher
 .lock-goal.is-done .lock-bar span { background: var(--ok); }
 .lock-how { font-size: 12px; color: var(--hint); margin: 10px 0 0; line-height: 1.45; }
 .lock-card.is-compact { margin-top: 12px; }
+.lock-head > div { flex: 1; min-width: 0; }
+.path-count { font-weight: 800; font-size: 15px; padding: 4px 10px; border-radius: 99px; background: var(--accent-soft); color: var(--accent-text); flex: none; }
+.path-medals { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 10px; }
+.path-medals li { display: flex; gap: 12px; align-items: center; }
+.path-medals .badge-art { flex: none; }
+.path-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.path-main b { font-size: 14px; }
+.path-main > span { font-size: 12.5px; color: var(--hint); line-height: 1.35; }
+.path-medals li.is-got .path-main > span { color: var(--ok); font-weight: 700; }
+.path-main .lock-bar { height: 6px; margin-top: 4px; }
 .seg button.is-locked { opacity: .6; }
 
 /* switch (checkbox) */
@@ -1312,3 +1322,24 @@ input.switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2
 /* rōmaji under N5 Japanese */
 .roma { display: block; font-size: .72em; color: var(--hint); font-weight: 500; letter-spacing: .01em; margin-top: 2px; direction: ltr; }
 .roma-inline { font-size: 13px; color: var(--hint); margin-inline-start: 8px; direction: ltr; unicode-bidi: isolate; }
+
+/* ── Hearts ── */
+.hearts { display: inline-flex; gap: 1px; font-size: 17px; line-height: 1; direction: ltr; }
+.hearts.is-small { font-size: 13px; }
+.hearts .h-off { opacity: .55; }
+.hearts .h-on:last-of-type { animation: heart-in .35s ease-out; }
+@keyframes heart-in { from { transform: scale(.4); } }
+.hearts-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 4px 0 12px;
+  padding: 8px 12px; border-radius: 14px; background: var(--surface); font-size: 13px; color: var(--hint); }
+.no-hearts { text-align: center; padding: 18px 8px 8px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.no-hearts h2 { margin: 6px 0 0; font-size: 22px; }
+.no-hearts .hearts { font-size: 24px; }
+.no-hearts-sub { margin: 0; color: var(--hint); font-size: 14px; }
+.no-hearts-ways { display: grid; gap: 10px; width: 100%; max-width: 360px; margin-top: 10px; }
+.no-hearts-ways small { font-weight: 500; opacity: .75; margin-inline-start: 4px; }
+.heart-toast { position: fixed; top: calc(12px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 40;
+  padding: 8px 16px; border-radius: 99px; background: var(--surface); box-shadow: 0 6px 20px rgba(0,0,0,.18); font-weight: 700; font-size: 14px;
+  animation: toast-in .25s ease-out; }
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, -8px); } }
+@media (prefers-reduced-motion: reduce) { .hearts .h-on:last-of-type, .heart-toast { animation: none; } }
+.tango .roma { text-align: center; }
