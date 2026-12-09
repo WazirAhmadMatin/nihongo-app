@@ -101,7 +101,7 @@ const STR = {
     of: (a, b) => `${a} of ${b}`, endQuiz: 'End quiz',
     ask: { meaning: 'What does it mean?', reverse: 'Which word is it?', reading: 'How is it read?', cloze: 'Which word fills the blank?' },
     notThat: 'Not that one.', again: 'Try again.',
-    timesUp: "Time's up.", answerIs: 'The answer is', right: 'Right.',
+    timesUp: "Time's up.", lastOne: 'Missed:', answerIs: 'The answer is', right: 'Right.',
     gotItOnTry: n => `Got it on try ${n}.`, stillMiss: 'It still counts as a miss.',
     secondsLeft: n => `${n} seconds left`,
 
@@ -256,7 +256,7 @@ const STR = {
     of: (a, b) => `${a} از ${b}`, endQuiz: 'پایان آزمونک',
     ask: { meaning: 'معنی آن چیست؟', reverse: 'کدام واژه است؟', reading: 'چطور خوانده می‌شود؟', cloze: 'کدام واژه جای خالی را پر می‌کند؟' },
     notThat: 'این نیست.', again: 'دوباره امتحان کنید.',
-    timesUp: 'وقت تمام شد.', answerIs: 'جواب:', right: 'درست است.',
+    timesUp: 'وقت تمام شد.', lastOne: 'اشتباه قبلی:', answerIs: 'جواب:', right: 'درست است.',
     gotItOnTry: n => `در بار ${n} درست زدید.`, stillMiss: 'باز هم اشتباه حساب می‌شود.',
     secondsLeft: n => `${n} ثانیه مانده`,
 

@@ -4,7 +4,9 @@ Question building shared by the API quiz and the bot's quiz polls.
 make_choice_details() returns the options *with an explanation for every wrong one*,
 so the results screen can say why an answer was wrong. Wrong options are chosen
 to be close to the right one:
-  • meaning / reverse / cloze: same topic and part of speech, or words that share a kanji
+  • meaning / reverse / cloze: one of each kind of doubt: a close meaning (export / import), a
+    look-alike that shares a kanji (外来 / 外国) and a sound-alike (機会 / 機械, 以外 / 意外),
+    all the same kind of word; then the same topic and part of speech
   • reading: like the JLPT: a kanji read another real way (外来 → げらい, そとらい), plus
     misreadings (long vowel, small っ, voiced/unvoiced kana, small ゃゅょ)
   • cloze: every option in the same form as the answer (飲みましょう / 買いましょう / 作りましょう),
@@ -147,6 +149,110 @@ def reading_traps(r: str, lang: str = "en") -> list[tuple[str, str]]:
     random.shuffle(uniq)
     return uniq
 
+
+# ── Look-alikes and sound-alikes ──────────────────────────────────────────────
+# The options that make you hesitate: a word that shares a kanji with the answer (外来 / 外国),
+# and one that sounds almost the same (きかい 機会 / 機械, いがい 意外 / 以外).
+_STOP = set("""a an the to of for in on at by with from up out off into over as and or be is are
+something someone somebody one oneself etc thing things do make get have very""".split())
+
+
+def _content(w: dict) -> set:
+    """The English content words of a meaning (for 'could this also be right?')."""
+    e = re.sub(r"\([^)]*\)", " ", (w.get("english") or "").lower())
+    return {t for t in re.findall(r"[a-z]+", e) if t not in _STOP and len(t) > 2}
+
+
+def _too_close(word: dict, w: dict) -> bool:
+    """Shares a main English word with the answer: 開く and 開ける are both 'to open'."""
+    return bool(_content(word) & _content(w))
+
+
+def _sound(w: dict) -> str:
+    r = w.get("reading") or w["kanji"]
+    r = "".join(chr(ord(c) - 0x60) if "ァ" <= c <= "ヶ" else c for c in r)   # katakana → hiragana
+    return re.sub(r"[〜~()（）・/／\s]", "", r)
+
+
+_SOUND_IX = {}
+def _sound_index():
+    """Every reading, and every reading with one kana dropped → words: two readings one edit apart
+    always share one of these keys."""
+    if not _SOUND_IX:
+        for w in WORDS:
+            r = _sound(w)
+            if len(r) < 2:
+                continue
+            for k in {r} | {r[:i] + r[i + 1:] for i in range(len(r))}:
+                _SOUND_IX.setdefault(k, []).append(w)
+    return _SOUND_IX
+
+
+def _edit1(a: str, b: str) -> bool:
+    if a == b:
+        return True
+    if abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        return sum(x != y for x, y in zip(a, b)) == 1
+    if len(a) > len(b):
+        a, b = b, a
+    return any(b[:i] + b[i + 1:] == a for i in range(len(b)))
+
+
+def same_word(a: dict, b: dict) -> bool:
+    """Another entry for the same word: another sense (same spelling), or the same sound written in
+    kana (せいかつ is 生活): either could be right too."""
+    if a["kanji"] == b["kanji"]:
+        return True
+    kana_only = _script(a["kanji"]) != "kanji" or _script(b["kanji"]) != "kanji"
+    return kana_only and _sound(a) == _sound(b)
+
+
+def _counted(w: dict) -> bool:
+    """40分, 3日: numbers with counters aren't look-alikes of 気分 or 毎日."""
+    return any(c.isdigit() for c in w["kanji"])
+
+
+def _lv(w):
+    return LEVELS.index(w["level"]) if w["level"] in LEVELS else 2
+
+
+def sound_alikes(word: dict, mode: str) -> list[dict]:
+    """Words that sound (almost) the same: the same reading, or one kana different. Never another
+    sense of the same word, nor one whose meaning could also be right; not much harder than it."""
+    r = _sound(word)
+    if len(r) < 2:
+        return []
+    ix, seen, out = _sound_index(), {word["id"]}, []
+    keys = {r} | {r[:i] + r[i + 1:] for i in range(len(r))}
+    for k in keys:
+        for w in ix.get(k, ()):
+            if w["id"] in seen:
+                continue
+            seen.add(w["id"])
+            r2 = _sound(w)
+            if (r2 == r or (min(len(r), len(r2)) >= 3 and _edit1(r, r2))) and not same_word(word, w) \
+                    and _lv(w) <= _lv(word) + 1 and not _too_close(word, w) and not _counted(w):
+                out.append(w)
+    out = mode_pool(out, mode)
+    random.shuffle(out)
+    out.sort(key=lambda w: _sound(w) != r)            # true homophones first: 機会 / 機械
+    return out
+
+
+def look_alikes(word: dict, mode: str) -> list[dict]:
+    """Words that share a kanji with it (外来 / 外国 / 将来), not much harder, meaning not the same."""
+    kj = _kanji(word["kanji"])
+    if not kj:
+        return []
+    out = [w for w in _everyone(mode) if w["id"] != word["id"] and not same_word(word, w)
+           and _kanji(w["kanji"]) & kj and _lv(w) <= _lv(word) + 1 and not _too_close(word, w)
+           and not _counted(w)]
+    random.shuffle(out)
+    return out
+
+
 # ── Choices ───────────────────────────────────────────────────────────────────
 def _traps(word: dict, mode: str, top: int = 8) -> list[dict]:
     """Close-but-wrong words for this word (precomputed), best first, a little shuffled."""
@@ -167,14 +273,17 @@ def _similar_pools(word: dict, mode: str, same_lv: list[dict]) -> list[tuple[lis
     shares_kanji = ([w for w in mode_pool(WORDS, mode) if w["id"] != word["id"]
                      and _kanji(w["kanji"]) & kj and set(w["pos_list"]) & pos] if kj else [])
     traps = _traps(word, mode)
+    # one of each kind of doubt first: a close meaning, a look-alike, a sound-alike; then the rest
+    looks, sounds = look_alikes(word, mode), sound_alikes(word, mode)
     if mode == "meaning":           # related meanings: "export" vs "import"
-        return [(traps, 3), (same_topic_pos, 3), (shares_kanji, 3), (same_pos, 3)]
-    if mode == "reverse":           # a look-alike word plus words with related meanings
-        return [(shares_kanji, 1), (traps, 3), (same_topic_pos, 3), (same_pos, 3)]
+        return [(traps, 1), (looks, 1), (sounds, 1), (traps, 3), (same_topic_pos, 3), (shares_kanji, 3), (same_pos, 3)]
+    if mode == "reverse":           # 機会 among 機械 (sounds the same), 機能 (looks the same), 場合 (close meaning)
+        return [(sounds, 1), (looks, 1), (traps, 1), (traps, 3), (same_topic_pos, 3), (same_pos, 3)]
     if mode == "cloze":             # same form (inflected or not), related meaning first
         infl = word["example_target"] != word["kanji"].strip("〜~")
         form = lambda ws: [w for w in ws if (w["example_target"] != w["kanji"].strip("〜~")) == infl]
-        return [(form(traps), 2), (form([w for w in same_pos if w["topic_no"] == word["topic_no"]]), 3),
+        return [(form(traps), 1), (looks, 1), (sounds, 1), (form(traps), 2),
+                (form([w for w in same_pos if w["topic_no"] == word["topic_no"]]), 3),
                 (form(same_pos), 3), (same_pos, 3)]
     r = word["reading"]             # reading
     close = [w for w in same_lv if abs(len(w["reading"]) - len(r)) <= 1 and set(w["reading"]) & set(r)]
@@ -262,7 +371,7 @@ def _pick_wrong(word: dict, mode: str, n: int, avoid: set, start: list | None = 
         for w in pool:
             if len(picks) >= n - 1 or got >= take:
                 break
-            if w["kanji"] == word["kanji"]:              # another sense of the same word: could be right too
+            if same_word(w, word):                      # another sense or spelling of it: could be right too
                 continue
             before = len(picks)
             if mode == "cloze" and plain:              # the answer is the plain word: so are the others
@@ -302,23 +411,30 @@ def _pick_conjugated(word, form, same_lv, add, picks, n, lang):
     kind = conj.kind_of(word)
     trans = word.get("transitivity") or ""
     def ok(w):
-        if w["id"] == word["id"] or w["kanji"] == word["kanji"] or conj.kind_of(w) != kind:
+        if w["id"] == word["id"] or same_word(w, word) or conj.kind_of(w) != kind:
             return False
         return not (kind == "verb" and trans and w.get("transitivity") and w["transitivity"] != trans)
     all_lv = [w for w in WORDS if w.get("english")]
-    pools = [[BY_ID[i] for i in TRAPS.get(word["id"], [])[:12] if i in BY_ID],                    # close meanings
-             [w for w in same_lv if w["topic_no"] == word["topic_no"]],                          # same topic
-             same_lv, all_lv]
-    for i, pool in enumerate(pools):
+    traps = [BY_ID[i] for i in TRAPS.get(word["id"], [])[:12] if i in BY_ID]
+    pools = [(traps, 1, False), (look_alikes(word, "meaning"), 1, False),            # close meaning, look-alike,
+             (sound_alikes(word, "meaning"), 1, False), (traps, n, False),            # sound-alike, then the rest
+             ([w for w in same_lv if w["topic_no"] == word["topic_no"]], n, True),    # same topic
+             (same_lv, n, True), (all_lv, n, True)]
+    for pool, take, mix in pools:
         pool = [w for w in pool if ok(w)]
-        if i:
+        if mix:
             random.shuffle(pool)
+        got = 0
         for w in pool:
             if len(picks) >= n - 1:
                 return
+            if got >= take:
+                break
             text = conj.inflect(w, form)
             if text:
+                before = len(picks)
                 add(text, _conj_why(w, text, lang), w["id"])
+                got += len(picks) - before
 
 
 def make_choices(word: dict, mode: str, n: int = 4, lang: str = "en") -> list[str]:

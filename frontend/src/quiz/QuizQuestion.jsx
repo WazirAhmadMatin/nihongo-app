@@ -91,11 +91,13 @@ function Timer({ limit, running, onTimeout }) {
 /**
  * One question.
  *  - onAnswer(choice, {timed_out, ms}) → Promise<result>: sends the FIRST answer (that's what counts)
- *  - onNext(result): called when it's time to move on
+ *  - onNext({correct, answer, word, timed_out}): time to move on (the app shows a missed answer on the next card)
  *  - retry: "let me try again": a wrong pick is crossed out and you choose again
  *  - question.time_limit: seconds for the first answer (0 = no limit)
  */
-export default function QuizQuestion({ question, onAnswer, onNext, onError, retry }) {
+const RIGHT_MS = 250, WRONG_MS = 450   // a glance at green / red, then the next question
+
+export default function QuizQuestion({ question, onAnswer, onNext, retry }) {
   const [result, setResult] = useState(null)
   const [tried,  setTried]  = useState([])
   const [picked, setPicked] = useState(null)
@@ -109,7 +111,7 @@ export default function QuizQuestion({ question, onAnswer, onNext, onError, retr
 
   const whyOf = choice => result?.choices?.find(c => c.text === choice)?.why
 
-  // The server's reply (next question or results) arrives in the background while the feedback shows.
+  // The server's reply arrives in the background (the quiz waits for it only after the last question).
   const reply = useRef(null)
 
   // Mark the answer straight away from the question's answer key; without one (older server) wait for the reply.
@@ -129,12 +131,12 @@ export default function QuizQuestion({ question, onAnswer, onNext, onError, retr
     return reply.current
   }
 
-  function finish(delay) {
+  // Move on almost at once: just long enough to see the colours. The next question is usually
+  // already here (sent ahead by the server); the answer is saved in the background.
+  function finish(delay, r) {
     setSolved(true)
-    const shownAt = performance.now()
-    reply.current.then(r => {
-      timer.current = setTimeout(() => onNext(r), Math.max(0, delay - (performance.now() - shownAt)))
-    }).catch(() => onError?.())
+    timer.current = setTimeout(() => onNext({ correct: r.correct && !tried.length, timed_out: r.timed_out,
+      answer: r.answer, word: r.word }), delay)
   }
 
   async function timeUp() {
@@ -144,7 +146,7 @@ export default function QuizQuestion({ question, onAnswer, onNext, onError, retr
     if (!r) { setBusy(true); try { r = await pending } catch { setBusy(false); return } setBusy(false) }
     setResult(r); setPicked(null)
     window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred?.('warning')
-    finish(3000)
+    finish(WRONG_MS, r)
   }
 
   async function handleClick(choice) {
@@ -164,7 +166,7 @@ export default function QuizQuestion({ question, onAnswer, onNext, onError, retr
     }
     const isRight = choice === r.answer
     window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred?.(isRight ? 'success' : 'error')
-    if (isRight || !retry) finish(isRight && !tried.length ? 1300 : 3500)
+    if (isRight || !retry) finish(isRight ? RIGHT_MS : WRONG_MS, { ...r, correct: isRight && !tried.length })
     else setTried(t => [...t, choice])
   }
 
