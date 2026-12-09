@@ -11,7 +11,11 @@ import { BADGE_FAMILY } from './frames'
 export const Medal3D = lazy(() => import('./Medal3D').catch(() => ({ default: ({ fallback }) => fallback })))
 // the cat scene: if it can't load, the card shows the coin instead
 const Celebration = lazy(() => import('./Celebration').catch(() => ({ default: ({ onFail }) => { onFail?.(); return null } })))
-export const preload3D = () => { import('./Medal3D').catch(() => {}); import('./Celebration').catch(() => {}) }
+export const preload3D = () => {
+  import('./Medal3D').catch(() => {})
+  import('./Celebration').catch(() => {})
+  import('./spriteCat').then(m => m.loadCat()).catch(() => {})     // the cat's pictures
+}
 function canCelebrate() {
   try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')) } catch { return false }
 }

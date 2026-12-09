@@ -19,7 +19,7 @@ export default function Celebration({ id, tier, level = 1, onCard, onFail }) {
   useEffect(() => {
     try {
       const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-      cele.current = createCelebration(stage.current, { reduced, layout: () => (sideLayout() ? 'side' : 'portrait'), onCard: () => cardCb.current?.() })
+      cele.current = createCelebration(stage.current, { reduced, layout: () => (sideLayout() ? 'side' : 'portrait'), onCard: () => cardCb.current?.(), onFail: () => onFail?.() })
     } catch {
       onFail?.()
     }

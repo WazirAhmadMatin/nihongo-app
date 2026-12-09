@@ -1,13 +1,14 @@
-// The "new badge" moment in 3D: the cat trots in, the badge coin drops from the sky,
-// the cat catches it with its eyes, then lies down with it (or sits up and waves for the
-// rarer ones). Petals fall, sparkles burst. Afterwards the cat stays: it breathes,
-// blinks, follows your finger, purrs when tapped; the coin spins when tapped.
-// More badges in the same moment: the old coin floats away and the next one drops.
+// The "new badge" moment: the app's cat (its own drawings, spriteCat.js) walks into a
+// three.js scene, the badge coin drops from the sky, the cat looks surprised, cheers,
+// then lies down holding the coin like its medal (bronze, silver) or jumps for joy and
+// waves (gold, pink). Petals fall, sparkles burst. Afterwards the cat stays: it
+// breathes, blinks, tilts its head toward your finger, purrs when tapped; the coin
+// spins when tapped. More badges at once: the old coin floats away, the next drops.
 //
-// createCelebration(container, opts) → { show(badge), skip(), dispose(), at(t) }
+// createCelebration(container, opts) → { show(badge), skip(), tap(e), dispose(), at(t) }
 //   badge = { svg, tier, ribbon: [light, dark], ending: 'loaf' | 'sit' }
 import * as THREE from 'three'
-import { makeCat, POSES, toon, part } from './cat3d'
+import { loadCat, makeSpriteCat } from './spriteCat'
 
 const METAL = {
   bronze: ['#d3874a', '#f7dcc3'], silver: ['#c3ccda', '#eef1f7'], gold: ['#f2b630', '#fff0c4'],
@@ -27,6 +28,16 @@ const bounce = p => {
 }
 const seg = (t, a, b) => clamp01((t - a) / (b - a))
 const lerp = THREE.MathUtils.lerp
+
+const line = '#73422c'
+const toonGrad = (() => { const t = new THREE.DataTexture(new Uint8Array([214, 214, 214, 255, 255, 255, 255, 255]), 2, 1, THREE.RGBAFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t })()
+const toon = color => new THREE.MeshToonMaterial({ color, gradientMap: toonGrad })
+function part(geo, mat, { outline = 0.03, parent } = {}) {
+  const m = new THREE.Mesh(geo, mat)
+  if (outline) { const o = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: line, side: THREE.BackSide })); o.scale.setScalar(1 + outline * 2); m.add(o) }
+  if (parent) parent.add(m)
+  return m
+}
 
 function canvasTex(size, draw) {
   const cv = document.createElement('canvas')
@@ -121,7 +132,7 @@ export function webglOK() {
   try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')) } catch { return false }
 }
 
-export function createCelebration(container, { reduced = false, layout = () => 'portrait', onCard } = {}) {
+export function createCelebration(container, { reduced = false, layout = () => 'portrait', onCard, onFail } = {}) {
   const gl = new THREE.WebGLRenderer({ antialias: true, alpha: true })
   gl.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
   gl.outputColorSpace = THREE.SRGBColorSpace
@@ -135,25 +146,30 @@ export function createCelebration(container, { reduced = false, layout = () => '
   sun.position.set(3, 5, 4)
   scene.add(sun)
 
-  // stage: a sunburst behind, a soft spot on the floor
+  // stage: a sunburst behind, a soft spot on the floor, the cat's shadow
   const rays = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.MeshBasicMaterial({ map: raysTex('#fff3c4'), transparent: true, depthWrite: false, opacity: 0 }))
-  rays.position.set(0, 0.8, -1.6)
+  rays.position.set(0, 0.9, -1.6)
   scene.add(rays)
   const spot = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 2), new THREE.MeshBasicMaterial({ map: glowTex('rgba(255,255,255,.95)'), transparent: true, depthWrite: false }))
   spot.rotation.x = -Math.PI / 2; spot.position.y = 0.001
   scene.add(spot)
-  const shadowMat = new THREE.MeshBasicMaterial({ map: glowTex('rgba(60,40,30,.35)'), transparent: true, depthWrite: false })
-  const catShadow = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.9), shadowMat)
+  const catShadow = new THREE.Mesh(new THREE.PlaneGeometry(1, 0.5), new THREE.MeshBasicMaterial({ map: glowTex('rgba(60,40,30,.4)'), transparent: true, depthWrite: false }))
   catShadow.rotation.x = -Math.PI / 2; catShadow.position.y = 0.003
   scene.add(catShadow)
 
-  const cat = makeCat()
-  scene.add(cat.root)
+  let cat = null
+  const pending = []
+  loadCat().then(T => {
+    cat = makeSpriteCat(T)
+    cat.setPose('walk')
+    cat.root.position.x = START_X()
+    scene.add(cat.root)
+    pending.splice(0).forEach(b => show(b))
+  }).catch(() => onFail?.())                    // pictures didn't load: the plain card instead
 
   // petals: one instanced mesh
   const PN = reduced ? 0 : 70
-  const petalGeo = new THREE.PlaneGeometry(0.09, 0.13)
-  const petals = new THREE.InstancedMesh(petalGeo, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, transparent: true }), Math.max(PN, 1))
+  const petals = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.09, 0.13), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, transparent: true }), Math.max(PN, 1))
   petals.count = 0
   scene.add(petals)
   const pState = Array.from({ length: PN }, () => ({ p: new THREE.Vector3(), v: new THREE.Vector3(), r: new THREE.Euler(), w: new THREE.Vector3() }))
@@ -173,7 +189,7 @@ export function createCelebration(container, { reduced = false, layout = () => '
     petalsOn = 1
   }
 
-  // sparkles when the coin lands
+  // sparkles when the coin lands, and a puff when the cat changes pose
   const SN = 40
   const sparkGeo = new THREE.BufferGeometry()
   sparkGeo.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(SN * 3), 3))
@@ -182,12 +198,12 @@ export function createCelebration(container, { reduced = false, layout = () => '
   scene.add(sparks)
   const sparkV = Array.from({ length: SN }, () => new THREE.Vector3())
   let sparkT = -1
-  function burst(at) {
+  function burst(at, power = 2.2) {
     const pos = sparkGeo.attributes.position
     for (let i = 0; i < SN; i++) {
       pos.setXYZ(i, at.x, at.y, at.z)
       const a = Math.random() * Math.PI * 2, u = Math.random() * 0.8 + 0.2
-      sparkV[i].set(Math.cos(a) * u * 2.2, Math.sin(a) * u * 2.2 + 1, (Math.random() - 0.5))
+      sparkV[i].set(Math.cos(a) * u * power, Math.sin(a) * u * power + 1, (Math.random() - 0.5))
     }
     pos.needsUpdate = true
     sparks.visible = true; sparkT = 0
@@ -197,9 +213,10 @@ export function createCelebration(container, { reduced = false, layout = () => '
   const hMat = new THREE.SpriteMaterial({ map: heartTex(), transparent: true, depthWrite: false })
   const hearts = []
   function heart() {
+    if (!cat) return
     const s = new THREE.Sprite(hMat.clone())
-    const h = cat.rig.head.getWorldPosition(new THREE.Vector3())
-    s.position.set(h.x + (Math.random() - 0.5) * 0.5, h.y + 0.35, h.z + 0.2)
+    const g = cat.size()
+    s.position.set(cat.root.position.x + (Math.random() - 0.5) * 0.5, g.h * 0.95, 0.3)
     s.scale.setScalar(0.22)
     s.userData.t = 0
     scene.add(s); hearts.push(s)
@@ -207,62 +224,85 @@ export function createCelebration(container, { reduced = false, layout = () => '
 
   // ── the timeline ──
   let coin = null, oldCoin = null
-  let mode = 'idle'       // 'intro' | 'next' | 'idle'
-  let t0 = 0, now = 0, ending = 'loaf', cardSent = false
-  const START_X = () => -(visibleWidth() / 2 + 1.2)
-  const COIN_AT = new THREE.Vector3(0, 0.33, 0.98)
+  let mode = 'wait'       // 'wait' | 'intro' | 'next' | 'idle'
+  let t0 = 0, now = 0, ending = 'loaf', cardSent = false, did = {}
+  const START_X = () => -(visibleWidth() / 2 + 0.9)
+  const FLOOR_COIN = new THREE.Vector3(0.5, 0.33, 0.55)       // beside the cat, on the floor
 
-  function show({ svg, tier = 'gold', ribbon, ending: end = 'loaf' }) {
+  function show(badge) {
+    if (!cat) { pending.push(badge); return }
+    const { svg, tier = 'gold', ribbon, ending: end = 'loaf' } = badge
     if (coin) { oldCoin = coin; oldCoin.userData.leave = now }
     coin = makeCoin({ svg, tier, ribbon })
-    coin.position.set(0, 6, COIN_AT.z)
+    coin.position.set(0, 6, FLOOR_COIN.z)
+    coin.userData.tier = tier
     scene.add(coin)
     ending = end
     rays.material.map = raysTex((METAL[tier] || METAL.gold)[1]); rays.material.needsUpdate = true
     t0 = now
     cardSent = false
-    if (mode === 'idle' && cat.root.userData.arrived) { mode = 'next'; startPetals(tier) }
-    else { mode = 'intro'; coin.userData.tier = tier }
+    did = {}
+    if (mode === 'idle') { mode = 'next'; startPetals(tier) }
+    else mode = 'intro'
     if (reduced) skip()
   }
   function skip() {
-    if (mode === 'intro') t0 = now - 4.2
-    else if (mode === 'next') t0 = now - 1.6
+    if (mode === 'intro') t0 = now - 6
+    else if (mode === 'next') t0 = now - 3.2
   }
-  const pose = (name, k) => { const p = POSES[name]; for (const key in p) cat.pose[key] = lerp(cat.pose[key], p[key], k) }
-  const setPose = name => Object.assign(cat.pose, POSES[name])
+  const once = (key, fn) => { if (!did[key]) { did[key] = 1; fn() } }
+  // where the coin rests at the end: the medal in the loaf drawing, or the floor beside the cat
+  function restAt() {
+    if (ending === 'loaf' && cat.pose === 'loaf') {   // (after the pop has switched the pose)
+      const m = cat.medal()
+      return { pos: new THREE.Vector3(m.x, m.y, 0.12), scale: (m.r * 1.5) / 0.32 }
+    }
+    return { pos: FLOOR_COIN.clone(), scale: 0.85 }
+  }
+  function dropCoin(t, from, to) {             // fall from the sky, bounce, settle where it rests
+    const r = restAt()
+    const fall = seg(t, from, to)
+    coin.position.x = lerp(r.pos.x, r.pos.x, 1)
+    coin.position.z = r.pos.z
+    coin.position.y = lerp(5.5, r.pos.y, bounce(fall))
+    coin.scale.setScalar(lerp(coin.scale.x || 1, r.scale, Math.min(1, fall * 2)))
+    coin.userData.spin.rotation.y = (1 - easeOut(fall)) * 14
+    return fall
+  }
 
-  // what happens at time t (seconds since show) of the first badge
+  // the first badge
   function intro(t) {
     const W = START_X()
-    const walkP = seg(t, 0, 1.6)
-    cat.root.position.x = lerp(W, 0, easeOut(walkP))
-    cat.setWalk(walkP < 1 ? 1 - Math.pow(walkP, 4) : 0)
-    cat.root.rotation.y = lerp(Math.PI / 2, 0, ease(seg(t, 1.45, 1.95)))
-    setPose('stand')
-    // the coin falls 1.8 → 2.55, bounces, the cat watches it
-    const fall = seg(t, 1.8, 2.7)
-    coin.position.y = lerp(5.5, COIN_AT.y, bounce(fall))
-    coin.userData.spin.rotation.y = (1 - easeOut(fall)) * 14 + (fall >= 1 ? 0 : 0)
-    if (t > 2.75) cat.look(0, 0.35)                        // then up at you
-    else if (t > 1.6) cat.look(0, THREE.MathUtils.clamp((coin.position.y - 1.2) / 2.5, -0.6, 1))
-    if (fall > 0.36 && sparkT < 0 && !coin.userData.landed) { coin.userData.landed = 1; burst(new THREE.Vector3(0, 0.3, COIN_AT.z)); startPetals(coin.userData.tier); window.Telegram?.WebApp?.HapticFeedback?.impactOccurred?.('light') }
-    // the ending 2.7 → 3.5
-    const e = ease(seg(t, 2.7, 3.5))
-    if (e > 0) { setPose('stand'); pose(ending, e) }
-    if (ending === 'sit') {
-      cat.setWave(seg(t, 3.4, 3.7) * (1 - seg(t, 5.0, 5.4)))
-      coin.position.z = lerp(COIN_AT.z, COIN_AT.z + 0.08, e)
+    // walks in (its own walking drawing), bobbing
+    const walkP = seg(t, 0, 1.5)
+    if (t < 1.5) { cat.setPose('walk'); cat.setWalk(1); cat.root.position.x = lerp(W, 0, easeOut(walkP)) }
+    else { cat.setWalk(0); cat.root.position.x = 0 }
+    // pops into sitting, looks up: surprised as the coin falls
+    if (t >= 1.5) once('sit', () => cat.pop('sit'))
+    // faces from the faces sheet, by time
+    cat.setFace(t < 1.75 ? 'open' : t < 2.62 ? 'surprised' : ending === 'loaf' ? (t < 3.0 ? 'happy' : t < 3.9 ? 'smile' : 'open') : t < 5.6 ? 'happy' : 'open')
+    cat.look(0, 0)
+    const fall = t >= 1.8 ? dropCoin(t, 1.8, 2.7) : 0
+    if (t < 1.8) coin.position.y = 6
+    if (fall > 0.36) once('land', () => {
+      burst(new THREE.Vector3(coin.position.x, 0.3, coin.position.z)); startPetals(coin.userData.tier)
+      cat.hop(1.6)
+      window.Telegram?.WebApp?.HapticFeedback?.impactOccurred?.('light')
+    })
+    // the ending
+    if (ending === 'loaf') {
+      if (t >= 3.0) once('loaf', () => { cat.pop('loaf'); burst(new THREE.Vector3(0, 0.4, 0.3), 1.2) })
+      if (t >= 3.0) { const r = restAt(); coin.position.lerp(r.pos, 0.25); coin.scale.setScalar(lerp(coin.scale.x, r.scale, 0.25)) }
+      if (t >= 3.5) once('heart', heart)
     } else {
-      coin.rotation.x = lerp(0, -0.22, e)
-      if (t > 3.45 && !coin.userData.hearted) { coin.userData.hearted = 1; heart() }
+      if (t >= 3.0) once('jump', () => { cat.pop('jump'); cat.hop(2.6) })
+      if (t >= 3.55) once('jump2', () => cat.hop(2.2))
+      if (t >= 4.2) once('wave', () => cat.pop('wave'))
+      cat.setWave(t >= 4.3 && t < 5.6 ? 1 : 0)
     }
-    // faces from the character sheet
-    cat.setFace(t < 1.75 ? 'open' : t < 2.55 ? 'surprised' : t < 3.3 ? 'happy'
-      : ending === 'sit' ? (t < 5.2 ? 'happy' : 'open') : t < 3.8 ? 'smile' : 'open')
     rays.material.opacity = 0.75 * ease(seg(t, 2.4, 3.2))
-    if (t > 2.9 && !cardSent) { cardSent = true; onCard?.() }
-    if (t > (ending === 'sit' ? 5.3 : 3.9)) { mode = 'idle'; cat.root.userData.arrived = true; cat.setWalk(0); cat.setFace('open') }
+    if (t > 2.9) once('card', () => { cardSent = true; onCard?.() })
+    if (t > (ending === 'loaf' ? 4.2 : 5.8)) { mode = 'idle'; cat.setWave(0) }
   }
   // a later badge: the old coin floats up, the new one drops
   function next(t) {
@@ -270,37 +310,34 @@ export function createCelebration(container, { reduced = false, layout = () => '
       const k = seg(t, 0, 0.7)
       oldCoin.position.y += 0.06 + k * 0.1
       oldCoin.userData.spin.rotation.y += 0.25
-      oldCoin.scale.setScalar(1 - k * 0.6)
+      oldCoin.scale.multiplyScalar(0.97)
       if (k >= 1) { scene.remove(oldCoin); oldCoin = null }
     }
-    const fall = seg(t, 0.3, 1.2)
-    coin.position.y = lerp(5.5, COIN_AT.y, bounce(fall))
-    coin.userData.spin.rotation.y = (1 - easeOut(fall)) * 12
-    coin.rotation.x = ending === 'loaf' ? -0.22 * ease(seg(t, 1.2, 1.5)) : 0
-    cat.look(0, t > 1.4 ? 0.35 : THREE.MathUtils.clamp((coin.position.y - 1.2) / 2.5, -0.6, 1))
-    if (fall > 0.36 && !coin.userData.landed) { coin.userData.landed = 1; burst(new THREE.Vector3(0, 0.3, COIN_AT.z)); cat.purr(); heart() }
-    // switch pose if this badge ends differently
-    pose(ending, ease(seg(t, 0.2, 0.9)))
-    if (ending === 'sit') cat.setWave(seg(t, 1.2, 1.5) * (1 - seg(t, 2.6, 3)))
-    else cat.setWave(0)
-    cat.setFace(t < 0.35 ? 'open' : t < 1.05 ? 'surprised' : t < (ending === 'sit' ? 2.8 : 1.6) ? 'happy' : 'open')
-    if (t > 0.9 && !cardSent) { cardSent = true; onCard?.() }
-    if (t > 1.6 && (ending !== 'sit' || t > 3)) mode = 'idle'
+    cat.setFace(t < 0.35 ? 'open' : t < 1.05 ? 'surprised' : t < 2.2 ? 'happy' : 'open')
+    if (t > 0.3) dropCoin(t, 0.3, 1.2)
+    else coin.position.y = 6
+    if (coin.position.y < 1 && t > 0.6) once('land', () => { burst(new THREE.Vector3(coin.position.x, 0.3, coin.position.z)); cat.hop(1.4); heart() })
+    // gold/pink after a loaf: up and wave; bronze/silver after waving: lie down
+    if (ending === 'sit' && cat.pose === 'loaf') once('up', () => cat.pop('wave'))
+    if (ending === 'loaf' && cat.pose !== 'loaf' && t > 1.3) once('down', () => cat.pop('loaf'))
+    cat.setWave(ending === 'sit' && t > 1.2 && t < 2.6 ? 1 : 0)
+    if (t > 0.9) once('card', () => { cardSent = true; onCard?.() })
+    if (t > 2.8) mode = 'idle'
   }
 
-  // ── camera framing: the cat sits in the part of the screen the card leaves free ──
+  // ── camera framing: the cat stands in the part of the screen the card leaves free ──
   let W = 1, Hh = 1
   function visibleWidth() { return 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect }
   function resize() {
     W = container.clientWidth || 1; Hh = container.clientHeight || 1
     gl.setSize(W, Hh, false)
     camera.aspect = W / Hh
-    const side = layout() === 'side'                 // landscape: card on the right
+    const side = layout() === 'side'
     const fx = side ? 0.5 : 1, fy = side ? 1 : 0.46
     const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))
-    const d = Math.max(2.6 / (2 * tan * fy), 2.9 / (2 * tan * camera.aspect * fx), 6)
-    camera.position.set(0, d * 0.32, d)
-    camera.lookAt(0, 0.55, 0.3)
+    const d = Math.max(2.3 / (2 * tan * fy), 2.6 / (2 * tan * camera.aspect * fx), 6)
+    camera.position.set(0, d * 0.2, d)
+    camera.lookAt(0, 0.7, 0)
     camera.setViewOffset(W, Hh, side ? W * 0.24 : 0, side ? 0 : Hh * 0.22, W, Hh)
     camera.updateProjectionMatrix()
   }
@@ -308,24 +345,26 @@ export function createCelebration(container, { reduced = false, layout = () => '
   const ro = new ResizeObserver(resize)
   ro.observe(container)
 
-  // ── touch: the head follows, tapping pets the cat or spins the coin ──
+  // ── touch: the head tilts toward the finger, tapping pets the cat or spins the coin ──
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2()
   function toNdc(e) {
     const r = gl.domElement.getBoundingClientRect()
     ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1)
   }
   function onMove(e) {
-    if (mode !== 'idle') return
+    if (mode !== 'idle' || !cat) return
     toNdc(e)
-    const h = cat.rig.head.getWorldPosition(new THREE.Vector3()).project(camera)
-    cat.look((ndc.x - h.x) * 1.4, (ndc.y - h.y) * 1.4)
+    const c = cat.root.position.clone(); c.y = cat.size().h * 0.75
+    const h = c.project(camera)
+    cat.look((ndc.x - h.x) * 1.6, (ndc.y - h.y) * 1.6)
   }
   function onTap(e) {
-    if (mode !== 'idle') { skip(); return true }
+    if (mode === 'intro' || mode === 'next') { skip(); return true }
+    if (!cat) return false
     toNdc(e); ray.setFromCamera(ndc, camera)
     if (coin && ray.intersectObject(coin, true).length) { coin.userData.extra = 1; return true }
-    if (ray.intersectObject(cat.root, true).length) {
-      cat.purr(); heart(); heart()
+    if (cat.hit(ray)) {
+      cat.purr(); cat.hop(1.2); heart(); heart()
       window.Telegram?.WebApp?.HapticFeedback?.impactOccurred?.('soft')
       return true
     }
@@ -338,7 +377,7 @@ export function createCelebration(container, { reduced = false, layout = () => '
   function step(dt) {
     now += dt
     const t = now - t0
-    if (coin) {
+    if (cat && coin) {
       if (mode === 'intro') intro(t)
       else if (mode === 'next') next(t)
       else if (coin.userData.extra) {                  // a tapped coin spins once
@@ -346,15 +385,15 @@ export function createCelebration(container, { reduced = false, layout = () => '
         coin.userData.spin.rotation.y = coin.userData.extraA
         if (coin.userData.extraA >= Math.PI * 2) { coin.userData.extra = 0; coin.userData.extraA = 0; coin.userData.spin.rotation.y = 0 }
       }
-      if (mode === 'idle') { coin.userData.spin.rotation.z = Math.sin(now * 1.3) * 0.04; cat.setWalk(0) }
-    } else {
-      cat.root.position.x = START_X()
+      if (mode === 'idle') coin.userData.spin.rotation.z = Math.sin(now * 1.3) * 0.04
     }
-    cat.update(now, dt)
-    catShadow.position.x = cat.root.position.x
-    catShadow.position.z = cat.pose.pitch ? -0.1 : 0
+    if (cat) {
+      cat.update(now, dt, camera)
+      const g = cat.size()
+      catShadow.position.x = cat.root.position.x
+      catShadow.scale.set(g.w * 1.1, 0.6, 1)
+    }
     rays.rotation.z += dt * 0.15
-    // petals
     if (petalsOn) {
       for (let i = 0; i < PN; i++) {
         const s = pState[i]
@@ -367,7 +406,6 @@ export function createCelebration(container, { reduced = false, layout = () => '
       }
       petals.instanceMatrix.needsUpdate = true
     }
-    // sparkles
     if (sparkT >= 0) {
       sparkT += dt
       const pos = sparkGeo.attributes.position
@@ -379,7 +417,6 @@ export function createCelebration(container, { reduced = false, layout = () => '
       sparks.material.opacity = 1 - clamp01(sparkT / 1.1)
       if (sparkT > 1.1) { sparkT = -1; sparks.visible = false }
     }
-    // hearts float up
     for (let i = hearts.length - 1; i >= 0; i--) {
       const s = hearts[i]
       s.userData.t += dt
@@ -400,7 +437,7 @@ export function createCelebration(container, { reduced = false, layout = () => '
 
   return {
     show, skip, tap: onTap,
-    // for tests: jump to time t of the intro and stop the clock
+    // for tests: run to time t after the last show() and stop the clock
     at(t) {
       frozen = t
       const target = t0 + t
@@ -411,7 +448,7 @@ export function createCelebration(container, { reduced = false, layout = () => '
       cancelAnimationFrame(raf)
       ro.disconnect()
       gl.domElement.removeEventListener('pointermove', onMove)
-      scene.traverse(o => { o.geometry?.dispose?.(); const m = o.material; (Array.isArray(m) ? m : m ? [m] : []).forEach(x => { x.map?.dispose?.(); x.dispose?.() }) })
+      scene.traverse(o => { o.geometry?.dispose?.(); const m = o.material; (Array.isArray(m) ? m : m ? [m] : []).forEach(x => x.dispose?.()) })
       gl.dispose()
       gl.domElement.remove()
     },
