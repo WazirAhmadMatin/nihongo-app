@@ -5,12 +5,15 @@ make_choice_details() returns the options *with an explanation for every wrong o
 so the results screen can say why an answer was wrong. Wrong options are chosen
 to be close to the right one:
   • meaning / reverse / cloze: same topic and part of speech, or words that share a kanji
-  • reading: JLPT-style traps (long vowel, small っ, voiced/unvoiced kana, small ゃゅょ)
-    mixed with real readings of similar words
+  • reading: like the JLPT: a kanji read another real way (外来 → げらい, そとらい), plus
+    misreadings (long vowel, small っ, voiced/unvoiced kana, small ゃゅょ)
+  • cloze: every option in the same form as the answer (飲みましょう / 買いましょう / 作りましょう),
+    so only the meaning decides, never the grammar
 """
 import random, re
 
 from vocab import WORDS, LEVELS, BY_ID, TRAPS, filter_words
+import conj, readings
 
 
 def norm(s: str) -> str:
@@ -38,6 +41,14 @@ def answer_of(w: dict, mode: str, lang: str = "en") -> str:
 
 
 ISO = lambda s: f"\u2068{s}\u2069"      # keeps Japanese/English runs in order inside Persian text
+
+
+def _script(s: str) -> str:
+    """kanji (any kanji in it), katakana (only katakana), or kana"""
+    s = re.sub(r"[〜~()（）／/ー・\s]", "", s or "")
+    if any("\u3400" <= c <= "\u9fff" for c in s):
+        return "kanji"
+    return "katakana" if s and all("\u30a0" <= c <= "\u30ff" for c in s) else "kana"
 
 
 def _kanji(s: str) -> set:
@@ -191,6 +202,13 @@ def make_choice_details(word: dict, mode: str, n: int = 4, last: dict | None = N
     return choices
 
 
+_EVERYONE = {}
+def _everyone(mode):
+    if mode not in _EVERYONE:
+        _EVERYONE[mode] = mode_pool(WORDS, mode)
+    return _EVERYONE[mode]
+
+
 def _pick_wrong(word: dict, mode: str, n: int, avoid: set, start: list | None = None,
                 lang: str = "en") -> list[dict]:
     correct = answer_of(word, mode, lang)
@@ -206,12 +224,38 @@ def _pick_wrong(word: dict, mode: str, n: int, avoid: set, start: list | None = 
             used.add(k)
             picks.append({"text": text, "correct": False, "why": why, "word_id": wid})
 
+    if mode == "cloze":
+        form = conj.form_of(word, correct)
+        if form:                                   # an inflected answer: conjugate the others to match
+            _pick_conjugated(word, form, same_lv, add, picks, n, lang)
+            if len(picks) >= n - 1:
+                return picks
+    plain = mode == "cloze" and correct == conj._base(word)
     if mode == "reading":
-        for text, why in reading_traps(correct, lang)[:2]:      # two traps …
+        alts = readings.alt_readings(word["kanji"], correct)[:5]
+        random.shuffle(alts)
+        for text, ch, alt, here in alts[:2]:                   # a kanji read another real way …
+            add(text, _alt_why(word, ch, alt, here, lang))
+        for text, why in reading_traps(correct, lang)[:3 - min(2, len(alts))]:   # … and misreadings
             add(text, why)
-    pools = _similar_pools(word, mode, same_lv) + [(same_lv, n), (mode_pool(WORDS, mode), n)]
-    for pool, take in pools:                              # … the rest real, similar words
-        pool = list(pool)
+    # same kind of word first (nouns with nouns, する-nouns with する-nouns, adverbs with adverbs…);
+    # only if that runs out, anything
+    pos, kind = set(word["pos_list"]), conj.kind_of(word)
+    fits = lambda w: bool(set(w["pos_list"]) & pos) and conj.kind_of(w) == kind
+    # reverse: options in the same script too (パターン among katakana words, not among kanji ones)
+    sc = _script(word["kanji"])
+    looks = (lambda w: fits(w) and _script(w["kanji"]) == sc) if mode == "reverse" else fits
+    near = _similar_pools(word, mode, same_lv) + [(same_lv, n)]
+    everyone = lambda: _everyone(mode)
+    # each tier is only built if the ones before it didn't fill the options
+    pools = [(lambda p=p: [w for w in p if looks(w)], k) for p, k in near] \
+        + [(lambda: [w for w in everyone() if looks(w)], n)] \
+        + ([(lambda p=p: [w for w in p if fits(w)], k) for p, k in near] if looks is not fits else []) \
+        + [(lambda: [w for w in everyone() if fits(w)], n)] + [(lambda p=p: p, k) for p, k in near] + [(everyone, n)]
+    for make, take in pools:                              # … the rest real, similar words
+        if len(picks) >= n - 1:
+            break
+        pool = list(make())
         if not (pool and TRAPS.get(word["id"]) and pool[0]["id"] in TRAPS[word["id"]]):
             random.shuffle(pool)                          # trap lists keep their order
         got = 0
@@ -221,7 +265,11 @@ def _pick_wrong(word: dict, mode: str, n: int, avoid: set, start: list | None = 
             if w["kanji"] == word["kanji"]:              # another sense of the same word: could be right too
                 continue
             before = len(picks)
-            add(answer_of(w, mode, lang), _why(w, mode, lang), w["id"])
+            if mode == "cloze" and plain:              # the answer is the plain word: so are the others
+                text = conj._base(w)
+                add(text, _conj_why(w, text, lang), w["id"])
+            else:
+                add(answer_of(w, mode, lang), _why(w, mode, lang), w["id"])
             got += len(picks) - before
         if len(picks) >= n - 1:
             break
@@ -229,6 +277,48 @@ def _pick_wrong(word: dict, mode: str, n: int, avoid: set, start: list | None = 
         for text, why in reading_traps(correct, lang):
             add(text, why)
     return picks
+
+
+def _alt_why(w: dict, ch: str, alt: str, used: str, lang: str) -> str:
+    if lang == "fa":
+        return f"{ISO(ch)} را می‌شود {ISO(alt)} هم خواند، ولی در {ISO(w['kanji'])} خوانده می‌شود {ISO(used)}."
+    return f"{ch} can be read {alt}, but in {w['kanji']} it's read {used}."
+
+
+def _conj_why(w: dict, text: str, lang: str) -> str:
+    plain = text == conj._base(w)          # 濃い, not a conjugated form of it
+    if lang == "fa":
+        if plain:
+            return f"{ISO(_label(w))} یعنی «{meaning_of(w, 'fa')}» که به این جمله نمی‌خورد."
+        return f"{ISO(text)} از {ISO(_label(w))} به معنی «{meaning_of(w, 'fa')}» است که به این جمله نمی‌خورد."
+    if plain:
+        return f"{_label(w)} means “{w['english']}”, which doesn't fit this sentence."
+    return f"{text} comes from {_label(w)}, “{w['english']}”, which doesn't fit this sentence."
+
+
+def _pick_conjugated(word, form, same_lv, add, picks, n, lang):
+    """Wrong options for an inflected cloze answer: close words of the same kind, put in the same form.
+    Verbs also match transitivity, so the particle before the blank (を / が) doesn't give it away."""
+    kind = conj.kind_of(word)
+    trans = word.get("transitivity") or ""
+    def ok(w):
+        if w["id"] == word["id"] or w["kanji"] == word["kanji"] or conj.kind_of(w) != kind:
+            return False
+        return not (kind == "verb" and trans and w.get("transitivity") and w["transitivity"] != trans)
+    all_lv = [w for w in WORDS if w.get("english")]
+    pools = [[BY_ID[i] for i in TRAPS.get(word["id"], [])[:12] if i in BY_ID],                    # close meanings
+             [w for w in same_lv if w["topic_no"] == word["topic_no"]],                          # same topic
+             same_lv, all_lv]
+    for i, pool in enumerate(pools):
+        pool = [w for w in pool if ok(w)]
+        if i:
+            random.shuffle(pool)
+        for w in pool:
+            if len(picks) >= n - 1:
+                return
+            text = conj.inflect(w, form)
+            if text:
+                add(text, _conj_why(w, text, lang), w["id"])
 
 
 def make_choices(word: dict, mode: str, n: int = 4, lang: str = "en") -> list[str]:
