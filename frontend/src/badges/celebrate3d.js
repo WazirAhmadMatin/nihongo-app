@@ -210,7 +210,7 @@ export function createCelebration(container, { reduced = false, layout = () => '
   let mode = 'idle'       // 'intro' | 'next' | 'idle'
   let t0 = 0, now = 0, ending = 'loaf', cardSent = false
   const START_X = () => -(visibleWidth() / 2 + 1.2)
-  const COIN_AT = new THREE.Vector3(0, 0.33, 1.2)
+  const COIN_AT = new THREE.Vector3(0, 0.33, 0.98)
 
   function show({ svg, tier = 'gold', ribbon, ending: end = 'loaf' }) {
     if (coin) { oldCoin = coin; oldCoin.userData.leave = now }
@@ -255,12 +255,14 @@ export function createCelebration(container, { reduced = false, layout = () => '
       coin.position.z = lerp(COIN_AT.z, COIN_AT.z + 0.08, e)
     } else {
       coin.rotation.x = lerp(0, -0.22, e)
-      cat.setEyes(!(t > 3.35 && t < 3.75))          // a long happy blink
       if (t > 3.45 && !coin.userData.hearted) { coin.userData.hearted = 1; heart() }
     }
+    // faces from the character sheet
+    cat.setFace(t < 1.75 ? 'open' : t < 2.55 ? 'surprised' : t < 3.3 ? 'happy'
+      : ending === 'sit' ? (t < 5.2 ? 'happy' : 'open') : t < 3.8 ? 'smile' : 'open')
     rays.material.opacity = 0.75 * ease(seg(t, 2.4, 3.2))
     if (t > 2.9 && !cardSent) { cardSent = true; onCard?.() }
-    if (t > 3.8) { mode = 'idle'; cat.root.userData.arrived = true; cat.setWalk(0); cat.setEyes(true) }
+    if (t > (ending === 'sit' ? 5.3 : 3.9)) { mode = 'idle'; cat.root.userData.arrived = true; cat.setWalk(0); cat.setFace('open') }
   }
   // a later badge: the old coin floats up, the new one drops
   function next(t) {
@@ -281,6 +283,7 @@ export function createCelebration(container, { reduced = false, layout = () => '
     pose(ending, ease(seg(t, 0.2, 0.9)))
     if (ending === 'sit') cat.setWave(seg(t, 1.2, 1.5) * (1 - seg(t, 2.6, 3)))
     else cat.setWave(0)
+    cat.setFace(t < 0.35 ? 'open' : t < 1.05 ? 'surprised' : t < (ending === 'sit' ? 2.8 : 1.6) ? 'happy' : 'open')
     if (t > 0.9 && !cardSent) { cardSent = true; onCard?.() }
     if (t > 1.6 && (ending !== 'sit' || t > 3)) mode = 'idle'
   }
