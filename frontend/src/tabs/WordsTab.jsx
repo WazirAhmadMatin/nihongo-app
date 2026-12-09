@@ -1,16 +1,17 @@
 import { useState, useEffect, useRef } from 'react'
 import { api } from '../api'
-import { LEVELS, levelLabel, Example, LevelTag, Seg } from '../levels'
+import { LEVELS, levelLabel, Example, LevelTag, Seg, useOpenLevels, useRomaji, LockCard } from '../levels'
 import { useT, meaningOf, exampleOf } from '../i18n'
 import Icon from '../Icon'
 import { CatFace } from '../quiz/Cat'
 
 const PAGE_SIZE = 50
-const FILTERS = [...LEVELS, 'MY']
+const FILTERS = [...LEVELS.filter(Boolean), 'MY']     // one level at a time (no list of every word)
 
 function WordRow({ w, open, onToggle }) {
   const [inReviews, setInReviews] = useState(w.in_reviews)
   const { t, lang, fa, serverMsg } = useT()
+  const roma = useRomaji(w.level)
   function addToReviews(e) {
     e.stopPropagation()
     setInReviews(true)   // show it added now; undo if the server says no
@@ -22,6 +23,7 @@ function WordRow({ w, open, onToggle }) {
         <div style={{ flex: 1, minWidth: 0 }}>
           <bdi className="jp" style={{ fontSize: 19, fontWeight: 600 }}>{w.kanji}</bdi>
           {w.reading && <bdi className="jp muted" style={{ fontSize: 14, marginInlineStart: 8 }}>{w.reading}</bdi>}
+          {roma && w.romaji && <span className="roma-inline">{w.romaji}</span>}
         </div>
         <div className="muted clip" style={{ fontSize: 14, textAlign: 'end', maxWidth: '45%', minWidth: 0,
           whiteSpace: open ? 'normal' : 'nowrap' }}>
@@ -33,7 +35,8 @@ function WordRow({ w, open, onToggle }) {
           {w.hint && !fa && <p className="row-sub">{w.hint}</p>}
           {w.example_jp && (
             <>
-              <p className="example-jp" dir="ltr" style={{ fontSize: 16 }}><Example text={w.example_jp} target={w.example_target} /></p>
+              <p className="example-jp" dir="ltr" style={{ fontSize: 16 }}><Example text={w.example_jp} target={w.example_target} />
+                {roma && w.example_romaji && <span className="roma">{w.example_romaji}</span>}</p>
               <p className="example-en" dir="auto">{exampleOf(w, lang)}</p>
             </>
           )}
@@ -50,12 +53,13 @@ function WordRow({ w, open, onToggle }) {
   )
 }
 
-export default function WordsTab() {
+export default function WordsTab({ defaultLevel = 'N4' }) {
   const [words,   setWords]   = useState([])
   const [total,   setTotal]   = useState(0)
   const [loading, setLoading] = useState(true)
   const [more,    setMore]    = useState(false)
-  const [level,   setLevel]   = useState(null)
+  const open = useOpenLevels()
+  const [level,   setLevel]   = useState(() => open.includes(defaultLevel) ? defaultLevel : 'N5')
   const [topics,  setTopics]  = useState([])
   const [topic,   setTopic]   = useState(null)
   const [search,  setSearch]  = useState('')
@@ -65,9 +69,11 @@ export default function WordsTab() {
   const reqId    = useRef(0)
   const { t, fa, serverMsg } = useT()
 
+  const locked = level !== 'MY' && !open.includes(level)
+  const searching = !!search.trim()
   useEffect(() => {
     setTopic(null); setTopics([])
-    if (!level || level === 'MY') return
+    if (!level || level === 'MY' || locked) return
     api.topics(level).then(d => setTopics(d.topics)).catch(() => {})
   }, [level])
 
@@ -75,7 +81,8 @@ export default function WordsTab() {
     const id = ++reqId.current
     offset === 0 ? setLoading(true) : setMore(true)
     try {
-      const data = await api.words({ level, topic, search, limit: PAGE_SIZE, offset })
+      // a search looks through every open level (and your own words when Mine is chosen)
+      const data = await api.words({ level: searching && level !== 'MY' ? null : level, topic: searching ? null : topic, search, limit: PAGE_SIZE, offset })
       if (id !== reqId.current) return
       setWords(prev => offset === 0 ? data.words : [...prev, ...data.words])
       setTotal(data.total); setError(null)
@@ -85,8 +92,9 @@ export default function WordsTab() {
 
   useEffect(() => {
     clearTimeout(debounce.current)
+    if (locked && !searching) { reqId.current++; setWords([]); setTotal(0); setLoading(false); return }
     debounce.current = setTimeout(() => { setOpenId(null); load(0) }, 250)
-  }, [level, topic, search])
+  }, [level, topic, search, locked])
 
   return (
     <div className="screen">
@@ -98,10 +106,13 @@ export default function WordsTab() {
       </div>
 
       <div style={{ marginTop: 12 }}>
-        <Seg scroll options={FILTERS} value={level} onChange={setLevel} label={l => levelLabel(l, t)} />
+        <Seg scroll options={FILTERS} value={searching && level !== 'MY' ? null : level} onChange={setLevel}
+          label={l => l === 'MY' || open.includes(l) ? levelLabel(l, t) : `🔒 ${l}`} />
       </div>
 
-      {topics.length > 0 && (
+      {locked && !searching && <LockCard />}
+
+      {topics.length > 0 && !searching && (
         <div className="group" style={{ marginTop: 12 }}>
           <label className="row">
             <div className="row-main"><div className="row-title">{t('topic')}</div></div>
@@ -113,9 +124,9 @@ export default function WordsTab() {
         </div>
       )}
 
-      <p className="group-title">{loading ? t('loading') : error ? t('wordsFailed', error) : t('wordCount', total)}</p>
+      {!(locked && !searching) && <p className="group-title">{loading ? t('loading') : error ? t('wordsFailed', error) : t('wordCount', total)}</p>}
 
-      {!loading && !error && words.length === 0 && (
+      {!loading && !error && words.length === 0 && !(locked && !searching) && (
         <div className="empty">
           <CatFace mood="unsure" size={110} />
           {level === 'MY' ? t('noMyWords') : t('noMatch')}

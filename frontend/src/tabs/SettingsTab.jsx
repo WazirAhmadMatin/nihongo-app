@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { api } from '../api'
-import { LEVELS, Seg } from '../levels'
+import { LEVELS, Seg, useOpenLevels, LockCard } from '../levels'
 import { useT, LANGS } from '../i18n'
 import Icon from '../Icon'
 
@@ -12,6 +12,7 @@ export default function SettingsTab({ onSaved }) {
   const [form,   setForm]   = useState({ word: '', reading: '', meaning: '' })
   const [err,    setErr]    = useState(null)
   const { t, num, lang, setLang, serverMsg } = useT()
+  const open = useOpenLevels()
 
   useEffect(() => {
     api.me().then(d => setU(d.user)).catch(e => setErr(serverMsg(e.message)))
@@ -23,8 +24,8 @@ export default function SettingsTab({ onSaved }) {
   async function save() {
     setSaving(true)
     try {
-      const { level, new_per_day, public_name, exam_date } = u
-      await api.saveSettings({ level, new_per_day: Number(new_per_day),
+      const { level, new_per_day, public_name, exam_date, romaji } = u
+      await api.saveSettings({ level, new_per_day: Number(new_per_day), romaji: !!romaji,
                                public_name: public_name || null, exam_date: exam_date || null })
       setSaved(true)
       onSaved?.()
@@ -66,8 +67,12 @@ export default function SettingsTab({ onSaved }) {
         <label className="row">
           <div className="row-main"><div className="row-title">{t('myLevel')}</div><div className="row-sub">{t('myLevelSub')}</div></div>
           <select value={u.level} onChange={e => set('level', e.target.value)}>
-            {LEVELS.filter(Boolean).map(l => <option key={l}>{l}</option>)}
+            {LEVELS.filter(Boolean).map(l => <option key={l} value={l} disabled={!open.includes(l)}>{open.includes(l) ? l : `🔒 ${l}`}</option>)}
           </select>
+        </label>
+        <label className="row">
+          <div className="row-main"><div className="row-title">{t('romajiSetting')}</div><div className="row-sub">{t('romajiSettingSub')}</div></div>
+          <input type="checkbox" className="switch" checked={!!u.romaji} onChange={e => set('romaji', e.target.checked)} />
         </label>
         <label className="row">
           <div className="row-main"><div className="row-title">{t('perDay')}</div></div>
@@ -81,6 +86,8 @@ export default function SettingsTab({ onSaved }) {
         </label>
       </div>
 
+
+      {open.length < LEVELS.filter(Boolean).length && <LockCard compact />}
 
       <h2 className="group-title">{t('ranking')}</h2>
       <div className="group">

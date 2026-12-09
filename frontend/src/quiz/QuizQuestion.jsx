@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { Example, LevelTag, wordSize } from '../levels'
+import { Example, LevelTag, wordSize, useRomaji } from '../levels'
 import { useT, meaningOf, exampleOf } from '../i18n'
 import QuizQuestionButton from './QuizQuestionButton'
 import { music } from '../music'
@@ -9,6 +9,8 @@ const JP_CHOICES = new Set(['reverse', 'reading', 'cloze'])
 // The card's question, per quiz type. `w` (the full word) arrives with the answer.
 function Prompt({ q, w }) {
   const { lang } = useT()
+  const ro = useRomaji(q.level) ? (q.roma || {}) : null          // N5 rōmaji, if turned on
+  const R = ({ text }) => ro && text ? <span className="roma">{text}</span> : null
   const meaning = w && <div className="tango-meaning">{meaningOf(w, lang)}</div>
   switch (q.mode) {
     case 'reverse':
@@ -17,13 +19,14 @@ function Prompt({ q, w }) {
           <div className="tango-meaning" style={{ fontSize: 22, marginTop: 22 }}>{q.meaning}</div>
           {q.hint && <div className="tango-hint">{q.hint}</div>}
           {w && <><div className="tango-word jp" style={{ fontSize: wordSize(w.kanji, 40) }}>{w.kanji}</div>
-            {w.reading && <div className="tango-reading">{w.reading}</div>}</>}
+            {w.reading && <div className="tango-reading">{w.reading}<R text={w.romaji} /></div>}</>}
         </>
       )
     case 'reading':
       return (
         <>
           <div className="tango-word" style={{ fontSize: wordSize(q.kanji) }}>{q.kanji}</div>
+          {w && <div className="tango-reading">{w.reading}<R text={w.romaji} /></div>}
           {meaning}
         </>
       )
@@ -32,6 +35,7 @@ function Prompt({ q, w }) {
         <>
           <p className="example-jp" dir="ltr" style={{ fontSize: 22, textAlign: 'center', marginTop: 20 }}>
             {w ? <Example text={w.example_jp} target={w.example_target} /> : q.sentence}
+            <R text={w ? w.example_romaji : ro?.sentence && [ro.sentence[0], '＿＿', ro.sentence[1]].filter(Boolean).join(' ')} />
           </p>
           <p className="example-en" dir="auto" style={{ textAlign: 'center' }}>{q.example_tr}</p>
           {w && <div className="tango-hint" style={{ marginTop: 8 }}>
@@ -43,11 +47,12 @@ function Prompt({ q, w }) {
         <>
           <div className="tango-word" style={{ fontSize: wordSize(q.kanji) }}>{q.kanji}</div>
           {q.reading && <div className="tango-reading">{q.reading}</div>}
+          <R text={ro?.word} />
           {meaning}
           {q.example_jp && (
             <>
               <hr className="tango-rule" />
-              <p className="example-jp" dir="ltr"><Example text={q.example_jp} target={q.example_target} /></p>
+              <p className="example-jp" dir="ltr"><Example text={q.example_jp} target={q.example_target} /><R text={ro?.example} /></p>
               {/* Translation only after answering, so it can't give the answer away */}
               {w && exampleOf(w, lang) && <p className="example-en" dir="auto">{exampleOf(w, lang)}</p>}
             </>
@@ -107,6 +112,7 @@ export default function QuizQuestion({ question, onAnswer, onNext, retry }) {
   const started = useRef(performance.now())
   const limit = question.time_limit || 0
   const { t, lang, fa } = useT()
+  const roma = useRomaji(question.level)
   useEffect(() => () => clearTimeout(timer.current), [])   // stopped mid-question: don't move on
   const go = useRef(null)
   // Continue: in view and focused, so Enter (or a tap) moves on
@@ -207,8 +213,9 @@ export default function QuizQuestion({ question, onAnswer, onNext, retry }) {
 
       <h2 className="group-title" style={{ marginTop: limit ? 4 : 0 }}>{t(`ask.${question.mode}`)}</h2>
       <div className="choices">
-        {question.choices.map(c => (
+        {question.choices.map((c, i) => (
           <QuizQuestionButton key={c} text={c} state={stateOf(c)} jp={JP_CHOICES.has(question.mode)} fa={fa && question.mode === 'meaning'}
+            roma={roma ? question.roma?.choices?.[i] : null}
             onClick={handleClick} disabled={solved || busy || tried.includes(c)} />
         ))}
       </div>

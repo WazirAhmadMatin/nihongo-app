@@ -4,7 +4,7 @@
 // "Same as last time" on page 1 starts straight away with the previous settings.
 import { useState, useEffect, useRef } from 'react'
 import { api } from '../api'
-import { LEVELS, levelLabel, Seg } from '../levels'
+import { LEVELS, levelLabel, Seg, useOpenLevels, LockCard } from '../levels'
 import { useT } from '../i18n'
 import Icon from '../Icon'
 import { Glyph } from '../badges/BadgeArt'
@@ -18,9 +18,9 @@ export function loadLast() {
   try { const s = JSON.parse(localStorage.getItem('quizLast')); return s && MODES.includes(s.mode) ? s : null } catch { return null }
 }
 
-function Option({ selected, onClick, glyph, title, sub, aside }) {
+function Option({ selected, onClick, glyph, title, sub, aside, locked = false }) {
   return (
-    <button className="option" aria-pressed={selected} onClick={onClick}>
+    <button className={`option ${locked ? 'is-locked' : ''}`} aria-pressed={selected} onClick={onClick} disabled={locked}>
       {glyph && <span className="option-glyph" aria-hidden>{glyph}</span>}
       <span className="option-main"><b>{title}</b>{sub && <span>{sub}</span>}</span>
       {aside && <span className="option-aside">{aside}</span>}
@@ -33,6 +33,7 @@ export default function QuizSetup({ settings, onChange, onStart, loading }) {
   const { mode, level, topic, missed, count, retry, timeLimit } = settings
   const set = (k, v) => onChange({ ...settings, [k]: v })
   const [step,   setStep]   = useState(0)
+  const open = useOpenLevels()
   const [dir,    setDir]    = useState('fwd')
   const [topics, setTopics] = useState([])
   const [prog,   setProg]   = useState(null)
@@ -83,7 +84,7 @@ export default function QuizSetup({ settings, onChange, onStart, loading }) {
   }
 
   const describe = s => [t(`modes.${s.mode}`)[0], levelLabel(s.level, t), t('nQuestions', s.count), timerMode(s.timeLimit || 0, lang).name].join(fa ? '، ' : ', ')
-  const allCount = Object.values(counts).reduce((a, b) => a + b, 0)
+  const allCount = open.reduce((a, l) => a + (counts[l] || 0), 0)       // "all" = the open levels
 
   let body
   if (step === 0) body = (
@@ -103,13 +104,17 @@ export default function QuizSetup({ settings, onChange, onStart, loading }) {
   )
   else if (step === 1) body = (
     <div className="options">
-      {LEVELS.map(l => (
-        <Option key={String(l)} selected={level === l}
-          glyph={<span className="lv-badge" style={{ '--lv': l ? `var(--${l})` : 'var(--accent)' }}>{l || '★'}</span>}
-          title={l ? levelLabel(l, t) : t('levelDesc.all')} sub={l ? t('levelDesc')[l] : null}
-          aside={(l ? counts[l] : allCount) ? t('nWords', l ? counts[l] : allCount) : null}
-          onClick={() => pick({ ...settings, level: l, topic: null })} />
-      ))}
+      {LEVELS.map(l => {
+        const locked = !!l && !open.includes(l)
+        return (
+          <Option key={String(l)} selected={level === l} locked={locked}
+            glyph={<span className="lv-badge" style={{ '--lv': l ? `var(--${l})` : 'var(--accent)' }}>{locked ? '🔒' : l || '★'}</span>}
+            title={l ? levelLabel(l, t) : t('levelDesc.all')} sub={l ? t('levelDesc')[l] : null}
+            aside={locked ? t('lockedLevel') : (l ? counts[l] : allCount) ? t('nWords', l ? counts[l] : allCount) : null}
+            onClick={() => pick({ ...settings, level: l, topic: null })} />
+        )
+      })}
+      {open.length < LEVELS.filter(Boolean).length && <LockCard compact />}
     </div>
   )
   else if (step === 2) body = (

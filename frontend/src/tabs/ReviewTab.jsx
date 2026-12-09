@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { api } from '../api'
-import { Example, LevelTag, wordSize } from '../levels'
+import { Example, LevelTag, wordSize, useMe } from '../levels'
 import { useT, meaningOf, exampleOf } from '../i18n'
 import { useFocus } from '../hooks/useTelegram'
 import { CatFace } from '../quiz/Cat'
@@ -63,6 +63,8 @@ export default function ReviewTab({ onDone }) {
   const item = queue[0]
   const w = item?.word
   useFocus(!!w)
+  const { me } = useMe()
+  const roma = !!me?.user?.romaji && w?.level === 'N5'          // rōmaji for N5 words, if turned on
 
   function reveal() {
     if (shown || !w) return
@@ -148,13 +150,15 @@ export default function ReviewTab({ onDone }) {
 
         {shown ? (
           <>
-            {w.reading && <div className="tango-reading">{w.reading}</div>}
+            {w.reading && <div className="tango-reading">{w.reading}{roma && w.romaji && <span className="roma">{w.romaji}</span>}</div>}
+            {!w.reading && roma && w.romaji && <span className="roma" style={{ textAlign: 'center' }}>{w.romaji}</span>}
             <div className="tango-meaning">{meaningOf(w, lang)}</div>
             {w.hint && lang === 'en' && <div className="tango-hint">{w.hint}</div>}
             {w.example_jp && (
               <>
                 <hr className="tango-rule" />
-                <p className="example-jp" dir="ltr"><Example text={w.example_jp} target={w.example_target} /></p>
+                <p className="example-jp" dir="ltr"><Example text={w.example_jp} target={w.example_target} />
+                  {roma && w.example_romaji && <span className="roma">{w.example_romaji}</span>}</p>
                 <p className="example-en" dir="auto">{exampleOf(w, lang)}</p>
               </>
             )}

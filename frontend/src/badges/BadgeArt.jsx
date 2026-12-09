@@ -10,6 +10,7 @@ import { SCENES4 } from './scenes4'
 const PHOTOS = Object.fromEntries(Object.entries(
   import.meta.glob('./art/*.webp', { eager: true, query: '?url', import: 'default' }),
 ).map(([path, url]) => [path.slice(6, -5), url]))
+PHOTOS.levels_open = PHOTOS.grad_n3          // the "levels opened" moment wears the N3 cap
 export const badgePhoto = id => PHOTOS[id] || null
 
 const INK = '#3b2a1e', FUR = '#f2b36b', PINK = '#f29aa4', WHITE = '#fffefb'

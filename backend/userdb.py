@@ -168,6 +168,7 @@ SETTINGS = {
     "public_name":   lambda v: (str(v).strip()[:24] or None) if v else None,
     "exam_date":     lambda v: date.fromisoformat(v).isoformat() if v else None,
     "lang":          lambda v: v if v in LANGS else None,
+    "romaji":        lambda v: 1 if v else 0,
 }
 LANGS = ("en", "fa")
 
@@ -322,7 +323,8 @@ def init():
         for stmt in [x.strip() for x in ddl.split(";") if x.strip()]:
             c.execute(stmt)
         # columns added after the first release (CREATE TABLE IF NOT EXISTS skips old tables)
-        added = (("lang", "TEXT DEFAULT 'en'"), ("blocked_at", TYPES["FLOAT"]))
+        added = (("lang", "TEXT DEFAULT 'en'"), ("blocked_at", TYPES["FLOAT"]),
+                 ("unlocked", "TEXT DEFAULT ''"), ("romaji", "INTEGER DEFAULT 0"))
         if IS_PG:
             for col, typ in added:
                 c.execute(f"ALTER TABLE users ADD COLUMN IF NOT EXISTS {col} {typ}")
@@ -371,6 +373,8 @@ def update_settings(user_id: int, **values) -> dict:
                 raise ValueError(f"Invalid value for {k}")
             if clean[k] is None and k in ("level", "tz", "lang"):
                 raise ValueError(f"Invalid value for {k}")
+    if clean.get("level") and clean["level"] not in levels(user_id)["unlocked"]:
+        raise ValueError("locked")
     if clean:
         with _lock, conn() as c:
             c.execute(f"UPDATE users SET {', '.join(f'{k}=?' for k in clean)} WHERE user_id=?",
@@ -772,6 +776,46 @@ def load_quiz(user_id: int) -> Optional[dict]:
 def delete_quiz(user_id: int):
     with _lock, conn() as c:
         c.execute("DELETE FROM quiz_sessions WHERE user_id=?", (user_id,))
+
+
+# ── Level locks ───────────────────────────────────────────────────────────────
+# N5 and N4 are open from the start. N3, N2 and N1 open together once you know 60% of
+# the N5 words and 70% of the N4 words. A word counts as known when your latest answer to
+# it (a quiz or a review) was right. Once open, levels stay open.
+OPEN_LEVELS = ("N5", "N4")
+UNLOCK_GOALS = {"N5": 60, "N4": 70}
+LOCKED_LEVELS = tuple(lv for lv in vocab.LEVELS if lv not in OPEN_LEVELS)
+
+
+def levels(user_id: int, user: Optional[dict] = None) -> dict:
+    """{"unlocked": [...], "goals": {"N5": {known, total, pct, goal, need}, …}, "just_unlocked": bool}"""
+    user = user or get_user(user_id) or {}
+    last = {}
+    with conn() as c:
+        for wid, ok in c.execute("SELECT word_id, correct FROM reviews WHERE user_id=? ORDER BY ts", (user_id,)):
+            last[wid] = ok
+    known, studied = {lv: 0 for lv in vocab.LEVELS}, set()
+    for wid, ok in last.items():
+        w = vocab.BY_ID.get(wid)
+        if w and w["level"] in known:
+            studied.add(w["level"])
+            known[w["level"]] += 1 if ok else 0
+    goals = {}
+    for lv, goal in UNLOCK_GOALS.items():
+        total = sum(1 for w in vocab.WORDS if w["level"] == lv)
+        need = -(-total * goal // 100)                       # rounded up
+        goals[lv] = {"known": known[lv], "total": total, "goal": goal, "need": need,
+                     "pct": round(known[lv] / total * 100) if total else 0}
+    kept = {x for x in (user.get("unlocked") or "").split(",") if x}
+    passed = all(g["known"] >= g["need"] for g in goals.values())
+    just = passed and not set(LOCKED_LEVELS) <= kept
+    if just:                                                  # remember it: they stay open
+        with _lock, conn() as c:
+            c.execute("UPDATE users SET unlocked=? WHERE user_id=?", (",".join(LOCKED_LEVELS), user_id))
+        kept |= set(LOCKED_LEVELS)
+    # levels you already studied (or chose) before the locks came stay open too
+    open_ = set(OPEN_LEVELS) | kept | studied | ({user["level"]} if user.get("level") else set())
+    return {"unlocked": [lv for lv in vocab.LEVELS if lv in open_], "goals": goals, "just_unlocked": just}
 
 
 def quiz_history(user_id: int) -> dict:

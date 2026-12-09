@@ -3,11 +3,11 @@
 import Icon from '../Icon'
 const MARK = { correct: 'check', reveal: 'check', wrong: 'x', tried: 'x' }
 
-export default function QuizQuestionButton({ text, state = 'idle', onClick, disabled, jp, fa }) {
+export default function QuizQuestionButton({ text, state = 'idle', onClick, disabled, jp, fa, roma }) {
   return (
     <button className={`choice ${jp ? 'jp-choice' : ''} ${fa ? 'fa-choice' : ''}`} data-state={state}
       onClick={() => onClick(text)} disabled={disabled}>
-      <span className="row-main" dir={fa ? 'rtl' : undefined} lang={fa ? 'fa' : undefined}>{text}</span>
+      <span className="row-main" dir={fa ? 'rtl' : undefined} lang={fa ? 'fa' : undefined}>{text}{roma && <span className="roma">{roma}</span>}</span>
       {MARK[state] && <span className="mark" role="img" aria-label={state === 'tried' || state === 'wrong' ? 'wrong' : 'correct'}><Icon name={MARK[state]} size={16} stroke={3} /></span>}
     </button>
   )

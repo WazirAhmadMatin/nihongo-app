@@ -3,6 +3,7 @@ import { api } from '../api'
 import { useT, meaningOf } from '../i18n'
 import Icon from '../Icon'
 import BadgeShelf from '../badges/BadgeShelf'
+import { LockCard, useOpenLevels } from '../levels'
 
 const WEEKS = 18
 
@@ -34,6 +35,7 @@ export default function StatsTab({ onQuizMissed, onStartQuiz }) {
   const [lb,  setLb]  = useState(null)
   const [bd,  setBd]  = useState(null)
   const [err, setErr] = useState(null)
+  const open = useOpenLevels()
   const { t, num, lang, serverMsg } = useT()
 
   async function load() {
@@ -75,11 +77,12 @@ export default function StatsTab({ onQuizMissed, onStartQuiz }) {
       </div>
 
       <h2 className="group-title">{t('byLevel')}</h2>
-      <div className="group">
+      {open.length < s.levels.length && <LockCard />}
+      <div className="group" style={{ marginTop: open.length < s.levels.length ? 12 : undefined }}>
         {s.levels.map(lv => (
-          <div className="row" key={lv.level} style={{ display: 'block' }}>
+          <div className="row" key={lv.level} style={{ display: 'block', opacity: open.includes(lv.level) ? 1 : .5 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <span className="lv" style={{ '--lv': `var(--${lv.level})`, fontSize: 14 }}>{lv.level}</span>
+              <span className="lv" style={{ '--lv': `var(--${lv.level})`, fontSize: 14 }}>{open.includes(lv.level) ? lv.level : `🔒 ${lv.level}`}</span>
               <span className="row-sub">{t('knownOf', lv.mastered, lv.learning, lv.total)}</span>
             </div>
             <div className="bar" dir="ltr">

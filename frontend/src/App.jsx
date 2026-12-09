@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, lazy, Suspense } from 'react'
 import { useTelegram } from './hooks/useTelegram'
 import { api } from './api'
 import { LangContext, useDocumentLang, LANGS } from './i18n'
+import { MeContext } from './levels'
 import HomeScreen  from './tabs/HomeScreen'
 import Icon from './Icon'
 import SoundToggle from './SoundToggle'
@@ -85,6 +86,7 @@ export default function App() {
       setMe(d); setError(null)
       if (LANGS[d.user?.lang]) remember(d.user.lang)
       if (d.rewards?.nap_used) showBadges([{ id: 'nap_used', level: 1 }], 600)
+      if (d.levels?.just_unlocked) showBadges([{ id: 'levels_open', level: 1 }], 900)
     }).catch(e => setError(e.message))
   }, [])
   useEffect(() => { loadMe() }, [loadMe])
@@ -133,6 +135,7 @@ export default function App() {
 
   return (
     <LangContext.Provider value={{ lang, setLang }}>
+    <MeContext.Provider value={{ me, reload: loadMe }}>
     <div className="app">
       {path && (
         <header className="topbar">
@@ -150,7 +153,7 @@ export default function App() {
         {path === 'review'   && <ReviewTab onDone={goHome} />}
         {path === 'quiz'     && <QuizTab key={missed ? 'missed' : preset ? `rescue-${preset.n}` : 'all'} defaultLevel={me?.user?.level || 'N4'}
                                   presetMissed={missed} preset={preset} />}
-        {path === 'words'    && <WordsTab />}
+        {path === 'words'    && <WordsTab defaultLevel={me?.user?.level || 'N4'} />}
         {path === 'stats'    && <StatsTab onQuizMissed={() => open('quiz', { ...MISSED_QUIZ, n: Date.now() })}
                                   onStartQuiz={p => open('quiz', { ...p, n: Date.now() })} />}
         {path === 'settings' && <SettingsTab onSaved={loadMe} />}
@@ -168,6 +171,7 @@ export default function App() {
       </nav>
       <BadgePopup />
     </div>
+    </MeContext.Provider>
     </LangContext.Provider>
   )
 }
