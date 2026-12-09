@@ -9,7 +9,12 @@ import { BADGE_FAMILY } from './frames'
 // the 3D coin downloads only when a badge is about to show; if it can't load
 // (offline, or an old version after a deploy) the flat medal is used
 export const Medal3D = lazy(() => import('./Medal3D').catch(() => ({ default: ({ fallback }) => fallback })))
-export const preload3D = () => import('./Medal3D').catch(() => {})
+// the cat scene: if it can't load, the card shows the coin instead
+const Celebration = lazy(() => import('./Celebration').catch(() => ({ default: ({ onFail }) => { onFail?.(); return null } })))
+export const preload3D = () => { import('./Medal3D').catch(() => {}); import('./Celebration').catch(() => {}) }
+function canCelebrate() {
+  try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')) } catch { return false }
+}
 
 const shown = new Set()        // the same badge from two parallel requests shows once
 let waiting = []               // badges that arrived before the pop-up was on screen
@@ -17,9 +22,10 @@ let deliver = null
 
 // Listen from the start: /me can answer before the app has drawn anything.
 window.addEventListener('badges', e => {
-  const { items = [], delay = 300 } = e.detail || {}
+  const { items = [], delay = 300, again = false } = e.detail || {}
   const fresh = items.filter(b => {
     const key = `${b.id}:${b.level || 1}`
+    if (again) { b.again = true; return true }   // "watch the cat again" from the badges screen
     if (shown.has(key)) return false
     shown.add(key)
     return true
@@ -29,8 +35,8 @@ window.addEventListener('badges', e => {
   setTimeout(() => (deliver ? deliver(fresh) : waiting.push(...fresh)), delay)
 })
 
-export function showBadges(items, delay = 300) {
-  window.dispatchEvent(new CustomEvent('badges', { detail: { items, delay } }))
+export function showBadges(items, delay = 300, again = false) {
+  window.dispatchEvent(new CustomEvent('badges', { detail: { items, delay, again } }))
 }
 
 // smaller coin on short screens (phones held sideways)
@@ -49,6 +55,8 @@ export default function BadgePopup() {
   const [queue, setQueue] = useState([])
   const { t, lang, num } = useT()
   const btn = useRef(null)
+  const [stage, setStage] = useState(canCelebrate)       // the 3D cat moment, or the plain card
+  const [cardIn, setCardIn] = useState(false)              // the card waits until the cat has the coin
 
   useEffect(() => {
     deliver = items => setQueue(q => [...q, ...items])
@@ -60,7 +68,11 @@ export default function BadgePopup() {
   useEffect(() => {
     if (!b) return
     window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred?.('success')
-    btn.current?.focus()
+    if (stage) { setCardIn(false); const safety = setTimeout(() => setCardIn(true), 4500); return () => clearTimeout(safety) }
+  }, [b?.id, b?.level])
+  useEffect(() => { if (cardIn || !stage) btn.current?.focus() }, [cardIn, stage, b])
+  useEffect(() => {
+    if (!b) return
     const onKey = e => { if (e.key === 'Escape') next() }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -80,6 +92,34 @@ export default function BadgePopup() {
     points = POINTS[b.id] ?? TIER_POINTS[tier]
     if (BADGE_FAMILY[b.id] === 'secret') { kicker = t('secretFound'); body = `${body} ${t('secretMore')}` }
     if (b.level > 1) kicker = t('levelUp', b.level)
+    if (b.again) { kicker = t('yourBadge'); points = 0 }
+  }
+
+  const card = (
+    <>
+        <p className="bp-kicker">{kicker}</p>
+        <h2 id="bp-title" className="bp-title">{title}</h2>
+        {jp && <p className="bp-jp jp" lang="ja">{jp}</p>}
+        <p className="bp-body">{body}</p>
+        {points > 0 && <p className="bp-points">{t('plusPaw', num(points))}</p>}
+        <button ref={btn} className="btn" onClick={next}>
+          {queue.length > 1 ? t('nextBadge', queue.length - 1) : t('nice')}
+        </button>
+    </>
+  )
+
+  if (stage) {
+    return (
+      <div className="cele" role="dialog" aria-modal="true" aria-labelledby="bp-title">
+        <Suspense fallback={null}>
+          <Celebration id={b.id} tier={tier} level={b.level || 1} onCard={() => setCardIn(true)} onFail={() => setStage(false)} />
+        </Suspense>
+        <div className={`bp-card cele-card tier-${tier} ${cardIn ? 'is-in' : ''}`}>
+          {card}
+          <p className="cele-hint">{t('petHint')}</p>
+        </div>
+      </div>
+    )
   }
 
   return (
@@ -89,14 +129,7 @@ export default function BadgePopup() {
           <Medal3D key={`${b.id}:${b.level || 1}`} id={b.id} tier={tier} level={b.level || 1} size={coinSize()}
             fallback={<FlatMedal b={b} tier={tier} />} />
         </Suspense>
-        <p className="bp-kicker">{kicker}</p>
-        <h2 id="bp-title" className="bp-title">{title}</h2>
-        {jp && <p className="bp-jp jp" lang="ja">{jp}</p>}
-        <p className="bp-body">{body}</p>
-        {points > 0 && <p className="bp-points">{t('plusPaw', num(points))}</p>}
-        <button ref={btn} className="btn" onClick={next}>
-          {queue.length > 1 ? t('nextBadge', queue.length - 1) : t('nice')}
-        </button>
+        {card}
       </div>
     </div>
   )
