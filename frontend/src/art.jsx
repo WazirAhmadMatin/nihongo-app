@@ -12,13 +12,18 @@ export function Art({ id, size = 96, alt = '', className = '', style }) {
     loading="lazy" decoding="async" draggable={false} style={style} />
 }
 
-// The home cat's moment of the day
-export function sceneFor(hour, { done = false, error = false } = {}) {
+// The season in Japan: spring Mar–May, summer Jun–Aug, autumn Sep–Nov, winter Dec–Feb
+export const seasonOf = month => ['winter', 'winter', 'spring', 'spring', 'spring', 'summer', 'summer', 'summer',
+  'autumn', 'autumn', 'autumn', 'winter'][month]
+
+// The home cat's moment of the day (the afternoon is the season's: sakura, summer fan, maple, snow)
+export function sceneFor(hour, { done = false, error = false, month = new Date().getMonth() } = {}) {
   if (error) return 'offline'
   if (hour < 5 || hour >= 22) return 'home_night'
   if (done) return 'done'
   if (hour < 11) return 'home_morning'
   if (hour < 14) return 'home_lunch'
-  if (hour < 18) return 'home_study'
+  if (hour < 16) return 'home_study'
+  if (hour < 18) return `season_${seasonOf(month)}`
   return 'home_evening'
 }

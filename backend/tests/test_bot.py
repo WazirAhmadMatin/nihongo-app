@@ -144,3 +144,46 @@ def test_broadcast_names_who_blocked_and_admin_counts_it(client, user, monkeypat
     assert "Blocked the bot: 1" in admin
     replies_to(client, update(324, "/start", gone))                          # they came back
     assert not userdb.get_user(gone)["blocked_at"]
+
+
+def test_stickers_pack_is_made_by_the_owner_and_used(client, user, monkeypatch):
+    """The owner's /stickers creates the cat sticker pack; /start then sends the hello sticker."""
+    import bot
+    from conftest import TG_CALLS
+    uid, _ = user
+    monkeypatch.setenv("ADMIN_CHAT_ID", str(uid))
+    bot._stickers.update(ids=None, checked=0.0)
+    made = {}
+
+    async def fake_get(self, name, **kw):
+        if not made:
+            raise RuntimeError("Stickerset_invalid")
+        from types import SimpleNamespace
+        return SimpleNamespace(stickers=[SimpleNamespace(file_id=f"F{i}") for i in range(8)])
+
+    async def fake_create(self, user_id, name, title, stickers, **kw):
+        made.update(user=user_id, name=name, n=len(stickers), emoji=[s.emoji_list for s in stickers])
+        return True
+    monkeypatch.setattr(bot.Bot if hasattr(bot, "Bot") else __import__("telegram").Bot, "get_sticker_set", fake_get)
+    monkeypatch.setattr(__import__("telegram").Bot, "create_new_sticker_set", fake_create)
+    TG_CALLS.clear()
+    replies_to(client, update(9201, "/stickers", uid))
+    assert made["user"] == uid and made["n"] == 8 and made["name"].startswith("nihongo_cat_by_")
+    assert any(ep == "sendSticker" and p.get("sticker") == "F0" for ep, p in TG_CALLS)       # the hello sticker
+    assert any("addstickers/nihongo_cat_by_" in str(p.get("text", "")) for ep, p in TG_CALLS)
+    TG_CALLS.clear()
+    replies_to(client, update(9202, "/start", uid))
+    calls = [ep for ep, _ in TG_CALLS if ep != "getMe"]
+    assert calls[:2] == ["sendSticker", "sendMessage"]                                     # sticker, then the welcome
+    bot._stickers.update(ids=None, checked=0.0)
+
+
+def test_no_sticker_pack_no_problem(client, user):
+    import bot
+    from conftest import TG_CALLS
+    uid, _ = user
+    bot._stickers.update(ids=None, checked=0.0)
+    TG_CALLS.clear()
+    replies_to(client, update(9203, "/start", uid))
+    assert "sendMessage" in [ep for ep, _ in TG_CALLS]                                    # the welcome still comes
+    bot._stickers.update(ids=None, checked=0.0)

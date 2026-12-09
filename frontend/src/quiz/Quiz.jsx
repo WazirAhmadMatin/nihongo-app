@@ -12,6 +12,7 @@ import { useFocus, useLeaveGuard } from '../hooks/useTelegram'
 import Trail from '../Trail'
 import { useOpenLevels, useMe } from '../levels'
 import { HeartRow, OutOfHearts } from './Hearts'
+import { Art } from '../art'
 import { music } from '../music'
 
 export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset = null }) {
@@ -42,6 +43,7 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
   const { me, reload } = useMe()
   const [hearts, setHearts] = useState(() => me?.hearts || null)      // {hearts, max, next_in, refill_cost}
   const [outOfHearts, setOutOfHearts] = useState(false)
+  const [empty, setEmpty] = useState(null)
   const free = !!(settings.rescue || settings.trial)                    // rescue and Final Trial cost no hearts
   useEffect(() => { if (me?.hearts && phase !== 'question') setHearts(me.hearts) }, [me?.hearts])
   useFocus(phase === 'question')
@@ -79,6 +81,7 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
       setOutOfHearts(false)
     } catch (e) {
       if (/hearts/i.test(e.message)) { reload?.(); setPhase('nohearts') }
+      else if (/^No /.test(e.message)) { setEmpty(serverMsg(e.message)); setPhase('empty') }   // nothing to ask
       else alert(serverMsg(e.message))
     }
     finally { setLoading(false); setAuto(false) }
@@ -134,6 +137,10 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
     else setPhase('setup')
   }
 
+  if (phase === 'empty') return (
+    <div className="screen"><div className="empty"><Art id="notfound" size={150} />{empty}</div>
+      <button className="btn-plain" onClick={() => setPhase('setup')}>{t('changeSettings')}</button></div>
+  )
   if (phase === 'nohearts') return <div className="screen"><OutOfHearts hearts={hearts} onBack={() => setPhase('setup')}
                                      onRefilled={h => { setHearts(h); setPhase('setup') }} /></div>
   if (phase === 'setup' && auto) return <div className="loading">{t('starting')}</div>
