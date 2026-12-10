@@ -465,3 +465,13 @@ def test_nap_message_in_persian(client, user, clock, at):
     at("09:00")
     m = messages(client, uid)
     assert len(m) == 1 and "روز چرت" in m[0]
+
+
+def test_home_counts_todays_quizzes(client, user):
+    uid, h = user
+    assert client.get("/me", headers=h).json()["today"]["quizzes"] == 0
+    client.post("/quiz/start", json={"level": "N5", "mode": "meaning", "total": 5}, headers=h)
+    for _ in range(5):
+        right = next(c["text"] for c in userdb.load_quiz(uid)["current"]["choices"] if c["correct"])
+        client.post("/quiz/answer", json={"answer": right}, headers=h)
+    assert client.get("/me", headers=h).json()["today"]["quizzes"] == 1

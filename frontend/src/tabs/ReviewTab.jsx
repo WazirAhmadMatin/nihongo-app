@@ -22,7 +22,7 @@ function nextDays(interval, g, t) {
   return d === 1 ? t('nextTomorrow') : d < 30 ? t('nextDays', d) : d < 365 ? t('nextMonths', Math.round(d / 30)) : t('nextYears', Math.round(d / 365))
 }
 
-export default function ReviewTab({ onDone }) {
+export default function ReviewTab({ onDone, onQuiz }) {
   const [queue,   setQueue]   = useState([])
   const [shown,   setShown]   = useState(false)
   const [turning, setTurning] = useState(false)
@@ -137,7 +137,8 @@ export default function ReviewTab({ onDone }) {
         {session.done ? t('allDone', session.done, session.again) : t('nothingDue')}
         <br />{t('moreToday')}
       </div>
-      <button className="btn" onClick={onDone}>{t('backHome')}</button>
+      {onQuiz && <button className="btn" onClick={onQuiz}>{t('stepQuizNext')}</button>}
+      <button className={onQuiz ? 'btn-plain' : 'btn'} onClick={onDone}>{t('backHome')}</button>
     </div>
   )
 
