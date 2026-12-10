@@ -42,10 +42,10 @@ def test_words_are_not_repeated(client):
 def test_post_texts():
     w = next(w for w in vocab.WORDS if w["id"] == "N5-0041")
     text = cp.word_post(w)
-    assert "二【に】" in text and "2 (two)" in text and "دو" in text and "#N5 #Time" in text
+    assert "二【に】" in text and "2 (two)" in text and "#N5 #Time" in text and "دو" not in text
     q = cp.quiz_post(w)
     assert len(q["options"]) == 4 and all(len(o) <= 100 for o in q["options"])
-    assert q["options"][q["correct"]].startswith("2 (two)") and "دو" in q["options"][q["correct"]]
+    assert q["options"][q["correct"]] == "2 (two)" and "معنی" not in q["question"]
 
 
 class FakeBot:
