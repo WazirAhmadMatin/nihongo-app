@@ -27,6 +27,16 @@ AUDIO = os.path.join(DATA, "audio")                  # tools/build_audio.py: the
 _kanji: dict | None = None
 
 
+def voices_of(word_id: str) -> list[str]:
+    """Who speaks in a clip (data/audio/voices.json, written by tools/build_voices.py)."""
+    import json
+    try:
+        with open(os.path.join(AUDIO, "voices.json"), encoding="utf-8") as f:
+            return json.load(f).get(word_id, [])
+    except (OSError, ValueError):
+        return []
+
+
 def kanji_data() -> dict:
     """tools/build_kanji.py, from KANJIDIC (EDRDG, CC BY-SA 4.0)."""
     global _kanji
@@ -224,7 +234,9 @@ async def post(bot, kind: str = "word", look: str = "day") -> str:
         if clip and os.path.exists(clip):            # listen: the word, then the example
             try:
                 with open(clip, "rb") as f:
-                    await bot.send_voice(target(), f, caption=f"🔊 {html.escape(_head(speak))}", parse_mode=ParseMode.HTML,
+                    credit = " / ".join(f"VOICEVOX:{v}" for v in voices_of(speak["id"]))
+                    cap = f"🔊 {html.escape(_head(speak))}" + (f"\n<i>{html.escape(credit)}</i>" if credit else "")
+                    await bot.send_voice(target(), f, caption=cap, parse_mode=ParseMode.HTML,
                                          reply_to_message_id=getattr(msg, "message_id", None), disable_notification=True)
             except Exception:
                 pass                                 # the picture is the post; the sound is a bonus

@@ -162,3 +162,10 @@ def test_kanji_cards():
     parts = postcard.kanji_parts(w, cp.kanji_data())
     assert [k for k, _ in parts] == ["故", "障"] and parts[0][1]["s"] == 9
     assert Image.open(io.BytesIO(postcard.render_kanji(w, parts, "b"))).size == (1080, 1350)
+
+
+def test_voice_credit(monkeypatch, tmp_path):
+    import json
+    (tmp_path / "voices.json").write_text(json.dumps({"N5-0959": ["冥鳴ひまり", "青山龍星"]}), encoding="utf-8")
+    monkeypatch.setattr(cp, "AUDIO", str(tmp_path))
+    assert cp.voices_of("N5-0959") == ["冥鳴ひまり", "青山龍星"] and cp.voices_of("N5-0001") == []
