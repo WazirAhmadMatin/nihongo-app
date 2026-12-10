@@ -64,6 +64,11 @@ class FakeBot:
             raise RuntimeError("not enough rights")
         self.sent.append(("message", chat, text, kw))
 
+    async def send_photo(self, chat, photo, **kw):
+        if self.fail:
+            raise RuntimeError("not enough rights")
+        self.sent.append(("photo", chat, kw["caption"], kw))
+
     async def send_poll(self, chat, q, opts, **kw):
         if self.fail:
             raise RuntimeError("not enough rights")
@@ -78,7 +83,7 @@ def test_one_post_per_slot(client, monkeypatch):
     assert "start=channel" in str(bot.sent[0][3]["reply_markup"])
     assert asyncio.run(cp.run(bot, at(10, 35))) is None and len(bot.sent) == 1     # same slot: nothing
     asyncio.run(cp.run(bot, at(18, 5)))
-    assert len(bot.sent) == 2 and {s[0] for s in bot.sent} == {"message"}              # word cards only
+    assert len(bot.sent) == 2 and {s[0] for s in bot.sent} == {"photo"}                # picture word cards
 
 
 def test_a_failed_post_is_tried_again(client, monkeypatch):
@@ -97,3 +102,19 @@ def test_no_channel_no_posts(client, monkeypatch):
 
 def test_the_cron_endpoint_needs_the_key(client):
     assert client.get("/channel-posts/run").status_code == 403
+
+
+def test_picture_cards_render():
+    import io
+    from PIL import Image
+    import postcard
+    rng = random.Random(3)
+    for w in [cp.pick_word(rng) for _ in range(12)] + [next(w for w in vocab.WORDS if w["id"] == "N5-0041")]:
+        im = Image.open(io.BytesIO(postcard.render(w, "nihongo_test_bot", rng)))
+        assert im.size == (1080, 1350) and im.format == "JPEG"
+
+
+def test_caption_is_short():
+    w = next(w for w in vocab.WORDS if w["id"] == "N5-0041")
+    c = cp.caption(w)
+    assert "二【に】" in c and "2 (two)" in c and "#N5" in c and len(c) < 1024

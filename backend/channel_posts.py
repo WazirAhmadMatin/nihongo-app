@@ -57,7 +57,8 @@ def _unclaim(key: str) -> None:
 def pick_word(rng=random) -> dict:
     level = rng.choices([lv for lv, _ in LEVELS], [p for _, p in LEVELS])[0]
     pool = [w for w in vocab.filter_words(level)
-            if w.get("example_jp") and len(w["english"]) <= 60 and not w.get("custom")]
+            if w.get("example_jp") and len(w["english"]) <= 60 and not w.get("custom")
+            and all(ord(ch) < 0x2E80 for ch in w["english"] + (w.get("example_en") or ""))]   # English lines in English
     with userdb.conn() as c:
         used = {r["key"][9:] for r in c.execute(
             "SELECT key FROM counters WHERE user_id=-1 AND key LIKE ?", ("chanword:%",)).fetchall()}
@@ -94,6 +95,14 @@ def word_post(w: dict) -> str:
     return "\n".join(lines)
 
 
+def caption(w: dict) -> str:
+    """The picture says it all; the caption keeps the word searchable and easy to copy."""
+    e = html.escape
+    topic = (w.get("topic_en") or "").replace(" ", "_").replace("&", "and")
+    roma = f"  <i>{e(w['romaji'])}</i>" if w.get("romaji") else ""
+    return f"<b>{e(_head(w))}</b>{roma}\n💬 {e(w['english'])}\n\n#{w['level']}" + (f" #{topic}" if topic else "")
+
+
 def quiz_post(w: dict) -> dict:
     """A quiz poll, in English."""
     details = make_choice_details(w, "meaning", lang="en")
@@ -124,7 +133,14 @@ async def post(bot, kind: str) -> str:
         await bot.send_poll(target(), q["question"], q["options"], type="quiz", correct_option_ids=[q["correct"]],
                             is_anonymous=True, explanation=q["explanation"], reply_markup=learn)
     else:
-        await bot.send_message(target(), word_post(w), parse_mode=ParseMode.HTML, reply_markup=learn)
+        try:                                         # the picture card, with a short caption
+            import postcard
+            await bot.send_photo(target(), postcard.render(w, me), caption=caption(w),
+                                 parse_mode=ParseMode.HTML, reply_markup=learn)
+        except Exception as e:                       # the picture failed: the text card still goes out
+            if "rights" in str(e).lower() or "chat not found" in str(e).lower():
+                raise
+            await bot.send_message(target(), word_post(w), parse_mode=ParseMode.HTML, reply_markup=learn)
     return w["id"]
 
 
