@@ -4,8 +4,7 @@ name: Voices
 on:
   workflow_dispatch:
     inputs:
-      speaker: { description: "VOICEVOX speaker", default: "冥鳴ひまり" }
-      style:   { description: "Style", default: "ノーマル" }
+      ids:     { description: "Only these word ids, comma separated (empty = all)", default: "" }
       limit:   { description: "Only the first N words (0 = all)", default: "0" }
       branch:  { description: "Branch to push the clips to", default: "voices" }
 permissions:
@@ -27,12 +26,12 @@ jobs:
       - name: Wait for the engine
         run: for i in $(seq 1 60); do curl -sf localhost:50021/version && break; sleep 5; done
       - name: Speak every word
-        run: python tools/build_voices.py --engine http://localhost:50021 --speaker "${{ inputs.speaker }}" --style "${{ inputs.style }}" --limit "${{ inputs.limit }}"
+        run: python tools/build_voices.py --engine http://localhost:50021 --limit "${{ inputs.limit }}" --ids "${{ inputs.ids }}"
       - name: Push the clips
         run: |
           git config user.name "voices-bot"
           git config user.email "voices-bot@users.noreply.github.com"
           git checkout -B "${{ inputs.branch }}"
           git add backend/data/audio
-          git commit -m "Spoken words: VOICEVOX:${{ inputs.speaker }} (${{ inputs.style }})" || echo "nothing new"
+          git commit -m "Spoken words: VOICEVOX:冥鳴ひまり, 青山龍星, No.7" || echo "nothing new"
           git push -f origin "${{ inputs.branch }}"
