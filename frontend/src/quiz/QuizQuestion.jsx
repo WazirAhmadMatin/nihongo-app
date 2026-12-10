@@ -1,3 +1,4 @@
+import CatClip from '../CatClip'
 import { useState, useEffect, useRef } from 'react'
 import { Example, LevelTag, wordSize, useRomaji } from '../levels'
 import { useT, meaningOf, exampleOf } from '../i18n'
@@ -219,7 +220,8 @@ export default function QuizQuestion({ question, onAnswer, onNext, retry }) {
             onClick={handleClick} disabled={solved || busy || tried.includes(c)} />
         ))}
       </div>
-      {feedback && <p className={`feedback ${solved && result.correct ? 'is-ok' : 'is-no'}`} role="status">{feedback}</p>}
+      {feedback && <p className={`feedback ${solved && result.correct ? 'is-ok' : 'is-no'}`} role="status">
+        {waiting && <CatClip name="cat_sad" size={64} className="feedback-cat" />}<span>{feedback}</span></p>}
       {waiting && <button ref={go} className="btn quiz-continue" onClick={onNext}>{t('continue')}</button>}
     </>
   )

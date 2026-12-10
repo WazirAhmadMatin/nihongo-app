@@ -1,6 +1,7 @@
 // Home: the study-buddy cat with today's plan, streak and exam chips, and the sections.
 import { useT } from '../i18n'
 import { Art, sceneFor } from '../art'
+import CatClip from '../CatClip'
 import Icon from '../Icon'
 import SoundToggle from '../SoundToggle'
 import RescueCard from '../badges/RescueCard'
@@ -23,7 +24,9 @@ function PetCat({ scene }) {
   }
   return (
     <button type="button" className={`pet-cat ${react ? 'is-' + react : ''}`} onClick={tap} aria-label="にゃ">
-      <Art id={scene} size={116} className="pet-scene" />
+      {scene === 'home_lunch' || scene === 'home_study'           // study time: the cat at its desk, moving
+        ? <CatClip name="cat_desk" size={116} className="pet-scene" />
+        : <Art id={scene} size={116} className="pet-scene" />}
       {react === 'purr' && <span className="pet-heart" aria-hidden="true">♥</span>}
       {react === 'grumpy' && <span className="pet-heart is-grumpy" aria-hidden="true">💢</span>}
     </button>
