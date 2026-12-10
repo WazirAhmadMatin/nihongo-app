@@ -1,4 +1,4 @@
-"""A post in the channel every 8 hours, made from the app's own words.
+"""A post in the channel every 8 hours, made from the app's own words, in English.
 
 The 30-minute reminder run (/reminders/run) calls run(); a post goes out once per
 slot (CHANNEL_POST_HOURS, UTC hours, default 02/10/18 = 11:00/19:00/03:00 in Japan,
@@ -18,7 +18,6 @@ from quizlib import make_choice_details
 
 LATE = 3 * 3600                     # a run up to 3 hours after a slot still posts it
 LEVELS = (("N5", 0.7), ("N4", 0.3))
-BY_ID = {w["id"]: w for w in vocab.WORDS}
 
 
 def hours() -> list[int]:
@@ -58,7 +57,7 @@ def _unclaim(key: str) -> None:
 def pick_word(rng=random) -> dict:
     level = rng.choices([lv for lv, _ in LEVELS], [p for _, p in LEVELS])[0]
     pool = [w for w in vocab.filter_words(level)
-            if w.get("example_jp") and w.get("persian") and len(w["english"]) <= 60 and not w.get("custom")]
+            if w.get("example_jp") and len(w["english"]) <= 60 and not w.get("custom")]
     with userdb.conn() as c:
         used = {r["key"][9:] for r in c.execute(
             "SELECT key FROM counters WHERE user_id=-1 AND key LIKE ?", ("chanword:%",)).fetchall()}
@@ -86,28 +85,21 @@ def word_post(w: dict) -> str:
         f"🐾 <b>Word of the moment</b> · {w['level']}",
         "",
         f"<b>{e(_head(w))}</b>" + (f"  <i>{e(w['romaji'])}</i>" if w.get("romaji") else ""),
-        f"🇬🇧 {e(w['english'])}",
-        f"🔸 ⁧{e(w['persian'])}⁩",
+        f"💬 {e(w['english'])}",
         "",
         f"📖 {e(w['example_jp'])}",
         f"{e(w['example_en'])}",
     ]
-    if w.get("example_fa"):
-        lines.append(f"⁧{e(w['example_fa'])}⁩")
     lines += ["", f"#{w['level']}" + (f" #{topic}" if topic else "")]
     return "\n".join(lines)
 
 
 def quiz_post(w: dict) -> dict:
-    """A quiz poll: options in English and Persian when they fit."""
+    """A quiz poll, in English."""
     details = make_choice_details(w, "meaning", lang="en")
-    opts = []
-    for d in details:
-        fa = BY_ID.get(d.get("word_id"), {}).get("persian", "")
-        both = f"{d['text']} · {fa}" if fa else d["text"]
-        opts.append(both if len(both) <= 100 else d["text"][:100])
+    opts = [d["text"][:100] for d in details]
     ex = f"{w['example_jp']}\n{w['example_en']}" if w.get("example_jp") else ""
-    return {"question": f"🐾 {w['level']} · What does {_head(w)} mean? / معنی آن چیست؟"[:300],
+    return {"question": f"🐾 {w['level']} · What does {_head(w)} mean?"[:300],
             "options": opts, "correct": next(i for i, d in enumerate(details) if d["correct"]),
             "explanation": ex[:200] or None}
 
@@ -122,7 +114,7 @@ async def post(bot, kind: str) -> str:
     from telegram.constants import ParseMode
     w = pick_word()
     me = bot.username or (await bot.get_me()).username
-    learn = InlineKeyboardMarkup([[InlineKeyboardButton("🐱 Learn with the cat · با گربه یاد بگیرید",
+    learn = InlineKeyboardMarkup([[InlineKeyboardButton("🐱 Learn with the cat",
                                                         url=f"https://t.me/{me}?start=channel")]])
     if kind == "quiz":
         q = quiz_post(w)
