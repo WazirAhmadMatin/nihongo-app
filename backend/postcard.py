@@ -1,6 +1,11 @@
-"""The channel's word card as a picture (1080×1350, the app's sticker look).
+"""The channel's pictures (1080×1350, the app's sticker look).
 
-Fonts in data/fonts (tools/build_card_fonts.py), the cat from data/stickers.
+render()       one word: reading, the word big, romaji, meaning, example
+render_blank() fill in the blank: a sentence with a gap and four choices (A–D)
+render_trio()  three words from one topic
+render_week()  the week's words on one page (Sundays)
+Each has a day and a night look. Fonts in data/fonts (tools/build_card_fonts.py),
+cats from data/stickers.
 """
 import io
 import os
@@ -13,10 +18,17 @@ FONTS = os.path.join(HERE, "data", "fonts")
 STICKERS = os.path.join(HERE, "data", "stickers")
 W, H = 1080, 1350
 INK, HINT, ACCENT, ACCENT_DEEP = "#22254a", "#6c7197", "#5b5bf0", "#3a37b8"
-BG, SUNKEN, SUN_SOFT, SAKURA_SOFT, SKY_SOFT = "#eef0ff", "#f1f2fd", "#ffe9a8", "#ffe1ec", "#dceaff"
-CATS = ("hello", "study", "yatta", "streak")
+SUNKEN, SUN_SOFT = "#f1f2fd", "#ffe9a8"
+THEMES = {
+    "day":   dict(bg="#eef0ff", blobs=("#ffe1ec", "#dceaff", "#ffe1ec", "#dceaff"), dots="#dfe2fb",
+                  head=HINT, foot=ACCENT_DEEP, cats=("hello", "study", "yatta", "streak")),
+    "night": dict(bg="#191a33", blobs=("#2b2452", "#1e2b55", "#2b2452", "#1e2b55"), dots="#26284a",
+                  head="#a7abd6", foot="#b9b8ff", cats=("oyasumi",)),
+}
+LETTERS = "ABCD"
 
 
+# ── drawing helpers ────────────────────────────────────────────────────────────
 def _jp(size, bold=True):
     return ImageFont.truetype(os.path.join(FONTS, "KleeOne-SemiBold.ttf" if bold else "KleeOne-Regular.ttf"), size)
 
@@ -53,7 +65,7 @@ def _wrap(d, text, font, width, by_char=False):
 def _fit(d, text, make, start, width, least):
     size = start
     while size > least and _w(d, text, make(size)) > width:
-        size -= 6
+        size -= 4
     return make(size)
 
 
@@ -71,47 +83,98 @@ def _chip(d, x, y, text, fill, color, font):
     return x + tw + 44
 
 
-def render(w: dict, bot: str | None = None, rng=random) -> bytes:
-    """The card as JPEG bytes."""
-    img = Image.new("RGB", (W, H), BG)
+def _first(s, sep="／"):
+    return (s or "").split(sep)[0].strip()
+
+
+def _word(w):
+    return _first(w["kanji"])
+
+
+def _reading(w):
+    r = _first(w.get("reading"))
+    return r if r and r != _word(w) else ""
+
+
+def _canvas(theme, chips, right):
+    """Background, blobs, dots, chips on the left, a label on the right."""
+    t = THEMES[theme]
+    img = Image.new("RGB", (W, H), t["bg"])
     d = ImageDraw.Draw(img)
-    # soft blobs and dots behind everything
-    for (cx, cy, r, c) in ((120, 140, 210, SAKURA_SOFT), (980, 260, 170, SKY_SOFT), (960, 1240, 240, SAKURA_SOFT),
-                           (90, 1200, 150, SKY_SOFT)):
+    for (cx, cy, r), c in zip(((120, 140, 210), (980, 260, 170), (960, 1240, 240), (90, 1200, 150)), t["blobs"]):
         d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=c)
     for yy in range(40, H, 54):
         for xx in range(30 + (yy // 54 % 2) * 27, W, 54):
-            d.ellipse((xx - 2, yy - 2, xx + 2, yy + 2), fill="#dfe2fb")
+            d.ellipse((xx - 2, yy - 2, xx + 2, yy + 2), fill=t["dots"])
+    f = _en(32, "SemiBold")
+    x = 70
+    for i, text in enumerate(c for c in chips if c):
+        x = _chip(d, x, 52, text, ACCENT if i == 0 else "white", "white" if i == 0 else INK, f) + 14
+    if right:
+        d.text((W - 70, 83), right, font=_en(34, "SemiBold"), fill=t["head"], anchor="rm")
+    return img, d
 
-    # top: level, topic, name of the series
-    chip_font = _en(32, "SemiBold")
-    x = _chip(d, 70, 52, w["level"], ACCENT, "white", chip_font)
-    if w.get("topic_en"):
-        _chip(d, x + 14, 52, w["topic_en"], "white", INK, chip_font)
-    d.text((W - 70, 83), "Word of the moment", font=_en(34, "SemiBold"), fill=HINT, anchor="rm")
 
-    # what goes in the main card, measured first; long cards get smaller type
+def _finish(img, theme, bot, rng, card_bottom, note="Learn with the cat", cat_size=320, overlap=60):
+    """The cat on the card's corner, the way to the bot, JPEG bytes."""
+    t = THEMES[theme]
+    cat = Image.open(os.path.join(STICKERS, rng.choice(t["cats"]) + ".png")).convert("RGBA").resize((cat_size, cat_size), Image.LANCZOS)
+    cat = cat.rotate(rng.choice((-7, -4, 4, 7)), resample=Image.BICUBIC, expand=True)
+    img.paste(cat, (W - cat.width - 10, min(card_bottom - overlap, H - cat.height)), cat)
+    d = ImageDraw.Draw(img)
+    fy, f = H - 78, _en(40, "SemiBold")
+    d.text((80, fy), note, font=f, fill=t["foot"], anchor="lm")
+    if bot:
+        _chip(d, 80 + _w(d, note, f) + 18, fy - 31, f"@{bot}", "white", ACCENT_DEEP, _en(32, "SemiBold"))
+    out = io.BytesIO()
+    img.convert("RGB").save(out, "JPEG", quality=90, optimize=True)
+    return out.getvalue()
+
+
+def _top(card_h):
+    """Cards sit in the middle, with room below for the cat and the footer."""
+    return int(max(150, 150 + (H - 150 - 140 - card_h - 90) / 2))
+
+
+def _dash(d, y):
+    for i in range(130, W - 130, 28):
+        d.line((i, y, i + 14, y), fill="#d5d9f2", width=4)
+
+
+def _marked(d, line, x, y, font, target):
+    """Japanese text with `target` on a yellow marker."""
+    at = line.find(target) if target else -1
+    if at >= 0:
+        mx = x + _w(d, line[:at], font)
+        fs = font.size
+        d.rounded_rectangle((mx - 4, y + fs * .56, mx + _w(d, target, font) + 4, y + fs * 1.26), 10, fill=SUN_SOFT)
+    d.text((x, y), line, font=font, fill=INK)
+
+
+# ── one word ───────────────────────────────────────────────────────────────────
+def render(w: dict, bot: str | None = None, rng=random, theme: str = "day", number: int | None = None) -> bytes:
+    img, d = _canvas(theme, [w["level"], w.get("topic_en")], f"No. {number}" if number else "Word of the moment")
     inner = 840
-    word = w["kanji"].split("／")[0].strip()                   # "シャーペン／シャープペンシル": the first form
-    reading = w["reading"].split("／")[0].strip() if w.get("reading") and w["reading"] != w["kanji"] else ""
-    romaji = (w.get("romaji") or "").split("/")[0].strip()
-    for k in (1, .9, .8, .72, .65):
+    word, reading = _word(w), _reading(w)
+    romaji = _first(w.get("romaji"), "/")
+    for k in (1, .9, .8, .72, .65):                      # long cards get smaller type
         big = _fit(d, word, _jp, int(250 * k), inner, 56)
         meaning_font = _en(int(64 * k), "SemiBold")
         meaning = _wrap(d, w["english"], meaning_font, inner)[:3]
-        ex_font, tr_font = _jp(int(46 * min(1, k + .1)), False), _en(int(36 * min(1, k + .1)), "Regular")
-        exl, trl = int(70 * min(1, k + .1)), int(50 * min(1, k + .1))
+        q = min(1, k + .1)
+        ex_font, tr_font = _jp(int(46 * q), False), _en(int(36 * q), "Regular")
+        exl, trl = int(70 * q), int(50 * q)
         ex_lines = _wrap(d, w.get("example_jp") or "", ex_font, inner - 80, by_char=True)[:4]
         tr_lines = _wrap(d, w.get("example_en") or "", tr_font, inner - 80)[:3]
-        big_h = big.getbbox(word, anchor="ls")
-        big_h = big_h[3] - big_h[1]
-        rh, mh = int(78 * k), int(78 * k)
+        bb = big.getbbox(word, anchor="ls")
+        big_h = bb[3] - bb[1]
+        rh = mh = int(78 * k)
         h = 70 + (rh if reading else 0) + big_h + 40 + (int(62 * k) if romaji else 0) + 50 + mh * len(meaning) + 40
         ex_h = (exl * len(ex_lines) + trl * len(tr_lines) + 70) if ex_lines else 0
         card_h = h + ex_h + (30 if ex_h else 0) + 40
-        if 150 + card_h <= H - 235:                       # room left for the cat and the footer
+        if 150 + card_h <= H - 235:
             break
-    top = int(max(150, 150 + (H - 150 - 140 - card_h - 90) / 2))      # centred; room below for the cat
+    top = _top(card_h)
     card_bottom = top + card_h
     _sticker_box(d, (60, top, W - 60, card_bottom), 54, "white")
 
@@ -124,46 +187,127 @@ def render(w: dict, bot: str | None = None, rng=random) -> bytes:
     if romaji:
         d.text((cx, y), romaji, font=_en(int(44 * k), "Medium"), fill=ACCENT, anchor="mt")
         y += int(62 * k)
-    for i in range(130, W - 130, 28):                       # dashed line
-        d.line((i, y + 18, i + 14, y + 18), fill="#d5d9f2", width=4)
+    _dash(d, y + 18)
     y += 50
     for line in meaning:
         d.text((cx, y), line, font=meaning_font, fill=INK, anchor="mt")
         y += mh
     y += 20
-
-    if ex_lines:                                            # the example, the word marked
-        box = (100, y, W - 100, y + ex_h)
-        d.rounded_rectangle(box, 36, fill=SUNKEN)
+    if ex_lines:
+        d.rounded_rectangle((100, y, W - 100, y + ex_h), 36, fill=SUNKEN)
         ty = y + 40
-        target = w.get("example_target") or word
         for line in ex_lines:
-            lw = _w(d, line, ex_font)
-            lx = cx - lw / 2
-            at = line.find(target) if target else -1
-            if at >= 0:
-                mx = lx + _w(d, line[:at], ex_font)
-                fs = ex_font.size
-                d.rounded_rectangle((mx - 4, ty + fs * .56, mx + _w(d, target, ex_font) + 4, ty + fs * 1.26), 10, fill=SUN_SOFT)
-            d.text((lx, ty), line, font=ex_font, fill=INK)
+            _marked(d, line, cx - _w(d, line, ex_font) / 2, ty, ex_font, w.get("example_target") or word)
             ty += exl
         ty += 10
         for line in tr_lines:
             d.text((cx, ty), line, font=tr_font, fill=HINT, anchor="mt")
             ty += trl
+    return _finish(img, theme, bot, rng, card_bottom)
 
-    # the cat, sitting on the card's corner, and the way to the bot
-    cat = Image.open(os.path.join(STICKERS, rng.choice(CATS) + ".png")).convert("RGBA").resize((320, 320), Image.LANCZOS)
-    cat = cat.rotate(rng.choice((-7, -4, 4, 7)), resample=Image.BICUBIC, expand=True)
-    img.paste(cat, (W - cat.width - 10, min(card_bottom - 60, H - cat.height)), cat)
-    d = ImageDraw.Draw(img)
-    fy = H - 78
-    d.text((80, fy), "Learn with the cat", font=_en(40, "SemiBold"), fill=ACCENT_DEEP, anchor="lm")
-    if bot:
-        d.text((80, fy + 2), "", font=_en(40), anchor="lm")
-        x = 80 + _w(d, "Learn with the cat", _en(40, "SemiBold")) + 18
-        _chip(d, x, fy - 31, f"@{bot}", "white", ACCENT_DEEP, _en(32, "SemiBold"))
 
-    out = io.BytesIO()
-    img.save(out, "JPEG", quality=90, optimize=True)
-    return out.getvalue()
+# ── fill in the blank ──────────────────────────────────────────────────────────
+def render_blank(w: dict, options: list[str], bot: str | None = None, rng=random, theme: str = "day",
+                 number: int | None = None) -> bytes:
+    img, d = _canvas(theme, [w["level"], "Fill in the blank"], f"No. {number}" if number else "")
+    inner, cx = 840, W // 2
+    target = w["example_target"]
+    gap = "＿＿＿"
+    sentence = w["example_jp"].replace(target, gap, 1)
+    for k in (1, .9, .8, .7):
+        sf, tf = _jp(int(58 * k)), _en(int(38 * k), "Regular")
+        sl, tl = int(88 * k), int(54 * k)
+        s_lines = _wrap(d, sentence, sf, inner - 60, by_char=True)[:4]
+        t_lines = _wrap(d, w.get("example_en") or "", tf, inner - 60)[:3]
+        card_h = 70 + sl * len(s_lines) + 20 + tl * len(t_lines) + 50 + 2 * 130 + 20 + 60
+        if 150 + card_h <= H - 235:
+            break
+    of = _fit(d, max(options, key=lambda o: _w(d, o, _jp(50))), _jp, 50, 270, 26)
+    top = _top(card_h)
+    card_bottom = top + card_h
+    _sticker_box(d, (60, top, W - 60, card_bottom), 54, "white")
+    y = top + 70
+    for line in s_lines:                                 # the gap gets a yellow box with a "?"
+        x = cx - _w(d, line, sf) / 2
+        at = line.find(gap)
+        if at >= 0:
+            gx = x + _w(d, line[:at], sf)
+            gw = _w(d, gap, sf)
+            d.text((x, y), line[:at], font=sf, fill=INK)
+            d.rounded_rectangle((gx + 4, y + sf.size * .2, gx + gw - 4, y + sf.size * 1.25), 14,
+                                fill=SUN_SOFT, outline="#e8a317", width=3)
+            d.text((gx + gw / 2, y + sf.size * .73), "?", font=_en(int(sf.size * .8), "Bold"),
+                   fill="#c98a0b", anchor="mm")
+            d.text((gx + gw, y), line[at + len(gap):], font=sf, fill=INK)
+        else:
+            d.text((x, y), line, font=sf, fill=INK)
+        y += sl
+    y += 20
+    for line in t_lines:
+        d.text((cx, y), line, font=tf, fill=HINT, anchor="mt")
+        y += tl
+    y += 50
+    bw, bh = 400, 110
+    for i, opt in enumerate(options[:4]):                # A–D, two by two
+        bx = 100 + (i % 2) * (bw + 40)
+        by = y + (i // 2) * (bh + 20)
+        _sticker_box(d, (bx, by, bx + bw, by + bh), 30, SUNKEN, shadow=6, line=4)
+        d.ellipse((bx + 18, by + 25, bx + 78, by + 85), fill=ACCENT)
+        d.text((bx + 48, by + 55), LETTERS[i], font=_en(34, "Bold"), fill="white", anchor="mm")
+        d.text((bx + 95 + (bw - 115) / 2, by + 55), opt, font=of, fill=INK, anchor="mm")
+    return _finish(img, theme, bot, rng, card_bottom, note="Answer in the caption")
+
+
+# ── three words, one topic ─────────────────────────────────────────────────────
+def render_trio(words: list[dict], bot: str | None = None, rng=random, theme: str = "day",
+                number: int | None = None) -> bytes:
+    topic = words[0].get("topic_en") or "Words"
+    img, d = _canvas(theme, [words[0]["level"], topic], f"No. {number}" if number else "3 words")
+    row_h = 250
+    card_h = 50 + row_h * len(words) + 20
+    top = _top(card_h)
+    card_bottom = top + card_h
+    _sticker_box(d, (60, top, W - 60, card_bottom), 54, "white")
+    y = top + 50
+    for i, w in enumerate(words):
+        if i:
+            _dash(d, y - 10)
+        d.ellipse((110, y + 30, 170, y + 90), fill=ACCENT)
+        d.text((140, y + 60), str(i + 1), font=_en(34, "Bold"), fill="white", anchor="mm")
+        word, reading = _word(w), _reading(w)
+        roma = _first(w.get("romaji"), "/")
+        if reading:
+            d.text((200, y + 22), reading, font=_jp(36, False), fill=HINT, anchor="lt")
+        if roma:
+            d.text((W - 110, y + 22), roma, font=_en(32, "Medium"), fill=ACCENT, anchor="rt")
+        bf = _fit(d, word, _jp, 96, 760, 44)
+        d.text((200, y + 68), word, font=bf, fill=INK, anchor="lt")
+        mf = _en(40, "SemiBold")
+        d.text((200, y + 68 + bf.size + 22), _wrap(d, w["english"], mf, 760)[0], font=mf, fill=INK, anchor="lt")
+        y += row_h
+    return _finish(img, theme, bot, rng, card_bottom)
+
+
+# ── the week's words ───────────────────────────────────────────────────────────
+def render_week(words: list[dict], bot: str | None = None, rng=random, theme: str = "day") -> bytes:
+    words = words[:8]
+    img, d = _canvas(theme, ["This week", f"{len(words)} words"], "Weekly review")
+    rows = (len(words) + 1) // 2
+    tw, th, gx, gy = 445, 172, 30, 20
+    card_h = 60 + rows * (th + gy) + 30
+    top = _top(card_h)
+    card_bottom = top + card_h
+    _sticker_box(d, (60, top, W - 60, card_bottom), 54, "white")
+    for i, w in enumerate(words):
+        x = (W - 2 * tw - gx) // 2 + (i % 2) * (tw + gx)
+        y = top + 50 + (i // 2) * (th + gy)
+        d.rounded_rectangle((x, y, x + tw, y + th), 28, fill=SUNKEN)
+        word, reading = _word(w), _reading(w)
+        if reading:
+            d.text((x + tw / 2, y + 22), reading, font=_jp(28, False), fill=HINT, anchor="mt")
+        bf = _fit(d, word, _jp, 64, tw - 40, 34)
+        d.text((x + tw / 2, y + 56), word, font=bf, fill=INK, anchor="mt")
+        mf = _fit(d, w["english"], lambda s: _en(s, "SemiBold"), 32, tw - 40, 22)
+        text = w["english"] if _w(d, w["english"], mf) <= tw - 40 else _wrap(d, w["english"], mf, tw - 40)[0]
+        d.text((x + tw / 2, y + th - 20), text, font=mf, fill=ACCENT_DEEP, anchor="mb")
+    return _finish(img, theme, bot, rng, card_bottom, note="Review them in the app", cat_size=250, overlap=-6)

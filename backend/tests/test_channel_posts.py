@@ -28,15 +28,17 @@ def test_a_slot_late_in_the_day_posts_after_midnight(monkeypatch):
     assert cp.due_slot(at(0, 30))[0] == "2026-12-09@23"
 
 
-def test_word_cards_only_for_now():
-    assert {cp.kind_for(cp.due_slot(at(h))[1]) for h in (2, 5, 8)} == {"word"}
+def test_the_days_plan():
+    # Thursday 10 Dec 2026, Japan time 08 11 14 17 20 23
+    plans = [cp.plan(cp.due_slot(at(h, 5, day=d))[2]) for h, d in ((23, 9), (2, 10), (5, 10), (8, 10), (11, 10), (14, 10))]
+    assert [p[0] for p in plans] == ["word", "word", "blank", "word", "trio", "word"]
+    assert [p[1] for p in plans] == ["day"] * 5 + ["night"]
+    assert cp.plan(at(11, 5, day=13))[0] == "week"                    # Sunday 20:00 in Japan
 
 
-def test_word_and_quiz_take_turns_when_quizzes_are_on(monkeypatch):
+def test_quiz_polls_only_when_on(monkeypatch):
     monkeypatch.setenv("CHANNEL_POST_QUIZ", "1")
-    n = [cp.due_slot(at(h))[1] for h in (2, 5, 8)]
-    assert [cp.kind_for(x) for x in n] in (["word", "quiz", "word"], ["quiz", "word", "quiz"])
-    assert cp.kind_for(n[0]) != cp.kind_for(n[1])
+    assert cp.plan(at(8, 5))[0] == "quiz"
 
 
 def test_words_are_not_repeated(client):
@@ -84,7 +86,7 @@ def test_one_post_per_slot(client, monkeypatch):
     assert "start=channel" in str(bot.sent[0][3]["reply_markup"])
     assert asyncio.run(cp.run(bot, at(11, 35))) is None and len(bot.sent) == 1     # same slot: nothing
     asyncio.run(cp.run(bot, at(14, 5)))
-    assert len(bot.sent) == 2 and {s[0] for s in bot.sent} == {"photo"}                # picture word cards
+    assert len(bot.sent) == 2 and {s[0] for s in bot.sent} == {"photo"}                # pictures
 
 
 def test_a_failed_post_is_tried_again(client, monkeypatch):
@@ -119,3 +121,19 @@ def test_caption_is_short():
     w = next(w for w in vocab.WORDS if w["id"] == "N5-0041")
     c = cp.caption(w)
     assert "二【に】" in c and "2 (two)" in c and "#N5" in c and len(c) < 1024
+
+
+def test_every_kind_posts_a_picture(client, monkeypatch):
+    monkeypatch.setenv("REQUIRED_CHANNEL", "@NihongoLandRN5")
+    bot = FakeBot()
+    for kind in ("word", "blank", "trio", "week"):
+        asyncio.run(cp.post(bot, kind, "night" if kind == "word" else "day"))
+    assert [s[0] for s in bot.sent] == ["photo"] * 4
+    assert "tg-spoiler" in bot.sent[1][2]                           # the blank's answer is hidden
+    assert "3 words" in bot.sent[2][2]
+    assert "This week" in bot.sent[3][2]                            # enough words this week by now
+
+
+def test_post_numbers_go_up(client):
+    a, b = cp.next_number(), cp.next_number()
+    assert b == a + 1

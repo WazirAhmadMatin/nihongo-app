@@ -2,7 +2,9 @@
 
 The 30-minute reminder run (/reminders/run) calls run(); a post goes out once per
 slot (CHANNEL_POST_HOURS, UTC hours, default 23,2,5,8,11,14 = every 3 hours from 08:00 to 23:00
-in Japan, nothing at night). Each post is a word card (quiz polls are ready but off: CHANNEL_POST_QUIZ=1).
+in Japan, nothing at night). See plan(): word cards, a fill-in-the-blank at 14:00, three words of a
+topic at 20:00 (Sundays: the week's words), the night look at 23:00; quiz polls are ready but off
+(CHANNEL_POST_QUIZ=1 puts one at 17:00).
 Words come from N5 and N4 (mostly N5) and aren't repeated until all have been posted.
 The bot must be an admin of the channel with the right to post.
 """
@@ -18,6 +20,7 @@ from quizlib import make_choice_details
 
 LATE = 2 * 3600                     # a run up to 2 hours after a slot still posts it
 LEVELS = (("N5", 0.7), ("N4", 0.3))
+BY_ID = {w["id"]: w for w in vocab.WORDS}
 
 
 def hours() -> list[int]:
@@ -29,15 +32,15 @@ def target() -> str:
     return os.getenv("CHANNEL_POST_TO", "").strip() or channel.channel()
 
 
-def due_slot(now: dt.datetime) -> tuple[str, int] | None:
-    """(slot key, slot number) for the latest slot not more than LATE ago, else None."""
+def due_slot(now: dt.datetime) -> tuple[str, int, dt.datetime] | None:
+    """(slot key, slot number, slot time) for the latest slot not more than LATE ago, else None."""
     hs = hours()
     for day in (now.date(), now.date() - dt.timedelta(days=1)):
         for i, h in reversed(list(enumerate(hs))):
             at = dt.datetime(day.year, day.month, day.day, h, tzinfo=dt.timezone.utc)
             if at <= now:
                 if (now - at).total_seconds() <= LATE:
-                    return f"{day.isoformat()}@{h:02d}", day.toordinal() * len(hs) + i
+                    return f"{day.isoformat()}@{h:02d}", day.toordinal() * len(hs) + i, at
                 return None
     return None
 
@@ -54,24 +57,52 @@ def _unclaim(key: str) -> None:
         c.execute("DELETE FROM counters WHERE user_id=-1 AND key=?", (key,))
 
 
-def pick_word(rng=random) -> dict:
-    level = rng.choices([lv for lv, _ in LEVELS], [p for _, p in LEVELS])[0]
-    pool = [w for w in vocab.filter_words(level)
+def _pool(level: str, pred=None) -> list[dict]:
+    return [w for w in vocab.filter_words(level)
             if w.get("example_jp") and len(w["english"]) <= 60 and not w.get("custom")
-            and all(ord(ch) < 0x2E80 for ch in w["english"] + (w.get("example_en") or ""))]   # English lines in English
+            and all(ord(ch) < 0x2E80 for ch in w["english"] + (w.get("example_en") or ""))   # English lines in English
+            and (pred is None or pred(w))]
+
+
+def _today() -> int:
+    return dt.datetime.now(dt.timezone.utc).date().toordinal()
+
+
+def pick_word(rng=random, pred=None, level: str | None = None) -> dict | None:
+    """A word not posted yet (mostly N5); its posting day is kept for the weekly review."""
+    level = level or rng.choices([lv for lv, _ in LEVELS], [p for _, p in LEVELS])[0]
+    pool = _pool(level, pred)
+    if not pool:
+        return None
     with userdb.conn() as c:
         used = {r["key"][9:] for r in c.execute(
             "SELECT key FROM counters WHERE user_id=-1 AND key LIKE ?", ("chanword:%",)).fetchall()}
     fresh = [w for w in pool if w["id"] not in used]
-    if not fresh:                                    # every word posted: start the round again
-        with userdb.conn() as c:
+    if not fresh:
+        if pred is not None:
+            return None                              # the caller tries something else
+        with userdb.conn() as c:                     # every word posted: start the round again
             c.execute("DELETE FROM counters WHERE user_id=-1 AND key LIKE ?", ("chanword:%",))
         fresh = pool
     w = rng.choice(fresh)
     with userdb.conn() as c:
-        c.execute("INSERT INTO counters(user_id, key, value) VALUES (-1, ?, 1) "
-                  "ON CONFLICT(user_id, key) DO NOTHING", (f"chanword:{w['id']}",))
+        c.execute("INSERT INTO counters(user_id, key, value) VALUES (-1, ?, ?) "
+                  "ON CONFLICT(user_id, key) DO UPDATE SET value=excluded.value", (f"chanword:{w['id']}", _today()))
     return w
+
+
+def week_words() -> list[dict]:
+    """Words posted in the last 7 days, newest first."""
+    with userdb.conn() as c:
+        rows = c.execute("SELECT key, value FROM counters WHERE user_id=-1 AND key LIKE ? AND value >= ? "
+                         "ORDER BY value DESC", ("chanword:%", _today() - 6)).fetchall()
+    return [BY_ID[r["key"][9:]] for r in rows if r["key"][9:] in BY_ID]
+
+
+def next_number() -> int:
+    with userdb.conn() as c:
+        return c.execute("INSERT INTO counters(user_id, key, value) VALUES (-1, 'chanposts:n', 1) "
+                         "ON CONFLICT(user_id, key) DO UPDATE SET value=counters.value + 1 RETURNING value").fetchone()["value"]
 
 
 def _head(w: dict) -> str:
@@ -113,47 +144,114 @@ def quiz_post(w: dict) -> dict:
             "explanation": ex[:200] or None}
 
 
-def kind_for(n: int) -> str:
-    """Word cards only for now; CHANNEL_POST_QUIZ=1 makes every other post a quiz poll."""
-    if os.getenv("CHANNEL_POST_QUIZ", "") != "1":
-        return "word"
-    return "word" if n % 2 == 0 else "quiz"
+def plan(at: dt.datetime, n: int = 0) -> tuple[str, str]:
+    """(kind, look) for a slot. In Japan time: 14:00 fill in the blank, 20:00 three words of a topic
+    (Sundays: the week's words), 23:00 the night look; the rest one word."""
+    jst = at.astimezone(dt.timezone(dt.timedelta(hours=9)))
+    look = "night" if jst.hour >= 22 or jst.hour < 6 else "day"
+    if jst.hour == 20:
+        return ("week" if jst.weekday() == 6 else "trio"), look
+    if jst.hour == 14:
+        return "blank", look
+    if jst.hour == 17 and os.getenv("CHANNEL_POST_QUIZ", "") == "1":
+        return "quiz", look
+    return "word", look
 
 
-async def post(bot, kind: str) -> str:
-    """Post one word card or quiz poll now; returns the word id."""
+def _tags(*tags) -> str:
+    return " ".join("#" + t.replace(" ", "_").replace("&", "and") for t in tags if t)
+
+
+def blank_caption(w: dict, letter: str) -> str:
+    e = html.escape
+    return (f"✏️ <b>Fill in the blank</b>\n\nAnswer: <tg-spoiler>{letter} · {e(_head(w))}  {e(w['english'])}</tg-spoiler>"
+            f"\n\n{e(w['example_jp'])}\n{e(w['example_en'])}\n\n{_tags(w['level'], 'FillInTheBlank')}")
+
+
+def trio_caption(words: list[dict]) -> str:
+    e = html.escape
+    lines = [f"🐾 <b>3 words · {e(words[0].get('topic_en') or '')}</b>", ""]
+    lines += [f"{i}. <b>{e(_head(w))}</b>  {e(w['english'])}" for i, w in enumerate(words, 1)]
+    return "\n".join(lines + ["", _tags(words[0]["level"], words[0].get("topic_en"))])
+
+
+def week_caption(words: list[dict]) -> str:
+    e = html.escape
+    lines = ["🗓 <b>This week's words</b>", ""] + [f"• <b>{e(_head(w))}</b>  {e(w['english'])}" for w in words[:8]]
+    return "\n".join(lines + ["", "How many do you remember? 🐾", _tags("WeeklyReview")])
+
+
+async def post(bot, kind: str = "word", look: str = "day") -> str:
+    """Post one picture now; returns what was posted (word ids)."""
     from telegram import InlineKeyboardButton, InlineKeyboardMarkup
     from telegram.constants import ParseMode
-    w = pick_word()
+    import postcard
     me = bot.username or (await bot.get_me()).username
     learn = InlineKeyboardMarkup([[InlineKeyboardButton("🐱 Learn with the cat",
                                                         url=f"https://t.me/{me}?start=channel")]])
+
+    async def photo(make, text, fallback):
+        try:
+            await bot.send_photo(target(), make(), caption=text, parse_mode=ParseMode.HTML, reply_markup=learn)
+        except Exception as e:                       # the picture failed: the text still goes out
+            if "rights" in str(e).lower() or "chat not found" in str(e).lower():
+                raise
+            await bot.send_message(target(), fallback, parse_mode=ParseMode.HTML, reply_markup=learn)
+
+    if kind == "week":
+        words = week_words()
+        if len(words) >= 4:
+            await photo(lambda: postcard.render_week(words, me, theme=look), week_caption(words), week_caption(words))
+            return ",".join(w["id"] for w in words[:8])
+        kind = "trio"
+    if kind == "trio":
+        first = pick_word()
+        if first:
+            more = [pick_word(pred=lambda x, f=first: x.get("topic_no") == f.get("topic_no"), level=first["level"])
+                    for _ in range(2)]
+            words = [first] + [m for m in more if m]
+            if len(words) == 3:
+                n = next_number()
+                await photo(lambda: postcard.render_trio(words, me, theme=look, number=n), trio_caption(words),
+                            trio_caption(words))
+                return ",".join(w["id"] for w in words)
+        kind = "word" if not first else "word_given"
+        if first:
+            w = first
+    if kind == "blank":
+        w = pick_word(pred=lambda x: bool(x.get("example_target")) and x["example_target"] in x["example_jp"]
+                      and x["example_target"] != x["example_jp"])
+        if w:
+            details = make_choice_details(w, "cloze", lang="en")
+            letter = "ABCD"[next(i for i, d in enumerate(details) if d["correct"])]
+            n = next_number()
+            await photo(lambda: postcard.render_blank(w, [d["text"] for d in details], me, theme=look, number=n),
+                        blank_caption(w, letter), blank_caption(w, letter))
+            return w["id"]
+        kind = "word"
     if kind == "quiz":
+        w = pick_word()
         q = quiz_post(w)
         await bot.send_poll(target(), q["question"], q["options"], type="quiz", correct_option_ids=[q["correct"]],
                             is_anonymous=True, explanation=q["explanation"], reply_markup=learn)
-    else:
-        try:                                         # the picture card, with a short caption
-            import postcard
-            await bot.send_photo(target(), postcard.render(w, me), caption=caption(w),
-                                 parse_mode=ParseMode.HTML, reply_markup=learn)
-        except Exception as e:                       # the picture failed: the text card still goes out
-            if "rights" in str(e).lower() or "chat not found" in str(e).lower():
-                raise
-            await bot.send_message(target(), word_post(w), parse_mode=ParseMode.HTML, reply_markup=learn)
+        return w["id"]
+    if kind != "word_given":
+        w = pick_word()
+    n = next_number()
+    await photo(lambda: postcard.render(w, me, theme=look, number=n), caption(w), word_post(w))
     return w["id"]
 
 
 async def run(bot, now: dt.datetime | None = None) -> dict | None:
-    """Called every 30 minutes: posts when a slot is due and not posted yet."""
+    """Called by the crons (and the 30-minute run): posts when a slot is due and not posted yet."""
     if not target():
         return None
     slot = due_slot(now or dt.datetime.now(dt.timezone.utc))
     if not slot or not _claim(f"chanpost:{slot[0]}"):
         return None
-    kind = kind_for(slot[1])
+    kind, look = plan(slot[2], slot[1])
     try:
-        return {"slot": slot[0], "kind": kind, "word": await post(bot, kind)}
+        return {"slot": slot[0], "kind": kind, "look": look, "word": await post(bot, kind, look)}
     except Exception:
         _unclaim(f"chanpost:{slot[0]}")              # try again at the next run
         raise
