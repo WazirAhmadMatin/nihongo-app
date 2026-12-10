@@ -99,6 +99,10 @@ STR = {
         "sorry": "Sorry, something went wrong. Please try again.",
         "choose_lang": "Choose your language:",
         "lang_set": "✅ Language: English. The app and the bot now use English.",
+        "join": "👋 To use Nihongo, please join our channel {channel} first. It's free, and it's where new words and updates come.\n\nJoin, then tap \"I've joined\".",
+        "join_btn": "📢 Join the channel", "joined_btn": "✅ I've joined",
+        "join_still": "You're not in the channel yet. Join it first, then tap again.",
+        "join_ok": "🎉 Thanks for joining! Send /start to begin, or open the app with the button below.",
     },
     "fa": {
         "commands": [
@@ -196,6 +200,10 @@ STR = {
         "sorry": "ببخشید، مشکلی پیش آمد. لطفاً دوباره امتحان کنید.",
         "choose_lang": "زبان خود را انتخاب کنید:",
         "lang_set": "✅ زبان: فارسی. برنامه و ربات حالا فارسی هستند.",
+        "join": "👋 برای استفاده از ربات، لطفاً اول عضو کانال ما ⁨{channel}⁩ شوید. رایگان است و واژه‌ها و خبرهای تازه آن‌جاست.\n\nعضو شوید و بعد «عضو شدم» را بزنید.",
+        "join_btn": "📢 عضویت در کانال", "joined_btn": "✅ عضو شدم",
+        "join_still": "هنوز عضو کانال نیستید. اول عضو شوید، بعد دوباره بزنید.",
+        "join_ok": "🎉 ممنون که عضو شدید! برای شروع /start را بفرستید، یا برنامه را با دکمهٔ پایین باز کنید.",
     },
 }
 

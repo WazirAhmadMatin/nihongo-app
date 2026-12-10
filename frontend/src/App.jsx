@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, lazy, Suspense } from 'react'
 import { useTelegram, confirmLeave } from './hooks/useTelegram'
+import JoinGate from './JoinGate'
 import { api } from './api'
 import { LangContext, useDocumentLang, LANGS } from './i18n'
 import { MeContext } from './levels'
@@ -68,6 +69,7 @@ export default function App() {
   const [missed, setMissed] = useState(false)
   const [preset, setPreset] = useState(null)        // quiz settings from the streak rescue card
   const [error,  setError]  = useState(null)
+  const [join,   setJoin]   = useState(null)        // not in the channel yet: { channel, url }
   const [lang,   setLangState] = useState(initialLang)
   useDocumentLang(lang)
 
@@ -76,6 +78,12 @@ export default function App() {
   const setLang = useCallback(l => {
     remember(l)
     api.saveSettings({ lang: l }).then(() => setMe(m => m && { ...m, user: { ...m.user, lang: l } })).catch(() => {})
+  }, [])
+
+  useEffect(() => {
+    const on = e => setJoin(e.detail)
+    window.addEventListener('join', on)
+    return () => window.removeEventListener('join', on)
   }, [])
 
   // calm music everywhere; the quiz switches to its own track while questions are on screen
@@ -139,6 +147,7 @@ export default function App() {
   return (
     <LangContext.Provider value={{ lang, setLang }}>
     <MeContext.Provider value={{ me, reload: loadMe }}>
+    {join ? <JoinGate info={join} /> : (
     <div className="app">
       {path && (
         <header className="topbar">
@@ -173,6 +182,7 @@ export default function App() {
       </nav>
       <BadgePopup />
     </div>
+    )}
     </MeContext.Provider>
     </LangContext.Provider>
   )

@@ -21,11 +21,11 @@ from telegram import (BotCommand, InlineKeyboardButton, InlineKeyboardMarkup, Me
                       Update, WebAppInfo)
 from telegram.constants import ParseMode
 from telegram.error import Forbidden
-from telegram.ext import (Application, ApplicationBuilder, CallbackQueryHandler, CommandHandler,
-                          ContextTypes, MessageHandler, PollAnswerHandler, filters)
+from telegram.ext import (Application, ApplicationBuilder, ApplicationHandlerStop, CallbackQueryHandler,
+                          CommandHandler, ContextTypes, MessageHandler, PollAnswerHandler, TypeHandler, filters)
 
 load_dotenv()
-import userdb, vocab                                     # noqa: E402  (after load_dotenv)
+import channel, userdb, vocab                            # noqa: E402  (after load_dotenv)
 from quizlib import make_choice_details                  # noqa: E402
 
 logging.basicConfig(format="%(asctime)s [%(levelname)s] %(message)s", level=logging.INFO)
@@ -543,6 +543,59 @@ async def on_error(update: object, ctx: ContextTypes.DEFAULT_TYPE):
         except Exception:
             pass
 
+# ── Channel gate ───────────────────────────────────────────────────────────────
+async def _member(ctx, uid: int, fresh: bool = False) -> bool:
+    """channel.check, asking Telegram through the bot's own connection."""
+    if not channel.enabled() or channel._owner(uid):
+        return True
+    if not fresh and channel._recent(uid):
+        return True
+    try:
+        m = await ctx.bot.get_chat_member(channel.channel(), uid)
+    except Exception as e:
+        if "user not found" in str(e).lower():
+            channel.remember(uid, False)
+            return False
+        channel.alerts.report("channel gate", e, detail="is the bot an admin of the channel?")
+        return True                                  # can't tell: let them in
+    ok = channel.is_member_status(m.status, getattr(m, "is_member", None))
+    channel.remember(uid, ok)
+    return ok
+
+
+def join_buttons(user) -> InlineKeyboardMarkup:
+    rows = [[InlineKeyboardButton(tr(user, "join_btn"), url=channel.url())]] if channel.url() else []
+    return InlineKeyboardMarkup(rows + [[InlineKeyboardButton(tr(user, "joined_btn"), callback_data="join:check")]])
+
+
+async def gate(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
+    """Runs before every other handler: non-members get the "join the channel" message only."""
+    tg = update.effective_user
+    if not channel.enabled() or not tg or tg.is_bot:
+        return
+    chat = update.effective_chat
+    if chat and chat.type != "private":
+        return                                       # groups and the channel itself: not gated
+    q = update.callback_query
+    if q and q.data == "join:check":
+        user = user_of(update)
+        if await _member(ctx, tg.id, fresh=True):
+            await q.answer()
+            await q.edit_message_text(tr(user, "join_ok"))
+        else:
+            await q.answer(tr(user, "join_still"), show_alert=True)
+        raise ApplicationHandlerStop
+    if await _member(ctx, tg.id):
+        return
+    if update.poll_answer:
+        raise ApplicationHandlerStop                 # nowhere to reply: just ignore it
+    user = user_of(update)
+    if q:
+        await q.answer()
+    await ctx.bot.send_message(tg.id, tr(user, "join", channel=channel.channel()), reply_markup=join_buttons(user))
+    raise ApplicationHandlerStop
+
+
 # ── Setup ──────────────────────────────────────────────────────────────────────
 async def post_init(app: Application):
     await app.bot.set_my_commands([BotCommand(c, d[:256]) for c, d in COMMANDS])
@@ -572,6 +625,7 @@ def build_app(polling: bool = True) -> Application:
         "stickers": stickers_cmd,
         "admin": admin_cmd, "broadcast": broadcast_cmd,   # not in the command menu: owner only
     }
+    app.add_handler(TypeHandler(Update, gate), group=-1)      # channel members only (see channel.py)
     for name, fn in handlers.items():
         app.add_handler(CommandHandler(name, fn))
     app.add_handler(CallbackQueryHandler(on_button))

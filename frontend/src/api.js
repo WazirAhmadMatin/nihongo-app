@@ -27,7 +27,11 @@ async function req(method, path, body) {
   }
   if (!res.ok) {
     const err = await res.json().catch(() => ({ detail: 'Network error' }))
-    throw new Error(err.detail || 'Request failed')
+    if (err.detail?.code === 'join') {                 // not in the channel yet: the app shows how to join
+      window.dispatchEvent(new CustomEvent('join', { detail: err.detail }))
+      throw new Error('join')
+    }
+    throw new Error(typeof err.detail === 'string' ? err.detail : 'Request failed')
   }
   const data = await res.json()
   // badges earned by this request: the app shows them (BadgePopup). After a
@@ -46,6 +50,7 @@ const put  = (path, body) => req('PUT',    path, body)
 const del  = (path)       => req('DELETE', path)
 
 export const api = {
+  channelCheck: () => post('/channel/check'),
   // words
   words: ({ level, topic, search, limit = 50, offset = 0 } = {}) => {
     const p = new URLSearchParams()
