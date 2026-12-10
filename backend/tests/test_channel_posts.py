@@ -14,12 +14,13 @@ def at(h, m=0, day=10):
 
 
 def test_slots_every_3_hours():
-    assert cp.hours() == [2, 5, 8, 11, 14, 17, 20, 23]
+    assert cp.hours() == [2, 5, 8, 11, 14, 23]                     # 08:00-23:00 in Japan
+    assert cp.due_slot(at(17, 30)) is None and cp.due_slot(at(20, 30)) is None   # no night posts
     assert cp.due_slot(at(11, 15))[0] == "2026-12-10@11"
     assert cp.due_slot(at(12, 59))[0] == "2026-12-10@11"        # a late run still posts
     assert cp.due_slot(at(13, 30)) is None                       # too late: wait for 14:00
     assert cp.due_slot(at(0, 30))[0] == "2026-12-09@23"           # after midnight: last night's slot
-    assert cp.due_slot(at(20, 0))[0] == "2026-12-10@20"
+    assert cp.due_slot(at(23, 40))[0] == "2026-12-10@23"
 
 
 def test_a_slot_late_in_the_day_posts_after_midnight(monkeypatch):

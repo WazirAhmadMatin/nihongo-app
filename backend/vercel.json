@@ -26,14 +26,6 @@
     },
     {
       "path": "/channel-posts/run",
-      "schedule": "5 17 * * *"
-    },
-    {
-      "path": "/channel-posts/run",
-      "schedule": "5 20 * * *"
-    },
-    {
-      "path": "/channel-posts/run",
       "schedule": "5 23 * * *"
     }
   ]
