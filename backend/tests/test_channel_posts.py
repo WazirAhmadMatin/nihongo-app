@@ -31,7 +31,7 @@ def test_a_slot_late_in_the_day_posts_after_midnight(monkeypatch):
 def test_the_days_plan():
     # Thursday 10 Dec 2026, Japan time 08 11 14 17 20 23
     plans = [cp.plan(cp.due_slot(at(h, 5, day=d))[2]) for h, d in ((23, 9), (2, 10), (5, 10), (8, 10), (11, 10), (14, 10))]
-    assert [p[0] for p in plans] == ["word", "word", "blank", "word", "trio", "word"]
+    assert [p[0] for p in plans] == ["word", "kanji", "blank", "word", "trio", "word"]
     assert [p[1] for p in plans] == ["day"] * 5 + ["night"]
     assert cp.plan(at(11, 5, day=13))[0] == "week"                    # Sunday 20:00 in Japan
 
@@ -71,6 +71,10 @@ class FakeBot:
         if self.fail:
             raise RuntimeError("not enough rights")
         self.sent.append(("photo", chat, kw["caption"], kw))
+        return type("Msg", (), {"message_id": len(self.sent)})()
+
+    async def send_voice(self, chat, voice, **kw):
+        self.sent.append(("voice", chat, kw["caption"], kw))
 
     async def send_poll(self, chat, q, opts, **kw):
         if self.fail:
@@ -82,11 +86,13 @@ def test_one_post_per_slot(client, monkeypatch):
     monkeypatch.setenv("REQUIRED_CHANNEL", "@NihongoLandRN5")
     bot = FakeBot()
     r = asyncio.run(cp.run(bot, at(11, 5)))
-    assert r and r["slot"] == "2026-12-10@11" and len(bot.sent) == 1 and bot.sent[0][1] == "@NihongoLandRN5"
+    assert r and r["slot"] == "2026-12-10@11" and bot.sent[0][0] == "photo" and bot.sent[0][1] == "@NihongoLandRN5"
     assert "start=channel" in str(bot.sent[0][3]["reply_markup"])
-    assert asyncio.run(cp.run(bot, at(11, 35))) is None and len(bot.sent) == 1     # same slot: nothing
+    before = len(bot.sent)
+    assert asyncio.run(cp.run(bot, at(11, 35))) is None and len(bot.sent) == before     # same slot: nothing
     asyncio.run(cp.run(bot, at(14, 5)))
-    assert len(bot.sent) == 2 and {s[0] for s in bot.sent} == {"photo"}                # pictures
+    photos = [s for s in bot.sent if s[0] == "photo"]
+    assert len(photos) == 2                                                          # one post per slot
 
 
 def test_a_failed_post_is_tried_again(client, monkeypatch):
@@ -126,14 +132,33 @@ def test_caption_is_short():
 def test_every_kind_posts_a_picture(client, monkeypatch):
     monkeypatch.setenv("REQUIRED_CHANNEL", "@NihongoLandRN5")
     bot = FakeBot()
-    for kind in ("word", "blank", "trio", "week"):
+    for kind in ("word", "kanji", "blank", "trio", "week"):
         asyncio.run(cp.post(bot, kind, "night" if kind == "word" else "day"))
-    assert [s[0] for s in bot.sent] == ["photo"] * 4
-    assert "tg-spoiler" in bot.sent[1][2]                           # the blank's answer is hidden
-    assert "3 words" in bot.sent[2][2]
-    assert "This week" in bot.sent[3][2]                            # enough words this week by now
+    kinds = [s[0] for s in bot.sent]
+    assert kinds == ["photo", "voice", "photo", "voice", "photo", "photo", "photo"]   # word and kanji can be heard
+    assert bot.sent[1][3]["reply_to_message_id"] == 1                # the sound answers its picture
+    assert "The kanji in" in bot.sent[2][2] and "KANJIDIC" in bot.sent[2][2]
+    assert "tg-spoiler" in bot.sent[4][2]                           # the blank's answer is hidden
+    assert "3 words" in bot.sent[5][2]
+    assert "This week" in bot.sent[6][2]                            # enough words this week by now
 
 
 def test_post_numbers_go_up(client):
     a, b = cp.next_number(), cp.next_number()
     assert b == a + 1
+
+
+def test_every_channel_word_can_be_heard():
+    import os
+    missing = [w["id"] for w in cp._pool("N5") + cp._pool("N4") if not os.path.exists(os.path.join(cp.AUDIO, w["id"] + ".ogg"))]
+    assert not missing
+
+
+def test_kanji_cards():
+    import io
+    from PIL import Image
+    import postcard
+    w = next(w for w in vocab.WORDS if w["kanji"] == "故障")
+    parts = postcard.kanji_parts(w, cp.kanji_data())
+    assert [k for k, _ in parts] == ["故", "障"] and parts[0][1]["s"] == 9
+    assert Image.open(io.BytesIO(postcard.render_kanji(w, parts, "b"))).size == (1080, 1350)

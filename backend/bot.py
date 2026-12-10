@@ -469,12 +469,12 @@ def _broadcast_targets() -> list[dict]:
 
 
 async def post_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
-    """Owner: /post [word|blank|trio|week|quiz] [night], in the channel right now."""
+    """Owner: /post [word|kanji|blank|trio|week|quiz] [night], in the channel right now."""
     if not _is_admin(update):
         return
     import channel_posts
     args = [a.lower() for a in ctx.args or []]
-    kind = next((k for k in ("word", "blank", "trio", "week", "quiz") if any(a.startswith(k[:2]) for a in args)), "word")
+    kind = next((k for k in ("word", "kanji", "blank", "trio", "week", "quiz") if any(a.startswith(k[:2]) for a in args)), "word")
     look = "night" if "night" in args else "day"
     try:
         wid = await channel_posts.post(ctx.bot, kind, look)
