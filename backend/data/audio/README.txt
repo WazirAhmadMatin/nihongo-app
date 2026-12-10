@@ -1,2 +1,2 @@
-Spoken clips made offline with Open JTalk (pyopenjtalk) and the HTS voice nitech_jp_atr503_m001
-(Nagoya Institute of Technology). Each clip: the word, then its example sentence. Built by tools/build_audio.py.
+Spoken clips: VOICEVOX:No.7 (アナウンス), made by tools/build_voices.py.
+Each clip: the word, then its example sentence.
