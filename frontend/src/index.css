@@ -1506,3 +1506,31 @@ input.switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2
 .paw-earned .cat-clip { margin: -6px 0 -6px -4px; }
 .join-gate .cat-clip, .guide-card .cat-clip, .no-hearts .cat-clip { margin-inline: auto; }
 .bp-card .cat-clip.bp-art { margin: 0 auto; }
+
+/* ── Today's steps (Home) ── */
+.today-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.step { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 14px; text-align: start;
+  background: var(--surface); border: 2px solid var(--edge-soft); border-radius: var(--r-md);
+  box-shadow: 0 3px 0 var(--edge-soft); color: var(--text); font: inherit; cursor: pointer;
+  transition: transform .12s, box-shadow .12s, border-color .2s; }
+.step:active { transform: translateY(3px); box-shadow: 0 0 0 var(--edge-soft); }
+.step-dot { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--sunken); color: var(--hint); font: 700 14px var(--display); }
+.step-text { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.step-text b { font-family: var(--display); font-size: 15.5px; }
+.step-text span { font-size: 13px; color: var(--hint); }
+.step.is-next { border-color: var(--accent); box-shadow: 0 3px 0 var(--accent-deep); }
+.step.is-next .step-dot { background: var(--accent); color: #fff; }
+.step.is-done .step-dot { background: var(--ok); color: #fff; }
+.step.is-done .step-text b { color: var(--hint); }
+.step-go { flex: none; font: 700 13px var(--display); color: #fff; background: var(--accent); padding: 5px 10px; border-radius: 99px; }
+.step-chev { flex: none; color: var(--hint); }
+[dir="rtl"] .step-chev { transform: scaleX(-1); }
+.step-medals { display: flex; gap: 4px; flex: none; }
+.step-medals i { width: 12px; height: 12px; border-radius: 50%; background: var(--edge-soft); }
+.step-medals i.on { background: linear-gradient(135deg, #ffd56b, #e8a317); box-shadow: 0 0 0 1px #c98a0b inset; }
+
+/* ── Screens slide in softly when opened ── */
+main > .screen, main > .empty { animation: screen-in .22s ease-out both; }
+@keyframes screen-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { main > .screen, main > .empty { animation: none; } }

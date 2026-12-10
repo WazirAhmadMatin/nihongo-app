@@ -38,7 +38,13 @@ export function useTelegram() {
 export function useFocus(on) {
   useEffect(() => {
     document.body.classList.toggle('focus', !!on)
-    return () => document.body.classList.remove('focus')
+    // a downward swipe while answering shouldn't close the app
+    const tg = window.Telegram?.WebApp
+    try { if (on) tg?.disableVerticalSwipes?.() } catch { /* older Telegram */ }
+    return () => {
+      document.body.classList.remove('focus')
+      try { if (on) tg?.enableVerticalSwipes?.() } catch { /* older Telegram */ }
+    }
   }, [on])
 }
 

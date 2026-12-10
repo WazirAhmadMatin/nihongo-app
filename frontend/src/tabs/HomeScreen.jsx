@@ -33,6 +33,43 @@ function PetCat({ scene }) {
   )
 }
 
+// Today's three steps, always in view: what to do next is never a guess
+function TodaySteps({ me, todo, onOpen }) {
+  const { t, num } = useT()
+  const today = me?.today, lv = me?.levels, hearts = me?.hearts
+  if (!today) return null
+  const owned = lv?.next ? (lv.path?.[lv.current] || []).length : 0
+  const steps = [
+    { id: 'review', icon: 'cards', go: 'review', title: t('stepReview'), done: todo === 0,
+      note: todo ? t('left', todo) : today.done ? t('stepDoneN', today.done) : t('stepNothing') },
+    { id: 'quiz', icon: 'quiz', go: 'quiz', title: t('stepQuiz'), done: today.quizzes > 0,
+      note: today.quizzes > 0 ? t('stepQuizDone', today.quizzes) : hearts ? t('stepHearts', hearts.hearts) : '' },
+    { id: 'level', icon: 'trophy', go: 'stats', title: lv?.next ? t('stepLevel', lv.next) : t('stepAllOpen'), done: !lv?.next,
+      note: lv?.next ? t('stepMedals', owned, lv.need) : '', medals: lv?.next ? [owned, lv.need] : null },
+  ]
+  const next = steps.find(s => !s.done)?.id
+  function go(s) {
+    if (s.go === 'stats') try { localStorage.setItem('statsView', 'overview') } catch { /* storage off */ }
+    onOpen(s.go)
+  }
+  return (
+    <ol className="today-steps" aria-label={t('todayTitle')}>
+      {steps.map((s, i) => (
+        <li key={s.id}>
+          <button className={`step ${s.done ? 'is-done' : ''} ${s.id === next ? 'is-next' : ''}`} onClick={() => go(s)}>
+            <span className="step-dot" aria-hidden="true">{s.done ? <Icon name="check" size={16} /> : num(i + 1)}</span>
+            <span className="step-text"><b>{s.title}</b><span>{s.note}</span></span>
+            {s.medals && <span className="step-medals" aria-hidden="true">
+              {Array.from({ length: s.medals[1] }, (_, k) => <i key={k} className={k < s.medals[0] ? 'on' : ''} />)}
+            </span>}
+            {s.id === next ? <span className="step-go">{t('stepNext')}</span> : <Icon name="chev" size={18} className="step-chev" />}
+          </button>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
 function greeting(t) {
   const h = new Date().getHours()
   const [evening, morning, day] = t('greet')
@@ -117,17 +154,8 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
 
       {guide && <Guide onClose={() => setGuide(false)} />}
 
-      <h2 className="group-title">{t('practice')}</h2>
-      <div className="tiles">
-        <button className="tile t-sakura" onClick={() => onOpen('quiz')}>
-          <span className="tile-icon"><Icon name="quiz" size={24} /></span>
-          <div><b>{t('titles.quiz')}</b><span>{t('quizSub')}</span></div>
-        </button>
-        <button className="tile t-sky" onClick={() => onOpen('stats')}>
-          <span className="tile-icon"><Icon name="chart" size={24} /></span>
-          <div><b>{t('titles.stats')}</b><span>{t('statsSub')}</span></div>
-        </button>
-      </div>
+      <h2 className="group-title">{t('todayTitle')}</h2>
+      <TodaySteps me={me} todo={todo} onOpen={onOpen} />
     </div>
   )
 }

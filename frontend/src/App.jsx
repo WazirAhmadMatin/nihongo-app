@@ -99,6 +99,13 @@ export default function App() {
   }, [])
   useEffect(() => { loadMe() }, [loadMe])
 
+  // Once Home is up, fetch the other screens quietly so switching tabs never waits
+  useEffect(() => {
+    const later = window.requestIdleCallback || (f => setTimeout(f, 1200))
+    const id = later(() => { import('./tabs/ReviewTab'); import('./tabs/QuizTab'); import('./tabs/StatsTab') })
+    return () => (window.cancelIdleCallback || clearTimeout)(id)
+  }, [])
+
   // Explorer and Night Mode: which screens were opened today, and dark mode (once a day each, server-side)
   const signedIn = !!me
   useEffect(() => {
@@ -162,7 +169,7 @@ export default function App() {
         <Suspense fallback={<div className="loading jp"><Art id="loading" size={120} />読み込み中…</div>}>
         {path === null       && <HomeScreen me={me} error={error} onOpen={open} onReload={loadMe}
                                   onRescue={(p, where) => where ? open(where) : open('quiz', { ...p, n: Date.now() })} />}
-        {path === 'review'   && <ReviewTab onDone={goHome} />}
+        {path === 'review'   && <ReviewTab onDone={goHome} onQuiz={() => open('quiz')} />}
         {path === 'quiz'     && <QuizTab key={missed ? 'missed' : preset ? `rescue-${preset.n}` : 'all'} defaultLevel={me?.user?.level || 'N4'}
                                   presetMissed={missed} preset={preset} />}
         {path === 'stats'    && <StatsTab onQuizMissed={() => open('quiz', { ...MISSED_QUIZ, n: Date.now() })}

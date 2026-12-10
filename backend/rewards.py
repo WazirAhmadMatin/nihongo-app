@@ -219,6 +219,13 @@ def _add(c, uid, key, n=1):
                  ON CONFLICT(user_id, key) DO UPDATE SET value=counters.value+excluded.value""", (uid, key, int(n)))
 
 
+def quizzes_today(uid: int, user: dict) -> int:
+    with conn() as c:
+        row = c.execute("SELECT value FROM counters WHERE user_id=? AND key=?",
+                        (uid, f"quizday:{userdb.today(user).isoformat()}")).fetchone()
+    return row["value"] if row else 0
+
+
 def _once(c, uid, key) -> bool:
     """True the first time this key is seen for the user, False after (even across parallel requests)."""
     return c.execute("""INSERT INTO counters(user_id, key, value) VALUES (?,?,1)
@@ -890,6 +897,8 @@ def on_quiz_end(uid: int, s: dict, mode: str, q: dict = None) -> list:
     with conn() as c:
         f = Facts(c, uid)
         new = []
+        if s["total"]:
+            _add(c, uid, f"quizday:{f.today.isoformat()}")      # Home's "today" steps
         if s["total"] >= QUIZ_MIN:
             pct, avg = s["pct"], s.get("avg_ms")
             flash = 0 < s["time_limit"] <= FLASH

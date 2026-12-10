@@ -70,7 +70,15 @@ export default function BadgePopup() {
     return () => { deliver = null }
   }, [])
 
-  const b = queue[0]
+  // Mid-quiz or mid-review the badges wait: they show as soon as the round is over
+  const [busy, setBusy] = useState(() => document.body.classList.contains('focus'))
+  useEffect(() => {
+    const watch = new MutationObserver(() => setBusy(document.body.classList.contains('focus')))
+    watch.observe(document.body, { attributes: true, attributeFilter: ['class'] })
+    return () => watch.disconnect()
+  }, [])
+
+  const b = busy ? null : queue[0]
   useEffect(() => {
     if (!b) return
     window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred?.('success')
