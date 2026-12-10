@@ -3,14 +3,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { useT } from './i18n'
 import { Art } from './art'
+import CatClip from './CatClip'
 
 const KEY = 'guideSeen'
 export const STEPS = [
-  { art: 'sticker_hello', id: 'welcome' },
+  { art: 'sticker_hello', id: 'welcome', clip: 'cat_wave' },
   { art: 'notebook',      id: 'review' },
   { art: 'quiz_meaning',  id: 'hearts' },
   { art: 'icon_paw',      id: 'paw' },
-  { art: 'opened',        id: 'levels' },
+  { art: 'opened',        id: 'levels', clip: 'cat_door' },
 ]
 
 export function guideSeen() {
@@ -39,7 +40,8 @@ export default function Guide({ onClose }) {
     <div className="bp-backdrop guide" role="dialog" aria-modal="true" aria-labelledby="guide-title" onClick={e => e.target === e.currentTarget && close()}>
       <div className="bp-card guide-card" key={i}>
         <button className="guide-skip" onClick={close}>{last ? t('close') : t('guideSkip')}</button>
-        <Art id={step.art} size={step.art === 'icon_paw' ? 96 : 136} className="guide-art" />
+        {step.clip ? <CatClip name={step.clip} size={150} className="guide-art" />
+          : <Art id={step.art} size={step.art === 'icon_paw' ? 96 : 136} className="guide-art" />}
         <p className="guide-step">{t('stepOf', num(i + 1), num(STEPS.length))}</p>
         <h2 id="guide-title" className="bp-title">{title}</h2>
         <p className="bp-body">{body}</p>

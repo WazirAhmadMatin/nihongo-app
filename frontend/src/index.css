@@ -1498,3 +1498,11 @@ input.switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2
 .join-gate p { margin: 0 0 8px; color: var(--hint); line-height: 1.5; }
 .join-gate .btn, .join-gate .btn-plain { width: 100%; }
 .join-gate .join-still { color: var(--danger, #c0392b); font-size: 14px; margin-top: 4px; }
+
+/* ── Moving cats (CatClip) ── */
+.cat-clip { display: block; object-fit: contain; background: transparent; pointer-events: none; flex: none; }
+.feedback:has(.feedback-cat) { display: flex; align-items: center; gap: 10px; text-align: start; }
+.paw-earned b { display: flex; align-items: center; gap: 6px; }
+.paw-earned .cat-clip { margin: -6px 0 -6px -4px; }
+.join-gate .cat-clip, .guide-card .cat-clip, .no-hearts .cat-clip { margin-inline: auto; }
+.bp-card .cat-clip.bp-art { margin: 0 auto; }

@@ -1,7 +1,7 @@
 // Shown instead of the app to people who aren't in the channel yet (backend channel.py)
 import { useState } from 'react'
 import { useT } from './i18n'
-import { Art } from './art'
+import CatClip from './CatClip'
 import { api } from './api'
 
 export default function JoinGate({ info }) {
@@ -26,7 +26,7 @@ export default function JoinGate({ info }) {
 
   return (
     <div className="join-gate" role="main">
-      <Art id="sticker_hello" size={168} />
+      <CatClip name="cat_wave" size={176} />
       <h1>{t('joinTitle')}</h1>
       <p>{t('joinBody', '\u2068' + info.channel + '\u2069')}</p>   {/* isolated: @name reads right in Persian */}
       {info.url && <button className="btn" onClick={join}>{t('joinBtn')}</button>}

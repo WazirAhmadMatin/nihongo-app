@@ -12,6 +12,7 @@ import { music } from '../music'
 import { api } from '../api'
 import { timerMode } from '../badges/badges'
 import { PAW_FROM } from '../paw'
+import CatClip from '../CatClip'
 
 // What the quiz paid in paw points: score, then the bonus (or cut) for its length and timer
 function PawEarned({ paw, total, secs, pct, have, refillCost, stopped }) {
@@ -19,15 +20,15 @@ function PawEarned({ paw, total, secs, pct, have, refillCost, stopped }) {
   const sign = n => (n > 0 ? '+' : n < 0 ? '−' : '±') + num(Math.abs(n))
   if (!paw) return (
     <div className="paw-earned is-none rv" style={{ '--d': '.95s' }} role="status">
-      <Art id="icon_paw" size={36} />
+      <CatClip name="cat_shake" size={76} />
       <div><b>{stopped ? t('pawStopped') : t('pawNone', PAW_FROM)}</b><span>{t('pawNoneSub')}</span></div>
     </div>
   )
   return (
     <div className="paw-earned rv" style={{ '--d': '.95s' }} role="status">
-      <Art id="icon_paw" size={40} />
+      <CatClip name={pct >= 100 ? 'cat_dance' : 'cat_hop'} size={76} />
       <div>
-        <b>{t('plusPaw', num(paw.points))}</b>
+        <b><Art id="icon_paw" size={22} />{t('plusPaw', num(paw.points))}</b>
         <ul className="paw-math">
           <li><span>{t('pawScore', num(pct))}</span><i>{num(paw.base)}</i></li>
           <li><span>{t('nQuestions', total)}</span><i>{sign(paw.length)}</i></li>

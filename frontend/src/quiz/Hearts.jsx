@@ -1,9 +1,10 @@
 // Hearts: 10 a day; a wrong quiz answer costs one (see backend userdb.hearts).
+import CatClip from '../CatClip'
 import { useEffect, useState } from 'react'
 import { api } from '../api'
 import { useT } from '../i18n'
 import { useMe } from '../levels'
-import { Art, artUrl } from '../art'
+import { artUrl } from '../art'
 
 export function HeartRow({ hearts, max = 10, small = false }) {
   const { t, num } = useT()
@@ -58,7 +59,7 @@ export function OutOfHearts({ hearts, onRefilled, onBack, ended = false }) {
   }
   return (
     <div className="no-hearts" role="status">
-      {!ended && <Art id="noheart" size={150} />}
+      <CatClip name="cat_heart" size={ended ? 104 : 150} />
       <h2>{ended ? t('outOfHeartsEnded') : t('outOfHearts')}</h2>
       <HeartRow hearts={0} max={hearts?.max || 10} />
       <p className="no-hearts-sub">{left != null ? t('nextHeartIn', fmtWait(left, t)) : ''}</p>
