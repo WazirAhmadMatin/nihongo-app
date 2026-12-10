@@ -4,6 +4,7 @@ render()       one word: reading, the word big, romaji, meaning, example
 render_blank() fill in the blank: a sentence with a gap and four choices (A–D)
 render_trio()  three words from one topic
 render_week()  the week's words on one page (Sundays)
+render_kanji() the kanji in a word: meaning, on and kun readings, strokes
 Each has a day and a night look. Fonts in data/fonts (tools/build_card_fonts.py),
 cats from data/stickers.
 """
@@ -311,3 +312,66 @@ def render_week(words: list[dict], bot: str | None = None, rng=random, theme: st
         text = w["english"] if _w(d, w["english"], mf) <= tw - 40 else _wrap(d, w["english"], mf, tw - 40)[0]
         d.text((x + tw / 2, y + th - 20), text, font=mf, fill=ACCENT_DEEP, anchor="mb")
     return _finish(img, theme, bot, rng, card_bottom, note="Review them in the app", cat_size=250, overlap=-6)
+
+
+# ── the kanji in a word ────────────────────────────────────────────────────────
+def _kata(s: str) -> str:
+    return "".join(chr(ord(c) + 0x60) if "ぁ" <= c <= "ゖ" else c for c in s)
+
+
+def kanji_parts(w: dict, data: dict) -> list[tuple[str, dict]]:
+    seen, out = set(), []
+    for c in _word(w):
+        if "一" <= c <= "鿿" and c in data and c not in seen:
+            seen.add(c)
+            out.append((c, data[c]))
+    return out[:3]
+
+
+def render_kanji(w: dict, parts: list[tuple[str, dict]], bot: str | None = None, rng=random,
+                 theme: str = "day", number: int | None = None) -> bytes:
+    img, d = _canvas(theme, [w["level"], "Kanji"], f"No. {number}" if number else "")
+    cx, word, reading = W // 2, _word(w), _reading(w)
+    row_h = 210
+    head_h = 70 + (56 if reading else 0) + 150 + 30 + 60 + 40
+    card_h = head_h + row_h * len(parts) + 30
+    top = _top(card_h)
+    card_bottom = top + card_h
+    _sticker_box(d, (60, top, W - 60, card_bottom), 54, "white")
+    y = top + 60
+    if reading:
+        d.text((cx, y), reading, font=_jp(44, False), fill=HINT, anchor="mt")
+        y += 56
+    bf = _fit(d, word, _jp, 150, 800, 60)
+    d.text((cx, y), word, font=bf, fill=INK, anchor="mt")
+    y += 150 + 30
+    mf = _en(46, "SemiBold")
+    meaning = ""
+    for part in w["english"].split(", "):                # whole phrases only: "mountain climbing, hiking"
+        test = f"{meaning}, {part}" if meaning else part
+        if meaning and _w(d, test, mf) > 820:
+            break
+        meaning = test
+    d.text((cx, y), _wrap(d, meaning, mf, 820)[0], font=mf, fill=INK, anchor="mt")
+    y += 60
+    _dash(d, y + 16)
+    y += 40
+    for k, e in parts:
+        box = (100, y + 15, 280, y + 195)
+        _sticker_box(d, box, 32, SUNKEN, shadow=6, line=4)
+        d.text(((box[0] + box[2]) / 2, (box[1] + box[3]) / 2 + 4), k, font=_jp(128), fill=INK, anchor="mm")
+        tx = 320
+        d.text((tx, y + 30), ", ".join(e["m"]) or "—", font=_fit(d, ", ".join(e["m"]), lambda s: _en(s, "SemiBold"), 46, 600, 30),
+               fill=INK, anchor="lt")
+        lf, rf = _en(28, "SemiBold"), _jp(36, False)
+        on = "・".join(_kata(r.replace("-", "")) for r in e["on"])
+        kun = "・".join(r.replace(".", "").replace("-", "") for r in e["kun"])
+        for i, (label, text) in enumerate((("on", on), ("kun", kun))):
+            if text:
+                ly = y + 96 + i * 50
+                d.text((tx, ly + 4), label, font=lf, fill=ACCENT, anchor="lt")
+                d.text((tx + 70, ly), text, font=_fit(d, text, lambda s: _jp(s, False), 36, 560, 24), fill=INK, anchor="lt")
+        if e.get("s"):
+            d.text((W - 110, y + 32), f"{e['s']} strokes", font=_en(28, "Medium"), fill=HINT, anchor="rt")
+        y += row_h
+    return _finish(img, theme, bot, rng, card_bottom)

@@ -3,7 +3,8 @@
 The 30-minute reminder run (/reminders/run) calls run(); a post goes out once per
 slot (CHANNEL_POST_HOURS, UTC hours, default 23,2,5,8,11,14 = every 3 hours from 08:00 to 23:00
 in Japan, nothing at night). See plan(): word cards, a fill-in-the-blank at 14:00, three words of a
-topic at 20:00 (Sundays: the week's words), the night look at 23:00; quiz polls are ready but off
+topic at 20:00 (Sundays: the week's words), the kanji of a word at 11:00, the night look at 23:00;
+word and kanji posts get a voice message (data/audio); quiz polls are ready but off
 (CHANNEL_POST_QUIZ=1 puts one at 17:00).
 Words come from N5 and N4 (mostly N5) and aren't repeated until all have been posted.
 The bot must be an admin of the channel with the right to post.
@@ -21,6 +22,19 @@ from quizlib import make_choice_details
 LATE = 2 * 3600                     # a run up to 2 hours after a slot still posts it
 LEVELS = (("N5", 0.7), ("N4", 0.3))
 BY_ID = {w["id"]: w for w in vocab.WORDS}
+DATA = os.path.join(os.path.dirname(__file__), "data")
+AUDIO = os.path.join(DATA, "audio")                  # tools/build_audio.py: the word, then its example
+_kanji: dict | None = None
+
+
+def kanji_data() -> dict:
+    """tools/build_kanji.py, from KANJIDIC (EDRDG, CC BY-SA 4.0)."""
+    global _kanji
+    if _kanji is None:
+        import json
+        with open(os.path.join(DATA, "kanji.json"), encoding="utf-8") as f:
+            _kanji = json.load(f)
+    return _kanji
 
 
 def hours() -> list[int]:
@@ -153,6 +167,8 @@ def plan(at: dt.datetime, n: int = 0) -> tuple[str, str]:
         return ("week" if jst.weekday() == 6 else "trio"), look
     if jst.hour == 14:
         return "blank", look
+    if jst.hour == 11:
+        return "kanji", look
     if jst.hour == 17 and os.getenv("CHANNEL_POST_QUIZ", "") == "1":
         return "quiz", look
     return "word", look
@@ -160,6 +176,13 @@ def plan(at: dt.datetime, n: int = 0) -> tuple[str, str]:
 
 def _tags(*tags) -> str:
     return " ".join("#" + t.replace(" ", "_").replace("&", "and") for t in tags if t)
+
+
+def kanji_caption(w: dict, parts) -> str:
+    e = html.escape
+    names = " · ".join(f"{k} {e((v['m'] or ['?'])[0].lower())}" for k, v in parts)
+    return (f"🈶 <b>The kanji in {e(_head(w))}</b>\n💬 {e(w['english'])}\n{names}\n\n"
+            f"{_tags(w['level'], 'Kanji')}\n<i>Kanji data: KANJIDIC, EDRDG (CC BY-SA 4.0)</i>")
 
 
 def blank_caption(w: dict, letter: str) -> str:
@@ -190,13 +213,21 @@ async def post(bot, kind: str = "word", look: str = "day") -> str:
     learn = InlineKeyboardMarkup([[InlineKeyboardButton("🐱 Learn with the cat",
                                                         url=f"https://t.me/{me}?start=channel")]])
 
-    async def photo(make, text, fallback):
+    async def photo(make, text, fallback, speak=None):
         try:
-            await bot.send_photo(target(), make(), caption=text, parse_mode=ParseMode.HTML, reply_markup=learn)
+            msg = await bot.send_photo(target(), make(), caption=text, parse_mode=ParseMode.HTML, reply_markup=learn)
         except Exception as e:                       # the picture failed: the text still goes out
             if "rights" in str(e).lower() or "chat not found" in str(e).lower():
                 raise
-            await bot.send_message(target(), fallback, parse_mode=ParseMode.HTML, reply_markup=learn)
+            msg = await bot.send_message(target(), fallback, parse_mode=ParseMode.HTML, reply_markup=learn)
+        clip = os.path.join(AUDIO, f"{speak['id']}.ogg") if speak else ""
+        if clip and os.path.exists(clip):            # listen: the word, then the example
+            try:
+                with open(clip, "rb") as f:
+                    await bot.send_voice(target(), f, caption=f"🔊 {html.escape(_head(speak))}", parse_mode=ParseMode.HTML,
+                                         reply_to_message_id=getattr(msg, "message_id", None), disable_notification=True)
+            except Exception:
+                pass                                 # the picture is the post; the sound is a bonus
 
     if kind == "week":
         words = week_words()
@@ -218,6 +249,17 @@ async def post(bot, kind: str = "word", look: str = "day") -> str:
         kind = "word" if not first else "word_given"
         if first:
             w = first
+    if kind == "kanji":
+        import postcard
+        w = pick_word(pred=lambda x: len(postcard.kanji_parts(x, kanji_data())) >= 2) or \
+            pick_word(pred=lambda x: len(postcard.kanji_parts(x, kanji_data())) >= 1)
+        if w:
+            parts = postcard.kanji_parts(w, kanji_data())
+            n = next_number()
+            await photo(lambda: postcard.render_kanji(w, parts, me, theme=look, number=n), kanji_caption(w, parts),
+                        kanji_caption(w, parts), speak=w)
+            return w["id"]
+        kind = "word"
     if kind == "blank":
         w = pick_word(pred=lambda x: bool(x.get("example_target")) and x["example_target"] in x["example_jp"]
                       and x["example_target"] != x["example_jp"])
@@ -238,7 +280,7 @@ async def post(bot, kind: str = "word", look: str = "day") -> str:
     if kind != "word_given":
         w = pick_word()
     n = next_number()
-    await photo(lambda: postcard.render(w, me, theme=look, number=n), caption(w), word_post(w))
+    await photo(lambda: postcard.render(w, me, theme=look, number=n), caption(w), word_post(w), speak=w)
     return w["id"]
 
 
