@@ -716,7 +716,25 @@ async def run_reminders(request: Request, key: Optional[str] = None):
         except Exception as e:                    # one failure must not stop the rest
             failed += 1
             log.warning("reminder for %s failed: %s", user["user_id"], e)
-    return {"ok": True, "sent": sent, "failed": failed}
+    posted = None
+    try:                                          # the channel's post every 8 hours
+        import channel_posts
+        posted = await channel_posts.run(app_.bot)
+    except Exception as e:
+        alerts.report("channel post", e, detail="is the bot an admin of the channel, allowed to post?")
+    return {"ok": True, "sent": sent, "failed": failed, "channel_post": posted}
+
+
+@app.get("/channel-posts/run")
+async def run_channel_posts(request: Request, key: Optional[str] = None):
+    """Vercel crons at 02:05, 10:05 and 18:05 UTC (vercel.json): the channel's post, once per slot."""
+    _check_key(key, request)
+    import channel_posts
+    try:
+        return {"ok": True, "posted": await channel_posts.run((await _bot_app()).bot)}
+    except Exception as e:
+        alerts.report("channel post", e, detail="is the bot an admin of the channel, allowed to post?")
+        raise HTTPException(502, "Couldn't post in the channel.")
 
 
 # ── Telegram webhook (free serverless hosting) ────────────────────────────────
