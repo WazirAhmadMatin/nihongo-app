@@ -1,0 +1,38 @@
+# Makes the channel's spoken words with VOICEVOX and pushes them to a branch.
+# Run it from the Actions tab, or: gh api -X POST repos/<owner>/<repo>/actions/workflows/voices.yml/dispatches -f ref=main
+name: Voices
+on:
+  workflow_dispatch:
+    inputs:
+      speaker: { description: "VOICEVOX speaker", default: "冥鳴ひまり" }
+      style:   { description: "Style", default: "ノーマル" }
+      limit:   { description: "Only the first N words (0 = all)", default: "0" }
+      branch:  { description: "Branch to push the clips to", default: "voices" }
+permissions:
+  contents: write
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    services:
+      voicevox:
+        image: voicevox/voicevox_engine:cpu-latest
+        ports: ["50021:50021"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+      - run: pip install -q -r backend/requirements.txt numpy
+      - name: Wait for the engine
+        run: for i in $(seq 1 60); do curl -sf localhost:50021/version && break; sleep 5; done
+      - name: Speak every word
+        run: python tools/build_voices.py --engine http://localhost:50021 --speaker "${{ inputs.speaker }}" --style "${{ inputs.style }}" --limit "${{ inputs.limit }}"
+      - name: Push the clips
+        run: |
+          git config user.name "voices-bot"
+          git config user.email "voices-bot@users.noreply.github.com"
+          git checkout -B "${{ inputs.branch }}"
+          git add backend/data/audio
+          git commit -m "Spoken words: VOICEVOX:${{ inputs.speaker }} (${{ inputs.style }})" || echo "nothing new"
+          git push -f origin "${{ inputs.branch }}"
