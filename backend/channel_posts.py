@@ -2,7 +2,7 @@
 
 The 30-minute reminder run (/reminders/run) calls run(); a post goes out once per
 slot (CHANNEL_POST_HOURS, UTC hours, default 02/10/18 = 11:00/19:00/03:00 in Japan,
-06:30/14:30/22:30 in Afghanistan). Slots take turns: a word card, then a quiz poll.
+06:30/14:30/22:30 in Afghanistan). Each post is a word card (quiz polls are ready but off: CHANNEL_POST_QUIZ=1).
 Words come from N5 and N4 (mostly N5) and aren't repeated until all have been posted.
 The bot must be an admin of the channel with the right to post.
 """
@@ -105,6 +105,9 @@ def quiz_post(w: dict) -> dict:
 
 
 def kind_for(n: int) -> str:
+    """Word cards only for now; CHANNEL_POST_QUIZ=1 makes every other post a quiz poll."""
+    if os.getenv("CHANNEL_POST_QUIZ", "") != "1":
+        return "word"
     return "word" if n % 2 == 0 else "quiz"
 
 

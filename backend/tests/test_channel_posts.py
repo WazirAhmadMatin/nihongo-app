@@ -27,7 +27,12 @@ def test_a_slot_late_in_the_day_posts_after_midnight(monkeypatch):
     assert cp.due_slot(at(0, 30))[0] == "2026-12-09@23"
 
 
-def test_word_and_quiz_take_turns():
+def test_word_cards_only_for_now():
+    assert {cp.kind_for(cp.due_slot(at(h))[1]) for h in (2, 10, 18)} == {"word"}
+
+
+def test_word_and_quiz_take_turns_when_quizzes_are_on(monkeypatch):
+    monkeypatch.setenv("CHANNEL_POST_QUIZ", "1")
     n = [cp.due_slot(at(h))[1] for h in (2, 10, 18)]
     assert [cp.kind_for(x) for x in n] in (["word", "quiz", "word"], ["quiz", "word", "quiz"])
     assert cp.kind_for(n[0]) != cp.kind_for(n[1])
@@ -73,7 +78,7 @@ def test_one_post_per_slot(client, monkeypatch):
     assert "start=channel" in str(bot.sent[0][3]["reply_markup"])
     assert asyncio.run(cp.run(bot, at(10, 35))) is None and len(bot.sent) == 1     # same slot: nothing
     asyncio.run(cp.run(bot, at(18, 5)))
-    assert len(bot.sent) == 2 and bot.sent[0][0] != bot.sent[1][0]                   # word, then quiz
+    assert len(bot.sent) == 2 and {s[0] for s in bot.sent} == {"message"}              # word cards only
 
 
 def test_a_failed_post_is_tried_again(client, monkeypatch):
