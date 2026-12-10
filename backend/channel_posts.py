@@ -1,8 +1,8 @@
-"""A post in the channel every 8 hours, made from the app's own words, in English.
+"""A post in the channel every 3 hours, made from the app's own words, in English.
 
 The 30-minute reminder run (/reminders/run) calls run(); a post goes out once per
-slot (CHANNEL_POST_HOURS, UTC hours, default 02/10/18 = 11:00/19:00/03:00 in Japan,
-06:30/14:30/22:30 in Afghanistan). Each post is a word card (quiz polls are ready but off: CHANNEL_POST_QUIZ=1).
+slot (CHANNEL_POST_HOURS, UTC hours, default every 3 hours from 02:00 = 11:00, 14:00, 17:00 ...
+in Japan). Each post is a word card (quiz polls are ready but off: CHANNEL_POST_QUIZ=1).
 Words come from N5 and N4 (mostly N5) and aren't repeated until all have been posted.
 The bot must be an admin of the channel with the right to post.
 """
@@ -16,12 +16,12 @@ import userdb
 import vocab
 from quizlib import make_choice_details
 
-LATE = 3 * 3600                     # a run up to 3 hours after a slot still posts it
+LATE = 2 * 3600                     # a run up to 2 hours after a slot still posts it
 LEVELS = (("N5", 0.7), ("N4", 0.3))
 
 
 def hours() -> list[int]:
-    raw = os.getenv("CHANNEL_POST_HOURS", "2,10,18")
+    raw = os.getenv("CHANNEL_POST_HOURS", "2,5,8,11,14,17,20,23")
     return sorted({int(h) % 24 for h in raw.split(",") if h.strip().isdigit()})
 
 

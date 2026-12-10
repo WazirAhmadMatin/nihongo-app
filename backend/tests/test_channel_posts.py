@@ -13,13 +13,13 @@ def at(h, m=0, day=10):
     return dt.datetime(2026, 12, day, h, m, tzinfo=dt.timezone.utc)
 
 
-def test_slots_every_8_hours():
-    assert cp.hours() == [2, 10, 18]
-    assert cp.due_slot(at(10, 15))[0] == "2026-12-10@10"
-    assert cp.due_slot(at(12, 59))[0] == "2026-12-10@10"        # a late run still posts
-    assert cp.due_slot(at(13, 30)) is None                       # too late: wait for 18:00
-    assert cp.due_slot(at(1, 0)) is None                          # 18:00 yesterday was 7 hours ago
-    assert cp.due_slot(at(20, 0))[0] == "2026-12-10@18"
+def test_slots_every_3_hours():
+    assert cp.hours() == [2, 5, 8, 11, 14, 17, 20, 23]
+    assert cp.due_slot(at(11, 15))[0] == "2026-12-10@11"
+    assert cp.due_slot(at(12, 59))[0] == "2026-12-10@11"        # a late run still posts
+    assert cp.due_slot(at(13, 30)) is None                       # too late: wait for 14:00
+    assert cp.due_slot(at(0, 30))[0] == "2026-12-09@23"           # after midnight: last night's slot
+    assert cp.due_slot(at(20, 0))[0] == "2026-12-10@20"
 
 
 def test_a_slot_late_in_the_day_posts_after_midnight(monkeypatch):
@@ -28,12 +28,12 @@ def test_a_slot_late_in_the_day_posts_after_midnight(monkeypatch):
 
 
 def test_word_cards_only_for_now():
-    assert {cp.kind_for(cp.due_slot(at(h))[1]) for h in (2, 10, 18)} == {"word"}
+    assert {cp.kind_for(cp.due_slot(at(h))[1]) for h in (2, 5, 8)} == {"word"}
 
 
 def test_word_and_quiz_take_turns_when_quizzes_are_on(monkeypatch):
     monkeypatch.setenv("CHANNEL_POST_QUIZ", "1")
-    n = [cp.due_slot(at(h))[1] for h in (2, 10, 18)]
+    n = [cp.due_slot(at(h))[1] for h in (2, 5, 8)]
     assert [cp.kind_for(x) for x in n] in (["word", "quiz", "word"], ["quiz", "word", "quiz"])
     assert cp.kind_for(n[0]) != cp.kind_for(n[1])
 
@@ -78,11 +78,11 @@ class FakeBot:
 def test_one_post_per_slot(client, monkeypatch):
     monkeypatch.setenv("REQUIRED_CHANNEL", "@NihongoLandRN5")
     bot = FakeBot()
-    r = asyncio.run(cp.run(bot, at(10, 5)))
-    assert r and r["slot"] == "2026-12-10@10" and len(bot.sent) == 1 and bot.sent[0][1] == "@NihongoLandRN5"
+    r = asyncio.run(cp.run(bot, at(11, 5)))
+    assert r and r["slot"] == "2026-12-10@11" and len(bot.sent) == 1 and bot.sent[0][1] == "@NihongoLandRN5"
     assert "start=channel" in str(bot.sent[0][3]["reply_markup"])
-    assert asyncio.run(cp.run(bot, at(10, 35))) is None and len(bot.sent) == 1     # same slot: nothing
-    asyncio.run(cp.run(bot, at(18, 5)))
+    assert asyncio.run(cp.run(bot, at(11, 35))) is None and len(bot.sent) == 1     # same slot: nothing
+    asyncio.run(cp.run(bot, at(14, 5)))
     assert len(bot.sent) == 2 and {s[0] for s in bot.sent} == {"photo"}                # picture word cards
 
 
