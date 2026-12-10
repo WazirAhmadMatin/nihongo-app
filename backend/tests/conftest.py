@@ -27,6 +27,7 @@ import userdb                                 # noqa: E402
 
 # Most tests answer wrong on purpose: give them hearts enough (test_hearts sets the real number)
 userdb.HEARTS_MAX = 1_000_000
+os.environ["REQUIRED_CHANNEL"] = ""           # the channel gate is off in tests (test_channel turns it on)
 
 TG_CALLS: list[tuple[str, dict]] = []         # every Bot API call the bot tried to make
 TG_BLOCKED: set[int] = set()                   # chats that "blocked the bot": sendMessage answers 403

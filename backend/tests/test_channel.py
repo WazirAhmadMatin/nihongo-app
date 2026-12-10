@@ -19,9 +19,14 @@ def gate(monkeypatch):
     return answers
 
 
-def test_off_without_a_channel(client, user, monkeypatch):
-    monkeypatch.delenv("REQUIRED_CHANNEL", raising=False)
+def test_off_with_an_empty_channel(client, user, monkeypatch):
+    monkeypatch.setenv("REQUIRED_CHANNEL", "")
     assert client.get("/me", headers=user[1]).status_code == 200
+
+
+def test_the_default_channel(monkeypatch):
+    monkeypatch.delenv("REQUIRED_CHANNEL", raising=False)
+    assert channel.channel() == "@NihongoLandRN5" and channel.url() == "https://t.me/NihongoLandRN5"
 
 
 def test_non_members_get_the_join_screen(client, user, gate):

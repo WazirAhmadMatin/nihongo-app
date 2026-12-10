@@ -1,6 +1,6 @@
 """Channel gate: to use the bot and the app, people must be members of your channel.
 
-Turn it on with REQUIRED_CHANNEL = the channel's @username (or its -100... id for a
+The channel is DEFAULT_CHANNEL, or REQUIRED_CHANNEL = another @username (or its -100... id for a
 private channel, together with REQUIRED_CHANNEL_URL = its invite link). The bot must be
 an admin of that channel, or Telegram won't tell it who is a member.
 
@@ -24,8 +24,12 @@ RECHECK = 6 * 3600
 MEMBER = {"creator", "administrator", "member"}
 
 
+DEFAULT_CHANNEL = "@NihongoLandRN5"        # https://t.me/NihongoLandRN5
+
+
 def channel() -> str:
-    return os.getenv("REQUIRED_CHANNEL", "").strip()
+    """REQUIRED_CHANNEL overrides the default; set it to an empty value to turn the gate off."""
+    return os.environ.get("REQUIRED_CHANNEL", DEFAULT_CHANNEL).strip()
 
 
 def url() -> str:
