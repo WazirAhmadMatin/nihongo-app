@@ -364,8 +364,8 @@ def render_kanji(w: dict, parts: list[tuple[str, dict]], bot: str | None = None,
         d.text((tx, y + 30), ", ".join(e["m"]) or "—", font=_fit(d, ", ".join(e["m"]), lambda s: _en(s, "SemiBold"), 46, 600, 30),
                fill=INK, anchor="lt")
         lf, rf = _en(28, "SemiBold"), _jp(36, False)
-        on = "・".join(_kata(r.replace("-", "")) for r in e["on"])
-        kun = "・".join(r.replace(".", "").replace("-", "") for r in e["kun"])
+        on = "・".join(dict.fromkeys(_kata(r.replace("-", "")) for r in e["on"]))          # no repeats
+        kun = "・".join(dict.fromkeys(r.replace(".", "").replace("-", "") for r in e["kun"]))
         for i, (label, text) in enumerate((("on", on), ("kun", kun))):
             if text:
                 ly = y + 96 + i * 50

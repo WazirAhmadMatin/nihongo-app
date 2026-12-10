@@ -20,11 +20,29 @@ import vocab
 from quizlib import make_choice_details
 
 LATE = 2 * 3600                     # a run up to 2 hours after a slot still posts it
-LEVELS = (("N5", 0.7), ("N4", 0.3))
+LEVELS = (("N5", 0.30), ("N4", 0.25), ("N3", 0.20), ("N2", 0.15), ("N1", 0.10))   # every level, more of the early ones
 BY_ID = {w["id"]: w for w in vocab.WORDS}
 DATA = os.path.join(os.path.dirname(__file__), "data")
-AUDIO = os.path.join(DATA, "audio")                  # tools/build_audio.py: the word, then its example
+AUDIO = os.path.join(DATA, "audio")                  # tools/build_voices.py: the word, then its example
+# The clips aren't deployed with the server (too many): it fetches them from the public repo when it posts.
+AUDIO_URL = os.getenv("CHANNEL_AUDIO_URL", "https://raw.githubusercontent.com/WazirAhmadMatin/nihongo-app/main/backend/data/audio/")
 _kanji: dict | None = None
+
+
+def clip_bytes(word_id: str) -> bytes | None:
+    """The spoken clip: from disk when it's there, otherwise from the repo."""
+    path = os.path.join(AUDIO, f"{word_id}.ogg")
+    if os.path.exists(path):
+        with open(path, "rb") as f:
+            return f.read()
+    if not voices_of(word_id):
+        return None                                  # never recorded
+    import urllib.request
+    try:
+        with urllib.request.urlopen(AUDIO_URL + f"{word_id}.ogg", timeout=8) as r:
+            return r.read()
+    except Exception:
+        return None
 
 
 def voices_of(word_id: str) -> list[str]:
@@ -230,14 +248,13 @@ async def post(bot, kind: str = "word", look: str = "day") -> str:
             if "rights" in str(e).lower() or "chat not found" in str(e).lower():
                 raise
             msg = await bot.send_message(target(), fallback, parse_mode=ParseMode.HTML, reply_markup=learn)
-        clip = os.path.join(AUDIO, f"{speak['id']}.ogg") if speak else ""
-        if clip and os.path.exists(clip):            # listen: the word, then the example
+        sound = clip_bytes(speak["id"]) if speak else None
+        if sound:                                    # listen: the word, then the example
             try:
-                with open(clip, "rb") as f:
-                    credit = " / ".join(f"VOICEVOX:{v}" for v in voices_of(speak["id"]))
-                    cap = f"🔊 {html.escape(_head(speak))}" + (f"\n<i>{html.escape(credit)}</i>" if credit else "")
-                    await bot.send_voice(target(), f, caption=cap, parse_mode=ParseMode.HTML,
-                                         reply_to_message_id=getattr(msg, "message_id", None), disable_notification=True)
+                credit = " / ".join(f"VOICEVOX:{v}" for v in voices_of(speak["id"]))
+                cap = f"🔊 {html.escape(_head(speak))}" + (f"\n<i>{html.escape(credit)}</i>" if credit else "")
+                await bot.send_voice(target(), sound, caption=cap, parse_mode=ParseMode.HTML,
+                                     reply_to_message_id=getattr(msg, "message_id", None), disable_notification=True)
             except Exception:
                 pass                                 # the picture is the post; the sound is a bonus
 
