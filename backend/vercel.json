@@ -10,11 +10,31 @@
     },
     {
       "path": "/channel-posts/run",
-      "schedule": "5 10 * * *"
+      "schedule": "5 5 * * *"
     },
     {
       "path": "/channel-posts/run",
-      "schedule": "5 18 * * *"
+      "schedule": "5 8 * * *"
+    },
+    {
+      "path": "/channel-posts/run",
+      "schedule": "5 11 * * *"
+    },
+    {
+      "path": "/channel-posts/run",
+      "schedule": "5 14 * * *"
+    },
+    {
+      "path": "/channel-posts/run",
+      "schedule": "5 17 * * *"
+    },
+    {
+      "path": "/channel-posts/run",
+      "schedule": "5 20 * * *"
+    },
+    {
+      "path": "/channel-posts/run",
+      "schedule": "5 23 * * *"
     }
   ]
 }

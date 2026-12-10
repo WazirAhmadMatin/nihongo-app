@@ -727,7 +727,7 @@ async def run_reminders(request: Request, key: Optional[str] = None):
 
 @app.get("/channel-posts/run")
 async def run_channel_posts(request: Request, key: Optional[str] = None):
-    """Vercel crons at 02:05, 10:05 and 18:05 UTC (vercel.json): the channel's post, once per slot."""
+    """Vercel crons every 3 hours from 02:05 UTC (vercel.json): the channel's post, once per slot."""
     _check_key(key, request)
     import channel_posts
     try:
