@@ -1,0 +1,81 @@
+"""Channel gate: only members of REQUIRED_CHANNEL use the app and the bot."""
+import pytest
+
+import bot, channel, userdb
+from test_bot import update, replies_to
+
+
+@pytest.fixture
+def gate(monkeypatch):
+    monkeypatch.setenv("REQUIRED_CHANNEL", "@nihongo_cat")
+    monkeypatch.setenv("BOT_TOKEN", "123:abc")
+    monkeypatch.delenv("ADMIN_CHAT_ID", raising=False)
+    answers = {"member": False, "asked": 0}
+
+    def ask(uid):
+        answers["asked"] += 1
+        return answers["member"]
+    monkeypatch.setattr(channel, "_ask_telegram", ask)
+    return answers
+
+
+def test_off_without_a_channel(client, user, monkeypatch):
+    monkeypatch.delenv("REQUIRED_CHANNEL", raising=False)
+    assert client.get("/me", headers=user[1]).status_code == 200
+
+
+def test_non_members_get_the_join_screen(client, user, gate):
+    uid, h = user
+    r = client.get("/me", headers=h)
+    assert r.status_code == 403
+    assert r.json()["detail"] == {"code": "join", "channel": "@nihongo_cat", "url": "https://t.me/nihongo_cat"}
+    assert client.post("/quiz/start", json={"level": "N5"}, headers=h).status_code == 403
+    assert client.post("/channel/check", headers=h).json()["member"] is False
+    gate["member"] = True
+    assert client.post("/channel/check", headers=h).json()["member"] is True
+    asked = gate["asked"]
+    assert client.get("/me", headers=h).status_code == 200
+    assert client.get("/stats", headers=h).status_code == 200
+    assert gate["asked"] == asked                      # remembered: no new question to Telegram
+
+
+def test_members_are_checked_again_later(client, user, gate):
+    uid, h = user
+    gate["member"] = True
+    assert client.get("/me", headers=h).status_code == 200
+    with userdb.conn() as c:
+        c.execute("UPDATE users SET member_at=? WHERE user_id=?", (1.0, uid))   # long ago
+    gate["member"] = False                             # left the channel
+    assert client.get("/me", headers=h).status_code == 403
+
+
+def test_owner_and_telegram_trouble_let_people_in(client, user, gate, monkeypatch):
+    uid, h = user
+    monkeypatch.setenv("ADMIN_CHAT_ID", str(uid))
+    assert client.get("/me", headers=h).status_code == 200
+    monkeypatch.delenv("ADMIN_CHAT_ID")
+    monkeypatch.setattr(channel, "_ask_telegram", lambda uid: None)
+    assert client.get("/me", headers=h).status_code == 200
+
+
+def test_the_bot_asks_non_members_to_join(client, user, gate, monkeypatch):
+    uid, _ = user
+    state = {"member": False}
+
+    async def member(ctx, u, fresh=False):
+        return state["member"]
+    monkeypatch.setattr(bot, "_member", member)
+    calls = replies_to(client, update(9001, "/today", uid))
+    sent = [p for ep, p in calls if ep == "sendMessage"]
+    assert len(sent) == 1 and "@nihongo_cat" in sent[0]["text"]          # the join message only
+    assert "join:check" in str(sent[0]["reply_markup"]) and "t.me/nihongo_cat" in str(sent[0]["reply_markup"])
+    cb = {"update_id": 9002, "callback_query": {"id": "1", "data": "join:check", "chat_instance": "x",
+          "from": {"id": uid, "is_bot": False, "first_name": "M"},
+          "message": {"message_id": 5, "date": 0, "chat": {"id": uid, "type": "private"}, "text": "j"}}}
+    calls = replies_to(client, cb)
+    assert any(ep == "answerCallbackQuery" and p.get("show_alert") for ep, p in calls)       # not yet
+    state["member"] = True
+    calls = replies_to(client, {**cb, "update_id": 9003})
+    assert any(ep == "editMessageText" for ep, p in calls)
+    calls = replies_to(client, update(9004, "/today", uid))
+    assert not any("@nihongo_cat" in str(p.get("text", "")) for ep, p in calls)            # in: normal answers

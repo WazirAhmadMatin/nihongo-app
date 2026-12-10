@@ -325,7 +325,8 @@ def init():
         # columns added after the first release (CREATE TABLE IF NOT EXISTS skips old tables)
         added = (("lang", "TEXT DEFAULT 'en'"), ("blocked_at", TYPES["FLOAT"]),
                  ("unlocked", "TEXT DEFAULT ''"), ("romaji", "INTEGER DEFAULT 0"),
-                 ("hearts", "INTEGER"), ("hearts_at", TYPES["FLOAT"]), ("hearts_day", "TEXT"))
+                 ("hearts", "INTEGER"), ("hearts_at", TYPES["FLOAT"]), ("hearts_day", "TEXT"),
+                 ("member_at", TYPES["FLOAT"]))
         if IS_PG:
             for col, typ in added:
                 c.execute(f"ALTER TABLE users ADD COLUMN IF NOT EXISTS {col} {typ}")

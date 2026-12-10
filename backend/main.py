@@ -20,6 +20,7 @@ import alerts, gifs, rewards, romaji, userdb, vocab
 import logging
 log = logging.getLogger("api")
 from auth import current_user, DEV_MODE
+import channel
 from vocab import WORDS, BY_ID, LEVELS, filter_words, public
 from quizlib import norm, mode_pool, answer_of, make_choice_details, meaning_of
 
@@ -81,9 +82,18 @@ QUIZ_MODES = ("meaning", "reverse", "reading", "cloze")
 
 
 def me(tg_user: dict = Depends(current_user)) -> int:
-    """Authenticated user id; also makes sure the user exists in the DB."""
+    """Authenticated user id; also makes sure the user exists in the DB and may use the app."""
     userdb.ensure_user(tg_user["id"], tg_user.get("first_name"), tg_user.get("username"))
+    if not channel.check(tg_user["id"]):
+        raise HTTPException(403, channel.info())          # the app shows "join the channel"
     return tg_user["id"]
+
+
+@app.post("/channel/check")
+def channel_check(tg_user: dict = Depends(current_user)):
+    """After "I've joined": ask Telegram again now."""
+    userdb.ensure_user(tg_user["id"], tg_user.get("first_name"), tg_user.get("username"))
+    return {"member": channel.check(tg_user["id"], fresh=True), **channel.info()}
 
 # ── Models ─────────────────────────────────────────────────────────────────────
 class QuizStartRequest(BaseModel):
