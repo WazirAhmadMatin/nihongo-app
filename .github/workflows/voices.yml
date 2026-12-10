@@ -4,6 +4,7 @@ name: Voices
 on:
   workflow_dispatch:
     inputs:
+      levels:  { description: "Levels, comma separated", default: "N5,N4,N3,N2,N1" }
       ids:     { description: "Only these word ids, comma separated (empty = all)", default: "" }
       limit:   { description: "Only the first N words (0 = all)", default: "0" }
       branch:  { description: "Branch to push the clips to", default: "voices" }
@@ -12,7 +13,7 @@ permissions:
 jobs:
   voices:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 340
     services:
       voicevox:
         image: voicevox/voicevox_engine:cpu-latest
@@ -26,7 +27,7 @@ jobs:
       - name: Wait for the engine
         run: for i in $(seq 1 60); do curl -sf localhost:50021/version && break; sleep 5; done
       - name: Speak every word
-        run: python tools/build_voices.py --engine http://localhost:50021 --limit "${{ inputs.limit }}" --ids "${{ inputs.ids }}"
+        run: python tools/build_voices.py --engine http://localhost:50021 --limit "${{ inputs.limit }}" --ids "${{ inputs.ids }}" --levels "${{ inputs.levels }}"
       - name: Push the clips
         run: |
           git config user.name "voices-bot"

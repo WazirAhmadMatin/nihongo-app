@@ -1,4 +1,4 @@
-"""Kanji facts for the channel's kanji cards: backend/data/kanji.json, only the kanji in the N5/N4 words.
+"""Kanji facts for the channel's kanji cards: backend/data/kanji.json, only the kanji in the word list (N5 to N1).
 Source: kanji-data (github.com/davidluzgouveia/kanji-data, MIT), built from KANJIDIC (EDRDG, CC BY-SA 4.0).
 Usage: python tools/build_kanji.py <path to kanji-data/kanji.json>
 """
@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "backend"))
 import vocab
 
 src = json.load(open(sys.argv[1], encoding="utf-8"))
-need = {c for w in vocab.WORDS if w["level"] in ("N5", "N4") for c in w["kanji"] if "一" <= c <= "鿿"}
+need = {c for w in vocab.WORDS for c in w["kanji"] if "一" <= c <= "鿿"}
 out = {}
 for k in sorted(need):
     e = src.get(k)

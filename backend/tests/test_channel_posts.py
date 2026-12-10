@@ -44,7 +44,7 @@ def test_quiz_polls_only_when_on(monkeypatch):
 def test_words_are_not_repeated(client):
     rng = random.Random(1)
     seen = [cp.pick_word(rng)["id"] for _ in range(40)]
-    assert len(set(seen)) == 40 and all(i[:2] in ("N5", "N4") for i in seen)
+    assert len(set(seen)) == 40 and {i[:2] for i in seen} <= {"N5", "N4", "N3", "N2", "N1"} and len({i[:2] for i in seen}) >= 3
 
 
 def test_post_texts():
@@ -131,6 +131,7 @@ def test_caption_is_short():
 
 def test_every_kind_posts_a_picture(client, monkeypatch):
     monkeypatch.setenv("REQUIRED_CHANNEL", "@NihongoLandRN5")
+    monkeypatch.setattr(cp, "clip_bytes", lambda i: b"OggS")
     bot = FakeBot()
     for kind in ("word", "kanji", "blank", "trio", "week"):
         asyncio.run(cp.post(bot, kind, "night" if kind == "word" else "day"))
@@ -148,10 +149,27 @@ def test_post_numbers_go_up(client):
     assert b == a + 1
 
 
-def test_every_channel_word_can_be_heard():
-    import os
-    missing = [w["id"] for w in cp._pool("N5") + cp._pool("N4") if not os.path.exists(os.path.join(cp.AUDIO, w["id"] + ".ogg"))]
-    assert not missing
+def test_every_recorded_clip_is_in_the_repo():
+    import json, os
+    voices = json.load(open(os.path.join(cp.AUDIO, "voices.json"), encoding="utf-8"))
+    assert len(voices) >= 2000
+    assert all(os.path.exists(os.path.join(cp.AUDIO, i + ".ogg")) for i in voices)
+
+
+def test_clips_come_from_the_repo_when_not_deployed(monkeypatch, tmp_path):
+    import json, urllib.request
+    (tmp_path / "voices.json").write_text(json.dumps({"N1-0001": ["冥鳴ひまり"]}), encoding="utf-8")
+    monkeypatch.setattr(cp, "AUDIO", str(tmp_path))
+    asked = []
+
+    class R:
+        def __init__(self, url): asked.append(url)
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def read(self): return b"OggS"
+    monkeypatch.setattr(urllib.request, "urlopen", lambda url, timeout=0: R(url))
+    assert cp.clip_bytes("N1-0001") == b"OggS" and asked[0].endswith("/backend/data/audio/N1-0001.ogg")
+    assert cp.clip_bytes("N1-9999") is None and len(asked) == 1          # never recorded: not even asked
 
 
 def test_kanji_cards():

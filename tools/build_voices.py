@@ -17,6 +17,7 @@ SR = 48000
 a = argparse.ArgumentParser()
 a.add_argument("--engine", default="http://localhost:50021")
 a.add_argument("--limit", type=int, default=0)
+a.add_argument("--levels", default="N5,N4,N3,N2,N1")
 a.add_argument("--ids", default="", help="only these word ids, comma separated (for a sample)")
 args = a.parse_args()
 
@@ -102,7 +103,7 @@ def build(w):
     return w["id"]
 
 
-words = cp._pool("N5") + cp._pool("N4")
+words = [w for lv in args.levels.split(",") if lv for w in cp._pool(lv.strip())]
 if args.ids:
     keep = set(args.ids.split(","))
     words = [w for w in words if w["id"] in keep]
@@ -116,7 +117,7 @@ with ThreadPoolExecutor(3) as ex:
         if done % 100 == 0:
             print(done, "of", len(words), flush=True)
 path = os.path.join(OUT, "voices.json")              # who speaks in each clip, for the credit
-old = json.load(open(path, encoding="utf-8")) if os.path.exists(path) and (args.ids or args.limit) else {}
+old = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
 json.dump({**old, **USED}, open(path, "w", encoding="utf-8"), ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 with open(os.path.join(OUT, "README.txt"), "w", encoding="utf-8") as f:
     f.write("Spoken clips made with VOICEVOX (tools/build_voices.py): VOICEVOX:冥鳴ひまり, VOICEVOX:青山龍星, "
