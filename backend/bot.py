@@ -468,6 +468,20 @@ def _broadcast_targets() -> list[dict]:
     return [u for u in userdb.all_users() if u.get("notify", 1)]
 
 
+async def post_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
+    """Owner: /post (a word card) or /post quiz, in the channel right now."""
+    if not _is_admin(update):
+        return
+    import channel_posts
+    kind = "quiz" if ctx.args and ctx.args[0].lower().startswith("q") else "word"
+    try:
+        wid = await channel_posts.post(ctx.bot, kind)
+        await update.message.reply_text(f"✅ Posted a {kind} ({wid}) in {channel_posts.target()}.")
+    except Exception as e:
+        await update.message.reply_text(f"❌ Couldn't post in {channel_posts.target()}: {e}\n"
+                                        "Make the bot an admin of the channel with the right to post messages.")
+
+
 async def broadcast_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     if not _is_admin(update):
         return
@@ -623,7 +637,7 @@ def build_app(polling: bool = True) -> Application:
         "name": name_cmd, "exam": exam_cmd, "add": add_cmd, "mywords": mywords_cmd,
         "myid": myid_cmd, "language": language_cmd,
         "stickers": stickers_cmd,
-        "admin": admin_cmd, "broadcast": broadcast_cmd,   # not in the command menu: owner only
+        "admin": admin_cmd, "broadcast": broadcast_cmd, "post": post_cmd,   # not in the command menu: owner only
     }
     app.add_handler(TypeHandler(Update, gate), group=-1)      # channel members only (see channel.py)
     for name, fn in handlers.items():

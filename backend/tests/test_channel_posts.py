@@ -1,0 +1,94 @@
+"""The channel's post every 8 hours."""
+import asyncio
+import datetime as dt
+import random
+
+import pytest
+
+import channel_posts as cp
+import userdb, vocab
+
+
+def at(h, m=0, day=10):
+    return dt.datetime(2026, 12, day, h, m, tzinfo=dt.timezone.utc)
+
+
+def test_slots_every_8_hours():
+    assert cp.hours() == [2, 10, 18]
+    assert cp.due_slot(at(10, 15))[0] == "2026-12-10@10"
+    assert cp.due_slot(at(12, 59))[0] == "2026-12-10@10"        # a late run still posts
+    assert cp.due_slot(at(13, 30)) is None                       # too late: wait for 18:00
+    assert cp.due_slot(at(1, 0)) is None                          # 18:00 yesterday was 7 hours ago
+    assert cp.due_slot(at(20, 0))[0] == "2026-12-10@18"
+
+
+def test_a_slot_late_in_the_day_posts_after_midnight(monkeypatch):
+    monkeypatch.setenv("CHANNEL_POST_HOURS", "23")
+    assert cp.due_slot(at(0, 30))[0] == "2026-12-09@23"
+
+
+def test_word_and_quiz_take_turns():
+    n = [cp.due_slot(at(h))[1] for h in (2, 10, 18)]
+    assert [cp.kind_for(x) for x in n] in (["word", "quiz", "word"], ["quiz", "word", "quiz"])
+    assert cp.kind_for(n[0]) != cp.kind_for(n[1])
+
+
+def test_words_are_not_repeated(client):
+    rng = random.Random(1)
+    seen = [cp.pick_word(rng)["id"] for _ in range(40)]
+    assert len(set(seen)) == 40 and all(i[:2] in ("N5", "N4") for i in seen)
+
+
+def test_post_texts():
+    w = next(w for w in vocab.WORDS if w["id"] == "N5-0041")
+    text = cp.word_post(w)
+    assert "二【に】" in text and "2 (two)" in text and "دو" in text and "#N5 #Time" in text
+    q = cp.quiz_post(w)
+    assert len(q["options"]) == 4 and all(len(o) <= 100 for o in q["options"])
+    assert q["options"][q["correct"]].startswith("2 (two)") and "دو" in q["options"][q["correct"]]
+
+
+class FakeBot:
+    username = "nihongo_test_bot"
+
+    def __init__(self, fail=False):
+        self.sent, self.fail = [], fail
+
+    async def send_message(self, chat, text, **kw):
+        if self.fail:
+            raise RuntimeError("not enough rights")
+        self.sent.append(("message", chat, text, kw))
+
+    async def send_poll(self, chat, q, opts, **kw):
+        if self.fail:
+            raise RuntimeError("not enough rights")
+        self.sent.append(("poll", chat, q, kw))
+
+
+def test_one_post_per_slot(client, monkeypatch):
+    monkeypatch.setenv("REQUIRED_CHANNEL", "@NihongoLandRN5")
+    bot = FakeBot()
+    r = asyncio.run(cp.run(bot, at(10, 5)))
+    assert r and r["slot"] == "2026-12-10@10" and len(bot.sent) == 1 and bot.sent[0][1] == "@NihongoLandRN5"
+    assert "start=channel" in str(bot.sent[0][3]["reply_markup"])
+    assert asyncio.run(cp.run(bot, at(10, 35))) is None and len(bot.sent) == 1     # same slot: nothing
+    asyncio.run(cp.run(bot, at(18, 5)))
+    assert len(bot.sent) == 2 and bot.sent[0][0] != bot.sent[1][0]                   # word, then quiz
+
+
+def test_a_failed_post_is_tried_again(client, monkeypatch):
+    monkeypatch.setenv("REQUIRED_CHANNEL", "@NihongoLandRN5")
+    with pytest.raises(RuntimeError):
+        asyncio.run(cp.run(FakeBot(fail=True), at(2, 5, day=11)))
+    bot = FakeBot()
+    asyncio.run(cp.run(bot, at(2, 35, day=11)))
+    assert bot.sent
+
+
+def test_no_channel_no_posts(client, monkeypatch):
+    monkeypatch.setenv("REQUIRED_CHANNEL", "")
+    assert asyncio.run(cp.run(FakeBot(), at(10, 5, day=12))) is None
+
+
+def test_the_cron_endpoint_needs_the_key(client):
+    assert client.get("/channel-posts/run").status_code == 403

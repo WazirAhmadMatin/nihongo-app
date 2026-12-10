@@ -1,3 +1,20 @@
 {
-  "crons": [{ "path": "/cats/refresh", "schedule": "17 3 * * *" }]
+  "crons": [
+    {
+      "path": "/cats/refresh",
+      "schedule": "17 3 * * *"
+    },
+    {
+      "path": "/channel-posts/run",
+      "schedule": "5 2 * * *"
+    },
+    {
+      "path": "/channel-posts/run",
+      "schedule": "5 10 * * *"
+    },
+    {
+      "path": "/channel-posts/run",
+      "schedule": "5 18 * * *"
+    }
+  ]
 }
