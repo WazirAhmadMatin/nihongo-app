@@ -26,6 +26,7 @@ a.add_argument("--ids", default="")
 a.add_argument("--limit", type=int, default=0)
 a.add_argument("--out", default=os.path.join(HERE, "..", "backend", "data", "audio"))
 a.add_argument("--try-mains", default="", help="comma separated: record the words once per main voice, into out/<voice>")
+a.add_argument("--tune", default="calm", help="delivery preset; comma separated to try several (into out/<voice>-<preset>)")
 args = a.parse_args()
 
 import time
@@ -84,10 +85,25 @@ MODELS = {v: load(v) for v in set(MAINS) | {args.man, args.woman2}}
 SR = 44100
 
 
+# How the voices deliver the lines. "calm" and "calmer" take the tension out of the JVNV voices:
+# less of the recorded emotion, steadier rhythm, a little slower, a softer melody, and a hint
+# sentence that asks the language model for a relaxed, gentle reading.
+CALM_HINT = "落ち着いた、やさしい声で、ゆっくり丁寧に話します。"
+TUNES = {
+    "plain":  dict(style_weight=1.0, sdp_ratio=0.25, noise=0.6, noise_w=0.8, length=1.0, intonation_scale=1.0, hint=0),
+    "calm":   dict(style_weight=0.5, sdp_ratio=0.2, noise=0.5, noise_w=0.7, length=1.05, intonation_scale=0.9, hint=0.5),
+    "calmer": dict(style_weight=0.3, sdp_ratio=0.1, noise=0.4, noise_w=0.6, length=1.08, intonation_scale=0.85, hint=0.7),
+}
+TUNE = TUNES["calm"]
+
+
 def say(text, role, speed=1.0):
-    m = MODELS[ROLES[role]]
-    sr, audio = m.infer(text=text, language=Languages.JP, length=1 / speed, sdp_ratio=0.25, noise=0.6, noise_w=0.8,
-                        style="Neutral", style_weight=1.0, line_split=False)
+    m, t = MODELS[ROLES[role]], TUNE
+    sr, audio = m.infer(text=text, language=Languages.JP, length=t["length"] / speed, sdp_ratio=t["sdp_ratio"],
+                        noise=t["noise"], noise_w=t["noise_w"], style="Neutral", style_weight=t["style_weight"],
+                        intonation_scale=t["intonation_scale"], line_split=False,
+                        use_assist_text=t["hint"] > 0, assist_text=CALM_HINT if t["hint"] > 0 else None,
+                        assist_text_weight=t["hint"] or 0.5)
     audio = audio.astype(np.float32)
     if sr != SR:
         audio = np.interp(np.linspace(0, len(audio), int(len(audio) * SR / sr), endpoint=False),
@@ -120,9 +136,11 @@ if args.ids:
     words = sorted((w for w in words if w["id"] in keep), key=lambda w: keep.index(w["id"]))
 if args.limit:
     words = words[:args.limit]
-for main in MAINS:
-    ROLES["main"] = main
-    OUT = os.path.join(args.out, main) if args.try_mains else args.out
+TUNE_NAMES = [x for x in args.tune.split(",") if x]
+for main, tune in [(m, t) for m in MAINS for t in TUNE_NAMES]:
+    ROLES["main"], TUNE = main, TUNES[tune]
+    trying = args.try_mains or len(TUNE_NAMES) > 1
+    OUT = os.path.join(args.out, f"{main}-{tune}" if len(TUNE_NAMES) > 1 else main) if trying else args.out
     os.makedirs(OUT, exist_ok=True)
     path = os.path.join(OUT, "voices.json")
     used = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}

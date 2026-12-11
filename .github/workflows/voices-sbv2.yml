@@ -12,6 +12,7 @@ on:
       limit:   { description: "Only the first N words (0 = all)", default: "0" }
       out:     { description: "Folder for the clips", default: "backend/data/audio" }
       try:     { description: "Try several main voices side by side (comma separated), into out/<voice>", default: "" }
+      tune:    { description: "Delivery: plain, calm, calmer (comma separated to try)", default: "calm" }
       branch:  { description: "Branch to push the clips to", default: "voices-natural" }
 permissions:
   contents: write
@@ -30,7 +31,7 @@ jobs:
           pip install -q "numpy<2"     # the Open JTalk wheel is built for numpy 1
           python -c "import pyopenjtalk, numpy; print('numpy', numpy.__version__)"
       - name: Speak
-        run: python tools/build_voices_sbv2.py --main "${{ inputs.main }}" --man "${{ inputs.man }}" --woman2 "${{ inputs.woman2 }}" --levels "${{ inputs.levels }}" --ids "${{ inputs.ids }}" --limit "${{ inputs.limit }}" --out "${{ inputs.out }}" --try-mains "${{ inputs.try }}"
+        run: python tools/build_voices_sbv2.py --main "${{ inputs.main }}" --man "${{ inputs.man }}" --woman2 "${{ inputs.woman2 }}" --levels "${{ inputs.levels }}" --ids "${{ inputs.ids }}" --limit "${{ inputs.limit }}" --out "${{ inputs.out }}" --try-mains "${{ inputs.try }}" --tune "${{ inputs.tune }}"
       - name: Push the clips
         run: |
           git config user.name "voices-bot"
