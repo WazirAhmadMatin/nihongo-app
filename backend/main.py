@@ -265,6 +265,7 @@ def get_me(uid: int = Depends(me)):
         "streak": userdb.streak(uid, user),
         "rewards": {k: r.get(k) for k in ("paw", "naps", "rescue", "nap_used", "rank")},
         "new_badges": r["new_badges"],
+        "features": {"it": it_japanese.allowed(uid)},
     }
 
 
@@ -328,13 +329,19 @@ def review_add(req: WordIdRequest, uid: int = Depends(me)):
     return {"added": userdb.add_card(uid, req.word_id)}
 
 # ── IT Japanese (the job-to-demo course) ──────────────────────────────────────
+def it_user(uid: int = Depends(me)) -> int:
+    if not it_japanese.allowed(uid):
+        raise HTTPException(404, "Not found.")
+    return uid
+
+
 @app.get("/it")
-def it_overview(uid: int = Depends(me)):
+def it_overview(uid: int = Depends(it_user)):
     return it_japanese.overview(uid)
 
 
 @app.get("/it/units/{unit_id}")
-def it_unit(unit_id: str, uid: int = Depends(me)):
+def it_unit(unit_id: str, uid: int = Depends(it_user)):
     u = it_japanese.unit(uid, unit_id)
     if not u:
         raise HTTPException(404, "Unit not found.")
@@ -342,7 +349,7 @@ def it_unit(unit_id: str, uid: int = Depends(me)):
 
 
 @app.post("/it/finish/{task_id}")
-def it_finish(task_id: str, req: ITFinishRequest, uid: int = Depends(me)):
+def it_finish(task_id: str, req: ITFinishRequest, uid: int = Depends(it_user)):
     try:
         return it_japanese.finish(uid, task_id, req.answers[:20])
     except KeyError:
@@ -350,7 +357,7 @@ def it_finish(task_id: str, req: ITFinishRequest, uid: int = Depends(me)):
 
 
 @app.post("/it/words")
-def it_add_word(req: ITWordRequest, uid: int = Depends(me)):
+def it_add_word(req: ITWordRequest, uid: int = Depends(it_user)):
     try:
         return it_japanese.add_word(uid, req.id)
     except KeyError:
