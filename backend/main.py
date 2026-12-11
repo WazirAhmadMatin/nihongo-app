@@ -16,7 +16,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-import alerts, gifs, rewards, romaji, userdb, vocab
+import alerts, gifs, it_japanese, rewards, romaji, userdb, vocab
 import logging
 log = logging.getLogger("api")
 from auth import current_user, DEV_MODE
@@ -122,6 +122,12 @@ class GradeRequest(BaseModel):
 
 class WordIdRequest(BaseModel):
     word_id: str
+
+class ITFinishRequest(BaseModel):
+    answers: list[int]
+
+class ITWordRequest(BaseModel):
+    id: str
 
 class MyWordRequest(BaseModel):
     word: str
@@ -320,6 +326,35 @@ def review_add(req: WordIdRequest, uid: int = Depends(me)):
         raise HTTPException(404, "Word not found.")
     check_level(uid, w.get("level"))          # no words from a locked level
     return {"added": userdb.add_card(uid, req.word_id)}
+
+# ── IT Japanese (the job-to-demo course) ──────────────────────────────────────
+@app.get("/it")
+def it_overview(uid: int = Depends(me)):
+    return it_japanese.overview(uid)
+
+
+@app.get("/it/units/{unit_id}")
+def it_unit(unit_id: str, uid: int = Depends(me)):
+    u = it_japanese.unit(uid, unit_id)
+    if not u:
+        raise HTTPException(404, "Unit not found.")
+    return u
+
+
+@app.post("/it/finish/{task_id}")
+def it_finish(task_id: str, req: ITFinishRequest, uid: int = Depends(me)):
+    try:
+        return it_japanese.finish(uid, task_id, req.answers[:20])
+    except KeyError:
+        raise HTTPException(404, "Not found.")
+
+
+@app.post("/it/words")
+def it_add_word(req: ITWordRequest, uid: int = Depends(me)):
+    try:
+        return it_japanese.add_word(uid, req.id)
+    except KeyError:
+        raise HTTPException(404, "Word not found.")
 
 # ── Personal words ─────────────────────────────────────────────────────────────
 @app.get("/mywords")

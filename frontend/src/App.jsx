@@ -33,8 +33,9 @@ const QuizTab     = page(() => import('./tabs/QuizTab'))
 const ReviewTab   = page(() => import('./tabs/ReviewTab'))
 const StatsTab    = page(() => import('./tabs/StatsTab'))
 const SettingsTab = page(() => import('./tabs/SettingsTab'))
+const ITTab       = page(() => import('./tabs/ITTab'))
 
-const PATHS = ['review', 'quiz', 'stats', 'settings']
+const PATHS = ['review', 'quiz', 'stats', 'settings', 'it']
 // Bottom tab bar (settings opens from the gear on Home)
 const TABS = [[null, 'home'], ['review', 'cards'], ['quiz', 'quiz'], ['stats', 'chart']]
 const TAB_LABELS = {
@@ -42,8 +43,8 @@ const TAB_LABELS = {
   fa: { home: 'خانه', review: 'مرور', quiz: 'آزمونک', words: 'واژه‌ها', stats: 'پیشرفت' },
 }
 const TITLES = {
-  en: { review: 'Review', quiz: 'Quiz', words: 'Word list', stats: 'Progress', settings: 'Settings' },
-  fa: { review: 'مرور', quiz: 'آزمونک', words: 'فهرست واژه‌ها', stats: 'پیشرفت', settings: 'تنظیمات' },
+  en: { review: 'Review', quiz: 'Quiz', words: 'Word list', stats: 'Progress', settings: 'Settings', it: 'IT Japanese' },
+  fa: { review: 'مرور', quiz: 'آزمونک', words: 'فهرست واژه‌ها', stats: 'پیشرفت', settings: 'تنظیمات', it: 'ژاپنی IT' },
 }
 
 // Language before the server answers: last choice on this device, else Telegram's language
@@ -175,6 +176,7 @@ export default function App() {
         {path === 'stats'    && <StatsTab onQuizMissed={() => open('quiz', { ...MISSED_QUIZ, n: Date.now() })}
                                   onStartQuiz={p => open('quiz', { ...p, n: Date.now() })} />}
         {path === 'settings' && <SettingsTab onSaved={loadMe} />}
+        {path === 'it'       && <ITTab />}
         </Suspense>
       </main>
 

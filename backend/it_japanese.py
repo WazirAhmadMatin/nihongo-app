@@ -1,0 +1,105 @@
+"""IT Japanese: the job-to-demo course (words, expressions, missions, emails, spec drills).
+
+The content is ours, in data/it_japanese.json. Progress lives in counters:
+  itdone:{IT-M-xx | IT-D-xx}  best score in %   ·   itword:{IT-V-xxxx}  the my-word id it became
+"""
+import json
+import os
+
+import rewards
+import userdb
+from userdb import conn
+
+DATA = json.load(open(os.path.join(os.path.dirname(__file__), "data", "it_japanese.json"), encoding="utf-8"))
+UNITS = {u["id"]: u for u in DATA["units"]}
+VOCAB = {v["id"]: v for v in DATA["vocab"]}
+PASS = 67                      # % to count a mission or drill as done
+PAW = 12                       # paw points, once, for each mission or drill passed
+
+
+def _by_unit(kind):
+    out = {}
+    for x in DATA[kind]:
+        out.setdefault(x["unit"], []).append(x)
+    return out
+
+
+BY_UNIT = {k: _by_unit(k) for k in ("vocab", "expressions", "missions", "templates", "drills")}
+TASKS = {x["id"]: x for x in DATA["missions"] + DATA["drills"]}
+
+
+def _progress(uid) -> dict:
+    with conn() as c:
+        rows = c.execute("SELECT key, value FROM counters WHERE user_id=? AND (key LIKE ? OR key LIKE ?)",
+                         (uid, "itdone:%", "itword:%")).fetchall()
+    done = {r["key"][7:]: r["value"] for r in rows if r["key"].startswith("itdone:")}
+    words = {r["key"][7:] for r in rows if r["key"].startswith("itword:")}
+    return {"done": done, "words": words}
+
+
+def overview(uid: int) -> dict:
+    p = _progress(uid)
+    units = []
+    for u in DATA["units"]:
+        tasks = [x["id"] for x in BY_UNIT["missions"].get(u["id"], []) + BY_UNIT["drills"].get(u["id"], [])]
+        units.append({**u, "words": len(BY_UNIT["vocab"].get(u["id"], [])),
+                      "expressions": len(BY_UNIT["expressions"].get(u["id"], [])),
+                      "templates": len(BY_UNIT["templates"].get(u["id"], [])),
+                      "tasks": len(tasks), "passed": sum(1 for t in tasks if p["done"].get(t, 0) >= PASS)})
+    return {"units": units, "counts": {k: len(DATA[k]) for k in ("vocab", "expressions", "missions", "templates", "drills")},
+            "missions_done": sum(1 for m in DATA["missions"] if p["done"].get(m["id"], 0) >= PASS),
+            "words_added": len(p["words"])}
+
+
+def unit(uid: int, unit_id: str) -> dict | None:
+    if unit_id not in UNITS:
+        return None
+    p = _progress(uid)
+    def hide(qs):                          # answers come back only after the user finishes (see finish)
+        return [{k: v for k, v in q.items() if k not in ("answer", "why")} for q in qs]
+    mark = lambda xs: [{**x, "best": p["done"].get(x["id"]),
+                        **({"quiz": hide(x["quiz"])} if "quiz" in x else {"questions": hide(x["questions"])})} for x in xs]
+    return {"unit": UNITS[unit_id],
+            "vocab": [{**v, "added": v["id"] in p["words"]} for v in BY_UNIT["vocab"].get(unit_id, [])],
+            "expressions": BY_UNIT["expressions"].get(unit_id, []),
+            "missions": mark(BY_UNIT["missions"].get(unit_id, [])),
+            "templates": BY_UNIT["templates"].get(unit_id, []),
+            "drills": mark(BY_UNIT["drills"].get(unit_id, []))}
+
+
+def finish(uid: int, task_id: str, answers: list[int]) -> dict:
+    """Score a mission quiz or spec drill on the server; the first pass earns paw points."""
+    t = TASKS.get(task_id)
+    if not t:
+        raise KeyError(task_id)
+    qs = t.get("quiz") or t.get("questions")
+    right = [q["answer"] for q in qs]
+    correct = sum(1 for a, r in zip(answers, right) if a == r)
+    pct = round(100 * correct / len(right))
+    paw = 0
+    with conn() as c:
+        best = "GREATEST" if userdb.IS_PG else "MAX"
+        c.execute(f"""INSERT INTO counters(user_id, key, value) VALUES (?,?,?)
+                      ON CONFLICT(user_id, key) DO UPDATE SET value={best}(counters.value, excluded.value)""",
+                  (uid, f"itdone:{task_id}", pct))
+        if pct >= PASS and rewards._paw(c, uid, f"it:{task_id}", PAW):
+            paw = PAW
+        balance = rewards.paw_balance(c, uid)
+    return {"correct": correct, "total": len(right), "pct": pct, "passed": pct >= PASS,
+            "answers": right, "why": [q["why"] for q in qs], "paw_earned": paw, "paw": balance}
+
+
+def add_word(uid: int, vocab_id: str) -> dict:
+    """Put an IT word into the user's reviews (as one of their own words), once."""
+    v = VOCAB.get(vocab_id)
+    if not v:
+        raise KeyError(vocab_id)
+    key = f"itword:{vocab_id}"
+    with conn() as c:
+        if c.execute("SELECT 1 FROM counters WHERE user_id=? AND key=?", (uid, key)).fetchone():
+            return {"added": False, "already": True}
+    w = userdb.add_my_word(uid, v["term"], v["reading"], v["meaning"])
+    with conn() as c:
+        c.execute("INSERT INTO counters(user_id, key, value) VALUES (?,?,?) ON CONFLICT(user_id, key) DO NOTHING",
+                  (uid, key, int(w["id"][1:])))
+    return {"added": True, "word_id": w["id"]}
