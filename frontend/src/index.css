@@ -1589,3 +1589,4 @@ main > .screen, main > .empty { animation: screen-in .22s ease-out both; }
 .it-gist { margin: 12px 0 4px; font-size: 14px; }
 .it-tips { margin: 0; padding-inline-start: 20px; color: var(--hint); font-size: 13.5px; display: grid; gap: 3px; }
 .it-spec .it-check { border-top: 2px dashed var(--line); padding-top: 4px; }
+.hearts-extra { align-self: center; margin-inline-start: 4px; font: 700 14px var(--display); color: var(--danger); }

@@ -109,3 +109,17 @@ def test_old_paw_balances_go_x4_once(client, user):
     userdb.init()
     userdb.init()                                            # a second cold start changes nothing
     assert rewards.paw_of(uid) == 100
+
+
+def test_gifted_hearts_go_above_the_max_and_stay(client, user):
+    uid, h = user
+    assert userdb.gift_hearts(uid, 100)["hearts"] == 110
+    assert userdb.change_hearts(uid, -1)["hearts"] == 109          # a wrong answer still costs one
+    assert userdb.change_hearts(uid, +1)["hearts"] == 109          # earned hearts don't add above the max
+    with userdb.conn() as c:                                       # a new day keeps the extras
+        c.execute("UPDATE users SET hearts_day='2000-01-01' WHERE user_id=?", (uid,))
+    assert client.get("/me", headers=h).json()["hearts"]["hearts"] == 109
+    with pytest.raises(KeyError):
+        userdb.gift_hearts(123, 5)
+    with pytest.raises(ValueError):
+        userdb.gift_hearts(uid, 0)

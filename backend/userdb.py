@@ -856,8 +856,8 @@ def hearts(user_id: int, user: Optional[dict] = None, now: float | None = None) 
     day = today(user).isoformat()
     h, at = user.get("hearts"), user.get("hearts_at") or now
     h = HEARTS_MAX if h is None else int(h)
-    if user.get("hearts_day") != day:            # a new day: all hearts back
-        h, at = HEARTS_MAX, now
+    if user.get("hearts_day") != day:            # a new day: all hearts back (gifted extras stay)
+        h, at = max(HEARTS_MAX, h), now
     elif h < HEARTS_MAX:
         gained = int((now - at) // HEART_EVERY)
         if gained:
@@ -885,16 +885,26 @@ def review_heart(user_id: int) -> bool:
     return True
 
 
-def change_hearts(user_id: int, delta: int) -> dict:
-    """Lose (negative) or earn hearts; never below 0 or above the maximum."""
+def change_hearts(user_id: int, delta: int, gift: bool = False) -> dict:
+    """Lose (negative) or earn hearts; never below 0. Earned hearts stop at the maximum, but a
+    gift from the owner goes above it, and hearts above the maximum are kept until used."""
     cur = hearts(user_id)
-    h = max(0, min(HEARTS_MAX, cur["hearts"] + delta))
+    h = cur["hearts"] + delta if gift else max(0, min(max(HEARTS_MAX, cur["hearts"]), cur["hearts"] + delta))
     with _lock, conn() as c:
         if cur["hearts"] >= HEARTS_MAX and h < HEARTS_MAX:      # the refill clock starts now
             c.execute("UPDATE users SET hearts=?, hearts_at=? WHERE user_id=?", (h, time.time(), user_id))
         else:
             c.execute("UPDATE users SET hearts=? WHERE user_id=?", (h, user_id))
     return hearts(user_id)
+
+
+def gift_hearts(user_id: int, n: int) -> dict:
+    """The owner gives a user n extra hearts (they can go above the daily maximum)."""
+    if not get_user(user_id):
+        raise KeyError(user_id)
+    if not 1 <= n <= 10_000:
+        raise ValueError("between 1 and 10000")
+    return change_hearts(user_id, n, gift=True)
 
 
 def quiz_history(user_id: int) -> dict:
