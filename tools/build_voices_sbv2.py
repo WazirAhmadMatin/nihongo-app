@@ -153,8 +153,45 @@ def build(w):
     return sorted({CREDIT[ROLES[r]] for _, r in pieces} | {CREDIT[ROLES["main"]]})
 
 
+def it_clips():
+    """--levels it: one short clip per line of the IT course, for the app (AAC .m4a plays everywhere)."""
+    d = json.load(open(os.path.join(HERE, "..", "backend", "data", "it_japanese.json"), encoding="utf-8"))
+    out = []
+    speak = lambda t: re.sub(r"[〇○]+", "なになに", t)
+    for v in d["vocab"]:
+        out.append((v["id"], [(clean(v["reading"]) + "。", "main", 0.92)]))
+        out.append((v["id"] + "-x", [(v["example"], "main", 1.0)]))
+    for e in d["expressions"]:
+        if "〜" not in e["phrase"].strip("〜"):
+            out.append((e["id"], [(e["phrase"].strip("〜") + "。", "main", 0.9)]))
+        for i, ln in enumerate(e["dialogue"]):
+            out.append((f"{e['id']}-{i}", [(speak(ln["jp"]), ln["who"], 1.0)]))
+    for m in d["missions"]:
+        for i, ln in enumerate(m["dialogue"]):
+            out.append((f"{m['id']}-{i}", [(speak(ln["jp"]), ln["who"], 1.0)]))
+    return out
+
+
+def build_it(clip_id, lines):
+    x = []
+    for i, (text, role, speed) in enumerate(lines):
+        if i:
+            x.append(silence(0.35))
+        x.append(say(text, role, speed))
+    pcm = np.concatenate(x).clip(-32767, 32767).astype(np.int16)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-",
+                    "-af", "afade=t=in:d=0.02,loudnorm=I=-18:TP=-1.5", "-ar", "44100", "-c:a", "aac", "-b:a", "40k",
+                    "-movflags", "+faststart", os.path.join(OUT, f"{clip_id}.m4a")], input=pcm.tobytes(), check=True)
+    return sorted({CREDIT[ROLES[r]] for _, r, _ in lines})
+
+
+IT = args.levels == "it"                            # --levels it: the IT course clips (data/it_japanese.json)
 PHRASES = args.levels == "phrases"                  # --levels phrases: the phrase clips (data/phrases.json)
-if PHRASES:
+if IT:
+    words = [{"id": cid, "lines": lines} for cid, lines in it_clips()]
+    if args.out.endswith(os.path.join("data", "audio")):
+        args.out = os.path.join(HERE, "..", "frontend", "public", "it_audio")
+elif PHRASES:
     words = [p for p in json.load(open(os.path.join(HERE, "..", "backend", "data", "phrases.json"), encoding="utf-8"))
              if p.get("status") == "ok"]
     if args.out.endswith(os.path.join("data", "audio")):
@@ -182,9 +219,11 @@ for main, tune, STYLE in runs:
     path = os.path.join(OUT, "voices.json")
     used = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
     for n, w in enumerate(words, 1):
-        used[w["id"]] = build_phrase(w) if PHRASES else build(w)
+        used[w["id"]] = build_it(w["id"], w["lines"]) if IT else build_phrase(w) if PHRASES else build(w)
         if n % 100 == 0:
             print(main, n, "of", len(words), flush=True)
             json.dump(used, open(path, "w", encoding="utf-8"), ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     json.dump(used, open(path, "w", encoding="utf-8"), ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    if IT:                                          # the app reads this list to know which lines can play
+        json.dump(sorted(used), open(os.path.join(OUT, "clips.json"), "w", encoding="utf-8"), separators=(",", ":"))
     print("done", main, len(words), "clips", flush=True)
