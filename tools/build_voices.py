@@ -11,6 +11,8 @@ import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "backend"))
 import channel_posts as cp
+sys.path.insert(0, os.path.dirname(__file__))
+import voice_cast
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "backend", "data", "audio")
 SR = 48000
@@ -24,10 +26,6 @@ args = a.parse_args()
 # The cast: Himari reads everything; in a conversation the second speaker is Ryusei (a man) and a third
 # is No.7; quoted words said by a man or a woman go to Ryusei or No.7.
 CAST = {"himari": ("冥鳴ひまり", "ノーマル"), "ryusei": ("青山龍星", "ノーマル"), "no7": ("No.7", "ノーマル")}
-TALK = ("himari", "ryusei", "no7")
-MALE = re.compile(r"父|お父さん|兄|お兄さん|弟|祖父|おじいさん|おじさん|彼(?!女)|男の人|男性|息子|夫|主人|僕|ぼく|俺|おれ")
-FEMALE = re.compile(r"母|お母さん|ママ|姉|お姉さん|妹|祖母|おばあさん|おばさん|彼女|女の人|女性|娘|妻")
-DIALOGUE = re.compile(r"(?:「[^」]*」\s*){2,}")
 # Natural delivery: a little more melody than the default, the word slightly slower than the sentence
 STYLE = dict(intonationScale=1.15, pitchScale=0.0, volumeScale=1.0, prePhonemeLength=0.08, postPhonemeLength=0.12)
 
@@ -55,33 +53,15 @@ def say(text, voice, speed):
         return np.frombuffer(w.readframes(w.getnframes()), np.int16)
 
 
-def parts(sentence: str) -> tuple[list[tuple[str, str]], float]:
-    """[(text, voice)] and the pause between parts."""
-    s = sentence.strip()
-    if DIALOGUE.fullmatch(s):                            # 「…」「…」: people taking turns
-        lines = re.findall(r"「([^」]*)」", s)
-        return [(t, TALK[i % len(TALK)]) for i, t in enumerate(lines)], 0.35
-    if "「" in s:                                        # quoted words: who says them?
-        outside = re.sub(r"「[^」]*」", "", s)
-        who = "ryusei" if MALE.search(outside) else "no7" if FEMALE.search(outside) else "himari"
-        out = []
-        for chunk in re.split(r"(「[^」]*」)", s):
-            if not chunk.strip():
-                continue
-            voice = who if chunk.startswith("「") else "himari"
-            text = chunk[1:-1] if voice != "himari" else chunk
-            if out and out[-1][1] == voice:              # one voice: one breath, so the melody flows
-                out[-1] = (out[-1][0] + text, voice)
-            else:
-                out.append((text, voice))
-        return out, 0.12
-    if re.search(r"僕|ぼく|俺|おれ", s):                    # a man talking about himself
-        return [(s, "ryusei")], 0
-    return [(s, "himari")], 0
+ROLE_VOICE = {"main": "himari", "man": "ryusei", "woman2": "no7"}
 
 
-def clean(s):
-    return re.sub(r"[()（）〜~…]", "", (s or "").split("／")[0]).strip()
+def parts(sentence):
+    pieces, gap = voice_cast.parts(sentence)
+    return [(t, ROLE_VOICE[r]) for t, r in pieces], gap
+
+
+clean = voice_cast.clean
 
 
 USED = {}
