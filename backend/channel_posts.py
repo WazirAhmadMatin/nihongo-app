@@ -251,7 +251,7 @@ async def post(bot, kind: str = "word", look: str = "day") -> str:
         sound = clip_bytes(speak["id"]) if speak else None
         if sound:                                    # listen: the word, then the example
             try:
-                credit = " / ".join(f"VOICEVOX:{v}" for v in voices_of(speak["id"]))
+                credit = " / ".join(v if ":" in v else f"VOICEVOX:{v}" for v in voices_of(speak["id"]))
                 cap = f"🔊 {html.escape(_head(speak))}" + (f"\n<i>{html.escape(credit)}</i>" if credit else "")
                 await bot.send_voice(target(), sound, caption=cap, parse_mode=ParseMode.HTML,
                                      reply_to_message_id=getattr(msg, "message_id", None), disable_notification=True)
