@@ -45,7 +45,8 @@ for b in args.book:
     books.append(re.sub(r"\s+", "", open(b, encoding="utf-8", errors="ignore").read()))
 RUN = 12
 # Set phrases belong to nobody: the entry's own phrase, its forms and everyday formulas are left out
-COMMON = ["ありがとうございます", "ありがとうございました", "すみません", "いえいえ", "お願いします", "失礼します"]
+COMMON = ["ありがとうございます", "ありがとうございました", "すみません", "いえいえ", "お願いします", "失礼します",
+          "お世話になっております", "お世話になります", "よろしくお願いします", "少々お待ちください"]
 for p in P:
     own = [p["phrase"].strip("〜")] + [v.strip("〜") for v in p["register"].values() if v] + COMMON
     for line in p["dialogue"]:
