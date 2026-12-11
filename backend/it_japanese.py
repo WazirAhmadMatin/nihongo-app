@@ -13,6 +13,12 @@ from userdb import conn
 DATA = json.load(open(os.path.join(os.path.dirname(__file__), "data", "it_japanese.json"), encoding="utf-8"))
 UNITS = {u["id"]: u for u in DATA["units"]}
 VOCAB = {v["id"]: v for v in DATA["vocab"]}
+def allowed(uid: int) -> bool:
+    """For now the course is only for the owner (ADMIN_CHAT_ID), plus anyone listed in IT_USERS."""
+    ids = {os.getenv("ADMIN_CHAT_ID", "").strip()} | {x.strip() for x in os.getenv("IT_USERS", "").split(",")}
+    return str(uid) in ids - {""}
+
+
 PASS = 67                      # % to count a mission or drill as done
 PAW = 12                       # paw points, once, for each mission or drill passed
 

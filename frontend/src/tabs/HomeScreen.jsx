@@ -157,12 +157,14 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
       <h2 className="group-title">{t('todayTitle')}</h2>
       <TodaySteps me={me} todo={todo} onOpen={onOpen} />
 
-      <h2 className="group-title">{t('moreTitle')}</h2>
-      <button className="step it-entry" onClick={() => onOpen('it')}>
-        <span className="step-dot it-entry-dot" aria-hidden="true">IT</span>
-        <span className="step-text"><b className="jp" lang="ja">しごとの日本語</b><span>{t('itSub')}</span></span>
-        <Icon name="chev" size={18} className="step-chev" />
-      </button>
+      {me?.features?.it && <>
+        <h2 className="group-title">{t('moreTitle')}</h2>
+        <button className="step it-entry" onClick={() => onOpen('it')}>
+          <span className="step-dot it-entry-dot" aria-hidden="true">IT</span>
+          <span className="step-text"><b className="jp" lang="ja">しごとの日本語</b><span>{t('itSub')}</span></span>
+          <Icon name="chev" size={18} className="step-chev" />
+        </button>
+      </>}
     </div>
   )
 }

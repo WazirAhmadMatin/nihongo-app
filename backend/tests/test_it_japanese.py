@@ -2,6 +2,12 @@
 import os, subprocess, sys
 
 import it_japanese
+import pytest
+
+
+@pytest.fixture(autouse=True)
+def owner(monkeypatch, user):
+    monkeypatch.setenv("ADMIN_CHAT_ID", str(user[0]))
 
 
 def test_it_data_is_clean():
@@ -57,3 +63,15 @@ def test_add_word_to_reviews_once(client, user):
     u = client.get("/it/units/u12", headers=h).json()
     assert u["vocab"][0]["added"]
     assert client.post("/it/words", json={"id": "IT-V-9999"}, headers=h).status_code == 404
+
+
+def test_only_the_owner_sees_it(client, user, monkeypatch):
+    uid, h = user
+    assert client.get("/me", headers=h).json()["features"]["it"] is True
+    monkeypatch.setenv("ADMIN_CHAT_ID", "1")
+    assert client.get("/me", headers=h).json()["features"]["it"] is False
+    assert client.get("/it", headers=h).status_code == 404
+    assert client.get("/it/units/u01", headers=h).status_code == 404
+    assert client.post("/it/finish/IT-M-01", json={"answers": [0]}, headers=h).status_code == 404
+    monkeypatch.setenv("IT_USERS", f"5, {uid}")
+    assert client.get("/it", headers=h).status_code == 200
