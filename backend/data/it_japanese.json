@@ -285,7 +285,7 @@
    "term": "応募資格",
    "reading": "おうぼしかく",
    "meaning": "Requirements to apply",
-   "example": "応募資格は日本語N2以上です。",
+   "example": "応募資格は日本語エヌツー以上です。",
    "example_en": "You need JLPT N2 or above to apply.",
    "level": "N2",
    "example_r": [
@@ -315,7 +315,7 @@
      ""
     ],
     [
-     "N2",
+     "エヌツー",
      "",
      ""
     ],
@@ -337,12 +337,12 @@
    "term": "必須",
    "reading": "ひっす",
    "meaning": "Required / must-have",
-   "example": "Pythonの経験は必須です。",
+   "example": "パイソンの経験は必須です。",
    "example_en": "Python experience is required.",
    "level": "N2",
    "example_r": [
     [
-     "Pythonの",
+     "パイソンの",
      "",
      ""
     ],
@@ -374,12 +374,12 @@
    "term": "歓迎",
    "reading": "かんげい",
    "meaning": "Welcome / a plus (in job ads)",
-   "example": "AWSの経験があれば歓迎します。",
+   "example": "エーダブリューエスの経験があれば歓迎します。",
    "example_en": "AWS experience is a plus.",
    "level": "N3",
    "example_r": [
     [
-     "AWSの",
+     "エーダブリューエスの",
      "",
      ""
     ],
@@ -1241,15 +1241,15 @@
   {
    "id": "IT-V-0026",
    "unit": "u01",
-   "term": "SE（システムエンジニア）",
+   "term": "エスイー（システムエンジニア）",
    "reading": "えすいー",
    "meaning": "Systems engineer",
-   "example": "SEとして設計を担当します。",
+   "example": "エスイーとして設計を担当します。",
    "example_en": "As an SE, I handle design.",
    "level": "IT",
    "example_r": [
     [
-     "SE",
+     "エスイー",
      "",
      "IT-V-0026"
     ],
@@ -1924,7 +1924,7 @@
    "term": "日本語能力試験",
    "reading": "にほんごのうりょくしけん",
    "meaning": "JLPT",
-   "example": "日本語能力試験のN2を持っています。",
+   "example": "日本語能力試験のエヌツーを持っています。",
    "example_en": "I have JLPT N2.",
    "level": "N3",
    "example_r": [
@@ -1949,7 +1949,7 @@
      "IT-V-0041"
     ],
     [
-     "のN2を",
+     "のエヌツーを",
      "",
      ""
     ],
@@ -2952,7 +2952,7 @@
    "term": "開発環境",
    "reading": "かいはつかんきょう",
    "meaning": "Development environment",
-   "example": "開発環境はLinuxとDockerです。",
+   "example": "開発環境はリナックスとドッカーです。",
    "example_en": "The dev environment is Linux and Docker.",
    "level": "IT",
    "example_r": [
@@ -2967,7 +2967,7 @@
      "IT-V-0065"
     ],
     [
-     "はLinuxとDockerです。",
+     "はリナックスとドッカーです。",
      "",
      ""
     ]
@@ -2979,7 +2979,7 @@
    "term": "言語",
    "reading": "げんご",
    "meaning": "(Programming) language",
-   "example": "使用言語はJavaとSQLです。",
+   "example": "使用言語はジャバとエスキューエルです。",
    "example_en": "The languages used are Java and SQL.",
    "level": "N3",
    "example_r": [
@@ -2994,7 +2994,7 @@
      "IT-V-0066"
     ],
     [
-     "はJavaとSQLです。",
+     "はジャバとエスキューエルです。",
      "",
      ""
     ]
@@ -3006,7 +3006,7 @@
    "term": "フレームワーク",
    "reading": "ふれーむわーく",
    "meaning": "Framework",
-   "example": "フレームワークはDjangoを使いました。",
+   "example": "フレームワークはジャンゴを使いました。",
    "example_en": "I used Django as the framework.",
    "level": "IT",
    "example_r": [
@@ -3016,7 +3016,7 @@
      "IT-V-0067"
     ],
     [
-     "はDjangoを",
+     "はジャンゴを",
      "",
      ""
     ],
@@ -3302,10 +3302,10 @@
   {
    "id": "IT-V-0074",
    "unit": "u03",
-   "term": "自己PR",
+   "term": "自己ピーアール",
    "reading": "じこぴーあーる",
    "meaning": "Self-promotion section",
-   "example": "自己PRには強みを書きます。",
+   "example": "自己ピーアールには強みを書きます。",
    "example_en": "In the self-PR you write your strengths.",
    "level": "N2",
    "example_r": [
@@ -3315,7 +3315,7 @@
      "IT-V-0074"
     ],
     [
-     "PR",
+     "ピーアール",
      "",
      "IT-V-0074"
     ],
@@ -3498,12 +3498,12 @@
    "term": "携わる",
    "reading": "たずさわる",
    "meaning": "To be involved in",
-   "example": "ECサイトの開発に携わりました。",
+   "example": "イーシーサイトの開発に携わりました。",
    "example_en": "I was involved in building an e-commerce site.",
    "level": "N1",
    "example_r": [
     [
-     "ECサイトの",
+     "イーシーサイトの",
      "",
      ""
     ],
@@ -3540,7 +3540,7 @@
    "term": "習得する",
    "reading": "しゅうとくする",
    "meaning": "To acquire (a skill)",
-   "example": "独学でReactを習得しました。",
+   "example": "独学でリアクトを習得しました。",
    "example_en": "I learned React on my own.",
    "level": "N1",
    "example_r": [
@@ -3550,7 +3550,7 @@
      ""
     ],
     [
-     "でReactを",
+     "でリアクトを",
      "",
      ""
     ],
@@ -4029,7 +4029,7 @@
    "term": "将来",
    "reading": "しょうらい",
    "meaning": "Future",
-   "example": "将来はAIの分野で活躍したいです。",
+   "example": "将来はエーアイの分野で活躍したいです。",
    "example_en": "In the future I want to work in AI.",
    "level": "N3",
    "example_r": [
@@ -4039,7 +4039,7 @@
      "IT-V-0091"
     ],
     [
-     "はAIの",
+     "はエーアイの",
      "",
      ""
     ],
@@ -6012,15 +6012,15 @@
   {
    "id": "IT-V-0139",
    "unit": "u06",
-   "term": "プロジェクトマネージャー（PM）",
+   "term": "プロジェクトマネージャー（ピーエム）",
    "reading": "ぷろじぇくとまねーじゃー",
    "meaning": "Project manager",
-   "example": "PMにスケジュールを確認します。",
+   "example": "ピーエムにスケジュールを確認します。",
    "example_en": "I'll check the schedule with the PM.",
    "level": "IT",
    "example_r": [
     [
-     "PMにスケジュールを",
+     "ピーエムにスケジュールを",
      "",
      ""
     ],
@@ -6039,15 +6039,15 @@
   {
    "id": "IT-V-0140",
    "unit": "u06",
-   "term": "プロジェクトリーダー（PL）",
+   "term": "プロジェクトリーダー（ピーエル）",
    "reading": "ぷろじぇくとりーだー",
    "meaning": "Project leader",
-   "example": "PLが作業を割り振ります。",
+   "example": "ピーエルが作業を割り振ります。",
    "example_en": "The PL hands out the tasks.",
    "level": "IT",
    "example_r": [
     [
-     "PLが",
+     "ピーエルが",
      "",
      ""
     ],
@@ -6252,7 +6252,7 @@
    "term": "得意",
    "reading": "とくい",
    "meaning": "Good at",
-   "example": "得意な言語はPythonです。",
+   "example": "得意な言語はパイソンです。",
    "example_en": "The language I'm best at is Python.",
    "level": "N3",
    "example_r": [
@@ -6272,7 +6272,7 @@
      ""
     ],
     [
-     "はPythonです。",
+     "はパイソンです。",
      "",
      ""
     ]
@@ -7799,7 +7799,7 @@
    "term": "出力",
    "reading": "しゅつりょく",
    "meaning": "Output",
-   "example": "結果をCSVで出力します。",
+   "example": "結果をシーエスブイで出力します。",
    "example_en": "The results are output as CSV.",
    "level": "IT",
    "example_r": [
@@ -7809,7 +7809,7 @@
      ""
     ],
     [
-     "をCSVで",
+     "をシーエスブイで",
      "",
      ""
     ],
@@ -8480,10 +8480,10 @@
   {
    "id": "IT-V-0198",
    "unit": "u08",
-   "term": "Q&A表",
+   "term": "キューアンドエー表",
    "reading": "きゅーあんどえーひょう",
    "meaning": "Q&A sheet",
-   "example": "質問はQ&A表に書いてください。",
+   "example": "質問はキューアンドエー表に書いてください。",
    "example_en": "Please write questions in the Q&A sheet.",
    "level": "IT",
    "example_r": [
@@ -8498,7 +8498,7 @@
      ""
     ],
     [
-     "Q&A",
+     "キューアンドエー",
      "",
      "IT-V-0198"
     ],
@@ -9934,12 +9934,12 @@
    "term": "依頼",
    "reading": "いらい",
    "meaning": "Request",
-   "example": "PMから修正の依頼がありました。",
+   "example": "ピーエムから修正の依頼がありました。",
    "example_en": "The PM asked for a fix.",
    "level": "N1",
    "example_r": [
     [
-     "PMから",
+     "ピーエムから",
      "",
      ""
     ],
@@ -10524,10 +10524,10 @@
   {
    "id": "IT-V-0245",
    "unit": "u10",
-   "term": "API",
+   "term": "エーピーアイ",
    "reading": "えーぴーあい",
    "meaning": "API",
-   "example": "外部のAPIを呼び出します。",
+   "example": "外部のエーピーアイを呼び出します。",
    "example_en": "We call an external API.",
    "level": "IT",
    "example_r": [
@@ -10542,7 +10542,7 @@
      ""
     ],
     [
-     "API",
+     "エーピーアイ",
      "",
      "IT-V-0245"
     ],
@@ -10697,10 +10697,10 @@
   {
    "id": "IT-V-0249",
    "unit": "u10",
-   "term": "ER図",
+   "term": "イーアール図",
    "reading": "いーあーるず",
    "meaning": "Entity-relationship diagram",
-   "example": "まずER図を書きましょう。",
+   "example": "まずイーアール図を書きましょう。",
    "example_en": "Let's draw the ER diagram first.",
    "level": "IT",
    "example_r": [
@@ -10710,7 +10710,7 @@
      ""
     ],
     [
-     "ER",
+     "イーアール",
      "",
      "IT-V-0249"
     ],
@@ -11827,7 +11827,7 @@
    "term": "承認",
    "reading": "しょうにん",
    "meaning": "Approval",
-   "example": "変更はPMの承認が必要です。",
+   "example": "変更はピーエムの承認が必要です。",
    "example_en": "Changes need the PM's approval.",
    "level": "N1",
    "example_r": [
@@ -11837,7 +11837,7 @@
      ""
     ],
     [
-     "はPMの",
+     "はピーエムの",
      "",
      ""
     ],
@@ -16140,12 +16140,12 @@
    "term": "文字化け",
    "reading": "もじばけ",
    "meaning": "Garbled characters",
-   "example": "CSVを開くと文字化けします。",
+   "example": "シーエスブイを開くと文字化けします。",
    "example_en": "The CSV shows garbled characters when opened.",
    "level": "IT",
    "example_r": [
     [
-     "CSVを",
+     "シーエスブイを",
      "",
      ""
     ],
@@ -16187,7 +16187,7 @@
    "term": "文字コード",
    "reading": "もじこーど",
    "meaning": "Character encoding",
-   "example": "文字コードはUTF-8に統一します。",
+   "example": "文字コードはユーティーエフエイトに統一します。",
    "example_en": "We'll standardize on UTF-8.",
    "level": "IT",
    "example_r": [
@@ -16202,7 +16202,7 @@
      "IT-V-0385"
     ],
     [
-     "はUTF-8に",
+     "はユーティーエフエイトに",
      "",
      ""
     ],
@@ -17252,12 +17252,12 @@
    "term": "チューニング",
    "reading": "ちゅーにんぐ",
    "meaning": "Tuning",
-   "example": "SQLのチューニングで速くなりました。",
+   "example": "エスキューエルのチューニングで速くなりました。",
    "example_en": "Tuning the SQL made it faster.",
    "level": "IT",
    "example_r": [
     [
-     "SQLの",
+     "エスキューエルの",
      "",
      ""
     ],
@@ -20907,10 +20907,10 @@
   {
    "id": "IT-V-0494",
    "unit": "u21",
-   "term": "CSV出力",
+   "term": "シーエスブイ出力",
    "reading": "しーえすぶいしゅつりょく",
    "meaning": "CSV export",
-   "example": "結果をCSV出力できます。",
+   "example": "結果をシーエスブイ出力できます。",
    "example_en": "You can export the results as CSV.",
    "level": "IT",
    "example_r": [
@@ -20925,7 +20925,7 @@
      ""
     ],
     [
-     "CSV",
+     "シーエスブイ",
      "",
      "IT-V-0494"
     ],
@@ -22295,7 +22295,7 @@
    "term": "発注書",
    "reading": "はっちゅうしょ",
    "meaning": "Purchase order (document)",
-   "example": "発注書をPDFで送ります。",
+   "example": "発注書をピーディーエフで送ります。",
    "example_en": "We send the purchase order as a PDF.",
    "level": "IT",
    "example_r": [
@@ -22310,7 +22310,7 @@
      "IT-V-0524"
     ],
     [
-     "をPDFで",
+     "をピーディーエフで",
      "",
      ""
     ],
@@ -22846,10 +22846,10 @@
   {
    "id": "IT-V-0536",
    "unit": "u06",
-   "term": "VPN",
+   "term": "ブイピーエヌ",
    "reading": "ぶいぴーえぬ",
    "meaning": "VPN",
-   "example": "在宅のときはVPNでつなぎます。",
+   "example": "在宅のときはブイピーエヌでつなぎます。",
    "example_en": "When working from home I connect via VPN.",
    "level": "IT",
    "example_r": [
@@ -22864,7 +22864,7 @@
      ""
     ],
     [
-     "VPN",
+     "ブイピーエヌ",
      "",
      "IT-V-0536"
     ],
@@ -23417,7 +23417,7 @@
    "term": "フロントエンド",
    "reading": "ふろんとえんど",
    "meaning": "Front-end",
-   "example": "フロントエンドはReactで作ります。",
+   "example": "フロントエンドはリアクトで作ります。",
    "example_en": "We build the front-end in React.",
    "level": "IT",
    "example_r": [
@@ -23427,7 +23427,7 @@
      "IT-V-0550"
     ],
     [
-     "はReactで",
+     "はリアクトで",
      "",
      ""
     ],
@@ -24222,10 +24222,10 @@
   {
    "id": "IT-V-0569",
    "unit": "u17",
-   "term": "生成AI",
+   "term": "生成エーアイ",
    "reading": "せいせいえーあい",
    "meaning": "Generative AI",
-   "example": "社内で生成AIの活用が始まりました。",
+   "example": "社内で生成エーアイの活用が始まりました。",
    "example_en": "Use of generative AI has started at work.",
    "level": "IT",
    "example_r": [
@@ -24245,7 +24245,7 @@
      "IT-V-0569"
     ],
     [
-     "AI",
+     "エーアイ",
      "",
      "IT-V-0569"
     ],
@@ -24823,12 +24823,12 @@
    "term": "アップデート",
    "reading": "あっぷでーと",
    "meaning": "Update",
-   "example": "OSのアップデートをお願いします。",
+   "example": "オーエスのアップデートをお願いします。",
    "example_en": "Please update the OS.",
    "level": "IT",
    "example_r": [
     [
-     "OSの",
+     "オーエスの",
      "",
      ""
     ],
@@ -25424,7 +25424,7 @@
    "when": "In job ads: beginners are welcome to apply",
    "feeling": "Encouraging for new graduates",
    "register": {
-    "casual": "未経験OK",
+    "casual": "未経験オーケー",
     "polite": "未経験の方も歓迎します",
     "very_polite": null,
     "casual_r": [
@@ -25439,7 +25439,7 @@
       ""
      ],
      [
-      "OK",
+      "オーケー",
       "",
       ""
      ]
@@ -25660,11 +25660,11 @@
    "dialogue": [
     {
      "who": "man",
-     "jp": "Javaの経験がある方を探しています。",
+     "jp": "ジャバの経験がある方を探しています。",
      "en": "We're looking for people with Java experience.",
      "jp_r": [
       [
-       "Javaの",
+       "ジャバの",
        "",
        ""
       ],
@@ -26951,18 +26951,18 @@
    "id": "IT-E-0010",
    "unit": "u01",
    "level": "N3",
-   "phrase": "GitHubを見ていただけますか",
+   "phrase": "ギットハブを見ていただけますか",
    "reading": "ぎっとはぶをみていただけますか",
    "meaning": "Could you take a look at my GitHub?",
    "when": "When you want to show your code",
    "feeling": "Polite and confident",
    "register": {
-    "casual": "GitHub見て",
-    "polite": "GitHubを見ていただけますか",
-    "very_polite": "GitHubをご覧いただけますでしょうか",
+    "casual": "ギットハブ見て",
+    "polite": "ギットハブを見ていただけますか",
+    "very_polite": "ギットハブをご覧いただけますでしょうか",
     "casual_r": [
      [
-      "GitHub",
+      "ギットハブ",
       "",
       ""
      ],
@@ -26979,7 +26979,7 @@
     ],
     "polite_r": [
      [
-      "GitHubを",
+      "ギットハブを",
       "",
       ""
      ],
@@ -26996,7 +26996,7 @@
     ],
     "very_polite_r": [
      [
-      "GitHubをご",
+      "ギットハブをご",
       "",
       ""
      ],
@@ -27015,11 +27015,11 @@
    "dialogue": [
     {
      "who": "main",
-     "jp": "コードはGitHubを見ていただけますか。",
+     "jp": "コードはギットハブを見ていただけますか。",
      "en": "For my code, could you take a look at my GitHub?",
      "jp_r": [
       [
-       "コードはGitHubを",
+       "コードはギットハブを",
        "",
        ""
       ],
@@ -27061,7 +27061,7 @@
    "warning": null,
    "phrase_r": [
     [
-     "GitHubを",
+     "ギットハブを",
      "",
      ""
     ],
@@ -27676,7 +27676,7 @@
    "dialogue": [
     {
      "who": "main",
-     "jp": "日本語がN3でも応募できますか。",
+     "jp": "日本語がエヌスリーでも応募できますか。",
      "en": "Can I apply with JLPT N3?",
      "jp_r": [
       [
@@ -27690,7 +27690,7 @@
        ""
       ],
       [
-       "がN3でも",
+       "がエヌスリーでも",
        "",
        ""
       ],
@@ -27708,7 +27708,7 @@
     },
     {
      "who": "man",
-     "jp": "はい、入社までにN2を目指していただければ大丈夫です。",
+     "jp": "はい、入社までにエヌツーを目指していただければ大丈夫です。",
      "en": "Yes, as long as you aim for N2 by the time you join.",
      "jp_r": [
       [
@@ -27722,7 +27722,7 @@
        ""
       ],
       [
-       "までにN2を",
+       "までにエヌツーを",
        "",
        ""
       ],
@@ -29217,7 +29217,7 @@
     },
     {
      "who": "main",
-     "jp": "データベースの設計とAPIの実装を担当しました。",
+     "jp": "データベースの設計とエーピーアイの実装を担当しました。",
      "en": "I was in charge of database design and API implementation.",
      "jp_r": [
       [
@@ -29236,7 +29236,7 @@
        ""
       ],
       [
-       "とAPIの",
+       "とエーピーアイの",
        "",
        ""
       ],
@@ -29782,11 +29782,11 @@
    "dialogue": [
     {
      "who": "man",
-     "jp": "Reactはどこで覚えましたか。",
+     "jp": "リアクトはどこで覚えましたか。",
      "en": "Where did you learn React?",
      "jp_r": [
       [
-       "Reactはどこで",
+       "リアクトはどこで",
        "",
        ""
       ],
@@ -30105,7 +30105,7 @@
    "dialogue": [
     {
      "who": "main",
-     "jp": "研究で使ったPythonの経験は、実務に活かせると思います。",
+     "jp": "研究で使ったパイソンの経験は、実務に活かせると思います。",
      "en": "I think my Python experience from research will be useful in real work.",
      "jp_r": [
       [
@@ -30124,7 +30124,7 @@
        ""
       ],
       [
-       "ったPythonの",
+       "ったパイソンの",
        "",
        ""
       ],
@@ -30365,12 +30365,12 @@
    "when": "In an application email",
    "feeling": "Formal",
    "register": {
-    "casual": "CV付けたよ",
+    "casual": "シーブイ付けたよ",
     "polite": "職務経歴書を添付します",
     "very_polite": "職務経歴書を添付いたします",
     "casual_r": [
      [
-      "CV",
+      "シーブイ",
       "",
       ""
      ],
@@ -30828,7 +30828,7 @@
     },
     {
      "who": "main",
-     "jp": "御社を志望した理由は、AIを使った自社サービスに魅力を感じたからです。",
+     "jp": "御社を志望した理由は、エーアイを使った自社サービスに魅力を感じたからです。",
      "en": "I applied because I'm drawn to your in-house AI services.",
      "jp_r": [
       [
@@ -30857,7 +30857,7 @@
        ""
       ],
       [
-       "は、AIを",
+       "は、エーアイを",
        "",
        ""
       ],
@@ -42985,14 +42985,14 @@
    "id": "IT-E-0211",
    "unit": "u12",
    "level": "N3",
-   "phrase": "〜件中〜件がOKでした",
+   "phrase": "〜件中〜件がオーケーでした",
    "reading": "〜けんちゅう〜けんがおーけーでした",
    "meaning": "… out of … passed",
    "when": "Reporting test numbers",
    "feeling": "Clear, with numbers",
    "register": {
-    "casual": "〜件中〜件OK",
-    "polite": "〜件中〜件がOKでした",
+    "casual": "〜件中〜件オーケー",
+    "polite": "〜件中〜件がオーケーでした",
     "very_polite": null,
     "casual_r": [
      [
@@ -43021,7 +43021,7 @@
       ""
      ],
      [
-      "OK",
+      "オーケー",
       "",
       ""
      ]
@@ -43053,7 +43053,7 @@
       ""
      ],
      [
-      "がOKでした",
+      "がオーケーでした",
       "",
       ""
      ]
@@ -43062,7 +43062,7 @@
    "dialogue": [
     {
      "who": "main",
-     "jp": "五十件中四十八件がOKでした。",
+     "jp": "五十件中四十八件がオーケーでした。",
      "en": "Forty-eight out of fifty passed.",
      "jp_r": [
       [
@@ -43096,7 +43096,7 @@
        ""
       ],
       [
-       "がOKでした。",
+       "がオーケーでした。",
        "",
        ""
       ]
@@ -43163,7 +43163,7 @@
      ""
     ],
     [
-     "がOKでした",
+     "がオーケーでした",
      "",
      ""
     ]
@@ -44006,11 +44006,11 @@
     },
     {
      "who": "man",
-     "jp": "OKならチケットをクローズしてください。",
+     "jp": "オーケーならチケットをクローズしてください。",
      "en": "If it's OK, close the tickets.",
      "jp_r": [
       [
-       "OKならチケットをクローズしてください。",
+       "オーケーならチケットをクローズしてください。",
        "",
        ""
       ]
@@ -46282,7 +46282,7 @@
    "dialogue": [
     {
      "who": "main",
-     "jp": "原因は、外部APIの仕様が想定と違ったことです。",
+     "jp": "原因は、外部エーピーアイの仕様が想定と違ったことです。",
      "en": "The cause is that the external API's spec was different from what we expected.",
      "jp_r": [
       [
@@ -46301,7 +46301,7 @@
        ""
       ],
       [
-       "APIの",
+       "エーピーアイの",
        "",
        ""
       ],
@@ -47564,12 +47564,12 @@
    "when": "Asking for code review",
    "feeling": "IT standard",
    "register": {
-    "casual": "PR出した",
+    "casual": "ピーアール出した",
     "polite": "プルリクエストを出しました",
     "very_polite": null,
     "casual_r": [
      [
-      "PR",
+      "ピーアール",
       "",
       ""
      ],
@@ -51753,11 +51753,11 @@
    "dialogue": [
     {
      "who": "main",
-     "jp": "ChromeとSafariの環境で確認しました。",
+     "jp": "クロームとサファリの環境で確認しました。",
      "en": "I checked it in Chrome and Safari.",
      "jp_r": [
       [
-       "ChromeとSafariの",
+       "クロームとサファリの",
        "",
        ""
       ],
@@ -51785,11 +51785,11 @@
     },
     {
      "who": "man",
-     "jp": "Edgeもお願いします。",
+     "jp": "エッジもお願いします。",
      "en": "Please do Edge as well.",
      "jp_r": [
       [
-       "Edgeもお",
+       "エッジもお",
        "",
        ""
       ],
@@ -55789,7 +55789,7 @@
    "dialogue": [
     {
      "who": "man",
-     "jp": "出力したCSVには住所も入ります。個人情報の扱いに注意してください。",
+     "jp": "出力したシーエスブイには住所も入ります。個人情報の扱いに注意してください。",
      "en": "The exported CSV includes addresses. Be careful with personal data.",
      "jp_r": [
       [
@@ -55798,7 +55798,7 @@
        ""
       ],
       [
-       "したCSVには",
+       "したシーエスブイには",
        "",
        ""
       ],
@@ -56826,12 +56826,12 @@
    "when": "Reading approval flows",
    "feeling": "Spec language",
    "register": {
-    "casual": "OKが出てから",
+    "casual": "オーケーが出てから",
     "polite": "承認が下りてから〜",
     "very_polite": null,
     "casual_r": [
      [
-      "OKが",
+      "オーケーが",
       "",
       ""
      ],
@@ -62840,7 +62840,7 @@
    "dialogue": [
     {
      "who": "woman2",
-     "jp": "アン、この会社どう？松江にあるIT企業だって。",
+     "jp": "アン、この会社どう？松江にあるアイティー企業だって。",
      "en": "Ann, how about this company? It's an IT company in Matsue.",
      "jp_r": [
       [
@@ -62864,7 +62864,7 @@
        ""
       ],
       [
-       "にあるIT",
+       "にあるアイティー",
        "",
        ""
       ],
@@ -62919,11 +62919,11 @@
     },
     {
      "who": "woman2",
-     "jp": "Pythonの経験が必須で、日本語はN3以上。",
+     "jp": "パイソンの経験が必須で、日本語はエヌスリー以上。",
      "en": "Python experience is required, and Japanese N3 or above.",
      "jp_r": [
       [
-       "Pythonの",
+       "パイソンの",
        "",
        ""
       ],
@@ -62958,7 +62958,7 @@
        ""
       ],
       [
-       "はN3",
+       "はエヌスリー",
        "",
        ""
       ],
@@ -62976,7 +62976,7 @@
     },
     {
      "who": "main",
-     "jp": "それなら大丈夫。AWSの経験は歓迎、か。",
+     "jp": "それなら大丈夫。エーダブリューエスの経験は歓迎、か。",
      "en": "Then I'm fine. AWS experience is a plus, huh.",
      "jp_r": [
       [
@@ -62990,7 +62990,7 @@
        ""
       ],
       [
-       "。AWSの",
+       "。エーダブリューエスの",
        "",
        ""
       ],
@@ -63098,7 +63098,7 @@
    ],
    "quiz": [
     {
-     "situation": "求人に「AWS経験歓迎」とあります。AWSの経験がない場合は？",
+     "situation": "求人に「エーダブリューエス経験歓迎」とあります。エーダブリューエスの経験がない場合は？",
      "situation_en": "The ad says 'AWS experience welcome'. If you have none?",
      "options": [
       "応募できない",
@@ -63114,7 +63114,7 @@
        ""
       ],
       [
-       "に「AWS",
+       "に「エーダブリューエス",
        "",
        ""
       ],
@@ -63129,7 +63129,7 @@
        ""
       ],
       [
-       "」とあります。AWSの",
+       "」とあります。エーダブリューエスの",
        "",
        ""
       ],
@@ -63631,7 +63631,7 @@
     },
     {
      "who": "main",
-     "jp": "日本語がN3でも応募できますか。",
+     "jp": "日本語がエヌスリーでも応募できますか。",
      "en": "Can I apply with N3 Japanese?",
      "jp_r": [
       [
@@ -63645,7 +63645,7 @@
        ""
       ],
       [
-       "がN3でも",
+       "がエヌスリーでも",
        "",
        ""
       ],
@@ -64212,7 +64212,7 @@
     },
     {
      "who": "main",
-     "jp": "データベースの設計とAPIの実装を担当しました。",
+     "jp": "データベースの設計とエーピーアイの実装を担当しました。",
      "en": "I was in charge of database design and API implementation.",
      "jp_r": [
       [
@@ -64231,7 +64231,7 @@
        ""
       ],
       [
-       "とAPIの",
+       "とエーピーアイの",
        "",
        ""
       ],
@@ -64339,7 +64339,7 @@
    ],
    "quiz": [
     {
-     "situation": "CVで自分の役割を書きたいです。",
+     "situation": "シーブイで自分の役割を書きたいです。",
      "situation_en": "You want to write your role in the CV.",
      "options": [
       "〜をやってた",
@@ -64350,7 +64350,7 @@
      "why": "担当しました is clear and professional.",
      "situation_r": [
       [
-       "CVで",
+       "シーブイで",
        "",
        ""
       ],
@@ -64725,7 +64725,7 @@
     },
     {
      "who": "main",
-     "jp": "御社を志望した理由は、AIを使った自社サービスに魅力を感じたからです。",
+     "jp": "御社を志望した理由は、エーアイを使った自社サービスに魅力を感じたからです。",
      "en": "I applied because I'm drawn to your AI-based in-house services.",
      "jp_r": [
       [
@@ -64754,7 +64754,7 @@
        ""
       ],
       [
-       "は、AIを",
+       "は、エーアイを",
        "",
        ""
       ],
@@ -65971,7 +65971,7 @@
     },
     {
      "who": "main",
-     "jp": "得意な言語はPythonで、データ分析が好きです。",
+     "jp": "得意な言語はパイソンで、データ分析が好きです。",
      "en": "The language I'm best at is Python, and I love data analysis.",
      "jp_r": [
       [
@@ -65990,7 +65990,7 @@
        ""
       ],
       [
-       "はPythonで、データ",
+       "はパイソンで、データ",
        "",
        ""
       ],
@@ -69663,7 +69663,7 @@
     },
     {
      "who": "main",
-     "jp": "五十件中四十八件がOKでした。不具合が二件見つかりました。",
+     "jp": "五十件中四十八件がオーケーでした。不具合が二件見つかりました。",
      "en": "48 of 50 passed. I found two defects.",
      "jp_r": [
       [
@@ -69697,7 +69697,7 @@
        ""
       ],
       [
-       "がOKでした。",
+       "がオーケーでした。",
        "",
        ""
       ],
@@ -69902,8 +69902,8 @@
      "situation": "テスト結果を数字で伝えたいです。",
      "situation_en": "You want to give test results with numbers.",
      "options": [
-      "だいたいOKです",
-      "五十件中四十八件がOKでした",
+      "だいたいオーケーです",
+      "五十件中四十八件がオーケーでした",
       "ほとんど大丈夫"
      ],
      "answer": 1,
@@ -69948,7 +69948,7 @@
      "options_r": [
       [
        [
-        "だいたいOKです",
+        "だいたいオーケーです",
         "",
         ""
        ]
@@ -69985,7 +69985,7 @@
         ""
        ],
        [
-        "がOKでした",
+        "がオーケーでした",
         "",
         ""
        ]
@@ -70951,7 +70951,7 @@
     },
     {
      "who": "main",
-     "jp": "原因は、外部APIの仕様が想定と違ったことです。もっと早めにご相談すべきでした。",
+     "jp": "原因は、外部エーピーアイの仕様が想定と違ったことです。もっと早めにご相談すべきでした。",
      "en": "The external API was different from what we expected. I should have consulted you earlier.",
      "jp_r": [
       [
@@ -70970,7 +70970,7 @@
        ""
       ],
       [
-       "APIの",
+       "エーピーアイの",
        "",
        ""
       ],
@@ -72787,7 +72787,7 @@
      ]
     },
     {
-     "situation": "CSVを開くと文字がおかしいです。これは？",
+     "situation": "シーエスブイを開くと文字がおかしいです。これは？",
      "situation_en": "Characters look broken when opening a CSV.",
      "options": [
       "文字化け",
@@ -72798,7 +72798,7 @@
      "why": "Garbled characters, often an encoding issue.",
      "situation_r": [
       [
-       "CSVを",
+       "シーエスブイを",
        "",
        ""
       ],
@@ -73042,11 +73042,11 @@
     },
     {
      "who": "woman2",
-     "jp": "SQLを見てみよう。…あ、インデックスがないね。",
+     "jp": "エスキューエルを見てみよう。…あ、インデックスがないね。",
      "en": "Let's look at the SQL. …Ah, there's no index.",
      "jp_r": [
       [
-       "SQLを",
+       "エスキューエルを",
        "",
        ""
       ],
@@ -75768,7 +75768,7 @@
     },
     {
      "who": "man",
-     "jp": "「該当なし」と出します。CSV出力には住所も入るので、個人情報の扱いに注意してください。",
+     "jp": "「該当なし」と出します。シーエスブイ出力には住所も入るので、個人情報の扱いに注意してください。",
      "en": "We show 'no results'. The CSV includes addresses, so be careful with personal data.",
      "jp_r": [
       [
@@ -75797,7 +75797,7 @@
        ""
       ],
       [
-       "CSV",
+       "シーエスブイ",
        "",
        "IT-V-0494"
       ],
@@ -77446,7 +77446,7 @@
    "title": "Asking about a job opening",
    "when": "Before applying, by email",
    "subject": "エンジニア職の応募についてのお問い合わせ",
-   "body": "株式会社〇〇\n採用ご担当者様\n\nはじめまして。〇〇大学大学院の〇〇と申します。\n貴社のエンジニア職の求人を拝見し、ご連絡いたしました。\n\n応募にあたり、二点お伺いしたいことがございます。\n一、日本語能力試験N3でも応募は可能でしょうか。\n二、選考の流れを教えていただけますでしょうか。\n\nお忙しいところ恐れ入りますが、ご回答いただけますと幸いです。\nどうぞよろしくお願いいたします。\n\n〇〇（氏名）\nメール：〇〇\n電話：〇〇",
+   "body": "株式会社〇〇\n採用ご担当者様\n\nはじめまして。〇〇大学大学院の〇〇と申します。\n貴社のエンジニア職の求人を拝見し、ご連絡いたしました。\n\n応募にあたり、二点お伺いしたいことがございます。\n一、日本語能力試験エヌスリーでも応募は可能でしょうか。\n二、選考の流れを教えていただけますでしょうか。\n\nお忙しいところ恐れ入りますが、ご回答いただけますと幸いです。\nどうぞよろしくお願いいたします。\n\n〇〇（氏名）\nメール：〇〇\n電話：〇〇",
    "gist": "Introduce yourself, say why you're writing, list your questions with numbers, close politely.",
    "tips": [
     "Use 貴社 in writing (御社 when speaking).",
@@ -77705,7 +77705,7 @@
       ""
      ],
      [
-      "N3でも",
+      "エヌスリーでも",
       "",
       ""
      ],
@@ -77892,7 +77892,7 @@
    "title": "Sending your CV",
    "when": "Applying by email",
    "subject": "【応募】エンジニア職／〇〇（氏名）",
-   "body": "株式会社〇〇\n人事部 〇〇様\n\nお世話になっております。〇〇と申します。\n貴社のエンジニア職に応募させていただきたく、ご連絡いたしました。\n\n履歴書と職務経歴書を添付いたしますので、ご確認のほどよろしくお願いいたします。\n\n大学院ではデータ分析を研究しており、Pythonでの開発経験がございます。\n貴社のサービス開発に貢献できるよう努めてまいります。\n\n何卒よろしくお願いいたします。\n\n〇〇（氏名）",
+   "body": "株式会社〇〇\n人事部 〇〇様\n\nお世話になっております。〇〇と申します。\n貴社のエンジニア職に応募させていただきたく、ご連絡いたしました。\n\n履歴書と職務経歴書を添付いたしますので、ご確認のほどよろしくお願いいたします。\n\n大学院ではデータ分析を研究しており、パイソンでの開発経験がございます。\n貴社のサービス開発に貢献できるよう努めてまいります。\n\n何卒よろしくお願いいたします。\n\n〇〇（氏名）",
    "gist": "Say you're applying, mention the attachments, add one line about your strength.",
    "tips": [
     "Put 【応募】 and your name in the subject so HR can find it.",
@@ -78147,7 +78147,7 @@
       ""
      ],
      [
-      "しており、Pythonでの",
+      "しており、パイソンでの",
       "",
       ""
      ],
@@ -78631,7 +78631,7 @@
    "title": "Self-introduction in team chat",
    "when": "Your first day",
    "subject": "（チャット）",
-   "body": "皆さん、お疲れさまです。\n本日から〇〇チームに配属されました、〇〇です。\n\n〇〇出身で、大学院ではデータ分析を研究していました。\n得意な言語はPythonです。\n\n不慣れな点も多いと思いますが、早く戦力になれるよう頑張ります。\nどうぞよろしくお願いいたします！",
+   "body": "皆さん、お疲れさまです。\n本日から〇〇チームに配属されました、〇〇です。\n\n〇〇出身で、大学院ではデータ分析を研究していました。\n得意な言語はパイソンです。\n\n不慣れな点も多いと思いますが、早く戦力になれるよう頑張ります。\nどうぞよろしくお願いいたします！",
    "gist": "Greet, say your team, background and skill, end with a humble line.",
    "tips": [
     "Short paragraphs read better in chat.",
@@ -78760,7 +78760,7 @@
       ""
      ],
      [
-      "はPythonです。",
+      "はパイソンです。",
       "",
       ""
      ]
@@ -80131,7 +80131,7 @@
    "title": "Reporting a delay",
    "when": "As soon as you know",
    "subject": "【ご報告】〇〇機能の遅延について",
-   "body": "〇〇さん\n\nお疲れさまです。〇〇です。\n〇〇機能の実装について、遅れが発生しておりますのでご報告いたします。\n\n■状況：現在の進捗は六割で、当初の期日（〇月〇日）から二日ほど遅れる見込みです。\n■原因：外部APIの仕様が想定と異なり、改修に時間がかかったためです。\n■対応案：テストの一部を他のメンバーにご協力いただければ、期日に間に合わせられます。\n\nご相談が遅くなり、申し訳ありません。\nご判断のほど、よろしくお願いいたします。",
+   "body": "〇〇さん\n\nお疲れさまです。〇〇です。\n〇〇機能の実装について、遅れが発生しておりますのでご報告いたします。\n\n■状況：現在の進捗は六割で、当初の期日（〇月〇日）から二日ほど遅れる見込みです。\n■原因：外部エーピーアイの仕様が想定と異なり、改修に時間がかかったためです。\n■対応案：テストの一部を他のメンバーにご協力いただければ、期日に間に合わせられます。\n\nご相談が遅くなり、申し訳ありません。\nご判断のほど、よろしくお願いいたします。",
    "gist": "Situation, cause, plan, apology, ask for a decision.",
    "tips": [
     "Report early; a late delay report is the real problem.",
@@ -80403,7 +80403,7 @@
       ""
      ],
      [
-      "APIの",
+      "エーピーアイの",
       "",
       ""
      ],
@@ -80623,7 +80623,7 @@
    "title": "Bug report (ticket)",
    "when": "When you find a defect",
    "subject": "【不具合】注文画面で合計金額が正しく表示されない",
-   "body": "■発生環境：検証環境／Chrome\n■再現手順\n一、ログインする\n二、商品を二つカートに入れる\n三、注文画面を開く\n■期待値：合計金額が税込で表示される\n■実際の結果：税抜の金額が表示される\n■頻度：毎回\n■添付：スクリーンショット",
+   "body": "■発生環境：検証環境／クローム\n■再現手順\n一、ログインする\n二、商品を二つカートに入れる\n三、注文画面を開く\n■期待値：合計金額が税込で表示される\n■実際の結果：税抜の金額が表示される\n■頻度：毎回\n■添付：スクリーンショット",
    "gist": "Environment, steps, expected vs actual, frequency, evidence.",
    "tips": [
     "Anyone should be able to reproduce it from your steps.",
@@ -80735,7 +80735,7 @@
       ""
      ],
      [
-      "／Chrome",
+      "／クローム",
       "",
       ""
      ]
@@ -82804,7 +82804,7 @@
    "id": "IT-D-01",
    "unit": "u21",
    "title": "Customer search for a campaign",
-   "spec": "■機能名：販促対象顧客検索\n■概要：キャンペーンの対象となる顧客を条件で検索し、一覧を表示する。\n■検索条件\n・地域（複数選択可）\n・最終購入日（期間指定）\n・累計購入金額（〇円以上）\n・氏名（部分一致）\n■表示\n・検索結果は累計購入金額の降順で表示する。\n・一ページ五十件とする。\n・該当データがない場合は「該当する顧客はいません」と表示する。\n■出力\n・検索結果をCSV出力できる。ただし、出力できるのは管理者のみとする。",
+   "spec": "■機能名：販促対象顧客検索\n■概要：キャンペーンの対象となる顧客を条件で検索し、一覧を表示する。\n■検索条件\n・地域（複数選択可）\n・最終購入日（期間指定）\n・累計購入金額（〇円以上）\n・氏名（部分一致）\n■表示\n・検索結果は累計購入金額の降順で表示する。\n・一ページ五十件とする。\n・該当データがない場合は「該当する顧客はいません」と表示する。\n■出力\n・検索結果をシーエスブイ出力できる。ただし、出力できるのは管理者のみとする。",
    "questions": [
     {
      "q": "氏名で「山」と入力すると、どうなりますか。",
@@ -83074,7 +83074,7 @@
      ]
     },
     {
-     "q": "CSVを出力できるのは誰ですか。",
+     "q": "シーエスブイを出力できるのは誰ですか。",
      "q_en": "Who can export CSV?",
      "options": [
       "全員",
@@ -83085,7 +83085,7 @@
      "why": "ただし…管理者のみ.",
      "q_r": [
       [
-       "CSVを",
+       "シーエスブイを",
        "",
        ""
       ],
@@ -83728,7 +83728,7 @@
       ""
      ],
      [
-      "をCSV",
+      "をシーエスブイ",
       "",
       ""
      ],
@@ -83881,7 +83881,7 @@
      "q": "数量に「〇」を入力したら？",
      "q_en": "What if you enter 0 as quantity?",
      "options": [
-      "OK",
+      "オーケー",
       "エラー"
      ],
      "answer": 1,
@@ -83911,7 +83911,7 @@
      "options_r": [
       [
        [
-        "OK",
+        "オーケー",
         "",
         ""
        ]
@@ -85818,7 +85818,7 @@
      "q": "社員番号に「12345」と入力したら？",
      "q_en": "Employee number 12345?",
      "options": [
-      "OK",
+      "オーケー",
       "エラー"
      ],
      "answer": 1,
@@ -85853,7 +85853,7 @@
      "options_r": [
       [
        [
-        "OK",
+        "オーケー",
         "",
         ""
        ]
