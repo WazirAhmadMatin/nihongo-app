@@ -46,7 +46,9 @@ def retry(fn, *a, **k):
             time.sleep(20 * (i + 1))
 
 
-retry(bert_models.load_model, Languages.JP, "ku-nlp/deberta-v2-large-japanese-char-wwm")
+import torch
+# newer transformers keep the BERT weights in half precision; on a CPU everything must be float32
+retry(bert_models.load_model, Languages.JP, "ku-nlp/deberta-v2-large-japanese-char-wwm").float()
 retry(bert_models.load_tokenizer, Languages.JP, "ku-nlp/deberta-v2-large-japanese-char-wwm")
 
 # Voices: the JVNV voices (CC BY-SA 4.0) and others published for Style-Bert-VITS2
@@ -70,7 +72,10 @@ def load(name):
     paths = {k: retry(hf_hub_download, repo, f"{folder}/{k}", local_dir=ASSETS) for k in ("config.json", "style_vectors.npy")}
     w = retry(hf_hub_download, repo, weights, local_dir=ASSETS)
     print("voice", name, "->", repo, weights, flush=True)
-    return TTSModel(model_path=w, config_path=paths["config.json"], style_vec_path=paths["style_vectors.npy"], device="cpu")
+    m = TTSModel(model_path=w, config_path=paths["config.json"], style_vec_path=paths["style_vectors.npy"], device="cpu")
+    m.load()
+    m.net_g = m.net_g.float()
+    return m
 
 
 MAINS = [m for m in args.try_mains.split(",") if m] or [args.main]
