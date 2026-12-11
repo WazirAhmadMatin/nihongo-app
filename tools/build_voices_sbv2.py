@@ -26,6 +26,7 @@ a.add_argument("--ids", default="")
 a.add_argument("--limit", type=int, default=0)
 a.add_argument("--out", default=os.path.join(HERE, "..", "backend", "data", "audio"))
 a.add_argument("--try-mains", default="", help="comma separated: record the words once per main voice, into out/<voice>")
+a.add_argument("--style", default="Neutral", help="style of the main voice; 'all' records every style (to try)")
 a.add_argument("--tune", default="calm", help="delivery preset; comma separated to try several (into out/<voice>-<preset>)")
 args = a.parse_args()
 
@@ -99,8 +100,9 @@ TUNE = TUNES["calm"]
 
 def say(text, role, speed=1.0):
     m, t = MODELS[ROLES[role]], TUNE
+    style = STYLE if role == "main" and STYLE in m.style2id else ("Neutral" if "Neutral" in m.style2id else next(iter(m.style2id)))
     sr, audio = m.infer(text=text, language=Languages.JP, length=t["length"] / speed, sdp_ratio=t["sdp_ratio"],
-                        noise=t["noise"], noise_w=t["noise_w"], style="Neutral", style_weight=t["style_weight"],
+                        noise=t["noise"], noise_w=t["noise_w"], style=style, style_weight=t["style_weight"],
                         intonation_scale=t["intonation_scale"], line_split=False,
                         use_assist_text=t["hint"] > 0, assist_text=CALM_HINT if t["hint"] > 0 else None,
                         assist_text_weight=t["hint"] or 0.5)
@@ -137,10 +139,17 @@ if args.ids:
 if args.limit:
     words = words[:args.limit]
 TUNE_NAMES = [x for x in args.tune.split(",") if x]
-for main, tune in [(m, t) for m in MAINS for t in TUNE_NAMES]:
+STYLE = args.style
+runs = []
+for m in MAINS:
+    styles = list(MODELS[m].style2id) if args.style == "all" else [args.style]
+    print("styles of", m, ":", ", ".join(MODELS[m].style2id), flush=True)
+    runs += [(m, t, st) for t in TUNE_NAMES for st in styles]
+for main, tune, STYLE in runs:
     ROLES["main"], TUNE = main, TUNES[tune]
-    trying = args.try_mains or len(TUNE_NAMES) > 1
-    OUT = os.path.join(args.out, f"{main}-{tune}" if len(TUNE_NAMES) > 1 else main) if trying else args.out
+    trying = args.try_mains or len(TUNE_NAMES) > 1 or args.style == "all"
+    name = "-".join([main] + ([tune] if len(TUNE_NAMES) > 1 else []) + ([STYLE] if args.style == "all" else []))
+    OUT = os.path.join(args.out, name) if trying else args.out
     os.makedirs(OUT, exist_ok=True)
     path = os.path.join(OUT, "voices.json")
     used = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
