@@ -1,0 +1,38 @@
+# The most natural spoken words (Style-Bert-VITS2), pushed to a branch.
+# Run from the Actions tab, or: gh api -X POST repos/<owner>/<repo>/actions/workflows/voices-sbv2.yml/dispatches -f ref=main
+name: Voices (natural)
+on:
+  workflow_dispatch:
+    inputs:
+      main:    { description: "Main voice", default: "jvnv-F1-jp" }
+      man:     { description: "Man's voice", default: "jvnv-M1-jp" }
+      woman2:  { description: "Second woman's voice", default: "jvnv-F2-jp" }
+      levels:  { description: "Levels, comma separated", default: "N5,N4,N3,N2,N1" }
+      ids:     { description: "Only these word ids (empty = all)", default: "" }
+      limit:   { description: "Only the first N words (0 = all)", default: "0" }
+      out:     { description: "Folder for the clips", default: "backend/data/audio" }
+      branch:  { description: "Branch to push the clips to", default: "voices-natural" }
+permissions:
+  contents: write
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+      - run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q style-bert-vits2 huggingface_hub numpy -r backend/requirements.txt
+      - name: Speak
+        run: python tools/build_voices_sbv2.py --main "${{ inputs.main }}" --man "${{ inputs.man }}" --woman2 "${{ inputs.woman2 }}" --levels "${{ inputs.levels }}" --ids "${{ inputs.ids }}" --limit "${{ inputs.limit }}" --out "${{ inputs.out }}"
+      - name: Push the clips
+        run: |
+          git config user.name "voices-bot"
+          git config user.email "voices-bot@users.noreply.github.com"
+          git checkout -B "${{ inputs.branch }}"
+          git add "${{ inputs.out }}"
+          git commit -m "Spoken words (Style-Bert-VITS2): ${{ inputs.main }}, ${{ inputs.man }}, ${{ inputs.woman2 }}" || echo "nothing new"
+          git push -f origin "${{ inputs.branch }}"
