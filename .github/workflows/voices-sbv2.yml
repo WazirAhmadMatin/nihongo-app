@@ -27,7 +27,7 @@ jobs:
       - run: |
           pip install -q torch --index-url https://download.pytorch.org/whl/cpu
           pip install -q style-bert-vits2 huggingface_hub -r backend/requirements.txt
-          pip install -q "numpy>=2"    # the Open JTalk wheel is built for numpy 2
+          pip install -q "numpy<2"     # the Open JTalk wheel is built for numpy 1
           python -c "import pyopenjtalk, numpy; print('numpy', numpy.__version__)"
       - name: Speak
         run: python tools/build_voices_sbv2.py --main "${{ inputs.main }}" --man "${{ inputs.man }}" --woman2 "${{ inputs.woman2 }}" --levels "${{ inputs.levels }}" --ids "${{ inputs.ids }}" --limit "${{ inputs.limit }}" --out "${{ inputs.out }}" --try-mains "${{ inputs.try }}"
