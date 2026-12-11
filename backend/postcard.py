@@ -375,3 +375,72 @@ def render_kanji(w: dict, parts: list[tuple[str, dict]], bot: str | None = None,
             d.text((W - 110, y + 32), f"{e['s']} strokes", font=_en(28, "Medium"), fill=HINT, anchor="rt")
         y += row_h
     return _finish(img, theme, bot, rng, card_bottom)
+
+
+# ── a phrase, with a short dialogue ────────────────────────────────────────────
+WHO = {"main": ("Woman", "#ffe1ec"), "woman2": ("Woman 2", "#fff1c9"), "man": ("Man", "#dceaff")}
+KIND = {"phrase": "Phrase", "grammar": "Grammar", "slang": "Slang"}
+
+
+def render_phrase(p: dict, bot: str | None = None, rng=random, theme: str = "day", number: int | None = None) -> bytes:
+    img, d = _canvas(theme, [p["level"], KIND.get(p.get("source"), "Phrase")], f"No. {number}" if number else "")
+    cx, inner = W // 2, 840
+    phrase = p["phrase"]
+    reading = p["reading"] if p.get("reading") and p["reading"] != phrase else ""
+    lines = p["dialogue"][:4]
+    for k in (1, .9, .82, .75):                          # long dialogues get smaller type
+        big = _fit(d, phrase, _jp, int(150 * k), inner, 60)
+        mf = _en(int(50 * k), "SemiBold")
+        meaning = _wrap(d, p["meaning"], mf, inner)[:2]
+        wf = _en(int(30 * k), "Regular")
+        when = _wrap(d, p.get("when") or "", wf, inner)[:2]
+        jf, ef = _jp(int(40 * k)), _en(int(27 * k), "Regular")
+        bubbles = []
+        for ln in lines:
+            j = _wrap(d, ln["jp"], jf, 600, by_char=True)[:2]
+            e = _wrap(d, ln["en"], ef, 600)[:2]
+            bubbles.append((ln, j, e, 30 + len(j) * int(jf.size * 1.35) + len(e) * int(ef.size * 1.3) + 26))
+        head = 60 + (int(48 * k) if reading else 0) + int(big.size * 1.1) + 20 + len(meaning) * int(mf.size * 1.25) \
+            + len(when) * int(wf.size * 1.3) + 46
+        card_h = head + sum(b[3] + 18 for b in bubbles) + 40
+        if 150 + card_h <= H - 235:
+            break
+    top = _top(card_h)
+    card_bottom = top + card_h
+    _sticker_box(d, (60, top, W - 60, card_bottom), 54, "white")
+    if p.get("warning"):                                 # slang: a small yellow note on the corner
+        tag = "Friends only" if "friend" in p["warning"].lower() else "Careful"
+        f = _en(28, "SemiBold")
+        tw = _w(d, tag, f) + 40
+        d.rounded_rectangle((W - 80 - tw, top - 24, W - 80, top + 26), 25, fill=SUN_SOFT, outline=INK, width=3)
+        d.text((W - 80 - tw / 2, top + 1), tag, font=f, fill=INK, anchor="mm")
+    y = top + 60
+    if reading:
+        d.text((cx, y), reading, font=_jp(int(40 * k), False), fill=HINT, anchor="mt")
+        y += int(48 * k)
+    d.text((cx, y), phrase, font=big, fill=INK, anchor="mt")
+    y += int(big.size * 1.1) + 20
+    for ln in meaning:
+        d.text((cx, y), ln, font=mf, fill=INK, anchor="mt")
+        y += int(mf.size * 1.25)
+    for ln in when:
+        d.text((cx, y), ln, font=wf, fill=HINT, anchor="mt")
+        y += int(wf.size * 1.3)
+    _dash(d, y + 16)
+    y += 46
+    for i, (ln, j, e, h) in enumerate(bubbles):          # speech bubbles, the woman on the left, the man on the right
+        name, color = WHO.get(ln["who"], WHO["main"])
+        right = ln["who"] == "man"
+        bw = 680
+        x0 = W - 100 - bw if right else 100
+        d.rounded_rectangle((x0, y, x0 + bw, y + h), 28, fill=color)
+        d.text((x0 + 28, y + 14), name, font=_en(24, "SemiBold"), fill=HINT, anchor="lt")
+        ty = y + 46
+        for t in j:
+            _marked(d, t, x0 + 28, ty, jf, phrase.strip("〜") if len(phrase.strip("〜")) >= 2 else "")
+            ty += int(jf.size * 1.35)
+        for t in e:
+            d.text((x0 + 28, ty), t, font=ef, fill=HINT, anchor="lt")
+            ty += int(ef.size * 1.3)
+        y += h + 18
+    return _finish(img, theme, bot, rng, card_bottom, note="Say it like this")

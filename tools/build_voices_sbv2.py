@@ -124,6 +124,20 @@ def silence(sec):
     return np.zeros(int(SR * sec), np.float32)
 
 
+def build_phrase(p):
+    """A phrase clip: the phrase, slowly, then its dialogue, each line in its speaker's voice."""
+    x = [say(p["phrase"].strip("〜") + "。", "main", 0.9), silence(0.6)]
+    for i, ln in enumerate(p["dialogue"]):
+        if i:
+            x.append(silence(0.35))
+        x.append(say(ln["jp"], ln["who"]))
+    pcm = np.concatenate(x).clip(-32767, 32767).astype(np.int16)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-",
+                    "-af", "afade=t=in:d=0.02,loudnorm=I=-18:TP=-1.5", "-ar", "48000", "-c:a", "libopus", "-b:a", "32k",
+                    os.path.join(OUT, f"{p['id']}.ogg")], input=pcm.tobytes(), check=True)
+    return sorted({CREDIT[ROLES[ln["who"]]] for ln in p["dialogue"]} | {CREDIT[ROLES["main"]]})
+
+
 def build(w):
     word = clean(w.get("reading")) or clean(w["kanji"])
     pieces, gap = parts(w["example_jp"])
@@ -139,7 +153,14 @@ def build(w):
     return sorted({CREDIT[ROLES[r]] for _, r in pieces} | {CREDIT[ROLES["main"]]})
 
 
-words = [w for lv in args.levels.split(",") if lv for w in cp._pool(lv.strip())]
+PHRASES = args.levels == "phrases"                  # --levels phrases: the phrase clips (data/phrases.json)
+if PHRASES:
+    words = [p for p in json.load(open(os.path.join(HERE, "..", "backend", "data", "phrases.json"), encoding="utf-8"))
+             if p.get("status") == "ok"]
+    if args.out.endswith(os.path.join("data", "audio")):
+        args.out = args.out[: -len("audio")] + "phrase_audio"
+else:
+    words = [w for lv in args.levels.split(",") if lv for w in cp._pool(lv.strip())]
 if args.ids:
     keep = args.ids.split(",")
     words = sorted((w for w in words if w["id"] in keep), key=lambda w: keep.index(w["id"]))
@@ -161,7 +182,7 @@ for main, tune, STYLE in runs:
     path = os.path.join(OUT, "voices.json")
     used = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
     for n, w in enumerate(words, 1):
-        used[w["id"]] = build(w)
+        used[w["id"]] = build_phrase(w) if PHRASES else build(w)
         if n % 100 == 0:
             print(main, n, "of", len(words), flush=True)
             json.dump(used, open(path, "w", encoding="utf-8"), ensure_ascii=False, sort_keys=True, separators=(",", ":"))
