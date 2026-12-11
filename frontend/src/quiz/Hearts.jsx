@@ -19,6 +19,7 @@ export function HeartRow({ hearts, max = 10, small = false }) {
     <span className={`hearts ${small ? 'is-small' : ''}`} role="img" aria-label={t('heartsLeft', hearts, max)}>
       {Array.from({ length: max }, (_, i) => <img key={i} className={i < hearts ? 'h-on' : 'h-off'} alt=""
         src={artUrl(i < hearts ? 'icon_heart' : 'icon_heart_empty')} width={small ? 15 : 22} height={small ? 15 : 22} draggable={false} />)}
+      {hearts > max && <b className="hearts-extra">+{num(hearts - max)}</b>}
     </span>
   )
 }

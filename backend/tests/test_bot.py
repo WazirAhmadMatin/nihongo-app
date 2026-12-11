@@ -187,3 +187,23 @@ def test_no_sticker_pack_no_problem(client, user):
     replies_to(client, update(9203, "/start", uid))
     assert "sendMessage" in [ep for ep, _ in TG_CALLS]                                    # the welcome still comes
     bot._stickers.update(ids=None, checked=0.0)
+
+
+def test_givehearts_only_for_the_owner(client, user, monkeypatch):
+    import userdb
+    uid, _ = user
+    other = uid + 7
+    userdb.ensure_user(other, "Friend")
+    monkeypatch.setattr(userdb, "HEARTS_MAX", 10)
+    monkeypatch.setenv("ADMIN_CHAT_ID", str(uid + 1))
+    assert not [c for c in replies_to(client, update(301, f"/givehearts {other}", uid)) if c[0] == "sendMessage"]
+    assert userdb.hearts(other)["hearts"] == 10
+    monkeypatch.setenv("ADMIN_CHAT_ID", str(uid))
+    sent = [p for ep, p in replies_to(client, update(302, f"/givehearts {other}", uid)) if ep == "sendMessage"]
+    assert userdb.hearts(other)["hearts"] == 110
+    assert any(p.get("chat_id") == other and "100" in p["text"] for p in sent)       # the friend is told
+    assert any(p.get("chat_id") == uid and "110" in p["text"] for p in sent)         # and so is the owner
+    sent = [p for ep, p in replies_to(client, update(303, "/givehearts 5 20", uid)) if ep == "sendMessage"]
+    assert "No user" in sent[-1]["text"]
+    sent = [p for ep, p in replies_to(client, update(304, "/givehearts", uid)) if ep == "sendMessage"]
+    assert "Usage" in sent[-1]["text"]

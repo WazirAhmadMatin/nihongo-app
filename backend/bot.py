@@ -452,6 +452,36 @@ async def admin_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(text, parse_mode="HTML")
 
 
+async def givehearts_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
+    """Owner only: /givehearts <user id> [how many, default 100] gives a user extra hearts."""
+    if not _is_admin(update):
+        return
+    args = ctx.args or []
+    try:
+        uid = int(args[0])
+        n = int(args[1]) if len(args) > 1 else 100
+    except (IndexError, ValueError):
+        await update.message.reply_text("Usage: /givehearts <user id> [how many]\nExample: /givehearts 123456789 100")
+        return
+    try:
+        h = userdb.gift_hearts(uid, n)
+    except KeyError:
+        await update.message.reply_text(f"No user with id {uid}. They need to open the bot first.")
+        return
+    except ValueError:
+        await update.message.reply_text("Give between 1 and 10000 hearts.")
+        return
+    target = userdb.get_user(uid)
+    told = True
+    try:
+        await ctx.bot.send_message(uid, tr(target, "hearts_gift", n=n, h=h["hearts"]))
+    except Exception:
+        told = False
+    name = (target or {}).get("first_name") or uid
+    await update.message.reply_text(f"❤️ Gave {n} hearts to {name} ({uid}). They have {h['hearts']} now."
+                                    + ("" if told else "\n(I couldn't message them.)"))
+
+
 # ── Announcements (owner only) ─────────────────────────────────────────────────
 # /broadcast <text> shows a preview with Send / Cancel. Nothing goes out until Send.
 # A line with just --- splits it: the part above goes to English users, below to Persian.
@@ -639,7 +669,7 @@ def build_app(polling: bool = True) -> Application:
         "name": name_cmd, "exam": exam_cmd, "add": add_cmd, "mywords": mywords_cmd,
         "myid": myid_cmd, "language": language_cmd,
         "stickers": stickers_cmd,
-        "admin": admin_cmd, "broadcast": broadcast_cmd, "post": post_cmd,   # not in the command menu: owner only
+        "admin": admin_cmd, "broadcast": broadcast_cmd, "post": post_cmd, "givehearts": givehearts_cmd,   # not in the command menu: owner only
     }
     app.add_handler(TypeHandler(Update, gate), group=-1)      # channel members only (see channel.py)
     for name, fn in handlers.items():
