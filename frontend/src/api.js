@@ -100,6 +100,12 @@ export const api = {
   // small things only the app sees (cat taps, tracks, screens…); never blocks or throws
   event:       (name, value = '', tier = 0) => post('/events', { name, value: String(value), tier }).catch(() => {}),
 
+  // IT Japanese
+  it:          ()               => get('/it'),
+  itUnit:      (id)             => get(`/it/units/${encodeURIComponent(id)}`),
+  itFinish:    (id, answers)    => post(`/it/finish/${encodeURIComponent(id)}`, { answers }),
+  itAddWord:   (id)             => post('/it/words', { id }),
+
   // stats
   stats:       () => get('/stats'),
   leaderboard: () => get('/leaderboard'),

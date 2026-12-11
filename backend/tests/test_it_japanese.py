@@ -1,0 +1,59 @@
+"""IT Japanese course: content checks and the API."""
+import os, subprocess, sys
+
+import it_japanese
+
+
+def test_it_data_is_clean():
+    r = subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), "..", "..", "tools", "check_it.py")],
+                       capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout
+
+
+def test_every_unit_has_a_mission_and_words():
+    for u in it_japanese.DATA["units"]:
+        assert it_japanese.BY_UNIT["missions"].get(u["id"]), u["id"]
+        assert len(it_japanese.BY_UNIT["vocab"].get(u["id"], [])) >= 10, u["id"]
+
+
+def test_overview_and_unit(client, user):
+    _, h = user
+    o = client.get("/it", headers=h).json()
+    assert len(o["units"]) == 23 and o["counts"]["vocab"] > 500 and o["missions_done"] == 0
+    u = client.get("/it/units/u14", headers=h).json()
+    assert u["unit"]["title_en"] == "Reporting a delay"
+    assert u["missions"] and all("answer" not in q and "why" not in q for q in u["missions"][0]["quiz"])
+    assert client.get("/it/units/nope", headers=h).status_code == 404
+
+
+def test_finish_scores_on_the_server_and_pays_once(client, user):
+    _, h = user
+    m = it_japanese.TASKS["IT-M-09"]
+    right = [q["answer"] for q in m["quiz"]]
+    wrong = [(a + 1) % len(q["options"]) for a, q in zip(right, m["quiz"])]
+    r = client.post("/it/finish/IT-M-09", json={"answers": wrong}, headers=h).json()
+    assert r["pct"] == 0 and not r["passed"] and r["paw_earned"] == 0 and r["answers"] == right
+    r = client.post("/it/finish/IT-M-09", json={"answers": right}, headers=h).json()
+    assert r["passed"] and r["paw_earned"] == it_japanese.PAW
+    again = client.post("/it/finish/IT-M-09", json={"answers": right}, headers=h).json()
+    assert again["paw_earned"] == 0 and again["paw"] == r["paw"]
+    # a worse try later keeps the best score
+    client.post("/it/finish/IT-M-09", json={"answers": wrong}, headers=h)
+    u = client.get("/it/units/u09", headers=h).json()
+    assert u["missions"][0]["best"] == 100
+    assert client.get("/it", headers=h).json()["missions_done"] == 1
+    drill = client.post("/it/finish/IT-D-01", json={"answers": [0]}, headers=h).json()
+    assert drill["total"] == 4
+    assert client.post("/it/finish/IT-X-99", json={"answers": []}, headers=h).status_code == 404
+
+
+def test_add_word_to_reviews_once(client, user):
+    _, h = user
+    vid = it_japanese.BY_UNIT["vocab"]["u12"][0]["id"]
+    r = client.post("/it/words", json={"id": vid}, headers=h).json()
+    assert r["added"]
+    assert client.post("/it/words", json={"id": vid}, headers=h).json()["already"]
+    assert client.get("/words?level=MY", headers=h).json()["total"] == 1
+    u = client.get("/it/units/u12", headers=h).json()
+    assert u["vocab"][0]["added"]
+    assert client.post("/it/words", json={"id": "IT-V-9999"}, headers=h).status_code == 404

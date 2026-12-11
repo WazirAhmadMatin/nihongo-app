@@ -1534,3 +1534,58 @@ input.switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2
 main > .screen, main > .empty { animation: screen-in .22s ease-out both; }
 @keyframes screen-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { main > .screen, main > .empty { animation: none; } }
+
+/* ── IT Japanese ── */
+.it-entry .it-entry-dot { width: 36px; height: 36px; background: var(--sky-soft); color: var(--sky); font-size: 13px; }
+.it-hero { margin: 10px 2px 4px; }
+.it-hero .progress { margin-top: 14px; }
+.it-title { font-size: 26px; font-weight: 600; line-height: 1.25; margin: 6px 2px 2px; }
+.it-sub { font-family: var(--display); font-weight: 600; color: var(--hint); margin: 0 2px; }
+.it-units { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.it-units .step { animation: none; }
+.it-backlink { margin: 6px 0 0; }
+.it-tabs { margin: 16px 0 14px; }
+.it-dialogue { display: grid; gap: 10px; margin: 6px 0 18px; }
+.it-line { max-width: 88%; padding: 10px 14px; border-radius: 18px; background: var(--surface); border: 2px solid var(--edge-soft); }
+.it-line p { margin: 0; }
+.it-line .jp { font-size: 17px; line-height: 1.7; }
+.it-me { justify-self: start; background: var(--sakura-soft); border-color: transparent; border-end-start-radius: 6px; }
+.it-me2 { justify-self: start; background: var(--sun-soft); border-color: transparent; border-end-start-radius: 6px; }
+.it-them { justify-self: end; background: var(--sky-soft); border-color: transparent; border-end-end-radius: 6px; }
+[data-theme="dark"] .it-me, [data-theme="dark"] .it-me2, [data-theme="dark"] .it-them { background: var(--surface); border-color: var(--edge-soft); }
+.it-who { display: block; font: 700 12px var(--display); color: var(--hint); margin-bottom: 2px; }
+.it-en { color: var(--hint); font-size: 13.5px; margin: 2px 0 0; }
+.it-check { margin-top: 8px; }
+.it-q { font-size: 19px; line-height: 1.6; margin: 14px 2px 2px; }
+.it-check .it-en { margin: 0 2px 14px; }
+.it-result { margin-top: 8px; display: grid; gap: 14px; }
+.it-paw { display: inline-flex; align-items: center; gap: 4px; margin-inline-start: 8px; font-weight: 700; }
+.it-review { margin: 0; padding-inline-start: 22px; display: grid; gap: 12px; }
+.it-review p { margin: 2px 0; }
+.it-ok { color: var(--ok); font-weight: 600; } .it-no { color: var(--danger); font-weight: 600; }
+.it-words, .it-phrases { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.it-word, .it-phrase, .it-mail, .it-spec { background: var(--surface); border: 2px solid var(--edge-soft); border-radius: var(--r-lg); padding: 14px 16px; }
+.it-mail, .it-spec { margin-bottom: 14px; }
+.it-word p, .it-phrase p { margin: 2px 0; }
+.it-word-head { display: flex; justify-content: space-between; align-items: start; gap: 8px; }
+.it-term { font-size: 22px; font-weight: 600; margin-inline-end: 10px; }
+.it-reading { color: var(--hint); font-size: 14px; }
+.it-meaning { font-weight: 700; font-family: var(--display); font-size: 16px; }
+.it-word .btn-text { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; }
+.it-word .btn-text:disabled { color: var(--ok); }
+.it-phrase-jp { font-size: 21px; font-weight: 600; line-height: 1.5; }
+.it-when { color: var(--hint); font-size: 14px; }
+.it-ladder { display: grid; gap: 6px; margin: 10px 0; padding: 10px 12px; background: var(--sunken); border-radius: var(--r-md); }
+.it-ladder div { display: grid; grid-template-columns: 92px 1fr; gap: 8px; align-items: baseline; }
+.it-ladder dt { font: 700 12px var(--display); color: var(--hint); }
+.it-ladder dd { margin: 0; font-size: 16px; }
+.it-phrase .it-dialogue { margin: 8px 0 4px; }
+.it-warn { background: var(--sun-soft); color: var(--text); border-radius: 10px; padding: 8px 10px; font-size: 13.5px; margin-top: 8px !important; }
+[data-theme="dark"] .it-warn { background: var(--sunken); }
+.it-mail-title { font-family: var(--display); font-size: 17px; margin: 0 0 4px; }
+.it-subject { margin: 8px 0; font-size: 14px; }
+.it-body { white-space: pre-wrap; font-size: 15px; line-height: 1.8; background: var(--paper); border: 1.5px dashed var(--line);
+  border-radius: var(--r-md); padding: 12px 14px; margin: 8px 0 12px; overflow-wrap: anywhere; }
+.it-gist { margin: 12px 0 4px; font-size: 14px; }
+.it-tips { margin: 0; padding-inline-start: 20px; color: var(--hint); font-size: 13.5px; display: grid; gap: 3px; }
+.it-spec .it-check { border-top: 2px dashed var(--line); padding-top: 4px; }
