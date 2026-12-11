@@ -29,30 +29,74 @@ AUDIO_URL = os.getenv("CHANNEL_AUDIO_URL", "https://raw.githubusercontent.com/Wa
 _kanji: dict | None = None
 
 
-def clip_bytes(word_id: str) -> bytes | None:
+def clip_bytes(word_id: str, folder: str | None = None, url: str | None = None) -> bytes | None:
     """The spoken clip: from disk when it's there, otherwise from the repo."""
-    path = os.path.join(AUDIO, f"{word_id}.ogg")
+    folder, url = folder or AUDIO, url or AUDIO_URL
+    path = os.path.join(folder, f"{word_id}.ogg")
     if os.path.exists(path):
         with open(path, "rb") as f:
             return f.read()
-    if not voices_of(word_id):
+    if not voices_of(word_id, folder):
         return None                                  # never recorded
     import urllib.request
     try:
-        with urllib.request.urlopen(AUDIO_URL + f"{word_id}.ogg", timeout=8) as r:
+        with urllib.request.urlopen(url + f"{word_id}.ogg", timeout=8) as r:
             return r.read()
     except Exception:
         return None
 
 
-def voices_of(word_id: str) -> list[str]:
-    """Who speaks in a clip (data/audio/voices.json, written by tools/build_voices.py)."""
+def voices_of(word_id: str, folder: str | None = None) -> list[str]:
+    """Who speaks in a clip (voices.json beside the clips, written by the voice builders)."""
     import json
     try:
-        with open(os.path.join(AUDIO, "voices.json"), encoding="utf-8") as f:
+        with open(os.path.join(folder or AUDIO, "voices.json"), encoding="utf-8") as f:
             return json.load(f).get(word_id, [])
     except (OSError, ValueError):
         return []
+
+
+PHRASE_AUDIO = os.path.join(DATA, "phrase_audio")    # tools/build_voices_sbv2.py --phrases
+PHRASE_AUDIO_URL = AUDIO_URL.replace("/audio/", "/phrase_audio/")
+
+
+def phrases() -> list[dict]:
+    """Phrases ready to post (data/phrases.json, status ok)."""
+    import json
+    try:
+        with open(os.path.join(DATA, "phrases.json"), encoding="utf-8") as f:
+            return [p for p in json.load(f) if p.get("status") == "ok"]
+    except (OSError, ValueError):
+        return []
+
+
+def pick_phrase() -> dict | None:
+    """The next phrase not posted yet, in order; when all have been posted, start again."""
+    ready = phrases()
+    if not ready:
+        return None
+    with userdb.conn() as c:
+        used = {r["key"][11:] for r in c.execute(
+            "SELECT key FROM counters WHERE user_id=-1 AND key LIKE ?", ("chanphrase:%",)).fetchall()}
+        fresh = [p for p in ready if p["id"] not in used]
+        if not fresh:
+            c.execute("DELETE FROM counters WHERE user_id=-1 AND key LIKE ?", ("chanphrase:%",))
+            fresh = ready
+        p = fresh[0]
+        c.execute("INSERT INTO counters(user_id, key, value) VALUES (-1, ?, 1) ON CONFLICT(user_id, key) DO NOTHING",
+                  (f"chanphrase:{p['id']}",))
+    return p
+
+
+def phrase_caption(p: dict) -> str:
+    e = html.escape
+    kind = {"grammar": "Grammar", "slang": "Slang"}.get(p.get("source"), "Phrase")
+    lines = [f"💬 <b>{e(p['phrase'])}</b>  {e(p['meaning'])}", f"<i>{e(p.get('when') or '')}</i>", ""]
+    forms = [(n, p["register"].get(k)) for n, k in (("Casual", "casual"), ("Polite", "polite"), ("Very polite", "very_polite"))]
+    lines += [f"• {n}: {e(v)}" for n, v in forms if v]
+    if p.get("warning"):
+        lines += ["", f"⚠️ {e(p['warning'])}"]
+    return "\n".join(lines + ["", _tags(p["level"], kind, "Phrase")])
 
 
 def kanji_data() -> dict:
@@ -187,7 +231,7 @@ def quiz_post(w: dict) -> dict:
 
 
 def plan(at: dt.datetime, n: int = 0) -> tuple[str, str]:
-    """(kind, look) for a slot. In Japan time: 14:00 fill in the blank, 20:00 three words of a topic
+    """(kind, look) for a slot. In Japan time: 17:00 a phrase, 14:00 fill in the blank, 20:00 three words of a topic
     (Sundays: the week's words), 23:00 the night look; the rest one word."""
     jst = at.astimezone(dt.timezone(dt.timedelta(hours=9)))
     look = "night" if jst.hour >= 22 or jst.hour < 6 else "day"
@@ -197,8 +241,8 @@ def plan(at: dt.datetime, n: int = 0) -> tuple[str, str]:
         return "blank", look
     if jst.hour == 11:
         return "kanji", look
-    if jst.hour == 17 and os.getenv("CHANNEL_POST_QUIZ", "") == "1":
-        return "quiz", look
+    if jst.hour == 17:
+        return ("quiz" if os.getenv("CHANNEL_POST_QUIZ", "") == "1" else "phrase"), look
     return "word", look
 
 
@@ -241,17 +285,19 @@ async def post(bot, kind: str = "word", look: str = "day") -> str:
     learn = InlineKeyboardMarkup([[InlineKeyboardButton("🐱 Learn with the cat",
                                                         url=f"https://t.me/{me}?start=channel")]])
 
-    async def photo(make, text, fallback, speak=None):
+    async def photo(make, text, fallback, speak=None, phrase=None):
         try:
             msg = await bot.send_photo(target(), make(), caption=text, parse_mode=ParseMode.HTML, reply_markup=learn)
         except Exception as e:                       # the picture failed: the text still goes out
             if "rights" in str(e).lower() or "chat not found" in str(e).lower():
                 raise
             msg = await bot.send_message(target(), fallback, parse_mode=ParseMode.HTML, reply_markup=learn)
-        sound = clip_bytes(speak["id"]) if speak else None
+        sound = clip_bytes(speak["id"]) if speak else clip_bytes(phrase["id"], PHRASE_AUDIO, PHRASE_AUDIO_URL) if phrase else None
+        speak = speak or (phrase and {"id": phrase["id"], "kanji": phrase["phrase"], "reading": phrase["reading"]})
         if sound:                                    # listen: the word, then the example
             try:
-                credit = " / ".join(v if ":" in v else f"VOICEVOX:{v}" for v in voices_of(speak["id"]))
+                credit = " / ".join(v if ":" in v else f"VOICEVOX:{v}"
+                                    for v in voices_of(speak["id"], PHRASE_AUDIO if phrase else None))
                 cap = f"🔊 {html.escape(_head(speak))}" + (f"\n<i>{html.escape(credit)}</i>" if credit else "")
                 await bot.send_voice(target(), sound, caption=cap, parse_mode=ParseMode.HTML,
                                      reply_to_message_id=getattr(msg, "message_id", None), disable_notification=True)
@@ -299,6 +345,14 @@ async def post(bot, kind: str = "word", look: str = "day") -> str:
             await photo(lambda: postcard.render_blank(w, [d["text"] for d in details], me, theme=look, number=n),
                         blank_caption(w, letter), blank_caption(w, letter))
             return w["id"]
+        kind = "word"
+    if kind == "phrase":
+        p = pick_phrase()
+        if p:
+            n = next_number()
+            await photo(lambda: postcard.render_phrase(p, me, theme=look, number=n), phrase_caption(p),
+                        phrase_caption(p), phrase=p)
+            return p["id"]
         kind = "word"
     if kind == "quiz":
         w = pick_word()

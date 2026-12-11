@@ -31,7 +31,7 @@ def test_a_slot_late_in_the_day_posts_after_midnight(monkeypatch):
 def test_the_days_plan():
     # Thursday 10 Dec 2026, Japan time 08 11 14 17 20 23
     plans = [cp.plan(cp.due_slot(at(h, 5, day=d))[2]) for h, d in ((23, 9), (2, 10), (5, 10), (8, 10), (11, 10), (14, 10))]
-    assert [p[0] for p in plans] == ["word", "kanji", "blank", "word", "trio", "word"]
+    assert [p[0] for p in plans] == ["word", "kanji", "blank", "phrase", "trio", "word"]
     assert [p[1] for p in plans] == ["day"] * 5 + ["night"]
     assert cp.plan(at(11, 5, day=13))[0] == "week"                    # Sunday 20:00 in Japan
 
@@ -187,3 +187,27 @@ def test_voice_credit(monkeypatch, tmp_path):
     (tmp_path / "voices.json").write_text(json.dumps({"N5-0959": ["冥鳴ひまり", "青山龍星"]}), encoding="utf-8")
     monkeypatch.setattr(cp, "AUDIO", str(tmp_path))
     assert cp.voices_of("N5-0959") == ["冥鳴ひまり", "青山龍星"] and cp.voices_of("N5-0001") == []
+
+
+def test_phrase_posts(client, monkeypatch):
+    import io
+    from PIL import Image
+    import postcard
+    monkeypatch.setenv("REQUIRED_CHANNEL", "@NihongoLandRN5")
+    monkeypatch.setattr(cp, "clip_bytes", lambda *a: b"OggS")
+    ready = cp.phrases()
+    assert len(ready) >= 30 and all(p["status"] == "ok" for p in ready)
+    for p in ready:                                                  # every card can be drawn
+        assert Image.open(io.BytesIO(postcard.render_phrase(p, "b"))).size == (1080, 1350)
+    bot = FakeBot()
+    first = asyncio.run(cp.post(bot, "phrase"))
+    second = asyncio.run(cp.post(bot, "phrase"))
+    assert first != second                                           # in order, no repeats
+    assert bot.sent[0][0] == "photo" and bot.sent[1][0] == "voice" and "#Phrase" in bot.sent[0][2]
+
+
+def test_phrase_data_is_clean():
+    import subprocess, sys, os
+    r = subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), "..", "..", "tools", "check_phrases.py")],
+                       capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout

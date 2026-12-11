@@ -7,7 +7,7 @@ on:
       main:    { description: "Main voice", default: "jvnv-F1-jp" }
       man:     { description: "Man's voice", default: "jvnv-M1-jp" }
       woman2:  { description: "Second woman's voice", default: "jvnv-F2-jp" }
-      levels:  { description: "Levels, comma separated", default: "N5,N4,N3,N2,N1" }
+      levels:  { description: "Levels, comma separated, or 'phrases' for the phrase clips", default: "N5,N4,N3,N2,N1" }
       ids:     { description: "Only these word ids (empty = all)", default: "" }
       out:     { description: "Folder for the clips", default: "backend/data/audio" }
       try:     { description: "Try several main voices side by side (comma separated), into out/<voice>", default: "" }
@@ -37,6 +37,6 @@ jobs:
           git config user.name "voices-bot"
           git config user.email "voices-bot@users.noreply.github.com"
           git checkout -B "${{ inputs.branch }}"
-          git add "${{ inputs.out }}"
+          git add "${{ inputs.out }}" backend/data/phrase_audio 2>/dev/null || git add "${{ inputs.out }}"
           git commit -m "Spoken words (Style-Bert-VITS2): ${{ inputs.main }}, ${{ inputs.man }}, ${{ inputs.woman2 }}" || echo "nothing new"
           git push -f origin "${{ inputs.branch }}"
