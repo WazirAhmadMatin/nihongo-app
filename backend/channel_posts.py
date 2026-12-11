@@ -1,12 +1,12 @@
-"""A post in the channel every 3 hours, made from the app's own words, in English.
+"""Five posts a day in the channel, made from the app's own words, in English.
 
-The 30-minute reminder run (/reminders/run) calls run(); a post goes out once per
-slot (CHANNEL_POST_HOURS, UTC hours, default 23,2,5,8,11,14 = every 3 hours from 08:00 to 23:00
-in Japan, nothing at night). See plan(): word cards, a fill-in-the-blank at 14:00, three words of a
-topic at 20:00 (Sundays: the week's words), the kanji of a word at 11:00, the night look at 23:00;
-word and kanji posts get a voice message (data/audio); quiz polls are ready but off
-(CHANNEL_POST_QUIZ=1 puts one at 17:00).
-Words come from N5 and N4 (mostly N5) and aren't repeated until all have been posted.
+Vercel's crons call /channel-posts/run; a post goes out once per slot (CHANNEL_POST_HOURS,
+UTC hours, default 23,2,5,8,11 = 08:00, 11:00, 14:00, 17:00 and 20:00 in Japan). See plan():
+word cards, the kanji of a word at 11:00, a fill-in-the-blank at 14:00, a phrase at 17:00,
+three words of a topic at 20:00 (Sundays: the week's words). Readers live all over the world,
+so no post says or looks like a time of day. Word and phrase posts get a voice message;
+quiz polls are ready but off (CHANNEL_POST_QUIZ=1 puts one at 17:00).
+Words come from all levels (mostly N5 and N4) and aren't repeated until all have been posted.
 The bot must be an admin of the channel with the right to post.
 """
 import datetime as dt
@@ -110,7 +110,7 @@ def kanji_data() -> dict:
 
 
 def hours() -> list[int]:
-    raw = os.getenv("CHANNEL_POST_HOURS", "2,5,8,11,14,23")
+    raw = os.getenv("CHANNEL_POST_HOURS", "2,5,8,11,23")
     return sorted({int(h) % 24 for h in raw.split(",") if h.strip().isdigit()})
 
 
@@ -232,9 +232,10 @@ def quiz_post(w: dict) -> dict:
 
 def plan(at: dt.datetime, n: int = 0) -> tuple[str, str]:
     """(kind, look) for a slot. In Japan time: 17:00 a phrase, 14:00 fill in the blank, 20:00 three words of a topic
-    (Sundays: the week's words), 23:00 the night look; the rest one word."""
+    (Sundays: the week's words); the rest one word. Always the day look: readers live in every time zone,
+    so no post says (or looks like) morning or night."""
     jst = at.astimezone(dt.timezone(dt.timedelta(hours=9)))
-    look = "night" if jst.hour >= 22 or jst.hour < 6 else "day"
+    look = "day"
     if jst.hour == 20:
         return ("week" if jst.weekday() == 6 else "trio"), look
     if jst.hour == 14:

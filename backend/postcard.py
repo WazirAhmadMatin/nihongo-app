@@ -22,7 +22,7 @@ INK, HINT, ACCENT, ACCENT_DEEP = "#22254a", "#6c7197", "#5b5bf0", "#3a37b8"
 SUNKEN, SUN_SOFT = "#f1f2fd", "#ffe9a8"
 THEMES = {
     "day":   dict(bg="#eef0ff", blobs=("#ffe1ec", "#dceaff", "#ffe1ec", "#dceaff"), dots="#dfe2fb",
-                  head=HINT, foot=ACCENT_DEEP, cats=("hello", "study", "yatta", "streak")),
+                  head=HINT, foot=ACCENT_DEEP, cats=("study", "yatta", "streak")),
     "night": dict(bg="#191a33", blobs=("#2b2452", "#1e2b55", "#2b2452", "#1e2b55"), dots="#26284a",
                   head="#a7abd6", foot="#b9b8ff", cats=("oyasumi",)),
 }

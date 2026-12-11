@@ -13,13 +13,13 @@ def at(h, m=0, day=10):
     return dt.datetime(2026, 12, day, h, m, tzinfo=dt.timezone.utc)
 
 
-def test_slots_every_3_hours():
-    assert cp.hours() == [2, 5, 8, 11, 14, 23]                     # 08:00-23:00 in Japan
-    assert cp.due_slot(at(17, 30)) is None and cp.due_slot(at(20, 30)) is None   # no night posts
+def test_five_slots_a_day():
+    assert cp.hours() == [2, 5, 8, 11, 23]                         # 08:00-20:00 in Japan, every 3 hours
+    assert cp.due_slot(at(14, 5)) is None                           # no 23:00 (Japan) post any more
+    assert cp.due_slot(at(17, 30)) is None and cp.due_slot(at(20, 30)) is None
     assert cp.due_slot(at(11, 15))[0] == "2026-12-10@11"
     assert cp.due_slot(at(12, 59))[0] == "2026-12-10@11"        # a late run still posts
-    assert cp.due_slot(at(13, 30)) is None                       # too late: wait for 14:00
-    assert cp.due_slot(at(0, 30))[0] == "2026-12-09@23"           # after midnight: last night's slot
+    assert cp.due_slot(at(0, 30))[0] == "2026-12-09@23"           # after midnight UTC: the 08:00 (Japan) slot
     assert cp.due_slot(at(23, 40))[0] == "2026-12-10@23"
 
 
@@ -29,10 +29,10 @@ def test_a_slot_late_in_the_day_posts_after_midnight(monkeypatch):
 
 
 def test_the_days_plan():
-    # Thursday 10 Dec 2026, Japan time 08 11 14 17 20 23
-    plans = [cp.plan(cp.due_slot(at(h, 5, day=d))[2]) for h, d in ((23, 9), (2, 10), (5, 10), (8, 10), (11, 10), (14, 10))]
-    assert [p[0] for p in plans] == ["word", "kanji", "blank", "phrase", "trio", "word"]
-    assert [p[1] for p in plans] == ["day"] * 5 + ["night"]
+    # Thursday 10 Dec 2026, Japan time 08 11 14 17 20
+    plans = [cp.plan(cp.due_slot(at(h, 5, day=d))[2]) for h, d in ((23, 9), (2, 10), (5, 10), (8, 10), (11, 10))]
+    assert [p[0] for p in plans] == ["word", "kanji", "blank", "phrase", "trio"]
+    assert [p[1] for p in plans] == ["day"] * 5                    # no night look: readers are in every time zone
     assert cp.plan(at(11, 5, day=13))[0] == "week"                    # Sunday 20:00 in Japan
 
 
@@ -90,7 +90,7 @@ def test_one_post_per_slot(client, monkeypatch):
     assert "start=channel" in str(bot.sent[0][3]["reply_markup"])
     before = len(bot.sent)
     assert asyncio.run(cp.run(bot, at(11, 35))) is None and len(bot.sent) == before     # same slot: nothing
-    asyncio.run(cp.run(bot, at(14, 5)))
+    asyncio.run(cp.run(bot, at(23, 5)))
     photos = [s for s in bot.sent if s[0] == "photo"]
     assert len(photos) == 2                                                          # one post per slot
 
