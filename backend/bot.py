@@ -453,22 +453,25 @@ async def admin_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
 
 
 async def givehearts_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
-    """Owner only: /givehearts <user id> [how many, default 100] gives a user extra hearts."""
+    """Owner only: /givehearts <@username or user id> [how many, default 100] gives a user extra hearts."""
     if not _is_admin(update):
         return
     args = ctx.args or []
     try:
-        uid = int(args[0])
+        who = args[0]
         n = int(args[1]) if len(args) > 1 else 100
     except (IndexError, ValueError):
-        await update.message.reply_text("Usage: /givehearts <user id> [how many]\nExample: /givehearts 123456789 100")
+        await update.message.reply_text("Usage: /givehearts <@username or user id> [how many]\n"
+                                        "Example: /givehearts @matin 100")
+        return
+    uid = userdb.find_user(who)
+    if uid is None:
+        await update.message.reply_text(f"No user {who} found. They need to open the bot first "
+                                        "(and a username only works if they have one in Telegram).")
         return
     try:
         h = userdb.gift_hearts(uid, n)
-    except KeyError:
-        await update.message.reply_text(f"No user with id {uid}. They need to open the bot first.")
-        return
-    except ValueError:
+    except (KeyError, ValueError):
         await update.message.reply_text("Give between 1 and 10000 hearts.")
         return
     target = userdb.get_user(uid)
@@ -477,9 +480,8 @@ async def givehearts_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         await ctx.bot.send_message(uid, tr(target, "hearts_gift", n=n, h=h["hearts"]))
     except Exception:
         told = False
-    name = (target or {}).get("first_name") or uid
-    await update.message.reply_text(f"❤️ Gave {n} hearts to {name} ({uid}). They have {h['hearts']} now."
-                                    + ("" if told else "\n(I couldn't message them.)"))
+    await update.message.reply_text(f"❤️ Gave {n} hearts to {userdb.display_name(target)} ({uid}). "
+                                    f"They have {h['hearts']} now." + ("" if told else "\n(I couldn't message them.)"))
 
 
 # ── Announcements (owner only) ─────────────────────────────────────────────────

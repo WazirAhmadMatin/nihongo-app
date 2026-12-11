@@ -193,7 +193,7 @@ def test_givehearts_only_for_the_owner(client, user, monkeypatch):
     import userdb
     uid, _ = user
     other = uid + 7
-    userdb.ensure_user(other, "Friend")
+    userdb.ensure_user(other, "Friend", "Friend_Cat")
     monkeypatch.setattr(userdb, "HEARTS_MAX", 10)
     monkeypatch.setenv("ADMIN_CHAT_ID", str(uid + 1))
     assert not [c for c in replies_to(client, update(301, f"/givehearts {other}", uid)) if c[0] == "sendMessage"]
@@ -203,7 +203,13 @@ def test_givehearts_only_for_the_owner(client, user, monkeypatch):
     assert userdb.hearts(other)["hearts"] == 110
     assert any(p.get("chat_id") == other and "100" in p["text"] for p in sent)       # the friend is told
     assert any(p.get("chat_id") == uid and "110" in p["text"] for p in sent)         # and so is the owner
+    replies_to(client, update(305, "/givehearts @friend_cat 5", uid))          # by username, any case
+    assert userdb.hearts(other)["hearts"] == 115
+    replies_to(client, update(306, "/givehearts Friend_Cat", uid))
+    assert userdb.hearts(other)["hearts"] == 215
     sent = [p for ep, p in replies_to(client, update(303, "/givehearts 5 20", uid)) if ep == "sendMessage"]
+    assert "No user" in sent[-1]["text"]
+    sent = [p for ep, p in replies_to(client, update(307, "/givehearts @nobody_here", uid)) if ep == "sendMessage"]
     assert "No user" in sent[-1]["text"]
     sent = [p for ep, p in replies_to(client, update(304, "/givehearts", uid)) if ep == "sendMessage"]
     assert "Usage" in sent[-1]["text"]

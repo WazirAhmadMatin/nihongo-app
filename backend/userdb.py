@@ -898,6 +898,19 @@ def change_hearts(user_id: int, delta: int, gift: bool = False) -> dict:
     return hearts(user_id)
 
 
+def find_user(who: str) -> Optional[int]:
+    """A user id from a Telegram id ("123456789") or a username ("@name" or "name")."""
+    who = (who or "").strip()
+    if who.lstrip("-").isdigit():
+        return int(who) if get_user(int(who)) else None
+    name = who.lstrip("@").lower()
+    if not name:
+        return None
+    with conn() as c:
+        row = c.execute("SELECT user_id FROM users WHERE LOWER(username)=?", (name,)).fetchone()
+    return row["user_id"] if row else None
+
+
 def gift_hearts(user_id: int, n: int) -> dict:
     """The owner gives a user n extra hearts (they can go above the daily maximum)."""
     if not get_user(user_id):
