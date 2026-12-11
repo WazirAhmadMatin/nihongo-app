@@ -9,10 +9,9 @@ on:
       woman2:  { description: "Second woman's voice", default: "jvnv-F2-jp" }
       levels:  { description: "Levels, comma separated", default: "N5,N4,N3,N2,N1" }
       ids:     { description: "Only these word ids (empty = all)", default: "" }
-      limit:   { description: "Only the first N words (0 = all)", default: "0" }
       out:     { description: "Folder for the clips", default: "backend/data/audio" }
       try:     { description: "Try several main voices side by side (comma separated), into out/<voice>", default: "" }
-      style:   { description: "Main voice style (all = try every style)", default: "Neutral" }
+      styles:  { description: "Styles: main,second woman (main 'all' = try every style)", default: "Neutral,Neutral" }
       tune:    { description: "Delivery: plain, calm, calmer (comma separated to try)", default: "calm" }
       branch:  { description: "Branch to push the clips to", default: "voices-natural" }
 permissions:
@@ -32,7 +31,7 @@ jobs:
           pip install -q "numpy<2"     # the Open JTalk wheel is built for numpy 1
           python -c "import pyopenjtalk, numpy; print('numpy', numpy.__version__)"
       - name: Speak
-        run: python tools/build_voices_sbv2.py --main "${{ inputs.main }}" --man "${{ inputs.man }}" --woman2 "${{ inputs.woman2 }}" --levels "${{ inputs.levels }}" --ids "${{ inputs.ids }}" --limit "${{ inputs.limit }}" --out "${{ inputs.out }}" --try-mains "${{ inputs.try }}" --tune "${{ inputs.tune }}" --style "${{ inputs.style }}"
+        run: python tools/build_voices_sbv2.py --main "${{ inputs.main }}" --man "${{ inputs.man }}" --woman2 "${{ inputs.woman2 }}" --levels "${{ inputs.levels }}" --ids "${{ inputs.ids }}" --out "${{ inputs.out }}" --try-mains "${{ inputs.try }}" --tune "${{ inputs.tune }}" --styles "${{ inputs.styles }}"
       - name: Push the clips
         run: |
           git config user.name "voices-bot"

@@ -27,8 +27,13 @@ a.add_argument("--limit", type=int, default=0)
 a.add_argument("--out", default=os.path.join(HERE, "..", "backend", "data", "audio"))
 a.add_argument("--try-mains", default="", help="comma separated: record the words once per main voice, into out/<voice>")
 a.add_argument("--style", default="Neutral", help="style of the main voice; 'all' records every style (to try)")
+a.add_argument("--woman2-style", default="Neutral", help="style of the second woman's voice")
+a.add_argument("--styles", default="", help="main,woman2 styles in one argument (the workflow's form)")
 a.add_argument("--tune", default="calm", help="delivery preset; comma separated to try several (into out/<voice>-<preset>)")
 args = a.parse_args()
+if args.styles:
+    st = (args.styles.split(",") + ["Neutral"])[:2]
+    args.style, args.woman2_style = st[0] or "Neutral", st[1] or "Neutral"
 
 import time
 from huggingface_hub import hf_hub_download
@@ -63,8 +68,9 @@ VOICES = {                                  # name: (repo, weights file) as publ
     "koharune-ami": ("litagin/sbv2_koharune_ami", "koharune-ami/koharune-ami.safetensors"),
     "amitaro": ("litagin/sbv2_amitaro", "amitaro/amitaro.safetensors"),
 }
-CREDIT = {"jvnv-F1-jp": "JVNV F1", "jvnv-F2-jp": "JVNV F2", "jvnv-M1-jp": "JVNV M1", "jvnv-M2-jp": "JVNV M2",
-          "koharune-ami": "小春音アミ", "amitaro": "あみたろ"}
+CREDIT = {"jvnv-F1-jp": "Voice: JVNV F1", "jvnv-F2-jp": "Voice: JVNV F2", "jvnv-M1-jp": "Voice: JVNV M1",
+          "jvnv-M2-jp": "Voice: JVNV M2", "koharune-ami": "Voice: 小春音アミ (あみたろの声素材工房)",
+          "amitaro": "Voice: あみたろ (あみたろの声素材工房)"}
 ASSETS = os.path.join(HERE, "..", ".sbv2_models")
 
 
@@ -100,7 +106,8 @@ TUNE = TUNES["calm"]
 
 def say(text, role, speed=1.0):
     m, t = MODELS[ROLES[role]], TUNE
-    style = STYLE if role == "main" and STYLE in m.style2id else ("Neutral" if "Neutral" in m.style2id else next(iter(m.style2id)))
+    want = STYLE if role == "main" else args.woman2_style if role == "woman2" else "Neutral"
+    style = want if want in m.style2id else ("Neutral" if "Neutral" in m.style2id else next(iter(m.style2id)))
     sr, audio = m.infer(text=text, language=Languages.JP, length=t["length"] / speed, sdp_ratio=t["sdp_ratio"],
                         noise=t["noise"], noise_w=t["noise_w"], style=style, style_weight=t["style_weight"],
                         intonation_scale=t["intonation_scale"], line_split=False,
