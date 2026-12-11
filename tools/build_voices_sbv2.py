@@ -74,7 +74,7 @@ def load(name):
     print("voice", name, "->", repo, weights, flush=True)
     m = TTSModel(model_path=w, config_path=paths["config.json"], style_vec_path=paths["style_vectors.npy"], device="cpu")
     m.load()
-    m.net_g = m.net_g.float()
+    m._TTSModel__net_g = m._TTSModel__net_g.float()     # the library keeps the network private
     return m
 
 
