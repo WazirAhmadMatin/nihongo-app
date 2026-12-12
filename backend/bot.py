@@ -435,9 +435,13 @@ async def admin_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     if not _is_admin(update):
         return
     import html
+    import analytics
+    pct = lambda k, n: f"{round(100 * k / n)}% ({k}/{n})" if n else "-"
+    rank = lambda pairs: "\n".join(f"{i}. {html.escape(x or '?')} · {k}" for i, (x, k) in enumerate(pairs, 1)) or "-"
     from datetime import datetime
     from zoneinfo import ZoneInfo
     n = userdb.app_numbers()
+    a = analytics.numbers()
     tz = ZoneInfo(userdb.DEFAULT_TZ)
     who = "\n".join(
         f"• {html.escape(u['first_name'] or '?')}" + (f" (@{html.escape(u['username'])})" if u.get("username") else "")
@@ -448,6 +452,13 @@ async def admin_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
             f"🔥 Active today: {n['active_today']} · last 7 days: {n['active_week']}\n"
             f"✍️ Answers so far: {n['answers']}\n"
             f"🚫 Blocked the bot: {n['blocked']}\n\n"
+            f"<b>Opening the app</b>\n"
+            f"📱 Today: {a['open_today']} · last 7 days: {a['open_week']}\n"
+            f"🆕 New per day: {' '.join(str(k) for _, k in a['new_by_day'])} (oldest → today)\n"
+            f"↩️ Came back next day: {pct(*a['back_d1'])} · after a week: {pct(*a['back_d7'])}\n"
+            f"💔 Out of hearts today: {a['hearts_out']}\n\n"
+            f"<b>Screens (7 days)</b>\n{rank(a['screens'])}\n\n"
+            f"<b>Most tapped (7 days)</b>\n{rank(a['taps'])}\n\n"
             f"<b>Newest</b>\n{who}")
     await update.message.reply_text(text, parse_mode="HTML")
 

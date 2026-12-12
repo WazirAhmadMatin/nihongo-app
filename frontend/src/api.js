@@ -1,7 +1,7 @@
 export const BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000'
 
 // Telegram signs initData; the backend verifies it to know who you are.
-function authHeaders() {
+export function authHeaders() {
   const initData = window.Telegram?.WebApp?.initData
   if (initData) return { 'X-Telegram-Init-Data': initData }
   const dev = import.meta.env.VITE_DEV_USER

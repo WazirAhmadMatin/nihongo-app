@@ -5,6 +5,7 @@ import { useT, meaningOf, exampleOf } from '../i18n'
 import { useFocus } from '../hooks/useTelegram'
 import { Art } from '../art'
 import Trail from '../Trail'
+import WordVoice, { stopVoice } from '../WordVoice'
 
 // Again / Hard / Good / Easy. `nextDays` mirrors the server's schedule so each
 // button can say roughly when the word comes back.
@@ -82,6 +83,7 @@ export default function ReviewTab({ onDone, onQuiz }) {
 
   function grade(g) {
     if (!item || !shown) return
+    stopVoice()
     window.Telegram?.WebApp?.HapticFeedback?.impactOccurred?.(g === 0 ? 'medium' : 'light')
     // move on now
     setSession(s => ({ done: s.done + 1, again: s.again + (g === 0 ? 1 : 0) }))
@@ -156,7 +158,7 @@ export default function ReviewTab({ onDone, onQuiz }) {
       <div className={`tango ${turning ? 'turn' : ''}`} onClick={reveal}
         role={shown ? undefined : 'button'} aria-label={shown ? undefined : t('showAnswerBtn')}
         style={{ cursor: shown ? 'default' : 'pointer' }}>
-        <div className="tango-meta"><LevelTag level={w.level} /></div>
+        <div className="tango-meta"><LevelTag level={w.level} />{shown && <WordVoice word={w} label={t('listen')} />}</div>
         <div className="tango-word" style={{ fontSize: wordSize(w.kanji) }}>{w.kanji}</div>
 
         {shown ? (

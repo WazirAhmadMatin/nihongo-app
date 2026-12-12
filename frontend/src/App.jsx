@@ -10,6 +10,9 @@ import Icon from './Icon'
 import SoundToggle from './SoundToggle'
 import { music } from './music'
 import BadgePopup, { showBadges } from './badges/BadgePopup'
+import { startTracking, trackScreen } from './track'
+
+startTracking()
 
 // Only the home screen is in the first download; each section loads when opened.
 // After a new deploy, an app left open still points at the old section files,
@@ -89,6 +92,7 @@ export default function App() {
 
   // calm music everywhere; the quiz switches to its own track while questions are on screen
   useEffect(() => { music.setScene('calm') }, [])
+  useEffect(() => { trackScreen(path || 'home') }, [path])
 
   const loadMe = useCallback(() => {
     api.me().then(d => {

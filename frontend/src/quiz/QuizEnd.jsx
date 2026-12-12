@@ -13,6 +13,7 @@ import { api } from '../api'
 import { timerMode } from '../badges/badges'
 import { PAW_FROM } from '../paw'
 import CatClip from '../CatClip'
+import WordVoice from '../WordVoice'
 
 // What the quiz paid in paw points: score, then the bonus (or cut) for its length and timer
 function PawEarned({ paw, total, secs, pct, have, refillCost, stopped }) {
@@ -161,6 +162,7 @@ function AnswerRow({ h, refEl, open, onToggle }) {
       </button>
       {open && (
         <div className="ans-more">
+          <div className="ans-voice"><WordVoice word={h.word} label={t('listen')} /></div>
           <ul className="ans-opts">
             {h.choices.map(c => {
               const picked = c.text === h.picked
