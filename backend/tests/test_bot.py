@@ -86,6 +86,7 @@ def test_admin_numbers_only_for_the_owner(client, user, monkeypatch):
     monkeypatch.setenv("ADMIN_CHAT_ID", str(uid))
     sent = [p for ep, p in replies_to(client, update(202, "/admin", uid)) if ep == "sendMessage"]
     assert sent and "Users: <b>" in sent[0]["text"] and "Newest" in sent[0]["text"]
+    assert "Opening the app" in sent[0]["text"] and "Most tapped" in sent[0]["text"] and "Came back next day" in sent[0]["text"]
     n = userdb.app_numbers()
     assert n["users"] >= 1 and n["new_today"] >= 1 and isinstance(n["latest"], list)
 

@@ -1643,3 +1643,10 @@ main > .screen, main > .empty { animation: screen-in .22s ease-out both; }
 .it-phrase .it-word-head { align-items: center; }
 .it-phrase .it-phrase-jp { margin: 0; }
 .it-jp.is-big { font-size: 21px; font-weight: 600; }
+
+/* Word voice (review cards, quiz answers) */
+.word-voice { width: 34px; height: 34px; border-radius: 50%; display: inline-grid; place-items: center; align-self: center;
+  background: var(--surface); color: var(--accent); border: 1.5px solid var(--edge-soft); cursor: pointer; }
+.word-voice.is-on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.tango-meta .word-voice { margin-top: -6px; }
+.ans-voice { display: flex; justify-content: flex-end; margin-bottom: 6px; }

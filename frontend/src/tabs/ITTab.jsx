@@ -7,6 +7,7 @@ import { api } from '../api'
 import { useT } from '../i18n'
 import { Art } from '../art'
 import Icon from '../Icon'
+import { trackScreen } from '../track'
 
 const S = {
   en: {
@@ -380,6 +381,7 @@ function Unit({ id, next, onBack, onNext }) {
   const [en, setEn] = remembered('itEn', true)
   const clips = useClips()
   const player = usePlayer()
+  useEffect(() => { trackScreen(`it/${id}`) }, [id])
   useEffect(() => { setU(null); setTab('story'); api.itUnit(id).then(setU).catch(e => setErr(e.message)); window.scrollTo(0, 0) }, [id])
   useEffect(() => () => player.stop(), [id])                       // leaving a step stops the sound
   if (err) return <div className="empty">{err}</div>

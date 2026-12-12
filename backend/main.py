@@ -16,7 +16,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-import alerts, gifs, it_japanese, rewards, romaji, userdb, vocab
+import alerts, analytics, gifs, it_japanese, rewards, romaji, userdb, vocab
 import logging
 log = logging.getLogger("api")
 from auth import current_user, DEV_MODE
@@ -122,6 +122,9 @@ class GradeRequest(BaseModel):
 
 class WordIdRequest(BaseModel):
     word_id: str
+
+class TrackRequest(BaseModel):
+    items: list[dict] = []
 
 class ITFinishRequest(BaseModel):
     answers: list[int]
@@ -252,6 +255,7 @@ def client_error(err: ClientError):
 @app.get("/me")
 def get_me(uid: int = Depends(me)):
     user = userdb.get_user(uid)
+    analytics.visit(uid)                    # for /admin: who opens the app each day
     r = rewards.on_open(uid, user)          # first: a Nap Day may keep yesterday in the streak
     levels = userdb.levels(uid, user)       # before the queue: a level that isn't open is put back
     q = userdb.queue(uid, limit=0)
@@ -327,6 +331,12 @@ def review_add(req: WordIdRequest, uid: int = Depends(me)):
         raise HTTPException(404, "Word not found.")
     check_level(uid, w.get("level"))          # no words from a locked level
     return {"added": userdb.add_card(uid, req.word_id)}
+
+# ── Usage numbers (screens and taps, for the owner's /admin) ─────────────────────
+@app.post("/track")
+def track(req: TrackRequest, uid: int = Depends(me)):
+    return {"kept": analytics.record(uid, req.items)}
+
 
 # ── IT Japanese (the job-to-demo course) ──────────────────────────────────────
 def it_user(uid: int = Depends(me)) -> int:
