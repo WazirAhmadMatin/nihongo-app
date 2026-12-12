@@ -121,3 +121,33 @@ def test_events_and_final_trial(client, user):
     # the Final Trial stays shut until every badge it needs is owned
     r = client.post("/quiz/start", json={"level": "N4", "total": 10, "mode": "meaning", "trial": True}, headers=h)
     assert r.status_code == 400
+
+
+def test_a_new_users_first_requests_can_arrive_together(client):
+    """Two servers both see no row and both insert: the second insert must not fail."""
+    import userdb
+    uid = 8_549_615_243
+    real = userdb.conn
+
+    class SeesNoRow:                      # makes the SELECT miss once, as on the other server
+        def __init__(self, c): self.c, self.first = c, True
+        def execute(self, sql, *a):
+            if self.first and sql.startswith("SELECT * FROM users"):
+                self.first = False
+                return type("R", (), {"fetchone": lambda s: None})()
+            return self.c.execute(sql, *a)
+        def __getattr__(self, k): return getattr(self.c, k)
+
+    userdb.ensure_user(uid, "First")
+    from contextlib import contextmanager
+
+    @contextmanager
+    def racing():
+        with real() as c:
+            yield SeesNoRow(c)
+    userdb.conn = racing
+    try:
+        u = userdb.ensure_user(uid, "Second")
+    finally:
+        userdb.conn = real
+    assert u["user_id"] == uid
