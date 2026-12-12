@@ -351,8 +351,11 @@ def ensure_user(user_id: int, first_name: str = None, username: str = None,
     with _lock, conn() as c:
         row = c.execute("SELECT * FROM users WHERE user_id=?", (user_id,)).fetchone()
         if not row:
+            # ON CONFLICT: a brand-new user's first requests can arrive together (the bot and the app,
+            # or two app calls on different servers); the second one just finds the row already there
             c.execute("INSERT INTO users(user_id, first_name, username, created_at, chat_id, level) "
-                      "VALUES (?,?,?,?,?,?)", (user_id, first_name, username, time.time(), chat_id, LADDER[0]))
+                      "VALUES (?,?,?,?,?,?) ON CONFLICT(user_id) DO NOTHING",
+                      (user_id, first_name, username, time.time(), chat_id, LADDER[0]))
         else:
             sets, args = [], []
             for k, v in (("first_name", first_name), ("username", username), ("chat_id", chat_id)):
