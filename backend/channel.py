@@ -65,21 +65,31 @@ def remember(uid: int, ok: bool) -> None:
         c.execute("UPDATE users SET member_at=? WHERE user_id=?", (time.time() if ok else None, uid))
 
 
-def _ask_telegram(uid: int) -> bool | None:
-    """True/False from Telegram, or None when it couldn't say."""
+def _ask_telegram(uid: int, tries: int = 2) -> bool | None:
+    """True/False from Telegram, or None when it couldn't say.
+    A network blip on the server (e.g. "Cannot assign requested address") is tried once more
+    before it counts as an error worth telling the owner about."""
     q = urllib.parse.urlencode({"chat_id": channel(), "user_id": uid})
-    try:
-        with urllib.request.urlopen(f"https://api.telegram.org/bot{os.environ['BOT_TOKEN']}/getChatMember?{q}",
-                                    timeout=4) as r:
-            m = json.loads(r.read())["result"]
-        return is_member_status(m.get("status"), m.get("is_member"))
-    except urllib.error.HTTPError as e:
-        body = e.read().decode(errors="replace")[:200]
-        if "user not found" in body.lower() or "participant_id_invalid" in body.lower():
-            return False
-        alerts.report("channel gate", detail=f"getChatMember {channel()}: {e.code} {body} (is the bot an admin of the channel?)")
-    except Exception as e:
-        alerts.report("channel gate", e)
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(f"https://api.telegram.org/bot{os.environ['BOT_TOKEN']}/getChatMember?{q}",
+                                        timeout=4) as r:
+                m = json.loads(r.read())["result"]
+            return is_member_status(m.get("status"), m.get("is_member"))
+        except urllib.error.HTTPError as e:
+            body = e.read().decode(errors="replace")[:200]
+            if "user not found" in body.lower() or "participant_id_invalid" in body.lower():
+                return False
+            alerts.report("channel gate", detail=f"getChatMember {channel()}: {e.code} {body} (is the bot an admin of the channel?)")
+            return None
+        except (urllib.error.URLError, OSError, TimeoutError) as e:
+            if attempt + 1 < tries:
+                time.sleep(0.4)
+                continue
+            alerts.report("channel gate", e, detail="network error twice in a row; the person was let in")
+        except Exception as e:
+            alerts.report("channel gate", e)
+            return None
     return None
 
 
