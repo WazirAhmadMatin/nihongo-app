@@ -124,7 +124,7 @@ All endpoints except `/health`, `/levels` and `/topics` need the `X-Telegram-Ini
 
 ## 4. Data
 
-`backend/data/jlpt_vocab.sqlite` (table `vocab`) holds 9,205 words: N5 1,011 · N4 1,155 · N3 2,113 · N2 2,357 · N1 2,569. They are grouped by the topics of the *ミニストーリーで覚える JLPT ベスト単語* books. N4 has original example sentences; the example columns are still empty for the other levels.
+`backend/data/jlpt_vocab.sqlite` (table `vocab`) holds 9,205 words: N5 1,011 · N4 1,155 · N3 2,113 · N2 2,357 · N1 2,569. They are grouped by the topics of the *ミニストーリーで覚える JLPT ベスト単語* books. Every word has an example sentence (`example_ja`, `example_en`, `example_target`) and a Persian translation of it (`example_fa`): N4's come from the original dataset, the other levels' from `data/sentences/<level>.tsv`.
 
 | Column | Description |
 |--------|-------------|
