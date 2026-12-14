@@ -84,3 +84,30 @@ def test_the_bot_asks_non_members_to_join(client, user, gate, monkeypatch):
     assert any(ep == "editMessageText" for ep, p in calls)
     calls = replies_to(client, update(9004, "/today", uid))
     assert not any("@nihongo_cat" in str(p.get("text", "")) for ep, p in calls)            # in: normal answers
+
+
+def test_a_network_blip_is_tried_again_before_alerting(monkeypatch):
+    import io, json, urllib.error, urllib.request
+    import alerts
+    monkeypatch.setenv("BOT_TOKEN", "x")
+    monkeypatch.setattr(channel.time, "sleep", lambda s: None)
+    reports = []
+    monkeypatch.setattr(alerts, "report", lambda *a, **k: reports.append(a))
+    calls = []
+
+    class Ok(io.BytesIO):
+        def __enter__(self): return self
+        def __exit__(self, *a): pass
+
+    def flaky(url, timeout=0):
+        calls.append(url)
+        if len(calls) == 1:
+            raise urllib.error.URLError(OSError(99, "Cannot assign requested address"))
+        return Ok(json.dumps({"result": {"status": "member"}}).encode())
+    monkeypatch.setattr(urllib.request, "urlopen", flaky)
+    assert channel._ask_telegram(5) is True and len(calls) == 2 and not reports
+
+    def down(url, timeout=0):
+        raise urllib.error.URLError(OSError(99, "Cannot assign requested address"))
+    monkeypatch.setattr(urllib.request, "urlopen", down)
+    assert channel._ask_telegram(5) is None and len(reports) == 1     # twice in a row: the owner hears once
