@@ -26,17 +26,18 @@ const ReviewTab   = page(() => import('./tabs/ReviewTab'))
 const StatsTab    = page(() => import('./tabs/StatsTab'))
 const SettingsTab = page(() => import('./tabs/SettingsTab'))
 const ITTab       = page(() => import('./tabs/ITTab'))
+const AdminTab    = page(() => import('./tabs/AdminTab'))
 const KanjiTab    = page(() => import('./tabs/KanjiTab'))
 const KanaTab     = page(() => import('./tabs/KanaTab'))
 const Onboard     = page(() => import('./home/Onboard'))
 
-const PATHS = ['review', 'quiz', 'stats', 'settings', 'it', 'kanji', 'kana']
+const PATHS = ['review', 'quiz', 'stats', 'settings', 'it', 'kanji', 'kana', 'admin']
 // While a new learner does the alphabet first, these wait behind a gentle gate
 const AFTER_KANA = ['review', 'quiz', 'kanji']
 // Bottom tab bar (settings opens from the gear on Home)
 const TABS = [[null, 'home'], ['review', 'cards'], ['kanji', 'kanji'], ['quiz', 'quiz'], ['stats', 'chart']]
 // Screens slide in from the side of the tab they come from (the rest come in from the end)
-const ORDER = { home: 0, review: 1, kanji: 2, quiz: 3, stats: 4, settings: 5, kana: 5, it: 5 }
+const ORDER = { home: 0, review: 1, kanji: 2, quiz: 3, stats: 4, settings: 5, kana: 5, it: 5, admin: 5 }
 const SLIDE = { type: 'spring', stiffness: 380, damping: 34, mass: 0.8 }
 const PILL = { type: 'spring', stiffness: 500, damping: 38 }
 const TAB_LABELS = {
@@ -44,8 +45,8 @@ const TAB_LABELS = {
   fa: { home: 'خانه', review: 'مرور', kanji: 'کانجی', quiz: 'آزمونک', words: 'واژه‌ها', stats: 'پیشرفت' },
 }
 const TITLES = {
-  en: { review: 'Review', quiz: 'Quiz', words: 'Word list', stats: 'Progress', settings: 'Settings', it: 'IT Japanese', kanji: 'Kanji', kana: 'Alphabet' },
-  fa: { review: 'مرور', quiz: 'آزمونک', words: 'فهرست واژه‌ها', stats: 'پیشرفت', settings: 'تنظیمات', it: 'ژاپنی IT', kanji: 'کانجی', kana: 'الفبا' },
+  en: { review: 'Review', quiz: 'Quiz', words: 'Word list', stats: 'Progress', settings: 'Settings', it: 'IT Japanese', kanji: 'Kanji', kana: 'Alphabet', admin: 'Dashboard' },
+  fa: { review: 'مرور', quiz: 'آزمونک', words: 'فهرست واژه‌ها', stats: 'پیشرفت', settings: 'تنظیمات', it: 'ژاپنی IT', kanji: 'کانجی', kana: 'الفبا', admin: 'Dashboard' },
 }
 
 // Language before the server answers: last choice on this device, else Telegram's language
@@ -198,6 +199,7 @@ export default function App() {
         {path === 'kanji'    && <KanjiTab />}
         {path === 'kana'     && <KanaTab />}
         {path === 'it'       && (me?.features?.it ? <ITTab /> : me && <div className="empty">Not found.</div>)}
+        {path === 'admin'    && (me?.features?.admin ? <AdminTab /> : me && <div className="empty">Not found.</div>)}
         </Suspense>}
       </m.main>
 

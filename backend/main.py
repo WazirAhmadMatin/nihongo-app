@@ -16,7 +16,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-import alerts, analytics, gifs, home, it_japanese, kana, kanji, rewards, romaji, userdb, vocab
+import alerts, analytics, gifs, home, it_japanese, kana, kanji, retention, rewards, romaji, userdb, vocab
 import logging
 log = logging.getLogger("api")
 from auth import current_user, DEV_MODE
@@ -327,7 +327,7 @@ def get_me(uid: int = Depends(me)):
         "streak": userdb.streak(uid, user),
         "rewards": {k: r.get(k) for k in ("paw", "naps", "rescue", "nap_used", "rank")},
         "new_badges": r["new_badges"],
-        "features": {"it": it_japanese.allowed(uid)},
+        "features": {"it": it_japanese.allowed(uid), "admin": is_owner(uid)},
         "kanji": {"due": kanji.due_count(uid)},
         "kana": kana.status(uid),
         "home": home.summary(uid, user),
@@ -412,6 +412,21 @@ def review_add(req: WordIdRequest, uid: int = Depends(me)):
 @app.post("/track")
 def track(req: TrackRequest, uid: int = Depends(me)):
     return {"kept": analytics.record(uid, req.items)}
+
+
+# ── Owner dashboard: usage, funnel, cohorts, survival, hardest words ──────────
+def is_owner(uid: int) -> bool:
+    admin = os.getenv("ADMIN_CHAT_ID", "").strip()
+    return bool(admin) and str(uid) == admin
+
+
+@app.get("/admin/stats")
+def admin_stats(uid: int = Depends(me)):
+    if not is_owner(uid):
+        raise HTTPException(404, "Not found.")
+    out = retention.analyze(retention.dataset())
+    out["now"] = {k: v for k, v in analytics.numbers().items() if k in ("open_today", "open_week", "hearts_out", "screens", "taps")}
+    return out
 
 
 # ── IT Japanese (the job-to-demo course) ──────────────────────────────────────

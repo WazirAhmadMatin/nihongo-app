@@ -1763,3 +1763,52 @@ main > .screen, main > .empty { animation: screen-in .22s ease-out both; }
 .reveal-hero.is-small { margin: 14px 2px 0; border-radius: 20px; border-bottom: none; }
 .reveal-hero.is-small .gif-frame, .reveal-hero.is-small > .cat:not(.gif-cat) { height: 220px; }
 .reveal-hero.is-small > .cat:not(.gif-cat) svg { width: 160px; }
+
+/* ── Owner dashboard (tabs/AdminTab.jsx) ─────────────────────────────────────── */
+.admin { display: grid; gap: 12px; padding-bottom: 96px; }
+.admin .note { margin: 6px 0 0; font-size: 12px; color: var(--hint); }
+.admin-entry .admin-entry-dot { width: 36px; height: 36px; background: var(--accent-soft); color: var(--accent-deep); }
+.adm-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.adm-tile { background: var(--surface); border: 1px solid var(--edge-soft); border-radius: var(--r-md); padding: 10px 8px; text-align: center; }
+.adm-tile b { display: block; font: 600 20px/1.1 var(--display); color: var(--text); }
+.adm-tile span { font-size: 11px; color: var(--hint); }
+.adm-card { padding: 12px 14px; }
+.adm-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.adm-head h3 { margin: 0; font: 600 15px var(--display); }
+.adm-seg { margin: 0; }
+.adm-seg button { min-height: 28px; padding: 0 10px; font-size: 12px; text-transform: capitalize; }
+.adm-frow { display: grid; grid-template-columns: minmax(0, 9.5em) 1fr auto; align-items: center; gap: 8px; padding: 3px 0; font-size: 13px; }
+.adm-bar { height: 10px; background: var(--sunken); border-radius: 4px; overflow: hidden; }
+.adm-bar i { display: block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; min-width: 2px; }
+.adm-num { font-variant-numeric: tabular-nums; text-align: end; white-space: nowrap; }
+.adm-num small, .adm-hint { color: var(--hint); font-size: 12px; }
+.adm-ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.adm-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.adm-grid { stroke: var(--line); stroke-width: 1; }
+.adm-axis { fill: var(--hint); font-size: 9px; font-family: var(--ui); }
+.adm-fill { fill: var(--accent); }
+.adm-line { fill: none; stroke: var(--coral); stroke-width: 2; stroke-linejoin: round; }
+.adm-mark { stroke: var(--hint); stroke-dasharray: 3 3; }
+.adm-step { fill: none; stroke-width: 2; }
+.adm-step.before { stroke: var(--accent); }
+.adm-step.after { stroke: var(--coral); stroke-dasharray: 5 3; }
+.adm-legend { display: flex; gap: 14px; margin-top: 6px; font-size: 12px; color: var(--hint); }
+.adm-key { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-inline-end: 5px; vertical-align: middle; }
+.adm-key.fill { height: 10px; width: 10px; background: var(--accent); }
+.adm-key.line, .adm-key.after { background: var(--coral); }
+.adm-key.before { background: var(--accent); }
+.adm-key.mark { background: repeating-linear-gradient(90deg, var(--hint) 0 3px, transparent 3px 6px); }
+.adm-scroll { overflow-x: auto; }
+.adm-cohorts { border-collapse: separate; border-spacing: 2px; font-size: 11px; font-variant-numeric: tabular-nums; }
+.adm-cohorts th { color: var(--hint); font-weight: 500; padding: 2px 4px; text-align: start; white-space: nowrap; }
+.adm-cohorts td { min-width: 34px; height: 24px; text-align: center; border-radius: 4px; background: var(--sunken); }
+.adm-cohorts tr.is-after th { color: var(--coral); }
+.adm-feat { display: grid; grid-template-columns: 1fr auto 3em; gap: 8px; padding: 5px 0; border-top: 1px solid var(--line); font-size: 13px; }
+.adm-feat:first-child { border-top: 0; }
+.adm-feat b { text-align: end; font-variant-numeric: tabular-nums; }
+.adm-feat b.up { color: var(--ok); }
+.adm-feat b.down { color: var(--danger); }
+.adm-feat.is-small { opacity: .45; }
+.adm-list { margin: 0; padding-inline-start: 20px; font-size: 13px; display: grid; gap: 4px; }
+.adm-list b { margin-inline-start: 6px; font-variant-numeric: tabular-nums; }
+.adm-rule { border: 0; border-top: 1px solid var(--line); margin: 8px 0; }

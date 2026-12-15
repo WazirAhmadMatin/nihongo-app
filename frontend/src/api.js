@@ -117,6 +117,7 @@ export const api = {
   event:       (name, value = '', tier = 0) => post('/events', { name, value: String(value), tier }).catch(() => {}),
 
   // IT Japanese
+  adminStats:  ()               => get('/admin/stats'),
   it:          ()               => get('/it'),
   itUnit:      (id)             => get(`/it/units/${encodeURIComponent(id)}`),
   itFinish:    (id, answers)    => post(`/it/finish/${encodeURIComponent(id)}`, { answers }),

@@ -5,3 +5,8 @@ dist/
 .env
 backend/data/users.sqlite*
 .neon
+
+# retention analysis: real exports and generated charts stay on your computer
+analysis/out/
+analysis/data/
+nihongo_export_*.json
