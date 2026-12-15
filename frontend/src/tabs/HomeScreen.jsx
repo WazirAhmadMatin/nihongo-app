@@ -237,6 +237,13 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
           <Icon name="chev" size={18} className="step-chev" />
         </button>
       </>}
+      {me?.features?.admin && (
+        <button className="step admin-entry" onClick={() => onOpen('admin')}>
+          <span className="step-dot admin-entry-dot" aria-hidden="true"><Icon name="chart" size={18} /></span>
+          <span className="step-text"><b>Dashboard</b><span>Owner only: users, retention, hardest words</span></span>
+          <Icon name="chev" size={18} className="step-chev" />
+        </button>
+      )}
 
       {tutor && word && <Tutor word={word} onClose={() => setTutor(false)} onDone={onReload}
         onReview={() => { setTutor(false); onOpen('review') }} />}

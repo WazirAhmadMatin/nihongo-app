@@ -507,8 +507,24 @@ async def admin_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
             f"💔 Out of hearts today: {a['hearts_out']}\n\n"
             f"<b>Screens (7 days)</b>\n{rank(a['screens'])}\n\n"
             f"<b>Most tapped (7 days)</b>\n{rank(a['taps'])}\n\n"
-            f"<b>Newest</b>\n{who}")
-    await update.message.reply_text(text, parse_mode="HTML")
+            f"<b>Newest</b>\n{who}\n\n"
+            f"Charts: open the dashboard below. /export sends a pseudonymous data file for analysis/.")
+    await update.message.reply_text(text, parse_mode="HTML", reply_markup=InlineKeyboardMarkup(
+        [[open_app_button(None, "📊 Dashboard", "#admin")]]))
+
+
+async def export_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
+    """Owner only: a JSON file for the retention notebook (analysis/). No names, usernames or Telegram ids:
+    each user is a hash with a new random salt per export, so files can't be linked to people or to each other."""
+    if not _is_admin(update):
+        return
+    import io
+    import json
+    import retention
+    data = retention.dataset()
+    buf = io.BytesIO(json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode())
+    await update.message.reply_document(buf, filename=f"nihongo_export_{data['today']}.json",
+                                        caption=f"{len(data['users'])} users, pseudonymous. Keep it out of GitHub.")
 
 
 async def givehearts_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
@@ -730,7 +746,8 @@ def build_app(polling: bool = True) -> Application:
         "name": name_cmd, "exam": exam_cmd, "add": add_cmd, "mywords": mywords_cmd,
         "myid": myid_cmd, "language": language_cmd,
         "stickers": stickers_cmd,
-        "admin": admin_cmd, "broadcast": broadcast_cmd, "post": post_cmd, "givehearts": givehearts_cmd,   # not in the command menu: owner only
+        "admin": admin_cmd, "broadcast": broadcast_cmd, "post": post_cmd, "givehearts": givehearts_cmd,
+        "export": export_cmd,   # not in the command menu: owner only
     }
     app.add_handler(TypeHandler(Update, gate), group=-1)      # channel members only (see channel.py)
     for name, fn in handlers.items():
