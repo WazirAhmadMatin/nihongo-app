@@ -20,7 +20,7 @@ import readings, vocab                                    # noqa: E402
 
 KVG = "{http://kanjivg.tagaini.net}"
 LEVELS = ["N5", "N4", "N3", "N2", "N1", "Other"]
-EXTRA_N2 = 96                                             # the 700 plan: N5–N3 (604) + the 96 most-used N2
+EXTRA_N2 = 96                                             # after the books: N5–N3, then the 96 most-used N2 first
 
 # Names of common parts that are not kanji of their own in the app (our wording)
 PART_NAMES = {
@@ -64,6 +64,16 @@ PART_NAMES = {
 def kanji_rows():
     with open(os.path.join(ROOT, "data", "kanji", "content.tsv"), encoding="utf-8") as f:
         return list(csv.DictReader(f, delimiter="\t"))
+
+
+def book_units():
+    """data/kanji/book_order.tsv: which kanji each lesson unit teaches, in order (a topic map only)."""
+    units = {}
+    with open(os.path.join(ROOT, "data", "kanji", "book_order.tsv"), encoding="utf-8") as f:
+        for r in csv.DictReader(f, delimiter="\t"):
+            for ch in r["kanji"]:
+                units.setdefault(ch, int(r["unit"]))
+    return units
 
 
 def strokes_and_parts(kvg_dir, ch):
@@ -151,12 +161,16 @@ def main(kvg_dir):
                                               LEVELS.index(data[o]["lv"])))
         d["like"] = cands[:6]
 
-    # lesson order: level by level; inside a level simpler kanji first (fewer strokes), then the most used
+    # lesson order: first the 45 units of the book order (the 500 basic kanji), then level by level;
+    # inside a level simpler kanji first (fewer strokes), then the most used
+    units = {ch: u for ch, u in book_units().items() if ch in data}      # 々 is a mark, not a kanji to learn
+    for ch, u in units.items():
+        data[ch]["unit"] = u
     def key(ch):
         return (data[ch]["s"] or 99, -usage[ch], ch)
-    by_level = {lv: sorted([c for c in data if data[c]["lv"] == lv], key=key) for lv in LEVELS}
+    by_level = {lv: sorted([c for c in data if data[c]["lv"] == lv and c not in units], key=key) for lv in LEVELS}
     n2_top = set(sorted(by_level["N2"], key=lambda c: -usage[c])[:EXTRA_N2])
-    order = (by_level["N5"] + by_level["N4"] + by_level["N3"]
+    order = (list(units) + by_level["N5"] + by_level["N4"] + by_level["N3"]
              + [c for c in by_level["N2"] if c in n2_top] + [c for c in by_level["N2"] if c not in n2_top]
              + by_level["N1"] + by_level["Other"])
     assert len(order) == len(data)

@@ -143,7 +143,7 @@ function Home({ o, setO, go, onOpen }) {
             <span className="step-dot jp" lang="ja">{blocked === 'today' ? <Icon name="check" size={16} /> : '新'}</span>
             <span className="step-text"><b>{s.lesson}</b>
               <span>{blocked === 'backlog' ? s.lessonBacklog(num(o.due)) : blocked === 'today' ? s.lessonDoneToday
-                : <span className="jp" lang="ja">{o.next.map(x => x.kanji).join(' ')}</span>}</span></span>
+                : <span className="jp" lang="ja">{o.next.map(x => x.kanji).join(' ')}{o.next[0]?.unit ? <small className="k-unit"> · {s.unit(num(o.next[0].unit))}</small> : null}</span>}</span></span>
             {!blocked && !o.due && <span className="step-go">{s.start}</span>}
           </button>
         </li>
@@ -419,7 +419,7 @@ function Lesson({ onDone, onOpen }) {
 
   if (i < 0) return (
     <div className="k-cover">
-      <p className="k-eyebrow">{s.todayKanji}</p>
+      <p className="k-eyebrow">{s.todayKanji}{items[0]?.unit ? ` · ${s.unit(num(items[0].unit))}` : ''}</p>
       <div className="k-cover-row">
         {items.map((x, j) => (
           <div key={x.kanji} className="k-cover-card" style={{ '--d': `${j * 70}ms` }}>

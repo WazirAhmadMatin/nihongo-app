@@ -136,12 +136,12 @@ def test_every_kind_posts_a_picture(client, monkeypatch):
     for kind in ("word", "kanji", "blank", "trio", "week"):
         asyncio.run(cp.post(bot, kind, "night" if kind == "word" else "day"))
     kinds = [s[0] for s in bot.sent]
-    assert kinds == ["photo", "voice", "photo", "voice", "photo", "photo", "photo"]   # word and kanji can be heard
+    assert kinds == ["photo", "voice", "photo", "photo", "photo", "photo"]   # the word can be heard
     assert bot.sent[1][3]["reply_to_message_id"] == 1                # the sound answers its picture
-    assert "The kanji in" in bot.sent[2][2] and "KANJIDIC" in bot.sent[2][2]
-    assert "tg-spoiler" in bot.sent[4][2]                           # the blank's answer is hidden
-    assert "3 words" in bot.sent[5][2]
-    assert "This week" in bot.sent[6][2]                            # enough words this week by now
+    assert "Kanji of the day" in bot.sent[2][2] and "KanjiVG" in bot.sent[2][2] and "KANJIDIC" in bot.sent[2][2]
+    assert "tg-spoiler" in bot.sent[3][2]                           # the blank's answer is hidden
+    assert "3 words" in bot.sent[4][2]
+    assert "This week" in bot.sent[5][2]                            # enough words this week by now
 
 
 def test_post_numbers_go_up(client):
@@ -211,3 +211,25 @@ def test_phrase_data_is_clean():
     r = subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), "..", "..", "tools", "check_phrases.py")],
                        capture_output=True, text=True)
     assert r.returncode == 0, r.stdout
+
+
+def test_kanji_of_the_day_goes_through_the_lessons_in_order(client):
+    import kanji
+    with cp.userdb.conn() as c:
+        c.execute("DELETE FROM counters WHERE user_id=-1 AND key='chankanji:n'")
+    assert [cp.next_kanji()[0] for _ in range(3)] == kanji.ORDER[:3] == ["日", "月", "木"]
+
+
+def test_kanji_of_the_day_picture_and_caption():
+    import io
+    from PIL import Image
+    import postcard
+    k = cp.kanji_day_info("働")
+    s = cp.kanji_strokes(k["hex"])
+    assert s and len(s["s"]) == 13
+    pts = postcard.svg_points(s["s"][0])
+    assert len(pts) > 5 and all(0 <= x <= 109 and 0 <= y <= 109 for x, y in pts)
+    assert Image.open(io.BytesIO(postcard.render_kanji_day(k, s, "b", number=3))).size == (1080, 1350)
+    assert Image.open(io.BytesIO(postcard.render_kanji_day(k, None, "b"))).size == (1080, 1350)   # no strokes: still a card
+    c = cp.kanji_day_caption(k, 3)
+    assert "Kanji of the day · 働" in c and "13 strokes" in c and "ドウ" in c and len(c) < 1024

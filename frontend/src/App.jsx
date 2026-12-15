@@ -41,10 +41,10 @@ const KanjiTab    = page(() => import('./tabs/KanjiTab'))
 
 const PATHS = ['review', 'quiz', 'stats', 'settings', 'it', 'kanji']
 // Bottom tab bar (settings opens from the gear on Home)
-const TABS = [[null, 'home'], ['review', 'cards'], ['quiz', 'quiz'], ['stats', 'chart']]
+const TABS = [[null, 'home'], ['review', 'cards'], ['kanji', 'kanji'], ['quiz', 'quiz'], ['stats', 'chart']]
 const TAB_LABELS = {
-  en: { home: 'Home', review: 'Review', quiz: 'Quiz', words: 'Words', stats: 'Progress' },
-  fa: { home: 'خانه', review: 'مرور', quiz: 'آزمونک', words: 'واژه‌ها', stats: 'پیشرفت' },
+  en: { home: 'Home', review: 'Review', kanji: 'Kanji', quiz: 'Quiz', words: 'Words', stats: 'Progress' },
+  fa: { home: 'خانه', review: 'مرور', kanji: 'کانجی', quiz: 'آزمونک', words: 'واژه‌ها', stats: 'پیشرفت' },
 }
 const TITLES = {
   en: { review: 'Review', quiz: 'Quiz', words: 'Word list', stats: 'Progress', settings: 'Settings', it: 'IT Japanese', kanji: 'Kanji' },

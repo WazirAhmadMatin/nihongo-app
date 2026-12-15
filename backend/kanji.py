@@ -109,7 +109,7 @@ def info(ch: str, full: bool = True) -> dict:
     on, kun = _readings(ch)
     out = {"kanji": ch, "hex": hex_of(ch), "kw": d["kw"], "fa": d["fa"], "story": d["story"], "level": d["lv"],
            "strokes": d["s"], "on": on, "kun": kun, "parts": part_list(ch), "draft": d["draft"],
-           "order": POS[ch] + 1}
+           "order": POS[ch] + 1, "unit": d.get("unit")}
     if full:
         ws = words_of(ch)
         lv = {l: i for i, l in enumerate(vocab.LEVELS)}
@@ -204,7 +204,7 @@ def overview(uid: int) -> dict:
     milestone = (learned // 100) * 100
     return {"plan": plan or None, "plans": PLANS, "pace": pace, "learned": learned, "mastered": mastered,
             "locked": locked, "due": due, "lessons_today": lessons_today, "lesson_blocked": blocked,
-            "next": [{"kanji": ch, "kw": K[ch]["kw"], "fa": K[ch]["fa"]} for ch in nxt],
+            "next": [{"kanji": ch, "kw": K[ch]["kw"], "fa": K[ch]["fa"], "unit": K[ch].get("unit")} for ch in nxt],
             "levels": levels, "order": "".join(ORDER), "states": states,
             "lv": "".join({"Other": "0"}.get(K[ch]["lv"], K[ch]["lv"][-1:]) for ch in ORDER), "total": len(ORDER),
             "milestone": milestone if milestone and tests.get(f"m{milestone}") is None else None,

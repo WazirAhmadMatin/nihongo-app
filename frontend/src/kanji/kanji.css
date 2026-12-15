@@ -266,3 +266,4 @@
   .k-flash-face { transition: none; }
 }
 .k-meet .k-actionbar { justify-self: stretch; }
+.k-unit { font-family: var(--display); color: var(--hint); font-size: 12px; }

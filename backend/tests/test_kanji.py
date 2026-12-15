@@ -11,14 +11,18 @@ FRONT = os.path.join(os.path.dirname(__file__), "..", "..", "frontend", "public"
 
 
 def test_data_covers_every_kanji_in_the_app():
-    assert len(kanji.ORDER) == len(kanji.K) == 1756
+    assert len(kanji.ORDER) == len(kanji.K) == 1762
     for ch, d in kanji.K.items():
         assert d["kw"] and d["fa"] and d["story"], ch
         assert os.path.exists(os.path.join(FRONT, f"{kanji.hex_of(ch)}.json")), ch
-    # the 700 plan: N5, N4 and N3 first, then the most used N2
-    first = kanji.ORDER[:604]
-    assert {kanji.K[c]["lv"] for c in first} == {"N5", "N4", "N3"}
-    assert {kanji.K[c]["lv"] for c in kanji.ORDER[604:700]} == {"N2"}
+    # lessons follow the book order (45 units, 499 kanji; 々 is a mark), then N5–N3, then the most used N2
+    assert "".join(kanji.ORDER[:10]) == "日月木山川田人口車門" and kanji.ORDER[498] == "課"
+    assert [kanji.K[c]["unit"] for c in kanji.ORDER[:499]] == sorted(kanji.K[c]["unit"] for c in kanji.ORDER[:499])
+    assert not any("unit" in kanji.K[c] for c in kanji.ORDER[499:])
+    rest = kanji.ORDER[499:700]
+    assert {kanji.K[c]["lv"] for c in kanji.ORDER[:700]} >= {"N5", "N4", "N3"}
+    assert all(kanji.K[c]["lv"] in ("N5", "N4", "N3", "N2") for c in rest)
+    assert all(c in kanji.ORDER[:700] for c in kanji.ORDER if kanji.K[c]["lv"] in ("N5", "N4", "N3"))
 
 
 def test_detail_groups_words_by_reading(client, user):
