@@ -13,26 +13,13 @@ import { music } from './music'
 import BadgePopup, { showBadges } from './badges/BadgePopup'
 import { startTracking, trackScreen } from './track'
 import { AlphabetGate } from './kana/Ask'
+import { reloadOnce } from './update'
 
 startTracking()
 
 // Only the home screen is in the first download; each section loads when opened.
-// After a new deploy, an app left open still points at the old section files,
-// which no longer exist. Then reload once to pick up the new version.
-function reloadOnce(err) {
-  const key = 'reloadedForUpdate'
-  let done = false
-  try { done = sessionStorage.getItem(key) === location.hash } catch {}
-  if (done) throw err                                   // already tried: show the error
-  try { sessionStorage.setItem(key, location.hash) } catch {}
-  location.reload()
-  return new Promise(() => {})                          // keep showing the loader meanwhile
-}
-const page = load => lazy(() => load().then(m => {
-  try { sessionStorage.removeItem('reloadedForUpdate') } catch {}
-  return m
-}, reloadOnce))
-window.addEventListener('vite:preloadError', e => { e.preventDefault(); reloadOnce(e.payload) })
+// A section that fails to load after a new deploy reloads the app once (see update.js).
+const page = load => lazy(() => load().catch(reloadOnce))
 
 const QuizTab     = page(() => import('./tabs/QuizTab'))
 const ReviewTab   = page(() => import('./tabs/ReviewTab'))
@@ -127,7 +114,9 @@ export default function App() {
   // Once Home is up, fetch the other screens quietly so switching tabs never waits
   useEffect(() => {
     const later = window.requestIdleCallback || (f => setTimeout(f, 1200))
-    const id = later(() => { import('./tabs/ReviewTab'); import('./tabs/QuizTab'); import('./tabs/StatsTab') })
+    // A failure here only means a newer version is out: opening the tab reloads then
+    const quiet = () => {}
+    const id = later(() => { import('./tabs/ReviewTab').catch(quiet); import('./tabs/QuizTab').catch(quiet); import('./tabs/StatsTab').catch(quiet) })
     return () => (window.cancelIdleCallback || clearTimeout)(id)
   }, [])
 
