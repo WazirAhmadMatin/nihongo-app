@@ -4,9 +4,8 @@
   data/persian_examples/N?.tsv  id<TAB>example sentence  -> column `example_fa`
 
 Run from the repo root:  python3 tools/load_persian.py
-Adds the columns if they are missing. Wording is neutral Persian that Dari and
-Iranian readers both understand; where the everyday words differ both are given
-(e.g. "بیمارستان، شفاخانه")."""
+Adds the columns if they are missing. Wording is Iranian Persian (فارسی ایران):
+Iranian vocabulary and spelling, e.g. "بیمارستان" not "شفاخانه", "ژاپن" not "جاپان"."""
 import glob, os, sqlite3, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
