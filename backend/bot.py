@@ -158,6 +158,43 @@ async def today_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
                                     reply_markup=InlineKeyboardMarkup([[open_app_button(user, tr(user, "start_reviews"), "#review")]]))
 
 
+def kanji_card(ch: str, user) -> str:
+    import kanji
+    d = kanji.info(ch)
+    fa = lang(user) == "fa"
+    lines = [f"<b>{E(ch)}</b>  {E(d['fa'] if fa else d['kw'])} · {d['level']} · " + tr(user, "kanji_strokes", n=d["strokes"])]
+    if d["on"]:
+        lines.append(f"{tr(user, 'kanji_on')}: {E('、'.join(d['on']))}")
+    if d["kun"]:
+        lines.append(f"{tr(user, 'kanji_kun')}: {E('、'.join(k.replace('.', '') for k in d['kun']))}")
+    if d["words"]:
+        lines.append(f"\n<b>{tr(user, 'kanji_words')}</b>")
+        for w in d["words"][:5]:
+            mean = (w.get("persian") if fa else "") or w["english"]
+            reading = f" 【{E(w['reading'])}】" if w["reading"] else ""
+            lines.append(f"• {E(w['kanji'])}{reading} {E(mean[:60])}")
+    if not fa:
+        lines.append(f"\n💡 <i>{E(d['story'])}</i>")
+    lines.append("\n<i>KANJIDIC (EDRDG) · KanjiVG</i>")
+    return "\n".join(lines)
+
+
+async def kanji_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
+    """/kanji 休: one kanji; /kanji alone: your kanji progress."""
+    import kanji
+    user = user_of(update)
+    arg = "".join(ctx.args or []).strip()
+    button = InlineKeyboardMarkup([[open_app_button(user, tr(user, "kanji_btn"), "#kanji")]])
+    if not arg:
+        o = kanji.overview(user["user_id"])
+        text = tr(user, "kanji_status", learned=o["learned"], mastered=o["mastered"], due=o["due"]) + tr(user, "kanji_hint")
+    elif arg[0] in kanji.K:
+        text = kanji_card(arg[0], user)
+    else:
+        text = tr(user, "kanji_unknown")
+    await update.message.reply_text(text, parse_mode=ParseMode.HTML, reply_markup=button)
+
+
 async def word_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     user = user_of(update)
     await send_word(ctx.bot, update.effective_chat.id, pick_new_word(user), tr(user, "new_word"), user)
@@ -284,6 +321,10 @@ async def lookup(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     q = update.message.text.strip()
     if len(q) > 40:
         return
+    import kanji
+    if len(q) == 1 and q in kanji.K:
+        await update.message.reply_text(kanji_card(q, user), parse_mode=ParseMode.HTML,
+                                        reply_markup=InlineKeyboardMarkup([[open_app_button(user, tr(user, "kanji_btn"), "#kanji")]]))
     hits = vocab.search(q, limit=3)
     mine = [w for w in userdb.my_words(user["user_id"]) if q in (w["kanji"], w["reading"])]
     hits = (mine + hits)[:3]
@@ -676,7 +717,7 @@ def build_app(polling: bool = True) -> Application:
         builder = builder.updater(None)
     app = builder.build()
     handlers = {
-        "start": start, "help": help_cmd, "today": today_cmd, "word": word_cmd, "quiz": quiz_cmd,
+        "start": start, "help": help_cmd, "today": today_cmd, "word": word_cmd, "quiz": quiz_cmd, "kanji": kanji_cmd,
         "stats": stats_cmd, "leaderboard": leaderboard_cmd, "settings": settings_cmd,
         "level": level_cmd, "perday": perday_cmd,
         "name": name_cmd, "exam": exam_cmd, "add": add_cmd, "mywords": mywords_cmd,

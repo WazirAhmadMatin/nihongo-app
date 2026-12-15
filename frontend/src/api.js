@@ -106,6 +106,18 @@ export const api = {
   itFinish:    (id, answers)    => post(`/it/finish/${encodeURIComponent(id)}`, { answers }),
   itAddWord:   (id)             => post('/it/words', { id }),
 
+  // Kanji
+  kanji:          ()                 => get('/kanji'),
+  kanjiPlan:      (plan)             => put('/kanji/plan', { plan }),
+  kanjiDetail:    (ch)               => get(`/kanji/k/${encodeURIComponent(ch)}`),
+  kanjiLesson:    ()                 => get('/kanji/lesson'),
+  kanjiLessonDone:(kanji)            => post('/kanji/lesson/done', { kanji }),
+  kanjiReview:    ()                 => get('/kanji/review'),
+  kanjiGrade:     (kanji, results)   => post('/kanji/review/grade', { kanji, results }),
+  kanjiQuiz:      (section, scope, count = 10) => post('/kanji/quiz', { section, scope, count }),
+  kanjiAnswer:    (correct)          => post('/kanji/quiz/answer', { correct }),
+  kanjiFinish:    (section, scope, correct, total) => post('/kanji/quiz/finish', { section, scope, correct, total }),
+
   // stats
   stats:       () => get('/stats'),
   leaderboard: () => get('/leaderboard'),

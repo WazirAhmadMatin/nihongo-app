@@ -8,6 +8,7 @@ STR = {
             ("today",       "Today's reviews and streak"),
             ("word",        "A new word now"),
             ("quiz",        "Quiz in the chat, e.g. /quiz 5"),
+            ("kanji",       "A kanji's readings and words, e.g. /kanji 休"),
             ("stats",       "Your progress"),
             ("leaderboard", "This week's top learners"),
             ("add",         "Add your own word: /add 猫舌 ねこじた can't handle hot food"),
@@ -18,6 +19,13 @@ STR = {
             ("help",        "All commands"),
         ],
         "open_app": "🇯🇵 Open Nihongo",
+        "kanji_btn": "🈶 Open the Kanji section",
+        "kanji_due": "🈶 <b>{n}</b> kanji are waiting for review today. A few minutes keeps them in your memory.",
+        "kanji_status": "🈶 <b>Kanji</b>\n• Learned: <b>{learned}</b>\n• Mastered: <b>{mastered}</b>\n• Reviews due: <b>{due}</b>",
+        "kanji_hint": "\n\nSend /kanji with one kanji to see it, e.g. /kanji 休",
+        "kanji_unknown": "That kanji isn't in our word list yet. Try another one, e.g. /kanji 休",
+        "kanji_on": "On'yomi", "kanji_kun": "Kun'yomi", "kanji_words": "Words",
+        "kanji_strokes": "{n} strokes",
         "add_btn": "➕ Add to my reviews",
         "welcome": ("🌸 <b>こんにちは {name}!</b>\n\n"
                     "I'm your Japanese vocabulary coach (JLPT N5–N1, 9,000+ words).\n\n"
@@ -111,6 +119,7 @@ STR = {
             ("today",       "مرورهای امروز و روزهای پیاپی"),
             ("word",        "یک واژه تازه"),
             ("quiz",        "آزمونک در همین گفتگو، مثلاً /quiz 5"),
+            ("kanji",       "خوانش‌ها و واژه‌های یک کانجی، مثلاً /kanji 休"),
             ("stats",       "پیشرفت شما"),
             ("leaderboard", "برترین‌های این هفته"),
             ("add",         "افزودن واژه خودتان: /add 猫舌 ねこじた غذای داغ نمی‌خورد"),
@@ -121,6 +130,13 @@ STR = {
             ("help",        "همه دستورها"),
         ],
         "open_app": "🇯🇵 باز کردن Nihongo",
+        "kanji_btn": "🈶 باز کردن بخش کانجی",
+        "kanji_due": "🈶 امروز <b>{n}</b> کانجی منتظر مرور است. چند دقیقه کافی است تا در یادتان بماند.",
+        "kanji_status": "🈶 <b>کانجی</b>\n• یادگرفته: <b>{learned}</b>\n• مسلط: <b>{mastered}</b>\n• مرور امروز: <b>{due}</b>",
+        "kanji_hint": "\n\nبرای دیدن یک کانجی آن را بعد از /kanji بفرستید، مثلاً /kanji 休",
+        "kanji_unknown": "این کانجی هنوز در فهرست واژه‌های ما نیست. یکی دیگر را امتحان کنید، مثلاً /kanji 休",
+        "kanji_on": "خوانش چینی (اون‌یومی)", "kanji_kun": "خوانش ژاپنی (کون‌یومی)", "kanji_words": "واژه‌ها",
+        "kanji_strokes": "{n} خط",
         "add_btn": "➕ افزودن به مرورهای من",
         "welcome": ("🌸 <b>こんにちは {name}!</b>\n\n"
                     "من مربی واژگان ژاپنی شما هستم (JLPT N5 تا N1، بیش از ۹٬۰۰۰ واژه).\n\n"

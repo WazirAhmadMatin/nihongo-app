@@ -16,7 +16,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-import alerts, analytics, gifs, it_japanese, rewards, romaji, userdb, vocab
+import alerts, analytics, gifs, it_japanese, kanji, rewards, romaji, userdb, vocab
 import logging
 log = logging.getLogger("api")
 from auth import current_user, DEV_MODE
@@ -131,6 +131,36 @@ class ITFinishRequest(BaseModel):
 
 class ITWordRequest(BaseModel):
     id: str
+
+class KanjiPlanRequest(BaseModel):
+    plan: int
+
+
+class KanjiLessonRequest(BaseModel):
+    kanji: list[str]
+
+
+class KanjiGradeRequest(BaseModel):
+    kanji: str
+    results: dict[str, bool]
+
+
+class KanjiQuizRequest(BaseModel):
+    section: str = "mixed"
+    scope: str = "learned"
+    count: int = 10
+
+
+class KanjiQuizAnswerRequest(BaseModel):
+    correct: bool
+
+
+class KanjiQuizFinishRequest(BaseModel):
+    section: str
+    scope: str
+    correct: int
+    total: int
+
 
 class MyWordRequest(BaseModel):
     word: str
@@ -270,6 +300,7 @@ def get_me(uid: int = Depends(me)):
         "rewards": {k: r.get(k) for k in ("paw", "naps", "rescue", "nap_used", "rank")},
         "new_badges": r["new_badges"],
         "features": {"it": it_japanese.allowed(uid)},
+        "kanji": {"due": kanji.due_count(uid)},
     }
 
 
@@ -372,6 +403,77 @@ def it_add_word(req: ITWordRequest, uid: int = Depends(it_user)):
         return it_japanese.add_word(uid, req.id)
     except KeyError:
         raise HTTPException(404, "Word not found.")
+
+# ── Kanji (lessons, reviews, quizzes: see kanji.py) ─────────────────────────────
+@app.get("/kanji")
+def kanji_overview(uid: int = Depends(me)):
+    return kanji.overview(uid)
+
+
+@app.put("/kanji/plan")
+def kanji_plan(req: KanjiPlanRequest, uid: int = Depends(me)):
+    try:
+        return kanji.set_plan(uid, req.plan)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+
+@app.get("/kanji/k/{ch}")
+def kanji_detail(ch: str, uid: int = Depends(me)):
+    try:
+        return kanji.detail(uid, ch)
+    except KeyError:
+        raise HTTPException(404, "Kanji not found.")
+
+
+@app.get("/kanji/lesson")
+def kanji_lesson(uid: int = Depends(me)):
+    return kanji.lesson(uid)
+
+
+@app.post("/kanji/lesson/done")
+def kanji_lesson_done(req: KanjiLessonRequest, uid: int = Depends(me)):
+    try:
+        return kanji.finish_lesson(uid, req.kanji)
+    except ValueError:
+        raise HTTPException(400, "No kanji in this lesson.")
+    except PermissionError:
+        raise HTTPException(429, "That's all the new kanji for today. Come back tomorrow!")
+
+
+@app.get("/kanji/review")
+def kanji_review(uid: int = Depends(me)):
+    return kanji.review_queue(uid)
+
+
+@app.post("/kanji/review/grade")
+def kanji_review_grade(req: KanjiGradeRequest, uid: int = Depends(me)):
+    try:
+        return kanji.grade(uid, req.kanji, req.results)
+    except KeyError:
+        raise HTTPException(404, "Kanji not found in your reviews.")
+
+
+@app.post("/kanji/quiz")
+def kanji_quiz(req: KanjiQuizRequest, uid: int = Depends(me)):
+    try:
+        return kanji.quiz(uid, req.section, req.scope, req.count)
+    except ValueError:
+        raise HTTPException(400, "Unknown quiz.")
+
+
+@app.post("/kanji/quiz/answer")
+def kanji_quiz_answer(req: KanjiQuizAnswerRequest, uid: int = Depends(me)):
+    """A kanji quiz answer: a wrong one costs a heart, like the word quizzes."""
+    h = userdb.hearts(uid) if req.correct else userdb.change_hearts(uid, -1)
+    return {"hearts": h}
+
+
+@app.post("/kanji/quiz/finish")
+def kanji_quiz_finish(req: KanjiQuizFinishRequest, uid: int = Depends(me)):
+    res = kanji.finish_quiz(uid, req.section, req.scope, req.correct, req.total)
+    res["paw"] = rewards.paw_of(uid)
+    return res
 
 # ── Personal words ─────────────────────────────────────────────────────────────
 @app.get("/mywords")
@@ -700,7 +802,8 @@ def get_leaderboard(uid: int = Depends(me)):
 def reset(uid: int = Depends(me)):
     """Delete all of this user's progress (keeps settings and personal words)."""
     with userdb._lock, userdb.conn() as c:
-        for t in ("cards", "reviews", "activity", "last_choices", "badges", "counters", "paw_ledger", "streak_saves"):
+        for t in ("cards", "reviews", "activity", "last_choices", "badges", "counters", "paw_ledger", "streak_saves",
+                  "kanji_cards"):
             c.execute(f"DELETE FROM {t} WHERE user_id=?", (uid,))
     userdb.delete_quiz(uid)
     return {"reset": True}
@@ -724,6 +827,9 @@ def due_reminders(user: dict) -> list[tuple[str, dict]]:
             out.append(("nap_note", {"n": st["current"]}))
         if rescue and morning and rewards._once(c, uid, f"msg:rescue:{day}"):
             out.append(("rescue_open", {"n": rescue["streak"], "cost": rescue["cost"], "tier": rescue["tier"]}))
+        kdue = kanji.due_count(uid)
+        if kdue and now >= (user.get("reminder_time") or "20:00") and rewards._once(c, uid, f"msg:kanji:{day}"):
+            out.append(("kanji_due", {"n": kdue}))
         if not st["studied_today"] and st["current"] >= 1:
             if now >= LAST_CALL and rewards._once(c, uid, f"msg:last:{day}"):
                 rewards._once(c, uid, f"msg:risk:{day}")       # no evening message after the last call
@@ -751,6 +857,9 @@ async def run_reminders(request: Request, key: Optional[str] = None):
                 if kind == "rescue_open":
                     text = tr(user, kind, n=v["n"], cost=v["cost"], task=tr(user, "rescue_" + v["tier"]))
                     button = bot.open_app_button(user, tr(user, "save_streak"))
+                elif kind == "kanji_due":
+                    text = tr(user, kind, n=v["n"])
+                    button = bot.open_app_button(user, tr(user, "kanji_btn"), "#kanji")
                 elif kind == "risk":
                     text = tr(user, kind, n=v["n"]) + (tr(user, "risk_nap") if v["naps"] else "")
                     button = bot.open_app_button(user, tr(user, "keep_streak"), "#review")
