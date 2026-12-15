@@ -203,3 +203,14 @@
 @media (prefers-reduced-motion: reduce) {
   .town-art *, .town-sign, .tutor, .tutor-typing i { animation: none !important; }
 }
+
+/* the cat tutor's text box (AI questions and sentence checks) */
+.tutor-ask { display: flex; flex-direction: column; gap: 6px; }
+.tutor-ask-note { margin: 0; font-size: 11.5px; color: var(--hint); text-align: center; }
+.tutor-ask-row { display: flex; gap: 8px; align-items: center; }
+.tutor-input { flex: 1; min-width: 0; height: 46px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--edge-soft);
+  background: var(--surface); color: var(--text); font-size: 16px; }
+.tutor-input.jp { font-family: var(--jp); }
+.tutor-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tutor-send { height: 46px; padding: 0 16px; flex: none; }
+.tutor-cancel { flex: none; width: 40px; height: 40px; font-size: 22px; }

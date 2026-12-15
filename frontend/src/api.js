@@ -84,6 +84,9 @@ export const api = {
   saveSettings:(values) => put('/me/settings', values),
   onboard:     (answers) => post('/onboard', answers),
   wordDone:    ()       => post('/home/word/done'),
+  tutorStatus: ()       => get('/tutor/status'),
+  tutorAsk:    (body)   => post('/tutor/ask', body),
+  quizExplain: (body)   => post('/quiz/explain', body),
 
   // spaced repetition
   reviewQueue: (limit = 30)        => get(`/review/queue?limit=${limit}`),

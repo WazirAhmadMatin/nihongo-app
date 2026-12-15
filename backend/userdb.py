@@ -167,6 +167,11 @@ CREATE TABLE IF NOT EXISTS last_choices (
     data     TEXT,
     PRIMARY KEY (user_id, word_id, mode)
 );
+CREATE TABLE IF NOT EXISTS ai_cache (
+    key   TEXT PRIMARY KEY,
+    text  TEXT,
+    at    {FLOAT}
+);
 CREATE TABLE IF NOT EXISTS channel_log (
     id    {SERIAL},
     at    {FLOAT},
@@ -305,6 +310,14 @@ def request_scope():
     finally:
         _req.reset(token)
         scope.end(ok)
+
+
+def commit_now():
+    """Inside a request: commit what we have and give the connection back now (before a slow call
+    to another service). Anything after this opens a new transaction."""
+    scope = _req.get()
+    if scope is not None:
+        scope.end(True)
 
 
 def _sqlite():
