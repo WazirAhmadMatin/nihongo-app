@@ -11,14 +11,13 @@ import { Confetti } from '../quiz/Reveal'
 import QuizQuestionButton from '../quiz/QuizQuestionButton'
 import { StrokeAnimator, TracePad } from '../kanji/Strokes'
 import { AS } from '../kana/strings'
-import { sayItem, sayWord, stop, useKanaAudio, usePlaying } from '../kana/audio'
-import { lessonQuiz, lookQuiz, mixedQuiz, shuffle } from '../kana/quiz'
+import { idsOf, preload, sayItem, sayWord, stop, unlock, useKanaAudio, usePlaying } from '../kana/audio'
+import { keyOf, lessonQuiz, lookQuiz, mixedQuiz, question, shuffle, wordSound } from '../kana/quiz'
 import '../kanji/kanji.css'
 import '../kana/kana.css'
 
 const useS = () => { const { lang } = useT(); return [AS[lang] || AS.en, lang] }
 const hexOf = ch => ch.codePointAt(0).toString(16).padStart(5, '0')
-const other = lang => (lang === 'fa' ? 'en' : 'fa')
 
 function haptic(kind) {
   const h = window.Telegram?.WebApp?.HapticFeedback
@@ -29,17 +28,11 @@ function haptic(kind) {
   } catch { /* outside Telegram */ }
 }
 
-// A text in the user's language, with the other language underneath (the course explains in both)
-function Both({ t, className = '' }) {
+// A text in the user's language (the whole course follows the app's language)
+function Text({ t }) {
   const [, lang] = useS()
   if (!t) return null
-  const o = other(lang)
-  return (
-    <div className={`a-both ${className}`}>
-      <p dir={lang === 'fa' ? 'rtl' : 'ltr'} lang={lang}>{t[lang]}</p>
-      {t[o] && t[o] !== t[lang] && <p className="a-both-other" dir={o === 'fa' ? 'rtl' : 'ltr'} lang={o}>{t[o]}</p>}
-    </div>
-  )
+  return <p className="a-text" dir={lang === 'fa' ? 'rtl' : 'ltr'} lang={lang}>{t[lang] || t.en}</p>
 }
 
 function SoundBtn({ id, onClick, big = false, label }) {
@@ -97,6 +90,7 @@ function Home({ o, go, onChanged }) {
   const st = o.status
   const done = new Set(o.done), open = new Set(o.open)
   const next = o.lessons.find(L => !done.has(L.id) && open.has(L.id))
+  useEffect(() => { if (next) preload(idsOf(next.items)) }, [next?.id])   // eslint-disable-line react-hooks/exhaustive-deps
   const [script, setScript] = useState(() => (st.hira ? 'k' : 'h'))
   const [scope, setScope] = useState('all')
   const pct = Math.round(100 * st.done / st.total)
@@ -183,9 +177,12 @@ const itemsOf = (o, ids) => o.lessons.filter(L => ids.includes(L.id)).flatMap(L 
 const allItems = o => o.lessons.flatMap(L => L.items)
 
 // ── A lesson ───────────────────────────────────────────────────────────────────
+// learn: each kana as meet (sound, shape, hook, word) → write → a quick recall from the second kana on;
+// other lessons: meet only. Then the quiz. All the lesson's sounds load before it starts.
 function Lesson({ o, L, onDone, onNext, onAgain }) {
   const [s, lang] = useS()
   const { num } = useT()
+  const fa = lang === 'fa'
   const learnedItems = useMemo(() => allItems(o).filter(it => o.learned.includes(it.k)), [o])
   // wrong answers come from what the learner has seen; the whole course only when that is too little
   const pool = useMemo(() => {
@@ -193,56 +190,70 @@ function Lesson({ o, L, onDone, onNext, onAgain }) {
     return new Set(seen.map(it => it.r)).size >= 4 ? seen : [...seen, ...allItems(o).filter(it => !it.rare)]
   }, [o, L, learnedItems])
   const isTest = L.kind === 'check' || L.kind === 'test'
-  const [phase, setPhase] = useState(isTest ? 'cover' : 'cover')    // cover | learn | quiz | done
+  const [phase, setPhase] = useState('cover')    // cover | learn | quiz | done
   const [i, setI] = useState(0)
   const [step, setStep] = useState(0)
   const [result, setResult] = useState(null)
-  const steps = L.kind === 'learn' ? ['meet', 'write', 'word'] : L.kind === 'extra' ? ['meet'] : ['meet']
+  const [loaded, setLoaded] = useState(0)        // share of the lesson's sounds ready
   const items = L.items
+  const stepsOf = j => (L.kind === 'learn' ? ['meet', ...(items[j].write ? ['write'] : []), ...(j > 0 ? ['recall'] : [])] : ['meet'])
+  const steps = stepsOf(i)
   useFocus(phase === 'learn' || phase === 'quiz')
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'smooth' }) }, [i, step, phase])
+  const quizItems = isTest ? itemsOf(o, L.from) : items
+  useEffect(() => {
+    let live = true
+    const t = setTimeout(() => live && setLoaded(1), 6000)          // never wait more than a few seconds
+    preload(idsOf(isTest ? quizItems : [...items, ...pool]), p => live && setLoaded(l => Math.max(l, p)))
+      .then(() => live && setLoaded(1))
+    return () => { live = false; clearTimeout(t) }
+  }, [L.id])            // eslint-disable-line react-hooks/exhaustive-deps
   const quiz = useMemo(() => {
-    if (L.kind === 'check') return mixedQuiz(itemsOf(o, L.from), pool, o.look_alike, 10)
-    if (L.kind === 'test') return mixedQuiz(itemsOf(o, L.from), pool, o.look_alike, 20)
-    return lessonQuiz(L, pool, o.look_alike)
-  }, [o, L, pool])
+    if (L.kind === 'check') return mixedQuiz(quizItems, pool, o.look_alike, 10, null, fa)
+    if (L.kind === 'test') return mixedQuiz(quizItems, pool, o.look_alike, 20, null, fa)
+    return lessonQuiz(L, pool, o.look_alike, fa)
+  }, [o, L, pool, fa])  // eslint-disable-line react-hooks/exhaustive-deps
 
   function finish(r) {
     api.kanaFinish(L.id, r.correct, r.total, r.missed, r.right).then(x => {
       setResult({ ...x, ...r }); setPhase('done'); haptic(x.passed ? 'success' : 'warning')
+      const after = o.lessons[o.lessons.indexOf(L) + 1]
+      if (after) preload(idsOf(after.items))                          // the next lesson, quietly
     }).catch(() => { setResult({ ...r, passed: 100 * r.correct / r.total >= (isTest ? o.pass : o.learn_pass), offline: true }); setPhase('done') })
   }
   function nextStep() {
     haptic('tick')
-    const st = steps.filter(x => x !== 'write' || items[i].write)
-    const at = st.indexOf(steps[step])
-    if (at < st.length - 1) { setStep(steps.indexOf(st[at + 1])); return }
+    if (step < steps.length - 1) { setStep(step + 1); return }
     if (i < items.length - 1) { setI(i + 1); setStep(0); return }
     setPhase('quiz')
   }
   function prevStep() {
-    const st = steps.filter(x => x !== 'write' || items[i].write)
-    const at = st.indexOf(steps[step])
-    if (at > 0) setStep(steps.indexOf(st[at - 1]))
+    if (step > 0) setStep(step - 1)
     else if (i > 0) { setI(i - 1); setStep(0) }
   }
 
-  if (phase === 'cover') return (
-    <div className="a-cover">
-      <p className="k-eyebrow">{s.kinds[L.kind]} {lessonNo(o, L, num)}</p>
-      <h1 className="a-title">{L.title[lang]}</h1>
-      {items.length > 0 && <div className="a-cover-row jp" lang="ja">
-        {items.slice(0, 12).map((it, j) => <span key={it.k} style={{ '--d': `${j * 50}ms` }}>{it.k}</span>)}
-      </div>}
-      <section className="k-block"><h3 className="group-title">{s.rule}</h3><Both t={L.intro} /></section>
-      {!isTest && <ol className="k-cover-steps">
-        {(L.kind === 'learn' ? s.coverSteps : s.coverMarks).map((t, j) => <li key={t} style={{ '--d': `${200 + j * 60}ms` }}><span>{num(j + 1)}</span>{t}</li>)}
-      </ol>}
-      {!isTest && <p className="k-note k-center">{s.min(num(L.kind === 'learn' ? 6 : 8))}</p>}
-      <div className="k-actionbar"><button className="btn" onClick={() => { haptic('light'); setPhase(isTest ? 'quiz' : 'learn') }}>{s.start}</button>
-        <button className="btn-text k-later" onClick={onDone}>{s.backHome}</button></div>
-    </div>
-  )
+  if (phase === 'cover') {
+    const ok = loaded >= 1
+    return (
+      <div className="a-cover">
+        <p className="k-eyebrow">{s.kinds[L.kind]} {lessonNo(o, L, num)}</p>
+        <h1 className="a-title">{L.title[lang]}</h1>
+        {items.length > 0 && <div className="a-cover-row jp" lang="ja">
+          {items.slice(0, 12).map((it, j) => <span key={it.k} style={{ '--d': `${j * 50}ms` }}>{it.k}</span>)}
+        </div>}
+        <section className="a-card a-intro"><Text t={L.intro} /></section>
+        {!isTest && <ol className="k-cover-steps">
+          {(L.kind === 'learn' ? s.coverSteps : s.coverMarks).map((t, j) => <li key={t} style={{ '--d': `${200 + j * 60}ms` }}><span>{num(j + 1)}</span>{t}</li>)}
+        </ol>}
+        <div className="k-actionbar">
+          <button className={`btn a-start ${ok ? '' : 'is-loading'}`} disabled={!ok} style={{ '--p': `${Math.round(loaded * 100)}%` }}
+            onClick={() => { unlock(); haptic('light'); setPhase(isTest ? 'quiz' : 'learn') }}>
+            {ok ? s.start : s.loadingSounds(num(Math.round(loaded * 100)))}</button>
+          <button className="btn-text k-later" onClick={onDone}>{s.backHome}</button>
+        </div>
+      </div>
+    )
+  }
 
   if (phase === 'done') return <Done L={L} r={result} o={o} onDone={onDone} onNext={onNext} onAgain={onAgain} />
   if (phase === 'quiz') return <QuizRun qs={quiz} title={isTest ? L.title[lang] : s.quiz} onEnd={finish} />
@@ -261,49 +272,59 @@ function Lesson({ o, L, onDone, onNext, onAgain }) {
       <div key={`${i}-${step}`} className="k-stage">
         {name === 'meet' && <Meet it={it} L={L} onNext={nextStep} />}
         {name === 'write' && <Write it={it} onNext={nextStep} />}
-        {name === 'word' && <Word it={it} onNext={nextStep} />}
+        {name === 'recall' && <Recall items={items.slice(0, i + 1)} at={i} pool={pool} look={o.look_alike} onNext={nextStep} />}
       </div>
     </div>
   )
 }
 
-// The first look: hear it, see it big, its sound in Latin and Persian letters, the memory hook
+// The first look: hear it, see it big, its sound, the memory hook, a real word
 function Meet({ it, L, onNext }) {
   const [s, lang] = useS()
-  useEffect(() => { const t = setTimeout(() => sayItem(it), 350); return () => clearTimeout(t) }, [it])
+  const fa = lang === 'fa'
+  useEffect(() => { const t = setTimeout(() => sayItem(it), 250); return () => clearTimeout(t) }, [it])
   const marks = L.kind === 'marks' || (it.base && !it.hook)
   return (
     <section className="a-meet">
-      <p className="k-eyebrow">{s.meet}</p>
       <button className="a-glyph jp" lang="ja" onClick={() => sayItem(it)} aria-label={s.listen}>
         {marks && it.base ? <span className="a-glyph-sum"><span className="a-base">{it.base}</span><span className="a-plus">+</span><span className="a-mark">{it.mark}</span><span className="a-plus">=</span>{it.k}</span> : it.k}
       </button>
       <div className="a-sounds">
-        {!it.r.startsWith('(') && <span className="a-roma" dir="ltr">{it.r}</span>}
-        {it.fa && <span className="a-fa" lang="fa" dir="rtl">«{it.fa}»</span>}
+        <Sound it={it} big />
         <SoundBtn id={it.snd || it.wsnd} big onClick={() => sayItem(it)} label={s.listen} />
       </div>
-      {it.hook && <section className="a-card"><h3>{s.hook}</h3><Both t={it.hook} /></section>}
-      {it.note && <section className="a-card a-note"><h3>{s.note}</h3><Both t={it.note} /></section>}
-      {L.kind !== 'learn' && <WordCard it={it} />}
+      {(it.hook || it.note) && <section className="a-card">
+        {it.hook && <><h3>{s.hook}</h3><Text t={it.hook} /></>}
+        {it.note && <div className="a-note"><h3>{s.note}</h3><Text t={it.note} /></div>}
+      </section>}
+      <WordCard it={it} />
+      {fa && it.r && !it.r.startsWith('(') && <p className="a-roma-hint" dir="rtl">{s.inLatin} <span dir="ltr">{it.r}</span></p>}
       <div className="k-actionbar"><button className="btn" onClick={onNext}>{s.next}</button></div>
     </section>
   )
 }
 
+// A sound as the learner reads best: Persian letters for Persian, Latin letters for English
+function Sound({ it, big = false }) {
+  const [, lang] = useS()
+  if (lang === 'fa' && it.fa) return <span className={`a-fa ${big ? 'is-big' : ''}`} lang="fa" dir="rtl">{it.fa}</span>
+  if (it.r.startsWith('(')) return null
+  return <span className={`a-roma ${big ? 'is-big' : ''}`} dir="ltr">{it.r}</span>
+}
+
 function WordCard({ it }) {
   const [s, lang] = useS()
   if (it.rare) return null
+  const fa = lang === 'fa'
   return (
     <div className="a-word" role="button" tabIndex={0} onClick={() => sayWord(it)}
       onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && sayWord(it)}>
       <span className="a-emoji" aria-hidden="true">{it.emoji}</span>
       <span className="a-word-main">
         <b className="jp" lang="ja"><Marked word={it.word.w} k={it.k} /></b>
-        <small dir="ltr">{it.word.r}</small>
+        <small dir={fa ? 'rtl' : 'ltr'} lang={fa ? 'fa' : undefined}>{fa ? it.word.fr : it.word.r}</small>
       </span>
-      <span className="a-word-mean"><span dir={lang === 'fa' ? 'rtl' : 'ltr'}>{it.word[lang]}</span>
-        <small dir={lang === 'fa' ? 'ltr' : 'rtl'}>{it.word[other(lang)]}</small></span>
+      <span className="a-word-mean" dir={fa ? 'rtl' : 'ltr'}>{it.word[lang]}</span>
       <SoundBtn id={it.wsnd} onClick={() => sayWord(it)} label={s.listen} />
     </div>
   )
@@ -317,6 +338,8 @@ function Write({ it, onNext }) {
   return (
     <section className="k-block a-write">
       <h3 className="group-title">{stage === 'watch' ? s.watch : stage === 'trace' ? s.trace : stage === 'memory' ? s.fromMemory : s.written}</h3>
+      <div className="a-write-steps" aria-hidden="true">{['watch', 'trace', 'memory'].map((x, j) =>
+        <i key={x} className={['watch', 'trace', 'memory', 'done'].indexOf(stage) >= j ? 'on' : ''} />)}</div>
       <div className="k-stroke-row">
         {stage === 'watch' && <StrokeAnimator hex={hex} size={220} labels={s.anim} />}
         {stage === 'trace' && <TracePad key="t" hex={hex} mode="outline" size={250} labels={L} onDone={() => setStage('memory')} />}
@@ -332,15 +355,19 @@ function Write({ it, onNext }) {
   )
 }
 
-function Word({ it, onNext }) {
-  const [s] = useS()
-  useEffect(() => { const t = setTimeout(() => sayWord(it), 300); return () => clearTimeout(t) }, [it])
+// A quick recall in the middle of a lesson: hear one of the kana so far (most often an earlier one), pick it
+function Recall({ items, at, pool, look, onNext }) {
+  const [s, lang] = useS()
+  const q = useMemo(() => {
+    const earlier = items.slice(0, at)
+    const it = earlier.length && Math.random() < 0.75 ? earlier[Math.floor(Math.random() * earlier.length)] : items[at]
+    const kinds = it.snd ? ['listen', 'read'] : ['word']
+    return question(kinds[Math.floor(Math.random() * kinds.length)], it, [...items, ...pool], look, lang === 'fa')
+  }, [])                // eslint-disable-line react-hooks/exhaustive-deps
   return (
-    <section className="a-meet">
-      <p className="k-eyebrow">{s.word}</p>
-      <div className="a-word-big" aria-hidden="true">{it.emoji}</div>
-      <WordCard it={it} />
-      <div className="k-actionbar"><button className="btn" onClick={onNext}>{s.next}</button></div>
+    <section>
+      <p className="k-eyebrow">{s.quickCheck}</p>
+      <Question q={q} onAnswer={() => {}} onNext={onNext} again />
     </section>
   )
 }
@@ -349,6 +376,7 @@ function Word({ it, onNext }) {
 // A run of questions; a missed one comes back once at the end. onEnd({ correct, total, missed, right })
 function QuizRun({ qs: first, title, onEnd }) {
   const [s] = useS()
+  const { num } = useT()
   const [qs, setQs] = useState(first)
   const [i, setI] = useState(0)
   const score = useRef({ correct: 0, total: first.length, missed: [], right: [] })
@@ -376,26 +404,32 @@ function QuizRun({ qs: first, title, onEnd }) {
       <div className="k-qbar">
         <span>{i >= first.length ? s.tryAgain : title}</span>
         <div className="progress"><div className="progress-fill" style={{ width: `${100 * i / qs.length}%` }} /></div>
-        <span>{i + 1}/{qs.length}</span>
+        <span>{num(i + 1)}/{num(qs.length)}</span>
       </div>
       <Question key={i} q={q} onAnswer={answered} onNext={next} again={i >= first.length} />
     </div>
   )
 }
 
-const keyOf = (q, it) => (q.type === 'read' ? it.r : q.type === 'word' || q.type === 'long' ? it.word.r : it.k)
-
 function Question({ q, onAnswer, onNext, again }) {
   const [s, lang] = useS()
+  const fa = lang === 'fa'
   const it = q.item
-  const answer = q.answer ?? q.choices?.indexOf(keyOf(q, it))
+  const answer = q.answer ?? q.choices?.indexOf(keyOf(q, fa))
   const [picked, setPicked] = useState(null)
   const [wrote, setWrote] = useState(null)
   const answered = picked != null || wrote != null
   const correct = picked != null ? picked === answer : wrote?.passed
+  const isWord = q.type === 'word' || q.type === 'long'
   useEffect(() => {
-    if (q.type === 'listen') { const t = setTimeout(() => sayItem(it), 300); return () => clearTimeout(t) }
+    if (q.type === 'listen') { const t = setTimeout(() => sayItem(it), 250); return () => clearTimeout(t) }
   }, [q, it])
+  // a right answer moves on by itself; a wrong one waits for the learner
+  useEffect(() => {
+    if (!answered || !correct) return
+    const t = setTimeout(onNext, isWord ? 1300 : 850)
+    return () => clearTimeout(t)
+  }, [answered, correct])   // eslint-disable-line react-hooks/exhaustive-deps
 
   function pick(j) {
     if (answered) return
@@ -403,22 +437,21 @@ function Question({ q, onAnswer, onNext, again }) {
     const ok = j === answer
     haptic(ok ? 'success' : 'error')
     onAnswer(ok)
-    if (ok && q.type !== 'listen') (q.type === 'word' || q.type === 'long' ? sayWord(it) : sayItem(it))
+    if (q.type !== 'listen') (isWord ? sayWord(it) : sayItem(it))
   }
   const jpChoices = ['listen', 'find', 'look'].includes(q.type)
+  const faChoices = fa && !jpChoices
   return (
     <div className="k-q a-q">
       <p className="k-q-prompt">{s.q[q.type]}</p>
       {q.type === 'read' && <div className="k-q-big jp" lang="ja">{it.k}</div>}
-      {q.type === 'look' && <div className="a-q-sound"><span dir="ltr">{it.r}</span>{it.fa && <span lang="fa">«{it.fa}»</span>}
+      {(q.type === 'look' || q.type === 'write') && <div className="a-q-sound"><Sound it={it} />
         <SoundBtn id={it.snd} onClick={() => sayItem(it)} label={s.replay} /></div>}
       {q.type === 'listen' && <button className="a-listen" onClick={() => sayItem(it)}><Icon name="sound" size={40} /><span>{s.replay}</span></button>}
-      {q.type === 'find' && <div className="a-q-sound is-big"><span dir="ltr">{it.r}</span>{it.fa && <span lang="fa">«{it.fa}»</span>}</div>}
-      {(q.type === 'word' || q.type === 'long') && <div className="a-q-word">
+      {q.type === 'find' && <div className="a-q-sound is-big"><Sound it={it} big /></div>}
+      {isWord && <div className="a-q-word">
         <span className="a-emoji" aria-hidden="true">{answered ? it.emoji : ''}</span>
         <b className="jp" lang="ja">{it.word.w}</b></div>}
-      {q.type === 'write' && <div className="a-q-sound"><span dir="ltr">{it.r}</span>{it.fa && <span lang="fa">«{it.fa}»</span>}
-        <SoundBtn id={it.snd} onClick={() => sayItem(it)} label={s.replay} /></div>}
 
       {q.type === 'write' ? (
         <div className="k-q-write">
@@ -427,9 +460,9 @@ function Question({ q, onAnswer, onNext, again }) {
           {wrote && (wrote.passed ? <div className="k-q-big jp" lang="ja">{it.k}</div> : <StrokeAnimator hex={hexOf(it.k)} size={180} labels={s.anim} />)}
         </div>
       ) : (
-        <div className={`choices k-choices-in ${jpChoices ? 'a-choices-jp' : 'a-choices-roma'}`}>
+        <div className={`choices k-choices-in ${jpChoices ? 'a-choices-jp' : faChoices ? 'a-choices-fa' : 'a-choices-roma'}`}>
           {q.choices.map((c, j) => (
-            <QuizQuestionButton key={j} text={c} jp={jpChoices} disabled={answered}
+            <QuizQuestionButton key={j} text={c} jp={jpChoices} fa={faChoices} disabled={answered}
               state={!answered ? 'idle' : j === answer ? (j === picked ? 'correct' : 'reveal') : j === picked ? 'wrong' : 'idle'}
               onClick={() => pick(j)} />
           ))}
@@ -440,13 +473,13 @@ function Question({ q, onAnswer, onNext, again }) {
         <div className={`feedback k-feedback ${correct ? 'is-ok' : 'is-no'}`} role="status">
           <b className={correct ? 'ok' : 'no'}>{correct ? s.right : s.wrong}</b>{' '}
           <span className="a-fb">
-            <span className="jp" lang="ja">{q.type === 'word' || q.type === 'long' ? it.word.w : it.k}</span>
-            {' = '}<span dir="ltr">{q.type === 'word' || q.type === 'long' ? it.word.r : it.r}</span>
-            {(q.type === 'word' || q.type === 'long') && <> · <span dir="auto">{it.word[lang]}</span></>}
+            <span className="jp" lang="ja">{isWord ? it.word.w : it.k}</span>
+            {' = '}{isWord ? <span dir="auto">{wordSound(it, fa)}</span> : <Sound it={it} />}
+            {isWord && <> · <span dir="auto">{it.word[lang]}</span></>}
           </span>
-          {!correct && it.hook && q.type !== 'word' && <div className="k-fb-story" dir="auto">{it.hook[lang]}</div>}
+          {!correct && it.hook && !isWord && <div className="k-fb-story" dir="auto">{it.hook[lang]}</div>}
           {!correct && !again && <div className="a-fb-again">{s.comesBack}</div>}
-          <button className="btn quiz-continue" onClick={onNext}>{s.next}</button>
+          {!correct && <button className="btn quiz-continue" onClick={onNext}>{s.next}</button>}
         </div>
       )}
     </div>
@@ -469,7 +502,7 @@ function Done({ L, r, o, onDone, onNext, onAgain }) {
       {!passed && <p>{s.notYetSub(num(L.kind === 'check' || L.kind === 'test' ? o.pass : o.learn_pass))}</p>}
       {passed && L.items.length > 0 && <>
         <p className="k-eyebrow">{s.learnedNow}</p>
-        <div className="a-recap jp" lang="ja">{L.items.map(it => <button key={it.k} onClick={() => sayItem(it)}>{it.k}<small dir="ltr">{it.r}</small></button>)}</div>
+        <div className="a-recap jp" lang="ja">{L.items.map(it => <button key={it.k} onClick={() => sayItem(it)}>{it.k}<small><Sound it={it} /></small></button>)}</div>
       </>}
       {r.paw_earned > 0 && <p className="paw-earned"><Art id="icon_paw" size={20} /> {s.paw(num(r.paw_earned))}</p>}
       {passed && nextOpen && <button className="btn" onClick={() => onNext(after.id)}>{s.nextLesson}: {after.title[lang]}</button>}
@@ -481,7 +514,8 @@ function Done({ L, r, o, onDone, onNext, onAgain }) {
 
 // ── Practice: no hearts, any learned kana ──────────────────────────────────────
 function Practice({ o, mode, scope, onDone, onAgain }) {
-  const [s] = useS()
+  const [s, lang] = useS()
+  const fa = lang === 'fa'
   const { num } = useT()
   const [end, setEnd] = useState(null)
   const qs = useMemo(() => {
@@ -489,13 +523,13 @@ function Practice({ o, mode, scope, onDone, onAgain }) {
     let items = all.filter(it => o.learned.includes(it.k) && (scope === 'all' || (scope === 'k') === /[゠-ヿ]/.test(it.k)))
     if (!items.length) items = all.filter(it => o.learned.includes(it.k))
     const pool = all.filter(it => !it.rare)
-    if (mode === 'weak') return mixedQuiz(all.filter(it => o.weak.includes(it.k)), pool, o.look_alike, 10)
+    if (mode === 'weak') return mixedQuiz(all.filter(it => o.weak.includes(it.k)), pool, o.look_alike, 10, null, fa)
     if (mode === 'look') return lookQuiz(items, o.look_alike, 10)
-    if (mode === 'listen') return mixedQuiz(items, items.length >= 4 ? items : pool, o.look_alike, 10, 'listen')
-    if (mode === 'words') return mixedQuiz(items, pool, o.look_alike, 10, 'word')
-    if (mode === 'write') return mixedQuiz(items.filter(it => it.write), pool, o.look_alike, 6, 'write')
-    return mixedQuiz(items, pool, o.look_alike, 12)
-  }, [o, mode, scope])
+    if (mode === 'listen') return mixedQuiz(items, items.length >= 4 ? items : pool, o.look_alike, 10, 'listen', fa)
+    if (mode === 'words') return mixedQuiz(items, pool, o.look_alike, 10, 'word', fa)
+    if (mode === 'write') return mixedQuiz(items.filter(it => it.write), pool, o.look_alike, 6, 'write', fa)
+    return mixedQuiz(items, pool, o.look_alike, 12, null, fa)
+  }, [o, mode, scope, fa])
   if (end) return (
     <div className="k-done">
       <Art id={end.correct >= end.total * 0.8 ? 'done' : 'notebook'} size={120} />
@@ -531,7 +565,7 @@ function Chart({ o, onDone }) {
     if (!it) return <span key={j} className="a-cell is-empty" />
     return <button key={j} className={`a-cell ${learned.has(c) ? 'is-learned' : ''} ${playing === it.snd ? 'is-on' : ''}`}
       onClick={() => { sayItem(it); haptic('tick') }}>
-      <span className="jp" lang="ja">{c}</span><small dir="ltr">{it.r}</small></button>
+      <span className="jp" lang="ja">{c}</span><small><Sound it={it} /></small></button>
   }
   return (
     <div className="a-chart">

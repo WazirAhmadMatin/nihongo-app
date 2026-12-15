@@ -52,6 +52,79 @@ def fa_sound(romaji: str) -> str:
     return ""
 
 
+# A whole word in Persian letters, for learners who read Persian: さかな → ساکانا, きって → کیتِّه, せんせい → سِنسِی
+SYL = re.compile(r"(?:sh|ch|ts|[kgnhbpmr]y|[kgsztdnhbpmyrwfjv])?[aiueoāīūēō]|n|[kgsztdbpcfjhmry]")
+LONG = {"ā": ("a", "آ"), "ī": ("i", "ی"), "ū": ("u", "و"), "ē": ("e", "ی"), "ō": ("o", "و")}
+VOWEL_MID = {"a": "ا", "i": "ی", "u": "و", "e": "ِ", "o": "ُ"}
+VOWEL_END = {"a": "ا", "i": "ی", "u": "و", "e": "ِه", "o": "ُ"}
+
+
+def fa_word(romaji: str) -> str:
+    out = []
+    for part in romaji.lower().split():
+        word, prev_vowel, double, pv = "", False, False, ""
+        toks = SYL.findall(part.replace("-", ""))
+        for i, t in enumerate(toks):
+            last = i == len(toks) - 1
+            if len(t) == 1 and t not in "aiueoāīūēōn":         # first half of a double consonant: っ
+                double = True
+                continue
+            if t == "n" and (last or toks[i + 1][0] not in "aiueoāīūēōy"):
+                word += "ن"
+                prev_vowel = False
+                continue
+            v = t[-1]
+            cons = t[:-1]
+            extra = ""
+            if v in LONG:
+                v, extra = LONG[v]
+            if not cons:
+                # after a vowel: ai → ای (دایگاکو), ei → ی (سِنسِی); otherwise the vowel on its own
+                after = prev_vowel and v == "i"
+                word += ("ی" if after and pv in "ae" else "ئی" if after else VOWEL_ALONE[v])
+            else:
+                fa = dict(CONS)[cons] if cons in dict(CONS) else ""
+                if double:
+                    fa = fa[:-1] + fa[-1] + "ّ" if len(fa) == 1 else fa
+                y = cons.endswith("y") and len(cons) >= 2
+                table = VOWEL_END if last and not extra else VOWEL_MID
+                if v == "i" and not y:
+                    word += fa + "ی"
+                elif y:
+                    word += fa + {"a": "ا", "u": "و", "o": "ُ", "e": "ِ"}[v]
+                else:
+                    word += fa + table[v]
+            word += extra
+            double = False
+            prev_vowel, pv = True, v if not extra else "-"
+        out.append(word)
+    return " ".join(out)
+
+
+def length_variants(r: str) -> list:
+    """For the long-vowel and っ questions: the same word with the length or the pause changed."""
+    out = []
+    plain = r.translate(str.maketrans("āīūēō", "aiueo"))
+    if plain != r:
+        out.append(plain)
+    single = re.sub(r"([kstpgdbcfj])\1", r"\1", r, count=1)
+    if single != r:
+        out.append(single)
+    longer = re.sub(r"([aiueo])(?!.*[aiueo])", lambda m: "āīūēō"["aiueo".index(m.group(1))], r)
+    if longer != r:
+        out.append(longer)
+    if not re.search(r"([kstpgdbcfj])\1", r):
+        dbl = re.sub(r"([aiueo])([kstpgdb])", r"\1\2\2", r, count=1)
+        if dbl != r:
+            out.append(dbl)
+    seen, res = {r}, []
+    for v in out:
+        if v not in seen:
+            seen.add(v)
+            res.append([v, fa_word(v)])
+    return res[:3]
+
+
 def to_hira(s: str) -> str:
     """Katakana → hiragana (for the spoken form of a sound)."""
     return "".join(chr(ord(ch) - 0x60) if "ァ" <= ch <= "ヶ" else ch for ch in s)
@@ -106,7 +179,8 @@ def parse():
             continue
         assert len(f) == 11, (len(f), line)
         k, r, hen, hfa, w, wr, wen, wfa, emoji, nen, nfa = f[:11]
-        item = {"k": k, "r": r, "fa": fa_sound(r), "word": {"w": w, "r": wr, "en": wen, "fa": wfa}, "emoji": emoji}
+        item = {"k": k, "r": r, "fa": fa_sound(r), "emoji": emoji,
+                "word": {"w": w, "r": wr, "fr": "" if wen.startswith("(") else fa_word(wr), "en": wen, "fa": wfa}}
         if hen:
             item["hook"] = {"en": hen, "fa": hfa}
         if nen:
@@ -116,10 +190,12 @@ def parse():
             item["base"], item["mark"] = base, mark
         if not r.startswith("(") and not re.search("[āīūēō]", r):
             item["snd"] = sound_id(r)
-        if w == k:                                      # rare kana with no real word of its own
+        if wen.startswith("("):                         # rare kana with no real word of its own
             item["rare"] = True
         elif w:
             item["wsnd"] = f"w-{cur['id']}-{len(cur['items'])}"
+        if cur["kind"] == "extra" and not item.get("snd"):
+            item["word"]["alts"] = length_variants(wr)
         cur["items"].append(item)
     return lessons
 

@@ -26,27 +26,23 @@ function choice(item, pool, key, look, n = 3) {
   return { choices: ch, answer: ch.indexOf(key(item)) }
 }
 
-// Long vowels and double consonants: the same word with the length or the pause changed
-function lengthVariants(r) {
-  const out = new Set()
-  const plain = r.replace(/ā/g, 'a').replace(/ī/g, 'i').replace(/ū/g, 'u').replace(/ē/g, 'e').replace(/ō/g, 'o')
-  if (plain !== r) out.add(plain)
-  out.add(r.replace(/([kstpgdbcf])\1/, '$1'))                     // kitte → kite
-  const m = r.match(/[aiueo]/g)
-  if (m) out.add(r.replace(/([aiueo])(?!.*[aiueo])/, (v) => ({ a: 'ā', i: 'ī', u: 'ū', e: 'ē', o: 'ō' })[v]))
-  if (!/(.)\1/.test(r)) out.add(r.replace(/([aiueo])([kstpgdbc])/, '$1$2$2'))
-  out.delete(r)
-  return [...out].slice(0, 3)
+// What a choice shows: Persian learners read sounds and words in Persian letters
+export const soundOf = (it, fa) => (fa && it.fa) || it.r
+export const wordSound = (it, fa) => (fa && it.word.fr) || it.word.r
+export function keyOf(q, fa) {
+  const it = q.item
+  return q.type === 'read' ? soundOf(it, fa) : q.type === 'word' || q.type === 'long' ? wordSound(it, fa) : it.k
 }
 
-export function question(type, item, pool, look) {
+export function question(type, item, pool, look, fa = false) {
   const q = { type, item }
-  if (type === 'read') return { ...q, ...choice(item, pool.filter(real), x => x.r, look) }
+  if (type === 'read') return { ...q, ...choice(item, pool.filter(real), x => soundOf(x, fa), look) }
   if (type === 'listen' || type === 'find' || type === 'look') return { ...q, ...choice(item, pool.filter(real), x => x.k, look) }
-  if (type === 'word') return { ...q, ...choice(item, pool.filter(x => !x.rare), x => x.word.r, look) }
-  if (type === 'long') {
-    const ch = shuffle([item.word.r, ...lengthVariants(item.word.r)])
-    return { ...q, choices: ch, answer: ch.indexOf(item.word.r) }
+  if (type === 'word') return { ...q, ...choice(item, pool.filter(x => !x.rare), x => wordSound(x, fa), look) }
+  if (type === 'long') {                                          // long vowels and っ: the same word, longer or shorter
+    const right = wordSound(item, fa)
+    const ch = shuffle([right, ...(item.word.alts || []).map(([r, f]) => (fa ? f : r))])
+    return { ...q, choices: ch, answer: ch.indexOf(right) }
   }
   return q                                                        // write
 }
@@ -63,30 +59,30 @@ export function typesFor(item, kind) {
 
 // The quiz at the end of a lesson: each item twice in different ways (write once or twice),
 // in a mixed order, never the same item twice in a row
-export function lessonQuiz(lesson, pool, look) {
+export function lessonQuiz(lesson, pool, look, fa) {
   const items = lesson.items
   const qs = []
   let writes = 0
   items.forEach((it, i) => {
-    let types = typesFor(it, lesson.kind).filter(t => t !== 'write')
+    const types = typesFor(it, lesson.kind).filter(t => t !== 'write')
     const per = lesson.kind === 'learn' ? 2 : 1
     const order = shuffle(types)
-    order.slice(0, per).forEach(t => qs.push(question(t, it, pool, look)))
-    if (it.write && writes < 2 && i % 2 === 0) { qs.push(question('write', it, pool, look)); writes++ }
+    order.slice(0, per).forEach(t => qs.push(question(t, it, pool, look, fa)))
+    if (it.write && writes < 2 && i % 2 === 0) { qs.push(question('write', it, pool, look, fa)); writes++ }
   })
   const cap = lesson.kind === 'learn' ? 12 : 14
   return spread(shuffle(qs).slice(0, Math.max(cap, items.length)))
 }
 
 // A checkpoint, a final test or a practice round over a set of items
-export function mixedQuiz(items, pool, look, count, only = null) {
+export function mixedQuiz(items, pool, look, count, only = null, fa = false) {
   const qs = []
   const picks = shuffle(items.filter(it => (only ? typesFor(it).includes(only) : typesFor(it).length)))
   for (let i = 0; qs.length < count && picks.length; i++) {
     const it = picks[i % picks.length]
     const types = only ? [only] : typesFor(it).filter(t => t !== 'write' || Math.random() < 0.15)
     if (!types.length) continue
-    qs.push(question(types[Math.floor(Math.random() * types.length)], it, pool, look))
+    qs.push(question(types[Math.floor(Math.random() * types.length)], it, pool, look, fa))
     if (i > count * 4) break
   }
   return spread(qs)
