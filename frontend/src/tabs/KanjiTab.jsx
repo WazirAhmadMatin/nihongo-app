@@ -7,6 +7,7 @@ import { api } from '../api'
 import { useT } from '../i18n'
 import { Art } from '../art'
 import Icon from '../Icon'
+import SkyChart from '../kanji/SkyChart'
 import WordVoice from '../WordVoice'
 import { HeartRow } from '../quiz/Hearts'
 import { Confetti } from '../quiz/Reveal'
@@ -89,7 +90,7 @@ function Home({ o, setO, go, onOpen }) {
   const [miss, setMiss] = useState(false)
   const [pane, setPane] = useState(() => sessionStorage.getItem('kanjiPane') || 'learn')
   const pickPane = p => { setPane(p); sessionStorage.setItem('kanjiPane', p) }
-  const [mapMode, setMapMode] = useState('journey')
+  const [mapMode, setMapMode] = useState('sky')
   const plan = o.plan
   const goal = plan || 700
 
@@ -221,10 +222,10 @@ function Home({ o, setO, go, onOpen }) {
       </form>
       {miss && <p className="k-note">{s.notFound}</p>}
       <div className="k-mapmode seg" role="tablist">
-        {['journey', 'levels'].map(m => <button key={m} role="tab" aria-pressed={mapMode === m} aria-selected={mapMode === m}
+        {['sky', 'journey', 'levels'].map(m => <button key={m} role="tab" aria-pressed={mapMode === m} aria-selected={mapMode === m}
           onClick={() => setMapMode(m)}>{s.mapModes[m]}</button>)}
       </div>
-      {mapMode === 'journey' && o.units ? <Journey o={o} onOpen={onOpen} onLevels={() => setMapMode('levels')} /> : <KanjiMap o={o} onOpen={onOpen} />}
+      {mapMode === 'sky' && o.units ? <SkyChart o={o} s={s} onOpen={onOpen} /> : mapMode === 'journey' && o.units ? <Journey o={o} onOpen={onOpen} onLevels={() => setMapMode('levels')} /> : <KanjiMap o={o} onOpen={onOpen} />}
       <p className="k-note">{s.draft}<br />{s.credit}</p>
       </>}
       </div>

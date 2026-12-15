@@ -1687,3 +1687,79 @@ main > .screen, main > .empty { animation: screen-in .22s ease-out both; }
 .empty-fx.is-soft { opacity: .8; }
 .heart-fx { position: fixed; z-index: 39; left: 50%; top: calc(46px + env(safe-area-inset-top)); transform: translateX(-50%); pointer-events: none; }
 .hero-fx { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; z-index: 1; }
+
+/* ── Flashcard review (redesign): a stacked deck, separate Word and Sentence sounds, pill grades ── */
+.fc-head { display: flex; align-items: baseline; justify-content: space-between; margin: 8px 4px 0; }
+.fc-head h2 { font: 700 20px var(--display); }
+.fc-count { font: 600 15px var(--display); color: var(--hint); font-variant-numeric: tabular-nums; }
+.trail .progress > div { background: linear-gradient(90deg, var(--accent), var(--accent)); }
+[data-theme="dark"] .trail .progress > div { background: linear-gradient(90deg, var(--coral), var(--accent)); }
+[dir=rtl] .trail .progress > div { background: linear-gradient(270deg, var(--coral), var(--accent)); }
+.deck { position: relative; }
+.deck::before, .deck::after {                      /* the cards waiting underneath */
+  content: ''; position: absolute; inset: 30px 10px 24px; border-radius: var(--r-lg);
+  background: var(--paper); border: 1px solid var(--edge-soft); box-shadow: var(--shadow);
+  transform: rotate(-4deg) translate(-4px, 4px); z-index: 0;
+}
+.deck::after { transform: rotate(3deg) translate(4px, 8px); }
+.deck .swipe { position: relative; z-index: 1; }
+.tango { border-radius: 22px; padding: 30px 22px 22px; box-shadow: 0 14px 36px -18px rgba(0, 0, 0, .45); }
+.tango::before, .tango::after { display: none; }          /* no ring: a clean card */
+.tango-meta { top: 12px; right: 14px; }
+[dir=rtl] .tango-meta { right: auto; left: 14px; }
+.tango-reading.is-top { margin: 0 0 -6px; font-size: 20px; }
+.tango-sounds { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.tango-sounds .word-voice.is-pill { background: var(--surface); border: 1px solid var(--edge); color: var(--text); }
+.tango-sounds .word-voice.is-pill.is-on { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.tango-ex { text-align: center; margin-top: 14px; }
+.tango-ex + .example-en { text-align: center; }
+.grade { height: 54px; border-radius: 999px; border: none; box-shadow: none; color: #fff; background: var(--g); font-size: 16px; }
+.grade small { font-size: 11px; opacity: .9; }
+.grade:active:not(:disabled) { transform: scale(.95); box-shadow: none; }
+.grade.again { --g: var(--coral); }
+.grade.hard  { --g: #5d6b78; }
+.grade.good  { --g: var(--accent); color: var(--accent-text); }
+.grade.easy  { --g: var(--accent-deep); }
+[data-theme="dark"] .grade.again { color: #2a0b0b; }
+[data-theme="dark"] .grade.hard { --g: var(--sun); color: #2b2200; }
+[data-theme="dark"] .grade.easy { --g: transparent; color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+
+/* ── Quiz result ticket (redesign): medal, score, hearts, paw points, share, weekly rank ── */
+.ticket {
+  position: relative; margin: 10px 2px 0; padding: 18px 16px 18px; text-align: center; border-radius: 18px;
+  background: var(--surface); border: 1px solid var(--edge-soft); box-shadow: var(--shadow);
+  -webkit-mask: radial-gradient(circle 7px at 50% 100%, #0000 98%, #000) 50% 100% / 22px 100% repeat-x,
+                radial-gradient(circle 7px at 50% 0, #0000 98%, #000) 50% 0 / 22px 100% repeat-x;
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+[data-theme="dark"] .ticket { background: linear-gradient(180deg, #20262d, #1b1f25); box-shadow: 0 0 0 1px #2a3039, 0 18px 40px -18px #000; }
+.ticket-title { font: 700 22px var(--display); letter-spacing: .02em; }
+[data-theme="dark"] .ticket-title { text-transform: uppercase; }
+:root[lang=fa] .ticket-title { text-transform: none; }
+.ticket-medal { position: relative; display: grid; place-items: center; min-height: 150px; margin: 6px 0 2px; }
+.ticket-medal .medal { filter: drop-shadow(0 10px 16px rgba(217, 154, 0, .35)); animation: medal-in .8s cubic-bezier(.3, 1.6, .5, 1) .3s both; }
+.medal-text { font: 700 28px var(--display); fill: #8a5a00; }
+@keyframes medal-in { from { transform: scale(.3) rotate(-25deg); opacity: 0 } }
+.ticket-fx { position: absolute; pointer-events: none; }
+.ticket-pct-big { font: 700 64px var(--display); color: var(--text); }
+.ticket-stats { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin-top: 8px; }
+.ticket-stats > div { display: grid; gap: 2px; padding: 0 6px; }
+.ticket-stats > div + div { border-inline-start: 1px solid var(--line); }
+.ticket-stats b { font: 700 24px var(--display); }
+.ticket-stats small { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--hint); }
+:root[lang=fa] .ticket-stats small { letter-spacing: 0; font-size: 12px; }
+.ticket-line { display: inline-block; margin-top: 12px; padding: 6px 14px; border-radius: 999px; font: 600 14px var(--display);
+  background: var(--accent-soft); color: var(--link); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); }
+.ticket-share { margin-top: 14px; }
+.wk-rank { margin: 12px 2px 0; padding: 12px 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--edge-soft); box-shadow: var(--shadow); display: grid; gap: 8px; }
+.wk-rank > b { font: 600 16px var(--display); }
+.wk-faces { display: flex; align-items: center; }
+.wk-face { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; margin-inline-end: -8px; font: 700 13px var(--display);
+  background: var(--sun-soft); color: var(--text); border: 2px solid var(--surface); }
+.wk-face:nth-child(2) { background: var(--coral-soft); } .wk-face:nth-child(3) { background: var(--sky-soft); }
+.wk-face.is-me { background: var(--accent); color: var(--accent-text); }
+.wk-you { margin-inline-start: 16px; font-weight: 600; }
+.wk-hint { color: var(--hint); font-size: 12.5px; }
+.reveal-hero.is-small { margin: 14px 2px 0; border-radius: 20px; border-bottom: none; }
+.reveal-hero.is-small .gif-frame, .reveal-hero.is-small > .cat:not(.gif-cat) { height: 220px; }
+.reveal-hero.is-small > .cat:not(.gif-cat) svg { width: 160px; }
