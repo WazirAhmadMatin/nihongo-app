@@ -1,0 +1,19 @@
+/* The alphabet on Home: the first question, the gate, the "Step 1" card and the entry (kana.css has the course) */
+.kana-entry .kana-entry-dot { width: 36px; height: 36px; background: var(--sky-soft); color: var(--sky); font-size: 18px; }
+.a-ask { display: grid; gap: 10px; text-align: center; }
+.a-ask .step { text-align: start; }
+.a-ask-glyphs { display: flex; justify-content: center; gap: 10px; margin: 4px 0 2px; }
+.a-ask-glyphs span { width: 56px; height: 56px; display: grid; place-items: center; font-size: 32px; border-radius: 16px;
+  background: var(--sky-soft); color: var(--sky); animation: a-pop .5s cubic-bezier(.2, 1.4, .4, 1) both; }
+.a-ask-glyphs span:nth-child(2) { background: var(--sakura-soft); color: var(--sakura); animation-delay: .08s; }
+.a-ask-glyphs span:nth-child(3) { background: var(--mint-soft); color: var(--mint); animation-delay: .16s; }
+@keyframes a-pop { from { transform: scale(.4) rotate(-8deg); opacity: 0 } }
+.a-ask-opt .step-dot { font-size: 18px; }
+.a-ask .bp-body { margin-bottom: 4px; }
+.a-gate { display: grid; justify-items: center; text-align: center; gap: 12px; padding: 40px 8px; }
+.a-gate p { color: var(--hint); line-height: 1.6; max-width: 34ch; margin: 0; }
+.a-home-card .step-dot { background: var(--accent); color: #fff; font-size: 18px; }
+.a-home-card .step-text > span { display: block; }
+.a-home-bar { height: 6px; border-radius: 99px; background: var(--sunken); overflow: hidden; margin: 6px 0 4px; max-width: 220px; }
+.a-home-bar i { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
+@media (prefers-reduced-motion: reduce) { .a-ask-glyphs span { animation: none; } }

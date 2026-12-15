@@ -172,6 +172,20 @@ def it_clips():
     return out
 
 
+def kana_clips():
+    """--levels kana: the kana course (data/kana.json): each sound once, and each example word."""
+    d = json.load(open(os.path.join(HERE, "..", "backend", "data", "kana.json"), encoding="utf-8"))
+    out, seen = [], set()
+    for L in d["lessons"]:
+        for it in L["items"]:
+            if it.get("snd") and it["snd"] not in seen:
+                seen.add(it["snd"])
+                out.append((it["snd"], [(it["k"] + "。", "main", 0.85)]))
+            if it.get("wsnd"):
+                out.append((it["wsnd"], [(it["word"]["w"] + "。", "main", 0.9)]))
+    return out
+
+
 def build_it(clip_id, lines):
     x = []
     for i, (text, role, speed) in enumerate(lines):
@@ -185,12 +199,13 @@ def build_it(clip_id, lines):
     return sorted({CREDIT[ROLES[r]] for _, r, _ in lines})
 
 
-IT = args.levels == "it"                            # --levels it: the IT course clips (data/it_japanese.json)
+KANA = args.levels == "kana"                        # --levels kana: the kana course clips (data/kana.json)
+IT = args.levels == "it" or KANA                    # --levels it: the IT course clips (data/it_japanese.json)
 PHRASES = args.levels == "phrases"                  # --levels phrases: the phrase clips (data/phrases.json)
 if IT:
-    words = [{"id": cid, "lines": lines} for cid, lines in it_clips()]
+    words = [{"id": cid, "lines": lines} for cid, lines in (kana_clips() if KANA else it_clips())]
     if args.out.endswith(os.path.join("data", "audio")):
-        args.out = os.path.join(HERE, "..", "frontend", "public", "it_audio")
+        args.out = os.path.join(HERE, "..", "frontend", "public", "kana_audio" if KANA else "it_audio")
 elif PHRASES:
     words = [p for p in json.load(open(os.path.join(HERE, "..", "backend", "data", "phrases.json"), encoding="utf-8"))
              if p.get("status") == "ok"]

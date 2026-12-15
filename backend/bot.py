@@ -25,7 +25,7 @@ from telegram.ext import (Application, ApplicationBuilder, ApplicationHandlerSto
                           CommandHandler, ContextTypes, MessageHandler, PollAnswerHandler, TypeHandler, filters)
 
 load_dotenv()
-import channel, userdb, vocab                            # noqa: E402  (after load_dotenv)
+import channel, kana, userdb, vocab                      # noqa: E402  (after load_dotenv)
 from quizlib import make_choice_details                  # noqa: E402
 
 logging.basicConfig(format="%(asctime)s [%(levelname)s] %(message)s", level=logging.INFO)
@@ -134,6 +134,11 @@ async def start(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         reply_markup=InlineKeyboardMarkup([[open_app_button(user)],
                                            *lang_buttons().inline_keyboard]),
     )
+    if kana.status(user["user_id"])["ask"]:          # new here: learn the alphabet first?
+        await update.message.reply_text(
+            kana.bot_text(user, "ask"), parse_mode=ParseMode.HTML,
+            reply_markup=InlineKeyboardMarkup([[open_app_button(user, kana.bot_text(user, "yes"), "#kana")],
+                                               [InlineKeyboardButton(kana.bot_text(user, "no"), callback_data="kana:no")]]))
 
 
 async def help_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
@@ -347,6 +352,10 @@ async def on_button(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         await send_quiz_poll(ctx, update.effective_chat.id, user, left=int(arg or 5))
     elif kind == "bc":
         await on_broadcast_button(update, ctx, arg)
+    elif kind == "kana" and arg == "no":
+        kana.choose(user["user_id"], "no")
+        await q.answer()
+        await ctx.bot.send_message(update.effective_chat.id, kana.bot_text(user, "no_ok"))
     elif kind == "lang" and arg in userdb.LANGS:
         user = userdb.update_settings(user["user_id"], lang=arg)
         await q.answer()

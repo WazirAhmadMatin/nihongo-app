@@ -11,6 +11,7 @@ import SoundToggle from './SoundToggle'
 import { music } from './music'
 import BadgePopup, { showBadges } from './badges/BadgePopup'
 import { startTracking, trackScreen } from './track'
+import { AlphabetGate } from './kana/Ask'
 
 startTracking()
 
@@ -38,8 +39,11 @@ const StatsTab    = page(() => import('./tabs/StatsTab'))
 const SettingsTab = page(() => import('./tabs/SettingsTab'))
 const ITTab       = page(() => import('./tabs/ITTab'))
 const KanjiTab    = page(() => import('./tabs/KanjiTab'))
+const KanaTab     = page(() => import('./tabs/KanaTab'))
 
-const PATHS = ['review', 'quiz', 'stats', 'settings', 'it', 'kanji']
+const PATHS = ['review', 'quiz', 'stats', 'settings', 'it', 'kanji', 'kana']
+// While a new learner does the alphabet first, these wait behind a gentle gate
+const AFTER_KANA = ['review', 'quiz', 'kanji']
 // Bottom tab bar (settings opens from the gear on Home)
 const TABS = [[null, 'home'], ['review', 'cards'], ['kanji', 'kanji'], ['quiz', 'quiz'], ['stats', 'chart']]
 const TAB_LABELS = {
@@ -47,8 +51,8 @@ const TAB_LABELS = {
   fa: { home: 'خانه', review: 'مرور', kanji: 'کانجی', quiz: 'آزمونک', words: 'واژه‌ها', stats: 'پیشرفت' },
 }
 const TITLES = {
-  en: { review: 'Review', quiz: 'Quiz', words: 'Word list', stats: 'Progress', settings: 'Settings', it: 'IT Japanese', kanji: 'Kanji' },
-  fa: { review: 'مرور', quiz: 'آزمونک', words: 'فهرست واژه‌ها', stats: 'پیشرفت', settings: 'تنظیمات', it: 'ژاپنی IT', kanji: 'کانجی' },
+  en: { review: 'Review', quiz: 'Quiz', words: 'Word list', stats: 'Progress', settings: 'Settings', it: 'IT Japanese', kanji: 'Kanji', kana: 'Alphabet' },
+  fa: { review: 'مرور', quiz: 'آزمونک', words: 'فهرست واژه‌ها', stats: 'پیشرفت', settings: 'تنظیمات', it: 'ژاپنی IT', kanji: 'کانجی', kana: 'الفبا' },
 }
 
 // Language before the server answers: last choice on this device, else Telegram's language
@@ -76,6 +80,7 @@ export default function App() {
   const [error,  setError]  = useState(null)
   const [join,   setJoin]   = useState(null)        // not in the channel yet: { channel, url }
   const [lang,   setLangState] = useState(initialLang)
+  const [gateOff, setGateOff] = useState(false)     // "open it anyway": the alphabet gate stays away this session
   useDocumentLang(lang)
 
   const remember = l => { setLangState(l); try { localStorage.setItem('lang', l) } catch { /* storage off */ } }
@@ -172,7 +177,9 @@ export default function App() {
       )}
 
       <main>
-        <Suspense fallback={<div className="loading jp"><Art id="loading" size={120} />読み込み中…</div>}>
+        {me?.kana?.first && !gateOff && AFTER_KANA.includes(path) ? (
+          <AlphabetGate status={me.kana} onGo={() => open('kana')} onLater={() => setGateOff(true)} />
+        ) : <Suspense fallback={<div className="loading jp"><Art id="loading" size={120} />読み込み中…</div>}>
         {path === null       && <HomeScreen me={me} error={error} onOpen={open} onReload={loadMe}
                                   onRescue={(p, where) => where ? open(where) : open('quiz', { ...p, n: Date.now() })} />}
         {path === 'review'   && <ReviewTab onDone={goHome} onQuiz={() => open('quiz')} />}
@@ -182,8 +189,9 @@ export default function App() {
                                   onStartQuiz={p => open('quiz', { ...p, n: Date.now() })} />}
         {path === 'settings' && <SettingsTab onSaved={loadMe} />}
         {path === 'kanji'    && <KanjiTab />}
+        {path === 'kana'     && <KanaTab />}
         {path === 'it'       && (me?.features?.it ? <ITTab /> : me && <div className="empty">Not found.</div>)}
-        </Suspense>
+        </Suspense>}
       </main>
 
       <nav className="tabbar" aria-label={lang === 'fa' ? 'بخش‌ها' : 'Sections'}>
