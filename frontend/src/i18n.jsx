@@ -145,6 +145,8 @@ const STR = {
     timesUp: "Time's up.", continue: 'Continue', answerIs: 'The answer is', right: 'Right.',
     gotItOnTry: n => `Got it on try ${n}.`, stillMiss: 'It still counts as a miss.',
     secondsLeft: n => `${n} seconds left`,
+    whyBtn: '🐾 Why? Ask the cat', whyThinking: 'The cat is thinking…',
+    whyNone: 'The cat has no more explanations today. The note above says why.',
 
     // quiz end
     ofRight: (c, t, p) => `of ${t} right (${p}%)`,
@@ -343,6 +345,8 @@ const STR = {
     timesUp: 'وقت تمام شد.', continue: 'ادامه', answerIs: 'جواب:', right: 'درست است.',
     gotItOnTry: n => `در بار ${n} درست زدید.`, stillMiss: 'باز هم اشتباه حساب می‌شود.',
     secondsLeft: n => `${n} ثانیه مانده`,
+    whyBtn: '🐾 چرا؟ از گربه بپرس', whyThinking: 'گربه دارد فکر می‌کند…',
+    whyNone: 'توضیح‌های امروز گربه تمام شد. یادداشت بالا دلیلش را می‌گوید.',
 
     ofRight: (c, t, p) => `از ${t} درست (${p}٪)`,
     cat_proud: 'عالی بود! گربه راضی است.', cat_unsure: 'هوم… نزدیک بود.', cat_cry: 'چرا ژاپنی این‌قدر سخت است…',

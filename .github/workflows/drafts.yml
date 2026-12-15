@@ -1,0 +1,48 @@
+# Draft study content with Gemini's free tier (tools/draft_content.py), pushed to a branch for review.
+# Nothing here changes the app: drafts live in data/drafts/ with status "draft" until a person checks them.
+# Needs the repository secret GEMINI_API_KEY_DRAFTS (a free AI Studio key from its own Google Cloud
+# project, so it never uses up the app's quota). Run it from the Actions tab.
+name: Content drafts (AI)
+on:
+  workflow_dispatch:
+    inputs:
+      task:   { description: "memory (memory stories) or check-fa (second opinion on Persian)", default: "memory" }
+      level:  { description: "N5, N4, N3, N2 or N1", default: "N5" }
+      count:  { description: "Words this run (10 per request; at most 200)", default: "40" }
+      branch: { description: "Branch to push the drafts to", default: "content-drafts" }
+permissions:
+  contents: write
+concurrency: { group: content-drafts, cancel-in-progress: false }
+jobs:
+  drafts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Carry on from earlier drafts
+        env:
+          BRANCH: ${{ inputs.branch }}
+        run: |
+          git fetch origin "$BRANCH" && git checkout -B "$BRANCH" FETCH_HEAD || git checkout -B "$BRANCH"
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Draft
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_DRAFTS }}
+          TASK: ${{ inputs.task }}
+          LEVEL: ${{ inputs.level }}
+          COUNT: ${{ inputs.count }}
+        run: |
+          n=$(( COUNT > 200 ? 200 : COUNT ))
+          python tools/draft_content.py --task "$TASK" --level "$LEVEL" --count "$n"
+      - name: Push the drafts
+        env:
+          BRANCH: ${{ inputs.branch }}
+          TASK: ${{ inputs.task }}
+          LEVEL: ${{ inputs.level }}
+        run: |
+          git config user.name "drafts-bot"
+          git config user.email "drafts-bot@users.noreply.github.com"
+          git add data/drafts
+          git commit -m "AI content drafts ($TASK, $LEVEL), status: draft" || { echo "nothing new"; exit 0; }
+          git push origin "$BRANCH"

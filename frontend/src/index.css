@@ -332,6 +332,10 @@ mark { background: color-mix(in srgb, var(--sun) 45%, transparent); color: inher
 @keyframes nope { 20% { transform: translateX(-6px) } 40% { transform: translateX(6px) } 60% { transform: translateX(-4px) } 80% { transform: translateX(3px) } }
 @media (prefers-reduced-motion: reduce) { .choice[data-state] { animation: none !important; } }
 .quiz-continue { display: block; width: 100%; margin-top: 12px; }
+.quiz-why { display: block; margin: 10px auto 0; }
+.quiz-why-text { margin: 10px 2px 0; padding: 12px 14px; font-size: 14.5px; line-height: 1.6; border-radius: var(--r-md);
+  background: var(--surface); border: 1px dashed var(--edge-soft); white-space: pre-line; }
+.quiz-why-text.is-busy { opacity: .7; }
 .feedback {
   margin: 16px 2px 0; padding: 14px 16px; font-size: 15px; border-radius: var(--r-md);
   background: var(--surface); border: 1px solid var(--edge-soft);

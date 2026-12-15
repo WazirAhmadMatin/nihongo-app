@@ -478,6 +478,12 @@ async def stickers_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         await update.message.reply_text(tr(user, "no_stickers"))
 
 
+def _ai_line() -> str:
+    import ai
+    u = ai.usage()
+    return f"{u['used']}/{u['limit']} calls, {u['cached']} cached" if u["on"] else "off (no GEMINI_API_KEY)"
+
+
 async def admin_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     """Only for the owner (ADMIN_CHAT_ID): how many people use the app. Anyone else gets no reply."""
     if not _is_admin(update):
@@ -504,7 +510,8 @@ async def admin_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
             f"📱 Today: {a['open_today']} · last 7 days: {a['open_week']}\n"
             f"🆕 New per day: {' '.join(str(k) for _, k in a['new_by_day'])} (oldest → today)\n"
             f"↩️ Came back next day: {pct(*a['back_d1'])} · after a week: {pct(*a['back_d7'])}\n"
-            f"💔 Out of hearts today: {a['hearts_out']}\n\n"
+            f"💔 Out of hearts today: {a['hearts_out']}\n"
+            f"🤖 AI tutor today: {_ai_line()}\n\n"
             f"<b>Screens (7 days)</b>\n{rank(a['screens'])}\n\n"
             f"<b>Most tapped (7 days)</b>\n{rank(a['taps'])}\n\n"
             f"<b>Newest</b>\n{who}\n\n"

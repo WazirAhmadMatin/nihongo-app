@@ -1,6 +1,8 @@
-// The cat tutor: a short chat about today's word. Scripted, not an AI: it shows the word,
+// The cat tutor: a short chat about today's word. The lesson is scripted: it shows the word,
 // its example sentence and two small questions built from the app's own word list, then
 // puts the word in your flashcards. Step 1 of Today's plan.
+// When the server has an AI key (Gemini free tier) and today's questions aren't used up, the
+// cat can also answer free questions and check your sentences; otherwise it stays scripted.
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { m, AnimatePresence } from 'motion/react'
@@ -52,6 +54,13 @@ export default function Tutor({ word, onClose, onReview, onDone }) {
   const timers = useRef([])
   const seed = useRef(Date.now() % 1000)
   const asked = useRef({ meaning: false, reading: false })
+  const [ai, setAi] = useState(null)           // { on, left } from the server
+  const [compose, setCompose] = useState(null) // null | 'ask' | 'check': the text box is open
+  const [draft, setDraft] = useState('')
+  const aiRef = useRef(null)
+  aiRef.current = ai
+
+  useEffect(() => { api.tutorStatus().then(setAi).catch(() => setAi(null)) }, [])
 
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
   useEffect(() => { end.current?.scrollIntoView?.({ behavior: 'smooth', block: 'end' }) }, [log, typing, options])
@@ -73,11 +82,45 @@ export default function Tutor({ word, onClose, onReview, onDone }) {
   const me = text => setLog(l => [...l, { who: 'me', text }])
   const reply = (label, go) => ({ label, go: () => { me(label); go() } })
 
+  const aiOpen = () => !!(aiRef.current?.on && aiRef.current.left > 0)
+  const aiOptions = () => aiOpen() ? [reply(s.askAnything, () => openAsk('ask')), reply(s.checkSentence, () => openAsk('check'))] : []
+
   const menu = () => setOptions([
     ...(w.example_jp ? [reply(s.showSentence, sentence)] : []),
     reply(s.quizMe, quizMeaning),
+    ...aiOptions(),
     reply(s.gotIt, finish),
   ])
+
+  // ── the AI part: free questions and "check my sentence" ──
+  function openAsk(mode) {
+    say([{ text: mode === 'check' ? s.checkPrompt(w.kanji) : s.askPrompt }], () => { setCompose(mode); setDraft('') })
+  }
+
+  async function send(e) {
+    e?.preventDefault?.()
+    const text = draft.trim()
+    if (!text || !compose) return
+    const mode = compose
+    const history = log.filter(x => x.text).slice(-4).map(x => ({ who: x.who, text: x.text }))
+    setCompose(null); setDraft('')
+    me(text)
+    setTyping(true)
+    let r = null
+    try { r = await api.tutorAsk({ text, mode, history: mode === 'ask' ? history : [], word_id: w.id }) } catch { r = null }
+    setTyping(false)
+    if (r) setAi(a => ({ ...(a || {}), on: a?.on ?? true, left: r.left ?? 0 }))
+    if (r?.reply) {
+      const more = (r.left ?? 0) > 0
+      say([{ text: r.reply }], () => setOptions([
+        ...(more ? [reply(mode === 'check' ? s.checkSentence : s.moreQ, () => openAsk(mode))] : []),
+        reply(s.done, menu),
+      ]))
+      return
+    }
+    const why = r?.why
+    say([{ text: why === 'user' ? s.aiUser : why === 'busy' ? s.aiBusy : why === 'off' ? s.aiOff : s.aiError }], menu)
+  }
 
   function start() {
     if (w.done) say([{ text: s.seenToday(w.kanji) }, { card: true }], () => setOptions([
@@ -154,9 +197,23 @@ export default function Tutor({ word, onClose, onReview, onDone }) {
       {cheer > 0 && <Lottie key={cheer} name="burst" size={260} className="tutor-fx" />}
 
       <footer className="tutor-foot">
-        <button className="btn tutor-go" onClick={onReview}>
+        {compose && (
+          <form className="tutor-ask" onSubmit={send}>
+            <p className="tutor-ask-note">{s.privacy}{ai?.left ? ` · ${s.left(ai.left)}` : ''}</p>
+            <div className="tutor-ask-row">
+              <input className={`tutor-input ${compose === 'check' ? 'jp' : ''}`} value={draft} autoFocus dir="auto"
+                maxLength={300} enterKeyHint="send" aria-label={compose === 'check' ? s.checkSentence : s.askAnything}
+                placeholder={compose === 'check' ? s.placeholderCheck : s.placeholder}
+                onChange={e => setDraft(e.target.value)} />
+              <button className="btn tutor-send" type="submit" disabled={!draft.trim()}>{s.send}</button>
+              <button className="icon-btn tutor-cancel" type="button" aria-label={s.done}
+                onClick={() => { setCompose(null); menu() }}>×</button>
+            </div>
+          </form>
+        )}
+        {!compose && <button className="btn tutor-go" onClick={onReview}>
           <span>{s.startReview} {lang === 'fa' ? '←' : '→'}</span><small className="jp" lang="ja">{s.startReviewJp}</small>
-        </button>
+        </button>}
       </footer>
     </div>, document.body)
 }

@@ -4,6 +4,31 @@ import { Example, LevelTag, wordSize, useRomaji } from '../levels'
 import { useT, meaningOf, exampleOf } from '../i18n'
 import QuizQuestionButton from './QuizQuestionButton'
 import { music } from '../music'
+import { api } from '../api'
+
+// Is the AI cat on? Asked once per app session; without it the "Why?" button stays hidden.
+let aiStatus = null
+const aiOn = () => (aiStatus ||= api.tutorStatus().then(r => !!r?.on).catch(() => false))
+
+// "Why? Ask the cat" after a wrong answer: a short AI explanation (cached for everyone on the server).
+function AskWhy({ question, picked }) {
+  const { t } = useT()
+  const [on, setOn] = useState(false)
+  const [state, setState] = useState('idle')        // idle | busy | done | none
+  const [text, setText] = useState('')
+  useEffect(() => { let live = true; aiOn().then(v => live && setOn(v)); return () => { live = false } }, [])
+  if (!on) return null
+  async function ask() {
+    setState('busy')
+    try {
+      const r = await api.quizExplain({ word_id: question.id, mode: question.mode, picked })
+      if (r?.text) { setText(r.text); setState('done') } else setState('none')
+    } catch { setState('none') }
+  }
+  if (state === 'idle') return <button className="btn-text quiz-why" onClick={ask}>{t('whyBtn')}</button>
+  if (state === 'busy') return <p className="quiz-why-text is-busy" role="status">{t('whyThinking')}</p>
+  return <p className="quiz-why-text" dir="auto" role="status">{state === 'done' ? text : t('whyNone')}</p>
+}
 
 const JP_CHOICES = new Set(['reverse', 'reading', 'cloze'])
 
@@ -222,6 +247,7 @@ export default function QuizQuestion({ question, onAnswer, onNext, retry }) {
       </div>
       {feedback && <p className={`feedback ${solved && result.correct ? 'is-ok' : 'is-no'}`} role="status">
         {waiting && <CatClip name="cat_sad" size={64} className="feedback-cat" />}<span>{feedback}</span></p>}
+      {waiting && !result.timed_out && picked && picked !== result.answer && <AskWhy key={question.card_number} question={question} picked={picked} />}
       {waiting && <button ref={go} className="btn quiz-continue" onClick={onNext}>{t('continue')}</button>}
     </>
   )

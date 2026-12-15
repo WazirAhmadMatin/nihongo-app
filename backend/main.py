@@ -16,7 +16,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-import alerts, analytics, gifs, home, it_japanese, kana, kanji, retention, rewards, romaji, userdb, vocab
+import ai, alerts, analytics, gifs, home, it_japanese, kana, kanji, retention, rewards, romaji, userdb, vocab
 import logging
 log = logging.getLogger("api")
 from auth import current_user, DEV_MODE
@@ -347,6 +347,70 @@ def post_onboard(req: OnboardRequest, uid: int = Depends(me)):
 def post_word_done(uid: int = Depends(me)):
     """The cat tutor's word of the day is done: it joins the reviews."""
     return home.word_done(uid, userdb.get_user(uid))
+
+
+# ── AI cat tutor (Gemini free tier; scripted fallback in the app) ──────────────
+class TutorTurn(BaseModel):
+    who: str = "me"
+    text: str = ""
+
+class TutorAskRequest(BaseModel):
+    text: str
+    mode: str = "ask"                    # ask | check (check my sentence)
+    history: list[TutorTurn] = []
+    word_id: Optional[str] = None
+
+class ExplainRequest(BaseModel):
+    word_id: str
+    mode: str = "meaning"
+    picked: str = ""
+
+
+@app.get("/tutor/status")
+def tutor_status(uid: int = Depends(me)):
+    """Can the cat answer free questions today? (No key or no budget left: the app stays scripted.)"""
+    return {"on": ai.enabled(), "left": ai.left_today(uid, "tutor"), "per_day": ai.TUTOR_PER_DAY}
+
+
+@app.post("/tutor/ask")
+def tutor_ask(req: TutorAskRequest, uid: int = Depends(me)):
+    if req.mode not in ("ask", "check"):
+        raise HTTPException(400, "mode must be ask or check")
+    user = userdb.get_user(uid)
+    w = BY_ID.get(req.word_id) if req.word_id else None
+    return ai.ask(uid, req.text, lang=userdb.lang_of(user), level=(user or {}).get("level"), mode=req.mode,
+                  history=[t.model_dump() for t in req.history[-4:]], word=w)
+
+
+_ANSWER_INDEX: dict = {}
+
+
+def _word_by_answer(text: str, mode: str, lang: str, near: dict) -> Optional[dict]:
+    """The word whose answer (for this quiz type) is this text: wrong options are real words."""
+    idx = _ANSWER_INDEX.get((mode, lang))
+    if idx is None:
+        idx = _ANSWER_INDEX[(mode, lang)] = defaultdict(list)
+        for x in WORDS:
+            try:
+                a = answer_of(x, mode, lang)
+            except KeyError:
+                continue
+            if a:
+                idx[norm(a)].append(x)
+    found = idx.get(norm(text)) or []
+    same = [x for x in found if x["level"] == near["level"] and x["id"] != near["id"]]
+    return (same or [x for x in found if x["id"] != near["id"]] or [None])[0]
+
+
+@app.post("/quiz/explain")
+def quiz_explain(req: ExplainRequest, uid: int = Depends(me)):
+    """"Why?" after a wrong answer: a short AI explanation, or {"text": null} (the app keeps its own)."""
+    w = BY_ID.get(req.word_id)
+    if not w or req.mode not in QUIZ_MODES:
+        raise HTTPException(404, "Unknown word.")
+    lang = userdb.lang_of(userdb.get_user(uid))
+    picked = (req.picked or "")[:80]
+    return ai.explain(uid, w, req.mode, picked, _word_by_answer(picked, req.mode, lang, w), lang)
 
 
 @app.put("/me/settings")
