@@ -167,6 +167,7 @@ const STR = {
 
     // review
     grades: ['Again', 'Hard', 'Good', 'Easy'],
+    swipeHint: 'Tip: swipe the card right for Good, or left for Again.',
     nextToday: 'today', nextTomorrow: 'tomorrow', nextDays: n => `${n} days`, nextMonths: n => `${n} mo`, nextYears: n => `${n} yr`,
     loadingCards: 'Loading your cards…', cardsFailed: e => `Couldn't load your cards: ${e}`, retry: 'Try again',
     allDone: (n, a) => `That's everything for today: ${enPlural(n, 'answer')}${a ? `, ${a} to look at again` : ''}.`,
@@ -361,6 +362,7 @@ const STR = {
     youPicked: 'انتخاب شما', noAnswer: 'بی‌جواب',
 
     grades: ['دوباره', 'سخت', 'خوب', 'آسان'],
+    swipeHint: 'نکته: برای «خوب» کارت را به راست بکشید و برای «دوباره» به چپ.',
     nextToday: 'امروز', nextTomorrow: 'فردا', nextDays: n => `${n} روز`, nextMonths: n => `${n} ماه`, nextYears: n => `${n} سال`,
     loadingCards: 'در حال بارگذاری کارت‌ها…', cardsFailed: e => `کارت‌ها بارگذاری نشدند: ${e}`, retry: 'دوباره امتحان کنید',
     allDone: (n, a) => `کار امروز تمام شد: ${n} پاسخ${a ? `، ${a} واژه برای نگاه دوباره` : ''}.`,

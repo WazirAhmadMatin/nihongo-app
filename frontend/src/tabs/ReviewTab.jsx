@@ -6,10 +6,46 @@ import { useFocus } from '../hooks/useTelegram'
 import { Art } from '../art'
 import Trail from '../Trail'
 import WordVoice, { stopVoice } from '../WordVoice'
+import { m, AnimatePresence, useMotionValue, useTransform } from 'motion/react'
+import Press, { SPRING } from '../motion/Press'
+import Lottie, { preloadLottie } from '../Lottie'
 
 // Again / Hard / Good / Easy. `nextDays` mirrors the server's schedule so each
 // button can say roughly when the word comes back.
 const GRADES = [{ g: 0, cls: 'again' }, { g: 1, cls: 'hard' }, { g: 2, cls: 'good' }, { g: 3, cls: 'easy' }]
+
+// Swipe a shown card: right is Good, left is Again (the buttons still do all four)
+const SWIPE = 100
+// where a graded card flies off to: Again left, Good and Easy right, Hard drops away
+const FLY = {
+  0: { x: -420, rotate: -16 }, 1: { y: 90, scale: 0.9 }, 2: { x: 420, rotate: 16 }, 3: { x: 420, y: -60, rotate: 20 },
+}
+const card = {
+  enter: { opacity: 0, scale: 0.94, y: 14 },
+  center: { opacity: 1, scale: 1, y: 0, transition: SPRING },
+  exit: g => ({ ...(FLY[g] || FLY[2]), opacity: 0, transition: { duration: 0.3, ease: [0.4, 0, 0.9, 0.6] } }),
+}
+const grades = { hidden: {}, shown: { transition: { staggerChildren: 0.035 } } }
+const gradeIn = { hidden: { opacity: 0, y: 10 }, shown: { opacity: 1, y: 0, transition: SPRING } }
+
+function SwipeCard({ canSwipe, onSwipe, labels, children }) {
+  const x = useMotionValue(0)
+  const rotate = useTransform(x, [-240, 240], [-10, 10])
+  const good = useTransform(x, [24, SWIPE], [0, 1])
+  const again = useTransform(x, [-SWIPE, -24], [1, 0])
+  function end(_, { offset, velocity }) {
+    if (offset.x > SWIPE || (offset.x > 40 && velocity.x > 650)) onSwipe(2)
+    else if (offset.x < -SWIPE || (offset.x < -40 && velocity.x < -650)) onSwipe(0)
+  }
+  return (
+    <m.div className="swipe" style={{ x, rotate }} variants={card} initial="enter" animate="center" exit="exit"
+      drag={canSwipe ? 'x' : false} dragSnapToOrigin dragElastic={0.85} onDragEnd={end}>
+      {children}
+      <m.span className="swipe-tag is-good" style={{ opacity: good }} aria-hidden="true">{labels[2]}</m.span>
+      <m.span className="swipe-tag is-again" style={{ opacity: again }} aria-hidden="true">{labels[0]}</m.span>
+    </m.div>
+  )
+}
 
 function nextDays(interval, g, t) {
   const ivl = interval || 0
@@ -35,6 +71,8 @@ export default function ReviewTab({ onDone, onQuiz }) {
   // Grades are saved in the background so the next card shows at once.
   // `saving` holds the request still running for each word; grades for the
   // same word go one after another so the server sees them in order.
+  const lastGrade = useRef(2)                     // which way the card that just left flies
+  const [swiped, setSwiped] = useState(() => { try { return !!localStorage.getItem('swiped') } catch { return true } })
   const saving   = useRef(new Map())
   const graded   = useRef(new Set())   // every word graded this visit; "Again" cards come back locally
   const fetching = useRef(false)
@@ -81,9 +119,11 @@ export default function ReviewTab({ onDone, onQuiz }) {
     setTimeout(() => setTurning(false), 340)
   }
 
-  function grade(g) {
+  function grade(g, bySwipe = false) {
     if (!item || !shown) return
     stopVoice()
+    lastGrade.current = g
+    if (bySwipe && !swiped) { setSwiped(true); try { localStorage.setItem('swiped', '1') } catch { /* storage off */ } }
     window.Telegram?.WebApp?.HapticFeedback?.impactOccurred?.(g === 0 ? 'medium' : 'light')
     // move on now
     setSession(s => ({ done: s.done + 1, again: s.again + (g === 0 ? 1 : 0) }))
@@ -121,6 +161,7 @@ export default function ReviewTab({ onDone, onQuiz }) {
   // Running low: fetch the next batch while the last few cards are still showing
   useEffect(() => {
     if (session.done > 0 && queue.length <= 5) fetchMore()
+    if (queue.length <= 2) preloadLottie()                  // the "all done" animation, ready in time
   }, [queue.length])
 
   if ((loading || fetching.current) && !w) return <div className="empty"><Art id="loading" size={130} />{t('loadingCards')}</div>
@@ -134,13 +175,17 @@ export default function ReviewTab({ onDone, onQuiz }) {
   if (!w) return (
     <div className="screen">
       <div className="empty">
-        <Art id={session.done ? 'done' : 'home_night'} size={150} />
+        <div className="empty-art">
+          <Art id={session.done ? 'done' : 'home_night'} size={150} />
+          {session.done ? <Lottie name="burst" size={260} className="empty-fx" />
+            : <Lottie name="twinkle" loop size={240} className="empty-fx is-soft" />}
+        </div>
         <span className="jp">お疲れさまでした</span>
         {session.done ? t('allDone', session.done, session.again) : t('nothingDue')}
         <br />{t('moreToday')}
       </div>
-      {onQuiz && <button className="btn" onClick={onQuiz}>{t('stepQuizNext')}</button>}
-      <button className={onQuiz ? 'btn-plain' : 'btn'} onClick={onDone}>{t('backHome')}</button>
+      {onQuiz && <Press className="btn" onClick={onQuiz}>{t('stepQuizNext')}</Press>}
+      <Press className={onQuiz ? 'btn-plain' : 'btn'} onClick={onDone}>{t('backHome')}</Press>
     </div>
   )
 
@@ -155,6 +200,10 @@ export default function ReviewTab({ onDone, onQuiz }) {
       </div>
 
       {heartToast > 0 && <div className="heart-toast" role="status">+1 ❤️ {t('heartEarned')}</div>}
+      {heartToast > 0 && <Lottie key={heartToast} name="heart" size={120} className="heart-fx" />}
+      <div className="deck">
+      <AnimatePresence initial={false} custom={lastGrade.current}>
+      <SwipeCard key={`${w.id}-${session.done}`} canSwipe={shown} onSwipe={g => grade(g, true)} labels={t('grades')}>
       <div className={`tango ${turning ? 'turn' : ''}`} onClick={reveal}
         role={shown ? undefined : 'button'} aria-label={shown ? undefined : t('showAnswerBtn')}
         style={{ cursor: shown ? 'default' : 'pointer' }}>
@@ -181,17 +230,24 @@ export default function ReviewTab({ onDone, onQuiz }) {
           <p className="tango-prompt">{t('sayIt')}</p>
         )}
       </div>
+      </SwipeCard>
+      </AnimatePresence>
+      </div>
 
       {shown ? (
-        <div className="grades">
+        <>
+        <m.div className="grades" variants={grades} initial="hidden" animate="shown">
           {GRADES.map(b => (
-            <button key={b.g} className={`grade ${b.cls}`} onClick={() => grade(b.g)}>
+            <m.button key={b.g} className={`grade ${b.cls}`} onClick={() => grade(b.g)}
+              variants={gradeIn} whileTap={{ scale: 0.94, y: 3 }}>
               {t('grades')[b.g]}<small>{nextDays(item.interval, b.g, t)}</small>
-            </button>
+            </m.button>
           ))}
-        </div>
+        </m.div>
+        {!swiped && <p className="note swipe-hint">{t('swipeHint')}</p>}
+        </>
       ) : (
-        <button className="btn" onClick={reveal}>{t('showAnswerBtn')}</button>
+        <Press className="btn" onClick={reveal}>{t('showAnswerBtn')}</Press>
       )}
     </div>
   )

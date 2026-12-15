@@ -10,6 +10,7 @@ import { api } from '../api'
 import Guide, { guideSeen } from '../Guide'
 import { AlphabetAsk, AlphabetCard } from '../kana/Ask'
 import { AS } from '../kana/strings'
+import Press from '../motion/Press'
 
 // Tap the cat: it purrs (or, after many taps, gets grumpy). Taps go to the server in batches.
 function PetCat({ scene }) {
@@ -133,13 +134,13 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
           <div className="bubble" role="status"><b>{headline}</b>{summary}</div>
         </div>
         {kana?.first ? (
-          <button className="btn" onClick={() => onOpen('kana')}>{AS[lang].homeGo}</button>
+          <Press onClick={() => onOpen('kana')}>{AS[lang].homeGo}</Press>
         ) : todo || !today ? (
-          <button className="btn" disabled={!todo} onClick={() => onOpen('review')}>
+          <Press disabled={!todo} onClick={() => onOpen('review')}>
             {t('startReviewing')}{todo > 0 && <span className="count">{num(todo)}</span>}
-          </button>
+          </Press>
         ) : (
-          <button className="btn" onClick={() => onOpen('quiz')}>{t('takeQuiz')}</button>
+          <Press onClick={() => onOpen('quiz')}>{t('takeQuiz')}</Press>
         )}
       </section>
 

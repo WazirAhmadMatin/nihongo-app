@@ -14,6 +14,7 @@ import { timerMode } from '../badges/badges'
 import { PAW_FROM } from '../paw'
 import CatClip from '../CatClip'
 import WordVoice from '../WordVoice'
+import Lottie from '../Lottie'
 
 // What the quiz paid in paw points: score, then the bonus (or cut) for its length and timer
 function PawEarned({ paw, total, secs, pct, have, refillCost, stopped }) {
@@ -237,6 +238,7 @@ export default function QuizEnd({ summary, rewards, paw, pawTotal, onAgain, onRe
       {s.pct >= 60 && <Confetti count={s.pct >= 80 ? 48 : 26} />}
       <div className="reveal-hero">
         <ResultCat win={s.pct >= 60} mood={mood} />
+        {s.pct >= 80 && <Lottie name="burst" size={320} className="hero-fx" />}
       </div>
 
       <h2 className="reveal-caption rv-pop" style={{ '--d': '.3s' }}>{t(`cat_${mood}`)}</h2>
