@@ -95,13 +95,15 @@ export function mixedQuiz(items, pool, look, count, only = null) {
 // Look-alike drill: a kana from a look-alike group, the choices from the same group
 export function lookQuiz(items, look, count) {
   const have = new Map(items.map(it => [it.k, it]))
-  const groups = look.map(g => [...g].filter(c => have.has(c))).filter(g => g.length >= 2)
+  // groups with at least two different sounds (カ and か sound the same: no question there)
+  const groups = look.map(g => [...g].filter(c => have.has(c))).filter(g => new Set(g.map(c => have.get(c).r)).size >= 2)
   if (!groups.length) return []
   const qs = []
-  for (let i = 0; i < count; i++) {
+  for (let i = 0; qs.length < count && i < count * 5; i++) {
     const g = groups[Math.floor(Math.random() * groups.length)]
     const item = have.get(g[Math.floor(Math.random() * g.length)])
     const rest = shuffle(g.filter(c => c !== item.k && have.get(c).r !== item.r)).slice(0, 3)
+    if (!rest.length) continue
     const ch = shuffle([item.k, ...rest])
     qs.push({ type: Math.random() < 0.5 ? 'look' : 'listen', item, choices: ch, answer: ch.indexOf(item.k) })
   }
