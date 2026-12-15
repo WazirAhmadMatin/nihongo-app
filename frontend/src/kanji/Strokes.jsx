@@ -37,7 +37,8 @@ function useGeometry(paths) {
   }, [paths])
 }
 
-export function StrokeAnimator({ hex, size = 200, autoPlay = true, speed = 1 }) {
+export function StrokeAnimator({ hex, size = 200, autoPlay = true, speed = 1, labels }) {
+  const L = { replay: 'Replay', step: 'Stroke', nums: 'Numbers', ...labels }
   const data = useStrokes(hex)
   const geo = useGeometry(data?.s)
   const [shown, setShown] = useState(autoPlay ? 0 : null)   // strokes fully drawn; null = all
@@ -75,9 +76,9 @@ export function StrokeAnimator({ hex, size = 200, autoPlay = true, speed = 1 }) 
         {nums && data.n.map(([x, y], i) => <text key={i} x={x} y={y} className="k-num">{i + 1}</text>)}
       </svg>
       <div className="k-anim-ctrl">
-        <button type="button" className="chip" onClick={play}>↻</button>
-        <button type="button" className="chip" onClick={step}>{shown == null || shown >= n ? 1 : shown + 1} / {n}</button>
-        <button type="button" className={`chip ${nums ? 'is-on' : ''}`} onClick={() => setNums(v => !v)}>1 2 3</button>
+        <button type="button" className="chip" onClick={play}>↻ {L.replay}</button>
+        <button type="button" className="chip" onClick={step}>{L.step} {shown == null ? n : shown}/{n} ›</button>
+        <button type="button" className={`chip ${nums ? 'is-on' : ''}`} aria-pressed={nums} onClick={() => setNums(v => !v)}>{L.nums}</button>
       </div>
     </div>
   )

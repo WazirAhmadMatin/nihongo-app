@@ -86,6 +86,8 @@ function Home({ o, setO, go, onOpen }) {
   const [mock, setMock] = useState(false)
   const [q, setQ] = useState('')
   const [miss, setMiss] = useState(false)
+  const [pane, setPane] = useState(() => sessionStorage.getItem('kanjiPane') || 'learn')
+  const pickPane = p => { setPane(p); sessionStorage.setItem('kanjiPane', p) }
   const plan = o.plan
   const goal = plan || 700
 
@@ -111,20 +113,31 @@ function Home({ o, setO, go, onOpen }) {
   const blocked = o.lesson_blocked
   return (
     <div className="k-home">
+      <div className="seg k-panes" role="tablist">
+        {PANES.map(p => <button key={p} role="tab" aria-pressed={pane === p} aria-selected={pane === p} onClick={() => pickPane(p)}>{s.panes[p]}</button>)}
+      </div>
+
+      <div key={pane} className="k-pane">
+      {pane === 'learn' && <>
       <section className="k-hero">
-        <div className="k-hero-top">
-          <div>
-            <h1 className="it-title">{s.mastered(num(o.mastered), num(goal))}</h1>
-            <p className="it-sub">{s.learned(num(o.learned))} · {s.locked(num(o.locked))}</p>
+        <div className="k-hero-glyph jp" lang="ja" aria-hidden="true">漢</div>
+        <div className="k-hero-main">
+          <Ring pct={pct} label={num(pct) + '%'} />
+          <div className="k-hero-text">
+            <p className="k-hero-eyebrow">{s.goalLabel(num(goal))}</p>
+            <h1 className="k-hero-big">{num(o.mastered)}<small> / {num(goal)}</small></h1>
+            <p className="k-hero-sub">{s.masteredWord}</p>
           </div>
-          <div className="k-hero-kanji jp" lang="ja" aria-hidden="true">漢</div>
         </div>
-        <div className="progress" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
-          <div className="progress-fill" style={{ width: `${pct}%` }} />
+        <div className="k-hero-stats">
+          <span><b>{num(o.learned)}</b>{s.learnedWord}</span>
+          <span><b>{num(o.locked)}</b>{s.lockedWord}</span>
+          {o.pace && <span><b>{num(o.pace.day)}</b>{s.dayWord}</span>}
         </div>
-        {o.pace && <p className="k-pace">{s.dayOf(num(o.pace.day))} · {s.ahead(o.pace.ahead_days)}</p>}
-        <div className="k-plan-switch">
-          {[600, 700].map(p => <button key={p} className={`chip ${plan === p ? 'is-on' : ''}`} onClick={() => api.kanjiPlan(p).then(setO)}>{num(p)}</button>)}
+        {o.pace && <p className="k-pace">{s.ahead(o.pace.ahead_days)}</p>}
+        <div className="k-plan-switch" role="radiogroup" aria-label={s.pickPlan}>
+          {[600, 700].map(p => <button key={p} role="radio" aria-checked={plan === p} className={plan === p ? 'is-on' : ''}
+            onClick={() => api.kanjiPlan(p).then(setO)}>{num(p)}</button>)}
         </div>
       </section>
 
@@ -157,14 +170,30 @@ function Home({ o, setO, go, onOpen }) {
         </button>
       )}
 
-      <h2 className="group-title">{s.practiceTitle}</h2>
-      <p className="k-sub k-sub-top">{s.practiceSub}</p>
+      <h2 className="group-title">{s.levels}</h2>
+      <ul className="k-levels">
+        {o.levels.filter(l => l.level !== 'Other').map(l => (
+          <li key={l.level} className="k-level" style={{ '--lv': `var(--${l.level})` }}>
+            <span className="lv">{l.level}</span>
+            <span className="k-level-bar"><i style={{ width: `${100 * l.learned / l.total}%` }} /><i className="m" style={{ width: `${100 * l.mastered / l.total}%` }} /></span>
+            <span className="k-level-n">{num(l.mastered)}/{num(l.total)}</span>
+            <button className="k-test" onClick={() => go({ name: 'quiz', section: 'mixed', scope: l.level, count: 20 })}>
+              {l.test != null ? s.best(num(l.test)) : s.testTake}
+            </button>
+          </li>
+        ))}
+      </ul>
+      </>}
+
+      {(pane === 'practice' || pane === 'quiz') && <>
+      <p className="k-sub k-sub-top">{pane === 'practice' ? s.practiceSub : s.quizSub}</p>
       <div className="k-scope" role="radiogroup" aria-label={s.chooseKanji}>
         <button className={`chip ${scope === 'learned' ? 'is-on' : ''}`} onClick={() => { picked.current = true; setScope('learned') }}>{s.myKanji}</button>
         {LEVELS.slice(0, 5).map(lv => <button key={lv} className={`chip ${scope === lv ? 'is-on' : ''}`} onClick={() => { picked.current = true; setScope(lv) }}>{lv}</button>)}
       </div>
-      {scope === 'learned' && !o.learned && <p className="k-note">{s.emptyLearned}</p>}
-      <div className="k-practice">
+      {scope === 'learned' && !o.learned && <p className="k-empty-note"><span className="jp" lang="ja" aria-hidden="true">空</span>{s.emptyLearned}</p>}
+      </>}
+      {pane === 'practice' && <div className="k-practice">
         {PRACTICE.map(p => {
           const off = p === 'weak' ? !o.learned : scope === 'learned' && !o.learned
           const go2 = p === 'flash' ? { name: 'cards', scope }
@@ -178,9 +207,9 @@ function Home({ o, setO, go, onOpen }) {
             </button>
           )
         })}
-      </div>
+      </div>}
 
-      <h2 className="group-title">{s.quizTitle}</h2>
+      {pane === 'quiz' && <>
       <label className="k-mock"><input type="checkbox" checked={mock} onChange={e => setMock(e.target.checked)} /> {s.mock}</label>
       <div className="k-sections">
         {SECTIONS.map(sec => (
@@ -191,21 +220,9 @@ function Home({ o, setO, go, onOpen }) {
         ))}
       </div>
 
-      <h2 className="group-title">{s.levels}</h2>
-      <ul className="k-levels">
-        {o.levels.filter(l => l.level !== 'Other').map(l => (
-          <li key={l.level} className="k-level" style={{ '--lv': `var(--${l.level})` }}>
-            <span className="lv">{l.level}</span>
-            <span className="k-level-bar"><i style={{ width: `${100 * l.learned / l.total}%` }} /><i className="m" style={{ width: `${100 * l.mastered / l.total}%` }} /></span>
-            <span className="k-level-n">{num(l.mastered)}/{num(l.total)}</span>
-            <button className="chip" onClick={() => go({ name: 'quiz', section: 'mixed', scope: l.level, count: 20 })}>
-              {l.test != null ? s.best(num(l.test)) : s.testTake}
-            </button>
-          </li>
-        ))}
-      </ul>
+      </>}
 
-      <h2 className="group-title">{s.map}</h2>
+      {pane === 'map' && <>
       <form className="k-search" onSubmit={e => { e.preventDefault(); const c = find(o, q); setMiss(!c); if (c) onOpen(c) }}>
         <Icon name="search" size={18} />
         <input value={q} onChange={e => setQ(e.target.value)} placeholder={s.search} enterKeyHint="search" />
@@ -213,6 +230,25 @@ function Home({ o, setO, go, onOpen }) {
       {miss && <p className="k-note">{s.notFound}</p>}
       <KanjiMap o={o} onOpen={onOpen} />
       <p className="k-note">{s.draft}<br />{s.credit}</p>
+      </>}
+      </div>
+    </div>
+  )
+}
+
+const PANES = ['learn', 'practice', 'quiz', 'map']
+
+// progress as a ring: the share of the goal mastered
+function Ring({ pct, label }) {
+  const r = 34, c = 2 * Math.PI * r
+  return (
+    <div className="k-ring" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+      <svg viewBox="0 0 80 80" width="80" height="80" aria-hidden="true">
+        <circle cx="40" cy="40" r={r} className="k-ring-bg" />
+        <circle cx="40" cy="40" r={r} className="k-ring-fg" strokeDasharray={c}
+          strokeDashoffset={c * (1 - Math.max(pct, pct > 0 ? 2 : 0) / 100)} />
+      </svg>
+      <span>{label}</span>
     </div>
   )
 }
@@ -299,7 +335,7 @@ function KanjiPage({ ch, onClose, onOpen, onPractice }) {
             <div className="k-stroke-row">
               {tracing
                 ? <TracePad hex={d.hex} mode="outline" size={220} onDone={r => { setTraced(r); setTracing(false) }} labels={{ again: s.again, pad: s.pad }} />
-                : <StrokeAnimator hex={d.hex} size={180} />}
+                : <StrokeAnimator hex={d.hex} size={180} labels={s.anim} />}
             </div>
             <button className="btn-plain" onClick={() => { setTracing(t => !t); setTraced(null) }}>
               {tracing ? s.strokeOrder : s.trace}</button>
@@ -392,7 +428,7 @@ function Lesson({ onDone, onOpen }) {
   const [qi, setQi] = useState(0)
   const [result, setResult] = useState(null)
   const [err, setErr] = useState(null)
-  useFocus(phase !== 'done' && i >= 0)
+  useFocus(phase !== 'done')
   useEffect(() => { api.kanjiLesson().then(setLes).catch(e => setErr(e.message)) }, [])
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'smooth' }) }, [i, step, phase])
 
@@ -428,8 +464,12 @@ function Lesson({ onDone, onOpen }) {
           </div>
         ))}
       </div>
-      <p className="k-note k-center">{s.lede}</p>
-      <div className="k-actionbar"><button className="btn" onClick={() => { setI(0); setStep(0) }}>{s.startLesson}</button></div>
+      <ol className="k-cover-steps">
+        {s.coverSteps.map((t, j) => <li key={t} style={{ '--d': `${300 + j * 60}ms` }}><span>{num(j + 1)}</span>{t}</li>)}
+      </ol>
+      <p className="k-note k-center">{s.coverTime}</p>
+      <div className="k-actionbar"><button className="btn" onClick={() => { setI(0); setStep(0) }}>{s.startLesson}</button>
+        <button className="btn-text k-later" onClick={onDone}>{s.backHome}</button></div>
     </div>
   )
 
@@ -522,7 +562,7 @@ function LessonMeet({ k, s, onNext }) {
   return (
     <section className="k-meet">
       <p className="k-eyebrow">{s.meet}</p>
-      <div className="k-meet-anim"><StrokeAnimator hex={k.hex} size={210} /></div>
+      <div className="k-meet-anim"><StrokeAnimator hex={k.hex} size={210} labels={s.anim} /></div>
       <h2 className="k-meet-kw" dir="auto">{k.kw}</h2>
       <p className="k-meet-fa fa" lang="fa" dir="rtl">{k.fa}</p>
       {k.parts.length > 0 && <div className="k-parts k-center">

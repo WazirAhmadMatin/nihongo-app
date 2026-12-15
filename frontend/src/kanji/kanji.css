@@ -6,12 +6,6 @@
 .k-plans { display: grid; gap: 10px; }
 .k-plan-dot { width: 44px !important; height: 44px !important; font-size: 15px !important; }
 .k-note { color: var(--hint); font-size: 13px; line-height: 1.55; margin: 12px 2px; }
-.k-hero { background: var(--surface); border: 2px solid var(--edge-soft); border-radius: var(--r-lg); padding: 14px 16px 16px; margin-top: 6px; }
-.k-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.k-hero-kanji { font-size: 54px; line-height: 1; color: var(--accent); opacity: .85; }
-.k-hero .progress { margin-top: 12px; }
-.k-pace { margin: 8px 2px 0; font-size: 13px; color: var(--hint); }
-.k-plan-switch { display: flex; gap: 6px; margin-top: 10px; }
 .chip.is-on { background: var(--accent); color: #fff; border-color: var(--accent); }
 .k-milestone { margin-top: 10px; border-color: var(--sun); }
 .k-milestone .step-dot { background: var(--sun-soft); color: #b77d00; }
@@ -45,7 +39,7 @@
 .k-cell.st3, .k-legend .st3 { background: var(--mint); color: #fff; }
 .k-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--hint); margin: 10px 2px 0; }
 .k-legend span { display: inline-flex; align-items: center; gap: 5px; }
-.k-legend i { width: 12px; height: 12px; border-radius: 4px; background: var(--sunken); display: inline-block; }
+.k-legend i { width: 12px; height: 12px; border-radius: 4px; background: var(--sunken); display: inline-block; box-shadow: inset 0 0 0 1.5px var(--edge-soft); }
 
 /* the kanji page */
 .k-sheet-back { position: fixed; inset: 0; z-index: 60; background: rgba(20, 22, 50, .45); display: flex; align-items: flex-end; justify-content: center;
@@ -105,7 +99,8 @@
 .k-hint { fill: none; stroke: var(--sun); stroke-width: 4; stroke-linecap: round; opacity: .8; stroke-dasharray: 3 4; }
 .k-user { fill: none; stroke: var(--accent); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
 .k-num { font-size: 8px; fill: var(--sakura); font-weight: 700; }
-.k-anim-ctrl { display: flex; gap: 6px; align-items: center; }
+.k-anim-ctrl { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; align-items: center; margin-top: 8px; }
+.k-anim-ctrl .chip { font-variant-numeric: tabular-nums; }
 .k-count { font-size: 13px; color: var(--hint); font-variant-numeric: tabular-nums; }
 .k-miss { font-size: 13px; color: var(--danger); }
 .is-shake { animation: k-shake .3s; }
@@ -267,3 +262,81 @@
 }
 .k-meet .k-actionbar { justify-self: stretch; }
 .k-unit { font-family: var(--display); color: var(--hint); font-size: 12px; }
+
+
+/* ── Polish pass (v3): hero, panes, motion ── */
+.k-hero { position: relative; overflow: hidden; margin-top: 6px; padding: 18px 18px 16px; border-radius: 26px; color: #fff;
+  background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--sakura) 55%, transparent), transparent 60%),
+    linear-gradient(150deg, var(--accent), var(--accent-deep));
+  box-shadow: 0 6px 0 var(--accent-deep), 0 18px 34px -18px color-mix(in srgb, var(--accent) 70%, transparent); }
+.k-hero-glyph { position: absolute; inset-inline-end: -10px; top: -26px; font: 600 150px/1 "Noto Serif JP", "Hiragino Mincho ProN", serif;
+  opacity: .13; pointer-events: none; }
+.k-hero-main { position: relative; display: flex; align-items: center; gap: 16px; }
+.k-hero-eyebrow { margin: 0; font: 700 11.5px var(--display); letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
+.k-hero-big { margin: 2px 0 0; font: 800 40px/1 var(--display); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.k-hero-big small { font-size: 20px; font-weight: 700; opacity: .7; }
+.k-hero-sub { margin: 4px 0 0; font-size: 14px; opacity: .85; }
+.k-ring { position: relative; flex: none; width: 80px; height: 80px; display: grid; place-items: center; }
+.k-ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+[dir="rtl"] .k-ring svg { transform: rotate(-90deg) scaleY(-1); }
+.k-ring circle { fill: none; stroke-width: 8; }
+.k-ring-bg { stroke: rgba(255, 255, 255, .22); }
+.k-ring-fg { stroke: #fff; stroke-linecap: round; transition: stroke-dashoffset 1s cubic-bezier(.2, .9, .3, 1); animation: k-ring 1.1s cubic-bezier(.2, .9, .3, 1) both; }
+@keyframes k-ring { from { stroke-dashoffset: 213.6; } }
+.k-ring span { font: 800 16px var(--display); font-variant-numeric: tabular-nums; }
+.k-hero-stats { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+.k-hero-stats span { display: grid; gap: 1px; padding: 8px 10px; border-radius: 14px; background: rgba(255, 255, 255, .14); font-size: 12px; }
+.k-hero-stats b { font: 800 18px var(--display); font-variant-numeric: tabular-nums; }
+.k-pace { position: relative; margin: 10px 2px 0; font-size: 13px; opacity: .9; }
+.k-plan-switch { position: absolute; top: 14px; inset-inline-end: 14px; display: flex; padding: 3px; border-radius: 99px; background: rgba(0, 0, 0, .18); }
+.k-plan-switch button { border: none; background: none; color: #fff; font: 700 12px var(--display); padding: 4px 10px; border-radius: 99px; cursor: pointer; opacity: .75; }
+.k-plan-switch button.is-on { background: #fff; color: var(--accent-deep); opacity: 1; }
+[data-theme="dark"] .k-hero { box-shadow: 0 6px 0 color-mix(in srgb, var(--accent-deep) 70%, #000), 0 18px 34px -18px #000; }
+[data-theme="dark"] .k-plan-switch button.is-on { color: #2a2c6e; }
+
+.k-panes { position: sticky; top: 0; z-index: 5; margin: 6px -2px 12px; box-shadow: 0 6px 12px -10px rgba(20, 22, 50, .35); }
+.k-pane > * { animation: k-rise .42s cubic-bezier(.2, .9, .3, 1) both; }
+.k-pane > :nth-child(2) { animation-delay: 40ms; } .k-pane > :nth-child(3) { animation-delay: 80ms; }
+.k-pane > :nth-child(4) { animation-delay: 120ms; } .k-pane > :nth-child(n+5) { animation-delay: 160ms; }
+.k-rise { animation: k-rise .5s cubic-bezier(.2, .9, .3, 1) both; }
+
+.k-test { border: none; font: 700 12px var(--display); padding: 6px 10px; border-radius: 99px; cursor: pointer; white-space: nowrap;
+  background: color-mix(in srgb, var(--lv) 16%, var(--surface)); color: var(--text); }
+.k-test:active { transform: scale(.95); }
+.k-level-bar i { transition: width .8s cubic-bezier(.2, .9, .3, 1); }
+
+.k-empty-note { display: flex; align-items: center; gap: 12px; margin: 4px 0 12px; padding: 12px 14px; border-radius: var(--r-md);
+  background: var(--sunken); color: var(--hint); font-size: 13.5px; line-height: 1.5; }
+.k-empty-note .jp { font: 600 30px/1 "Noto Serif JP", serif; color: var(--accent); opacity: .6; }
+
+.k-ptile, .k-section { transition: transform .12s, box-shadow .12s, border-color .2s; }
+@media (hover: hover) { .k-ptile:hover:not(:disabled), .k-section:hover:not(:disabled) { border-color: var(--accent); } }
+.k-sections .k-section { position: relative; overflow: hidden; }
+
+/* lesson cover */
+.k-cover-card { box-shadow: 0 4px 0 var(--edge-soft); }
+.k-cover-card .k-serif { font-size: 40px; }
+.k-cover-steps { list-style: none; margin: 8px 0 0; padding: 14px; display: grid; gap: 10px; background: var(--surface);
+  border: 2px solid var(--edge-soft); border-radius: var(--r-lg); }
+.k-cover-steps li { display: flex; align-items: center; gap: 12px; font-size: 15px; animation: k-rise .45s cubic-bezier(.2, .9, .3, 1) both; animation-delay: var(--d); }
+.k-cover-steps span { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--accent-soft); color: var(--accent); font: 800 13px var(--display); }
+.k-later { justify-self: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .k-pane > *, .k-rise, .k-cover-steps li, .k-ring-fg { animation: none; }
+  .k-ring-fg, .k-level-bar i { transition: none; }
+}
+
+/* the kanji page header */
+.k-page-hero { align-items: flex-start; padding-inline-end: 44px; }
+.k-page-hero > div:last-child { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.k-page-hero .k-big { font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif; font-weight: 600;
+  background: linear-gradient(160deg, var(--surface), var(--accent-soft)); box-shadow: 0 4px 0 var(--edge-soft); }
+.k-page-hero .k-kw { font-size: 24px; line-height: 1.15; margin-top: 4px; }
+.k-page-hero .k-fa { text-align: left; margin: 0 0 6px; }
+[dir="rtl"] .k-page-hero .k-fa { text-align: right; }
+.k-page-hero .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chip.k-state-learning { background: var(--sky-soft); color: var(--sky); border-color: transparent; }
+.chip.k-state-mastered { background: var(--mint-soft); color: var(--mint); border-color: transparent; }
+.chip.k-state-locked { background: var(--mint); color: #fff; border-color: transparent; }
