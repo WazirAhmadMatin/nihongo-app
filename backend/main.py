@@ -16,7 +16,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-import alerts, analytics, gifs, it_japanese, kanji, rewards, romaji, userdb, vocab
+import alerts, analytics, gifs, it_japanese, kana, kanji, rewards, romaji, userdb, vocab
 import logging
 log = logging.getLogger("api")
 from auth import current_user, DEV_MODE
@@ -153,6 +153,18 @@ class KanjiQuizRequest(BaseModel):
 
 class KanjiQuizAnswerRequest(BaseModel):
     correct: bool
+
+
+class KanaChoiceRequest(BaseModel):
+    choice: str
+
+
+class KanaFinishRequest(BaseModel):
+    lesson: str
+    correct: int
+    total: int
+    missed: list[str] = []
+    right: list[str] = []
 
 
 class KanjiQuizFinishRequest(BaseModel):
@@ -301,6 +313,7 @@ def get_me(uid: int = Depends(me)):
         "new_badges": r["new_badges"],
         "features": {"it": it_japanese.allowed(uid)},
         "kanji": {"due": kanji.due_count(uid)},
+        "kana": kana.status(uid),
     }
 
 
@@ -403,6 +416,28 @@ def it_add_word(req: ITWordRequest, uid: int = Depends(it_user)):
         return it_japanese.add_word(uid, req.id)
     except KeyError:
         raise HTTPException(404, "Word not found.")
+
+# ── Hiragana and katakana (the alphabet course: see kana.py) ────────────────────
+@app.get("/kana")
+def kana_overview(uid: int = Depends(me)):
+    return kana.overview(uid)
+
+
+@app.post("/kana/choice")
+def kana_choice(req: KanaChoiceRequest, uid: int = Depends(me)):
+    try:
+        return kana.choose(uid, req.choice)
+    except ValueError:
+        raise HTTPException(400, "Unknown choice.")
+
+
+@app.post("/kana/finish")
+def kana_finish(req: KanaFinishRequest, uid: int = Depends(me)):
+    try:
+        return kana.finish(uid, req.lesson, req.correct, req.total, req.missed, req.right)
+    except ValueError:
+        raise HTTPException(404, "Lesson not found.")
+
 
 # ── Kanji (lessons, reviews, quizzes: see kanji.py) ─────────────────────────────
 @app.get("/kanji")

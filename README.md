@@ -3,6 +3,7 @@
 A Telegram bot + Mini App for learning JLPT vocabulary (N5–N1, 9,205 words).
 
 **In the app**
+- **The Japanese alphabet (hiragana and katakana).** New users are asked first whether they want to learn it; if yes, it comes before everything else. 32 short lessons: each kana's sound (natural voice), a memory hook and notes in English and Persian, stroke order to trace and write, a real word; quizzes, checkpoints, a final test per script (or test out), a kana chart and practice drills. Content: `data/kana/kana.txt` → `tools/build_kana.py`.
 - **Daily reviews (spaced repetition).** New words every day; words you know come back after days or weeks, words you miss come back tomorrow.
 - **4 quiz types:** Meaning · Reverse (English → Japanese) · Reading (kanji → hiragana, like the JLPT) · Fill-in-the-blank. Each runs in **test mode** (shows the answer) or **practice mode** (try again until correct).
 - **Word list** with search, levels, the book's topics, example sentences, and "add to reviews".
