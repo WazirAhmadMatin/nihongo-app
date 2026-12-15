@@ -174,6 +174,7 @@ const STR = {
     nothingDue: 'Nothing is due right now.',
     moreToday: 'New words arrive tomorrow. For more today, raise "New words per day" in Settings or take a quiz.',
     backHome: 'Back to home', newWord: 'New word', reviewL: 'Review', left: n => `${n} left`,
+    fcTitle: 'Flashcard Review', wordBtn: 'Word', sentenceBtn: 'Sentence',
     sayIt: 'Say the reading and meaning, then tap the card.', showAnswerBtn: 'Show answer',
 
     // words
@@ -369,6 +370,7 @@ const STR = {
     nothingDue: 'فعلاً چیزی برای مرور نیست.',
     moreToday: 'واژه‌های تازه فردا می‌آیند. اگر امروز بیشتر می‌خواهید، «واژه تازه در روز» را در تنظیمات بیشتر کنید یا آزمونک بدهید.',
     backHome: 'برگشت به خانه', newWord: 'واژه تازه', reviewL: 'مرور', left: n => `${n} مانده`,
+    fcTitle: 'مرور کارت‌ها', wordBtn: 'واژه', sentenceBtn: 'جمله',
     sayIt: 'خوانش و معنی را بگویید، بعد روی کارت بزنید.', showAnswerBtn: 'نشان دادن جواب',
 
     searchPh: '財布، さいふ، saifu یا کیف پول', searchLabel: 'جستجوی واژه',

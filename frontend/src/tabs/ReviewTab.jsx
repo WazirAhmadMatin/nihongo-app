@@ -66,7 +66,7 @@ export default function ReviewTab({ onDone, onQuiz }) {
   const [loading, setLoading] = useState(true)
   const [error,   setError]   = useState(null)
   const [session, setSession] = useState({ done: 0, again: 0 })
-  const { t, lang, serverMsg } = useT()
+  const { t, lang, serverMsg, num } = useT()
 
   // Grades are saved in the background so the next card shows at once.
   // `saving` holds the request still running for each word; grades for the
@@ -193,6 +193,10 @@ export default function ReviewTab({ onDone, onQuiz }) {
   const pct = total ? (session.done / total) * 100 : 0
   return (
     <div className="screen">
+      <div className="fc-head">
+        <h2>{t('fcTitle')}</h2>
+        <span className="fc-count">{num(session.done + 1)} / {num(total)}</span>
+      </div>
       <Trail pct={pct} mood={shown ? 'hello' : 'unsure'} />
       <div className="counter">
         <span>{item.is_new ? t('newWord') : t('reviewL')}</span>
@@ -207,20 +211,22 @@ export default function ReviewTab({ onDone, onQuiz }) {
       <div className={`tango ${turning ? 'turn' : ''}`} onClick={reveal}
         role={shown ? undefined : 'button'} aria-label={shown ? undefined : t('showAnswerBtn')}
         style={{ cursor: shown ? 'default' : 'pointer' }}>
-        <div className="tango-meta"><LevelTag level={w.level} />{shown && <WordVoice word={w} label={t('listen')} />}</div>
+        <div className="tango-meta"><LevelTag level={w.level} /></div>
+        {shown && w.reading && <div className="tango-reading is-top jp" lang="ja">{w.reading}</div>}
         <div className="tango-word" style={{ fontSize: wordSize(w.kanji) }}>{w.kanji}</div>
 
         {shown ? (
           <>
-            {w.reading && <div className="tango-reading">{w.reading}{roma && w.romaji && <span className="roma">{w.romaji}</span>}</div>}
-            {!w.reading && roma && w.romaji && <span className="roma" style={{ textAlign: 'center' }}>{w.romaji}</span>}
+            {roma && w.romaji && <span className="roma" style={{ textAlign: 'center' }}>{w.romaji}</span>}
             <div className="tango-meaning">{meaningOf(w, lang)}</div>
             {w.hint && lang === 'en' && <div className="tango-hint">{w.hint}</div>}
+            <div className="tango-sounds">
+              <WordVoice word={w} label={t('listen')} text={t('wordBtn')} />
+              {w.example_jp && <WordVoice word={w} part="sentence" label={t('listenSentence')} text={t('sentenceBtn')} />}
+            </div>
             {w.example_jp && (
               <>
-                <hr className="tango-rule" />
-                <p className="example-jp ex-line" dir="ltr"><Example text={w.example_jp} target={w.example_target} />
-                  <WordVoice word={w} part="sentence" label={t('listenSentence')} />
+                <p className="example-jp ex-line tango-ex" dir="ltr"><Example text={`「${w.example_jp}」`} target={w.example_target} />
                   {roma && w.example_romaji && <span className="roma">{w.example_romaji}</span>}</p>
                 <p className="example-en" dir="auto">{exampleOf(w, lang)}</p>
               </>

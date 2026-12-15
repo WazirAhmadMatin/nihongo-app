@@ -145,7 +145,7 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
                                      onRefilled={h => { setHearts(h); setPhase('setup') }} /></div>
   if (phase === 'setup' && auto) return <div className="loading">{t('starting')}</div>
   if (phase === 'setup') return <QuizSetup settings={settings} onChange={setSettings} onStart={start} loading={loading} hearts={hearts} />
-  if (phase === 'end')   return <QuizEnd summary={summary} outOfHearts={outOfHearts ? hearts : null}
+  if (phase === 'end')   return <QuizEnd summary={summary} outOfHearts={outOfHearts ? hearts : null} hearts={hearts} level={settings.level}
                                   onRefilled={h => { setHearts(h); setOutOfHearts(false) }} rewards={settings.rescue ? rewards : null} paw={rewards?.quiz_paw}
                                   pawTotal={rewards?.paw} onAgain={start}
                                   onRescueNext={() => start(rescuePreset(rewards.rescue, settings.level))} onReset={() => setPhase('setup')} />

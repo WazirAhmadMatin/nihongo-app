@@ -15,6 +15,7 @@ import { PAW_FROM } from '../paw'
 import CatClip from '../CatClip'
 import WordVoice from '../WordVoice'
 import Lottie from '../Lottie'
+import ResultTicket from './ResultTicket'
 
 // What the quiz paid in paw points: score, then the bonus (or cut) for its length and timer
 function PawEarned({ paw, total, secs, pct, have, refillCost, stopped }) {
@@ -204,7 +205,7 @@ async function shareScore(s, t) {
   api.event('share')
 }
 
-export default function QuizEnd({ summary, rewards, paw, pawTotal, onAgain, onReset, onRescueNext, outOfHearts = null, onRefilled }) {
+export default function QuizEnd({ summary, rewards, paw, pawTotal, onAgain, onReset, onRescueNext, outOfHearts = null, onRefilled, hearts = null, level = null }) {
   const s = summary
   const { t, num, lang } = useT()
   const hist = s.history || []
@@ -236,7 +237,8 @@ export default function QuizEnd({ summary, rewards, paw, pawTotal, onAgain, onRe
   return (
     <div className={`screen reveal ${s.pct >= 60 ? 'is-win' : 'is-lose'}`}>
       {s.pct >= 60 && <Confetti count={s.pct >= 80 ? 48 : 26} />}
-      <div className="reveal-hero">
+      {s.total > 0 && <ResultTicket s={s} hearts={hearts} paw={s.stopped ? null : paw} level={level} onShare={() => shareScore(s, t)} />}
+      <div className="reveal-hero is-small">
         <ResultCat win={s.pct >= 60} mood={mood} />
         {s.pct >= 80 && <Lottie name="burst" size={320} className="hero-fx" />}
       </div>
@@ -265,8 +267,6 @@ export default function QuizEnd({ summary, rewards, paw, pawTotal, onAgain, onRe
           ? <button className="btn rv" style={{ '--d': '1s' }} onClick={onRescueNext}>{t('nextChallenge')}</button>
           : <button className="btn rv" style={{ '--d': '1s' }} onClick={onAgain}>{t('sameAgain')}</button>}
         <button className="btn-plain rv" style={{ '--d': '1.08s' }} onClick={onReset}>{t('changeSettings')}</button>
-        {s.pct >= 60 && <button className="btn-plain rv share-btn" style={{ '--d': '1.12s' }} onClick={() => shareScore(s, t)}>
-          <Art id="sticker_yatta" size={28} />{t('shareScore')}</button>}
       </div>}
 
       <button className="analysis-toggle rv" style={{ '--d': '1.16s' }} aria-expanded={open} aria-controls="analysis" onClick={() => { if (!open) api.event('analysis'); setOpen(o => !o) }}>

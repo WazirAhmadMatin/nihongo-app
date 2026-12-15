@@ -234,7 +234,9 @@ def overview(uid: int) -> dict:
             "lv": "".join({"Other": "0"}.get(K[ch]["lv"], K[ch]["lv"][-1:]) for ch in ORDER), "total": len(ORDER),
             "milestone": milestone if milestone and tests.get(f"m{milestone}") is None else None,
             "milestones_passed": sorted(int(k[1:]) for k in tests if k.startswith("m") and tests[k] >= PASS_PCT),
-            "tests": tests, "units": UNITS, "week": _week(cards, day)}
+            "tests": tests, "units": UNITS, "week": _week(cards, day),
+            # the sky chart's labels: meaning and strokes of every kanji met so far, and the next lesson's
+            "sky": {ch: [K[ch]["kw"], K[ch]["fa"], K[ch].get("s") or 0] for ch in [*cards, *nxt] if ch in K}}
 
 
 # ── Lessons ───────────────────────────────────────────────────────────────────
