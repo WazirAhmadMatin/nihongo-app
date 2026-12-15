@@ -396,3 +396,51 @@
   .k-next, .k-next-kanji span, .k-how li, .k-choices-in, .k-graded, .k-graded.ok .k-big { animation: none; }
 }
 .k-done-score.low { color: var(--hint); }
+
+/* ── Round 4: week strip, journey map, focus ── */
+.k-week { margin: 12px 0 4px; padding: 12px 14px; border-radius: var(--r-lg); background: var(--surface); border: 2px solid var(--edge-soft); }
+.k-week-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.k-week-head b { font: 700 15px var(--display); }
+.k-week-head span { font-size: 12.5px; color: var(--hint); }
+.k-week-days { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.k-week-days li { display: grid; justify-items: center; gap: 4px; }
+.k-week-days i { width: 100%; max-width: 30px; height: 34px; border-radius: 10px; background: var(--sunken); position: relative; overflow: hidden; }
+.k-week-days i::after { content: ""; position: absolute; inset: auto 0 0 0; height: var(--h); border-radius: 10px;
+  background: var(--edge-soft); transition: height .6s cubic-bezier(.2, .9, .3, 1); }
+.k-week-days li.on i::after { background: linear-gradient(to top, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--sakura))); }
+.k-week-days li.today i { box-shadow: 0 0 0 2px var(--accent); }
+.k-week-days small { font-size: 11px; color: var(--hint); }
+.k-week-days li.today small { color: var(--accent); font-weight: 700; }
+
+.k-mapmode { margin: 10px 0 4px; }
+.k-journey { list-style: none; margin: 10px 0 0; padding: 0; position: relative; }
+.k-jnode { position: relative; display: grid; grid-template-columns: 44px 1fr; gap: 12px; padding-bottom: 14px; }
+.k-jnode::before { content: ""; position: absolute; top: 44px; bottom: 0; inset-inline-start: 21px; width: 3px; border-radius: 3px; background: var(--edge-soft); }
+.k-jnode:last-child::before { display: none; }
+.k-jnode.is-done::before { background: var(--mint); }
+.k-jdot { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font: 800 14px var(--display); color: var(--hint);
+  background: radial-gradient(closest-side, var(--surface) 76%, transparent 78% 100%), conic-gradient(var(--accent) var(--p), var(--sunken) 0);
+  position: relative; z-index: 1; }
+.k-jnode.is-done .k-jdot { background: var(--mint); color: #fff; }
+.k-jnode.is-here .k-jdot { color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); animation: k-here 2.4s ease-in-out infinite; }
+@keyframes k-here { 50% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--accent) 12%, transparent); } }
+.k-jbody { min-width: 0; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface); border: 2px solid var(--edge-soft); }
+.k-jnode.is-here .k-jbody { border-color: var(--accent); box-shadow: 0 4px 0 var(--accent-soft); }
+.k-jnode.is-ahead .k-jbody { opacity: .8; }
+.k-jhead { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.k-jhead b { font: 700 15px var(--display); }
+.k-jhead small { flex-basis: 100%; font-size: 12px; color: var(--hint); }
+.k-jhere { font: 800 10.5px var(--display); letter-spacing: .06em; text-transform: uppercase; color: #fff; background: var(--accent);
+  padding: 2px 8px; border-radius: 99px; }
+.k-jchars { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.k-jc, .k-jmore { width: 34px; height: 34px; border-radius: 9px; border: none; background: var(--sunken); color: var(--text);
+  font: 19px/1 var(--jp, inherit); cursor: pointer; display: grid; place-items: center; }
+.k-jc.st1 { background: var(--sky-soft); color: var(--sky); }
+.k-jc.st2 { background: var(--mint-soft); color: var(--mint); }
+.k-jc.st3 { background: var(--mint); color: #fff; }
+.k-jmore { width: auto; padding: 0 10px; font: 700 12px var(--display); color: var(--accent); background: var(--accent-soft); }
+
+/* keyboard focus, everywhere in the section */
+.kanji-screen :is(button, a, input, summary):focus-visible, .k-sheet :is(button, a, input, summary):focus-visible {
+  outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .k-jnode.is-here .k-jdot { animation: none; } .k-week-days i::after { transition: none; } }
