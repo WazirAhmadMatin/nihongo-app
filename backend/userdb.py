@@ -147,6 +147,19 @@ CREATE TABLE IF NOT EXISTS streak_saves (
     kind     TEXT,
     PRIMARY KEY (user_id, day)
 );
+CREATE TABLE IF NOT EXISTS kanji_cards (
+    user_id   {BIGINT},
+    kanji     TEXT,
+    step      INTEGER DEFAULT 0,
+    due       TEXT,
+    learned   TEXT,
+    last      TEXT,
+    lapses    INTEGER DEFAULT 0,
+    mastered  TEXT,
+    locked    TEXT,
+    PRIMARY KEY (user_id, kanji)
+);
+CREATE INDEX IF NOT EXISTS ix_kanji_due ON kanji_cards(user_id, due);
 CREATE TABLE IF NOT EXISTS last_choices (
     user_id  {BIGINT},
     word_id  TEXT,

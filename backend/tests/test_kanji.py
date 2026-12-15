@@ -1,0 +1,172 @@
+"""Kanji section: data, lessons, reviews and mastery, quizzes."""
+import os
+from datetime import timedelta
+
+import pytest
+
+import kanji
+import userdb
+
+FRONT = os.path.join(os.path.dirname(__file__), "..", "..", "frontend", "public", "kanji")
+
+
+def test_data_covers_every_kanji_in_the_app():
+    assert len(kanji.ORDER) == len(kanji.K) == 1756
+    for ch, d in kanji.K.items():
+        assert d["kw"] and d["fa"] and d["story"], ch
+        assert os.path.exists(os.path.join(FRONT, f"{kanji.hex_of(ch)}.json")), ch
+    # the 700 plan: N5, N4 and N3 first, then the most used N2
+    first = kanji.ORDER[:604]
+    assert {kanji.K[c]["lv"] for c in first} == {"N5", "N4", "N3"}
+    assert {kanji.K[c]["lv"] for c in kanji.ORDER[604:700]} == {"N2"}
+
+
+def test_detail_groups_words_by_reading(client, user):
+    _, h = user
+    d = client.get("/kanji/k/休", headers=h).json()
+    assert d["kw"] == "rest" and d["strokes"] == 6 and "キュウ" in d["on"]
+    assert [p["part"] for p in d["parts"]] == ["亻", "木"]
+    kinds = {g["kind"] for g in d["by_reading"]}
+    assert kinds == {"on", "kun"} and len(d["words"]) >= 10
+    assert d["state"] == "new"
+    assert client.get("/kanji/k/x", headers=h).status_code == 404
+
+
+def test_plan_lesson_and_overview(client, user):
+    _, h = user
+    o = client.get("/kanji", headers=h).json()
+    assert o["plan"] is None and o["learned"] == 0 and len(o["next"]) == 5
+    assert client.put("/kanji/plan", json={"plan": 650}, headers=h).status_code == 400
+    o = client.put("/kanji/plan", json={"plan": 700}, headers=h).json()
+    assert o["plan"] == 700 and o["pace"]["day"] == 1
+    les = client.get("/kanji/lesson", headers=h).json()
+    chars = [k["kanji"] for k in les["kanji"]]
+    assert chars == kanji.ORDER[:5] and les["quiz"]
+    assert all(k["words"] is not None and k["check"]["choices"] for k in les["kanji"])
+    r = client.post("/kanji/lesson/done", json={"kanji": chars}, headers=h).json()
+    assert r["added"] == 5 and r["overview"]["learned"] == 5
+    assert r["overview"]["states"][:5] == "11111"
+    # two lessons a day at most
+    les2 = client.get("/kanji/lesson", headers=h).json()
+    client.post("/kanji/lesson/done", json={"kanji": [k["kanji"] for k in les2["kanji"]]}, headers=h)
+    assert client.get("/kanji/lesson", headers=h).json()["blocked"] == "today"
+    assert client.post("/kanji/lesson/done", json={"kanji": kanji.ORDER[10:15]}, headers=h).status_code == 429
+
+
+def _age(uid, ch, days):
+    """Move a card's due date back, as if days had passed."""
+    with userdb.conn() as c:
+        c.execute("UPDATE kanji_cards SET due=? WHERE user_id=? AND kanji=?",
+                  ((kanji._today(uid) - timedelta(days=days)).isoformat(), uid, ch))
+
+
+def test_ladder_mastery_and_a_miss(client, user):
+    uid, h = user
+    ch = kanji.ORDER[0]
+    client.post("/kanji/lesson/done", json={"kanji": [ch]}, headers=h)
+    assert client.get("/kanji/review", headers=h).json()["due"] == 0
+    steps = []
+    for i in range(5):
+        _age(uid, ch, 0)
+        q = client.get("/kanji/review", headers=h).json()
+        item = q["items"][0]
+        types = {x["type"] for x in item["questions"]}
+        assert "meaning" in types
+        assert ("write" in types) == (item["step"] in kanji.WRITE_STEPS)
+        results = {"meaning": True, "reading": True, "word": True}
+        if "write" in types:
+            results["write"] = True
+        r = client.post("/kanji/review/grade", json={"kanji": ch, "results": results}, headers=h).json()
+        steps.append((r["step"], r["became"]))
+    assert steps == [(1, None), (2, None), (3, None), (4, "mastered"), (5, "locked")]
+    o = client.get("/kanji", headers=h).json()
+    assert o["mastered"] == 1 and o["locked"] == 1
+    # a miss: back to the start, mastery has to be earned again
+    _age(uid, ch, 0)
+    r = client.post("/kanji/review/grade", json={"kanji": ch, "results": {"meaning": False}}, headers=h).json()
+    assert not r["passed"] and r["step"] == 0
+    assert client.get("/kanji", headers=h).json()["mastered"] == 0
+
+
+def test_writing_is_needed_at_the_21_day_review(client, user):
+    uid, h = user
+    ch = kanji.ORDER[1]
+    client.post("/kanji/lesson/done", json={"kanji": [ch]}, headers=h)
+    with userdb.conn() as c:
+        c.execute("UPDATE kanji_cards SET step=? WHERE user_id=? AND kanji=?", (kanji.MASTER_STEP, uid, ch))
+    _age(uid, ch, 0)
+    r = client.post("/kanji/review/grade", json={"kanji": ch, "results": {"meaning": True}}, headers=h).json()
+    assert not r["passed"] and r["became"] is None
+
+
+def test_backlog_pauses_new_lessons(client, user):
+    uid, h = user
+    with userdb.conn() as c:
+        for ch in kanji.ORDER[:kanji.BACKLOG + 1]:
+            c.execute("INSERT INTO kanji_cards(user_id, kanji, step, due, learned) VALUES (?,?,0,?,?)",
+                      (uid, ch, "2000-01-01", "2000-01-01"))
+    assert client.get("/kanji/lesson", headers=h).json()["blocked"] == "backlog"
+
+
+@pytest.mark.parametrize("section", list(kanji.SECTIONS))
+def test_quiz_sections(client, user, section):
+    _, h = user
+    q = client.post("/kanji/quiz", json={"section": section, "scope": "N5", "count": 10}, headers=h).json()
+    assert len(q["questions"]) >= 5
+    for x in q["questions"]:
+        if x["type"] not in ("write", "jlpt_write"):
+            assert 0 <= x["answer"] < len(x["choices"]) and len(set(map(str, x["choices"]))) == len(x["choices"])
+    if section == "onyomi":
+        assert all(x.get("kind", "on") == "on" for x in q["questions"])
+
+
+def test_jlpt_reading_question_has_close_wrong_readings():
+    for _ in range(20):
+        q = kanji._q_jlpt_reading("休")
+        if q:
+            break
+    assert q and q["target"] in ("休み", "休む", "休日", "休憩") or q["pre"] + q["target"] + q["post"]
+    assert q["choices"][q["answer"]] == userdb.vocab.BY_ID[q["word"]["id"]]["reading"]
+
+
+def test_quiz_answer_costs_a_heart_and_finish_records_level_test(client, user):
+    _, h = user
+    before = client.get("/me", headers=h).json()["hearts"]["hearts"]
+    after = client.post("/kanji/quiz/answer", json={"correct": False}, headers=h).json()["hearts"]["hearts"]
+    assert after == before - 1
+    r = client.post("/kanji/quiz/finish", json={"section": "mixed", "scope": "N5", "correct": 17, "total": 20},
+                    headers=h).json()
+    assert r["test"]["passed"] and r["test"]["best"] == 85 and r["paw_earned"] > 0
+    o = client.get("/kanji", headers=h).json()
+    assert [lv["test"] for lv in o["levels"] if lv["level"] == "N5"] == [85]
+
+
+def test_unknown_quiz_and_empty_learned(client, user):
+    _, h = user
+    assert client.post("/kanji/quiz", json={"section": "nope"}, headers=h).status_code == 400
+    assert client.post("/kanji/quiz", json={"section": "mixed", "scope": "m100"}, headers=h).status_code == 400
+    assert client.post("/kanji/quiz", json={"section": "mixed", "scope": "learned"}, headers=h).json()["empty"]
+
+
+def test_bot_kanji_command_and_single_kanji_lookup(client, user):
+    from test_bot import replies_to, update
+    uid, _ = user
+    texts = [p["text"] for ep, p in replies_to(client, update(501, "/kanji 休", uid)) if ep == "sendMessage"]
+    assert "休" in texts[0] and "キュウ" in texts[0] and "休み" in texts[0]
+    texts = [p["text"] for ep, p in replies_to(client, update(502, "/kanji", uid)) if ep == "sendMessage"]
+    assert "Learned" in texts[0]
+    texts = [p["text"] for ep, p in replies_to(client, update(503, "休", uid)) if ep == "sendMessage"]
+    assert "キュウ" in texts[0]
+
+
+def test_kanji_reminder_once_a_day(client, user):
+    import main
+    uid, h = user
+    client.post("/kanji/lesson/done", json={"kanji": kanji.ORDER[:5]}, headers=h)
+    _age(uid, kanji.ORDER[0], 1)
+    with userdb.conn() as c:
+        c.execute("UPDATE users SET reminder_time='00:00' WHERE user_id=?", (uid,))
+    u = userdb.get_user(uid)
+    kinds = [k for k, _ in main.due_reminders(u)]
+    assert "kanji_due" in kinds
+    assert "kanji_due" not in [k for k, _ in main.due_reminders(u)]
