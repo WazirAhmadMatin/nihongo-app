@@ -62,6 +62,15 @@
 .a-sounds { display: flex; align-items: center; gap: 14px; }
 .a-roma { font: 700 30px var(--display); }
 .a-fa { font: 700 26px var(--fa); color: var(--accent); }
+.a-fa.is-big { font-size: 34px; }
+.a-roma.is-big { font-size: 36px; }
+.a-recap small .a-fa, .a-recap small .a-roma, .a-cell small .a-fa, .a-cell small .a-roma { font-size: inherit; font-weight: 600; color: inherit; }
+.a-roma-hint { margin: 0; font-size: 12px; color: var(--hint); }
+.a-start.is-loading { opacity: 1; color: #fff;
+  background: linear-gradient(90deg, var(--accent) var(--p, 0%), color-mix(in srgb, var(--accent) 40%, var(--surface)) var(--p, 0%)); }
+.a-choices-fa { grid-template-columns: 1fr 1fr; }
+.a-choices-fa .choice .row-main { font: 700 22px var(--fa); justify-content: center; }
+.a-fb .a-fa, .a-fb .a-roma, .a-q-sound .a-fa:not(.is-big), .a-q-sound .a-roma:not(.is-big) { font-size: 20px; }
 .a-sound { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: none; cursor: pointer;
   background: var(--accent-soft); color: var(--accent); }
 .a-sound.is-big { width: 54px; height: 54px; background: var(--accent); color: #fff; box-shadow: 0 4px 0 var(--accent-deep); }
