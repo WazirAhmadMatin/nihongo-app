@@ -1,4 +1,5 @@
-import { useState, useEffect, useCallback, lazy, Suspense } from 'react'
+import { useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react'
+import { m } from 'motion/react'
 import { useTelegram, confirmLeave } from './hooks/useTelegram'
 import JoinGate from './JoinGate'
 import { api } from './api'
@@ -46,6 +47,10 @@ const PATHS = ['review', 'quiz', 'stats', 'settings', 'it', 'kanji', 'kana']
 const AFTER_KANA = ['review', 'quiz', 'kanji']
 // Bottom tab bar (settings opens from the gear on Home)
 const TABS = [[null, 'home'], ['review', 'cards'], ['kanji', 'kanji'], ['quiz', 'quiz'], ['stats', 'chart']]
+// Screens slide in from the side of the tab they come from (the rest come in from the end)
+const ORDER = { home: 0, review: 1, kanji: 2, quiz: 3, stats: 4, settings: 5, kana: 5, it: 5 }
+const SLIDE = { type: 'spring', stiffness: 380, damping: 34, mass: 0.8 }
+const PILL = { type: 'spring', stiffness: 500, damping: 38 }
 const TAB_LABELS = {
   en: { home: 'Home', review: 'Review', kanji: 'Kanji', quiz: 'Quiz', words: 'Words', stats: 'Progress' },
   fa: { home: 'خانه', review: 'مرور', kanji: 'کانجی', quiz: 'آزمونک', words: 'واژه‌ها', stats: 'پیشرفت' },
@@ -83,11 +88,18 @@ export default function App() {
   const [gateOff, setGateOff] = useState(false)     // "open it anyway": the alphabet gate stays away this session
   useDocumentLang(lang)
 
+  // which way the new screen slides in: forward along the tab bar, or back
+  const prev = useRef(path)
+  const from = ORDER[prev.current || 'home'], to = ORDER[path || 'home']
+  const dir = useRef(1)
+  if (prev.current !== path) { dir.current = to >= from ? 1 : -1; prev.current = path }
+  const slide = dir.current * (lang === 'fa' ? -1 : 1) * 28
+
   const remember = l => { setLangState(l); try { localStorage.setItem('lang', l) } catch { /* storage off */ } }
   // Pick a language: applies at once, then saved for the app and the bot
   const setLang = useCallback(l => {
     remember(l)
-    api.saveSettings({ lang: l }).then(() => setMe(m => m && { ...m, user: { ...m.user, lang: l } })).catch(() => {})
+    api.saveSettings({ lang: l }).then(() => setMe(d => d && { ...d, user: { ...d.user, lang: l } })).catch(() => {})
   }, [])
 
   useEffect(() => {
@@ -176,7 +188,7 @@ export default function App() {
         </header>
       )}
 
-      <main>
+      <m.main key={path || 'home'} initial={{ opacity: 0, x: slide }} animate={{ opacity: 1, x: 0 }} transition={SLIDE}>
         {me?.kana?.first && !gateOff && AFTER_KANA.includes(path) ? (
           <AlphabetGate status={me.kana} onGo={() => open('kana')} onLater={() => setGateOff(true)} />
         ) : <Suspense fallback={<div className="loading jp"><Art id="loading" size={120} />読み込み中…</div>}>
@@ -192,16 +204,20 @@ export default function App() {
         {path === 'kana'     && <KanaTab />}
         {path === 'it'       && (me?.features?.it ? <ITTab /> : me && <div className="empty">Not found.</div>)}
         </Suspense>}
-      </main>
+      </m.main>
 
       <nav className="tabbar" aria-label={lang === 'fa' ? 'بخش‌ها' : 'Sections'}>
-        {TABS.map(([p, icon]) => (
-          <button key={icon} className="tab" aria-current={path === p || (p === null && path === 'settings') ? 'page' : undefined}
+        {TABS.map(([p, icon]) => {
+          const here = path === p || (p === null && path === 'settings')
+          return (
+          <button key={icon} className="tab" aria-current={here ? 'page' : undefined}
             onClick={() => { window.Telegram?.WebApp?.HapticFeedback?.selectionChanged?.(); open(p) }}>
+            {here && <m.span className="tab-pill" layoutId="tab-pill" transition={PILL} aria-hidden="true" />}
             <Icon name={icon} size={22} />
-            {TAB_LABELS[lang][p ?? 'home']}
+            <span>{TAB_LABELS[lang][p ?? 'home']}</span>
           </button>
-        ))}
+          )
+        })}
       </nav>
       <BadgePopup />
     </div>

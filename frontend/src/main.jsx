@@ -1,5 +1,6 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
+import { LazyMotion, MotionConfig } from 'motion/react'
 import App from './App.jsx'
 import { BASE, reportError } from './api'
 import '@fontsource-variable/vazirmatn'
@@ -11,6 +12,9 @@ fetch(`${BASE}/health`).catch(() => {})
 
 window.addEventListener('error', e => reportError(e.message, `${e.filename}:${e.lineno}`))
 window.addEventListener('unhandledrejection', e => reportError(e.reason?.message || e.reason, 'promise'))
+
+// Motion's features load after the first screen; animations follow the phone's "reduce motion" setting
+const motionFeatures = () => import('./motion/features').then(m => m.default, () => ({}))
 
 // A crash shows a short message with a reload button instead of a blank screen
 class ErrorBoundary extends React.Component {
@@ -30,6 +34,10 @@ class ErrorBoundary extends React.Component {
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <ErrorBoundary><App /></ErrorBoundary>
+    <ErrorBoundary>
+      <LazyMotion features={motionFeatures} strict>
+        <MotionConfig reducedMotion="user"><App /></MotionConfig>
+      </LazyMotion>
+    </ErrorBoundary>
   </React.StrictMode>
 )
