@@ -54,6 +54,8 @@ class FakeTG(BaseRequest):
                  "persistent_id": str(i)} for i, o in enumerate(p.get("options", []))]
         res = {"getMe": {"id": 1, "is_bot": True, "first_name": "B", "username": "b_bot"},
                "sendMessage": {**msg, "text": p.get("text", "")},
+               "sendPhoto": {**msg, "caption": p.get("caption", ""),
+                             "photo": [{"file_id": "P", "file_unique_id": "P", "width": 1280, "height": 960}]},
                "sendPoll": {**msg, "poll": {"id": f"poll{len(TG_CALLS)}", "question": p.get("question", ""),
                             "options": opts, "total_voter_count": 0, "is_closed": False,
                             "is_anonymous": False, "type": "quiz", "allows_multiple_answers": False,

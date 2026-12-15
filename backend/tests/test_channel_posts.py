@@ -233,3 +233,18 @@ def test_kanji_of_the_day_picture_and_caption():
     assert Image.open(io.BytesIO(postcard.render_kanji_day(k, None, "b"))).size == (1080, 1350)   # no strokes: still a card
     c = cp.kanji_day_caption(k, 3)
     assert "Kanji of the day · 働" in c and "13 strokes" in c and "ドウ" in c and len(c) < 1024
+
+
+def test_join_screen_preview_shows_posts_and_real_count(client, monkeypatch):
+    import channel
+    with userdb.conn() as c:
+        c.execute("DELETE FROM channel_log")
+    channel.log_post("word", "N5-0037")
+    channel.log_post("kanji", "日")
+    channel.log_post("trio", "N5-0248,N5-0239,N5-0601")
+    channel.log_post("word", "nope")                           # unknown: left out
+    monkeypatch.setattr(channel, "members", lambda: 1234)
+    d = client.get("/channel/preview").json()
+    assert d["members"] == 1234                                # (the gate is off in tests: no channel name)
+    assert [p["big"] for p in d["posts"]] == ["日本", "日", "水"]
+    assert d["posts"][2]["en"] == "water" and d["posts"][2]["fa"] == "آب"

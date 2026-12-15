@@ -426,7 +426,13 @@ async def run(bot, now: dt.datetime | None = None) -> dict | None:
         return None
     kind, look = plan(slot[2], slot[1])
     try:
-        return {"slot": slot[0], "kind": kind, "look": look, "word": await post(bot, kind, look)}
+        ref = await post(bot, kind, look)
+        try:
+            import channel
+            channel.log_post(kind, ref)              # for the join screen's live previews
+        except Exception:
+            pass
+        return {"slot": slot[0], "kind": kind, "look": look, "word": ref}
     except Exception:
         _unclaim(f"chanpost:{slot[0]}")              # try again at the next run
         raise

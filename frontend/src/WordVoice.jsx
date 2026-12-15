@@ -8,7 +8,7 @@ import Icon from './Icon'
 import { track } from './track'
 
 const URL = 'https://raw.githubusercontent.com/WazirAhmadMatin/nihongo-app/main/backend/data/audio/'
-const CAN = (() => { try { return !!new Audio().canPlayType('audio/ogg; codecs=opus') } catch { return false } })()
+export const CAN = (() => { try { return !!new Audio().canPlayType('audio/ogg; codecs=opus') } catch { return false } })()
 let player = null
 let listeners = new Set()
 let playingKey = null
@@ -35,7 +35,7 @@ function watch() {
   requestAnimationFrame(watch)
 }
 
-async function play(id, part) {
+export async function play(id, part) {
   const key = `${id}:${part}`
   if (!player) {
     player = new Audio()

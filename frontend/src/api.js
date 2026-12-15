@@ -51,6 +51,7 @@ const del  = (path)       => req('DELETE', path)
 
 export const api = {
   channelCheck: () => post('/channel/check'),
+  channelPreview: () => get('/channel/preview'),
   // words
   words: ({ level, topic, search, limit = 50, offset = 0 } = {}) => {
     const p = new URLSearchParams()

@@ -126,19 +126,17 @@ def today_text(user: dict) -> str:
 
 # ── Commands ───────────────────────────────────────────────────────────────────
 async def start(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
+    """The welcome card (Tokyo Night picture, frontend/public/welcome.jpg) with one button into the app.
+    The app's first run then asks the goal (the alphabet or a JLPT level), so the bot asks nothing more."""
     user = user_of(update)
     name = E(update.effective_user.first_name or "")
-    await send_sticker(ctx.bot, update.effective_chat.id, "hello")
-    await update.message.reply_text(
-        tr(user, "welcome", name=name, level=user["level"]), parse_mode=ParseMode.HTML,
-        reply_markup=InlineKeyboardMarkup([[open_app_button(user)],
-                                           *lang_buttons().inline_keyboard]),
-    )
-    if kana.status(user["user_id"])["ask"]:          # new here: learn the alphabet first?
-        await update.message.reply_text(
-            kana.bot_text(user, "ask"), parse_mode=ParseMode.HTML,
-            reply_markup=InlineKeyboardMarkup([[open_app_button(user, kana.bot_text(user, "yes"), "#kana")],
-                                               [InlineKeyboardButton(kana.bot_text(user, "no"), callback_data="kana:no")]]))
+    buttons = InlineKeyboardMarkup([[open_app_button(user, tr(user, "open_now"))], *lang_buttons().inline_keyboard])
+    try:
+        await update.message.reply_photo(WEBAPP_URL.rstrip("/") + "/welcome.jpg", caption=tr(user, "welcome_card", name=name),
+                                         parse_mode=ParseMode.HTML, reply_markup=buttons)
+    except Exception as e:                           # no picture (address not reachable): the words still come
+        log.info("welcome picture failed: %s", e)
+        await update.message.reply_text(tr(user, "welcome_card", name=name), parse_mode=ParseMode.HTML, reply_markup=buttons)
 
 
 async def help_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):

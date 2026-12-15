@@ -93,19 +93,16 @@ def test_finishing_both_tests_ends_the_course_first_rule(client, locked_user):
     assert client.get("/kana", headers=h).json()["status"]["done"] == len(kana.LESSONS)
 
 
-def test_bot_asks_new_users_and_remembers_no(client, locked_user):
+def test_bot_leaves_the_alphabet_question_to_the_app(client, locked_user):
+    """/start shows the welcome card only; the app's goal pick (Kana or a JLPT level) asks it.
+    Old "kana:no" buttons in chats still work."""
     uid, _ = locked_user
     n = len(TG_CALLS)
     client.post("/telegram/webhook", json=update(900, "/start", uid), headers=hook())
-    texts = [p for ep, p in TG_CALLS[n:] if ep == "sendMessage"]
-    ask = [p for p in texts if "hiragana" in p["text"]]
-    assert ask and "#kana" in str(ask[0]["reply_markup"]) and "kana:no" in str(ask[0]["reply_markup"])
+    assert not [p for ep, p in TG_CALLS[n:] if ep == "sendMessage" and "hiragana" in p.get("text", "")]
     cb = {"update_id": 901, "callback_query": {"id": "1", "chat_instance": "1", "data": "kana:no",
           "from": {"id": uid, "is_bot": False, "first_name": "M"},
           "message": {"message_id": 5, "date": 0, "chat": {"id": uid, "type": "private"}, "text": "x"}}}
     assert client.post("/telegram/webhook", json=cb, headers=hook()).json()["ok"]
     assert kana.status(uid)["choice"] == "no"
-    n = len(TG_CALLS)
-    client.post("/telegram/webhook", json=update(902, "/start", uid), headers=hook())
-    assert not [p for ep, p in TG_CALLS[n:] if ep == "sendMessage" and "hiragana" in p.get("text", "")]
     assert userdb.get_user(uid)
