@@ -106,6 +106,11 @@ export const api = {
   itFinish:    (id, answers)    => post(`/it/finish/${encodeURIComponent(id)}`, { answers }),
   itAddWord:   (id)             => post('/it/words', { id }),
 
+  // the alphabet course (hiragana and katakana)
+  kana:        ()                        => get('/kana'),
+  kanaChoice:  (choice)                  => post('/kana/choice', { choice }),
+  kanaFinish:  (lesson, correct, total, missed = [], right = []) => post('/kana/finish', { lesson, correct, total, missed, right }),
+
   // Kanji
   kanji:          ()                 => get('/kanji'),
   kanjiPlan:      (plan)             => put('/kanji/plan', { plan }),

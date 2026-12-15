@@ -1,0 +1,126 @@
+/* ── The alphabet course (hiragana and katakana). Strokes and lesson chrome come from kanji.css. ── */
+.kana-screen .step { animation: none; }
+.a-home { display: grid; gap: 4px; }
+.a-hero { position: relative; overflow: hidden; display: grid; gap: 10px; padding: 18px 16px 16px; border-radius: var(--r-lg);
+  color: #fff; background: linear-gradient(135deg, #3d8bff 0%, #5b5bf0 55%, #ff6f9f 120%); box-shadow: 0 6px 0 var(--accent-deep); margin-bottom: 8px; }
+.a-hero-glyphs { position: absolute; inset-inline-end: -6px; top: -18px; display: flex; font-size: 96px; opacity: .16; line-height: 1; pointer-events: none; }
+.a-hero-text h1 { font: 700 22px var(--display); margin: 0 0 4px; }
+.a-hero-text p { margin: 0; opacity: .9; font-size: 14px; line-height: 1.5; max-width: 30ch; }
+.a-eyebrow { font: 700 12px var(--display) !important; letter-spacing: .08em; text-transform: uppercase; opacity: .85; margin: 0 0 4px !important; }
+.a-hero-bar { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.a-hero-bar .progress { flex: 1; height: 8px; background: rgba(255, 255, 255, .25); }
+.a-hero-bar .progress-fill { background: #fff; }
+.a-go { background: #fff !important; color: var(--accent-deep) !important; box-shadow: 0 4px 0 rgba(0, 0, 0, .18) !important; }
+.a-first { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; padding: 10px 12px;
+  border-radius: var(--r-md); background: var(--sun-soft); font-size: 13.5px; line-height: 1.5; margin-bottom: 6px; }
+.a-first p { margin: 0; flex: 1 1 220px; }
+.a-scripts { margin: 6px 0 2px; }
+.a-scripts .jp { font-size: 17px; }
+.a-script-sub { font-size: 12.5px; color: var(--hint); margin: 4px 2px 8px; }
+.a-path { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; position: relative; }
+.a-path::before { content: ''; position: absolute; inset-inline-start: 27px; top: 18px; bottom: 18px; width: 3px; border-radius: 3px; background: var(--edge-soft); }
+.a-node button { position: relative; width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 12px; text-align: start;
+  background: var(--surface); border: 2px solid var(--edge-soft); border-radius: var(--r-md); font: inherit; color: var(--text); cursor: pointer; }
+.a-node button:active:not(:disabled) { transform: translateY(2px); }
+.a-node button:disabled { cursor: default; opacity: .6; }
+.a-node-dot { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font: 700 14px var(--display);
+  background: var(--sunken); color: var(--hint); z-index: 1; }
+.a-node.is-done .a-node-dot { background: var(--mint); color: #fff; }
+.a-node.is-here button { border-color: var(--accent); box-shadow: 0 3px 0 var(--accent-soft); }
+.a-node.is-here .a-node-dot { background: var(--accent); color: #fff; animation: a-pulse 1.8s ease-in-out infinite; }
+.a-node.is-open .a-node-dot { background: var(--accent-soft); color: var(--accent); }
+.a-kind-check .a-node-dot, .a-kind-test .a-node-dot { border-radius: 10px; }
+.a-kind-test button { border-style: dashed; }
+.a-node-text { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.a-node-text b { font-family: var(--display); font-size: 15px; }
+.a-node-text small { font-size: 13px; color: var(--hint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.a-lock { font-size: 11.5px !important; }
+@keyframes a-pulse { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 22%, transparent); } }
+.a-testout { justify-self: center; margin: 6px 0 2px; }
+.a-practice .a-p-chart { grid-column: 1 / -1; --pc: var(--sky); }
+.a-p-listen { --pc: var(--sakura); } .a-p-look { --pc: var(--sun); } .a-p-weak { --pc: var(--danger); } .a-p-write { --pc: var(--mint); }
+
+/* a lesson */
+.a-cover { display: grid; gap: 8px; }
+.a-title { font: 700 22px var(--display); text-align: center; margin: 0; }
+.a-cover-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 6px 0; }
+.a-cover-row span { min-width: 52px; height: 58px; padding: 0 6px; display: grid; place-items: center; font-size: 34px; border-radius: 14px;
+  background: var(--surface); border: 2px solid var(--edge-soft); animation: a-pop .45s cubic-bezier(.2, 1.4, .4, 1) both; animation-delay: var(--d); }
+@keyframes a-pop { from { transform: scale(.5); opacity: 0 } }
+.a-both p { margin: 0; line-height: 1.65; }
+.a-both p[lang=fa] { font-family: var(--fa); }
+.a-both-other { margin-top: 6px !important; padding-top: 6px; border-top: 1px dashed var(--edge-soft); color: var(--hint); font-size: 13.5px; }
+.a-meet { display: grid; gap: 10px; justify-items: center; }
+.a-glyph { width: 190px; height: 190px; display: grid; place-items: center; font-size: 120px; line-height: 1; border-radius: 32px; cursor: pointer;
+  background: var(--surface); border: 2px solid var(--edge-soft); box-shadow: 0 5px 0 var(--edge-soft); color: var(--text); font-family: var(--jp);
+  animation: a-pop .5s cubic-bezier(.2, 1.4, .4, 1) both; }
+.a-glyph:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--edge-soft); }
+.a-glyph-sum { display: flex; align-items: center; gap: 2px; font-size: 52px; }
+.a-glyph-sum .a-plus { font-size: 22px; color: var(--hint); }
+.a-glyph-sum .a-base { color: var(--hint); }
+.a-glyph-sum .a-mark { color: var(--sakura); }
+.a-sounds { display: flex; align-items: center; gap: 14px; }
+.a-roma { font: 700 30px var(--display); }
+.a-fa { font: 700 26px var(--fa); color: var(--accent); }
+.a-sound { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: none; cursor: pointer;
+  background: var(--accent-soft); color: var(--accent); }
+.a-sound.is-big { width: 54px; height: 54px; background: var(--accent); color: #fff; box-shadow: 0 4px 0 var(--accent-deep); }
+.a-sound.is-on { animation: a-ring 1s ease-out infinite; }
+@keyframes a-ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); } 100% { box-shadow: 0 0 0 14px transparent; } }
+.a-card { width: 100%; background: var(--surface); border: 2px solid var(--edge-soft); border-radius: var(--r-lg); padding: 12px 14px; }
+.a-card h3 { font: 700 12px var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+.a-note { background: var(--sun-soft); border-color: transparent; }
+.a-note h3 { color: #a06d00; }
+[data-theme="dark"] .a-note h3 { color: var(--sun); }
+.a-word { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--r-lg); cursor: pointer; text-align: start;
+  background: var(--surface); border: 2px solid var(--edge-soft); color: var(--text); font: inherit; }
+.a-emoji { font-size: 34px; line-height: 1; min-width: 34px; }
+.a-word-main { display: grid; }
+.a-word-main b { font-size: 26px; font-weight: 400; }
+.a-word-main mark, .a-q-word mark { background: var(--sun-soft); color: inherit; border-radius: 6px; padding: 0 2px; }
+.a-word-main small { color: var(--hint); font-size: 14px; }
+.a-word-mean { flex: 1; display: grid; text-align: end; font-size: 15px; }
+.a-word-mean small { color: var(--hint); font-size: 13px; }
+.a-word-big { font-size: 80px; line-height: 1.1; animation: a-pop .5s cubic-bezier(.2, 1.4, .4, 1) both; }
+.a-write .k-actionbar { background: linear-gradient(to bottom, transparent, var(--surface) 35%); }
+
+/* questions */
+.a-q .k-q-prompt { text-align: center; }
+.a-q-sound { display: flex; justify-content: center; align-items: center; gap: 14px; margin: 14px 0; font: 700 30px var(--display); }
+.a-q-sound span[lang=fa] { font-family: var(--fa); color: var(--accent); font-size: 26px; }
+.a-q-sound.is-big { font-size: 46px; margin: 22px 0; }
+.a-listen { display: grid; justify-items: center; gap: 4px; margin: 16px auto; width: 120px; height: 120px; place-content: center; border-radius: 50%;
+  border: none; cursor: pointer; background: var(--accent); color: #fff; box-shadow: 0 6px 0 var(--accent-deep); font: 600 12px var(--ui); }
+.a-listen:active { transform: translateY(3px); box-shadow: 0 3px 0 var(--accent-deep); }
+.a-q-word { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 16px 0; }
+.a-q-word b { font-size: 44px; font-weight: 400; }
+.a-choices-jp { grid-template-columns: 1fr 1fr; }
+.a-choices-jp .choice { min-height: 74px; justify-content: center; }
+.a-choices-jp .choice .row-main { font-size: 34px; }
+.a-choices-roma { grid-template-columns: 1fr 1fr; }
+.a-choices-roma .choice .row-main { font: 700 19px var(--display); direction: ltr; }
+.a-fb { font-size: 15px; }
+.a-fb .jp { font-size: 19px; }
+.a-fb-again { font-size: 12.5px; color: var(--hint); margin-top: 4px; }
+
+/* the end of a lesson */
+.a-done .k-done-score { font: 700 20px var(--display); margin: 0; }
+.a-recap { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.a-recap button { display: grid; justify-items: center; min-width: 56px; padding: 6px 8px; border-radius: 14px; border: 2px solid var(--edge-soft);
+  background: var(--surface); color: var(--text); font-size: 30px; cursor: pointer; font-family: var(--jp); }
+.a-recap small { font: 600 12px var(--display); color: var(--hint); }
+
+/* the chart */
+.a-chart { display: grid; gap: 8px; }
+.a-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.a-grid-combo { grid-template-columns: repeat(3, 1fr); }
+.a-cell { aspect-ratio: 1; display: grid; place-items: center; align-content: center; gap: 0; border-radius: 14px; border: none; cursor: pointer;
+  background: var(--surface); box-shadow: inset 0 0 0 2px var(--edge-soft); color: var(--text); font: inherit; }
+.a-grid-combo .a-cell { aspect-ratio: 1.6; }
+.a-cell .jp { font-size: 28px; line-height: 1.15; }
+.a-cell small { font: 600 11px var(--display); color: var(--hint); }
+.a-cell.is-learned { background: var(--mint-soft); box-shadow: none; }
+.a-cell.is-on { background: var(--accent); color: #fff; }
+.a-cell.is-on small { color: #fff; }
+.a-cell.is-empty { background: none; box-shadow: none; cursor: default; }
+@media (prefers-reduced-motion: reduce) { .a-glyph, .a-cover-row span, .a-word-big { animation: none; } .a-node.is-here .a-node-dot, .a-sound.is-on { animation: none; } }

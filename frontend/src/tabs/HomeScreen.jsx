@@ -8,6 +8,8 @@ import RescueCard from '../badges/RescueCard'
 import { useRef, useState } from 'react'
 import { api } from '../api'
 import Guide, { guideSeen } from '../Guide'
+import { AlphabetAsk, AlphabetCard } from '../kana/Ask'
+import { AS } from '../kana/strings'
 
 // Tap the cat: it purrs (or, after many taps, gets grumpy). Taps go to the server in batches.
 function PetCat({ scene }) {
@@ -90,6 +92,13 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
   const streak = me?.streak
   const exam = daysUntil(me?.user?.exam_date)
   const [guide, setGuide] = useState(() => !guideSeen())      // first visit: how the app works
+  const kana = me?.kana
+  const [asked, setAsked] = useState(false)                   // answered the alphabet question just now
+  function choose(c) {
+    setAsked(true)
+    api.kanaChoice(c).then(onReload).catch(() => {})
+    if (c === 'yes') onOpen('kana')
+  }
 
   let summary = t('loadingDay')
   if (error) summary = error === 'Open this app from Telegram.' ? t('openFromTelegram') : t('loadFailed', error)
@@ -123,7 +132,9 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
           <PetCat scene={scene} />
           <div className="bubble" role="status"><b>{headline}</b>{summary}</div>
         </div>
-        {todo || !today ? (
+        {kana?.first ? (
+          <button className="btn" onClick={() => onOpen('kana')}>{AS[lang].homeGo}</button>
+        ) : todo || !today ? (
           <button className="btn" disabled={!todo} onClick={() => onOpen('review')}>
             {t('startReviewing')}{todo > 0 && <span className="count">{num(todo)}</span>}
           </button>
@@ -152,12 +163,18 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
         </div>
       )}
 
-      {guide && <Guide onClose={() => setGuide(false)} />}
+      {kana?.ask && !asked && <AlphabetAsk onYes={() => choose('yes')} onNo={() => choose('no')} />}
+      {guide && me && !(kana?.ask && !asked) && <Guide onClose={() => setGuide(false)} />}
 
       <h2 className="group-title">{t('todayTitle')}</h2>
-      <TodaySteps me={me} todo={todo} onOpen={onOpen} />
+      {kana?.first ? <AlphabetCard status={kana} onGo={() => onOpen('kana')} /> : <TodaySteps me={me} todo={todo} onOpen={onOpen} />}
 
       <h2 className="group-title">{t('moreTitle')}</h2>
+      {!kana?.first && <button className="step kana-entry" onClick={() => onOpen('kana')}>
+        <span className="step-dot kana-entry-dot jp" lang="ja" aria-hidden="true">あ</span>
+        <span className="step-text"><b>{AS[lang].entry}</b><span>{kana?.finished ? AS[lang].entryDone : AS[lang].entrySub}</span></span>
+        <Icon name="chev" size={18} className="step-chev" />
+      </button>}
       <button className={`step kanji-entry ${me?.kanji?.due ? 'is-next' : ''}`} onClick={() => onOpen('kanji')}>
         <span className="step-dot kanji-entry-dot jp" lang="ja" aria-hidden="true">漢</span>
         <span className="step-text"><b>{t('kanjiEntry')}</b><span>{me?.kanji?.due ? t('kanjiDue', me.kanji.due) : t('kanjiSub')}</span></span>
