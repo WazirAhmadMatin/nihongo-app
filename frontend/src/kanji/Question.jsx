@@ -16,8 +16,11 @@ const meaningOf = (w, lang) => (lang === 'fa' && w?.persian) || w?.english || ''
 const hexOf = ch => ch.codePointAt(0).toString(16).padStart(5, '0')
 const buzz = ok => window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred?.(ok ? 'success' : 'error')
 
-export default function Question({ q, s, lang, onAnswer, onNext, nextLabel, auto = false }) {
+export default function Question({ q, s, lang, onAnswer, onNext, nextLabel, auto = false, recall = false }) {
   const [picked, setPicked] = useState(null)
+  // recall first: for a choice question, the learner answers in their head before the choices show
+  const choiceType = !['write', 'jlpt_write', 'build', 'match'].includes(q.type)
+  const [hidden, setHidden] = useState(recall && choiceType)
   const [wrote, setWrote] = useState(null)       // { passed } once the writing is done
   const [built, setBuilt] = useState(null)       // true/false once a word is built or a board is matched
   const answered = picked != null || wrote != null || built != null
@@ -55,14 +58,20 @@ export default function Question({ q, s, lang, onAnswer, onNext, nextLabel, auto
   let body
   if (isWrite) body = (
     <div className="k-q-write">
-      {!wrote && <TracePad hex={q.hex} mode="memory" size={240} onDone={written} labels={{ again: s.again, pad: s.pad }} />}
+      {!wrote && <TracePad hex={q.hex} mode="memory" size={240} onDone={written} labels={{ again: s.again, pad: s.pad, giveUp: s.giveUp }} />}
       {wrote && (wrote.passed ? <div className="k-q-big jp" lang="ja">{q.kanji}</div> : <StrokeAnimator hex={q.hex} size={180} labels={s.anim} />)}
     </div>
   )
   else if (q.type === 'build') body = <Builder q={q} s={s} onDone={finished} />
   else if (q.type === 'match') body = <Match q={q} lang={lang} onDone={finished} />
+  else if (hidden) body = (
+    <div className="k-recall-gate">
+      <p>{s.recallFirst}</p>
+      <button className="btn k-recall-show" onClick={() => { setHidden(false); window.Telegram?.WebApp?.HapticFeedback?.selectionChanged?.() }}>{s.showChoices}</button>
+    </div>
+  )
   else body = (
-    <div className={`choices ${q.type === 'look_alike' ? 'k-choices-big' : ''}`}>
+    <div className={`k-choices-in choices ${q.type === 'look_alike' ? 'k-choices-big' : ''}`}>
       {q.choices.map((c, i) => (
         <QuizQuestionButton key={i} text={label(c)} jp={jp} fa={fa} disabled={answered}
           state={!answered ? 'idle' : i === q.answer ? (i === picked ? 'correct' : 'reveal') : i === picked ? 'wrong' : 'idle'}

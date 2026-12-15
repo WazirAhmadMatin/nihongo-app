@@ -340,3 +340,59 @@
 .chip.k-state-learning { background: var(--sky-soft); color: var(--sky); border-color: transparent; }
 .chip.k-state-mastered { background: var(--mint-soft); color: var(--mint); border-color: transparent; }
 .chip.k-state-locked { background: var(--mint); color: #fff; border-color: transparent; }
+
+/* ── Learner journey (v4): up next, recall first, celebrations ── */
+.k-next { position: relative; overflow: hidden; display: grid; gap: 10px; margin: 16px 0 6px; padding: 16px; border-radius: 24px;
+  background: var(--surface); border: 2px solid var(--accent); box-shadow: 0 5px 0 var(--accent);
+  animation: k-rise .45s cubic-bezier(.2, .9, .3, 1) both; }
+.k-next-review { border-color: var(--sakura); box-shadow: 0 5px 0 var(--sakura); }
+.k-next-done, .k-next-bonus { border-color: var(--edge-soft); box-shadow: 0 5px 0 var(--edge-soft); }
+.k-next-eyebrow { margin: 0; font: 800 11.5px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.k-next-review .k-next-eyebrow { color: var(--sakura); }
+.k-next-done .k-next-eyebrow { color: var(--ok); }
+.k-next-row { display: flex; align-items: center; gap: 12px; }
+.k-next-text { flex: 1; min-width: 0; }
+.k-next h2 { margin: 0; font: 800 22px/1.2 var(--display); }
+.k-next-text p { margin: 4px 0 0; font-size: 13.5px; color: var(--hint); line-height: 1.45; }
+.k-next-glyph { flex: none; width: 64px; height: 64px; display: grid; place-items: center; border-radius: 18px; font: 600 38px/1 "Noto Serif JP", serif;
+  background: var(--sakura-soft); color: var(--sakura); }
+.k-next-done .k-next-glyph { background: var(--mint-soft); color: var(--mint); }
+.k-next-kanji { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.k-next-kanji span { display: grid; place-items: center; aspect-ratio: 1; border-radius: 14px; background: var(--accent-soft); font-size: 30px;
+  color: var(--text); animation: k-rise .4s cubic-bezier(.2, .9, .3, 1) both; animation-delay: var(--d); }
+.k-next-go { width: 100%; }
+.k-next-status { display: flex; gap: 14px; font-size: 12.5px; color: var(--hint); }
+.k-next-status .ok { color: var(--ok); font-weight: 700; }
+
+/* first run: how it works */
+.k-how { list-style: none; margin: 4px 0 10px; padding: 0; display: grid; gap: 8px; }
+.k-how li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface);
+  border: 2px solid var(--edge-soft); animation: k-rise .45s cubic-bezier(.2, .9, .3, 1) both; animation-delay: var(--d); }
+.k-how-ic { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; background: var(--accent-soft);
+  color: var(--accent); font: 600 24px/1 "Noto Serif JP", serif; }
+.k-how li:nth-child(2) .k-how-ic { background: var(--sakura-soft); color: var(--sakura); }
+.k-how li:nth-child(3) .k-how-ic { background: var(--mint-soft); color: var(--mint); }
+.k-how b { display: block; font: 700 15px var(--display); }
+.k-how small { display: block; color: var(--hint); font-size: 12.5px; line-height: 1.4; margin-top: 1px; }
+
+/* recall before reveal */
+.k-recall-gate { display: grid; gap: 12px; justify-items: center; text-align: center; padding: 18px 12px 6px; border-radius: var(--r-md);
+  border: 2px dashed var(--edge-soft); margin-top: 6px; }
+.k-recall-gate p { margin: 0; color: var(--hint); font-size: 14px; }
+.k-recall-gate .btn { width: 100%; }
+.k-choices-in { animation: k-rise .3s cubic-bezier(.2, .9, .3, 1) both; }
+.k-recall .k-eyebrow { margin-top: 14px; }
+
+/* celebrations */
+.k-done-lesson .k-recap { display: flex; flex-wrap: wrap; justify-content: center; }
+.k-done-lesson .k-recap-card { flex: 0 1 calc(33% - 8px); }
+.k-done-score { margin: 0; font: 800 18px var(--display); color: var(--ok); }
+.k-graded-note { color: var(--hint); font-size: 12.5px; }
+.k-graded { animation: k-rise .35s cubic-bezier(.2, .9, .3, 1) both; }
+.k-graded.ok .k-big { animation: k-pop .5s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes k-pop { 0% { transform: scale(.7); } 60% { transform: scale(1.08); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .k-next, .k-next-kanji span, .k-how li, .k-choices-in, .k-graded, .k-graded.ok .k-big { animation: none; }
+}
+.k-done-score.low { color: var(--hint); }

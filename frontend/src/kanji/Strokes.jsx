@@ -173,6 +173,8 @@ export function TracePad({ hex, size = 260, mode = 'outline', onDone, labels }) 
         <span className="k-count">{done} / {n}</span>
         {miss > 0 && <span className="k-miss">✗ {miss}</span>}
         <button type="button" className="chip" onClick={reset}>{labels?.again || 'Again'}</button>
+        {mode === 'memory' && done < n && <button type="button" className="chip k-giveup"
+          onClick={() => onDone?.({ mistakes: miss, strokes: n, passed: false, gaveUp: true })}>{labels?.giveUp || "I don't remember"}</button>}
       </div>
     </div>
   )

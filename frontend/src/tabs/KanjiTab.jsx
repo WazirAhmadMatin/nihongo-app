@@ -9,6 +9,7 @@ import { Art } from '../art'
 import Icon from '../Icon'
 import WordVoice from '../WordVoice'
 import { HeartRow } from '../quiz/Hearts'
+import { Confetti } from '../quiz/Reveal'
 import { StrokeAnimator, TracePad } from '../kanji/Strokes'
 import Question, { Mark } from '../kanji/Question'
 import { KS } from '../kanji/strings'
@@ -95,6 +96,14 @@ function Home({ o, setO, go, onOpen }) {
     <div className="k-home">
       <h1 className="it-title jp" lang="ja">漢字</h1>
       <p className="it-sub">{s.lede}</p>
+      <ol className="k-how">
+        {s.how.map(([g, t, sub], j) => (
+          <li key={t} style={{ '--d': `${j * 90}ms` }}>
+            <span className="k-how-ic jp" lang="ja" aria-hidden="true">{g}</span>
+            <span><b>{t}</b><small>{sub}</small></span>
+          </li>
+        ))}
+      </ol>
       <h2 className="group-title">{s.pickPlan}</h2>
       <div className="k-plans">
         {[600, 700].map(p => (
@@ -141,26 +150,7 @@ function Home({ o, setO, go, onOpen }) {
         </div>
       </section>
 
-      <h2 className="group-title">{s.today}</h2>
-      <ol className="today-steps">
-        <li>
-          <button className={`step ${o.due ? 'is-next' : 'is-done'}`} disabled={!o.due} onClick={() => go({ name: 'review' })}>
-            <span className="step-dot">{o.due ? num(o.due) : <Icon name="check" size={16} />}</span>
-            <span className="step-text"><b>{s.reviews}</b><span>{o.due ? s.reviewsFirst : s.reviewsDue(0)}</span></span>
-            {o.due ? <span className="step-go">{s.start}</span> : null}
-          </button>
-        </li>
-        <li>
-          <button className={`step ${!o.due && !blocked ? 'is-next' : ''} ${blocked === 'today' ? 'is-done' : ''}`} disabled={!!blocked || !o.next.length}
-            onClick={() => go({ name: 'lesson' })}>
-            <span className="step-dot jp" lang="ja">{blocked === 'today' ? <Icon name="check" size={16} /> : '新'}</span>
-            <span className="step-text"><b>{s.lesson}</b>
-              <span>{blocked === 'backlog' ? s.lessonBacklog(num(o.due)) : blocked === 'today' ? s.lessonDoneToday
-                : <span className="jp" lang="ja">{o.next.map(x => x.kanji).join(' ')}{o.next[0]?.unit ? <small className="k-unit"> · {s.unit(num(o.next[0].unit))}</small> : null}</span>}</span></span>
-            {!blocked && !o.due && <span className="step-go">{s.start}</span>}
-          </button>
-        </li>
-      </ol>
+      <UpNext o={o} go={go} onPractice={() => pickPane('practice')} />
 
       {o.milestone && (
         <button className="step k-milestone" onClick={() => go({ name: 'quiz', section: 'mixed', scope: `m${o.milestone}`, count: 20 })}>
@@ -237,6 +227,45 @@ function Home({ o, setO, go, onOpen }) {
 }
 
 const PANES = ['learn', 'practice', 'quiz', 'map']
+
+// The one thing to do next: reviews first, then a new lesson, then optional practice.
+function UpNext({ o, go, onPractice }) {
+  const [s] = useS()
+  const { num } = useT()
+  const blocked = o.lesson_blocked
+  let card
+  if (o.due) card = {
+    tone: 'review', eyebrow: s.upNext, title: s.nextReview(num(o.due)), sub: s.nextReviewSub(num(Math.max(1, Math.ceil(o.due * 0.4)))),
+    glyph: '復', cta: s.startReview, act: () => go({ name: 'review' }),
+  }
+  else if (!blocked && o.next.length) card = {
+    tone: o.lessons_today ? 'bonus' : 'lesson', eyebrow: o.lessons_today ? s.bonusEyebrow : s.upNext,
+    title: o.lessons_today ? s.bonusLesson : s.nextLesson, sub: o.next[0]?.unit ? `${s.unit(num(o.next[0].unit))} · ${s.aboutMin(num(5))}` : s.aboutMin(num(5)),
+    kanji: o.next.map(x => x.kanji), cta: s.startLesson, act: () => go({ name: 'lesson' }),
+  }
+  else card = {
+    tone: 'done', eyebrow: s.doneToday, title: s.doneTitle, sub: o.learned ? s.doneSub : s.lessonDoneToday,
+    glyph: '済', cta: o.learned ? s.practiceAnyway : null, act: onPractice,
+  }
+  return (
+    <section className={`k-next k-next-${card.tone}`}>
+      <p className="k-next-eyebrow">{card.eyebrow}</p>
+      <div className="k-next-row">
+        <div className="k-next-text">
+          <h2>{card.title}</h2>
+          <p>{card.sub}</p>
+        </div>
+        {card.glyph && <span className="k-next-glyph jp" lang="ja" aria-hidden="true">{card.glyph}</span>}
+      </div>
+      {card.kanji && <div className="k-next-kanji" lang="ja">{card.kanji.map((c, j) => <span key={c} className="k-serif" style={{ '--d': `${j * 60}ms` }}>{c}</span>)}</div>}
+      {card.cta && <button className="btn k-next-go" onClick={() => { haptic('light'); card.act() }}>{card.cta}</button>}
+      <div className="k-next-status">
+        <span className={o.due ? '' : 'ok'}>{o.due ? '○' : '✓'} {s.reviews}</span>
+        <span className={o.lessons_today ? 'ok' : ''}>{o.lessons_today ? '✓' : '○'} {s.lesson}</span>
+      </div>
+    </section>
+  )
+}
 
 // progress as a ring: the share of the goal mastered
 function Ring({ pct, label }) {
@@ -334,7 +363,7 @@ function KanjiPage({ ch, onClose, onOpen, onPractice }) {
             <h3 className="group-title">{s.strokeOrder}</h3>
             <div className="k-stroke-row">
               {tracing
-                ? <TracePad hex={d.hex} mode="outline" size={220} onDone={r => { setTraced(r); setTracing(false) }} labels={{ again: s.again, pad: s.pad }} />
+                ? <TracePad hex={d.hex} mode="outline" size={220} onDone={r => { setTraced(r); setTracing(false) }} labels={{ again: s.again, pad: s.pad, giveUp: s.giveUp }} />
                 : <StrokeAnimator hex={d.hex} size={180} labels={s.anim} />}
             </div>
             <button className="btn-plain" onClick={() => { setTracing(t => !t); setTraced(null) }}>
@@ -417,6 +446,27 @@ function KanjiPage({ ch, onClose, onOpen, onPractice }) {
 // ── A lesson: meet 5 kanji, each in 6 calm steps, then a short quiz and a recap ──
 const STEPS = ['meet', 'write', 'on', 'kun', 'words', 'check']
 
+// Telegram haptics: a light tick between steps, success / warning on results
+export function haptic(kind) {
+  const h = window.Telegram?.WebApp?.HapticFeedback
+  try {
+    if (kind === 'tick') h?.selectionChanged?.()
+    else if (kind === 'success' || kind === 'warning' || kind === 'error') h?.notificationOccurred?.(kind)
+    else h?.impactOccurred?.(kind || 'light')
+  } catch { /* outside Telegram */ }
+}
+
+// A recall question about an earlier kanji of this lesson, built from the lesson itself:
+// even ones ask "which kanji means…", odd ones "what does this kanji mean".
+function recallQ(items, j) {
+  const k = items[j]
+  const others = items.filter((_, n) => n !== j)
+  const pool = [k, ...others.sort(() => Math.random() - .5).slice(0, 3)].sort(() => Math.random() - .5)
+  const answer = pool.indexOf(k)
+  if (j % 2 === 0) return { type: 'pick_kanji', kanji: k.kanji, en: k.kw, fa: k.fa, kw: k.kw, story: k.story, choices: pool.map(x => x.kanji), answer }
+  return { type: 'meaning', kanji: k.kanji, kw: k.kw, fa: k.fa, story: k.story, choices: pool.map(x => ({ en: x.kw, fa: x.fa })), answer }
+}
+
 function Lesson({ onDone, onOpen }) {
   const [s, lang] = useS()
   const { num } = useT()
@@ -428,9 +478,12 @@ function Lesson({ onDone, onOpen }) {
   const [qi, setQi] = useState(0)
   const [result, setResult] = useState(null)
   const [err, setErr] = useState(null)
+  const [recallOf, setRecallOf] = useState(null)  // a kanji from two steps back, recalled before the next one
+  const rq = useMemo(() => (les && recallOf != null ? recallQ(les.kanji, recallOf) : null), [les, recallOf])
   useFocus(phase !== 'done')
   useEffect(() => { api.kanjiLesson().then(setLes).catch(e => setErr(e.message)) }, [])
-  useEffect(() => { window.scrollTo({ top: 0, behavior: 'smooth' }) }, [i, step, phase])
+  useEffect(() => { window.scrollTo({ top: 0, behavior: 'smooth' }) }, [i, step, phase, recallOf])
+  useEffect(() => { if (phase === 'done') haptic('success') }, [phase])
 
   if (err) return <div className="empty">{err}</div>
   if (!les) return <div className="loading jp">{s.loading}</div>
@@ -443,8 +496,9 @@ function Lesson({ onDone, onOpen }) {
   }
   const next = () => {
     setDir(1)
+    haptic('tick')
     if (step < STEPS.length - 1) { setStep(step + 1); return }
-    if (i < items.length - 1) { setI(i + 1); setStep(0); return }
+    if (i < items.length - 1) { setI(i + 1); setStep(0); if (i >= 1) setRecallOf(i - 1); return }
     if (les.quiz.length) setPhase('quiz'); else finish()
   }
   const back = () => {
@@ -474,7 +528,8 @@ function Lesson({ onDone, onOpen }) {
   )
 
   if (phase === 'done') return (
-    <div className="k-done">
+    <div className="k-done k-done-lesson">
+      <Confetti />
       <Art id="done" size={120} />
       <h2 className="it-title">{s.lessonDone}</h2>
       <p className="k-eyebrow">{s.recap}</p>
@@ -510,17 +565,32 @@ function Lesson({ onDone, onOpen }) {
       .map(g => ({ ...g, words: g.words.map(id => byId[id]).filter(Boolean).slice(0, 3) }))
   }
   const name = STEPS[step]
+  const top = (
+    <div className="k-lesson-top">
+      <button className="icon-btn small k-back" onClick={back} disabled={(i === 0 && step === 0) || recallOf != null} aria-label="Back">
+        <Icon name="chev" size={18} style={{ transform: 'scaleX(-1)' }} /></button>
+      <div className="k-segs">{items.map((x, j) => <i key={x.kanji} className={j < i ? 'on' : j === i ? 'half' : ''}
+        style={j === i ? { '--p': `${((step + 1) / STEPS.length) * 100}%` } : undefined} />)}</div>
+      <span className="k-lesson-of">{num(i + 1)}/{num(items.length)}</span>
+    </div>
+  )
+  if (recallOf != null) return (
+    <div className="k-lesson">
+      {top}
+      <div key={`r${recallOf}`} className="k-stage k-recall">
+        <p className="k-eyebrow">{s.recallTitle}</p>
+        <section className="k-block">
+          <Question q={rq} s={s} lang={lang} recall nextLabel={s.recallNext(items[i].kanji)}
+            onNext={() => setRecallOf(null)} />
+        </section>
+      </div>
+    </div>
+  )
   return (
     <div className="k-lesson">
-      <div className="k-lesson-top">
-        <button className="icon-btn small k-back" onClick={back} disabled={i === 0 && step === 0} aria-label="Back">
-          <Icon name="chev" size={18} style={{ transform: 'scaleX(-1)' }} /></button>
-        <div className="k-segs">{items.map((x, j) => <i key={x.kanji} className={j < i ? 'on' : j === i ? 'half' : ''}
-          style={j === i ? { '--p': `${((step + 1) / STEPS.length) * 100}%` } : undefined} />)}</div>
-        <span className="k-lesson-of">{num(i + 1)}/{num(items.length)}</span>
-      </div>
+      {top}
 
-      {name !== 'meet' && (
+      {name !== 'meet' && name !== 'check' && (
         <div className="k-mini-hero" onClick={() => onOpen(k.kanji)}>
           <span className="k-serif jp" lang="ja">{k.kanji}</span>
           <span><b dir="auto">{k.kw}</b><small className="fa" lang="fa" dir="rtl">{k.fa}</small></span>
@@ -550,7 +620,7 @@ function Lesson({ onDone, onOpen }) {
         </>}
         {name === 'check' && <section className="k-block">
           <h3 className="group-title">{s.check}</h3>
-          <Question q={{ ...k.check, kanji: k.kanji, story: k.story }} s={s} lang={lang} onNext={next} />
+          <Question q={{ ...k.check, kanji: k.kanji, story: k.story }} s={s} lang={lang} recall onNext={next} />
         </section>}
       </div>
     </div>
@@ -586,7 +656,7 @@ function LessonStrokes({ k, s, onNext }) {
       <div className="k-stroke-row">
         {stage !== 'done'
           ? <TracePad key={stage} hex={k.hex} mode={stage === 'trace' ? 'outline' : 'memory'} size={250}
-              labels={{ again: s.again, pad: s.pad }} onDone={() => setStage(stage === 'trace' ? 'memory' : 'done')} />
+              labels={{ again: s.again, pad: s.pad, giveUp: s.giveUp }} onDone={() => setStage(stage === 'trace' ? 'memory' : 'done')} />
           : <div className="k-written jp" lang="ja">{k.kanji}</div>}
       </div>
       <div className="k-actionbar">
@@ -712,15 +782,18 @@ function Review({ onDone, onOpen }) {
   const [graded, setGraded] = useState(null)
   const [log, setLog] = useState([])
   const [err, setErr] = useState(null)
-  useEffect(() => { api.kanjiReview().then(setData).catch(e => setErr(e.message)) }, [])
-  useFocus(!!data && i < data.items.length)
+  const [queue, setQueue] = useState([])         // today's kanji, plus each missed one once more at the end
+  useEffect(() => { api.kanjiReview().then(d => { setData(d); setQueue(d.items) }).catch(e => setErr(e.message)) }, [])
+  useFocus(!!data && i < queue.length)
 
   if (err) return <div className="empty">{err}</div>
   if (!data) return <div className="loading jp">{s.loading}</div>
-  const item = data.items[i]
+  const item = queue[i]
   if (!item) return (
     <div className="k-done">
+      {log.some(x => x.passed) && <Confetti count={28} />}
       <Art id="done" size={140} />
+      <p className={`k-done-score ${log.filter(x => x.passed).length * 2 >= log.length ? '' : 'low'}`}>{s.reviewScore(num(log.filter(x => x.passed).length), num(log.length))}</p>
       <h2 className="it-title">{s.reviewDone}</h2>
       <ul className="k-review-log">{log.map(x => <li key={x.kanji} className={x.passed ? 'ok' : 'no'}>
         <button className="jp" lang="ja" onClick={() => onOpen(x.kanji)}>{x.kanji}</button>
@@ -732,22 +805,34 @@ function Review({ onDone, onOpen }) {
   function answered(ok) { setRes(r => ({ ...r, [CHECK[q.type] || q.type]: ok })) }
   function nextQ() {
     if (qi < item.questions.length - 1) { setQi(qi + 1); return }
-    api.kanjiGrade(item.kanji, res).then(g => { setGraded(g); setLog(l => [...l, g]) }).catch(e => setErr(e.message))
+    const all = { ...res }
+    if (item.retry) {                 // a second go at a missed kanji: practice only, not graded again
+      const ok = Object.values(all).every(Boolean)
+      haptic(ok ? 'success' : 'warning')
+      setGraded({ kanji: item.kanji, passed: ok, retry: true })
+      return
+    }
+    api.kanjiGrade(item.kanji, all).then(g => {
+      haptic(g.passed ? 'success' : 'warning')
+      setGraded(g); setLog(l => [...l, g])
+      if (!g.passed) setQueue(q2 => [...q2, { ...item, retry: true }])
+    }).catch(e => setErr(e.message))
   }
   function nextItem() { setGraded(null); setRes({}); setQi(0); setI(i + 1); window.scrollTo(0, 0) }
 
   return (
     <div>
-      <Progress n={data.items.length} at={i} label={s.reviewTitle} />
+      <Progress n={queue.length} at={i} label={item.retry ? s.retryTitle : s.reviewTitle} />
       {graded ? (
         <div className={`k-graded ${graded.passed ? 'ok' : 'no'}`}>
           <div className="k-big jp" lang="ja">{item.kanji}</div>
-          <b>{graded.became === 'mastered' ? s.becameMastered : graded.became === 'locked' ? s.becameLocked : graded.passed ? s.passed : s.missed}</b>
+          <b>{graded.retry ? (graded.passed ? s.retryOk : s.retryNo) : graded.became === 'mastered' ? s.becameMastered : graded.became === 'locked' ? s.becameLocked : graded.passed ? s.passed : s.missed}</b>
+          {!graded.passed && !graded.retry && <small className="k-graded-note">{s.comesBack}</small>}
           <p dir="auto">{kw(item.info, lang)} · <span className="jp" lang="ja">{item.info.on.concat(item.info.kun).slice(0, 4).join('、')}</span></p>
           <p className="k-story-line" dir="ltr">{item.info.story}</p>
           <button className="btn" onClick={nextItem}>{s.next}</button>
         </div>
-      ) : <Question key={`${i}-${qi}`} q={q} s={s} lang={lang} onAnswer={answered} onNext={nextQ} />}
+      ) : <Question key={`${i}-${qi}`} q={q} s={s} lang={lang} recall onAnswer={answered} onNext={nextQ} />}
       <p className="k-note">{num(data.due)} · {s.reviewsFirst}</p>
     </div>
   )
