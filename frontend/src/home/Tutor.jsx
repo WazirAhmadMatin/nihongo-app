@@ -1,0 +1,162 @@
+// The cat tutor: a short chat about today's word. Scripted, not an AI: it shows the word,
+// its example sentence and two small questions built from the app's own word list, then
+// puts the word in your flashcards. Step 1 of Today's plan.
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { m, AnimatePresence } from 'motion/react'
+import { useT, meaningOf, exampleOf } from '../i18n'
+import { Example } from '../levels'
+import { api } from '../api'
+import { Art } from '../art'
+import WordVoice from '../WordVoice'
+import Lottie from '../Lottie'
+import Icon from '../Icon'
+import { HS } from './strings'
+
+const POP = { initial: { opacity: 0, y: 10, scale: 0.97 }, animate: { opacity: 1, y: 0, scale: 1 },
+  transition: { type: 'spring', stiffness: 420, damping: 30 } }
+const shuffle = (list, seed) => list.map((x, i) => [x, Math.sin(seed * 97 + i * 13.7)]).sort((a, b) => a[1] - b[1]).map(x => x[0])
+
+function WordCard({ w, s, lang }) {
+  return (
+    <div className="tutor-card">
+      <p className="tutor-card-title">{s.wordOfDay}</p>
+      <div className="tutor-card-word jp" lang="ja">{w.kanji}</div>
+      {w.reading && <div className="tutor-card-reading jp" lang="ja">({w.reading})</div>}
+      <div className="tutor-card-meaning" dir="auto">{meaningOf(w, lang)}</div>
+      <div className="tutor-card-hear"><WordVoice word={w} label={s.tapHear} text={s.tapHear} /></div>
+    </div>
+  )
+}
+
+function Sentence({ w, s, lang }) {
+  return (
+    <div className="tutor-sentence">
+      <p className="jp ex-line" dir="ltr" lang="ja"><Example text={w.example_jp} target={w.example_target} /></p>
+      <p className="tutor-sentence-tr" dir="auto">{exampleOf(w, lang)}</p>
+      <WordVoice word={w} part="sentence" label={s.hearSentence} text={s.hearSentence} />
+    </div>
+  )
+}
+
+export default function Tutor({ word, onClose, onReview, onDone }) {
+  const { lang } = useT()
+  const s = HS[lang]
+  const [w] = useState(word)                   // today's word, even after Home reloads
+  const [log, setLog] = useState([])          // { who: 'cat' | 'me', text?, card?, sentence? }
+  const [typing, setTyping] = useState(false)
+  const [options, setOptions] = useState([])   // [{ label, go }]
+  const [cheer, setCheer] = useState(0)
+  const [finished, setFinished] = useState(false)
+  const end = useRef(null)
+  const timers = useRef([])
+  const seed = useRef(Date.now() % 1000)
+  const asked = useRef({ meaning: false, reading: false })
+
+  useEffect(() => () => timers.current.forEach(clearTimeout), [])
+  useEffect(() => { end.current?.scrollIntoView?.({ behavior: 'smooth', block: 'end' }) }, [log, typing, options])
+
+  // the cat "types" for a moment before each message
+  function say(items, then) {
+    setOptions([])
+    let at = 0
+    items.forEach((it, i) => {
+      timers.current.push(setTimeout(() => setTyping(true), at))
+      at += it.card || it.sentence ? 700 : Math.min(1300, 450 + (it.text || '').length * 12)
+      timers.current.push(setTimeout(() => {
+        setLog(l => [...l, { who: 'cat', ...it }])
+        if (i === items.length - 1) { setTyping(false); then?.() }
+      }, at))
+      at += 120
+    })
+  }
+  const me = text => setLog(l => [...l, { who: 'me', text }])
+  const reply = (label, go) => ({ label, go: () => { me(label); go() } })
+
+  const menu = () => setOptions([
+    ...(w.example_jp ? [reply(s.showSentence, sentence)] : []),
+    reply(s.quizMe, quizMeaning),
+    reply(s.gotIt, finish),
+  ])
+
+  function start() {
+    if (w.done) say([{ text: s.seenToday(w.kanji) }, { card: true }], () => setOptions([
+      reply(s.again, () => say([{ text: s.useIt(w.kanji) }], menu)),
+      { label: s.startReview, go: onReview },
+    ]))
+    else say([{ text: s.hello }, { card: true }, { text: s.useIt(w.kanji) }], menu)
+  }
+  useEffect(start, [])
+
+  function sentence() {
+    say([{ text: s.sentenceIntro(w.kanji) }, { sentence: true }], () => setOptions([
+      reply(s.quizMe, quizMeaning), reply(s.gotIt, finish),
+    ]))
+  }
+
+  function question(kind) {
+    asked.current[kind] = true
+    const pick = kind === 'meaning' ? x => meaningOf(x, lang) : x => x.reading || x.kanji
+    const right = pick(w)
+    const choices = shuffle([w, ...(w.others || [])].map(pick).filter((x, i, a) => x && a.indexOf(x) === i), seed.current + kind.length)
+    say([{ text: kind === 'meaning' ? s.askMeaning(w.kanji) : s.askReading(w.kanji) }], () => setOptions(choices.map(c => ({
+      label: c, jp: kind === 'reading',
+      go: () => {
+        me(c)
+        const ok = c === right
+        window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred?.(ok ? 'success' : 'error')
+        if (ok) setCheer(n => n + 1)
+        const next = kind === 'meaning' && w.reading && w.reading !== w.kanji && !asked.current.reading
+        say([{ text: ok ? s.right[(seed.current + log.length) % s.right.length] : s.wrong(right) }],
+          next ? () => say([{ text: s.after }], () => question('reading')) : finish)
+      },
+    }))))
+  }
+  const quizMeaning = () => question('meaning')
+
+  function finish() {
+    if (finished) return
+    setFinished(true)
+    api.wordDone().then(() => onDone?.()).catch(() => {})
+    setCheer(n => n + 1)
+    say([{ text: s.saved(w.kanji) }], () => setOptions([{ label: s.backToday, go: onClose, plain: true }]))
+  }
+
+  return createPortal(
+    <div className="tutor" role="dialog" aria-modal="true" aria-label={s.tutorName}>
+      <header className="tutor-head">
+        <button className="icon-btn tutor-back" onClick={onClose} aria-label={s.backToday}><Icon name="chev" size={20} /></button>
+        <span className="tutor-avatar is-big"><Art id="cat_face" size={40} /><i className="tutor-dot" /></span>
+        <div className="tutor-who"><b>{s.tutorName}</b><small>{s.online}</small></div>
+      </header>
+
+      <div className="tutor-log" aria-live="polite">
+        {log.map((x, i) => (
+          <m.div key={i} className={`tutor-row is-${x.who}`} {...POP}>
+            {x.who === 'cat' && (i === 0 || log[i - 1].who !== 'cat' || x.text) && !(x.card || x.sentence)
+              ? <span className="tutor-avatar"><Art id="cat_face" size={34} /></span> : x.who === 'cat' && <span className="tutor-avatar is-blank" />}
+            {x.card ? <WordCard w={w} s={s} lang={lang} />
+              : x.sentence ? <Sentence w={w} s={s} lang={lang} />
+              : <p className="tutor-bubble" dir="auto">{x.text}</p>}
+          </m.div>
+        ))}
+        {typing && <div className="tutor-row is-cat"><span className="tutor-avatar"><Art id="cat_face" size={34} /></span>
+          <p className="tutor-bubble tutor-typing" aria-label="…"><i /><i /><i /></p></div>}
+        <AnimatePresence>
+          {options.length > 0 && (
+            <m.div className="tutor-options" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
+              {options.map(o => <button key={o.label} className={`tutor-opt ${o.jp ? 'jp' : ''} ${o.plain ? 'is-plain' : ''}`} onClick={o.go}>{o.label}</button>)}
+            </m.div>
+          )}
+        </AnimatePresence>
+        <div ref={end} />
+      </div>
+      {cheer > 0 && <Lottie key={cheer} name="burst" size={260} className="tutor-fx" />}
+
+      <footer className="tutor-foot">
+        <button className="btn tutor-go" onClick={onReview}>
+          <span>{s.startReview} {lang === 'fa' ? '←' : '→'}</span><small className="jp" lang="ja">{s.startReviewJp}</small>
+        </button>
+      </footer>
+    </div>, document.body)
+}

@@ -16,7 +16,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-import alerts, analytics, gifs, it_japanese, kana, kanji, rewards, romaji, userdb, vocab
+import alerts, analytics, gifs, home, it_japanese, kana, kanji, rewards, romaji, userdb, vocab
 import logging
 log = logging.getLogger("api")
 from auth import current_user, DEV_MODE
@@ -187,6 +187,15 @@ class SettingsRequest(BaseModel):
     exam_date: Optional[str] = None
     lang: Optional[str] = None
     romaji: Optional[bool] = None
+    reminder_time: Optional[str] = None
+    notify: Optional[bool] = None
+
+
+class OnboardRequest(BaseModel):
+    goal: str
+    minutes: int = 10
+    reminder: Optional[str] = None       # "20:00"; None = no daily reminder
+    exam_date: Optional[str] = None
 
 # ── Words ──────────────────────────────────────────────────────────────────────
 @app.get("/health")
@@ -314,7 +323,23 @@ def get_me(uid: int = Depends(me)):
         "features": {"it": it_japanese.allowed(uid)},
         "kanji": {"due": kanji.due_count(uid)},
         "kana": kana.status(uid),
+        "home": home.summary(uid, user),
     }
+
+
+@app.post("/onboard")
+def post_onboard(req: OnboardRequest, uid: int = Depends(me)):
+    """The first-run answers: goal, exam date, minutes a day, reminder time."""
+    try:
+        return home.onboard(uid, req.goal, req.minutes, req.reminder, req.exam_date)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+
+@app.post("/home/word/done")
+def post_word_done(uid: int = Depends(me)):
+    """The cat tutor's word of the day is done: it joins the reviews."""
+    return home.word_done(uid, userdb.get_user(uid))
 
 
 @app.put("/me/settings")

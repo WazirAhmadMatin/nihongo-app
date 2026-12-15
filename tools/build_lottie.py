@@ -16,8 +16,8 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent.parent / "frontend" / "src" / "lottie"
 FPS = 30
 
-# the app's accent colours (index.css), purple left out on purpose
-SUN, SAKURA, MINT, SKY, RED = "#ffbf2e", "#ff6f9f", "#22b07d", "#3d8bff", "#e0445c"
+# Tokyo Night colours (index.css): lantern yellow, coral, teal, sky, red. No purple.
+SUN, SAKURA, MINT, SKY, RED = "#ffd23f", "#ff7a6b", "#2dd4bf", "#5aaaff", "#ff5a5f"
 
 
 def rgb(hex_):

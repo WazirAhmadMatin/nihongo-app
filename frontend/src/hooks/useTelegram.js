@@ -12,7 +12,7 @@ export function useTelegram() {
       const dark = tg?.colorScheme ? tg.colorScheme === 'dark' : media.matches
       document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light')
       // Telegram's header and background match the app's own background (index.css --bg)
-      const bg = dark ? '#15162b' : '#eef0ff'
+      const bg = dark ? '#121519' : '#f3f6f6'
       try { tg?.setHeaderColor?.(bg); tg?.setBackgroundColor?.(bg); tg?.setBottomBarColor?.(bg) } catch { /* older Telegram */ }
     }
     apply()

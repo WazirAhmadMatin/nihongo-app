@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 
 const reduced = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
-const COLORS = ['#3f7fe8', '#f5c84c', '#e35d6a', '#3fbf7f', '#a66cf0', '#f08a5d']
+const COLORS = ['#3f7fe8', '#f5c84c', '#e35d6a', '#3fbf7f', '#2dd4bf', '#f08a5d']
 
 // One burst of confetti over the whole screen, then it removes itself.
 export function Confetti({ count = 42 }) {

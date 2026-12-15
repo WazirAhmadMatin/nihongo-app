@@ -87,8 +87,8 @@ function Detail({ id, data, onClose }) {
 function SecretArt({ size = 64 }) {
   return (
     <svg className="secret-art" viewBox="0 0 100 100" width={size} height={size} aria-hidden="true">
-      <circle cx="50" cy="50" r="44" fill="#2b2e45" stroke="#4a4f72" strokeWidth="5" strokeDasharray="6 5" />
-      <text x="50" y="66" textAnchor="middle" fontSize="46" fontWeight="700" fill="#8d92c4" fontFamily="Fredoka Variable, sans-serif">?</text>
+      <circle cx="50" cy="50" r="44" fill="#262c34" stroke="#46505b" strokeWidth="5" strokeDasharray="6 5" />
+      <text x="50" y="66" textAnchor="middle" fontSize="46" fontWeight="700" fill="#8d98a5" fontFamily="Fredoka Variable, sans-serif">?</text>
     </svg>
   )
 }
@@ -135,7 +135,7 @@ function RankHero({ data, earned, total }) {
         </ol>
       )}
       <div className="room-stats">
-        <div><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M8 2h5l2 8h-5zM20 2h-5l-2 8h5z" fill="#7c5ce0" stroke="#2c2f55" strokeWidth="1.4" strokeLinejoin="round" /><circle cx="14" cy="18" r="8" fill="#f5c84c" stroke="#2c2f55" strokeWidth="1.6" /><path d="M14 13.5l1.3 2.7 3 .4-2.2 2 .6 3-2.7-1.5-2.7 1.5.6-3-2.2-2 3-.4z" fill="#fff6d6" /></svg><b>{num(earned)}<small>/{num(total)}</small></b><span>{t('badgesTitle')}</span></div>
+        <div><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M8 2h5l2 8h-5zM20 2h-5l-2 8h5z" fill="#2dd4bf" stroke="#1d2a33" strokeWidth="1.4" strokeLinejoin="round" /><circle cx="14" cy="18" r="8" fill="#f5c84c" stroke="#1d2a33" strokeWidth="1.6" /><path d="M14 13.5l1.3 2.7 3 .4-2.2 2 .6 3-2.7-1.5-2.7 1.5.6-3-2.2-2 3-.4z" fill="#fff6d6" /></svg><b>{num(earned)}<small>/{num(total)}</small></b><span>{t('badgesTitle')}</span></div>
         <div><Glyph id="paw_points" size={28} /><b>{num(data.paw)}</b><span>{t('pawPoints')}</span></div>
         <div><Glyph id="nap_icon" size={28} /><b>{num(data.naps)}</b><span>{t('napDays')}</span></div>
       </div>
@@ -273,7 +273,7 @@ export default function BadgeShelf({ data, onStartQuiz }) {
   const earned = ids.filter(id => data.owned[id]).length
   const list = ids.filter(id => data.catalog[id].family === tab)
   const got = list.filter(id => data.owned[id]).length
-  const color = (FAMILY_RIBBON[tab] || ['#6c63ff'])[0]
+  const color = (FAMILY_RIBBON[tab] || ['#12a594'])[0]
   // earned first, then the ones you're working on, then the rest (catalog order inside each)
   const score = id => data.owned[id] ? 0 : (data.progress[id]?.value > 0 ? 1 : 2)
   const sorted = [...list].sort((a, b) => score(a) - score(b))
@@ -299,7 +299,7 @@ export default function BadgeShelf({ data, onStartQuiz }) {
           const n = fl.filter(id => data.owned[id]).length
           return (
             <button key={f} id={`tab-${f}`} role="tab" aria-selected={f === tab} aria-controls="room-panel" tabIndex={f === tab ? 0 : -1}
-              className="room-tab" style={{ '--fam': (FAMILY_RIBBON[f] || ['#6c63ff'])[0] }} onClick={() => pick(f)}>
+              className="room-tab" style={{ '--fam': (FAMILY_RIBBON[f] || ['#12a594'])[0] }} onClick={() => pick(f)}>
               <span className="tab-dot" aria-hidden="true" />{FAMILY_NAMES[lang][f]}
               <span className="tab-count">{f === 'secret' ? num(n) : `${num(n)}/${num(fl.length)}`}</span>
             </button>
