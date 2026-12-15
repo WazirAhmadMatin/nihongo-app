@@ -5,6 +5,7 @@ render_blank() fill in the blank: a sentence with a gap and four choices (A–D)
 render_trio()  three words from one topic
 render_week()  the week's words on one page (Sundays)
 render_kanji() the kanji in a word: meaning, on and kun readings, strokes
+render_kanji_day() one kanji: how to write it stroke by stroke, its readings and words
 Each has a day and a night look. Fonts in data/fonts (tools/build_card_fonts.py),
 cats from data/stickers.
 """
@@ -444,3 +445,152 @@ def render_phrase(p: dict, bot: str | None = None, rng=random, theme: str = "day
             ty += int(ef.size * 1.3)
         y += h + 18
     return _finish(img, theme, bot, rng, card_bottom, note="Say it like this")
+
+
+# ── kanji of the day: stroke by stroke ─────────────────────────────────────────
+import re as _re
+
+_NUM = _re.compile(r"[MmCcSsLlHhVvZz]|-?\d*\.?\d+(?:e-?\d+)?")
+
+
+def svg_points(d: str, step: int = 10) -> list[tuple[float, float]]:
+    """A KanjiVG stroke path (M, C, S, L, H, V, Z and lower-case) as points along the line."""
+    toks = _NUM.findall(d)
+    pts, i, cmd = [], 0, None
+    x = y = sx = sy = 0.0
+    cx2 = cy2 = None
+    def num():
+        nonlocal i
+        i += 1
+        return float(toks[i - 1])
+    def cubic(p0, p1, p2, p3):
+        for k in range(1, step + 1):
+            s = k / step
+            a, b, c, e = (1 - s) ** 3, 3 * (1 - s) ** 2 * s, 3 * (1 - s) * s * s, s ** 3
+            pts.append((a * p0[0] + b * p1[0] + c * p2[0] + e * p3[0], a * p0[1] + b * p1[1] + c * p2[1] + e * p3[1]))
+    while i < len(toks):
+        if _re.fullmatch(r"[A-Za-z]", toks[i]):
+            cmd = toks[i]; i += 1
+            if cmd in "Zz":
+                pts.append((sx, sy)); x, y = sx, sy
+                continue
+        rel = cmd.islower()
+        ox, oy = (x, y) if rel else (0.0, 0.0)
+        c = cmd.upper()
+        if c == "M":
+            x, y = num() + ox, num() + oy
+            sx, sy = x, y
+            pts.append((x, y)); cmd = "l" if rel else "L"; cx2 = None
+        elif c == "L":
+            x, y = num() + ox, num() + oy; pts.append((x, y)); cx2 = None
+        elif c == "H":
+            x = num() + ox; pts.append((x, y)); cx2 = None
+        elif c == "V":
+            y = num() + oy; pts.append((x, y)); cx2 = None
+        elif c == "C":
+            x1, y1, x2, y2, x3, y3 = (num() + ox, num() + oy, num() + ox, num() + oy, num() + ox, num() + oy)
+            cubic((x, y), (x1, y1), (x2, y2), (x3, y3)); cx2, cy2 = x2, y2; x, y = x3, y3
+        elif c == "S":
+            x1, y1 = (2 * x - cx2, 2 * y - cy2) if cx2 is not None else (x, y)
+            x2, y2, x3, y3 = num() + ox, num() + oy, num() + ox, num() + oy
+            cubic((x, y), (x1, y1), (x2, y2), (x3, y3)); cx2, cy2 = x2, y2; x, y = x3, y3
+        else:
+            i += 1                                   # a command KanjiVG doesn't use
+    return pts
+
+
+def _strokes_img(paths, size, upto=None, last=False, nums=None, line=None):
+    """The kanji drawn from its strokes, in a size×size box (KanjiVG's box is 109×109)."""
+    k = 4
+    big = Image.new("RGBA", (size * k, size * k), (0, 0, 0, 0))
+    d = ImageDraw.Draw(big)
+    sc = size * k / 109
+    width = line or max(6, int(size * k / 109 * 4.2))
+    n = len(paths) if upto is None else upto
+    for i, p in enumerate(paths[:n]):
+        pts = [(a * sc, b * sc) for a, b in svg_points(p)]
+        color = "#ff6f9f" if last and i == n - 1 else INK
+        if len(pts) > 1:
+            d.line(pts, fill=color, width=width, joint="curve")
+            for q in (pts[0], pts[-1]):
+                r = width / 2
+                d.ellipse((q[0] - r, q[1] - r, q[0] + r, q[1] + r), fill=color)
+        if last and i == n - 1 and pts:
+            r = width * .9
+            d.ellipse((pts[0][0] - r, pts[0][1] - r, pts[0][0] + r, pts[0][1] + r), fill="#ff6f9f")
+    if nums:
+        f = _en(int(size * k / 109 * 8), "SemiBold")
+        for i, (a, b) in enumerate(nums[:n]):
+            d.text((a * sc, b * sc), str(i + 1), font=f, fill="#ff6f9f", anchor="mm")
+    return big.resize((size, size), Image.LANCZOS)
+
+
+def render_kanji_day(k: dict, strokes: dict | None, bot: str | None = None, rng=random, theme: str = "day",
+                     number: int | None = None) -> bytes:
+    """k: kanji.info() of one kanji (kanji, kw, level, strokes, on, kun, words); strokes: {"s": paths, "n": number spots}."""
+    img, d = _canvas(theme, [k["level"] if k["level"] != "Other" else "", "Kanji of the day"],
+                     f"No. {number}" if number else "")
+    paths = (strokes or {}).get("s") or []
+    n = len(paths)
+    cols = min(max(n, 1), 8)
+    rows = (n + cols - 1) // cols if n else 0
+    inner = W - 2 * 100
+    cell = min(130, int((inner - (cols - 1) * 12) / cols)) if n else 0
+    words = (k.get("words") or [])[:3 if rows <= 2 else 2]
+    card_h = 60 + 330 + 40 + (50 + rows * (cell + 12) if n else 0) + 30 + len(words) * 62 + 50
+    top = _top(card_h)
+    card_bottom = top + card_h
+    _sticker_box(d, (60, top, W - 60, card_bottom), 54, "white")
+    # the kanji, big, with its stroke numbers
+    y = top + 60
+    box = (100, y, 430, y + 330)
+    _sticker_box(d, box, 36, SUNKEN, shadow=6, line=4)
+    # a faint cross, like squared practice paper
+    cxm, cym = (box[0] + box[2]) // 2, (box[1] + box[3]) // 2
+    for a in range(box[0] + 20, box[2] - 20, 22):
+        d.line((a, cym, a + 10, cym), fill="#d5d9f2", width=3)
+    for b in range(box[1] + 20, box[3] - 20, 22):
+        d.line((cxm, b, cxm, b + 10), fill="#d5d9f2", width=3)
+    if paths:
+        big = _strokes_img(paths, 300, nums=strokes.get("n"))
+        img.paste(big, (box[0] + 15, box[1] + 15), big)
+    else:
+        d.text((cxm, cym + 6), k["kanji"], font=_jp(250), fill=INK, anchor="mm")
+    tx = 470
+    mf = _fit(d, k["kw"], lambda s: _en(s, "SemiBold"), 64, W - 110 - tx, 34)
+    d.text((tx, y + 10), _wrap(d, k["kw"], mf, W - 110 - tx)[0], font=mf, fill=INK, anchor="lt")
+    lf = _en(30, "SemiBold")
+    ry = y + 100
+    on = "・".join(dict.fromkeys(k.get("on") or []))
+    kun = "・".join(dict.fromkeys(r.replace(".", "").strip("-") for r in (k.get("kun") or [])))
+    for label, text in (("on", on), ("kun", kun)):
+        if text:
+            d.text((tx, ry + 6), label, font=lf, fill=ACCENT, anchor="lt")
+            d.text((tx + 80, ry), text, font=_fit(d, text, lambda s: _jp(s, False), 42, W - 120 - tx - 80, 24), fill=INK, anchor="lt")
+            ry += 64
+    d.text((tx, ry + 10), f"{k['strokes']} strokes" if k.get("strokes") else "", font=_en(32, "Medium"), fill=HINT, anchor="lt")
+    y = box[3] + 40
+    # stroke by stroke
+    if n:
+        d.text((100, y), "Stroke by stroke", font=_en(34, "SemiBold"), fill=ACCENT_DEEP, anchor="lt")
+        y += 50
+        x0 = (W - (cols * cell + (cols - 1) * 12)) // 2
+        for i in range(n):
+            cx_, cy_ = x0 + (i % cols) * (cell + 12), y + (i // cols) * (cell + 12)
+            d.rounded_rectangle((cx_, cy_, cx_ + cell, cy_ + cell), 16, fill=SUNKEN)
+            fr = _strokes_img(paths, cell - 10, upto=i + 1, last=True)
+            img.paste(fr, (cx_ + 5, cy_ + 5), fr)
+            d.text((cx_ + 10, cy_ + 6), str(i + 1), font=_en(22, "SemiBold"), fill=HINT, anchor="lt")
+        y += rows * (cell + 12)
+    _dash(d, y + 14)
+    y += 40
+    for w in words:
+        head = w["kanji"] + (f"【{w['reading']}】" if w.get("reading") and w["reading"] != w["kanji"] else "")
+        hf = _fit(d, head, lambda s: _jp(s, True), 42, 520, 26)
+        _marked(d, head, 110, y, hf, k["kanji"])
+        mean = (w.get("english") or "").split(";")[0]
+        mfnt = _en(32, "Medium")
+        mean = _wrap(d, mean, mfnt, W - 140 - 650)[0] if mean else ""
+        d.text((W - 110, y + 8), mean, font=mfnt, fill=HINT, anchor="rt")
+        y += 62
+    return _finish(img, theme, bot, rng, card_bottom, cat_size=240, overlap=40)

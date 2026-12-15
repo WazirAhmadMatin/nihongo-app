@@ -2,7 +2,7 @@
 
 Vercel's crons call /channel-posts/run; a post goes out once per slot (CHANNEL_POST_HOURS,
 UTC hours, default 23,2,5,8,11 = 08:00, 11:00, 14:00, 17:00 and 20:00 in Japan). See plan():
-word cards, the kanji of a word at 11:00, a fill-in-the-blank at 14:00, a phrase at 17:00,
+word cards, the kanji of the day at 11:00 (how to write it, stroke by stroke, in lesson order), a fill-in-the-blank at 14:00, a phrase at 17:00,
 three words of a topic at 20:00 (Sundays: the week's words). Readers live all over the world,
 so no post says or looks like a time of day. Word and phrase posts get a voice message;
 quiz polls are ready but off (CHANNEL_POST_QUIZ=1 puts one at 17:00).
@@ -107,6 +107,59 @@ def kanji_data() -> dict:
         with open(os.path.join(DATA, "kanji.json"), encoding="utf-8") as f:
             _kanji = json.load(f)
     return _kanji
+
+
+# The kanji pictures' stroke paths: the app's own files (frontend/public/kanji, from KanjiVG), fetched when posting
+STROKES_URL = os.getenv("CHANNEL_STROKES_URL",
+                        "https://raw.githubusercontent.com/WazirAhmadMatin/nihongo-app/main/frontend/public/kanji/")
+
+
+def kanji_strokes(hex_: str) -> dict | None:
+    import json
+    import urllib.request
+    local = os.path.join(os.path.dirname(__file__), "..", "frontend", "public", "kanji", f"{hex_}.json")
+    try:
+        if os.path.exists(local):
+            with open(local, encoding="utf-8") as f:
+                return json.load(f)
+        with urllib.request.urlopen(STROKES_URL + f"{hex_}.json", timeout=8) as r:
+            return json.loads(r.read())
+    except Exception:
+        return None                                  # the picture then shows the kanji without the steps
+
+
+def next_kanji() -> tuple[str, int]:
+    """The kanji of the day: one after another in the app's lesson order, from the first lesson."""
+    import kanji
+    with userdb.conn() as c:
+        n = c.execute("INSERT INTO counters(user_id, key, value) VALUES (-1, 'chankanji:n', 1) "
+                      "ON CONFLICT(user_id, key) DO UPDATE SET value=counters.value + 1 RETURNING value").fetchone()["value"]
+    return kanji.ORDER[(n - 1) % len(kanji.ORDER)], n
+
+
+def kanji_day_info(ch: str) -> dict:
+    import kanji
+    k = kanji.info(ch)
+    ok = [w for w in k["words"] if not w.get("custom") and len(w["kanji"]) <= 6 and w.get("english")]
+    k["words"] = ok[:3]
+    return k
+
+
+def kanji_day_caption(k: dict, n: int) -> str:
+    e = html.escape
+    lines = [f"🖌 <b>Kanji of the day · {e(k['kanji'])}</b>  {e(k['kw'])}", ""]
+    if k["on"]:
+        lines.append(f"on: {e('・'.join(k['on']))}")
+    kun = list(dict.fromkeys(r.replace('.', '').strip('-') for r in k["kun"]))
+    if kun:
+        lines.append(f"kun: {e('・'.join(kun))}")
+    lines.append(f"{k['strokes']} strokes · {'JLPT ' + k['level'] if k['level'] != 'Other' else 'beyond the JLPT lists'}")
+    if k["words"]:
+        lines += [""] + [f"• <b>{e(w['kanji'])}</b>【{e(w['reading'])}】 {e(w['english'].split(';')[0])}" for w in k["words"]]
+    lines += ["", f"💡 {e(k['story'])}", "", "Trace it with your finger in the app, stroke by stroke. ✍️", "",
+              _tags(k["level"] if k["level"] != "Other" else "", "Kanji", "KanjiOfTheDay"),
+              "<i>Readings: KANJIDIC (EDRDG, CC BY-SA 4.0) · Strokes: KanjiVG (CC BY-SA 3.0)</i>"]
+    return "\n".join(lines)
 
 
 def hours() -> list[int]:
@@ -325,17 +378,13 @@ async def post(bot, kind: str = "word", look: str = "day") -> str:
         kind = "word" if not first else "word_given"
         if first:
             w = first
-    if kind == "kanji":
-        import postcard
-        w = pick_word(pred=lambda x: len(postcard.kanji_parts(x, kanji_data())) >= 2) or \
-            pick_word(pred=lambda x: len(postcard.kanji_parts(x, kanji_data())) >= 1)
-        if w:
-            parts = postcard.kanji_parts(w, kanji_data())
-            n = next_number()
-            await photo(lambda: postcard.render_kanji(w, parts, me, theme=look, number=n), kanji_caption(w, parts),
-                        kanji_caption(w, parts), speak=w)
-            return w["id"]
-        kind = "word"
+    if kind == "kanji":                              # the kanji of the day: how to write it
+        ch, n = next_kanji()
+        k = kanji_day_info(ch)
+        strokes = kanji_strokes(k["hex"])
+        cap = kanji_day_caption(k, n)
+        await photo(lambda: postcard.render_kanji_day(k, strokes, me, theme=look, number=n), cap, cap)
+        return ch
     if kind == "blank":
         w = pick_word(pred=lambda x: bool(x.get("example_target")) and x["example_target"] in x["example_jp"]
                       and x["example_target"] != x["example_jp"])
