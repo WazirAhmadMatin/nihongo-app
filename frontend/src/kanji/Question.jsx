@@ -56,7 +56,7 @@ export default function Question({ q, s, lang, onAnswer, onNext, nextLabel, auto
   if (isWrite) body = (
     <div className="k-q-write">
       {!wrote && <TracePad hex={q.hex} mode="memory" size={240} onDone={written} labels={{ again: s.again, pad: s.pad }} />}
-      {wrote && (wrote.passed ? <div className="k-q-big jp" lang="ja">{q.kanji}</div> : <StrokeAnimator hex={q.hex} size={180} />)}
+      {wrote && (wrote.passed ? <div className="k-q-big jp" lang="ja">{q.kanji}</div> : <StrokeAnimator hex={q.hex} size={180} labels={s.anim} />)}
     </div>
   )
   else if (q.type === 'build') body = <Builder q={q} s={s} onDone={finished} />

@@ -509,7 +509,7 @@ def _strokes_img(paths, size, upto=None, last=False, nums=None, line=None):
     n = len(paths) if upto is None else upto
     for i, p in enumerate(paths[:n]):
         pts = [(a * sc, b * sc) for a, b in svg_points(p)]
-        color = "#ff6f9f" if last and i == n - 1 else INK
+        color = "#ff6f9f" if last and i == n - 1 else (INK if not last else "#8b90b8")
         if len(pts) > 1:
             d.line(pts, fill=color, width=width, joint="curve")
             for q in (pts[0], pts[-1]):
@@ -519,9 +519,10 @@ def _strokes_img(paths, size, upto=None, last=False, nums=None, line=None):
             r = width * .9
             d.ellipse((pts[0][0] - r, pts[0][1] - r, pts[0][0] + r, pts[0][1] + r), fill="#ff6f9f")
     if nums:
-        f = _en(int(size * k / 109 * 8), "SemiBold")
-        for i, (a, b) in enumerate(nums[:n]):
-            d.text((a * sc, b * sc), str(i + 1), font=f, fill="#ff6f9f", anchor="mm")
+        f = _en(int(size * k / 109 * 7), "Bold")
+        for i, (a, b) in enumerate(nums[:n]):            # a white halo keeps each number clear of the lines
+            d.text((a * sc, b * sc), str(i + 1), font=f, fill="#ff4f88", anchor="mm",
+                   stroke_width=int(size * k / 109 * 1.6), stroke_fill="white")
     return big.resize((size, size), Image.LANCZOS)
 
 
@@ -552,7 +553,8 @@ def render_kanji_day(k: dict, strokes: dict | None, bot: str | None = None, rng=
     for b in range(box[1] + 20, box[3] - 20, 22):
         d.line((cxm, b, cxm, b + 10), fill="#d5d9f2", width=3)
     if paths:
-        big = _strokes_img(paths, 300, nums=strokes.get("n"))
+        # numbers on the big kanji only while they stay readable; the grid below shows the order anyway
+        big = _strokes_img(paths, 300, nums=strokes.get("n") if n <= 10 else None)
         img.paste(big, (box[0] + 15, box[1] + 15), big)
     else:
         d.text((cxm, cym + 6), k["kanji"], font=_jp(250), fill=INK, anchor="mm")
@@ -574,7 +576,7 @@ def render_kanji_day(k: dict, strokes: dict | None, bot: str | None = None, rng=
     if n:
         d.text((100, y), "Stroke by stroke", font=_en(34, "SemiBold"), fill=ACCENT_DEEP, anchor="lt")
         y += 50
-        x0 = (W - (cols * cell + (cols - 1) * 12)) // 2
+        x0 = 100
         for i in range(n):
             cx_, cy_ = x0 + (i % cols) * (cell + 12), y + (i // cols) * (cell + 12)
             d.rounded_rectangle((cx_, cy_, cx_ + cell, cy_ + cell), 16, fill=SUNKEN)
