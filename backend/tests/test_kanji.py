@@ -112,9 +112,10 @@ def test_backlog_pauses_new_lessons(client, user):
 def test_quiz_sections(client, user, section):
     _, h = user
     q = client.post("/kanji/quiz", json={"section": section, "scope": "N5", "count": 10}, headers=h).json()
-    assert len(q["questions"]) >= 5
+    assert len(q["questions"]) >= (2 if section == "match" else 5)
+    assert q["practice"] == (section in kanji.PRACTICE)
     for x in q["questions"]:
-        if x["type"] not in ("write", "jlpt_write"):
+        if "choices" in x:
             assert 0 <= x["answer"] < len(x["choices"]) and len(set(map(str, x["choices"]))) == len(x["choices"])
     if section == "onyomi":
         assert all(x.get("kind", "on") == "on" for x in q["questions"])
@@ -170,3 +171,31 @@ def test_kanji_reminder_once_a_day(client, user):
     kinds = [k for k, _ in main.due_reminders(u)]
     assert "kanji_due" in kinds
     assert "kanji_due" not in [k for k, _ in main.due_reminders(u)]
+
+
+def test_practice_questions_are_sound():
+    for ch in ("休", "日", "語", "持"):
+        q = kanji._q_look_alike(ch)
+        assert q and q["choices"][q["answer"]] == ch and len(q["choices"]) >= 3
+        b = kanji._q_build(ch)
+        if b:
+            assert "".join(b["target"]) == b["word"]["kanji"] and set(b["target"]) <= set(b["tiles"])
+            assert ch in b["target"] and len(b["tiles"]) > len(b["target"])
+    m = kanji._q_match(["一", "二", "三", "四"])
+    assert sorted(m["order"]) == sorted(p["kanji"] for p in m["pairs"]) and len(m["pairs"]) == 4
+
+
+def test_weak_scope_and_flashcards(client, user):
+    uid, h = user
+    assert client.post("/kanji/quiz", json={"section": "speed", "scope": "weak"}, headers=h).json()["empty"]
+    client.put("/kanji/plan", json={"plan": 600}, headers=h)
+    chars = [x["kanji"] for x in client.get("/kanji/lesson", headers=h).json()["kanji"]]
+    client.post("/kanji/lesson/done", json={"kanji": chars}, headers=h)
+    with userdb.conn() as c:
+        c.execute("UPDATE kanji_cards SET lapses=3, step=0 WHERE user_id=? AND kanji=?", (uid, chars[1]))
+        c.execute("UPDATE kanji_cards SET step=3 WHERE user_id=? AND kanji<>?", (uid, chars[1]))
+    assert kanji._pool(uid, "weak") == [chars[1]]
+    cards = client.get("/kanji/cards?scope=learned&count=5", headers=h).json()["cards"]
+    assert sorted(c["kanji"] for c in cards) == sorted(chars)
+    assert all(c["kw"] and "on" in c and "words" in c for c in cards)
+    assert client.get("/kanji/cards?scope=zzz", headers=h).status_code == 400

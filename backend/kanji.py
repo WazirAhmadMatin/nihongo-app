@@ -501,6 +501,47 @@ def _q_write(ch, sentence=False):
     return q
 
 
+
+def _q_look_alike(ch):
+    """Spot the right one among kanji that look alike (its look-alikes, else kanji sharing a part)."""
+    like = [x for x in K[ch].get("like", []) if x in K]
+    if len(like) < 3:
+        mine = {p for p, _ in K[ch]["parts"]}
+        share = [x for x in ORDER if x != ch and x not in like and mine & {p for p, _ in K[x]["parts"]}]
+        share.sort(key=lambda x: abs(POS[x] - POS[ch]))
+        like += share[: 3 - len(like)]
+    if len(like) < 2:
+        return None
+    choices, ans = _shuffle(ch, like)
+    w = _pick_word(ch)
+    return {"type": "look_alike", "kanji": ch, "en": K[ch]["kw"], "fa": K[ch]["fa"], "choices": choices,
+            "answer": ans, "word": _word_brief(w) if w else None}
+
+
+def _q_build(ch):
+    """Word builder: tap the kanji of a word in order (its reading and meaning are given)."""
+    ws = [w for w in words_of(ch) if 2 <= len(w["kanji"]) <= 4 and all(c in K for c in w["kanji"])
+          and w["reading"] and not re.search(r"[／/（）()〜~]", w["kanji"] + w["reading"])]
+    if not ws:
+        return None
+    w = random.choice(ws[:15])
+    word = list(w["kanji"])
+    extra = [x for x in _others(ch, 10) if x not in word][: max(2, 6 - len(word))]
+    tiles = word + extra
+    random.shuffle(tiles)
+    return {"type": "build", "kanji": ch, "word": _word_brief(w), "tiles": tiles, "target": word}
+
+
+def _q_match(chars):
+    """Match 4 kanji to their meanings (one board for a few kanji)."""
+    chars = list(dict.fromkeys(chars))[:4]
+    if len(chars) < 3:
+        return None
+    pairs = [{"kanji": x, "en": K[x]["kw"], "fa": K[x]["fa"]} for x in chars]
+    right = pairs[:]
+    random.shuffle(right)
+    return {"type": "match", "kanji": chars[0], "pairs": pairs, "order": [p["kanji"] for p in right]}
+
 SECTIONS = {
     "onyomi":  [lambda ch: _q_reading_word(ch, "on"), lambda ch: _q_reading_of_kanji(ch, "on")],
     "kunyomi": [lambda ch: _q_reading_word(ch, "kun"), lambda ch: _q_reading_of_kanji(ch, "kun")],
@@ -510,6 +551,15 @@ SECTIONS = {
     "jlpt":    [_q_jlpt_reading, _q_jlpt_writing, _q_fill, lambda ch: _q_write(ch, sentence=True)],
 }
 SECTIONS["mixed"] = [f for fs in SECTIONS.values() for f in fs]
+# practice: no hearts, just practice
+SECTIONS.update({
+    "speed": [_q_meaning, _q_kanji_for_meaning, lambda ch: _q_reading_word(ch)],
+    "look": [_q_look_alike],
+    "build": [_q_build],
+    "write": [_q_write],
+    "match": [],                                   # boards of 4, made in quiz()
+})
+PRACTICE = {"speed", "look", "build", "write", "match"}
 
 
 def _enrich(q):
@@ -532,30 +582,46 @@ def _lesson_quiz(chars):
     return out
 
 
-def quiz(uid: int, section: str, scope: str, count: int = 10) -> dict:
-    """Questions for a kanji quiz. scope: "learned" (kanji you've learned), a level (N5…N1),
+def _pool(uid: int, scope: str) -> list[str]:
+    """Kanji in a scope: "learned", "weak" (your most missed), a level (N5…N1), "k:<kanji>",
     or "m<N>" (the milestone test over your kanji N-99…N in lesson order)."""
-    if section not in SECTIONS:
-        raise ValueError("section")
-    count = max(5, min(int(count), 30))
     with conn() as c:
-        learned = [r[0] for r in c.execute("SELECT kanji FROM kanji_cards WHERE user_id=?", (uid,))]
+        rows = [dict(r) for r in c.execute("SELECT kanji, lapses, step FROM kanji_cards WHERE user_id=?", (uid,))]
+    learned = [r["kanji"] for r in rows]
     if scope == "learned":
-        pool = learned
-    elif scope in LEVELS:
-        pool = [ch for ch in ORDER if K[ch]["lv"] == scope]
-    elif (scope or "").startswith("k:") and scope[2:] in K:
-        pool = [scope[2:]]
-    elif re.fullmatch(r"m\d+", scope or ""):
+        return learned
+    if scope == "weak":
+        weak = sorted((r for r in rows if r["lapses"] or r["step"] <= 1), key=lambda r: (-r["lapses"], r["step"]))
+        return [r["kanji"] for r in weak][:40]
+    if scope in LEVELS:
+        return [ch for ch in ORDER if K[ch]["lv"] == scope]
+    if (scope or "").startswith("k:") and scope[2:] in K:
+        return [scope[2:]]
+    if re.fullmatch(r"m\d+", scope or ""):
         n = int(scope[1:])
         mine = sorted(learned, key=lambda ch: POS[ch])
         if n % 100 or n > len(mine) or n < 100:
             raise ValueError("scope")
-        pool = mine[n - 100:n]
-    else:
-        raise ValueError("scope")
+        return mine[n - 100:n]
+    raise ValueError("scope")
+
+
+def quiz(uid: int, section: str, scope: str, count: int = 10) -> dict:
+    """Questions for a kanji quiz or practice round (see _pool for the scopes)."""
+    if section not in SECTIONS:
+        raise ValueError("section")
+    count = max(5, min(int(count), 40))
+    pool = _pool(uid, scope)
     if not pool:
         return {"questions": [], "empty": True}
+    if section == "match":
+        picks = random.sample(pool, len(pool))
+        boards = []
+        while len(boards) < max(1, count // 4) and len(pool) >= 3:
+            b = _q_match(picks[:4] if len(picks) >= 3 else random.sample(pool, min(4, len(pool))))
+            picks = picks[4:] or random.sample(pool, len(pool))
+            boards.append(_enrich(b))
+        return {"questions": [b for b in boards if b], "section": section, "scope": scope, "practice": True}
     makers = SECTIONS[section]
     out, tries = [], 0
     picks = random.sample(pool, len(pool))
@@ -565,11 +631,23 @@ def quiz(uid: int, section: str, scope: str, count: int = 10) -> dict:
         q = _enrich(random.choice(makers)(ch))
         if q and not any(x["kanji"] == ch and x["type"] == q["type"] for x in out):
             out.append(q)
-    return {"questions": out, "section": section, "scope": scope}
+    return {"questions": out, "section": section, "scope": scope, "practice": section in PRACTICE}
+
+
+def cards(uid: int, scope: str, count: int = 20) -> dict:
+    """Flashcards: the kanji of a scope, with readings and two words each."""
+    pool = _pool(uid, scope)
+    picks = random.sample(pool, min(len(pool), max(5, min(int(count), 40))))
+    out = []
+    for ch in picks:
+        d = info(ch, full=False)
+        d["words"] = [_word_brief(w) for w in sorted(words_of(ch), key=lambda w: (w["level"] != "N5", len(w["kanji"])))[:2]]
+        out.append(d)
+    return {"cards": out, "scope": scope}
 
 
 def finish_quiz(uid: int, section: str, scope: str, correct: int, total: int) -> dict:
-    total = max(1, min(int(total), 30))
+    total = max(1, min(int(total), 40))
     correct = max(0, min(int(correct), total))
     pct = round(100 * correct / total)
     day = _today(uid)

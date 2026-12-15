@@ -115,6 +115,7 @@ export const api = {
   kanjiReview:    ()                 => get('/kanji/review'),
   kanjiGrade:     (kanji, results)   => post('/kanji/review/grade', { kanji, results }),
   kanjiQuiz:      (section, scope, count = 10) => post('/kanji/quiz', { section, scope, count }),
+  kanjiCards:     (scope, count = 20) => get(`/kanji/cards?scope=${encodeURIComponent(scope)}&count=${count}`),
   kanjiAnswer:    (correct)          => post('/kanji/quiz/answer', { correct }),
   kanjiFinish:    (section, scope, correct, total) => post('/kanji/quiz/finish', { section, scope, correct, total }),
 

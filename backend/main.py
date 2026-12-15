@@ -462,6 +462,15 @@ def kanji_quiz(req: KanjiQuizRequest, uid: int = Depends(me)):
         raise HTTPException(400, "Unknown quiz.")
 
 
+@app.get("/kanji/cards")
+def kanji_cards(scope: str = "learned", count: int = 20, uid: int = Depends(me)):
+    """Flashcards for practice: no hearts, nothing graded."""
+    try:
+        return kanji.cards(uid, scope, count)
+    except ValueError:
+        raise HTTPException(400, "Unknown scope.")
+
+
 @app.post("/kanji/quiz/answer")
 def kanji_quiz_answer(req: KanjiQuizAnswerRequest, uid: int = Depends(me)):
     """A kanji quiz answer: a wrong one costs a heart, like the word quizzes."""

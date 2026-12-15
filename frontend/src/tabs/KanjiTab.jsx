@@ -1,6 +1,7 @@
 // Kanji: lessons of 5 kanji (strokes, on'yomi, kun'yomi, words), spaced reviews toward mastery,
 // a kanji page for every kanji, and kanji quizzes by section (incl. JLPT-style questions).
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { useFocus } from '../hooks/useTelegram'
 import { createPortal } from 'react-dom'
 import { api } from '../api'
 import { useT } from '../i18n'
@@ -18,6 +19,8 @@ const meaningOf = (w, lang) => (lang === 'fa' && w?.persian) || w?.english || ''
 const kw = (d, lang) => (lang === 'fa' ? d?.fa : d?.kw) || ''
 const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1', 'Other']
 const SECTIONS = ['onyomi', 'kunyomi', 'words', 'meaning', 'strokes', 'jlpt', 'mixed']
+const PRACTICE = ['flash', 'speed', 'look', 'build', 'match', 'write', 'weak']
+const PRAC_ICON = { flash: '札', speed: '速', look: '似', build: '組', match: '対', write: '書', weak: '弱' }
 
 // Readings have no recorded clips: the phone's own Japanese voice reads them, where it has one
 function speak(text) {
@@ -33,6 +36,9 @@ function Say({ text, label }) {
   return <button type="button" className="word-voice" aria-label={label} onClick={e => { e.stopPropagation(); speak(text) }}>
     <Icon name="sound" size={18} /></button>
 }
+
+// the same kun'yomi as a prefix or suffix (-い.る) shows once
+const uniqKun = list => [...new Map((list || []).map(r => [r.replace(/^-|-$/g, ''), r])).values()]
 
 // kun'yomi as KANJIDIC writes it: やす.む → stem やす + okurigana む (greyed)
 function Kun({ r }) {
@@ -55,7 +61,10 @@ export default function KanjiTab() {
   else if (!o) body = <div className="loading jp"><Art id="loading" size={120} />{s.loading}</div>
   else if (view.name === 'lesson') body = <Lesson onDone={home} onOpen={setPage} />
   else if (view.name === 'review') body = <Review onDone={home} onOpen={setPage} />
-  else if (view.name === 'quiz') body = <QuizRun {...view} onDone={home} onOpen={setPage} />
+  else if (view.name === 'quiz') body = <QuizRun key={view.round || 0} {...view} onDone={home} onOpen={setPage}
+    onAgain={() => setView(v => ({ ...v, round: (v.round || 0) + 1 }))} />
+  else if (view.name === 'cards') body = <Flashcards key={view.round || 0} scope={view.scope} onDone={home} onOpen={setPage}
+    onAgain={() => setView(v => ({ ...v, round: (v.round || 0) + 1 }))} />
   else body = <Home o={o} setO={setO} go={v => { setView(v); window.scrollTo(0, 0) }} onOpen={setPage} />
 
   return (
@@ -72,6 +81,8 @@ function Home({ o, setO, go, onOpen }) {
   const [s, lang] = useS()
   const { num } = useT()
   const [scope, setScope] = useState(o.learned ? 'learned' : 'N5')
+  const picked = useRef(false)
+  useEffect(() => { if (o.learned && !picked.current) setScope('learned') }, [o.learned])
   const [mock, setMock] = useState(false)
   const [q, setQ] = useState('')
   const [miss, setMiss] = useState(false)
@@ -146,11 +157,30 @@ function Home({ o, setO, go, onOpen }) {
         </button>
       )}
 
-      <h2 className="group-title">{s.quizTitle}</h2>
-      <div className="k-scope">
-        <button className={`chip ${scope === 'learned' ? 'is-on' : ''}`} onClick={() => setScope('learned')}>{s.myKanji}</button>
-        {LEVELS.slice(0, 5).map(lv => <button key={lv} className={`chip ${scope === lv ? 'is-on' : ''}`} onClick={() => setScope(lv)}>{lv}</button>)}
+      <h2 className="group-title">{s.practiceTitle}</h2>
+      <p className="k-sub k-sub-top">{s.practiceSub}</p>
+      <div className="k-scope" role="radiogroup" aria-label={s.chooseKanji}>
+        <button className={`chip ${scope === 'learned' ? 'is-on' : ''}`} onClick={() => { picked.current = true; setScope('learned') }}>{s.myKanji}</button>
+        {LEVELS.slice(0, 5).map(lv => <button key={lv} className={`chip ${scope === lv ? 'is-on' : ''}`} onClick={() => { picked.current = true; setScope(lv) }}>{lv}</button>)}
       </div>
+      {scope === 'learned' && !o.learned && <p className="k-note">{s.emptyLearned}</p>}
+      <div className="k-practice">
+        {PRACTICE.map(p => {
+          const off = p === 'weak' ? !o.learned : scope === 'learned' && !o.learned
+          const go2 = p === 'flash' ? { name: 'cards', scope }
+            : p === 'weak' ? { name: 'quiz', section: 'mixed', scope: 'weak', count: 10, practice: true }
+            : p === 'speed' ? { name: 'quiz', section: 'speed', scope, count: 40, speed: true }
+            : { name: 'quiz', section: p, scope, count: p === 'match' ? 12 : 10 }
+          return (
+            <button key={p} className={`k-ptile k-p-${p}`} disabled={off} onClick={() => go(go2)}>
+              <span className="k-ptile-ic jp" lang="ja" aria-hidden="true">{PRAC_ICON[p]}</span>
+              <b>{s.prac[p][0]}</b><span>{s.prac[p][1]}</span>
+            </button>
+          )
+        })}
+      </div>
+
+      <h2 className="group-title">{s.quizTitle}</h2>
       <label className="k-mock"><input type="checkbox" checked={mock} onChange={e => setMock(e.target.checked)} /> {s.mock}</label>
       <div className="k-sections">
         {SECTIONS.map(sec => (
@@ -160,7 +190,6 @@ function Home({ o, setO, go, onOpen }) {
           </button>
         ))}
       </div>
-      {scope === 'learned' && !o.learned && <p className="k-note">{s.emptyLearned}</p>}
 
       <h2 className="group-title">{s.levels}</h2>
       <ul className="k-levels">
@@ -349,18 +378,23 @@ function KanjiPage({ ch, onClose, onOpen, onPractice }) {
   )
 }
 
-// ── A lesson: 5 kanji × (strokes, on'yomi, kun'yomi, words, check), then a short quiz ──
+// ── A lesson: meet 5 kanji, each in 6 calm steps, then a short quiz and a recap ──
+const STEPS = ['meet', 'write', 'on', 'kun', 'words', 'check']
+
 function Lesson({ onDone, onOpen }) {
   const [s, lang] = useS()
   const { num } = useT()
   const [les, setLes] = useState(null)
-  const [i, setI] = useState(0)          // which kanji
-  const [step, setStep] = useState(0)    // which step of it
+  const [i, setI] = useState(-1)         // which kanji (-1: the lesson's cover)
+  const [step, setStep] = useState(0)
+  const [dir, setDir] = useState(1)
   const [phase, setPhase] = useState('learn')   // learn | quiz | done
   const [qi, setQi] = useState(0)
   const [result, setResult] = useState(null)
   const [err, setErr] = useState(null)
+  useFocus(phase !== 'done' && i >= 0)
   useEffect(() => { api.kanjiLesson().then(setLes).catch(e => setErr(e.message)) }, [])
+  useEffect(() => { window.scrollTo({ top: 0, behavior: 'smooth' }) }, [i, step, phase])
 
   if (err) return <div className="empty">{err}</div>
   if (!les) return <div className="loading jp">{s.loading}</div>
@@ -368,29 +402,57 @@ function Lesson({ onDone, onOpen }) {
     <button className="btn" onClick={onDone}>{s.backHome}</button></div>
 
   const items = les.kanji
-  const k = items[i]
-  const next = () => {
-    if (step < 4) { setStep(step + 1); window.scrollTo(0, 0); return }
-    if (i < items.length - 1) { setI(i + 1); setStep(0); window.scrollTo(0, 0); return }
-    setPhase(les.quiz.length ? 'quiz' : 'finish')
-    if (!les.quiz.length) finish()
-  }
   function finish() {
     api.kanjiLessonDone(items.map(x => x.kanji)).then(r => { setResult(r); setPhase('done') }).catch(e => setErr(e.message))
   }
+  const next = () => {
+    setDir(1)
+    if (step < STEPS.length - 1) { setStep(step + 1); return }
+    if (i < items.length - 1) { setI(i + 1); setStep(0); return }
+    if (les.quiz.length) setPhase('quiz'); else finish()
+  }
+  const back = () => {
+    setDir(-1)
+    if (step > 0) setStep(step - 1)
+    else if (i > 0) { setI(i - 1); setStep(STEPS.length - 2) }   // back to the words of the kanji before
+  }
+
+  if (i < 0) return (
+    <div className="k-cover">
+      <p className="k-eyebrow">{s.todayKanji}</p>
+      <div className="k-cover-row">
+        {items.map((x, j) => (
+          <div key={x.kanji} className="k-cover-card" style={{ '--d': `${j * 70}ms` }}>
+            <span className="k-serif jp" lang="ja">{x.kanji}</span>
+            <small dir="auto">{lang === 'fa' ? x.fa : x.kw}</small>
+          </div>
+        ))}
+      </div>
+      <p className="k-note k-center">{s.lede}</p>
+      <div className="k-actionbar"><button className="btn" onClick={() => { setI(0); setStep(0) }}>{s.startLesson}</button></div>
+    </div>
+  )
 
   if (phase === 'done') return (
     <div className="k-done">
-      <Art id="done" size={140} />
+      <Art id="done" size={120} />
       <h2 className="it-title">{s.lessonDone}</h2>
-      <div className="k-done-kanji jp" lang="ja">{items.map(x => <button key={x.kanji} onClick={() => onOpen(x.kanji)}>{x.kanji}</button>)}</div>
+      <p className="k-eyebrow">{s.recap}</p>
+      <div className="k-recap">
+        {items.map((x, j) => (
+          <button key={x.kanji} className="k-recap-card" style={{ '--d': `${j * 80}ms` }} onClick={() => onOpen(x.kanji)}>
+            <span className="k-serif jp" lang="ja">{x.kanji}</span>
+            <b dir="auto">{lang === 'fa' ? x.fa : x.kw}</b>
+            <small className="jp" lang="ja">{[...x.on.slice(0, 1), ...uniqKun(x.kun).slice(0, 1).map(r => r.replace(/[.-]/g, ''))].join('・')}</small>
+          </button>
+        ))}
+      </div>
       <p>{s.lessonAdded(num(result?.added || 0), (result?.words_added || []).join('、'))}</p>
       <button className="btn" onClick={onDone}>{s.backHome}</button>
     </div>
   )
-  if (phase === 'quiz' || phase === 'finish') {
+  if (phase === 'quiz') {
     const q = les.quiz[qi]
-    if (!q) return <div className="loading jp">{s.loading}</div>
     return (
       <div>
         <Progress n={les.quiz.length} at={qi} label={s.lessonQuiz} />
@@ -400,87 +462,114 @@ function Lesson({ onDone, onOpen }) {
     )
   }
 
+  const k = items[i]
   const words = k.words || []
   const forKind = kind => {
-    const groups = k.by_reading.filter(g => g.kind === kind)
     const byId = Object.fromEntries(words.map(w => [w.id, w]))
-    return groups.map(g => ({ ...g, words: g.words.map(id => byId[id]).filter(Boolean).slice(0, 3) }))
+    return k.by_reading.filter(g => g.kind === kind)
+      .map(g => ({ ...g, words: g.words.map(id => byId[id]).filter(Boolean).slice(0, 3) }))
   }
+  const name = STEPS[step]
   return (
     <div className="k-lesson">
       <div className="k-lesson-top">
-        <span className="k-lesson-of">{s.lessonOf(num(i + 1), num(items.length))}</span>
+        <button className="icon-btn small k-back" onClick={back} disabled={i === 0 && step === 0} aria-label="Back">
+          <Icon name="chev" size={18} style={{ transform: 'scaleX(-1)' }} /></button>
         <div className="k-segs">{items.map((x, j) => <i key={x.kanji} className={j < i ? 'on' : j === i ? 'half' : ''}
-          style={j === i ? { '--p': `${(step + 1) * 20}%` } : undefined} />)}</div>
-      </div>
-      <div className="k-steps-mini">{s.steps.map((t, j) => <span key={t} className={j === step ? 'on' : j < step ? 'done' : ''}>{t}</span>)}</div>
-
-      <div className="k-lesson-hero">
-        <div className="k-big jp" lang="ja" onClick={() => onOpen(k.kanji)}>{k.kanji}</div>
-        <div><div className="k-kw">{k.kw}</div><div className="k-fa fa" lang="fa" dir="rtl">{k.fa}</div></div>
+          style={j === i ? { '--p': `${((step + 1) / STEPS.length) * 100}%` } : undefined} />)}</div>
+        <span className="k-lesson-of">{num(i + 1)}/{num(items.length)}</span>
       </div>
 
-      {step === 0 && <LessonStrokes k={k} s={s} onNext={next} />}
-      {step === 1 && <LessonReadings k={k} kind="on" s={s} groups={forKind('on')} onNext={next} />}
-      {step === 2 && <LessonReadings k={k} kind="kun" s={s} groups={forKind('kun')} onNext={next} />}
-      {step === 3 && <>
-        <section className="k-block">
-          <h3 className="group-title">{s.words(num(words.length))}</h3>
-          <ul className="k-words">
-            {words.slice(0, 8).map(w => (
-              <li key={w.id}>
-                <span className="k-w-main"><b className="jp" lang="ja"><Mark text={w.kanji} ch={k.kanji} /></b><span className="jp k-w-r" lang="ja">{w.reading}</span></span>
-                <span className="k-w-mean" dir="auto">{meaningOf(w, lang)}</span>
-                <WordVoice word={w} label={s.listen} />
-              </li>
-            ))}
-          </ul>
-          {words.length > 8 && <button className="btn-text" onClick={() => onOpen(k.kanji)}>{s.seeAll(num(words.length))}</button>}
-        </section>
-        <button className="btn" onClick={next}>{s.next}</button>
-      </>}
-      {step === 4 && <section className="k-block">
-        <h3 className="group-title">{s.check}</h3>
-        <Question key={k.kanji} q={{ ...k.check, kanji: k.kanji, story: k.story }} s={s} lang={lang} onNext={next} />
-      </section>}
+      {name !== 'meet' && (
+        <div className="k-mini-hero" onClick={() => onOpen(k.kanji)}>
+          <span className="k-serif jp" lang="ja">{k.kanji}</span>
+          <span><b dir="auto">{k.kw}</b><small className="fa" lang="fa" dir="rtl">{k.fa}</small></span>
+          <span className="k-step-name">{s.steps[step]}</span>
+        </div>
+      )}
+
+      <div key={`${i}-${step}`} className={`k-stage ${dir > 0 ? 'from-right' : 'from-left'}`}>
+        {name === 'meet' && <LessonMeet k={k} s={s} onNext={next} />}
+        {name === 'write' && <LessonStrokes k={k} s={s} onNext={next} />}
+        {(name === 'on' || name === 'kun') && <LessonReadings k={k} kind={name} s={s} groups={forKind(name)} onNext={next} />}
+        {name === 'words' && <>
+          <section className="k-block">
+            <h3 className="group-title">{s.words(num(words.length))}</h3>
+            <ul className="k-words">
+              {words.slice(0, 8).map(w => (
+                <li key={w.id}>
+                  <span className="k-w-main"><b className="jp" lang="ja"><Mark text={w.kanji} ch={k.kanji} /></b><span className="jp k-w-r" lang="ja">{w.reading}</span></span>
+                  <span className="k-w-mean" dir="auto">{meaningOf(w, lang)}</span>
+                  <WordVoice word={w} label={s.listen} />
+                </li>
+              ))}
+            </ul>
+            {words.length > 8 && <button className="btn-text" onClick={() => onOpen(k.kanji)}>{s.seeAll(num(words.length))}</button>}
+          </section>
+          <div className="k-actionbar"><button className="btn" onClick={next}>{s.next}</button></div>
+        </>}
+        {name === 'check' && <section className="k-block">
+          <h3 className="group-title">{s.check}</h3>
+          <Question q={{ ...k.check, kanji: k.kanji, story: k.story }} s={s} lang={lang} onNext={next} />
+        </section>}
+      </div>
     </div>
   )
 }
 
+// The first look: the kanji drawn in front of you, its meaning, its parts and its story
+function LessonMeet({ k, s, onNext }) {
+  return (
+    <section className="k-meet">
+      <p className="k-eyebrow">{s.meet}</p>
+      <div className="k-meet-anim"><StrokeAnimator hex={k.hex} size={210} /></div>
+      <h2 className="k-meet-kw" dir="auto">{k.kw}</h2>
+      <p className="k-meet-fa fa" lang="fa" dir="rtl">{k.fa}</p>
+      {k.parts.length > 0 && <div className="k-parts k-center">
+        {k.parts.map(p => <span key={p.part} className="k-part is-static"><span className="jp" lang="ja">{p.part}</span><small>{p.en}</small></span>)}
+      </div>}
+      <blockquote className="k-meet-story" dir="ltr">{k.story}</blockquote>
+      <p className="k-meet-read jp" lang="ja">
+        {k.on.slice(0, 2).map(r => <span key={r} className="k-pill on">{r}</span>)}
+        {uniqKun(k.kun).slice(0, 2).map(r => <span key={r} className="k-pill kun"><Kun r={r} /></span>)}
+      </p>
+      <div className="k-actionbar"><button className="btn" onClick={onNext}>{s.next}</button></div>
+    </section>
+  )
+}
+
 function LessonStrokes({ k, s, onNext }) {
-  const [stage, setStage] = useState('watch')     // watch → trace → memory
+  const [stage, setStage] = useState('trace')     // trace → memory → done
   return (
     <section className="k-block">
-      <h3 className="group-title">{stage === 'memory' ? s.fromMemory : s.watch}</h3>
+      <h3 className="group-title">{stage === 'trace' ? s.watch : stage === 'memory' ? s.fromMemory : s.traceDone}</h3>
       <div className="k-stroke-row">
-        {stage === 'watch' && <StrokeAnimator hex={k.hex} size={200} />}
-        {stage !== 'watch' && <TracePad key={stage} hex={k.hex} mode={stage === 'trace' ? 'outline' : 'memory'} size={240}
-          labels={{ again: s.again, pad: s.pad }}
-          onDone={() => setStage(stage === 'trace' ? 'memory' : 'done')} />}
+        {stage !== 'done'
+          ? <TracePad key={stage} hex={k.hex} mode={stage === 'trace' ? 'outline' : 'memory'} size={250}
+              labels={{ again: s.again, pad: s.pad }} onDone={() => setStage(stage === 'trace' ? 'memory' : 'done')} />
+          : <div className="k-written jp" lang="ja">{k.kanji}</div>}
       </div>
-      <div className="k-parts">
-        {k.parts.map(p => <span key={p.part} className="k-part is-static"><span className="jp" lang="ja">{p.part}</span><small>{p.en}</small></span>)}
+      <div className="k-actionbar">
+        {stage === 'done' ? <button className="btn" onClick={onNext}>{s.next}</button>
+          : <button className="btn-plain" onClick={onNext}>{s.skip}</button>}
       </div>
-      <p className="k-story-line" dir="ltr">{k.story}</p>
-      {stage === 'watch' && <button className="btn" onClick={() => setStage('trace')}>{s.trace}</button>}
-      {stage === 'done' && <button className="btn" onClick={onNext}>{s.next}</button>}
-      {(stage === 'trace' || stage === 'memory') && <button className="btn-text" onClick={onNext}>{s.skip}</button>}
     </section>
   )
 }
 
 function LessonReadings({ k, kind, s, groups, onNext }) {
   const [, lang] = useS()
-  const list = kind === 'on' ? k.on : k.kun
+  const list = kind === 'on' ? k.on : uniqKun(k.kun)
   return (
     <section className="k-block">
       <h3 className="group-title">{s[kind]}</h3>
       <p className="k-sub">{kind === 'on' ? s.onSub : s.kunSub}</p>
       {!list.length && <p className="k-sub">{s.noReading}</p>}
       <div className="k-reading-list">
-        {list.map(r => <div key={r} className="k-reading big">{kind === 'on' ? <span className="jp" lang="ja">{r}</span> : <Kun r={r} />}
-          <Say text={r.replace('.', '')} label={s.listen} /></div>)}
+        {list.map(r => <button key={r} className={`k-pill big ${kind}`} onClick={() => speak(r.replace('.', ''))}>
+          {kind === 'on' ? <span className="jp" lang="ja">{r}</span> : <Kun r={r} />}</button>)}
       </div>
+      {list.length > 0 && canSpeak && <p className="k-sub">{s.tapToHear}</p>}
       {groups.map(g => (
         <div key={g.reading} className="k-rgroup">
           <div className="k-rgroup-h jp" lang="ja">{g.reading}</div>
@@ -493,8 +582,69 @@ function LessonReadings({ k, kind, s, groups, onNext }) {
           </ul>
         </div>
       ))}
-      <button className="btn" onClick={onNext}>{s.next}</button>
+      <div className="k-actionbar"><button className="btn" onClick={onNext}>{s.next}</button></div>
     </section>
+  )
+}
+
+// ── Flashcards: flip, say if you knew it; the ones you didn't come back at the end ──
+function Flashcards({ scope, onDone, onOpen, onAgain }) {
+  const [s, lang] = useS()
+  const { num } = useT()
+  const [deck, setDeck] = useState(null)
+  const [i, setI] = useState(0)
+  const [flip, setFlip] = useState(false)
+  const [first, setFirst] = useState({})       // kanji → knew it the first time
+  const [err, setErr] = useState(null)
+  useFocus(!!deck && i < deck.length)
+  useEffect(() => { api.kanjiCards(scope, 15).then(d => setDeck(d.cards)).catch(e => setErr(e.message)) }, [scope])
+  if (err) return <div className="empty">{err}<button className="btn" onClick={onDone}>{s.backHome}</button></div>
+  if (!deck) return <div className="loading jp">{s.loading}</div>
+  if (!deck.length) return <div className="empty">{s.emptyLearned}<button className="btn" onClick={onDone}>{s.backHome}</button></div>
+  const total = Object.keys(first).length
+  if (i >= deck.length) {
+    const known = Object.values(first).filter(Boolean).length
+    return (
+      <div className="k-done">
+        <Art id="done" size={120} />
+        <h2 className="it-title">{s.practiceDone}</h2>
+        <p>{s.cardsDone(num(known), num(total))}</p>
+        <button className="btn" onClick={onAgain}>{s.moreRound}</button>
+        <button className="btn-text" onClick={onDone}>{s.backHome}</button>
+      </div>
+    )
+  }
+  const c = deck[i]
+  function answer(knew) {
+    setFirst(f => (c.kanji in f ? f : { ...f, [c.kanji]: knew }))
+    if (!knew) setDeck(d => [...d, c])
+    setFlip(false)
+    setTimeout(() => setI(i + 1), 120)
+  }
+  return (
+    <div className="k-flash-wrap">
+      <Progress n={deck.length} at={i} label={s.prac.flash[0]} />
+      <button className={`k-flash ${flip ? 'is-flipped' : ''}`} onClick={() => setFlip(f => !f)} aria-label={s.flip}>
+        <span className="k-flash-face front">
+          <span className="k-serif jp" lang="ja">{c.kanji}</span>
+          <small>{s.flip}</small>
+        </span>
+        <span className="k-flash-face back">
+          <span className="k-serif small jp" lang="ja">{c.kanji}</span>
+          <b dir="auto">{kw(c, lang)}</b>
+          <span className="k-meet-read jp" lang="ja">
+            {c.on.slice(0, 2).map(r => <span key={r} className="k-pill on">{r}</span>)}
+            {uniqKun(c.kun).slice(0, 2).map(r => <span key={r} className="k-pill kun"><Kun r={r} /></span>)}
+          </span>
+          {c.words.map(w => <span key={w.id} className="k-flash-word"><span className="jp" lang="ja"><Mark text={w.kanji} ch={c.kanji} />【{w.reading}】</span> <span dir="auto">{meaningOf(w, lang)}</span></span>)}
+        </span>
+      </button>
+      <div className="k-flash-btns">
+        <button className="btn-plain" disabled={!flip} onClick={() => answer(false)}>{s.notYet}</button>
+        <button className="btn" disabled={!flip} onClick={() => answer(true)}>{s.knewIt}</button>
+      </div>
+      <button className="btn-text k-open" onClick={() => onOpen(c.kanji)}>{c.kanji} →</button>
+    </div>
   )
 }
 
@@ -523,6 +673,7 @@ function Review({ onDone, onOpen }) {
   const [log, setLog] = useState([])
   const [err, setErr] = useState(null)
   useEffect(() => { api.kanjiReview().then(setData).catch(e => setErr(e.message)) }, [])
+  useFocus(!!data && i < data.items.length)
 
   if (err) return <div className="empty">{err}</div>
   if (!data) return <div className="loading jp">{s.loading}</div>
@@ -562,65 +713,77 @@ function Review({ onDone, onOpen }) {
   )
 }
 
-// ── A kanji quiz (a section, a scope; optionally a timed mock test) ───────────────
-function QuizRun({ section, scope, count, timed, onDone, onOpen }) {
+// ── A kanji quiz or practice round (a section, a scope; mock tests and speed rounds are timed) ──
+function QuizRun({ section, scope, count, timed, speed, practice: forced, onDone, onOpen, onAgain }) {
   const [s, lang] = useS()
   const { num } = useT()
   const [qs, setQs] = useState(null)
+  const [practice, setPractice] = useState(!!forced || !!speed)
   const [i, setI] = useState(0)
   const [right, setRight] = useState(0)
   const [hearts, setHearts] = useState(null)
   const [end, setEnd] = useState(null)
-  const [left, setLeft] = useState(timed ? count * 45 : null)
+  const [left, setLeft] = useState(speed ? 60 : timed ? count * 45 : null)
   const [err, setErr] = useState(null)
   const answeredN = useRef(0)
+  const rightN = useRef(0)
+  useFocus(!!qs && !end)
   useEffect(() => {
-    api.kanjiQuiz(section, scope, count).then(d => setQs(d.questions)).catch(e => setErr(e.message))
-    api.me().then(m => setHearts(m.hearts)).catch(() => {})
-  }, [section, scope, count])
+    api.kanjiQuiz(section, scope, count).then(d => {
+      setQs(d.questions)
+      if (d.practice || forced) setPractice(true)
+      else api.me().then(m => setHearts(m.hearts)).catch(() => {})
+    }).catch(e => setErr(e.message))
+  }, [section, scope, count])     // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
-    if (left == null || end || !qs) return
-    if (left <= 0) { finish(right, answeredN.current || 1); return }
+    if (left == null || end || !qs?.length) return
+    if (left <= 0) { finish(); return }
     const t = setTimeout(() => setLeft(x => x - 1), 1000)
     return () => clearTimeout(t)
   }, [left, end, qs])            // eslint-disable-line react-hooks/exhaustive-deps
 
-  function finish(r, n) {
-    api.kanjiFinish(section, scope, r, Math.max(n, 1)).then(setEnd).catch(e => setErr(e.message))
+  function finish() {
+    if (end) return
+    const n = Math.max(answeredN.current, 1)
+    api.kanjiFinish(section, scope, rightN.current, n).then(setEnd).catch(e => setErr(e.message))
   }
 
   if (err) return <div className="empty">{err}<button className="btn" onClick={onDone}>{s.backHome}</button></div>
   if (!qs) return <div className="loading jp">{s.loading}</div>
-  if (!qs.length) return <div className="empty">{s.emptyLearned}<button className="btn" onClick={onDone}>{s.backHome}</button></div>
+  if (!qs.length) return <div className="empty">{scope === 'weak' ? s.weakEmpty : s.emptyLearned}<button className="btn" onClick={onDone}>{s.backHome}</button></div>
   if (end) return (
     <div className="k-done">
-      <Art id={end.pct >= 80 ? 'done' : 'notebook'} size={140} />
-      <h2 className="it-title">{s.result(num(end.correct), num(end.total))}</h2>
+      <Art id={end.pct >= 80 ? 'done' : 'notebook'} size={130} />
+      <h2 className="it-title">{speed ? s.speedDone(num(end.correct)) : s.result(num(end.correct), num(end.total))}</h2>
       {end.test && <p><b>{end.test.passed ? s.testPassed : s.testNot}</b> {s.best(num(end.test.best))}</p>}
       {end.paw_earned > 0 && <p className="paw-earned"><Art id="icon_paw" size={20} /> {s.paw(num(end.paw_earned))}</p>}
-      <button className="btn" onClick={onDone}>{s.backHome}</button>
+      {practice && <button className="btn" onClick={onAgain}>{s.moreRound}</button>}
+      <button className={practice ? 'btn-text' : 'btn'} onClick={onDone}>{s.backHome}</button>
     </div>
   )
-  const outOfHearts = hearts && hearts.hearts <= 0
+  const outOfHearts = !practice && hearts && hearts.hearts <= 0
   const q = qs[i]
   const title = scope.startsWith('k:') ? scope.slice(2) : scope.startsWith('m') ? s.milestone(scope.slice(1))
+    : s.prac[section] ? s.prac[section][0] : scope === 'weak' ? s.weakKanji
     : `${s.sections[section]} · ${scope === 'learned' ? s.myKanji : scope}`
   return (
     <div>
-      <Progress n={qs.length} at={i} label={title}
-        right={<>{left != null && <span className="k-timer">{s.time(left)}</span>}{hearts && <HeartRow hearts={hearts.hearts} max={hearts.max} small />}</>} />
+      <Progress n={speed ? 60 : qs.length} at={speed ? 60 - left : i} label={title}
+        right={<>{left != null && <span className={`k-timer ${left <= 10 ? 'is-low' : ''}`}>{s.time(left)}</span>}
+          {speed && <span className="k-score">✓ {num(right)}</span>}
+          {hearts && !practice && <HeartRow hearts={hearts.hearts} max={hearts.max} small />}</>} />
       {outOfHearts ? (
-        <div className="empty">{s.noHearts}<button className="btn" onClick={() => finish(right, answeredN.current || 1)}>{s.continue}</button></div>
+        <div className="empty">{s.noHearts}<button className="btn" onClick={finish}>{s.continue}</button></div>
       ) : (
-        <Question key={i} q={q} s={s} lang={lang}
+        <Question key={i} q={q} s={s} lang={lang} auto={!!speed}
           onAnswer={ok => {
             answeredN.current += 1
-            if (ok) setRight(r => r + 1)
-            api.kanjiAnswer(ok).then(r => setHearts(r.hearts)).catch(() => {})
+            if (ok) { rightN.current += 1; setRight(r => r + 1) }
+            if (!practice) api.kanjiAnswer(ok).then(r => setHearts(r.hearts)).catch(() => {})
           }}
-          onNext={() => { if (i < qs.length - 1) setI(i + 1); else finish(right, qs.length) }} />
+          onNext={() => { if (i < qs.length - 1) setI(i + 1); else finish() }} />
       )}
-      <button className="btn-text k-open" onClick={() => onOpen(q.kanji)}>{q.kanji} →</button>
+      {!speed && q.type !== 'match' && <button className="btn-text k-open" onClick={() => onOpen(q.kanji)}>{q.kanji} →</button>}
     </div>
   )
 }
