@@ -41,6 +41,7 @@ const SettingsTab = page(() => import('./tabs/SettingsTab'))
 const ITTab       = page(() => import('./tabs/ITTab'))
 const KanjiTab    = page(() => import('./tabs/KanjiTab'))
 const KanaTab     = page(() => import('./tabs/KanaTab'))
+const Onboard     = page(() => import('./home/Onboard'))
 
 const PATHS = ['review', 'quiz', 'stats', 'settings', 'it', 'kanji', 'kana']
 // While a new learner does the alphabet first, these wait behind a gentle gate
@@ -86,6 +87,7 @@ export default function App() {
   const [join,   setJoin]   = useState(null)        // not in the channel yet: { channel, url }
   const [lang,   setLangState] = useState(initialLang)
   const [gateOff, setGateOff] = useState(false)     // "open it anyway": the alphabet gate stays away this session
+  const [onboarded, setOnboarded] = useState(false) // finished the first run just now
   useDocumentLang(lang)
 
   // which way the new screen slides in: forward along the tab bar, or back
@@ -177,7 +179,11 @@ export default function App() {
   return (
     <LangContext.Provider value={{ lang, setLang }}>
     <MeContext.Provider value={{ me, reload: loadMe }}>
-    {join ? <JoinGate info={join} /> : (
+    {join ? <JoinGate info={join} /> : me?.home?.onboard && !onboarded ? (
+      <Suspense fallback={<div className="loading jp">読み込み中…</div>}>
+        <Onboard onDone={goal => { setOnboarded(true); loadMe(); if (goal === 'kana') open('kana') }} />
+      </Suspense>
+    ) : (
     <div className="app">
       {path && (
         <header className="topbar">

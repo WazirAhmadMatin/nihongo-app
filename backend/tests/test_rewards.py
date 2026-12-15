@@ -475,3 +475,19 @@ def test_home_counts_todays_quizzes(client, user):
         right = next(c["text"] for c in userdb.load_quiz(uid)["current"]["choices"] if c["correct"])
         client.post("/quiz/answer", json={"answer": right}, headers=h)
     assert client.get("/me", headers=h).json()["today"]["quizzes"] == 1
+
+
+def test_daily_reminder_from_the_first_run(client, user, clock, at):
+    """The reminder time picked in the first run: one message a day until a streak takes over."""
+    uid, h = user
+    client.get("/me", headers=h)
+    bot_user(uid)
+    at("12:00")
+    assert messages(client, uid) == []                     # no goal yet: old users get no new messages
+    client.post("/onboard", json={"goal": "N5", "minutes": 15, "reminder": "19:00"}, headers=h)
+    at("18:30")
+    assert messages(client, uid) == []
+    at("19:05")
+    m = messages(client, uid)
+    assert len(m) == 1 and "15 minutes" in m[0]
+    assert messages(client, uid) == []                     # once a day

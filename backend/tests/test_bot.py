@@ -35,7 +35,7 @@ def test_commands_answer(client, user):
     for i, text in enumerate(["/start", "/help", "財布", "/quiz 2", "/today", "/stats", "/myid",
                               "/add 木漏れ日 こもれび sunlight through leaves", "/mywords"], 10):
         calls = replies_to(client, update(i, text, uid))
-        assert any(ep in ("sendMessage", "sendPoll") for ep, _ in calls), f"no reply to {text}"
+        assert any(ep in ("sendMessage", "sendPoll", "sendPhoto") for ep, _ in calls), f"no reply to {text}"
     myid = [p["text"] for ep, p in replies_to(client, update(99, "/myid", uid)) if ep == "sendMessage"]
     assert str(uid) in myid[0]
 
@@ -174,8 +174,9 @@ def test_stickers_pack_is_made_by_the_owner_and_used(client, user, monkeypatch):
     assert any("addstickers/nihongo_cat_by_" in str(p.get("text", "")) for ep, p in TG_CALLS)
     TG_CALLS.clear()
     replies_to(client, update(9202, "/start", uid))
-    calls = [ep for ep, _ in TG_CALLS if ep != "getMe"]
-    assert calls[:2] == ["sendSticker", "sendMessage"]                                     # sticker, then the welcome
+    calls = [(ep, p) for ep, p in TG_CALLS if ep != "getMe"]
+    assert calls[0][0] == "sendPhoto"                                                      # the welcome card
+    assert calls[0][1]["photo"].endswith("/welcome.jpg") and "Open the app" in str(calls[0][1]["reply_markup"])
     bot._stickers.update(ids=None, checked=0.0)
 
 
@@ -186,7 +187,7 @@ def test_no_sticker_pack_no_problem(client, user):
     bot._stickers.update(ids=None, checked=0.0)
     TG_CALLS.clear()
     replies_to(client, update(9203, "/start", uid))
-    assert "sendMessage" in [ep for ep, _ in TG_CALLS]                                    # the welcome still comes
+    assert "sendPhoto" in [ep for ep, _ in TG_CALLS]                                      # the welcome still comes
     bot._stickers.update(ids=None, checked=0.0)
 
 

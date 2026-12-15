@@ -167,6 +167,12 @@ CREATE TABLE IF NOT EXISTS last_choices (
     data     TEXT,
     PRIMARY KEY (user_id, word_id, mode)
 );
+CREATE TABLE IF NOT EXISTS channel_log (
+    id    {SERIAL},
+    at    {FLOAT},
+    kind  TEXT,
+    ref   TEXT
+);
 """
 TYPES = ({"BIGINT": "BIGINT", "FLOAT": "DOUBLE PRECISION", "SERIAL": "BIGSERIAL PRIMARY KEY"} if IS_PG else
          {"BIGINT": "INTEGER", "FLOAT": "REAL", "SERIAL": "INTEGER PRIMARY KEY AUTOINCREMENT"})

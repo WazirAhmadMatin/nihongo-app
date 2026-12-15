@@ -95,6 +95,11 @@ def channel_check(tg_user: dict = Depends(current_user)):
     userdb.ensure_user(tg_user["id"], tg_user.get("first_name"), tg_user.get("username"))
     return {"member": channel.check(tg_user["id"], fresh=True), **channel.info()}
 
+@app.get("/channel/preview")
+def channel_preview():
+    """The join screen: the channel's real member count and latest posts (public, like the channel)."""
+    return JSONResponse(channel.preview(), headers={"Cache-Control": "public, max-age=300"})
+
 # ── Models ─────────────────────────────────────────────────────────────────────
 class QuizStartRequest(BaseModel):
     level: Optional[str] = None
@@ -905,6 +910,11 @@ def due_reminders(user: dict) -> list[tuple[str, dict]]:
                 out.append(("last_call", {"n": st["current"]}))
             elif now >= (user.get("reminder_time") or "20:00") and rewards._once(c, uid, f"msg:risk:{day}"):
                 out.append(("risk", {"n": st["current"], "naps": f.n("naps")}))
+        elif (not st["studied_today"] and now >= (user.get("reminder_time") or "20:00")
+              and home.goal_of(uid) and rewards._once(c, uid, f"msg:daily:{day}")):
+            # the daily reminder set in the first run (no streak yet: the streak message covers the rest)
+            w = home.word_of_day(uid, user)
+            out.append(("daily", {"m": home.minutes_of(user.get("new_per_day")), "word": w["kanji"]}))
     return out
 
 
@@ -929,6 +939,9 @@ async def run_reminders(request: Request, key: Optional[str] = None):
                 elif kind == "kanji_due":
                     text = tr(user, kind, n=v["n"])
                     button = bot.open_app_button(user, tr(user, "kanji_btn"), "#kanji")
+                elif kind == "daily":
+                    text = tr(user, kind, m=v["m"], word=v["word"])
+                    button = bot.open_app_button(user, tr(user, "daily_btn"))
                 elif kind == "risk":
                     text = tr(user, kind, n=v["n"]) + (tr(user, "risk_nap") if v["naps"] else "")
                     button = bot.open_app_button(user, tr(user, "keep_streak"), "#review")

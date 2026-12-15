@@ -104,3 +104,61 @@ def check(uid: int, fresh: bool = False) -> bool:
         return True                      # can't tell: let them in (the owner was alerted)
     remember(uid, ok)
     return ok
+
+
+# ── What the join screen shows: the real member count and the channel's latest posts ──
+MEMBERS_EVERY = 3600                     # ask Telegram for the member count at most once an hour
+_members = {"n": None, "at": 0.0}
+
+
+def members() -> int | None:
+    """The channel's member count (Telegram's getChatMemberCount), or None if it can't be had."""
+    if not enabled():
+        return None
+    if _members["n"] is not None and time.time() - _members["at"] < MEMBERS_EVERY:
+        return _members["n"]
+    q = urllib.parse.urlencode({"chat_id": channel()})
+    try:
+        with urllib.request.urlopen(f"https://api.telegram.org/bot{os.environ['BOT_TOKEN']}/getChatMemberCount?{q}",
+                                    timeout=3) as r:
+            _members.update(n=int(json.loads(r.read())["result"]), at=time.time())
+    except Exception as e:
+        log.info("member count failed: %s", e)
+        _members["at"] = time.time() - MEMBERS_EVERY + 300          # try again in 5 minutes
+    return _members["n"]
+
+
+def log_post(kind: str, ref: str) -> None:
+    """Remember a channel post (channel_posts.run) for the join screen's previews."""
+    with userdb.conn() as c:
+        c.execute("INSERT INTO channel_log(at, kind, ref) VALUES (?,?,?)", (time.time(), kind, str(ref or "")[:200]))
+
+
+def _show(kind: str, ref: str) -> dict | None:
+    import vocab
+    first = (ref or "").split(",")[0]
+    w = vocab.BY_ID.get(first)
+    if kind == "kanji" and first:
+        return {"kind": "kanji", "big": first}
+    if kind == "phrase":
+        import channel_posts
+        p = next((x for x in channel_posts.phrases() if x["id"] == first), None)
+        return p and {"kind": "phrase", "big": p["phrase"], "reading": p.get("reading", ""), "en": p.get("meaning", ""),
+                      "fa": ""}
+    if w:
+        return {"kind": kind, "big": w["kanji"], "reading": w["reading"], "en": w["english"], "fa": w.get("persian") or ""}
+    return None
+
+
+def preview(limit: int = 6) -> dict:
+    """The join screen's data: channel name and link, real member count, the latest posts."""
+    with userdb.conn() as c:
+        rows = c.execute("SELECT at, kind, ref FROM channel_log ORDER BY id DESC LIMIT ?", (limit * 2,)).fetchall()
+    posts = []
+    for r in rows:
+        x = _show(r["kind"], r["ref"])
+        if x:
+            posts.append({**x, "at": r["at"]})
+        if len(posts) == limit:
+            break
+    return {"channel": channel(), "url": url(), "members": members(), "posts": posts}

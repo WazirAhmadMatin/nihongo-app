@@ -64,3 +64,61 @@ export const HS = {
     backToday: 'برگشت به امروز',
   },
 }
+
+// The first run (after joining the channel): goal on a train line, a first word, the daily plan.
+export const OB = {
+  en: {
+    goalTitle: "What's your goal?",
+    kana: 'Kana', kanaSub: 'I can’t read Japanese letters yet',
+    nextStop: 'Next stop:', jlpt: lv => `JLPT ${lv}`, alphabet: 'the alphabet',
+    route: (a, b) => a === b ? `Your line starts at ${a}` : `Your line: ${a} → ${b}`,
+    examDate: 'Exam date:', noDate: 'Not set', go: s => `Next Stop: ${s}`,
+    firstTitle: 'Your first win in 30 seconds!',
+    tapHear: 'Tap to hear', noSound: 'No sound? Continue',
+    learned: 'You learned your first word! 🎉', keepGoing: 'Keep going! 🚀',
+    planTitle: 'Your plan', minPerDay: 'min/day', less: 'Fewer minutes', more: 'More minutes',
+    etaIn: n => `in ${n} ${String(n) === '1' ? 'month' : 'months'}`,
+    reminder: 'Reminder time:', reminderOff: 'Off', reminderNote: 'The bot sends you a message at this time.',
+    start: 'Start my first day', freeNote: 'Streak starts today · 100% free',
+    saving: 'Saving…', failed: "Couldn't save. Check your connection and try again.",
+    step: (a, b) => `Step ${a} of ${b}`,
+  },
+  fa: {
+    goalTitle: 'هدفتان چیست؟',
+    kana: 'کانا', kanaSub: 'هنوز حروف ژاپنی را نمی‌توانم بخوانم',
+    nextStop: 'ایستگاه بعد:', jlpt: lv => `JLPT ${lv}`, alphabet: 'الفبا',
+    route: (a, b) => a === b ? `خط شما از \u2068${a}\u2069 شروع می‌شود` : `خط شما: \u2068${a}\u2069 ← \u2068${b}\u2069`,
+    examDate: 'تاریخ آزمون:', noDate: 'تعیین نشده', go: s => `ایستگاه بعد: \u2068${s}\u2069`,
+    firstTitle: 'اولین موفقیت شما در ۳۰ ثانیه!',
+    tapHear: 'برای شنیدن بزنید', noSound: 'صدا پخش نمی‌شود؟ ادامه',
+    learned: 'اولین واژه‌تان را یاد گرفتید! 🎉', keepGoing: 'ادامه بدهیم! 🚀',
+    planTitle: 'برنامهٔ شما', minPerDay: 'دقیقه در روز', less: 'کم کردن دقیقه‌ها', more: 'زیاد کردن دقیقه‌ها',
+    etaIn: n => `در ${n} ماه`,
+    reminder: 'ساعت یادآوری:', reminderOff: 'خاموش', reminderNote: 'ربات در این ساعت به شما پیام می‌دهد.',
+    start: 'شروع اولین روز', freeNote: 'زنجیرهٔ روزها از امروز شروع می‌شود · کاملاً رایگان',
+    saving: 'در حال ذخیره…', failed: 'ذخیره نشد. اینترنت را بررسی کنید و دوباره امتحان کنید.',
+    step: (a, b) => `قدم ${a} از ${b}`,
+  },
+}
+
+// The join screen, styled as a daily pass
+export const JS = {
+  en: {
+    pass: 'VIP Daily Pass', join: c => `Join ${c}`, learners: n => `${n} learners`,
+    live: 'Live channel post previews', every: 'Posted every day',
+    kinds: { word: 'Word of the day', trio: '3 words', week: 'Words of the week', kanji: 'Kanji of the day', blank: 'Fill the blank', phrase: 'Daily phrases', quiz: 'Quiz' },
+    samples: [['猫', 'Word of the day'], ['日常会話', 'Daily phrases'], ['漢字', 'Kanji of the day'], ['クイズ', 'Quizzes']],
+    ago: m => m < 60 ? `${Math.max(1, m)} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} d ago`,
+    joined: 'I joined', still: "You're not in the channel yet. Join it, then tap \"I joined\" again.",
+    free: 'Free. 5 short posts a day: words, kanji, phrases and quizzes.',
+  },
+  fa: {
+    pass: 'بلیت روزانهٔ \u2068VIP\u2069', join: c => `عضویت در ${c}`, learners: n => `${n} زبان‌آموز`,
+    live: 'پیش‌نمایش زندهٔ پست‌های کانال', every: 'هر روز منتشر می‌شود',
+    kinds: { word: 'واژهٔ روز', trio: '۳ واژه', week: 'واژه‌های هفته', kanji: 'کانجی روز', blank: 'جای خالی', phrase: 'عبارت‌های روزمره', quiz: 'آزمونک' },
+    samples: [['猫', 'واژهٔ روز'], ['日常会話', 'عبارت‌های روزمره'], ['漢字', 'کانجی روز'], ['クイズ', 'آزمونک']],
+    ago: m => m < 60 ? `${Math.max(1, m)} دقیقه پیش` : m < 1440 ? `${Math.round(m / 60)} ساعت پیش` : `${Math.round(m / 1440)} روز پیش`,
+    joined: 'عضو شدم', still: 'هنوز عضو کانال نشده‌اید. عضو شوید و بعد دوباره «عضو شدم» را بزنید.',
+    free: 'رایگان. روزی ۵ پست کوتاه: واژه، کانجی، عبارت و آزمونک.',
+  },
+}

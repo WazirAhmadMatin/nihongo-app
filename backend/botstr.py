@@ -27,6 +27,11 @@ STR = {
         "kanji_on": "On'yomi", "kanji_kun": "Kun'yomi", "kanji_words": "Words",
         "kanji_strokes": "{n} strokes",
         "add_btn": "➕ Add to my reviews",
+        "welcome_card": ("<b>Learn Japanese on Telegram! 🇯🇵</b>\nMaster vocab daily with bite-sized fun.\n\n"
+                         "こんにちは {name}! Tap <b>Open the app</b>: pick your goal and learn your first word in 30 seconds."),
+        "open_now": "⚡ Open the app",
+        "daily": "🐱 Your {m} minutes of Japanese are ready. Today's word: <b>{word}</b>",
+        "daily_btn": "⚡ Start today",
         "welcome": ("🌸 <b>こんにちは {name}!</b>\n\n"
                     "I'm your Japanese vocabulary coach (JLPT N5–N1, 9,000+ words).\n\n"
                     "• Tap <b>Open Nihongo</b> for reviews, quizzes and stats\n"
@@ -138,6 +143,11 @@ STR = {
         "kanji_on": "خوانش چینی (اون‌یومی)", "kanji_kun": "خوانش ژاپنی (کون‌یومی)", "kanji_words": "واژه‌ها",
         "kanji_strokes": "{n} خط",
         "add_btn": "➕ افزودن به مرورهای من",
+        "welcome_card": ("<b>ژاپنی را در تلگرام یاد بگیرید! 🇯🇵</b>\nهر روز با درس‌های کوتاه و سرگرم‌کننده واژه‌های تازه بیاموزید.\n\n"
+                         "こんにちは {name}! روی <b>باز کردن برنامه</b> بزنید، هدفتان را انتخاب کنید و در ۳۰ ثانیه اولین واژه‌تان را یاد بگیرید."),
+        "open_now": "⚡ باز کردن برنامه",
+        "daily": "🐱 {m} دقیقه تمرین ژاپنیِ امروزتان آماده است. واژهٔ امروز: <b>{word}</b>",
+        "daily_btn": "⚡ شروع امروز",
         "welcome": ("🌸 <b>こんにちは {name}!</b>\n\n"
                     "من مربی واژگان ژاپنی شما هستم (JLPT N5 تا N1، بیش از ۹٬۰۰۰ واژه).\n\n"
                     "• برای مرور، آزمونک و آمار روی <b>باز کردن Nihongo</b> بزنید\n"
