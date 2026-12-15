@@ -1,0 +1,49 @@
+# Nihongo app: rules for Claude
+
+A Telegram bot (@NihongoVocabBot) and Mini App for learning Japanese (JLPT N5–N1 vocabulary,
+kana course, kanji section, IT Japanese). Users must join the channel @NihongoLandRN5.
+
+## Stack
+- `backend/`: FastAPI + python-telegram-bot, deployed on Vercel (webhook). Entry `main.py`, bot `bot.py`.
+- `frontend/`: React + Vite Mini App, deployed on Vercel.
+- User progress: Neon Postgres in production (`DATABASE_URL`), SQLite locally and in tests.
+- Vocabulary: `backend/data/jlpt_vocab.sqlite` (read-only, shipped with the backend).
+- Voices: Style-Bert-VITS2 in GitHub Actions ("Voices (natural)" workflow, `voices-sbv2.yml`).
+  Cast: 小春音アミ よふかし (narrator), ささやきB (second woman), JVNV M1 (man), tune=calm.
+
+## Commands
+- Backend tests (SQLite): `cd backend && python -m pytest -q tests` (about 2 minutes)
+- Backend tests (Postgres): same, with `DATABASE_URL=postgresql://...` set to a throwaway database
+- One test file: `cd backend && python -m pytest -q tests/test_kana.py`
+- Frontend build: `cd frontend && npm ci && npm run build`
+- Content checks: `python tools/check_phrases.py`, `python tools/check_it.py`
+- Content sources and their build scripts: `data/kana/kana.txt` → `tools/build_kana.py`;
+  `data/kanji/content.tsv` → `tools/build_kanji_learn.py`; `data/persian*/` → `tools/load_persian.py`.
+
+## Workflow (standing rules from the owner)
+- Never commit to `main` and never force-push it. Branch from `main` → PR → wait for CI → squash-merge.
+  The owner has given standing permission to squash-merge once CI is green; no need to ask.
+- Run the tests on both SQLite and Postgres before merging (CI runs both; both must pass).
+- Batch changes into few merges: Vercel's free plan allows ~100 deploys a day, and only `main` is built.
+- Stay strictly on free plans. Never upgrade or add a paid service.
+- Never put secrets in GitHub (tokens, `DATABASE_URL`, `CRON_SECRET`, API keys). They live in Vercel env vars.
+- Never set `DEV_MODE=1` in production (it turns off Telegram login checks).
+
+## Content rules
+- Persian must be Iranian Persian (فارسی ایران), never Dari. No Dari alternatives next to a word
+  (بیمارستان, not "بیمارستان، شفاخانه"; ژاپن, not جاپان). Examples mention Iran, not Afghanistan.
+  Use the `persian-reviewer` subagent on new or changed Persian text.
+- Copyrighted books are used only as a topic map. All wording (Japanese, English, Persian) must be
+  our own; `tools/check_phrases.py` / `check_it.py --book` catch copied 12+ character runs.
+- Kanji rows get `reviewed=1` only after a native speaker checks them.
+
+## Channel and owner features
+- Channel: 5 posts a day at 08/11/14/17/20 JST. Never use time-of-day wording ("good morning"):
+  readers are worldwide.
+- IT Japanese section is owner-only (`ADMIN_CHAT_ID` / `IT_USERS`).
+- Owner bot commands: `/admin` (usage, retention, taps), `/givehearts <@username or id> [n]`.
+
+## Claude Code setup in this repo
+- `.claude/hooks/guard.py` blocks edits to `.env*` files, lock files and `DEV_MODE=1` in deploy config.
+- `.claude/hooks/run_related_test.py` runs the matching backend test file after each backend edit.
+- `/ship` (`.claude/skills/ship`) runs the release routine above.
