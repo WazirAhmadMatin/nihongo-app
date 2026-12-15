@@ -176,11 +176,11 @@ STR = {
         "level_line": "{mastered} بلدم، {learning} در حال یادگیری / {total}",
         "needs_practice": "\n<b>نیاز به تمرین:</b> ",
         "full_stats": "📈 آمار کامل",
-        "lb_empty": "🏆 هنوز کسی در رتبه‌بندی نیست.\nبا /name نام‌شما شرکت کنید",
+        "lb_empty": "🏆 هنوز کسی در رتبه‌بندی نیست.\nبا /name و یک نام نمایشی شرکت کنید",
         "lb_row": "{medal} {name}: {n} پاسخ، 🔥{streak}",
         "lb_you": " ← شما",
         "lb_title": "🏆 <b>این هفته</b>\n",
-        "lb_hidden": "\n\nشما پنهان هستید. با /name نام‌شما شرکت کنید",
+        "lb_hidden": "\n\nشما پنهان هستید. با /name و یک نام نمایشی شرکت کنید",
         "settings": ("⚙️ <b>تنظیمات</b>\n"
                      "سطح: <b>{level}</b>  ← /level N3\n"
                      "واژه تازه در روز: <b>{perday}</b>  ← /perday 15\n"
@@ -196,7 +196,7 @@ STR = {
         "level_set": "سطح شد {level}",
         "usage_perday": "روش استفاده: /perday 10",
         "perday_set": "{n} واژه تازه در روز",
-        "usage_name": "روش استفاده: /name نام‌شما  (یا /name off برای پنهان شدن)",
+        "usage_name": "روش استفاده: /name و بعد نام دلخواه (یا /name off برای پنهان شدن)",
         "name_off": "شما از رتبه‌بندی پنهان شدید",
         "name_set": "شما با نام {name} در رتبه‌بندی هستید",
         "usage_exam": "روش استفاده: /exam 2026-12-06  (یا /exam off)",
