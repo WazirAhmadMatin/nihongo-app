@@ -5,7 +5,7 @@ comes before the rest of the app until both final tests are passed (they can put
 
 Progress lives in counters:
   kana:choice      1 yes · 2 no (I can read kana) · 3 later (asked, put off)
-  kana:l:<lesson>  best score in % (a lesson counts as done once finished; checkpoints and tests at PASS)
+  kana:l:<lesson>  best score in % (a lesson is done at LEARN_PASS; checkpoints and tests at PASS)
   kana:m:<kana>    how often a kana was missed lately (weak kana for practice; goes down when right)
 """
 import json
@@ -19,6 +19,7 @@ LESSONS = DATA["lessons"]
 BY_ID = {L["id"]: L for L in LESSONS}
 ITEMS = {it["k"] for L in LESSONS for it in L["items"]}
 PASS = 80                                   # % for checkpoints and final tests
+LEARN_PASS = 50                             # % for a lesson's own quiz (missed kana come back in practice)
 CHOICES = {"yes": 1, "no": 2, "later": 3}
 PAW = {"learn": 3, "marks": 3, "combo": 3, "extra": 3, "check": 5, "test": 15}
 
@@ -53,7 +54,7 @@ def _done(rows: dict) -> set:
     done = set()
     for L in LESSONS:
         v = rows.get(f"kana:l:{L['id']}")
-        if v is not None and (L["kind"] not in ("check", "test") or v >= PASS):
+        if v is not None and v >= (PASS if L["kind"] in ("check", "test") else LEARN_PASS):
             done.add(L["id"])
     for test in ("HT", "KT"):
         if test in done:
@@ -115,7 +116,7 @@ def overview(uid: int) -> dict:
                   key=lambda k: -rows[f"kana:m:{k}"])
     learned = sorted({it["k"] for L in LESSONS if L["id"] in done for it in L["items"]})
     return {"lessons": LESSONS, "look_alike": DATA["look_alike"], "done": sorted(done), "open": sorted(open_),
-            "best": best, "weak": weak[:20], "learned": learned, "pass": PASS, "status": status(uid)}
+            "best": best, "weak": weak[:20], "learned": learned, "pass": PASS, "learn_pass": LEARN_PASS, "status": status(uid)}
 
 
 def finish(uid: int, lesson_id: str, correct: int, total: int, missed: list, right: list) -> dict:

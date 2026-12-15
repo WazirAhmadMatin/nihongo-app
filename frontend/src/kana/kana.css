@@ -124,3 +124,6 @@
 .a-cell.is-on small { color: #fff; }
 .a-cell.is-empty { background: none; box-shadow: none; cursor: default; }
 @media (prefers-reduced-motion: reduce) { .a-glyph, .a-cover-row span, .a-word-big { animation: none; } .a-node.is-here .a-node-dot, .a-sound.is-on { animation: none; } }
+.a-meet .k-actionbar { width: 100%; }
+.a-word-mean > * { text-align: right; }
+[dir=rtl] .a-word-mean > * { text-align: left; }

@@ -187,7 +187,11 @@ function Lesson({ o, L, onDone, onNext, onAgain }) {
   const [s, lang] = useS()
   const { num } = useT()
   const learnedItems = useMemo(() => allItems(o).filter(it => o.learned.includes(it.k)), [o])
-  const pool = useMemo(() => [...L.items, ...learnedItems, ...allItems(o).filter(it => !it.rare)], [o, L, learnedItems])
+  // wrong answers come from what the learner has seen; the whole course only when that is too little
+  const pool = useMemo(() => {
+    const seen = [...L.items, ...itemsOf(o, L.from || []), ...learnedItems].filter(it => !it.rare)
+    return new Set(seen.map(it => it.r)).size >= 4 ? seen : [...seen, ...allItems(o).filter(it => !it.rare)]
+  }, [o, L, learnedItems])
   const isTest = L.kind === 'check' || L.kind === 'test'
   const [phase, setPhase] = useState(isTest ? 'cover' : 'cover')    // cover | learn | quiz | done
   const [i, setI] = useState(0)
@@ -206,7 +210,7 @@ function Lesson({ o, L, onDone, onNext, onAgain }) {
   function finish(r) {
     api.kanaFinish(L.id, r.correct, r.total, r.missed, r.right).then(x => {
       setResult({ ...x, ...r }); setPhase('done'); haptic(x.passed ? 'success' : 'warning')
-    }).catch(() => { setResult({ ...r, passed: !isTest || 100 * r.correct / r.total >= o.pass, offline: true }); setPhase('done') })
+    }).catch(() => { setResult({ ...r, passed: 100 * r.correct / r.total >= (isTest ? o.pass : o.learn_pass), offline: true }); setPhase('done') })
   }
   function nextStep() {
     haptic('tick')
@@ -291,7 +295,8 @@ function WordCard({ it }) {
   const [s, lang] = useS()
   if (it.rare) return null
   return (
-    <button className="a-word" onClick={() => sayWord(it)}>
+    <div className="a-word" role="button" tabIndex={0} onClick={() => sayWord(it)}
+      onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && sayWord(it)}>
       <span className="a-emoji" aria-hidden="true">{it.emoji}</span>
       <span className="a-word-main">
         <b className="jp" lang="ja"><Marked word={it.word.w} k={it.k} /></b>
@@ -300,7 +305,7 @@ function WordCard({ it }) {
       <span className="a-word-mean"><span dir={lang === 'fa' ? 'rtl' : 'ltr'}>{it.word[lang]}</span>
         <small dir={lang === 'fa' ? 'ltr' : 'rtl'}>{it.word[other(lang)]}</small></span>
       <SoundBtn id={it.wsnd} onClick={() => sayWord(it)} label={s.listen} />
-    </button>
+    </div>
   )
 }
 
@@ -461,7 +466,7 @@ function Done({ L, r, o, onDone, onNext, onAgain }) {
       <Art id={passed ? 'done' : 'notebook'} size={130} />
       <h2 className="it-title">{passed ? (L.kind === 'test' ? s.testDone : L.kind === 'check' ? s.checkDone : s.done) : s.notYet}</h2>
       {r.total > 0 && <p className="k-done-score">{s.score(num(r.correct), num(r.total))}</p>}
-      {!passed && <p>{s.notYetSub(num(o.pass))}</p>}
+      {!passed && <p>{s.notYetSub(num(L.kind === 'check' || L.kind === 'test' ? o.pass : o.learn_pass))}</p>}
       {passed && L.items.length > 0 && <>
         <p className="k-eyebrow">{s.learnedNow}</p>
         <div className="a-recap jp" lang="ja">{L.items.map(it => <button key={it.k} onClick={() => sayItem(it)}>{it.k}<small dir="ltr">{it.r}</small></button>)}</div>

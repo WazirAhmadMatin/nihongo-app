@@ -68,7 +68,8 @@ def test_lessons_open_one_by_one_and_tests_skip_ahead(client, locked_user):
     # the same lesson again pays nothing more; right answers take a kana off the weak list
     r = client.post("/kana/finish", json={"lesson": "H1", "correct": 10, "total": 10, "right": ["あ"]}, headers=h).json()
     assert r["paw_earned"] == 0 and client.get("/kana", headers=h).json()["weak"] == []
-    # a checkpoint needs PASS %
+    # a lesson needs LEARN_PASS %, a checkpoint PASS %
+    assert not client.post("/kana/finish", json={"lesson": "H2", "correct": 2, "total": 10}, headers=h).json()["passed"]
     assert not client.post("/kana/finish", json={"lesson": "C1", "correct": 5, "total": 10}, headers=h).json()["passed"]
     # passing the hiragana test counts every hiragana lesson as done and opens katakana
     r = client.post("/kana/finish", json={"lesson": "HT", "correct": 18, "total": 20}, headers=h).json()
