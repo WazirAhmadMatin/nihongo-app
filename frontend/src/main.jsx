@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client'
 import { LazyMotion, MotionConfig } from 'motion/react'
 import App from './App.jsx'
 import { BASE, reportError } from './api'
+import { isStaleChunk, reloadForUpdate } from './update'
 import '@fontsource-variable/vazirmatn'
 import '@fontsource-variable/fredoka'
 import './index.css'
@@ -10,8 +11,14 @@ import './index.css'
 // Wake the server while the app is still starting (free hosting sleeps when idle)
 fetch(`${BASE}/health`).catch(() => {})
 
-window.addEventListener('error', e => reportError(e.message, `${e.filename}:${e.lineno}`))
-window.addEventListener('unhandledrejection', e => reportError(e.reason?.message || e.reason, 'promise'))
+// An old copy of the app asking for files a new deploy removed is not a bug (opening the
+// screen reloads the app, see update.js): don't report it. Never reload in the middle of a screen.
+window.addEventListener('error', e => {
+  if (!isStaleChunk(e.message)) reportError(e.message, `${e.filename}:${e.lineno}`)
+})
+window.addEventListener('unhandledrejection', e => {
+  if (!isStaleChunk(e.reason)) reportError(e.reason?.message || e.reason, 'promise')
+})
 
 // Motion's features load after the first screen; animations follow the phone's "reduce motion" setting
 const motionFeatures = () => import('./motion/features').then(m => m.default, () => ({}))
@@ -19,7 +26,7 @@ const motionFeatures = () => import('./motion/features').then(m => m.default, ()
 // A crash shows a short message with a reload button instead of a blank screen
 class ErrorBoundary extends React.Component {
   state = { failed: false }
-  static getDerivedStateFromError() { return { failed: true } }
+  static getDerivedStateFromError(err) { return { failed: !(isStaleChunk(err) && reloadForUpdate()) } }
   componentDidCatch(err, info) { reportError(err?.message || err, info?.componentStack?.split('\n')[1]?.trim()) }
   render() {
     if (!this.state.failed) return this.props.children

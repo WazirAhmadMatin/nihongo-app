@@ -10,7 +10,20 @@ export function authHeaders() {
 
 const wait = ms => new Promise(r => setTimeout(r, ms))
 
+// Saves on their way to the server (answers, grades): a reload for a new version waits for them
+let saving = 0
+export async function savesDone(maxMs = 8000) {
+  const end = Date.now() + maxMs
+  while (saving > 0 && Date.now() < end) await wait(100)
+}
+
 async function req(method, path, body) {
+  if (method === 'GET') return send_(method, path, body)
+  saving += 1
+  try { return await send_(method, path, body) } finally { saving -= 1 }
+}
+
+async function send_(method, path, body) {
   const send = () => fetch(`${BASE}${path}`, {
     method,
     headers: { 'Content-Type': 'application/json', ...authHeaders() },
@@ -135,11 +148,17 @@ export const api = {
 
 // Crashes on the phone are sent to the server, which alerts the admin (at most 3 per visit)
 let reported = 0
+// Only the screen name (#review), never Telegram's sign-in data that can sit in the address
+function screenName() {
+  const h = location.hash.slice(1)
+  return /^[a-z]+$/.test(h) ? `#${h}` : ''
+}
+
 export function reportError(message, where = '') {
   if (reported >= 3) return
   reported += 1
   fetch(`${BASE}/client-error`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message: String(message).slice(0, 500), where: `${where} ${location.hash}`.slice(0, 300) }),
+    body: JSON.stringify({ message: String(message).slice(0, 500), where: `${where} ${screenName()}`.slice(0, 300) }),
   }).catch(() => {})
 }

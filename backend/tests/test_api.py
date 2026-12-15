@@ -79,6 +79,9 @@ def test_phone_crash_report(client, monkeypatch):
     monkeypatch.setattr(alerts, "_last", {})
     assert client.post("/client-error", json={"message": "x is undefined", "where": "QuizTab"}).json()["ok"]
     assert "x is undefined" in sent[0]
+    # an old app copy sending the whole address: Telegram's sign-in data never reaches the alert
+    client.post("/client-error", json={"message": "y failed", "where": "at Lazy #tgWebAppData=query_id%3Dabc%26user%3D1"})
+    assert "y failed" in sent[1] and "tgWeb" not in sent[1] and "query_id" not in sent[1]
 
 
 def test_alerts_off_without_admin(monkeypatch):

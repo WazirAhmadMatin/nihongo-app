@@ -6,7 +6,7 @@ Vocabulary: data/jlpt_vocab.sqlite (read-only, JLPT N5–N1)   → vocab.py
 User data:  data/users.sqlite (progress, reviews, settings)   → userdb.py
 Login:      Telegram Mini App initData, verified in auth.py
 """
-import asyncio, hashlib, hmac, os, random
+import asyncio, hashlib, hmac, os, random, re
 from contextlib import asynccontextmanager
 from collections import defaultdict
 from typing import Optional
@@ -304,7 +304,9 @@ class ClientError(BaseModel):
 @app.post("/client-error")
 def client_error(err: ClientError):
     """The app reports crashes that happen on the user's phone."""
-    alerts.report("app (phone)", detail=f"{err.message[:500]}\n{(err.where or '')[:300]}")
+    # Older app copies sent the whole address, which can hold Telegram's sign-in data
+    where = re.sub(r"#?tgWeb\S*", "", err.where or "")
+    alerts.report("app (phone)", detail=f"{err.message[:500]}\n{where[:300]}")
     return {"ok": True}
 
 # ── Me / settings ──────────────────────────────────────────────────────────────
