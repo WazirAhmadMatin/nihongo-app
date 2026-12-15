@@ -64,8 +64,8 @@ async function play(id, part) {
   track('voice', `${id.slice(0, 2)}:${part}`)
 }
 
-/** part: "word" plays only the word; "sentence" plays only its example sentence. */
-export default function WordVoice({ word, label = 'Listen', part = 'word' }) {
+/** part: "word" plays only the word; "sentence" plays only its example sentence. text: a pill with a label. */
+export default function WordVoice({ word, label = 'Listen', part = 'word', text = null }) {
   const [on, setOn] = useState(playingKey)
   useEffect(() => {
     listeners.add(setOn)
@@ -76,10 +76,11 @@ export default function WordVoice({ word, label = 'Listen', part = 'word' }) {
   if (part === 'sentence' && (!splits || !splits[word.id])) return null
   const key = `${word.id}:${part}`
   return (
-    <button type="button" className={`word-voice ${part === 'sentence' ? 'is-sentence' : ''} ${on === key ? 'is-on' : ''}`}
+    <button type="button" className={`word-voice ${part === 'sentence' ? 'is-sentence' : ''} ${text ? 'is-pill' : ''} ${on === key ? 'is-on' : ''}`}
       aria-label={label} data-track="voice"
       onClick={e => { e.stopPropagation(); play(word.id, part) }}>
-      <Icon name="sound" size={part === 'sentence' ? 16 : 18} />
+      <Icon name="sound" size={part === 'sentence' && !text ? 16 : 18} />
+      {text && <span>{text}</span>}
     </button>
   )
 }

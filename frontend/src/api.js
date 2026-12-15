@@ -68,6 +68,8 @@ export const api = {
   // me
   me:          ()       => get('/me'),
   saveSettings:(values) => put('/me/settings', values),
+  onboard:     (answers) => post('/onboard', answers),
+  wordDone:    ()       => post('/home/word/done'),
 
   // spaced repetition
   reviewQueue: (limit = 30)        => get(`/review/queue?limit=${limit}`),

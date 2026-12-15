@@ -19,13 +19,13 @@ HERE = os.path.dirname(__file__)
 FONTS = os.path.join(HERE, "data", "fonts")
 STICKERS = os.path.join(HERE, "data", "stickers")
 W, H = 1080, 1350
-INK, HINT, ACCENT, ACCENT_DEEP = "#22254a", "#6c7197", "#5b5bf0", "#3a37b8"
-SUNKEN, SUN_SOFT = "#f1f2fd", "#ffe9a8"
+INK, HINT, ACCENT, ACCENT_DEEP = "#16202a", "#64717d", "#0fa595", "#0b8679"
+SUNKEN, SUN_SOFT = "#e8eeef", "#ffe9a8"
 THEMES = {
-    "day":   dict(bg="#eef0ff", blobs=("#ffe1ec", "#dceaff", "#ffe1ec", "#dceaff"), dots="#dfe2fb",
+    "day":   dict(bg="#f3f6f6", blobs=("#dbf3ef", "#fff3cc", "#dbf3ef", "#fde3e3"), dots="#dde5e7",
                   head=HINT, foot=ACCENT_DEEP, cats=("study", "yatta", "streak")),
-    "night": dict(bg="#191a33", blobs=("#2b2452", "#1e2b55", "#2b2452", "#1e2b55"), dots="#26284a",
-                  head="#a7abd6", foot="#b9b8ff", cats=("oyasumi",)),
+    "night": dict(bg="#121519", blobs=("#163631", "#3b3215", "#163631", "#3d1f22"), dots="#232931",
+                  head="#8d98a5", foot="#4fe3cf", cats=("oyasumi",)),
 }
 LETTERS = "ABCD"
 
@@ -140,7 +140,7 @@ def _top(card_h):
 
 def _dash(d, y):
     for i in range(130, W - 130, 28):
-        d.line((i, y, i + 14, y), fill="#d5d9f2", width=4)
+        d.line((i, y, i + 14, y), fill="#d9e2e5", width=4)
 
 
 def _marked(d, line, x, y, font, target):
@@ -509,7 +509,7 @@ def _strokes_img(paths, size, upto=None, last=False, nums=None, line=None):
     n = len(paths) if upto is None else upto
     for i, p in enumerate(paths[:n]):
         pts = [(a * sc, b * sc) for a, b in svg_points(p)]
-        color = "#ff6f9f" if last and i == n - 1 else (INK if not last else "#8b90b8")
+        color = "#ff6f9f" if last and i == n - 1 else (INK if not last else "#8d98a5")
         if len(pts) > 1:
             d.line(pts, fill=color, width=width, joint="curve")
             for q in (pts[0], pts[-1]):
@@ -549,9 +549,9 @@ def render_kanji_day(k: dict, strokes: dict | None, bot: str | None = None, rng=
     # a faint cross, like squared practice paper
     cxm, cym = (box[0] + box[2]) // 2, (box[1] + box[3]) // 2
     for a in range(box[0] + 20, box[2] - 20, 22):
-        d.line((a, cym, a + 10, cym), fill="#d5d9f2", width=3)
+        d.line((a, cym, a + 10, cym), fill="#d9e2e5", width=3)
     for b in range(box[1] + 20, box[3] - 20, 22):
-        d.line((cxm, b, cxm, b + 10), fill="#d5d9f2", width=3)
+        d.line((cxm, b, cxm, b + 10), fill="#d9e2e5", width=3)
     if paths:
         # numbers on the big kanji only while they stay readable; the grid below shows the order anyway
         big = _strokes_img(paths, 300, nums=strokes.get("n") if n <= 10 else None)

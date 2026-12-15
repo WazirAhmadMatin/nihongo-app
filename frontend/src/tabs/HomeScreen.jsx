@@ -1,5 +1,5 @@
 // Home: the study-buddy cat with today's plan, streak and exam chips, and the sections.
-import { useT } from '../i18n'
+import { useT, meaningOf } from '../i18n'
 import { Art, sceneFor } from '../art'
 import CatClip from '../CatClip'
 import Icon from '../Icon'
@@ -11,6 +11,10 @@ import Guide, { guideSeen } from '../Guide'
 import { AlphabetAsk, AlphabetCard } from '../kana/Ask'
 import { AS } from '../kana/strings'
 import Press from '../motion/Press'
+import Town from '../home/Town'
+import Tutor from '../home/Tutor'
+import { HS } from '../home/strings'
+import '../home/home.css'
 
 // Tap the cat: it purrs (or, after many taps, gets grumpy). Taps go to the server in batches.
 function PetCat({ scene }) {
@@ -36,40 +40,62 @@ function PetCat({ scene }) {
   )
 }
 
-// Today's three steps, always in view: what to do next is never a guess
-function TodaySteps({ me, todo, onOpen }) {
-  const { t, num } = useT()
-  const today = me?.today, lv = me?.levels, hearts = me?.hearts
-  if (!today) return null
-  const owned = lv?.next ? (lv.path?.[lv.current] || []).length : 0
-  const steps = [
-    { id: 'review', icon: 'cards', go: 'review', title: t('stepReview'), done: todo === 0,
-      note: todo ? t('left', todo) : today.done ? t('stepDoneN', today.done) : t('stepNothing') },
-    { id: 'quiz', icon: 'quiz', go: 'quiz', title: t('stepQuiz'), done: today.quizzes > 0,
-      note: today.quizzes > 0 ? t('stepQuizDone', today.quizzes) : hearts ? t('stepHearts', hearts.hearts) : '' },
-    { id: 'level', icon: 'trophy', go: 'stats', title: lv?.next ? t('stepLevel', lv.next) : t('stepAllOpen'), done: !lv?.next,
-      note: lv?.next ? t('stepMedals', owned, lv.need) : '', medals: lv?.next ? [owned, lv.need] : null },
-  ]
-  const next = steps.find(s => !s.done)?.id
-  function go(s) {
-    if (s.go === 'stats') try { localStorage.setItem('statsView', 'overview') } catch { /* storage off */ }
-    onOpen(s.go)
-  }
+// Today's 3-step plan: the word of the day with the cat tutor, flashcards, a quick quiz.
+// What to do next is never a guess; the quiz opens once the cards are done.
+export function planSteps(me, todo) {
+  const today = me?.today, home = me?.home
+  if (!today || !home) return []
+  const word = home.word
+  const s1 = { id: 'word', go: 'tutor', done: !!word?.done }
+  const s2 = { id: 'cards', go: 'review', done: todo === 0, n: todo }
+  const s3 = { id: 'quiz', go: 'quiz', done: today.quizzes > 0, locked: !s2.done && today.quizzes === 0 }
+  return [s1, s2, s3]
+}
+
+function TodayPlan({ me, todo, onOpen, steps }) {
+  const { lang, num } = useT()
+  const s = HS[lang]
+  const next = steps.find(x => !x.done && !x.locked)?.id
+  const title = { word: s.step1(me.home.word?.kanji || ''), cards: s.step2(todo ? num(todo) : 0), quiz: s.step3 }
+  const note = x => x.done ? s.stCompleted : x.locked ? s.stLocked : x.id === next ? s.stInProgress
+    : x.id === 'cards' && !todo ? s.stNothingDue : s.stReady
   return (
-    <ol className="today-steps" aria-label={t('todayTitle')}>
-      {steps.map((s, i) => (
-        <li key={s.id}>
-          <button className={`step ${s.done ? 'is-done' : ''} ${s.id === next ? 'is-next' : ''}`} onClick={() => go(s)}>
-            <span className="step-dot" aria-hidden="true">{s.done ? <Icon name="check" size={16} /> : num(i + 1)}</span>
-            <span className="step-text"><b>{s.title}</b><span>{s.note}</span></span>
-            {s.medals && <span className="step-medals" aria-hidden="true">
-              {Array.from({ length: s.medals[1] }, (_, k) => <i key={k} className={k < s.medals[0] ? 'on' : ''} />)}
-            </span>}
-            {s.id === next ? <span className="step-go">{t('stepNext')}</span> : <Icon name="chev" size={18} className="step-chev" />}
+    <ol className="plan" aria-label={s.planTitle}>
+      {steps.map((x, i) => (
+        <li key={x.id}>
+          <button className={`plan-step ${x.done ? 'is-done' : ''} ${x.locked ? 'is-locked' : ''} ${x.id === next ? 'is-next' : ''}`}
+            disabled={x.locked} onClick={() => onOpen(x.go)}>
+            <span className="plan-n">{num(i + 1)}.</span>
+            <span className="plan-text"><b dir="auto">{title[x.id]}</b><small>{note(x)}</small></span>
+            <span className="plan-mark" aria-hidden="true">
+              {x.done ? <Icon name="check" size={22} /> : x.locked ? <Icon name="lock" size={20} /> : <Icon name="play" size={18} />}
+            </span>
           </button>
         </li>
       ))}
     </ol>
+  )
+}
+
+// Level medals: the old third step, now under "More to learn"
+function LevelStep({ me, onOpen }) {
+  const { t } = useT()
+  const lv = me?.levels
+  if (!lv) return null
+  const owned = lv.next ? (lv.path?.[lv.current] || []).length : 0
+  function go() {
+    try { localStorage.setItem('statsView', 'overview') } catch { /* storage off */ }
+    onOpen('stats')
+  }
+  return (
+    <button className="step" onClick={go}>
+      <span className="step-dot" aria-hidden="true"><Icon name="trophy" size={16} /></span>
+      <span className="step-text"><b>{lv.next ? t('stepLevel', lv.next) : t('stepAllOpen')}</b><span>{lv.next ? t('stepMedals', owned, lv.need) : ''}</span></span>
+      {lv.next && <span className="step-medals" aria-hidden="true">
+        {Array.from({ length: lv.need }, (_, k) => <i key={k} className={k < owned ? 'on' : ''} />)}
+      </span>}
+      <Icon name="chev" size={18} className="step-chev" />
+    </button>
   )
 }
 
@@ -87,12 +113,15 @@ function daysUntil(iso) {
 
 export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
   const { t, lang, setLang, num } = useT()
+  const s = HS[lang]
   const name = me?.user?.first_name && me.user.first_name !== 'Dev' ? `、${me.user.first_name}` : ''
   const today = me?.today
+  const home = me?.home
   const todo = today ? today.due + today.new : 0
   const streak = me?.streak
   const exam = daysUntil(me?.user?.exam_date)
   const [guide, setGuide] = useState(() => !guideSeen())      // first visit: how the app works
+  const [tutor, setTutor] = useState(false)
   const kana = me?.kana
   const [asked, setAsked] = useState(false)                   // answered the alphabet question just now
   function choose(c) {
@@ -100,23 +129,22 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
     api.kanaChoice(c).then(onReload).catch(() => {})
     if (c === 'yes') onOpen('kana')
   }
+  const open = p => (p === 'tutor' ? setTutor(true) : onOpen(p))
 
   let summary = t('loadingDay')
   if (error) summary = error === 'Open this app from Telegram.' ? t('openFromTelegram') : t('loadFailed', error)
-  else if (today) summary = todo
-    ? t('todayTodo', today.due || null, today.new || null)   // null, not 0: a formatted "0" would count as text
-    : today.done ? t('doneToday', today.done) : t('nothingToReview')
 
+  const steps = planSteps(me, todo)
+  const next = steps.find(x => !x.done && !x.locked)
+  const allDone = steps.length > 0 && steps.every(x => x.done)
   // The cat's moment follows the day: morning stretch, lunch, study, tea, sleep; all done; offline
-  const scene = sceneFor(new Date().getHours(), { done: !!today && !todo && today.done > 0, error: !!error })
-  const headline = error ? t('buddyOops') : todo || !today ? t('buddyGo') : today.done ? t('buddyDone') : t('buddyRest')
+  const scene = sceneFor(new Date().getHours(), { done: allDone, error: !!error })
+  const word = home?.word
 
   return (
-    <div className="screen">
+    <div className="screen home">
       <header className="home-head">
-        <div>
-          <h1 className="greeting"><span className="jp" dir="ltr">{greeting(t)}{name}</span></h1>
-        </div>
+        <p className="home-date">{new Date().toLocaleDateString(lang === 'fa' ? 'fa-IR' : 'en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</p>
         <div className="head-actions">
           <button className="icon-btn help-btn" onClick={() => setGuide(true)} aria-label={t('guideHelp')} title={t('guideHelp')}>?</button>
           <SoundToggle />
@@ -128,47 +156,67 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
         </div>
       </header>
 
-      <section className="buddy">
-        <div className="buddy-top">
-          <PetCat scene={scene} />
-          <div className="bubble" role="status"><b>{headline}</b>{summary}</div>
-        </div>
-        {kana?.first ? (
-          <Press onClick={() => onOpen('kana')}>{AS[lang].homeGo}</Press>
-        ) : todo || !today ? (
-          <Press disabled={!todo} onClick={() => onOpen('review')}>
-            {t('startReviewing')}{todo > 0 && <span className="count">{num(todo)}</span>}
-          </Press>
-        ) : (
-          <Press onClick={() => onOpen('quiz')}>{t('takeQuiz')}</Press>
-        )}
-      </section>
-
-      <RescueCard me={me} onStart={onRescue} onChanged={onReload} />
-
-      {(streak || exam != null) && (
-        <div className="chips">
+      <div className="today-row">
+        <h2 className="today-title">{s.today}</h2>
+        <div className="today-chips">
           {streak && !me?.rewards?.rescue && (
-            <span className={`chip c-sun ${streak.studied_today ? 'is-lit' : ''}`}>
-              <Art id="icon_flame" size={20} />{streak.current ? t('streakChip', streak.current) : t('streakStart')}
+            <span className={`pill pill-streak ${streak.studied_today ? 'is-lit' : ''}`} title={streak.current ? t('streakChip', streak.current) : t('streakStart')}>
+              <Art id="icon_flame" size={18} />{s.days(num(streak.current || 0))}
             </span>
           )}
-          {exam != null && (
-            <span className="chip c-sakura"><Icon name="flag" size={20} />{exam === 0 ? t('examToday') : t('examIn', exam)}</span>
-          )}
           {me?.rewards && (
-            <button className="chip c-paw" onClick={() => { try { localStorage.setItem('statsView', 'badges') } catch { /* storage off */ } onOpen('stats') }} aria-label={t('pawChipLabel', me.rewards.paw)}>
-              <Art id="icon_paw" size={20} />{num(me.rewards.paw)}
+            <button className="pill pill-paw" onClick={() => { try { localStorage.setItem('statsView', 'badges') } catch { /* storage off */ } onOpen('stats') }}
+              aria-label={t('pawChipLabel', me.rewards.paw)}>
+              <Art id="icon_paw" size={18} />{s.pts(num(me.rewards.paw))}
             </button>
           )}
         </div>
-      )}
+      </div>
+      {home && <p className="know-line">{home.known || home.kanji ? s.knowLine(num(home.known), num(home.kanji)) : s.knowFirst}</p>}
+
+      <Town words={home?.town || []}>
+        <div className="town-talk">
+          <PetCat scene={scene} />
+          <div className="bubble" role="status">
+            <b className="jp" lang="ja" dir="ltr">{error ? t('buddyOops') : `${greeting(t)}${name}!`}</b>
+            {error || !home ? summary : allDone ? s.planDone : `${s.planReady} ${s.planGo}`}
+          </div>
+        </div>
+      </Town>
+
+      <RescueCard me={me} onStart={onRescue} onChanged={onReload} />
 
       {kana?.ask && !asked && <AlphabetAsk onYes={() => choose('yes')} onNo={() => choose('no')} />}
       {guide && me && !(kana?.ask && !asked) && <Guide onClose={() => setGuide(false)} />}
 
-      <h2 className="group-title">{t('todayTitle')}</h2>
-      {kana?.first ? <AlphabetCard status={kana} onGo={() => onOpen('kana')} /> : <TodaySteps me={me} todo={todo} onOpen={onOpen} />}
+      {kana?.first ? (
+        <>
+          <h2 className="group-title">{s.planTitle}</h2>
+          <AlphabetCard status={kana} onGo={() => onOpen('kana')} />
+          <Press className="btn today-go" onClick={() => onOpen('kana')}>{AS[lang].homeGo}</Press>
+        </>
+      ) : steps.length > 0 && (
+        <>
+          <h2 className="group-title">{s.planTitle}</h2>
+          <TodayPlan me={me} todo={todo} onOpen={open} steps={steps} />
+          {word && (
+            <button className="wotd" onClick={() => setTutor(true)}>
+              <small>{s.wordOfDay}:</small>
+              <b><span className="jp" lang="ja">{word.kanji}</span> <span dir="auto">({word.reading ? <span className="jp" lang="ja">{word.reading}</span> : null}{word.reading ? ' - ' : ''}{meaningOf(word, lang)})</span></b>
+            </button>
+          )}
+          <Press className="btn today-go" onClick={() => open(next ? next.go : 'quiz')}>
+            {next ? s.startToday : s.quizAgain}
+            {next?.id === 'cards' && todo > 0 && <span className="count">{num(todo)}</span>}
+          </Press>
+        </>
+      )}
+
+      {exam != null && (
+        <div className="chips">
+          <span className="chip c-sakura"><Icon name="flag" size={20} />{exam === 0 ? t('examToday') : t('examIn', exam)}</span>
+        </div>
+      )}
 
       <h2 className="group-title">{t('moreTitle')}</h2>
       {!kana?.first && <button className="step kana-entry" onClick={() => onOpen('kana')}>
@@ -181,6 +229,7 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
         <span className="step-text"><b>{t('kanjiEntry')}</b><span>{me?.kanji?.due ? t('kanjiDue', me.kanji.due) : t('kanjiSub')}</span></span>
         <Icon name="chev" size={18} className="step-chev" />
       </button>
+      <LevelStep me={me} onOpen={onOpen} />
       {me?.features?.it && <>
         <button className="step it-entry" onClick={() => onOpen('it')}>
           <span className="step-dot it-entry-dot" aria-hidden="true">IT</span>
@@ -188,6 +237,9 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
           <Icon name="chev" size={18} className="step-chev" />
         </button>
       </>}
+
+      {tutor && word && <Tutor word={word} onClose={() => setTutor(false)} onDone={onReload}
+        onReview={() => { setTutor(false); onOpen('review') }} />}
     </div>
   )
 }

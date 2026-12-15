@@ -12,7 +12,7 @@
 .a-ask .bp-body { margin-bottom: 4px; }
 .a-gate { display: grid; justify-items: center; text-align: center; gap: 12px; padding: 40px 8px; }
 .a-gate p { color: var(--hint); line-height: 1.6; max-width: 34ch; margin: 0; }
-.a-home-card .step-dot { background: var(--accent); color: #fff; font-size: 18px; }
+.a-home-card .step-dot { background: var(--accent); color: var(--accent-text); font-size: 18px; }
 .a-home-card .step-text > span { display: block; }
 .a-home-bar { height: 6px; border-radius: 99px; background: var(--sunken); overflow: hidden; margin: 6px 0 4px; max-width: 220px; }
 .a-home-bar i { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
