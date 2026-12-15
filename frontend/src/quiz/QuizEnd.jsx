@@ -178,7 +178,8 @@ function AnswerRow({ h, refEl, open, onToggle }) {
           </ul>
           {h.word.example_jp && (
             <div className="ans-ex">
-              <p className="jp" dir="ltr"><Example text={h.word.example_jp} target={h.word.example_target} /></p>
+              <p className="jp ex-line" dir="ltr"><Example text={h.word.example_jp} target={h.word.example_target} />
+                <WordVoice word={h.word} part="sentence" label={t('listenSentence')} /></p>
               <p dir="auto">{exampleOf(h.word, lang)}</p>
             </div>
           )}

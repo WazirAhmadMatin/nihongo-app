@@ -170,7 +170,8 @@ export default function ReviewTab({ onDone, onQuiz }) {
             {w.example_jp && (
               <>
                 <hr className="tango-rule" />
-                <p className="example-jp" dir="ltr"><Example text={w.example_jp} target={w.example_target} />
+                <p className="example-jp ex-line" dir="ltr"><Example text={w.example_jp} target={w.example_target} />
+                  <WordVoice word={w} part="sentence" label={t('listenSentence')} />
                   {roma && w.example_romaji && <span className="roma">{w.example_romaji}</span>}</p>
                 <p className="example-en" dir="auto">{exampleOf(w, lang)}</p>
               </>
