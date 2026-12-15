@@ -50,6 +50,11 @@ def test_plan_lesson_and_overview(client, user):
     r = client.post("/kanji/lesson/done", json={"kanji": chars}, headers=h).json()
     assert r["added"] == 5 and r["overview"]["learned"] == 5
     assert r["overview"]["states"][:5] == "11111"
+    # the week strip counts today's 5 new kanji; the journey lists the book units
+    wk = r["overview"]["week"]
+    assert len(wk["days"]) == 7 and wk["days"][-1]["learned"] == 5 and wk["learned"] == 5 and wk["reviewed"] == 0
+    units = r["overview"]["units"]
+    assert units[0] == [1, 0, 10] and len(units) == 45 and sum(u[2] for u in units) == 499
     # two lessons a day at most
     les2 = client.get("/kanji/lesson", headers=h).json()
     client.post("/kanji/lesson/done", json={"kanji": [k["kanji"] for k in les2["kanji"]]}, headers=h)

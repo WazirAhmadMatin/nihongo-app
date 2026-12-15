@@ -27,7 +27,17 @@ _D = json.load(open(os.path.join(HERE, "data", "kanji_learn.json"), encoding="ut
 K: dict = _D["kanji"]
 ORDER: list = _D["order"]
 POS = {ch: i for i, ch in enumerate(ORDER)}
-WORDS_OF: dict = _D["words"]                       # kanji → [[word id, "on" | "kun" | "", base reading]]
+WORDS_OF: dict = _D["words"]
+# the book units at the start of the order, as [unit, first index, count] (the journey on the kanji map)
+UNITS: list = []
+for _i, _ch in enumerate(ORDER):
+    _u = K[_ch].get("unit")
+    if not _u:
+        break
+    if UNITS and UNITS[-1][0] == _u:
+        UNITS[-1][2] += 1
+    else:
+        UNITS.append([_u, _i, 1])                       # kanji → [[word id, "on" | "kun" | "", base reading]]
 PART_NAMES: dict = _D["part_names"]
 DIC = json.load(open(os.path.join(HERE, "data", "kanji.json"), encoding="utf-8"))
 
@@ -172,6 +182,21 @@ def _due_count(cards: dict, day: date) -> int:
     return sum(1 for x in cards.values() if x["due"] <= d)
 
 
+def _week(cards: dict, day: date) -> dict:
+    """The last 7 days: kanji learned and kanji reviewed on each day (from the cards' dates)."""
+    days = [(day - timedelta(days=k)).isoformat() for k in range(6, -1, -1)]
+    learned = {d: 0 for d in days}
+    reviewed = {d: 0 for d in days}
+    for x in cards.values():
+        if (x.get("learned") or "")[:10] in learned:
+            learned[x["learned"][:10]] += 1
+        last = (x.get("last") or "")[:10]
+        if last in reviewed and last != (x.get("learned") or "")[:10]:
+            reviewed[last] += 1
+    return {"days": [{"day": d, "learned": learned[d], "reviewed": reviewed[d]} for d in days],
+            "learned": sum(learned.values()), "reviewed": sum(reviewed.values())}
+
+
 def overview(uid: int) -> dict:
     day = _today(uid)
     with conn() as c:
@@ -209,7 +234,7 @@ def overview(uid: int) -> dict:
             "lv": "".join({"Other": "0"}.get(K[ch]["lv"], K[ch]["lv"][-1:]) for ch in ORDER), "total": len(ORDER),
             "milestone": milestone if milestone and tests.get(f"m{milestone}") is None else None,
             "milestones_passed": sorted(int(k[1:]) for k in tests if k.startswith("m") and tests[k] >= PASS_PCT),
-            "tests": tests}
+            "tests": tests, "units": UNITS, "week": _week(cards, day)}
 
 
 # ── Lessons ───────────────────────────────────────────────────────────────────

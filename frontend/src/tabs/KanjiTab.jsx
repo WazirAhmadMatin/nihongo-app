@@ -89,6 +89,7 @@ function Home({ o, setO, go, onOpen }) {
   const [miss, setMiss] = useState(false)
   const [pane, setPane] = useState(() => sessionStorage.getItem('kanjiPane') || 'learn')
   const pickPane = p => { setPane(p); sessionStorage.setItem('kanjiPane', p) }
+  const [mapMode, setMapMode] = useState('journey')
   const plan = o.plan
   const goal = plan || 700
 
@@ -151,6 +152,7 @@ function Home({ o, setO, go, onOpen }) {
       </section>
 
       <UpNext o={o} go={go} onPractice={() => pickPane('practice')} />
+      {o.week && <WeekStrip week={o.week} />}
 
       {o.milestone && (
         <button className="step k-milestone" onClick={() => go({ name: 'quiz', section: 'mixed', scope: `m${o.milestone}`, count: 20 })}>
@@ -218,7 +220,11 @@ function Home({ o, setO, go, onOpen }) {
         <input value={q} onChange={e => setQ(e.target.value)} placeholder={s.search} enterKeyHint="search" />
       </form>
       {miss && <p className="k-note">{s.notFound}</p>}
-      <KanjiMap o={o} onOpen={onOpen} />
+      <div className="k-mapmode seg" role="tablist">
+        {['journey', 'levels'].map(m => <button key={m} role="tab" aria-pressed={mapMode === m} aria-selected={mapMode === m}
+          onClick={() => setMapMode(m)}>{s.mapModes[m]}</button>)}
+      </div>
+      {mapMode === 'journey' && o.units ? <Journey o={o} onOpen={onOpen} onLevels={() => setMapMode('levels')} /> : <KanjiMap o={o} onOpen={onOpen} />}
       <p className="k-note">{s.draft}<br />{s.credit}</p>
       </>}
       </div>
@@ -227,6 +233,82 @@ function Home({ o, setO, go, onOpen }) {
 }
 
 const PANES = ['learn', 'practice', 'quiz', 'map']
+
+// The last 7 days, one bubble each: did you learn or review kanji that day?
+function WeekStrip({ week }) {
+  const [s, lang] = useS()
+  const { num } = useT()
+  const fmt = new Intl.DateTimeFormat(lang === 'fa' ? 'fa-IR' : 'en', { weekday: 'narrow' })
+  const max = Math.max(1, ...week.days.map(d => d.learned + d.reviewed))
+  return (
+    <section className="k-week" aria-label={s.weekTitle}>
+      <div className="k-week-head">
+        <b>{s.weekTitle}</b>
+        <span>{s.weekSum(num(week.learned), num(week.reviewed))}</span>
+      </div>
+      <ol className="k-week-days">
+        {week.days.map((d, j) => {
+          const n = d.learned + d.reviewed
+          return (
+            <li key={d.day} className={`${n ? 'on' : ''} ${j === 6 ? 'today' : ''}`} title={`${d.day}: ${n}`}>
+              <i style={{ '--h': `${n ? 30 + 70 * n / max : 12}%` }} />
+              <small>{fmt.format(new Date(d.day + 'T12:00:00'))}</small>
+            </li>
+          )
+        })}
+      </ol>
+    </section>
+  )
+}
+
+// The kanji map as a journey: the book units one after another, then the rest by level.
+const STATE_CLS = ['', 'st1', 'st2', 'st3']
+function Journey({ o, onOpen, onLevels }) {
+  const [s] = useS()
+  const { num } = useT()
+  const chars = useMemo(() => [...o.order], [o.order])
+  const here = useRef(null)
+  const unitEnd = o.units.length ? o.units[o.units.length - 1][1] + o.units[o.units.length - 1][2] : 0
+  const nodes = useMemo(() => {
+    const list = o.units.map(([u, start, n]) => ({ key: `u${u}`, title: s.unit(num(u)), idx: [...Array(n).keys()].map(k => start + k) }))
+    const lv = [...o.lv]
+    for (const [code, name] of [['5', 'N5'], ['4', 'N4'], ['3', 'N3'], ['2', 'N2'], ['1', 'N1'], ['0', 'Other']]) {
+      const idx = []
+      for (let k = unitEnd; k < chars.length; k++) if (lv[k] === code) idx.push(k)
+      if (idx.length) list.push({ key: name, title: s.beyond(name), idx, level: name })
+    }
+    return list
+  }, [o, chars, unitEnd, s, num])
+  const firstOpen = nodes.findIndex(n => n.idx.some(k => o.states[k] === '0'))
+  useEffect(() => { here.current?.scrollIntoView?.({ block: 'center', behavior: 'smooth' }) }, [])
+  return (
+    <ol className="k-journey">
+      {nodes.map((n, j) => {
+        const learned = n.idx.filter(k => o.states[k] !== '0').length
+        const mastered = n.idx.filter(k => o.states[k] >= '2').length
+        const state = learned === n.idx.length ? 'done' : j === firstOpen ? 'here' : j < firstOpen ? 'part' : 'ahead'
+        const shown = n.idx.slice(0, 30)
+        return (
+          <li key={n.key} ref={j === firstOpen ? here : null} className={`k-jnode is-${state}`}
+            style={{ '--p': `${(100 * learned) / n.idx.length}%` }}>
+            <span className="k-jdot" aria-hidden="true">{state === 'done' ? '✓' : n.level ? (n.level === 'Other' ? '+' : n.level) : num(j + 1)}</span>
+            <div className="k-jbody">
+              <div className="k-jhead">
+                <b>{n.title}</b>
+                {state === 'here' && <span className="k-jhere">{s.youAreHere}</span>}
+                <small>{s.jcount(num(learned), num(n.idx.length))}{mastered ? ` · ${s.jmastered(num(mastered))}` : ''}</small>
+              </div>
+              <div className="k-jchars" lang="ja">
+                {shown.map(k => <button key={k} className={`k-jc ${STATE_CLS[+o.states[k]]}`} onClick={() => onOpen(chars[k])}>{chars[k]}</button>)}
+                {n.idx.length > shown.length && <button className="k-jmore" onClick={onLevels}>+{num(n.idx.length - shown.length)}</button>}
+              </div>
+            </div>
+          </li>
+        )
+      })}
+    </ol>
+  )
+}
 
 // The one thing to do next: reviews first, then a new lesson, then optional practice.
 function UpNext({ o, go, onPractice }) {
