@@ -354,6 +354,32 @@ def init():
             c.execute("INSERT INTO paw_ledger(user_id, ref, delta, ts) SELECT user_id, 'rescale:x4', 3 * SUM(delta), ? "
                       "FROM paw_ledger WHERE 1=1 GROUP BY user_id HAVING SUM(delta) > 0 "
                       "ON CONFLICT(user_id, ref) DO NOTHING", (time.time(),))
+        # Dec 2026: the Persian meanings became Iranian Persian (no Dari alternatives). Quizzes in
+        # progress and the remembered wrong options still hold the old text: rewrite them (once).
+        if c.execute("INSERT INTO counters(user_id, key, value) VALUES (-1, 'migrate:fa_iran', 1) "
+                     "ON CONFLICT(user_id, key) DO NOTHING RETURNING key").fetchone():
+            _migrate_fa_iran(c)
+
+
+def _migrate_fa_iran(c):
+    """Swap old Persian strings for the new ones in quiz_sessions and last_choices (stored JSON)."""
+    with open(os.path.join(_BASE, "data", "fa_iran_map.json"), encoding="utf-8") as f:
+        swap = json.load(f)                                # old → new, longest first
+
+    def fix(text):
+        for old, new in swap.items():
+            if old in text:
+                text = text.replace(old, new)
+        return text
+    for table, keys in (("quiz_sessions", ("user_id",)), ("last_choices", ("user_id", "word_id", "mode"))):
+        cols = ", ".join(keys)
+        for row in c.execute(f"SELECT {cols}, data FROM {table}").fetchall():
+            vals = [row[i] for i in range(len(keys) + 1)]
+            data = vals[-1] or ""
+            new = fix(data)
+            if new != data:
+                where = " AND ".join(f"{k}=?" for k in keys)
+                c.execute(f"UPDATE {table} SET data=? WHERE {where}", (new, *vals[:-1]))
 
 
 init()

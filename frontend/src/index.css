@@ -1649,4 +1649,5 @@ main > .screen, main > .empty { animation: screen-in .22s ease-out both; }
   background: var(--surface); color: var(--accent); border: 1.5px solid var(--edge-soft); cursor: pointer; }
 .word-voice.is-on { background: var(--accent); color: #fff; border-color: var(--accent); }
 .tango-meta .word-voice { margin-top: -6px; }
+.ex-line .word-voice.is-sentence { width: 28px; height: 28px; margin-inline-start: 8px; vertical-align: middle; }
 .ans-voice { display: flex; justify-content: flex-end; margin-bottom: 6px; }

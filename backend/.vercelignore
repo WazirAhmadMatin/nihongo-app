@@ -7,3 +7,4 @@ jlpt_vocabulary_enriched.csv
 data/users.sqlite*
 data/audio/*.ogg
 data/phrase_audio/*.ogg
+data/audio/split.json

@@ -32,6 +32,9 @@ jobs:
           python -c "import pyopenjtalk, numpy; print('numpy', numpy.__version__)"
       - name: Speak
         run: python tools/build_voices_sbv2.py --main "${{ inputs.main }}" --man "${{ inputs.man }}" --woman2 "${{ inputs.woman2 }}" --levels "${{ inputs.levels }}" --ids "${{ inputs.ids }}" --out "${{ inputs.out }}" --try-mains "${{ inputs.try }}" --tune "${{ inputs.tune }}" --styles "${{ inputs.styles }}"
+      - name: Find the pause between word and sentence (split.json)
+        if: ${{ inputs.out == 'backend/data/audio' && inputs.try == '' }}
+        run: python tools/split_voices.py
       - name: Push the clips
         run: |
           git config user.name "voices-bot"
