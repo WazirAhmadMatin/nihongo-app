@@ -45,6 +45,8 @@ export const KS = {
 
     lede: 'Learn 5 kanji at a time: strokes, readings and real words. Then reviews keep them.',
     pickPlan: 'Choose your goal for 6 months',
+    startFirst: 'Learn your first 5 kanji:', startFirstNote: 'About 5 minutes. You start on the steady plan and can change your goal any time.',
+    pickPlanNow: 'Or choose a 6-month goal first',
     plan600: 'Steady: 600 kanji', plan600Sub: 'About 10 minutes a day, one lesson each study day. The 500 basic kanji in their classic teaching order, then 100 more.',
     plan700: 'Master: 700 kanji', plan700Sub: 'About 15 minutes a day, one lesson each study day plus one extra a week. The 500 basic kanji, then the rest of N5 to N3 and the most used N2.',
     mastered: (a, b) => `Mastered: ${a} / ${b}`, learned: n => `${n} learned`, locked: n => `${n} locked in`,
@@ -146,6 +148,8 @@ export const KS = {
 
     lede: 'هر بار ۵ کانجی یاد بگیر: ترتیب خط‌ها، خوانش‌ها و واژه‌های واقعی. بعد مرورها نگهشان می‌دارند.',
     pickPlan: 'هدف ۶ ماهه‌ات را انتخاب کن',
+    startFirst: 'نخستین ۵ کانجی‌ات را یاد بگیر:', startFirstNote: 'حدود ۵ دقیقه. با برنامهٔ پیوسته شروع می‌کنی و هر وقت خواستی می‌توانی هدف را عوض کنی.',
+    pickPlanNow: 'یا اول هدف ۶ ماهه‌ات را انتخاب کن',
     plan600: 'پیوسته: ۶۰۰ کانجی', plan600Sub: 'حدود ۱۰ دقیقه در روز، هر روز مطالعه یک درس. ۵۰۰ کانجی پایه به ترتیب آموزشی کلاسیک، و ۱۰۰ کانجی دیگر.',
     plan700: 'استاد: ۷۰۰ کانجی', plan700Sub: 'حدود ۱۵ دقیقه در روز، هر روز یک درس و هفته‌ای یک درس بیشتر. ۵۰۰ کانجی پایه، بعد بقیهٔ N5 تا N3 و پرکاربردترین‌های N2.',
     mastered: (a, b) => `مسلط: ${a} / ${b}`, learned: n => `${n} یادگرفته`, locked: n => `${n} تثبیت‌شده`,

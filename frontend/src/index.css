@@ -342,6 +342,7 @@ mark { background: color-mix(in srgb, var(--sun) 45%, transparent); color: inher
 }
 .feedback b.ok { color: var(--ok); } .feedback b.no { color: var(--danger); }
 .feedback.is-ok { background: var(--mint-soft); border-color: transparent; }
+.feedback-free { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); }
 .feedback.is-no { background: var(--sakura-soft); border-color: transparent; }
 
 /* stats */
@@ -1816,3 +1817,9 @@ main > .screen, main > .empty { animation: screen-in .22s ease-out both; }
 .adm-list { margin: 0; padding-inline-start: 20px; font-size: 13px; display: grid; gap: 4px; }
 .adm-list b { margin-inline-start: 6px; font-variant-numeric: tabular-nums; }
 .adm-rule { border: 0; border-top: 1px solid var(--line); margin: 8px 0; }
+
+/* quiz setup, simple view: a note and the Customize button; Start stays at the bottom */
+.qs-simple { margin: 14px 0 8px; display: grid; gap: 12px; }
+.qs-simple-text { color: var(--hint); font-size: 14.5px; line-height: 1.5; margin: 0; }
+.qs-custom { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.qs-custom-off { margin: 6px 0 0; }

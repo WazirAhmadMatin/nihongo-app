@@ -1,5 +1,6 @@
 // The alphabet question for new users (on Home) and the gate in front of the other sections
 // while the alphabet comes first. Small on purpose: Home loads it, the course itself loads later.
+import { createPortal } from 'react-dom'
 import { useT } from '../i18n'
 import Icon from '../Icon'
 import { AS } from './strings'
@@ -10,7 +11,7 @@ const useS = () => { const { lang } = useT(); return [AS[lang] || AS.en, lang] }
 // ── The first question for a new user (shown on Home) ───────────────────────────
 export function AlphabetAsk({ onYes, onNo }) {
   const [s] = useS()
-  return (
+  return createPortal(   // on <body>: the screen's slide-in would put it under the tab bar
     <div className="bp-backdrop guide" role="dialog" aria-modal="true" aria-labelledby="a-ask-title">
       <div className="bp-card guide-card a-ask">
         <div className="a-ask-glyphs jp" lang="ja" aria-hidden="true"><span>あ</span><span>ア</span><span>漢</span></div>
@@ -27,7 +28,8 @@ export function AlphabetAsk({ onYes, onNo }) {
           <Icon name="chev" size={18} className="step-chev" />
         </button>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }
 

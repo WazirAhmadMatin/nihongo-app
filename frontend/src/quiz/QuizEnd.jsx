@@ -247,7 +247,8 @@ export default function QuizEnd({ summary, rewards, paw, pawTotal, onAgain, onRe
       <h2 className="reveal-caption rv-pop" style={{ '--d': '.3s' }}>{t(`cat_${mood}`)}</h2>
 
       <div className="score rv" style={{ '--d': '.45s' }}>
-        <b><CountUp value={s.correct} delay={500} format={num} /></b><span>{t('ofRight', s.correct, s.total, s.pct)}</span>
+        {/* the ticket above already shows the score; without it (an empty quiz) it goes here */}
+        {!(s.total > 0) && <><b><CountUp value={s.correct} delay={500} format={num} /></b><span>{t('ofRight', s.correct, s.total, s.pct)}</span></>}
         <p className="muted rv" style={{ '--d': '.9s', fontSize: 14, marginTop: 4 }}>{verdict}{pace.length ? ` ${pace.join(lang === 'fa' ? '، ' : ', ')}.` : ''}</p>
       </div>
 

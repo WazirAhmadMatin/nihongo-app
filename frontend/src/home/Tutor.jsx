@@ -42,11 +42,21 @@ function Sentence({ w, s, lang }) {
   )
 }
 
-export default function Tutor({ word, onClose, onReview, onDone }) {
+export default function Tutor({ word, onClose: close, onReview: review, onDone, nextLabel }) {
   const { lang } = useT()
   const s = HS[lang]
-  useBack(onClose)                            // Telegram's back closes the chat
   const [w] = useState(word)                   // today's word, even after Home reloads
+  // The word card is the first thing the chat shows, so leaving the chat (to the next step or back
+  // to Today) counts as having met today's word: step 1 never stays "up next" forever.
+  const marked = useRef(!!word.done)
+  const markDone = () => {
+    if (marked.current) return
+    marked.current = true
+    api.wordDone().then(() => onDone?.()).catch(() => {})
+  }
+  const onClose = () => { markDone(); close() }
+  const onReview = () => { markDone(); review() }
+  useBack(onClose)                            // Telegram's back closes the chat
   const [log, setLog] = useState([])          // { who: 'cat' | 'me', text?, card?, sentence? }
   const [typing, setTyping] = useState(false)
   const [options, setOptions] = useState([])   // [{ label, go }]
@@ -162,7 +172,7 @@ export default function Tutor({ word, onClose, onReview, onDone }) {
   function finish() {
     if (finished) return
     setFinished(true)
-    api.wordDone().then(() => onDone?.()).catch(() => {})
+    markDone()
     setCheer(n => n + 1)
     say([{ text: s.saved(w.kanji) }], () => setOptions([{ label: s.backToday, go: onClose, plain: true }]))
   }
@@ -214,7 +224,7 @@ export default function Tutor({ word, onClose, onReview, onDone }) {
           </form>
         )}
         {!compose && <button className="btn tutor-go" onClick={onReview}>
-          <span>{s.startReview} {lang === 'fa' ? '←' : '→'}</span><small className="jp" lang="ja">{s.startReviewJp}</small>
+          <span>{nextLabel || s.startReview} {lang === 'fa' ? '←' : '→'}</span><small className="jp" lang="ja">{s.startReviewJp}</small>
         </button>}
       </footer>
     </div>, document.body)

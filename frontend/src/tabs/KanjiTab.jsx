@@ -104,6 +104,7 @@ function Home({ o, setO, go, onOpen }) {
   const [mapMode, setMapMode] = useState('sky')
   const plan = o.plan
   const goal = plan || 700
+  const [goals, setGoals] = useState(false)       // the goal list stays folded: start first, choose later
 
   if (!plan) return (
     <div className="k-home">
@@ -117,6 +118,13 @@ function Home({ o, setO, go, onOpen }) {
           </li>
         ))}
       </ol>
+      {/* a beginner starts at once on the steady plan; the goal can change any time (600 / 700 switch) */}
+      <button className="btn k-first" onClick={() => api.kanjiPlan(600).then(setO)}>
+        {s.startFirst} <span className="jp" lang="ja">日 月 木 山 川</span>
+      </button>
+      <p className="k-note">{s.startFirstNote}</p>
+      {!goals && <button className="btn-text" onClick={() => setGoals(true)}>{s.pickPlanNow}</button>}
+      {goals && <>
       <h2 className="group-title">{s.pickPlan}</h2>
       <div className="k-plans">
         {[600, 700].map(p => (
@@ -128,6 +136,7 @@ function Home({ o, setO, go, onOpen }) {
         ))}
       </div>
       <p className="k-note">{s.masteredHow}</p>
+      </>}
     </div>
   )
 

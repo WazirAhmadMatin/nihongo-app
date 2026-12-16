@@ -1,4 +1,5 @@
-// Quiz setup on one screen: every choice in view, the most used first.
+// Quiz setup: one Start button with sensible settings; "Customize" opens every choice (and stays
+// open for people who used it), the most used first.
 //   type (4 pictures) · level (chips; locked ones explain how to open them) · words (all / missed,
 //   topic) · length · timer · what happens on a mistake · Start (always in reach, with a summary).
 // "Same as last time" at the top starts straight away with the previous settings.
@@ -58,6 +59,8 @@ export default function QuizSetup({ settings, onChange, onStart, loading, hearts
   const [counts, setCounts] = useState({})
   const [lockedTap, setLockedTap] = useState(null)        // a locked level was tapped: say how to open it
   const [saved] = useState(loadLast)
+  const [custom, setCustom] = useState(() => { try { return !!localStorage.getItem('quizCustom') } catch { return false } })
+  const customize = on => { tick(); setCustom(on); try { on ? localStorage.setItem('quizCustom', '1') : localStorage.removeItem('quizCustom') } catch { /* storage off */ } }
   // "Same as last time" only when that quiz can still be played (its level is open; "mixed" needs two)
   const last = saved && (saved.level ? open.includes(saved.level) : saved.missed || open.length > 1) ? saved : null
   const { t, num, fa, lang } = useT()
@@ -98,6 +101,14 @@ export default function QuizSetup({ settings, onChange, onStart, loading, hearts
         </button>
       )}
 
+      {!custom && (
+        <section className="qs-simple">
+          <p className="qs-simple-text">{t('quickQuizNote')}</p>
+          <button className="btn-plain qs-custom" onClick={() => customize(true)}><Icon name="gear" size={18} />{t('customizeQuiz')}</button>
+        </section>
+      )}
+      {custom && <>
+      <button className="btn-text qs-custom-off" onClick={() => customize(false)}>{t('simpleQuiz')}</button>
       <Section title={t('qWhat')}>
         <div className="qtype-grid" role="radiogroup" aria-label={t('qWhat')}>
           {MODES.map(m => (
@@ -166,6 +177,7 @@ export default function QuizSetup({ settings, onChange, onStart, loading, hearts
 
       <p className="qs-paw"><Art id="icon_paw" size={22} />
         <span>{t('pawPreview', num(quizPaw(PAW_FROM, count, timeLimit || 0).points), num(quizPaw(100, count, timeLimit || 0).points))}</span></p>
+      </>}
 
       <div className="qs-foot">
         <button className="btn qs-start" onClick={() => onStart()} disabled={loading}>

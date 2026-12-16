@@ -1,6 +1,7 @@
 // The Badges room on the Progress screen: your rank and wallet, the badges you're
 // closest to, one collection at a time (tabs), and the Maneki Legend at the end.
 // Tap any badge for details.
+import { createPortal } from 'react-dom'
 import { Suspense, useEffect, useRef, useState } from 'react'
 import { Medal3D, preload3D, coinSize, showBadges } from './BadgePopup'
 import { useT } from '../i18n'
@@ -42,7 +43,7 @@ function Detail({ id, data, onClose }) {
   }, [onClose])
   useBack(onClose)                  // Telegram's back closes the badge, not Progress
   const when = own && new Date(own.at * 1000).toLocaleDateString(lang === 'fa' ? 'fa-IR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
-  return (
+  return createPortal(   // on <body>: the screen's slide-in would put it under the tab bar
     <div className="bp-backdrop" onClick={onClose}>
       <div className={`bp-card is-detail tier-${meta.tier}`} role="dialog" aria-modal="true" aria-labelledby="bd-title" onClick={e => e.stopPropagation()}>
         {meta.secret && !own ? <SecretArt size={120} /> : (
@@ -81,7 +82,8 @@ function Detail({ id, data, onClose }) {
         )}
         <button ref={close} className="btn-plain" onClick={onClose}>{t('close')}</button>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }
 

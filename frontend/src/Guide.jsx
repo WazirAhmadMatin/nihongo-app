@@ -1,5 +1,6 @@
 // "How it works": five short cards that explain the daily flow. Opens by itself the first time,
 // and again from the ? button on Home.
+import { createPortal } from 'react-dom'
 import { useEffect, useRef, useState } from 'react'
 import { useT } from './i18n'
 import { Art } from './art'
@@ -38,7 +39,7 @@ export default function Guide({ onClose }) {
     return () => window.removeEventListener('keydown', key)
   }, [])
 
-  return (
+  return createPortal(   // on <body>: the screen's slide-in would put it under the tab bar
     <div className="bp-backdrop guide" role="dialog" aria-modal="true" aria-labelledby="guide-title" onClick={e => e.target === e.currentTarget && close()}>
       <div className="bp-card guide-card" key={i}>
         <button className="guide-skip" onClick={close}>{last ? t('close') : t('guideSkip')}</button>
@@ -55,6 +56,7 @@ export default function Guide({ onClose }) {
           <button ref={btn} className="btn" onClick={() => (last ? close() : setI(i + 1))}>{last ? t('guideGo') : t('next')}</button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }

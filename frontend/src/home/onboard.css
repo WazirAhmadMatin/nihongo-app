@@ -104,7 +104,7 @@
 .first-won { display: grid; gap: 12px; justify-items: center; margin-top: 10px; }
 .first-cat { position: relative; display: grid; place-items: center; }
 .first-fx { position: absolute; pointer-events: none; }
-.first-banner { width: 100%; padding: 13px 14px; border-radius: 14px; text-align: center; background: var(--sun); color: #2b2200; font: 700 17px var(--display); }
+.first-banner { width: 100%; padding: 4px 14px 10px; text-align: center; color: var(--text); font: 700 20px var(--display); }
 .first-won .btn { width: 100%; }
 
 /* ── plan dial ── */
@@ -126,3 +126,13 @@
 .eta b { color: var(--c); }
 
 @media (prefers-reduced-motion: reduce) { .first-hear.is-on .wave i { animation: none; } }
+
+/* the reminder row fits on a 360 px phone: the label wraps, the time box shrinks, the switch stays inside */
+.ob-row { min-width: 0; }
+.ob-row > span { white-space: normal; min-width: 0; }
+.ob-row input[type="time"] { flex: none; width: auto; padding-inline: 8px; }
+
+/* step 0: can you read hiragana? */
+.ob-read { font-size: 56px; text-align: center; letter-spacing: .08em; margin: 18px 0 6px; color: var(--text); }
+.ob-choices { display: grid; gap: 10px; margin-top: 22px; }
+.ob-choice { text-align: start; }
