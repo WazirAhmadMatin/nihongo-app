@@ -398,7 +398,7 @@ const STR = {
     statsFailed: e => `پیشرفت شما بارگذاری نشد: ${e}`,
 
     myLevel: 'سطح من', myLevelSub: 'واژه‌های تازه از این سطح می‌آیند',
-    perDay: 'واژه تازه در روز', aDay: 'در روز', examDate: 'تاریخ آزمون JLPT',
+    perDay: 'واژهٔ تازه در روز', aDay: 'در روز', examDate: 'تاریخ آزمون JLPT',
     displayName: 'نام نمایشی', hidden: 'پنهان',
     rankingNote: 'اگر خالی بگذارید، در رتبه‌بندی نمی‌آیید.',
     saved: 'ذخیره شد',
