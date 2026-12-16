@@ -215,3 +215,36 @@ def test_givehearts_only_for_the_owner(client, user, monkeypatch):
     assert "No user" in sent[-1]["text"]
     sent = [p for ep, p in replies_to(client, update(304, "/givehearts", uid)) if ep == "sendMessage"]
     assert "Usage" in sent[-1]["text"]
+
+
+def test_givehearts_all_gives_everyone_once(client, user, monkeypatch):
+    uid, _ = user
+    a, b = uid + 11, uid + 12
+    userdb.ensure_user(a, "A", None)
+    userdb.ensure_user(b, "B", None)
+    monkeypatch.setattr(userdb, "HEARTS_MAX", 10)
+    userdb.change_hearts(a, -4)                                                    # 6 left
+    userdb.gift_hearts(b, 5)                                                       # 15
+    monkeypatch.setenv("ADMIN_CHAT_ID", str(uid + 1))
+    assert not [c for c in replies_to(client, update(401, "/givehearts all 20", uid)) if c[0] == "sendMessage"]
+    assert not [c for c in replies_to(client, button(402, f"gh:20:{bot._gift_campaign()}", uid, "x"))
+                if c[0] == "sendMessage"]                                           # strangers can't tap Give
+    assert userdb.hearts(a)["hearts"] == 6
+    monkeypatch.setenv("ADMIN_CHAT_ID", str(uid))
+    sent = [p for ep, p in replies_to(client, update(403, "/givehearts all 20", uid)) if ep == "sendMessage"]
+    assert userdb.hearts(a)["hearts"] == 6                                         # a preview changes nothing
+    keys = str(sent[-1]["reply_markup"])
+    data = f"gh:20:{bot._gift_campaign()}"
+    assert data in keys and "gh:cancel" in keys
+    replies_to(client, button(404, "gh:cancel", uid, sent[-1]["text"]))
+    assert userdb.hearts(a)["hearts"] == 6
+    sent = [p for ep, p in replies_to(client, button(405, data, uid, sent[-1]["text"])) if ep == "sendMessage"]
+    assert userdb.hearts(a)["hearts"] == 26 and userdb.hearts(b)["hearts"] == 35 and userdb.hearts(uid)["hearts"] >= 30
+    assert "Gave 20 hearts" in sent[-1]["text"]
+    assert not any(p.get("chat_id") == a for p in sent)                            # users aren't messaged
+    sent = [p for ep, p in replies_to(client, button(406, data, uid, "x")) if ep == "sendMessage"]
+    assert userdb.hearts(a)["hearts"] == 26 and "skipped" in sent[-1]["text"]      # a second tap gives nothing
+    sent = [p for ep, p in replies_to(client, update(407, "/givehearts all 20", uid)) if ep == "sendMessage"]
+    assert "already given" in sent[-1]["text"] and "reply_markup" not in sent[-1]
+    sent = [p for ep, p in replies_to(client, update(408, "/givehearts all lots", uid)) if ep == "sendMessage"]
+    assert "between 1 and 10000" in sent[-1]["text"]

@@ -351,6 +351,8 @@ async def on_button(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         await send_quiz_poll(ctx, update.effective_chat.id, user, left=int(arg or 5))
     elif kind == "bc":
         await on_broadcast_button(update, ctx, arg)
+    elif kind == "gh":
+        await on_givehearts_button(update, ctx, arg)
     elif kind == "kana" and arg == "no":
         kana.choose(user["user_id"], "no")
         await q.answer()
@@ -536,16 +538,21 @@ async def export_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
 
 
 async def givehearts_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
-    """Owner only: /givehearts <@username or user id> [how many, default 100] gives a user extra hearts."""
+    """Owner only: /givehearts <@username or user id> [how many, default 100] gives a user extra hearts;
+    /givehearts all [how many, default 20] gives everyone extra hearts (with a Give / Cancel preview)."""
     if not _is_admin(update):
         return
     args = ctx.args or []
+    if args and args[0].lower() == "all":
+        await givehearts_all_preview(update, args[1:])
+        return
     try:
         who = args[0]
         n = int(args[1]) if len(args) > 1 else 100
     except (IndexError, ValueError):
         await update.message.reply_text("Usage: /givehearts <@username or user id> [how many]\n"
-                                        "Example: /givehearts @matin 100")
+                                        "Example: /givehearts @matin 100\n"
+                                        "Everyone: /givehearts all 20")
         return
     uid = userdb.find_user(who)
     if uid is None:
@@ -565,6 +572,53 @@ async def givehearts_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         told = False
     await update.message.reply_text(f"❤️ Gave {n} hearts to {userdb.display_name(target)} ({uid}). "
                                     f"They have {h['hearts']} now." + ("" if told else "\n(I couldn't message them.)"))
+
+
+def _gift_campaign() -> str:
+    """One gift to everyone per day: the same day's second /givehearts all gives nobody anything."""
+    from zoneinfo import ZoneInfo
+    return datetime.now(ZoneInfo(userdb.DEFAULT_TZ)).date().isoformat()
+
+
+async def givehearts_all_preview(update: Update, args: list[str]):
+    """/givehearts all [n]: a preview with Give / Cancel. Nothing changes until Give."""
+    try:
+        n = int(args[0]) if args else 20
+    except ValueError:
+        n = 0
+    if not 1 <= n <= 10_000:
+        await update.message.reply_text("Give between 1 and 10000 hearts. Example: /givehearts all 20")
+        return
+    campaign = _gift_campaign()
+    total = len(userdb.all_users())
+    done = userdb.gift_all_done(campaign)
+    if done:
+        await update.message.reply_text(f"Today's gift to everyone was already given ({done} users). "
+                                        "Nobody gets it twice: try again tomorrow if you want another one.")
+        return
+    await update.message.reply_text(
+        f"❤️ Give {n} extra hearts to all {total} users? They go on top of what each one has "
+        "(also above the usual 10) and stay until used. Users aren't messaged: say it in your announcement.",
+        reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton(f"Give to {total}", callback_data=f"gh:{n}:{campaign}"),
+                                            InlineKeyboardButton("Cancel", callback_data="gh:cancel")]]))
+
+
+async def on_givehearts_button(update: Update, ctx: ContextTypes.DEFAULT_TYPE, arg: str):
+    q = update.callback_query
+    if not _is_admin(update):
+        await q.answer(); return
+    await q.edit_message_reply_markup(None)            # no second tap
+    if arg == "cancel":
+        await q.answer("Cancelled")
+        await ctx.bot.send_message(update.effective_chat.id, "Cancelled. Nobody got hearts.")
+        return
+    n, _, campaign = arg.partition(":")
+    await q.answer("Giving…")
+    res = userdb.gift_hearts_all(int(n), campaign)
+    text = f"✅ Gave {n} hearts to {res['given']} users."
+    if res["skipped"]:
+        text += f" {res['skipped']} already had today's gift and were skipped."
+    await ctx.bot.send_message(update.effective_chat.id, text)
 
 
 # ── Announcements (owner only) ─────────────────────────────────────────────────

@@ -991,6 +991,34 @@ def gift_hearts(user_id: int, n: int) -> dict:
     return change_hearts(user_id, n, gift=True)
 
 
+def gift_hearts_all(n: int, campaign: str) -> dict:
+    """The owner gives every user n extra hearts, once per campaign: a user who already got this
+    campaign's gift is skipped, so a second tap (or a retry after a timeout) never doubles it."""
+    if not 1 <= n <= 10_000:
+        raise ValueError("between 1 and 10000")
+    key = f"gift_all:{campaign}"
+    with conn() as c:
+        ids = [r["user_id"] for r in c.execute("SELECT user_id FROM users ORDER BY user_id")]
+    given = skipped = 0
+    for uid in ids:
+        with _lock, conn() as c:
+            fresh = c.execute("INSERT INTO counters(user_id, key, value) VALUES (?, ?, ?) "
+                              "ON CONFLICT(user_id, key) DO NOTHING RETURNING key", (uid, key, n)).fetchone()
+        if not fresh:
+            skipped += 1
+            continue
+        change_hearts(uid, n, gift=True)
+        given += 1
+    return {"given": given, "skipped": skipped}
+
+
+def gift_all_done(campaign: str) -> int:
+    """How many users already got this campaign's gift."""
+    with conn() as c:
+        return c.execute("SELECT count(*) FROM counters WHERE key=? AND user_id >= 0",
+                         (f"gift_all:{campaign}",)).fetchone()[0]
+
+
 def quiz_history(user_id: int) -> dict:
     """{word_id: (last time asked, last answer right?)} for quizzes in the app and the bot."""
     out = {}
