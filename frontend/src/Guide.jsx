@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useT } from './i18n'
 import { Art } from './art'
 import CatClip from './CatClip'
+import { useBack } from './hooks/useTelegram'
 
 const KEY = 'guideSeen'
 export const STEPS = [
@@ -29,6 +30,7 @@ export default function Guide({ onClose }) {
     try { localStorage.setItem(KEY, '1') } catch { /* storage off */ }
     onClose()
   }
+  useBack(() => (i > 0 ? setI(i - 1) : close()))     // Telegram's back: the card before, then closed
   useEffect(() => { btn.current?.focus() }, [i])
   useEffect(() => {
     const key = e => { if (e.key === 'Escape') close() }

@@ -5,6 +5,7 @@ import { api } from '../api'
 import { useT } from '../i18n'
 import { useMe } from '../levels'
 import { artUrl } from '../art'
+import { navigate } from '../hooks/useTelegram'
 
 export function HeartRow({ hearts, max = 10, small = false }) {
   const { t, num } = useT()
@@ -65,7 +66,7 @@ export function OutOfHearts({ hearts, onRefilled, onBack, ended = false }) {
       <HeartRow hearts={0} max={hearts?.max || 10} />
       <p className="no-hearts-sub">{left != null ? t('nextHeartIn', fmtWait(left, t)) : ''}</p>
       <div className="no-hearts-ways">
-        <button className="btn" onClick={() => { window.location.hash = 'review' }}>{t('reviewForHearts')}</button>
+        <button className="btn" onClick={() => navigate('review')}>{t('reviewForHearts')}</button>
         <button className="btn-plain" onClick={refill} disabled={busy || paw < cost}>
           {t('refillFor', num(cost))} <small>{t('youHavePaw', num(paw))}</small>
         </button>

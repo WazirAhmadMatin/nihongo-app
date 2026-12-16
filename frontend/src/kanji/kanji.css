@@ -50,6 +50,11 @@
 @keyframes k-fade { from { opacity: 0 } }
 @keyframes k-up { from { transform: translateY(40px); opacity: 0 } }
 .k-close { position: absolute; top: 12px; inset-inline-end: 12px; }
+/* back to the kanji this one was opened from */
+.k-prev { position: absolute; top: 16px; inset-inline-start: 16px; display: inline-flex; align-items: center; gap: 4px; }
+.k-prev-ic { transform: scaleX(-1); }
+[dir=rtl] .k-prev-ic { transform: none; }
+.k-sheet.has-prev .k-page-hero { padding-top: 36px; }
 .k-page-hero, .k-lesson-hero { display: flex; gap: 16px; align-items: center; margin: 6px 0 10px; }
 .k-big { font-size: 96px; line-height: 1.05; width: 120px; height: 120px; display: grid; place-items: center; flex: none;
   background: var(--surface); border: 1px solid var(--edge-soft); border-radius: var(--r-lg); cursor: pointer; }

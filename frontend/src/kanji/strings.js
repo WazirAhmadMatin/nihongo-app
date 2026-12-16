@@ -80,6 +80,10 @@ export const KS = {
     whichMeaning: 'What does this kanji mean?', lessonQuiz: 'Lesson quiz', lessonDone: 'Lesson done!',
     lessonAdded: (n, w) => `${n} kanji start their reviews tomorrow.${w ? ` New words in your reviews: ${w}.` : ''}`,
     backHome: 'Back to Kanji', skip: 'Skip writing',
+    leaveLesson: 'Leave this lesson? It is not saved until you finish it, so you would start it again next time.',
+    leaveReview: 'Leave the review? Kanji you already finished are saved; the rest stay due.',
+    leaveQuiz: 'Leave this quiz? It ends now and the score is not counted.',
+    leavePractice: 'Stop this practice round?',
     // review and quiz
     reviewTitle: 'Kanji review', reviewDone: 'Reviews done!', passed: 'Passed', missed: 'Back to tomorrow',
     becameMastered: 'Mastered!', becameLocked: 'Locked in!',
@@ -175,6 +179,10 @@ export const KS = {
     whichMeaning: 'این کانجی چه معنایی دارد؟', lessonQuiz: 'آزمونک درس', lessonDone: 'درس تمام شد!',
     lessonAdded: (n, w) => `${n} کانجی از فردا مرور می‌شوند.${w ? ` واژه‌های تازه در مرورهایت: ${w}.` : ''}`,
     backHome: 'بازگشت به کانجی', skip: 'رد شدن از نوشتن',
+    leaveLesson: 'از این درس خارج می‌شوی؟ درس تا تمام نشود ذخیره نمی‌شود و دفعهٔ بعد باید از اول شروعش کنی.',
+    leaveReview: 'از مرور خارج می‌شوی؟ کانجی‌هایی که تمام کردی ذخیره شده‌اند و بقیه برای مرور می‌مانند.',
+    leaveQuiz: 'از این آزمون خارج می‌شوی؟ آزمون همین حالا تمام می‌شود و نمره‌اش حساب نمی‌شود.',
+    leavePractice: 'این دور تمرین را تمام می‌کنی؟',
     reviewTitle: 'مرور کانجی', reviewDone: 'مرورها تمام شد!', passed: 'قبول', missed: 'دوباره از فردا',
     becameMastered: 'مسلط شدی!', becameLocked: 'تثبیت شد!',
     q: {

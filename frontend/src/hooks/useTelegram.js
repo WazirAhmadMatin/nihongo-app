@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 // Telegram Mini App setup. Light or dark follows Telegram's colour scheme;
 // in an ordinary browser we follow the system light/dark setting.
@@ -48,33 +48,82 @@ export function useFocus(on) {
   }, [on])
 }
 
-// While a quiz is running, leaving it (a tab, Telegram's back button, closing the app) asks first,
-// so a stray tap never throws a quiz away.
-let leaveMessage = null
+// While a lesson, quiz or test is running, leaving it (a tab, Telegram's back button, closing the app)
+// asks first, so a stray tap never throws it away. Guards stack: a quiz inside a lesson keeps the
+// lesson's guard once the quiz is over.
+const guards = []
+let closingOn = false
+function syncClosing() {
+  const want = guards.length > 0
+  if (want === closingOn) return
+  closingOn = want
+  const tg = window.Telegram?.WebApp
+  try { want ? tg?.enableClosingConfirmation?.() : tg?.disableClosingConfirmation?.() } catch { /* older Telegram */ }
+}
 export function useLeaveGuard(on, message) {
   useEffect(() => {
     if (!on) return
-    const tg = window.Telegram?.WebApp
-    leaveMessage = message
-    try { tg?.enableClosingConfirmation?.() } catch { /* older Telegram */ }
+    const g = { message }
+    guards.push(g); syncClosing()
     const onUnload = e => { e.preventDefault(); e.returnValue = '' }
     window.addEventListener('beforeunload', onUnload)
     return () => {
-      leaveMessage = null
-      try { tg?.disableClosingConfirmation?.() } catch { /* older Telegram */ }
+      const i = guards.indexOf(g)
+      if (i >= 0) guards.splice(i, 1)
+      syncClosing()
       window.removeEventListener('beforeunload', onUnload)
     }
   }, [on, message])
 }
 
-// Run go() now, or after the user confirms leaving a running quiz.
-export function confirmLeave(go) {
-  if (!leaveMessage) return go()
-  const msg = leaveMessage
+// Ask a yes/no question with Telegram's own dialog (the browser's outside Telegram)
+export function askConfirm(msg, yes) {
   const tg = window.Telegram?.WebApp
-  const yes = () => { leaveMessage = null; go() }
   if (tg?.showConfirm && tg.initData) {
     try { return tg.showConfirm(msg, ok => { if (ok) yes() }) } catch { /* fall through */ }
   }
   if (window.confirm(msg)) yes()
+}
+
+// Run go() now, or after the user confirms leaving a running lesson or quiz.
+export function confirmLeave(go) {
+  const g = guards[guards.length - 1]
+  if (!g) return go()
+  askConfirm(g.message, () => {
+    guards.length = 0; syncClosing()    // confirmed: nothing on the way out asks again
+    go()
+  })
+}
+
+// What Telegram's back button does. A screen inside a section (a kanji lesson, an open sheet, an
+// onboarding step) registers its own "back"; the newest one wins, and with none it goes Home.
+const backs = []
+const backListeners = new Set()
+const backChanged = () => backListeners.forEach(f => f(backs.length))
+export function useBack(handler, on = true) {
+  const ref = useRef(handler)
+  ref.current = handler
+  useEffect(() => {
+    if (!on) return
+    const b = () => ref.current()
+    backs.push(b); backChanged()
+    return () => { const i = backs.lastIndexOf(b); if (i >= 0) backs.splice(i, 1); backChanged() }
+  }, [on])
+}
+// true when a screen handled it
+export function goBack() {
+  const b = backs[backs.length - 1]
+  if (!b) return false
+  b()
+  return true
+}
+export function useBackDepth() {
+  const [n, setN] = useState(backs.length)
+  useEffect(() => { backListeners.add(setN); setN(backs.length); return () => backListeners.delete(setN) }, [])
+  return n
+}
+
+// Move to another main screen from anywhere (App listens): goes through the same leave check as a tab tap
+export function navigate(path, preset = null) {
+  window.dispatchEvent(new CustomEvent('nav', { detail: { path, preset } }))
 }
