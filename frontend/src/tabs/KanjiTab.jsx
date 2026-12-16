@@ -9,6 +9,7 @@ import { Art } from '../art'
 import Icon from '../Icon'
 import SkyChart from '../kanji/SkyChart'
 import WordVoice from '../WordVoice'
+import { stopAllSounds } from '../sounds'
 import { HeartRow } from '../quiz/Hearts'
 import { Confetti } from '../quiz/Reveal'
 import { StrokeAnimator, TracePad } from '../kanji/Strokes'
@@ -56,6 +57,7 @@ export default function KanjiTab() {
   const [err, setErr] = useState(null)
   const load = () => api.kanji().then(d => { setO(d); setErr(null) }).catch(e => setErr(e.message))
   useEffect(() => { load() }, [])
+  useEffect(() => stopAllSounds, [view.name, page])   // a slow clip never plays on the next view
   const home = () => { setView({ name: 'home' }); load(); window.scrollTo(0, 0) }
 
   let body
@@ -72,7 +74,10 @@ export default function KanjiTab() {
   return (
     <div className="screen kanji-screen">
       {body}
+      {/* Opened from a lesson, review, quiz or cards, the page only goes back to it: a button that
+          starts something else would leave the lesson half done. */}
       {page && <KanjiPage ch={page} onClose={() => setPage(null)} onOpen={setPage}
+        backTo={view.name === 'home' ? null : view.name}
         onPractice={ch => { setPage(null); setView({ name: 'quiz', section: 'mixed', scope: `k:${ch}`, count: 8 }) }} />}
     </div>
   )
@@ -403,7 +408,7 @@ function MapGrid({ o, level, onOpen }) {
 }
 
 // ── The kanji page (a sheet over the screen) ────────────────────────────────────
-function KanjiPage({ ch, onClose, onOpen, onPractice }) {
+function KanjiPage({ ch, onClose, onOpen, onPractice, backTo }) {
   const [s, lang] = useS()
   const { num } = useT()
   const [d, setD] = useState(null)
@@ -517,7 +522,9 @@ function KanjiPage({ ch, onClose, onOpen, onPractice }) {
             </div>
           </section>}
 
-          <button className="btn" onClick={() => onPractice(d.kanji)}>{s.practice}</button>
+          {backTo
+            ? <button className="btn" onClick={onClose}>{s.backTo[backTo] || s.backTo.other}</button>
+            : <button className="btn" onClick={() => onPractice(d.kanji)}>{s.practice}</button>}
           <p className="k-note">{s.credit}</p>
         </>}
       </div>
@@ -566,6 +573,7 @@ function Lesson({ onDone, onOpen }) {
   useFocus(phase !== 'done')
   useEffect(() => { api.kanjiLesson().then(setLes).catch(e => setErr(e.message)) }, [])
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'smooth' }) }, [i, step, phase, recallOf])
+  useEffect(() => stopAllSounds, [i, step, phase, recallOf])   // a slow clip never plays on the next step
   useEffect(() => { if (phase === 'done') haptic('success') }, [phase])
 
   if (err) return <div className="empty">{err}</div>

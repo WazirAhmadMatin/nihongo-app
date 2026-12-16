@@ -14,6 +14,7 @@ import BadgePopup, { showBadges } from './badges/BadgePopup'
 import { startTracking, trackScreen } from './track'
 import { AlphabetGate } from './kana/Ask'
 import { reloadOnce } from './update'
+import { stopAllSounds } from './sounds'
 
 startTracking()
 
@@ -101,6 +102,14 @@ export default function App() {
   // calm music everywhere; the quiz switches to its own track while questions are on screen
   useEffect(() => { music.setScene('calm') }, [])
   useEffect(() => { trackScreen(path || 'home') }, [path])
+  // Leaving a screen stops its sounds, including a clip still loading on a slow connection,
+  // so it never starts playing on the next screen. Hiding the app stops them too.
+  useEffect(() => stopAllSounds, [path])
+  useEffect(() => {
+    const off = () => { if (document.visibilityState === 'hidden') stopAllSounds() }
+    document.addEventListener('visibilitychange', off)
+    return () => document.removeEventListener('visibilitychange', off)
+  }, [])
 
   const loadMe = useCallback(() => {
     api.me().then(d => {

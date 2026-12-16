@@ -8,6 +8,7 @@ import { useT } from '../i18n'
 import { Art } from '../art'
 import Icon from '../Icon'
 import { trackScreen } from '../track'
+import { onStopSounds } from '../sounds'
 
 const S = {
   en: {
@@ -84,7 +85,8 @@ function usePlayer() {
     a.play().catch(() => setPlaying(null))
   }
   function play(ids) { stop(); queue.current = [...ids]; next() }
-  useEffect(() => () => audio.current?.pause(), [])
+  // leaving the screen (or any screen change) stops the list, so no clip starts later
+  useEffect(() => { const off = onStopSounds(stop); return () => { off(); queue.current = []; audio.current?.pause() } }, [])
   return { play, stop, playing }
 }
 

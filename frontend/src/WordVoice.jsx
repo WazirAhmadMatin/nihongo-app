@@ -6,6 +6,7 @@
 import { useEffect, useState } from 'react'
 import Icon from './Icon'
 import { track } from './track'
+import { onStopSounds } from './sounds'
 
 const URL = 'https://raw.githubusercontent.com/WazirAhmadMatin/nihongo-app/main/backend/data/audio/'
 export const CAN = (() => { try { return !!new Audio().canPlayType('audio/ogg; codecs=opus') } catch { return false } })()
@@ -35,8 +36,12 @@ function watch() {
   requestAnimationFrame(watch)
 }
 
+let request = 0        // each tap gets a number; a load that finishes after a newer tap (or a stop) is dropped
+let waiting = null     // the 'loadedmetadata' handler of the clip still loading
+
 export async function play(id, part) {
   const key = `${id}:${part}`
+  const me = ++request
   if (!player) {
     player = new Audio()
     player.preload = 'auto'
@@ -44,9 +49,11 @@ export async function play(id, part) {
     player.onpause = () => { if (switching) { switching--; return } stopped() }
     player.ontimeupdate = () => { if (stopAt != null && player.currentTime >= stopAt) player.pause() }
   }
-  if (playingKey === key) { player.pause(); return }
+  if (playingKey === key) { stopVoice(); return }
+  if (waiting) { player.removeEventListener('loadedmetadata', waiting); waiting = null }
   if (playingKey && !player.paused) { switching++; player.pause() }
   const s = await loadSplits()
+  if (me !== request) return                     // another tap, or the screen changed, while loading
   const at = s[id]
   if (part === 'sentence' && !at) return
   const src = `${URL}${id}.ogg`
@@ -55,12 +62,20 @@ export async function play(id, part) {
   const start = part === 'sentence' ? at : 0
   stopAt = part === 'word' && at ? at : null
   const go = () => {
+    waiting = null
+    if (me !== request) return
     try { player.currentTime = start } catch { /* not seekable yet */ }
-    player.play().then(() => { if (stopAt != null) requestAnimationFrame(watch) }).catch(() => { playingKey = null; tell() })
+    player.play().then(() => {
+      if (me !== request) { player.pause(); return }   // stopped while the sound was still buffering
+      if (stopAt != null) requestAnimationFrame(watch)
+    }).catch(() => { if (me === request) { playingKey = null; tell() } })
   }
   if (player.readyState >= 1) go()
-  else player.addEventListener('loadedmetadata', go, { once: true })
-  if (player.readyState < 1) player.load()
+  else {
+    waiting = go
+    player.addEventListener('loadedmetadata', go, { once: true })
+    player.load()
+  }
   track('voice', `${id.slice(0, 2)}:${part}`)
 }
 
@@ -85,4 +100,13 @@ export default function WordVoice({ word, label = 'Listen', part = 'word', text 
   )
 }
 
-export function stopVoice() { player?.pause() }
+// Stop the clip that plays and the one still loading (the download is dropped too).
+export function stopVoice() {
+  request++
+  if (!player) return
+  if (waiting) { player.removeEventListener('loadedmetadata', waiting); waiting = null }
+  if (!player.paused) player.pause()
+  if (player.readyState < 3 && player.getAttribute('src')) { player.removeAttribute('src'); player.load() }
+  stopped()
+}
+onStopSounds(stopVoice)

@@ -62,3 +62,18 @@ def test_every_example_sentence_has_a_persian_translation():
     assert not missing, f"{len(missing)} sentences without Persian, e.g. {missing[:10]}"
     not_persian = [w["id"] for w in WORDS if not re.search(r"[؀-ۿ]", w["example_fa"])]
     assert not not_persian, not_persian[:10]
+
+
+def test_meanings_have_no_scan_leftovers():
+    # The English came from a scanned book: stray letters ("t crowd"), cut-off brackets ("(your")
+    # and junk where Japanese was misread ("casual form of HY ALA CYNE") once slipped through.
+    import re
+    bad = []
+    for w in WORDS:
+        m = w["english"] or ""
+        if (re.match(r"[b-zB-HJ-Z] ", m) or re.match(r"a (oil|whole)\b", m)
+                or m.count("(") != m.count(")") or m.count('"') % 2
+                or re.search(r"\s,|\.\.\s\.|formof|\b[A-Z]{2,}\d|\b\d+[A-Z]", m)
+                or re.search(r"\b(ofice|Iuggage|Jaunch)\b", m)):
+            bad.append((w["id"], m))
+    assert not bad, bad[:10]
