@@ -1494,9 +1494,6 @@ input.switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2
 .step-go { flex: none; font: 700 13px var(--display); color: var(--accent-text); background: var(--accent); padding: 5px 10px; border-radius: 99px; }
 .step-chev { flex: none; color: var(--hint); }
 [dir="rtl"] .step-chev { transform: scaleX(-1); }
-.step-medals { display: flex; gap: 4px; flex: none; }
-.step-medals i { width: 12px; height: 12px; border-radius: 50%; background: var(--edge-soft); }
-.step-medals i.on { background: linear-gradient(135deg, #ffd56b, #e8a317); box-shadow: 0 0 0 1px #c98a0b inset; }
 
 /* ── Screens slide in softly when opened ── */
 main > .screen, main > .empty { animation: screen-in .22s ease-out both; }
@@ -1504,7 +1501,6 @@ main > .screen, main > .empty { animation: screen-in .22s ease-out both; }
 @media (prefers-reduced-motion: reduce) { main > .screen, main > .empty { animation: none; } }
 
 /* ── IT Japanese ── */
-.it-entry .it-entry-dot { width: 36px; height: 36px; background: var(--sky-soft); color: var(--sky); font-size: 13px; }
 .it-hero { margin: 10px 2px 4px; }
 .it-hero .progress { margin-top: 14px; }
 .it-go { margin-top: 12px; }
@@ -1712,7 +1708,6 @@ main > .screen, main > .empty { animation: screen-in .22s ease-out both; }
 /* ── Owner dashboard (tabs/AdminTab.jsx) ─────────────────────────────────────── */
 .admin { display: grid; gap: 12px; padding-bottom: 96px; }
 .admin .note { margin: 6px 0 0; font-size: 12px; color: var(--hint); }
-.admin-entry .admin-entry-dot { width: 36px; height: 36px; background: var(--accent-soft); color: var(--accent-deep); }
 .adm-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .adm-tile { background: var(--surface); border: 1px solid var(--edge-soft); border-radius: var(--r-md); padding: 10px 8px; text-align: center; }
 .adm-tile b { display: block; font: 600 20px/1.1 var(--display); color: var(--text); }

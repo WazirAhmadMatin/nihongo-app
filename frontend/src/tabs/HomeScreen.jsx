@@ -52,28 +52,37 @@ export function planSteps(me, todo) {
   return [s1, s2, s3]
 }
 
-function TodayPlan({ me, todo, onOpen, steps }) {
+// Today's card: the three steps as a bar on top, the one Start button, and the first week's promise
+// (or, after that week, what you know) underneath. Each part of the bar opens its step too.
+function TodayCard({ me, todo, steps, onOpen, onStart, startLabel, startSub, startCount, extra }) {
   const { lang, num } = useT()
   const s = HS[lang]
+  const home = me.home
   const next = steps.find(x => !x.done && !x.locked)?.id
-  const title = { word: s.step1(me.home.word?.kanji || '', me.home.word ? meaningOf(me.home.word, lang).split(/[,،;]/)[0] : ''), cards: s.step2(todo ? num(todo) : 0), quiz: s.step3 }
-  const note = x => x.done ? s.stCompleted : x.locked ? s.stLocked : x.id === next ? s.stInProgress
-    : x.id === 'cards' && !todo ? s.stNothingDue : s.stReady
+  const label = { word: s.barWord, cards: todo ? s.barCards(num(todo)) : s.barCardsNone, quiz: s.barQuiz }
+  const p = home.promise
   return (
-    <ol className="plan" aria-label={s.planTitle}>
-      {steps.map((x, i) => (
-        <li key={x.id}>
-          <button className={`plan-step ${x.done ? 'is-done' : ''} ${x.locked ? 'is-locked' : ''} ${x.id === next ? 'is-next' : ''}`}
-            disabled={x.locked} onClick={() => onOpen(x.go)}>
-            <span className="plan-n">{num(i + 1)}.</span>
-            <span className="plan-text"><b dir="auto">{title[x.id]}</b><small>{note(x)}</small></span>
-            <span className="plan-mark" aria-hidden="true">
-              {x.done ? <Icon name="check" size={22} /> : x.locked ? <Icon name="lock" size={20} /> : <Icon name="play" size={18} />}
-            </span>
-          </button>
-        </li>
-      ))}
-    </ol>
+    <section className="today-card" aria-label={s.planTitle}>
+      <ol className="today-bar">
+        {steps.map((x, i) => (
+          <li key={x.id}>
+            <button className={`tb-step ${x.done ? 'is-done' : ''} ${x.id === next ? 'is-next' : ''} ${x.locked ? 'is-locked' : ''}`}
+              disabled={x.locked} onClick={() => onOpen(x.go)} aria-current={x.id === next ? 'step' : undefined}>
+              <i aria-hidden="true" />
+              <span>{x.done ? '✓ ' : `${num(i + 1)} · `}{label[x.id]}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <Press className="btn today-go" onClick={onStart}>
+        <span className="today-go-main">{startLabel}{startCount > 0 && <span className="count">{num(startCount)}</span>}</span>
+        {startSub && <small className="today-go-sub" dir="auto">{startSub}</small>}
+      </Press>
+      {p ? <PromiseLine p={p} /> : home && (
+        <p className="today-know">{home.kanji ? s.knowLine(num(home.known), num(home.kanji)) : home.known ? s.knowWords(num(home.known)) : s.knowFirst}</p>
+      )}
+      {extra}
+    </section>
   )
 }
 
@@ -87,37 +96,41 @@ function LevelStep({ me, onOpen }) {
     onOpen('stats', null, { statsView: 'overview' })
   }
   return (
-    <button className="step" onClick={go}>
-      <span className="step-dot" aria-hidden="true"><Icon name="trophy" size={16} /></span>
-      <span className="step-text"><b>{lv.next ? t('stepLevel', lv.next) : t('stepAllOpen')}</b><span>{lv.next ? t('stepMedals', owned, lv.need) : ''}</span></span>
-      {lv.next && <span className="step-medals" aria-hidden="true">
-        {Array.from({ length: lv.need }, (_, k) => <i key={k} className={k < owned ? 'on' : ''} />)}
-      </span>}
-      <Icon name="chev" size={18} className="step-chev" />
+    <Tile glyph={<Icon name="trophy" size={22} />} cls="lv-tile" title={lv.next ? t('stepLevel', lv.next) : t('stepAllOpen')}
+      sub={lv.next ? t('stepMedals', owned, lv.need) : ''} onClick={go} />
+  )
+}
+
+// The first week's promise as one line: day N of 7, a bar, and the count
+function PromiseLine({ p }) {
+  const { lang, num } = useT()
+  const s = HS[lang]
+  const kept = p.have >= p.need
+  return (
+    <div className={`today-promise ${kept ? 'is-kept' : ''}`}>
+      <span>{kept ? s.promiseKept : s.promiseShort(num(p.day), num(p.days))}</span>
+      <span className="promise-bar" aria-hidden="true"><i style={{ width: `${Math.min(100, (100 * p.have) / p.need)}%` }} /></span>
+      <b>{num(p.have)}/{num(p.need)}</b>
+    </div>
+  )
+}
+
+// One tile of "More to learn"
+function Tile({ glyph, title, sub, onClick, cls = '', hot = false }) {
+  return (
+    <button className={`more-tile ${cls} ${hot ? 'is-next' : ''}`} onClick={onClick}>
+      <span className="more-glyph" aria-hidden="true">{glyph}</span>
+      <b>{title}</b>
+      {sub && <span>{sub}</span>}
     </button>
   )
 }
 
 // What the cat says: the next step of today's plan, and how far along the day is
-function bubbleFor(next, s, word, todo, num, steps) {
+function bubbleFor(next, s, todo, num, steps) {
   const done = steps.filter(x => x.done).length
-  const say = !next ? s.planGo : next.id === 'word' ? s.nextWord(word?.kanji || '') : next.id === 'cards' ? s.nextCards(todo ? num(todo) : 0) : s.nextQuiz
+  const say = !next ? s.planGo : next.id === 'word' ? s.nextWord : next.id === 'cards' ? s.nextCards(todo ? num(todo) : 0) : s.nextQuiz
   return done ? `${s.doneOf(num(done), num(steps.length))} ${say}` : say
-}
-
-// The first week's promise: day N of 7 and the progress toward it, with a share button once kept
-function PromiseCard({ p, onShare }) {
-  const { lang, num } = useT()
-  const s = HS[lang]
-  const kept = p.have >= p.need
-  return (
-    <section className={`promise ${kept ? 'is-kept' : ''}`}>
-      <div className="promise-head"><b>{kept ? s.promiseKept : s.promise}</b><small>{s.promiseDay(num(p.day), num(p.days))}</small></div>
-      <div className="promise-bar" aria-hidden="true"><i style={{ width: `${Math.min(100, (100 * p.have) / p.need)}%` }} /></div>
-      <small className="promise-what">{p.kind === 'kana' ? s.promiseKana(num(p.have), num(p.need)) : s.promiseWords(num(p.have), num(p.need))}</small>
-      {kept && onShare}
-    </section>
-  )
 }
 
 // "Share my progress": the bot sends a picture to your own chat, ready to forward
@@ -151,7 +164,7 @@ function daysUntil(iso) {
 }
 
 export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
-  const { t, lang, setLang, num } = useT()
+  const { t, lang, num } = useT()
   const s = HS[lang]
   const name = me?.user?.first_name && me.user.first_name !== 'Dev' ? `、${me.user.first_name}` : ''
   const today = me?.today
@@ -188,8 +201,6 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
         <div className="head-actions">
           <button className="icon-btn help-btn" onClick={() => setGuide(true)} aria-label={t('guideHelp')} title={t('guideHelp')}>?</button>
           <SoundToggle />
-          <button className="icon-btn" onClick={() => setLang(lang === 'fa' ? 'en' : 'fa')}
-            aria-label={t('language')} title={t('language')}>{lang === 'fa' ? 'EN' : 'فا'}</button>
           <button className="icon-btn" onClick={() => onOpen('settings')} aria-label={t('titles.settings')}>
             <Icon name="gear" />
           </button>
@@ -212,7 +223,6 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
           )}
         </div>
       </div>
-      {home && !home.promise && <p className="know-line">{home.kanji ? s.knowLine(num(home.known), num(home.kanji)) : home.known ? s.knowWords(num(home.known)) : s.knowFirst}</p>}
 
       <Town words={home?.town || []}>
         <div className="town-talk">
@@ -220,7 +230,7 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
           <div className="bubble" role="status">
             <b className="jp" lang="ja" dir="ltr">{error ? t('buddyOops') : `${greeting(t)}${name}!`}</b>
             {error || !home ? summary : kana?.first ? s.nextKana : allDone ? s.planDone
-              : bubbleFor(next, s, word, todo, num, steps)}
+              : bubbleFor(next, s, todo, num, steps)}
           </div>
         </div>
       </Town>
@@ -237,19 +247,14 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
           <AlphabetCard status={kana} onGo={() => onOpen('kana')} />
         </>
       ) : steps.length > 0 && (
-        <>
-          {/* the one button first, right under the cat, so it is on screen without scrolling */}
-          <Press className="btn today-go is-top" onClick={() => open(next ? next.go : me?.kanji?.due || firstKanji ? 'kanji' : 'quiz')}>
-            {next ? { word: s.goWord, cards: s.goCards, quiz: s.goQuiz }[next.id] : me?.kanji?.due ? s.goKanji(num(me.kanji.due)) : firstKanji ? s.goFirstKanji : s.quizAgain}
-            {next?.id === 'cards' && todo > 0 && <span className="count">{num(todo)}</span>}
-          </Press>
-          {allDone && !(home?.promise && home.promise.have >= home.promise.need) && <ShareButton />}   {/* a kept promise shows it in its card */}
-          {home?.promise && <PromiseCard p={home.promise} onShare={<ShareButton />} />}
-          <h2 className="group-title">{s.planTitle}</h2>
-          <TodayPlan me={me} todo={todo} onOpen={open} steps={steps} />
-        </>
+        <TodayCard me={me} todo={todo} steps={steps} onOpen={open}
+          onStart={() => open(next ? next.go : me?.kanji?.due || firstKanji ? 'kanji' : 'quiz')}
+          startLabel={next ? { word: s.goWord, cards: s.goCards, quiz: s.goQuiz }[next.id] : me?.kanji?.due ? s.goKanji(num(me.kanji.due)) : firstKanji ? s.goFirstKanji : s.quizAgain}
+          startSub={next?.id === 'word' && word ? `${word.kanji} · ${meaningOf(word, lang).split(/[,،;]/)[0]}` : null}
+          startCount={next?.id === 'cards' ? todo : 0}
+          extra={allDone || (home?.promise && home.promise.have >= home.promise.need) ? <ShareButton /> : null} />
       )}
-      {kana?.first && home?.promise && <PromiseCard p={home.promise} onShare={<ShareButton />} />}
+      {kana?.first && home?.promise && <section className="today-card"><PromiseLine p={home.promise} /></section>}
 
       {exam != null && (
         <div className="chips">
@@ -258,31 +263,15 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
       )}
 
       <h2 className="group-title">{t('moreTitle')}</h2>
-      {!kana?.first && <button className="step kana-entry" onClick={() => onOpen('kana')}>
-        <span className="step-dot kana-entry-dot jp" lang="ja" aria-hidden="true">あ</span>
-        <span className="step-text"><b>{AS[lang].entry}</b><span>{kana?.finished ? AS[lang].entryDone : AS[lang].entrySub}</span></span>
-        <Icon name="chev" size={18} className="step-chev" />
-      </button>}
-      <button className={`step kanji-entry ${me?.kanji?.due ? 'is-next' : ''}`} onClick={() => onOpen('kanji')}>
-        <span className="step-dot kanji-entry-dot jp" lang="ja" aria-hidden="true">漢</span>
-        <span className="step-text"><b>{t('kanjiEntry')}</b><span>{me?.kanji?.due ? t('kanjiDue', me.kanji.due) : t('kanjiSub')}</span></span>
-        <Icon name="chev" size={18} className="step-chev" />
-      </button>
-      {!home?.promise && <LevelStep me={me} onOpen={onOpen} />}       {/* medals wait until the first week is over */}
-      {me?.features?.it && <>
-        <button className="step it-entry" onClick={() => onOpen('it')}>
-          <span className="step-dot it-entry-dot" aria-hidden="true">IT</span>
-          <span className="step-text"><b className="jp" lang="ja">しごとの日本語</b><span>{t('itSub')}</span></span>
-          <Icon name="chev" size={18} className="step-chev" />
-        </button>
-      </>}
-      {me?.features?.admin && (
-        <button className="step admin-entry" onClick={() => onOpen('admin')}>
-          <span className="step-dot admin-entry-dot" aria-hidden="true"><Icon name="chart" size={18} /></span>
-          <span className="step-text"><b>Dashboard</b><span>Owner only: users, retention, hardest words</span></span>
-          <Icon name="chev" size={18} className="step-chev" />
-        </button>
-      )}
+      <div className="more-grid">
+        {!kana?.first && <Tile glyph={<span className="jp" lang="ja">あ</span>} cls="kana-tile" title={AS[lang].entry}
+          sub={kana?.finished ? AS[lang].entryDone : AS[lang].entrySub} onClick={() => onOpen('kana')} />}
+        <Tile glyph={<span className="jp" lang="ja">漢</span>} cls="kanji-tile" title={t('kanjiEntry')} hot={!!me?.kanji?.due}
+          sub={me?.kanji?.due ? t('kanjiDue', me.kanji.due) : t('kanjiSub')} onClick={() => onOpen('kanji')} />
+        {!home?.promise && <LevelStep me={me} onOpen={onOpen} />}       {/* medals wait until the first week is over */}
+        {me?.features?.it && <Tile glyph="IT" cls="it-tile" title={<span className="jp" lang="ja">しごとの日本語</span>} sub={t('itSub')} onClick={() => onOpen('it')} />}
+        {me?.features?.admin && <Tile glyph={<Icon name="chart" size={20} />} cls="admin-tile" title="Dashboard" sub="Owner only" onClick={() => onOpen('admin')} />}
+      </div>
 
       {tutor && word && <Tutor word={word} onClose={() => setTutor(false)} onDone={onReload}
         nextLabel={todo > 0 ? s.tutorNextCards : s.tutorNextQuiz}

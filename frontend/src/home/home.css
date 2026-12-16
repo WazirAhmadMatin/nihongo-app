@@ -15,10 +15,6 @@
 .pill-paw { color: #b07a00; background: var(--sun-soft); border-color: transparent; }
 [data-theme="dark"] .pill-paw { color: var(--sun); }
 .pill-streak.is-lit .art { animation: flicker 1.4s ease-in-out infinite; transform-origin: 50% 90%; }
-.know-line {
-  display: inline-block; margin: 0 2px 12px; padding: 7px 12px; border-radius: 12px; font-size: 14px; font-weight: 500;
-  background: var(--surface); border: 1px solid var(--edge-soft); box-shadow: var(--shadow);
-}
 
 /* ── the town ── */
 .town {
@@ -110,27 +106,6 @@
 .town-talk .bubble::after { border-color: var(--edge-soft); border-width: 1px; bottom: -8px; }
 .town-talk .bubble b { font-size: 16px; }
 
-/* ── the plan ── */
-.plan { list-style: none; display: grid; gap: 8px; margin: 0; padding: 0; }
-.plan-step {
-  width: 100%; display: flex; align-items: center; gap: 10px; padding: 12px 14px; text-align: start;
-  background: var(--surface); border: 1px solid var(--edge-soft); border-radius: 14px; box-shadow: var(--shadow);
-  transition: transform .1s, border-color .2s;
-}
-.plan-step:active:not(:disabled) { transform: scale(.98); }
-.plan-n { font: 700 16px var(--display); min-width: 20px; }
-.plan-text { flex: 1; min-width: 0; display: grid; }
-.plan-text b { font: 600 16px var(--display); }
-.plan-text small { color: var(--hint); font-size: 12.5px; }
-.plan-mark { flex: none; display: grid; place-items: center; color: var(--hint); }
-.plan-step.is-done .plan-mark { color: var(--accent); }
-.plan-step.is-next { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 8px 22px -12px var(--glow); }
-.plan-step.is-next .plan-mark { color: var(--sun); }
-[data-theme="light"] .plan-step.is-next .plan-mark, :root:not([data-theme="dark"]) .plan-step.is-next .plan-mark { color: #f0a500; }
-.plan-step.is-locked { background: var(--sunken); box-shadow: none; cursor: default; }
-.plan-step.is-locked b { color: var(--hint); }
-[dir=rtl] .plan-mark .icon[data-flip], [dir=rtl] .plan-step .plan-mark svg path[d^="M8 5.5"] { transform: scaleX(-1); transform-origin: center; }
-
 .wotd {
   width: 100%; display: grid; gap: 2px; text-align: start; margin-top: 10px; padding: 12px 14px; border-radius: 14px;
   background: var(--surface); border: 1px solid var(--edge-soft); box-shadow: var(--shadow);
@@ -140,6 +115,43 @@
 .wotd b .jp { font-family: var(--jp); }
 .today-go { margin-top: 14px; }
 .today-go.is-top { margin-top: 0; margin-bottom: 4px; }
+
+/* ── today's card: the 3-step bar, the one Start button, the promise ── */
+.today-card { margin: 12px 0 4px; padding: 14px; border-radius: 22px; background: var(--surface); border: 1px solid var(--edge-soft);
+  box-shadow: var(--shadow); display: grid; gap: 12px; }
+.today-card .today-go { margin: 0; display: grid; justify-items: center; gap: 1px; }
+.today-go-main { display: inline-flex; align-items: center; gap: 8px; }
+.today-go-sub { font: 600 13px var(--ui); opacity: .8; }
+.today-bar { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.tb-step { width: 100%; display: grid; gap: 6px; text-align: center; color: var(--hint); font: 600 12.5px var(--display); padding: 2px 0; }
+.tb-step i { display: block; height: 6px; border-radius: 99px; background: var(--sunken); }
+.tb-step.is-done i { background: var(--accent-deep); }
+.tb-step.is-done { color: var(--text); }
+.tb-step.is-next i { background: var(--accent); box-shadow: 0 0 10px var(--glow); }
+.tb-step.is-next { color: var(--text); }
+.tb-step.is-locked { opacity: .6; cursor: default; }
+.today-promise { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--hint); }
+.today-promise .promise-bar { flex: 1; height: 6px; }
+.today-promise b { color: var(--text); font-variant-numeric: tabular-nums; }
+.today-promise.is-kept span:first-child { color: var(--link); font-weight: 600; }
+.today-know { margin: 0; text-align: center; font-size: 13.5px; color: var(--hint); }
+.today-card .share-btn { margin-top: 0; }
+
+/* ── more to learn: two tiles a row ── */
+.more-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.more-tile { display: grid; align-content: start; gap: 3px; padding: 14px; text-align: start; border-radius: var(--r-lg);
+  background: var(--surface); border: 1px solid var(--edge-soft); box-shadow: var(--shadow); transition: transform .1s; }
+.more-tile:active { transform: scale(.97); }
+.more-tile b { font: 700 15.5px var(--display); line-height: 1.25; }
+.more-tile > span:last-child { font-size: 12.5px; color: var(--hint); line-height: 1.35; }
+.more-glyph { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 6px; border-radius: 12px;
+  font: 700 15px var(--display); background: var(--accent-soft); color: var(--accent-deep); }
+[data-theme="dark"] .more-glyph { color: var(--accent); }
+.more-glyph .jp { font: 500 24px var(--jp); }
+.kana-tile .more-glyph, .it-tile .more-glyph { background: var(--sky-soft); color: var(--sky); }
+.lv-tile .more-glyph { background: var(--sun-soft); color: #b07a00; }
+[data-theme="dark"] .lv-tile .more-glyph { color: var(--sun); }
+.more-tile.is-next { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 8px 22px -12px var(--glow); }
 
 /* ── the cat tutor (a chat over the whole screen) ── */
 .tutor {
@@ -216,12 +228,7 @@
 .tutor-send { height: 46px; padding: 0 16px; flex: none; }
 .tutor-cancel { flex: none; width: 40px; height: 40px; font-size: 22px; }
 
-/* the first week's promise */
-.promise { margin: 10px 0 4px; padding: 12px 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--edge-soft); display: grid; gap: 6px; }
-.promise.is-kept { border-color: var(--accent); }
-.promise-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.promise-head b { font-family: var(--display); font-size: 15.5px; }
-.promise-head small, .promise-what { color: var(--hint); font-size: 13px; }
+/* the first week's promise bar (in today's card) */
 .promise-bar { height: 8px; border-radius: 99px; background: var(--sunken); overflow: hidden; }
 .promise-bar i { display: block; height: 100%; border-radius: inherit; background: var(--accent); transition: width .6s ease; }
 .share-btn { width: 100%; margin-top: 8px; }
