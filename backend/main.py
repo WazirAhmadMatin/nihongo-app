@@ -203,6 +203,7 @@ class OnboardRequest(BaseModel):
     minutes: int = 10
     reminder: Optional[str] = None       # "20:00"; None = no daily reminder
     exam_date: Optional[str] = None
+    first: Optional[dict] = None         # the mini lesson's check: {word_id: answered right}
 
 # ── Words ──────────────────────────────────────────────────────────────────────
 @app.get("/health")
@@ -340,7 +341,7 @@ def get_me(uid: int = Depends(me)):
 def post_onboard(req: OnboardRequest, uid: int = Depends(me)):
     """The first-run answers: goal, exam date, minutes a day, reminder time."""
     try:
-        return home.onboard(uid, req.goal, req.minutes, req.reminder, req.exam_date)
+        return home.onboard(uid, req.goal, req.minutes, req.reminder, req.exam_date, req.first)
     except ValueError as e:
         raise HTTPException(400, str(e))
 
@@ -1091,6 +1092,25 @@ async def _bot_app():
         await app_.initialize()
         _tg.update(app=app_, loop=loop)
     return _tg["app"]
+
+
+@app.post("/share/progress")
+def share_progress(uid: int = Depends(me)):
+    """The progress card: the bot sends it to your own chat, ready to forward to a friend."""
+    import share
+    user = userdb.get_user(uid) or userdb.ensure_user(uid)
+    with userdb.conn() as c:
+        words = sum(userdb.known_per_level(c, uid).values())
+    days = userdb.streak(uid, user).get("current") or 0
+    png = share.render_progress(words, days)
+    text = share.caption(userdb.lang_of(user), os.getenv("BOT_USERNAME", "NihongoVocabBot"), words, days)
+    try:
+        sent = share.send_photo(user.get("chat_id") or uid, png, text)
+    except Exception:
+        sent = False
+    if not sent:
+        raise HTTPException(503, "Couldn't send the picture. Try again in a minute.")
+    return {"ok": True, "words": words, "days": days}
 
 
 @app.get("/bot/info")
