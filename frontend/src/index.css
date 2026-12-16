@@ -1823,3 +1823,19 @@ main > .screen, main > .empty { animation: screen-in .22s ease-out both; }
 .qs-simple-text { color: var(--hint); font-size: 14.5px; line-height: 1.5; margin: 0; }
 .qs-custom { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .qs-custom-off { margin: 6px 0 0; }
+
+/* quiz results: the words missed, to see and hear once more */
+.remember { margin: 14px 0 4px; padding: 14px 14px 12px; border-radius: 16px; background: var(--surface); border: 1px solid var(--edge-soft, var(--line)); text-align: start; }
+.remember-title { font: 700 16px var(--display); margin: 0 0 8px; }
+.remember ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.remember li { display: flex; align-items: center; gap: 8px; min-height: 40px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.remember li:last-child { border-bottom: 0; }
+.remember-jp { font-size: 20px; font-weight: 600; flex: none; }
+.remember-read { color: var(--hint); font-size: 14px; flex: none; }
+.remember-mean { flex: 1; min-width: 0; font-size: 15px; overflow-wrap: anywhere; }
+.remember li > :last-child { flex: none; }
+.remember-add { width: 100%; margin-top: 10px; }
+.remember-added { margin: 10px 0 0; text-align: center; color: var(--accent); font-weight: 600; font-size: 14px; }
+.plan-done-note { margin: 14px 0 0; padding: 10px 14px; border-radius: 14px; text-align: center; font-weight: 600;
+  background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--text); }
+.rank-join { width: 100%; margin-top: 10px; }

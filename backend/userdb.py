@@ -570,14 +570,14 @@ def _card(c, user_id, word_id):
     return _card_dict(row) if row else None
 
 
-def add_card(user_id: int, word_id: str) -> bool:
-    """Put a word into the review queue (due today). False if already there."""
+def add_card(user_id: int, word_id: str, days: int = 0) -> bool:
+    """Put a word into the review queue, due today (or in `days` days). False if already there."""
     user = get_user(user_id) or ensure_user(user_id)
     with _lock, conn() as c:
         if _card(c, user_id, word_id):
             return False
         c.execute("INSERT INTO cards(user_id, word_id, due) VALUES (?,?,?)",
-                  (user_id, word_id, today(user).isoformat()))
+                  (user_id, word_id, (today(user) + timedelta(days=max(0, days))).isoformat()))
     return True
 
 

@@ -85,7 +85,7 @@ const B = {
   tsukimi_cat:       ['Tsukimi Cat', 'つきみ', 'Study on the night of the harvest moon (mid-autumn).', 'گربهٔ ماه‌تماشا', 'در شب ماه کامل پاییزی بخوانید.'],
   weekend_warrior:   ['Weekend Warrior', 'しゅうまつ', 'Study every Saturday and Sunday for 4 weeks in a row.', 'جنگجوی آخر هفته', '۴ هفتهٔ پیاپی، هر شنبه و یکشنبه بخوانید.'],
   jlpt_day:          ['JLPT Day', 'しけんの日', 'Open the app on a JLPT exam day.', 'روز آزمون', 'در روز آزمون JLPT برنامه را باز کنید.'],
-  first_step:        ['First Step', 'はじめのいっぽ', 'Answer your first question.', 'قدم اول', 'به اولین سؤال جواب دهید.'],
+  first_step:        ['First Step', 'はじめのいっぽ', 'Answer your first flashcard or quiz question.', 'قدم اول', 'به اولین فلش‌کارت یا سؤال آزمونک جواب دهید.'],
   word_collector:    ['Word Collector', 'コレクター', 'Meet words: levels at 100, 500, 1,000 and 5,000.', 'کلکسیونر واژه', 'واژه ببینید: سطح‌ها در ۱۰۰، ۵۰۰، ۱٬۰۰۰ و ۵٬۰۰۰.'],
   night_owl:         ['Night Owl', 'よふかし', 'Study after 11 pm.', 'شب‌بیدار', 'بعد از ساعت ۱۱ شب بخوانید.'],
   early_bird:        ['Early Bird', 'はやおき', 'Study between 4 and 7 am.', 'سحرخیز', 'بین ساعت ۴ تا ۷ صبح بخوانید.'],
