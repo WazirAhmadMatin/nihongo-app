@@ -14,6 +14,7 @@ import Icon from '../Icon'
 import { Glyph } from '../badges/BadgeArt'
 import { TIMER_MODES, timerMode } from '../badges/badges'
 import { quizPaw, PAW_FROM } from '../paw'
+import { visit } from '../visit'
 
 export const MODES = ['meaning', 'reverse', 'reading', 'cloze']
 const GLYPH = { meaning: 'quiz_meaning', reverse: 'quiz_reverse', reading: 'quiz_reading', cloze: 'quiz_cloze' }
@@ -59,8 +60,8 @@ export default function QuizSetup({ settings, onChange, onStart, loading, hearts
   const [counts, setCounts] = useState({})
   const [lockedTap, setLockedTap] = useState(null)        // a locked level was tapped: say how to open it
   const [saved] = useState(loadLast)
-  const [custom, setCustom] = useState(() => { try { return !!localStorage.getItem('quizCustom') } catch { return false } })
-  const customize = on => { tick(); setCustom(on); try { on ? localStorage.setItem('quizCustom', '1') : localStorage.removeItem('quizCustom') } catch { /* storage off */ } }
+  const [custom, setCustom] = useState(() => !!visit.quizCustom)     // folded each time the Quiz tab opens
+  const customize = on => { tick(); setCustom(on); visit.quizCustom = on }
   // "Same as last time" only when that quiz can still be played (its level is open; "mixed" needs two)
   const last = saved && (saved.level ? open.includes(saved.level) : saved.missed || open.length > 1) ? saved : null
   const { t, num, fa, lang } = useT()

@@ -85,6 +85,9 @@ export function askConfirm(msg, yes) {
   if (window.confirm(msg)) yes()
 }
 
+// true while a lesson, quiz or test is unfinished
+export const hasLeaveGuard = () => guards.length > 0
+
 // Run go() now, or after the user confirms leaving a running lesson or quiz.
 export function confirmLeave(go) {
   const g = guards[guards.length - 1]

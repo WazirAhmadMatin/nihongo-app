@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react'
 import { m } from 'motion/react'
-import { useTelegram, confirmLeave, goBack, useBackDepth } from './hooks/useTelegram'
+import { useTelegram, confirmLeave, goBack, useBackDepth, hasLeaveGuard } from './hooks/useTelegram'
+import { resetVisit } from './visit'
 import JoinGate from './JoinGate'
 import { api } from './api'
 import { LangContext, useDocumentLang, LANGS } from './i18n'
@@ -77,6 +78,7 @@ export default function App() {
   const [lang,   setLangState] = useState(initialLang)
   const [gateOff, setGateOff] = useState(false)     // "open it anyway": the alphabet gate stays away this session
   const [onboarded, setOnboarded] = useState(false) // finished the first run just now
+  const [visitNo, setVisitNo] = useState(0)          // goes up each time someone comes back: Home starts fresh
   useDocumentLang(lang)
 
   // which way the new screen slides in: forward along the tab bar, or back
@@ -105,10 +107,34 @@ export default function App() {
   // Leaving a screen stops its sounds, including a clip still loading on a slow connection,
   // so it never starts playing on the next screen. Hiding the app stops them too.
   useEffect(() => stopAllSounds, [path])
+  // Coming back to the app (after switching away or minimizing it) starts fresh on Home with every
+  // sheet, chat and option closed. An unfinished lesson or quiz stays where it was, because
+  // dropping it would throw the work away.
+  const away = useRef(false)
+  const freshRef = useRef(null)
+  freshRef.current = () => {
+    resetVisit()
+    setPath(null); setMissed(false); setPreset(null); setGateOff(false)
+    setVisitNo(n => n + 1)
+    if (window.location.hash) history.replaceState(null, '', window.location.pathname + window.location.search)
+    window.scrollTo(0, 0)
+    loadMe()
+  }
   useEffect(() => {
-    const off = () => { if (document.visibilityState === 'hidden') stopAllSounds() }
-    document.addEventListener('visibilitychange', off)
-    return () => document.removeEventListener('visibilitychange', off)
+    const leave = () => { stopAllSounds(); away.current = true }
+    const back = () => {
+      if (away.current && !hasLeaveGuard()) freshRef.current()
+      away.current = false
+    }
+    const onVis = () => (document.visibilityState === 'hidden' ? leave() : back())
+    document.addEventListener('visibilitychange', onVis)
+    // Telegram's own minimize/restore (newer apps), which doesn't always hide the page
+    const tgApp = window.Telegram?.WebApp
+    try { tgApp?.onEvent?.('deactivated', leave); tgApp?.onEvent?.('activated', back) } catch { /* older Telegram */ }
+    return () => {
+      document.removeEventListener('visibilitychange', onVis)
+      try { tgApp?.offEvent?.('deactivated', leave); tgApp?.offEvent?.('activated', back) } catch { /* older Telegram */ }
+    }
   }, [])
 
   const loadMe = useCallback(() => {
@@ -141,16 +167,19 @@ export default function App() {
   }, [signedIn])
 
   const goHome = useCallback(() => confirmLeave(() => {
+    resetVisit()
     setPath(null); setMissed(false); setPreset(null)
     loadMe()
     if (window.location.hash) history.replaceState(null, '', window.location.pathname + window.location.search)
     window.scrollTo(0, 0)
   }), [loadMe])
 
-  const open = (p, quizPreset = null) => {
+  // intent: what the new screen should show first, e.g. { statsView: 'badges' }
+  const open = (p, quizPreset = null, intent = null) => {
     if (p === null) return goHome()
     if (p === path && !quizPreset) { goBack(); return }       // its own tab again: back to the section's front page
     confirmLeave(() => {
+      resetVisit(intent)                                      // a new screen starts on its front page, options folded
       setPreset(quizPreset)
       setPath(p); window.scrollTo(0, 0)
       history.replaceState(null, '', `#${p}`)
@@ -206,7 +235,7 @@ export default function App() {
         </header>
       )}
 
-      <m.main key={path || 'home'} initial={{ opacity: 0, x: slide }} animate={{ opacity: 1, x: 0 }} transition={SLIDE}>
+      <m.main key={`${path || 'home'}-${visitNo}`} initial={{ opacity: 0, x: slide }} animate={{ opacity: 1, x: 0 }} transition={SLIDE}>
         {me?.kana?.first && !gateOff && AFTER_KANA.includes(path) ? (
           <AlphabetGate status={me.kana} onGo={() => open('kana')} onLater={() => setGateOff(true)} />
         ) : <Suspense fallback={<div className="loading jp"><Art id="loading" size={120} />読み込み中…</div>}>

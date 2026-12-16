@@ -11,6 +11,7 @@ import { Art } from '../art'
 import { useOpenLevels, LevelTag } from '../levels'
 import { FAMILY_RIBBON, BADGE_FAMILY } from './frames'
 import { useBack, askConfirm } from '../hooks/useTelegram'
+import { visit } from '../visit'
 
 // "word_collector:3" means that badge at level 3 or higher
 const split = n => { const [id, lv] = n.split(':'); return [id, Number(lv || 1)] }
@@ -258,17 +259,13 @@ function PathGroups({ data, onOpen }) {
   )
 }
 
-const TAB_KEY = 'badgeTab'
 export default function BadgeShelf({ data, onStartQuiz }) {
   const { t, lang, num } = useT()
   const [open, setOpen] = useState(null)
   const ids = Object.keys(data.catalog)
   const fams = FAMILIES.filter(f => f !== 'legend' && ids.some(id => data.catalog[id].family === f))
-  const [tab, setTab] = useState(() => {
-    try { const v = localStorage.getItem(TAB_KEY); if (fams.includes(v)) return v } catch { /* storage off */ }
-    return fams[0]
-  })
-  const pick = f => { setTab(f); try { localStorage.setItem(TAB_KEY, f) } catch { /* storage off */ } }
+  const [tab, setTab] = useState(() => (fams.includes(visit.badgeTab) ? visit.badgeTab : fams[0]))
+  const pick = f => { setTab(f); visit.badgeTab = f }
   const tabsRef = useRef(null)
   useEffect(() => { preload3D() }, [])         // ready before a badge is tapped
   useEffect(() => {                            // keep the chosen tab in view

@@ -10,6 +10,7 @@ import Icon from '../Icon'
 import { trackScreen } from '../track'
 import { onStopSounds } from '../sounds'
 import { useBack, useLeaveGuard, confirmLeave } from '../hooks/useTelegram'
+import { visit } from '../visit'
 
 const S = {
   en: {
@@ -428,10 +429,10 @@ export default function ITTab() {
   const s = useS()
   const [o, setO] = useState(null)
   const [err, setErr] = useState(null)
-  const [unit, setUnit] = useState(() => { try { return sessionStorage.getItem('itUnit') } catch { return null } })
+  const [unit, setUnit] = useState(() => visit.itUnit || null)
   const load = () => api.it().then(setO).catch(e => setErr(e.message))
   useEffect(() => { load() }, [])
-  const open = id => { setUnit(id); try { id ? sessionStorage.setItem('itUnit', id) : sessionStorage.removeItem('itUnit') } catch { /* storage off */ } }
+  const open = id => { setUnit(id); visit.itUnit = id }
   if (unit) {
     const i = o?.units.findIndex(u => u.id === unit) ?? -1
     return <Unit id={unit} next={i >= 0 ? o.units[i + 1] : null}

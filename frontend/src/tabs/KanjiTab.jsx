@@ -16,6 +16,7 @@ import { StrokeAnimator, TracePad } from '../kanji/Strokes'
 import Question, { Mark } from '../kanji/Question'
 import { KS } from '../kanji/strings'
 import '../kanji/kanji.css'
+import { visit } from '../visit'
 
 const useS = () => { const { lang } = useT(); return [KS[lang] || KS.en, lang] }
 const meaningOf = (w, lang) => (lang === 'fa' && w?.persian) || w?.english || ''
@@ -99,8 +100,8 @@ function Home({ o, setO, go, onOpen }) {
   const [mock, setMock] = useState(false)
   const [q, setQ] = useState('')
   const [miss, setMiss] = useState(false)
-  const [pane, setPane] = useState(() => sessionStorage.getItem('kanjiPane') || 'learn')
-  const pickPane = p => { setPane(p); sessionStorage.setItem('kanjiPane', p) }
+  const [pane, setPane] = useState(() => visit.kanjiPane || 'learn')
+  const pickPane = p => { setPane(p); visit.kanjiPane = p }
   const [mapMode, setMapMode] = useState('sky')
   const plan = o.plan
   const goal = plan || 700
