@@ -210,8 +210,10 @@ function ToRemember({ words }) {
       <ul>
         {list.map(h => (
           <li key={h.word.id}>
-            <span className="remember-jp jp" lang="ja" dir="ltr">{h.word.kanji}</span>
-            {h.word.reading && h.word.reading !== h.word.kanji && <span className="remember-read jp" lang="ja" dir="ltr">{h.word.reading}</span>}
+            <span className="remember-w">
+              <span className="remember-jp jp" lang="ja" dir="ltr">{h.word.kanji}</span>
+              {h.word.reading && h.word.reading !== h.word.kanji && <span className="remember-read jp" lang="ja" dir="ltr">{h.word.reading}</span>}
+            </span>
             <span className="remember-mean" dir="auto">{meaningOf(h.word, lang)}</span>
             <WordVoice word={h.word} label={t('listen')} />
           </li>

@@ -1,4 +1,6 @@
 """The word list itself: catches broken data before it reaches users."""
+import os
+import re
 from collections import Counter
 
 from vocab import WORDS, LEVELS
@@ -76,4 +78,96 @@ def test_meanings_have_no_scan_leftovers():
                 or re.search(r"\s,|\.\.\s\.|formof|\b[A-Z]{2,}\d|\b\d+[A-Z]", m)
                 or re.search(r"\b(ofice|Iuggage|Jaunch)\b", m)):
             bad.append((w["id"], m))
+    assert not bad, bad[:10]
+
+
+# ---- English the user reads: word meanings, hints, sentences, kanji, kana, phrases, IT ----
+_DATA = os.path.join(os.path.dirname(__file__), "..", "data")
+
+
+def _json_english(path, keys=("en", "meaning", "when", "feeling", "title_en", "goal", "scene")):
+    """Every English string in one of the app's JSON files (Persian and Japanese keys skipped)."""
+    import json
+    out = []
+
+    def walk(node, where):
+        if isinstance(node, dict):
+            for k, v in node.items():
+                if isinstance(v, str) and (k in keys or k.endswith("_en")):
+                    out.append((f"{where}/{k}", v))
+                else:
+                    walk(v, f"{where}/{k}")
+        elif isinstance(node, list):
+            for i, v in enumerate(node):
+                walk(v, f"{where}[{i}]")
+
+    walk(json.load(open(os.path.join(_DATA, path), encoding="utf-8")), path)
+    return out
+
+
+def _all_english():
+    texts = []
+    for w in WORDS:
+        for f in ("english", "hint", "example_en", "topic_en"):
+            if w[f]:
+                texts.append((f"{w['id']}.{f}", w[f]))
+    for ch, k in _json_english_kanji().items():
+        texts += [(f"kanji {ch}.kw", k["kw"]), (f"kanji {ch}.story", k.get("story") or "")]
+    for f in ("kana.json", "phrases.json", "it_japanese.json"):
+        texts += _json_english(f)
+    return [(where, s) for where, s in texts if s and not re.search(r"[؀-ۿ]", s)]
+
+
+def _json_english_kanji():
+    import json
+    return json.load(open(os.path.join(_DATA, "kanji_learn.json"), encoding="utf-8"))["kanji"]
+
+
+# A few words the scanned book got wrong once, and British spellings next to American ones.
+_MISSPELT = re.compile(
+    r"\b(stationary\b(?! bike)|splitting image|time table|tooth paste|cancelation|humour|instalment"
+    r"|enrol(ment)?\b|fulfil\b|pretence|travelling|adaption|its about|an test|put on make up)",
+    re.I)
+
+
+def test_english_punctuation_and_spacing():
+    # Brackets and quotes come in pairs, nothing empty, no stray or doubled spaces and marks.
+    bad = []
+    for where, s in _all_english():
+        if (s.count("(") != s.count(")") or s.count("[") != s.count("]")
+                or s.count('"') % 2 or s.count("“") != s.count("”")
+                or re.search(r"\(\s*\)|\(\s|\s\)|\(\(|\)\)", s)
+                or s != s.strip() or re.search(r"\S  +\S", s)
+                or re.search(r"[A-Za-z] [,.;:!?](\s|$)", s)
+                or re.search(r",,|,\.|;;|\.\.\.\.", s)
+                or _MISSPELT.search(s)
+                or re.search(r"\ban [bcdfgjklmnpqrstvwxz][a-z]", s)):
+            bad.append((where, s))
+    assert not bad, bad[:10]
+
+
+def test_meanings_read_cleanly():
+    # Scan junk in front ("aa feed", "Gall place name", "0 building"), the same sense twice
+    # ("kiss, kiss"), digits where Japanese was misread ("casual form of 6 5"), curly apostrophes.
+    bad = []
+    for w in WORDS:
+        m = w["english"]
+        items = re.split(r", |; ", m)
+        if (re.match(r"(aa|am|az|wal|Gall|Gill|Ld|or x|\d) [a-z]", m) and not re.match(r"\d+ (o'clock|minutes)", m)
+                or len(items) != len(set(items))
+                or re.search(r"\(casual form of [\d ]+\)|, ng$|’|‘", m)
+                or re.search(r"\btoo~", m)):
+            bad.append((w["id"], m))
+    assert not bad, bad[:10]
+
+
+def test_hints_add_something():
+    # The small note under a meaning ("polite", "casual") must not repeat the meaning
+    # or belong to another sense of the same word ("enter [take a bath]").
+    bad = []
+    for w in WORDS:
+        h, m = w["hint"].lower().strip(), w["english"].lower()
+        if h and (h in m or h in ("take a bath", "make a call", "mail, hand in", "take medicine")
+                  and not any(p in m for p in ("bath", "call", "mail", "medicine"))):
+            bad.append((w["id"], m, h))
     assert not bad, bad[:10]
