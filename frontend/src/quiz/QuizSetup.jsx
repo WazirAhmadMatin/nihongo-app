@@ -1,13 +1,15 @@
 // Quiz setup: one Start button with sensible settings; "Customize" opens every choice (and stays
 // open for people who used it), the most used first.
-//   type (4 pictures) · level (chips; locked ones explain how to open them) · words (all / missed,
-//   topic) · length · timer · what happens on a mistake · Start (always in reach, with a summary).
+//   type (4 pictures) · level (chips with a sliding pill; locked ones explain how to open them) ·
+//   words (all / missed switch, topic wheel in a sheet) · length (a spinning wheel with − / +) ·
+//   timer (a snap slider, calm → fast) · what happens on a mistake · Start (always in reach, with a summary).
+// The controls themselves are in ./controls.jsx.
 // "Same as last time" at the top starts straight away with the previous settings.
 import { useState, useEffect } from 'react'
 import { api } from '../api'
 import { Art } from '../art'
 import { HeartRow, useCountdown, fmtWait } from './Hearts'
-import { LEVELS, levelLabel, Seg, useOpenLevels } from '../levels'
+import { LEVELS, levelLabel, useOpenLevels } from '../levels'
 import LevelPath from '../badges/LevelPath'
 import { useT } from '../i18n'
 import Icon from '../Icon'
@@ -15,8 +17,13 @@ import { Glyph } from '../badges/BadgeArt'
 import { TIMER_MODES, timerMode } from '../badges/badges'
 import { quizPaw, PAW_FROM } from '../paw'
 import { visit } from '../visit'
+import { m } from 'motion/react'
+import { SPRING } from '../motion/Press'
+import { CountDial, Switch, LevelChips, SnapSlider, WheelSheetRow, tick } from './controls'
 
 export const MODES = ['meaning', 'reverse', 'reading', 'cloze']
+export const COUNTS = [5, 10, 15, 20, 25, 30, 40, 50]      // the server takes 1–100
+const TIMER_STOPS = TIMER_MODES.map(m => m.secs)           // calm → fast
 const GLYPH = { meaning: 'quiz_meaning', reverse: 'quiz_reverse', reading: 'quiz_reading', cloze: 'quiz_cloze' }
 
 export function loadLast() {
@@ -53,7 +60,6 @@ function Section({ title, children, note }) {
 
 export default function QuizSetup({ settings, onChange, onStart, loading, hearts }) {
   const { mode, level, topic, missed, count, retry, timeLimit } = settings
-  const set = (k, v) => onChange({ ...settings, [k]: v })
   const open = useOpenLevels()
   const [topics, setTopics] = useState([])
   const [prog,   setProg]   = useState(null)
@@ -79,8 +85,7 @@ export default function QuizSetup({ settings, onChange, onStart, loading, hearts
     api.topics(level).then(d => setTopics(d.topics)).catch(() => {})
   }, [level])
 
-  const tick = () => window.Telegram?.WebApp?.HapticFeedback?.selectionChanged?.()
-  const choose = patch => { tick(); setLockedTap(null); onChange({ ...settings, ...patch }) }
+  const choose = patch => { setLockedTap(null); onChange({ ...settings, ...patch }) }
   const sep = fa ? '، ' : ', '
   const describe = s => [t(`modes.${s.mode}`)[0], levelLabel(s.level, t), t('nQuestions', s.count), timerMode(s.timeLimit || 0, lang).name].join(sep)
   const allCount = open.reduce((a, l) => a + (counts[l] || 0), 0)       // "all" = the open levels
@@ -112,67 +117,52 @@ export default function QuizSetup({ settings, onChange, onStart, loading, hearts
       <button className="btn-text qs-custom-off" onClick={() => customize(false)}>{t('simpleQuiz')}</button>
       <Section title={t('qWhat')}>
         <div className="qtype-grid" role="radiogroup" aria-label={t('qWhat')}>
-          {MODES.map(m => (
-            <button key={m} className="qtype" role="radio" aria-checked={mode === m} onClick={() => choose({ mode: m })}>
-              <Art id={GLYPH[m]} size={52} className="qtype-art" />
-              <b>{t(`modes.${m}`)[0]}</b>
-              <span>{t(`modes.${m}`)[1]}</span>
-            </button>
+          {MODES.map(md => (
+            <m.button key={md} className="qtype" role="radio" aria-checked={mode === md} whileTap={{ scale: 0.95 }} transition={SPRING}
+              onClick={() => { if (mode !== md) { tick(); choose({ mode: md }) } }}>
+              <Art id={GLYPH[md]} size={52} className="qtype-art" />
+              <b>{t(`modes.${md}`)[0]}</b>
+              <span>{t(`modes.${md}`)[1]}</span>
+              {mode === md && <m.span className="qtype-check" aria-hidden initial={{ scale: 0 }} animate={{ scale: 1 }} transition={SPRING}><Icon name="check" size={14} /></m.span>}
+            </m.button>
           ))}
         </div>
       </Section>
 
       <Section title={t('qLevel')} note={lockedTap ? null : words ? [t('nWords', words), met].filter(Boolean).join(' · ') : met}>
-        <div className="chips" role="radiogroup" aria-label={t('qLevel')}>
-          {levels.map(l => {
-            const locked = !!l && !open.includes(l)
-            return (
-              <button key={String(l)} role="radio" aria-checked={!locked && level === l}
-                className={`chip-lv ${locked ? 'is-locked' : ''}`} style={{ '--lv': l ? `var(--${l})` : 'var(--accent)' }}
-                onClick={() => locked ? (tick(), setLockedTap(l)) : choose({ level: l, topic: null })}>
-                {locked && <Art id="icon_lock" size={16} />}{l ? l : t('levelDesc.all')}
-              </button>
-            )
-          })}
-        </div>
+        <LevelChips levels={levels} value={level} ariaLabel={t('qLevel')}
+          isLocked={l => !!l && !open.includes(l)}
+          onLocked={l => setLockedTap(l)} onPick={l => choose({ level: l, topic: null })}
+          label={(l, locked) => <>{locked && <Art id="icon_lock" size={16} />}{l ? l : t('levelDesc.all')}</>} />
         {lockedTap && <LevelPath compact level={lockedTap} />}
       </Section>
 
       <Section title={t('qWords')}>
-        <Seg options={[false, true]} value={!!missed} onChange={v => choose({ missed: v })}
+        <Switch options={[false, true]} value={!!missed} onChange={v => choose({ missed: v })} ariaLabel={t('qWords')}
           label={v => v ? t('onlyMissed') : t('allWords')} />
         {topics.length > 0 && !missed && (
-          <div className="group" style={{ marginTop: 10 }}>
-            <label className="row">
-              <div className="row-main"><div className="row-title">{t('topic')}</div></div>
-              <select value={topic ?? ''} onChange={e => set('topic', e.target.value === '' ? null : Number(e.target.value))}>
-                <option value="">{t('anyTopic')}</option>
-                {topics.map(tp => <option key={tp.topic_no} value={tp.topic_no}>{fa ? tp.topic_ja : `${tp.topic_ja}（${tp.topic_en}）`}</option>)}
-              </select>
-            </label>
-          </div>
+          <WheelSheetRow title={t('topic')} done={t('done')}
+            values={[null, ...topics.map(tp => tp.topic_no)]} value={topic ?? null}
+            onChange={v => choose({ topic: v })}
+            label={v => { if (v == null) return t('anyTopic'); const tp = topics.find(x => x.topic_no === v); return tp ? (fa ? tp.topic_ja : `${tp.topic_ja}（${tp.topic_en}）`) : '' }} />
         )}
       </Section>
 
       <Section title={t('questions')}>
-        <Seg options={[5, 10, 20]} value={count} onChange={n => choose({ count: n })} label={num} />
+        <CountDial values={COUNTS.includes(count) ? COUNTS : [...COUNTS, count].sort((a, b) => a - b)} value={count}
+          onChange={n => choose({ count: n })} label={num} ariaLabel={t('questions')} less={t('fewer')} more={t('more')} unit={t('qUnit')} />
       </Section>
 
       <Section title={t('timePerQ')} note={`${tm.sub}. ${timeLimit ? t('timeoutNote') : ''}`.trim()}>
-        <div className="timer-row" role="radiogroup" aria-label={t('timePerQ')}>
-          {TIMER_MODES.map(m => (
-            <button key={m.secs} className="timer-card" role="radio" aria-checked={timeLimit === m.secs}
-              onClick={() => choose({ timeLimit: m.secs })}>
-              <Glyph id={m.glyph} size={44} />
-              <b>{timerMode(m.secs, lang).name.replace(/ Mode$|^حالت /, '')}</b>
-              <span>{m.secs ? t('secs', m.secs) : t('noLimit')}</span>
-            </button>
-          ))}
-        </div>
+        <SnapSlider stops={TIMER_STOPS} value={timeLimit || 0} onChange={v => choose({ timeLimit: v })}
+          ariaLabel={t('timePerQ')} valueText={`${tm.name}, ${tm.sub}`}
+          thumb={v => <Glyph id={timerMode(v, lang).glyph} size={40} />}
+          stopLabel={v => v ? t('secs', num(v)) : '∞'} />
+        <p className="snap-name">{tm.name.replace(/ Mode$|^حالت /, '')}</p>
       </Section>
 
       <Section title={t('whenWrong')} note={retry ? t('tryAgainSub') : null}>
-        <Seg options={[false, true]} value={!!retry} onChange={v => choose({ retry: v })}
+        <Switch options={[false, true]} value={!!retry} onChange={v => choose({ retry: v })} ariaLabel={t('whenWrong')}
           label={v => v ? t('tryAgain') : t('showAnswer')} />
       </Section>
 
