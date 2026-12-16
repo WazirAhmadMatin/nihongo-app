@@ -9,6 +9,7 @@ import { Art } from '../art'
 import Icon from '../Icon'
 import { trackScreen } from '../track'
 import { onStopSounds } from '../sounds'
+import { useBack, useLeaveGuard, confirmLeave } from '../hooks/useTelegram'
 
 const S = {
   en: {
@@ -20,6 +21,7 @@ const S = {
     keyFirst: 'Key words first', keyPhrases: 'Key phrases', readListen: 'Read and listen', playAll: 'Play the whole story', stop: 'Stop',
     tapHint: 'Tap an underlined word to see what it means.',
     check: 'Check yourself', checkAgain: 'Try the check again', back: 'Back',
+    leaveCheck: 'Leave this check? Your answers so far are not saved.',
     score: (a, b) => `${a} of ${b} right`, passed: 'Step done!', notYet: 'Almost: 2 of 3 right passes the step.',
     paw: n => `+${n} paw points`, best: p => `Best ${p}%`,
     add: 'Add to reviews', added: 'In your reviews', friends: 'Friends', polite: 'Polite', veryPolite: 'Very polite',
@@ -36,6 +38,7 @@ const S = {
     keyFirst: 'اول واژه‌های کلیدی', keyPhrases: 'عبارت‌های کلیدی', readListen: 'بخوان و گوش بده', playAll: 'پخش همهٔ داستان', stop: 'توقف',
     tapHint: 'روی واژهٔ خط‌دار بزن تا معنایش را ببینی.',
     check: 'خودت را بسنج', checkAgain: 'دوباره امتحان کن', back: 'قبلی',
+    leaveCheck: 'از این آزمون خارج می‌شوی؟ پاسخ‌هایی که تا اینجا دادی ذخیره نمی‌شوند.',
     score: (a, b) => `${a} از ${b} درست`, passed: 'این گام انجام شد!', notYet: 'نزدیک بود: ۲ از ۳ درست کافی است.',
     paw: n => `+${n} امتیاز پنجه`, best: p => `بهترین ${p}٪`,
     add: 'افزودن به مرور', added: 'در مرورهای تو', friends: 'دوستانه', polite: 'مؤدبانه', veryPolite: 'خیلی مؤدبانه',
@@ -202,6 +205,7 @@ function Check({ task, questions }) {
   const [res, setRes] = useState(null)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState(null)
+  useLeaveGuard(picks.length > 0 && !res, s.leaveCheck)
   const q = questions[i]
   async function send(all) {
     setBusy(true); setErr(null)
@@ -383,6 +387,8 @@ function Unit({ id, next, onBack, onNext }) {
   const [en, setEn] = remembered('itEn', true)
   const clips = useClips()
   const player = usePlayer()
+  // Telegram's back: closes the word sheet, then back to the list of steps
+  useBack(() => (word ? setWord(null) : confirmLeave(onBack)))
   useEffect(() => { trackScreen(`it/${id}`) }, [id])
   useEffect(() => { setU(null); setTab('story'); api.itUnit(id).then(setU).catch(e => setErr(e.message)); window.scrollTo(0, 0) }, [id])
   useEffect(() => () => player.stop(), [id])                       // leaving a step stops the sound

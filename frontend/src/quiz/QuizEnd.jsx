@@ -16,6 +16,7 @@ import CatClip from '../CatClip'
 import WordVoice from '../WordVoice'
 import Lottie from '../Lottie'
 import ResultTicket from './ResultTicket'
+import { navigate } from '../hooks/useTelegram'
 
 // What the quiz paid in paw points: score, then the bonus (or cut) for its length and timer
 function PawEarned({ paw, total, secs, pct, have, refillCost, stopped }) {
@@ -205,7 +206,7 @@ async function shareScore(s, t) {
   api.event('share')
 }
 
-export default function QuizEnd({ summary, rewards, paw, pawTotal, onAgain, onReset, onRescueNext, outOfHearts = null, onRefilled, hearts = null, level = null }) {
+export default function QuizEnd({ summary, rewards, paw, pawTotal, onAgain, onReset, onRescueNext, onHome, trial = false, outOfHearts = null, onRefilled, hearts = null, level = null }) {
   const s = summary
   const { t, num, lang } = useT()
   const hist = s.history || []
@@ -262,12 +263,17 @@ export default function QuizEnd({ summary, rewards, paw, pawTotal, onAgain, onRe
         </div>
       )}
 
-      {!outOfHearts && <div className="stack" style={{ marginTop: 16 }}>
-        {rewards?.rescue && rewards.rescue.done < rewards.rescue.need
+      {/* The next step: the next challenge quiz, then today's reviews (streak rescue); the same quiz
+          again otherwise. The Final Trial is once a month, so it isn't offered again. */}
+      <div className="stack" style={{ marginTop: 16 }}>
+        {!outOfHearts && (rewards?.rescue && rewards.rescue.done < rewards.rescue.need
           ? <button className="btn rv" style={{ '--d': '1s' }} onClick={onRescueNext}>{t('nextChallenge')}</button>
-          : <button className="btn rv" style={{ '--d': '1s' }} onClick={onAgain}>{t('sameAgain')}</button>}
-        <button className="btn-plain rv" style={{ '--d': '1.08s' }} onClick={onReset}>{t('changeSettings')}</button>
-      </div>}
+          : rewards?.rescue && rewards.rescue.due > 0
+          ? <button className="btn rv" style={{ '--d': '1s' }} onClick={() => navigate('review')}>{t('finishReviews')}</button>
+          : !trial && !rewards?.rescue && <button className="btn rv" style={{ '--d': '1s' }} onClick={onAgain}>{t('sameAgain')}</button>)}
+        {!outOfHearts && <button className="btn-plain rv" style={{ '--d': '1.08s' }} onClick={onReset}>{t('changeSettings')}</button>}
+        {onHome && <button className="btn-text rv" style={{ '--d': '1.12s' }} onClick={onHome}>{t('backHome')}</button>}
+      </div>
 
       <button className="analysis-toggle rv" style={{ '--d': '1.16s' }} aria-expanded={open} aria-controls="analysis" onClick={() => { if (!open) api.event('analysis'); setOpen(o => !o) }}>
         <span>{t(open ? 'hideAnalysis' : 'showAnalysis')}</span>

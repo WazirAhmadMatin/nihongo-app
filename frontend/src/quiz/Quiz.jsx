@@ -8,14 +8,14 @@ import QuizQuestion from './QuizQuestion'
 import QuizEnd from './QuizEnd'
 import { rescuePreset } from '../badges/RescueCard'
 import { prefetchCats } from './catStock'
-import { useFocus, useLeaveGuard } from '../hooks/useTelegram'
+import { useFocus, useLeaveGuard, askConfirm } from '../hooks/useTelegram'
 import Trail from '../Trail'
 import { useOpenLevels, useMe } from '../levels'
 import { HeartRow, OutOfHearts } from './Hearts'
 import { Art } from '../art'
 import { music } from '../music'
 
-export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset = null }) {
+export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset = null, onHome }) {
   const open = useOpenLevels()
   // Start from the last quiz's settings when there are some (the level of the user, if new);
   // a level that is locked now goes back to the user's own
@@ -137,6 +137,13 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
     else setPhase('setup')
   }
 
+  // "Change settings": your own settings again (a rescue or Final Trial preset is a one-off)
+  function reset() {
+    if (settings.rescue || settings.trial)
+      setSettings(loadLast() || { mode: 'meaning', level: defaultLevel, topic: null, missed: false, count: 10, retry: false, timeLimit: 20 })
+    setPhase('setup')
+  }
+
   if (phase === 'empty') return (
     <div className="screen"><div className="empty"><Art id="notfound" size={150} />{empty}</div>
       <button className="btn-plain" onClick={() => setPhase('setup')}>{t('changeSettings')}</button></div>
@@ -147,8 +154,8 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
   if (phase === 'setup') return <QuizSetup settings={settings} onChange={setSettings} onStart={start} loading={loading} hearts={hearts} />
   if (phase === 'end')   return <QuizEnd summary={summary} outOfHearts={outOfHearts ? hearts : null} hearts={hearts} level={settings.level}
                                   onRefilled={h => { setHearts(h); setOutOfHearts(false) }} rewards={settings.rescue ? rewards : null} paw={rewards?.quiz_paw}
-                                  pawTotal={rewards?.paw} onAgain={start}
-                                  onRescueNext={() => start(rescuePreset(rewards.rescue, settings.level))} onReset={() => setPhase('setup')} />
+                                  pawTotal={rewards?.paw} onAgain={start} onHome={onHome} trial={!!settings.trial}
+                                  onRescueNext={() => start(rescuePreset(rewards.rescue, settings.level))} onReset={reset} />
 
   return (
     <div className="screen">
@@ -163,7 +170,7 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
       <QuizQuestion key={question.card_number} question={question} onAnswer={answer} onNext={next} retry={settings.retry} />
 
       <div style={{ marginTop: 28, textAlign: 'center' }}>
-        <button className="btn-text btn-danger" onClick={stop}>{t('endQuiz')}</button>
+        <button className="btn-text btn-danger" onClick={() => askConfirm(t('endQuizConfirm'), stop)}>{t('endQuiz')}</button>
       </div>
     </div>
   )

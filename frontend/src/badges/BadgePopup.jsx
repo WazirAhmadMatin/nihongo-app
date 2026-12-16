@@ -6,6 +6,7 @@ import BadgeArt from './BadgeArt'
 import CatClip from '../CatClip'
 import { badgeText, TIER, TIER_POINTS, POINTS } from './badges'
 import { BADGE_FAMILY } from './frames'
+import { useBack } from '../hooks/useTelegram'
 
 // the 3D coin downloads only when a badge is about to show; if it can't load
 // (offline, or an old version after a deploy) the flat medal is used
@@ -93,6 +94,7 @@ export default function BadgePopup() {
   }, [b])
 
   function next() { setQueue(q => q.slice(1)) }
+  useBack(next, !!b)                // Telegram's back closes the card, not the screen under it
   if (!b) return null
 
   const tier = TIER[b.id] || 'gold'

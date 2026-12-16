@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { api } from '../api'
 import { useT } from '../i18n'
 import { useMe } from '../levels'
-import { useFocus } from '../hooks/useTelegram'
+import { useFocus, useLeaveGuard, useBack, confirmLeave } from '../hooks/useTelegram'
 import { Art } from '../art'
 import Icon from '../Icon'
 import { Confetti } from '../quiz/Reveal'
@@ -52,7 +52,7 @@ function Marked({ word, k }) {
   return <>{word.slice(0, i)}<mark>{k}</mark>{word.slice(i + k.length)}</>
 }
 
-export default function KanaTab() {
+export default function KanaTab({ onFinished }) {
   const [s] = useS()
   const { me, reload } = useMe()
   const [o, setO] = useState(null)
@@ -69,12 +69,14 @@ export default function KanaTab() {
 
   const home = () => { setView({ name: 'home' }); load(); reload?.(); window.scrollTo(0, 0) }
   const go = v => { setView(v); window.scrollTo(0, 0) }
+  // Back from a lesson, practice round or the chart: the course's front page (asking first mid-lesson)
+  useBack(() => confirmLeave(home), view.name !== 'home')
 
   if (err) return <div className="screen"><div className="empty"><Art id="offline" size={120} />{err}</div></div>
   if (!o) return <div className="screen"><div className="loading jp"><Art id="loading" size={120} />{s.loading}</div></div>
   const byId = Object.fromEntries(o.lessons.map(L => [L.id, L]))
   let body
-  if (view.name === 'lesson') body = <Lesson key={view.id + (view.round || 0)} o={o} L={byId[view.id]} onDone={home}
+  if (view.name === 'lesson') body = <Lesson key={view.id + (view.round || 0)} o={o} L={byId[view.id]} onDone={home} onFinished={onFinished}
     onNext={id => go({ name: 'lesson', id })} onAgain={() => setView(v => ({ ...v, round: (v.round || 0) + 1 }))} />
   else if (view.name === 'practice') body = <Practice key={view.mode + (view.round || 0)} o={o} {...view} onDone={home}
     onAgain={() => setView(v => ({ ...v, round: (v.round || 0) + 1 }))} />
@@ -179,7 +181,7 @@ const allItems = o => o.lessons.flatMap(L => L.items)
 // ── A lesson ───────────────────────────────────────────────────────────────────
 // learn: each kana as meet (sound, shape, hook, word) → write → a quick recall from the second kana on;
 // other lessons: meet only. Then the quiz. All the lesson's sounds load before it starts.
-function Lesson({ o, L, onDone, onNext, onAgain }) {
+function Lesson({ o, L, onDone, onNext, onAgain, onFinished }) {
   const [s, lang] = useS()
   const { num } = useT()
   const fa = lang === 'fa'
@@ -199,6 +201,7 @@ function Lesson({ o, L, onDone, onNext, onAgain }) {
   const stepsOf = j => (L.kind === 'learn' ? ['meet', ...(items[j].write ? ['write'] : []), ...(j > 0 ? ['recall'] : [])] : ['meet'])
   const steps = stepsOf(i)
   useFocus(phase === 'learn' || phase === 'quiz')
+  useLeaveGuard(phase === 'learn', s.leaveLesson)
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'smooth' }) }, [i, step, phase])
   const quizItems = isTest ? itemsOf(o, L.from) : items
   useEffect(() => {
@@ -255,8 +258,8 @@ function Lesson({ o, L, onDone, onNext, onAgain }) {
     )
   }
 
-  if (phase === 'done') return <Done L={L} r={result} o={o} onDone={onDone} onNext={onNext} onAgain={onAgain} />
-  if (phase === 'quiz') return <QuizRun qs={quiz} title={isTest ? L.title[lang] : s.quiz} onEnd={finish} />
+  if (phase === 'done') return <Done L={L} r={result} o={o} onDone={onDone} onNext={onNext} onAgain={onAgain} onFinished={onFinished} />
+  if (phase === 'quiz') return <QuizRun qs={quiz} title={isTest ? L.title[lang] : s.quiz} onEnd={finish} leave={isTest ? s.leaveTest : s.leaveLesson} />
 
   const it = items[i]
   const name = steps[step]
@@ -374,7 +377,7 @@ function Recall({ items, at, pool, look, onNext }) {
 
 // ── Questions ──────────────────────────────────────────────────────────────────
 // A run of questions; a missed one comes back once at the end. onEnd({ correct, total, missed, right })
-function QuizRun({ qs: first, title, onEnd }) {
+function QuizRun({ qs: first, title, onEnd, leave }) {
   const [s] = useS()
   const { num } = useT()
   const [qs, setQs] = useState(first)
@@ -382,6 +385,7 @@ function QuizRun({ qs: first, title, onEnd }) {
   const score = useRef({ correct: 0, total: first.length, missed: [], right: [] })
   const retried = useRef(new Set())
   useFocus(true)
+  useLeaveGuard(qs.length > 0, leave || s.leavePractice)
   if (!qs.length) return <div className="empty">{s.weakEmpty}<button className="btn" onClick={() => onEnd({ correct: 0, total: 0, missed: [], right: [] })}>{s.backHome}</button></div>
   const q = qs[i]
   function answered(ok) {
@@ -487,12 +491,14 @@ function Question({ q, onAnswer, onNext, again }) {
 }
 
 // ── The end of a lesson ────────────────────────────────────────────────────────
-function Done({ L, r, o, onDone, onNext, onAgain }) {
+function Done({ L, r, o, onDone, onNext, onAgain, onFinished }) {
   const [s, lang] = useS()
   const { num } = useT()
   const passed = r.passed
   const after = o.lessons[o.lessons.indexOf(L) + 1]
   const nextOpen = passed && after && (after.script === L.script || L.id === 'HT')
+  // both final tests passed: the rest of the app is open now, so the next step is words
+  const finishedAll = passed && onFinished && ((L.id === 'KT' && o.done.includes('HT')) || (L.id === 'HT' && o.done.includes('KT')))
   return (
     <div className="k-done a-done">
       {passed && <Confetti />}
@@ -505,9 +511,10 @@ function Done({ L, r, o, onDone, onNext, onAgain }) {
         <div className="a-recap jp" lang="ja">{L.items.map(it => <button key={it.k} onClick={() => sayItem(it)}>{it.k}<small><Sound it={it} /></small></button>)}</div>
       </>}
       {r.paw_earned > 0 && <p className="paw-earned"><Art id="icon_paw" size={20} /> {s.paw(num(r.paw_earned))}</p>}
-      {passed && nextOpen && <button className="btn" onClick={() => onNext(after.id)}>{s.nextLesson}: {after.title[lang]}</button>}
+      {finishedAll ? <button className="btn" onClick={onFinished}>{s.startWords}</button>
+        : passed && nextOpen && <button className="btn" onClick={() => onNext(after.id)}>{s.nextLesson}: {after.title[lang]}</button>}
       {!passed && <button className="btn" onClick={onAgain}>{s.tryAgain}</button>}
-      <button className={passed && nextOpen || !passed ? 'btn-text' : 'btn'} onClick={onDone}>{s.backHome}</button>
+      <button className={finishedAll || (passed && nextOpen) || !passed ? 'btn-text' : 'btn'} onClick={onDone}>{s.backHome}</button>
     </div>
   )
 }

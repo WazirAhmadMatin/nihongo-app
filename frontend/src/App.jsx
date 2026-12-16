@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react'
 import { m } from 'motion/react'
-import { useTelegram, confirmLeave } from './hooks/useTelegram'
+import { useTelegram, confirmLeave, goBack, useBackDepth } from './hooks/useTelegram'
 import JoinGate from './JoinGate'
 import { api } from './api'
 import { LangContext, useDocumentLang, LANGS } from './i18n'
@@ -149,28 +149,40 @@ export default function App() {
 
   const open = (p, quizPreset = null) => {
     if (p === null) return goHome()
-    if (p === path && !quizPreset) return                    // already here: nothing to leave
+    if (p === path && !quizPreset) { goBack(); return }       // its own tab again: back to the section's front page
     confirmLeave(() => {
       setPreset(quizPreset)
       setPath(p); window.scrollTo(0, 0)
       history.replaceState(null, '', `#${p}`)
     })
   }
+  const openRef = useRef(open)
+  openRef.current = open
+
+  // navigate('review') from inside a screen (e.g. "Review cards to earn hearts")
+  useEffect(() => {
+    const on = e => openRef.current(e.detail.path, e.detail.preset ? { ...e.detail.preset, n: Date.now() } : null)
+    window.addEventListener('nav', on)
+    return () => window.removeEventListener('nav', on)
+  }, [])
 
   // #review, #quiz … in the address also switch screens after start (links, the browser's back)
   useEffect(() => {
-    const onHash = () => { const p = window.location.hash.slice(1); setPath(PATHS.includes(p) ? p : null) }
+    const onHash = () => { const p = window.location.hash.slice(1); openRef.current(PATHS.includes(p) ? p : null) }
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
 
-  // Telegram's own back button
+  // Telegram's own back button: one step back inside the screen first (a lesson back to its
+  // section, a sheet closed, the step before in onboarding), Home from a section's front page.
+  const depth = useBackDepth()
+  const back = useCallback(() => { if (!goBack()) goHome() }, [goHome])
   useEffect(() => {
     const bb = tg?.BackButton
     if (!bb) return
-    if (path) { bb.show(); bb.onClick(goHome) } else bb.hide()
-    return () => bb.offClick?.(goHome)
-  }, [path, tg, goHome])
+    if (path || depth) { bb.show(); bb.onClick(back) } else bb.hide()
+    return () => bb.offClick?.(back)
+  }, [path, depth, tg, back])
 
   if (!ready) return <div className="loading jp">読み込み中…</div>
   // (the tab bar hides itself while a quiz or review is in progress: see useFocus)
@@ -187,7 +199,8 @@ export default function App() {
       {path && (
         <header className="topbar">
           {/* Inside Telegram, its native back button is used instead */}
-          {inTelegram || path !== 'settings' ? <span /> : <button className="back" onClick={goHome}>{lang === 'fa' ? '› خانه' : '‹ Home'}</button>}
+          {inTelegram || (path !== 'settings' && !depth) ? <span />
+            : <button className="back" onClick={back}>{depth ? (lang === 'fa' ? '› بازگشت' : '‹ Back') : (lang === 'fa' ? '› خانه' : '‹ Home')}</button>}
           <div className="topbar-title">{TITLES[lang][path]}</div>
           <div className="topbar-end"><SoundToggle className="icon-btn small" /></div>
         </header>
@@ -201,12 +214,12 @@ export default function App() {
                                   onRescue={(p, where) => where ? open(where) : open('quiz', { ...p, n: Date.now() })} />}
         {path === 'review'   && <ReviewTab onDone={goHome} onQuiz={() => open('quiz')} />}
         {path === 'quiz'     && <QuizTab key={missed ? 'missed' : preset ? `rescue-${preset.n}` : 'all'} defaultLevel={me?.user?.level || 'N4'}
-                                  presetMissed={missed} preset={preset} />}
+                                  presetMissed={missed} preset={preset} onHome={goHome} />}
         {path === 'stats'    && <StatsTab onQuizMissed={() => open('quiz', { ...MISSED_QUIZ, n: Date.now() })}
                                   onStartQuiz={p => open('quiz', { ...p, n: Date.now() })} />}
         {path === 'settings' && <SettingsTab onSaved={loadMe} />}
         {path === 'kanji'    && <KanjiTab />}
-        {path === 'kana'     && <KanaTab />}
+        {path === 'kana'     && <KanaTab onFinished={goHome} />}
         {path === 'it'       && (me?.features?.it ? <ITTab /> : me && <div className="empty">Not found.</div>)}
         {path === 'admin'    && (me?.features?.admin ? <AdminTab /> : me && <div className="empty">Not found.</div>)}
         </Suspense>}

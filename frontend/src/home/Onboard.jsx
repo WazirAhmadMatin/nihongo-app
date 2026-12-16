@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { m, AnimatePresence } from 'motion/react'
 import { useT } from '../i18n'
 import { api } from '../api'
-import { useFocus } from '../hooks/useTelegram'
+import { useFocus, useBack } from '../hooks/useTelegram'
 import { play, CAN } from '../WordVoice'
 import CatClip from '../CatClip'
 import Lottie from '../Lottie'
@@ -224,6 +224,7 @@ export default function Onboard({ onDone }) {
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
   useEffect(() => { window.scrollTo(0, 0) }, [step])
+  useBack(() => setStep(n => Math.max(0, n - 1)), step > 0 && !busy)   // Telegram's back: the step before
 
   async function finish() {
     setBusy(true); setFailed(false)

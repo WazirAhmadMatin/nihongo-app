@@ -139,7 +139,7 @@ const STR = {
     levelDesc: { all: 'Every level mixed', N5: 'Beginner', N4: 'Elementary', N3: 'Intermediate', N2: 'Upper intermediate', N1: 'Advanced' },
 
     // quiz question
-    of: (a, b) => `${a} of ${b}`, endQuiz: 'End quiz',
+    of: (a, b) => `${a} of ${b}`, endQuiz: 'End quiz', endQuizConfirm: 'End the quiz now? You will see the results for the questions you answered.',
     ask: { meaning: 'What does it mean?', reverse: 'Which word is it?', reading: 'How is it read?', cloze: 'Which word fills the blank?' },
     notThat: 'Not that one.', again: 'Try again.',
     timesUp: "Time's up.", continue: 'Continue', answerIs: 'The answer is', right: 'Right.',
@@ -339,7 +339,7 @@ const STR = {
     lastTime: 'مثل دفعه قبل', nQuestions: n => `${n} سؤال`, nWords: n => `${n} واژه`,
     levelDesc: { all: 'همه سطح‌ها با هم', N5: 'مبتدی', N4: 'پایه', N3: 'متوسط', N2: 'بالاتر از متوسط', N1: 'پیشرفته' },
 
-    of: (a, b) => `${a} از ${b}`, endQuiz: 'پایان آزمونک',
+    of: (a, b) => `${a} از ${b}`, endQuiz: 'پایان آزمونک', endQuizConfirm: 'آزمونک را همین حالا تمام می‌کنید؟ نتیجهٔ سؤال‌هایی را که جواب داده‌اید می‌بینید.',
     ask: { meaning: 'معنی آن چیست؟', reverse: 'کدام واژه است؟', reading: 'چطور خوانده می‌شود؟', cloze: 'کدام واژه جای خالی را پر می‌کند؟' },
     notThat: 'این نیست.', again: 'دوباره امتحان کنید.',
     timesUp: 'وقت تمام شد.', continue: 'ادامه', answerIs: 'جواب:', right: 'درست است.',

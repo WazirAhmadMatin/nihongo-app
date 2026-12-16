@@ -9,6 +9,7 @@ import { FAMILIES, FAMILY_NAMES, RANKS, badgeText } from './badges'
 import { Art } from '../art'
 import { useOpenLevels, LevelTag } from '../levels'
 import { FAMILY_RIBBON, BADGE_FAMILY } from './frames'
+import { useBack, askConfirm } from '../hooks/useTelegram'
 
 // "word_collector:3" means that badge at level 3 or higher
 const split = n => { const [id, lv] = n.split(':'); return [id, Number(lv || 1)] }
@@ -39,6 +40,7 @@ function Detail({ id, data, onClose }) {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
+  useBack(onClose)                  // Telegram's back closes the badge, not Progress
   const when = own && new Date(own.at * 1000).toLocaleDateString(lang === 'fa' ? 'fa-IR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
   return (
     <div className="bp-backdrop" onClick={onClose}>
@@ -201,7 +203,7 @@ function LegendCard({ data, onOpen, onStart }) {
   const own = data.owned.maneki_legend
   const have = (tr.need || tr.missing.length) - tr.missing.length
   const state = tr.won || own ? 'won' : tr.tried_this_month ? 'tried' : tr.ready ? 'ready' : 'locked'
-  const go = () => { if (window.confirm(t('trialConfirm'))) onStart(TRIAL_PRESET) }
+  const go = () => askConfirm(t('trialConfirm'), () => onStart(TRIAL_PRESET))
   return (
     <section className={`legend-card is-${state}`} aria-labelledby="legend-title">
       <button className="legend-art" onClick={() => onOpen('maneki_legend')} aria-label={badgeText('maneki_legend', lang).name}>

@@ -14,6 +14,7 @@ import WordVoice from '../WordVoice'
 import Lottie from '../Lottie'
 import Icon from '../Icon'
 import { HS } from './strings'
+import { useBack } from '../hooks/useTelegram'
 
 const POP = { initial: { opacity: 0, y: 10, scale: 0.97 }, animate: { opacity: 1, y: 0, scale: 1 },
   transition: { type: 'spring', stiffness: 420, damping: 30 } }
@@ -44,6 +45,7 @@ function Sentence({ w, s, lang }) {
 export default function Tutor({ word, onClose, onReview, onDone }) {
   const { lang } = useT()
   const s = HS[lang]
+  useBack(onClose)                            // Telegram's back closes the chat
   const [w] = useState(word)                   // today's word, even after Home reloads
   const [log, setLog] = useState([])          // { who: 'cat' | 'me', text?, card?, sentence? }
   const [typing, setTyping] = useState(false)

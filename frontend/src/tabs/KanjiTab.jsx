@@ -1,7 +1,7 @@
 // Kanji: lessons of 5 kanji (strokes, on'yomi, kun'yomi, words), spaced reviews toward mastery,
 // a kanji page for every kanji, and kanji quizzes by section (incl. JLPT-style questions).
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useFocus } from '../hooks/useTelegram'
+import { useFocus, useLeaveGuard, useBack, confirmLeave } from '../hooks/useTelegram'
 import { createPortal } from 'react-dom'
 import { api } from '../api'
 import { useT } from '../i18n'
@@ -52,13 +52,18 @@ function Kun({ r }) {
 export default function KanjiTab() {
   const [s] = useS()
   const [view, setView] = useState({ name: 'home' })
-  const [page, setPage] = useState(null)              // the kanji page, over any view
+  const [pages, setPages] = useState([])              // the kanji page over any view; a part or look-alike opened from it stacks
+  const page = pages[pages.length - 1] || null
+  const setPage = ch => setPages(ch ? [ch] : [])
   const [o, setO] = useState(null)
   const [err, setErr] = useState(null)
   const load = () => api.kanji().then(d => { setO(d); setErr(null) }).catch(e => setErr(e.message))
   useEffect(() => { load() }, [])
   useEffect(() => stopAllSounds, [view.name, page])   // a slow clip never plays on the next view
   const home = () => { setView({ name: 'home' }); load(); window.scrollTo(0, 0) }
+  // Back: closes the kanji page first, then leaves a lesson, review, quiz or cards for the
+  // section's front page (asking first while one is unfinished)
+  useBack(() => (page ? setPages(p => p.slice(0, -1)) : confirmLeave(home)), !!page || view.name !== 'home')
 
   let body
   if (err) body = <div className="empty"><Art id="offline" size={120} />{err}</div>
@@ -76,7 +81,8 @@ export default function KanjiTab() {
       {body}
       {/* Opened from a lesson, review, quiz or cards, the page only goes back to it: a button that
           starts something else would leave the lesson half done. */}
-      {page && <KanjiPage ch={page} onClose={() => setPage(null)} onOpen={setPage}
+      {page && <KanjiPage ch={page} onClose={() => setPage(null)} onOpen={ch => setPages(p => [...p, ch])}
+        prev={pages[pages.length - 2]} onBack={() => setPages(p => p.slice(0, -1))}
         backTo={view.name === 'home' ? null : view.name}
         onPractice={ch => { setPage(null); setView({ name: 'quiz', section: 'mixed', scope: `k:${ch}`, count: 8 }) }} />}
     </div>
@@ -408,7 +414,7 @@ function MapGrid({ o, level, onOpen }) {
 }
 
 // ── The kanji page (a sheet over the screen) ────────────────────────────────────
-function KanjiPage({ ch, onClose, onOpen, onPractice, backTo }) {
+function KanjiPage({ ch, onClose, onOpen, onPractice, backTo, prev, onBack }) {
   const [s, lang] = useS()
   const { num } = useT()
   const [d, setD] = useState(null)
@@ -429,7 +435,9 @@ function KanjiPage({ ch, onClose, onOpen, onPractice, backTo }) {
   const shown = more ? words : words.slice(0, 12)
   return createPortal(
     <div className="k-sheet-back" onClick={onClose}>
-      <div className="k-sheet" ref={box} onClick={e => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={ch}>
+      <div className={`k-sheet ${prev ? 'has-prev' : ''}`} ref={box} onClick={e => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={ch}>
+        {prev && <button className="chip k-prev" onClick={onBack} aria-label={s.backTo.other}>
+          <Icon name="chev" size={14} className="k-prev-ic" /><span className="jp" lang="ja">{prev}</span></button>}
         <button className="icon-btn k-close" onClick={onClose} aria-label="Close"><Icon name="x" /></button>
         {err && <div className="empty">{err}</div>}
         {!d && !err && <div className="loading jp">{s.loading}</div>}
@@ -571,6 +579,7 @@ function Lesson({ onDone, onOpen }) {
   const [recallOf, setRecallOf] = useState(null)  // a kanji from two steps back, recalled before the next one
   const rq = useMemo(() => (les && recallOf != null ? recallQ(les.kanji, recallOf) : null), [les, recallOf])
   useFocus(phase !== 'done')
+  useLeaveGuard(i >= 0 && phase !== 'done' && !err, s.leaveLesson)
   useEffect(() => { api.kanjiLesson().then(setLes).catch(e => setErr(e.message)) }, [])
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'smooth' }) }, [i, step, phase, recallOf])
   useEffect(() => stopAllSounds, [i, step, phase, recallOf])   // a slow clip never plays on the next step
@@ -798,6 +807,7 @@ function Flashcards({ scope, onDone, onOpen, onAgain }) {
   const [first, setFirst] = useState({})       // kanji → knew it the first time
   const [err, setErr] = useState(null)
   useFocus(!!deck && i < deck.length)
+  useLeaveGuard(!!deck && i > 0 && i < deck.length, s.leavePractice)
   useEffect(() => { api.kanjiCards(scope, 15).then(d => setDeck(d.cards)).catch(e => setErr(e.message)) }, [scope])
   if (err) return <div className="empty">{err}<button className="btn" onClick={onDone}>{s.backHome}</button></div>
   if (!deck) return <div className="loading jp">{s.loading}</div>
@@ -876,6 +886,7 @@ function Review({ onDone, onOpen }) {
   const [queue, setQueue] = useState([])         // today's kanji, plus each missed one once more at the end
   useEffect(() => { api.kanjiReview().then(d => { setData(d); setQueue(d.items) }).catch(e => setErr(e.message)) }, [])
   useFocus(!!data && i < queue.length)
+  useLeaveGuard(!!data && i < queue.length && !err, s.leaveReview)
 
   if (err) return <div className="empty">{err}</div>
   if (!data) return <div className="loading jp">{s.loading}</div>
@@ -944,6 +955,7 @@ function QuizRun({ section, scope, count, timed, speed, practice: forced, onDone
   const answeredN = useRef(0)
   const rightN = useRef(0)
   useFocus(!!qs && !end)
+  useLeaveGuard(!!qs?.length && !end && !err, practice ? s.leavePractice : s.leaveQuiz)
   useEffect(() => {
     api.kanjiQuiz(section, scope, count).then(d => {
       setQs(d.questions)
