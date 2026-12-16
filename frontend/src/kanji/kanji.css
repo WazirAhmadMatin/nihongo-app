@@ -1,6 +1,4 @@
 /* ── Kanji section (colours from index.css; Gemini's token names mapped onto ours) ── */
-.kanji-entry .kanji-entry-dot { width: 36px; height: 36px; background: var(--sakura-soft); color: var(--sakura); font-size: 18px; }
-.kanji-entry.is-next .kanji-entry-dot { background: var(--accent); color: var(--accent-text); }
 .kanji-screen .step { animation: none; }
 .k-home { display: grid; gap: 4px; }
 .k-plans { display: grid; gap: 10px; }
@@ -9,17 +7,15 @@
 .chip.is-on { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
 .k-milestone { margin-top: 10px; border-color: var(--sun); }
 .k-milestone .step-dot { background: var(--sun-soft); color: #b77d00; }
-.k-scope { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
-.k-mock { display: flex; align-items: center; gap: 8px; font-size: 14px; margin: 2px 2px 10px; }
-.k-sections { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.k-scope { display: flex; gap: 6px; margin: 4px 0 8px; padding: 2px 0; overflow-x: auto; scrollbar-width: none; }
+.k-scope::-webkit-scrollbar { display: none; }
+.k-scope .chip { flex: none; }
 .k-section { display: grid; gap: 2px; text-align: start; padding: 12px; border-radius: var(--r-md); background: var(--surface);
   border: 1px solid var(--edge-soft); box-shadow: var(--shadow); color: var(--text); font: inherit; cursor: pointer; }
 .k-section:active:not(:disabled) { transform: scale(.97); box-shadow: none; }
 .k-section:disabled { opacity: .5; cursor: default; }
 .k-section b { font-family: var(--display); font-size: 15px; }
 .k-section span { font-size: 12px; color: var(--hint); }
-.k-sec-jlpt { border-color: var(--sakura); }
-.k-sec-mixed { grid-column: 1 / -1; border-color: var(--accent); }
 .k-levels { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .k-level { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 10px; padding: 8px 10px;
   background: var(--surface); border: 1px solid var(--edge-soft); border-radius: var(--r-md); }
@@ -160,7 +156,6 @@
 .k-serif { font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "Source Han Serif JP", serif; font-weight: 600; }
 .k-center { justify-content: center; text-align: center; }
 .k-eyebrow { font: 700 12px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 6px 0 4px; text-align: center; }
-.k-sub-top { margin: -6px 2px 8px; }
 .k-practice { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 6px; }
 .k-ptile { position: relative; display: grid; gap: 2px; text-align: start; padding: 14px 12px 12px; border-radius: var(--r-md); overflow: hidden;
   background: var(--surface); border: 1px solid var(--edge-soft); box-shadow: var(--shadow); color: var(--text); font: inherit; cursor: pointer;
@@ -171,10 +166,6 @@
 .k-ptile span:last-child { font-size: 12px; color: var(--hint); }
 .k-ptile-ic { position: absolute; inset-inline-end: -4px; bottom: -14px; font-size: 54px; opacity: .12; color: var(--pc, var(--accent));
   font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif; pointer-events: none; }
-.k-p-flash { --pc: var(--sky); } .k-p-speed { --pc: var(--sun); } .k-p-look { --pc: var(--sakura); }
-.k-p-build { --pc: var(--mint); } .k-p-match { --pc: var(--accent); } .k-p-write { --pc: var(--sakura); }
-.k-p-weak { --pc: var(--danger); grid-column: 1 / -1; }
-.k-p-flash, .k-p-speed { background: linear-gradient(160deg, color-mix(in srgb, var(--pc) 10%, var(--surface)), var(--surface) 70%); }
 
 /* lesson cover and recap */
 .k-cover { display: grid; gap: 10px; padding-top: 10px; }
@@ -518,3 +509,14 @@
 .sky-none { color: var(--hint); font-size: 13px; }
 @media (prefers-reduced-motion: reduce) { .sky-node, .sky-dust { animation: none !important; } }
 .k-first { margin-top: 18px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+
+/* Play: the kanji game menu (cards share the quiz menu's .qm-card look) */
+.k-play-ic { font: 500 30px "Noto Serif JP", "Hiragino Mincho ProN", serif; line-height: 1; margin-bottom: 8px; color: var(--accent); }
+.k-play-card.t-coral .k-play-ic { color: var(--coral); }
+.k-play-card.t-sun .k-play-ic { color: var(--sun); }
+.k-play-card.t-sky .k-play-ic { color: var(--sky); }
+.k-play-card { min-height: 128px; }
+.k-mock-row { margin-top: 12px; }
+.k-mock-row:disabled, .qm-own:disabled { opacity: .5; }
+.k-play-dot { font: 500 18px "Noto Serif JP", "Hiragino Mincho ProN", serif; }
+.k-drills { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }

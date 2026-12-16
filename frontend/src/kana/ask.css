@@ -1,5 +1,4 @@
 /* The alphabet on Home: the first question, the gate, the "Step 1" card and the entry (kana.css has the course) */
-.kana-entry .kana-entry-dot { width: 36px; height: 36px; background: var(--sky-soft); color: var(--sky); font-size: 18px; }
 .a-ask { display: grid; gap: 10px; text-align: center; }
 .a-ask .step { text-align: start; }
 .a-ask-glyphs { display: flex; justify-content: center; gap: 10px; margin: 4px 0 2px; }

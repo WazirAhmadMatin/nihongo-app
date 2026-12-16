@@ -34,7 +34,6 @@
 .a-node-text { flex: 1; min-width: 0; display: grid; gap: 1px; }
 .a-node-text b { font-family: var(--display); font-size: 15px; }
 .a-node-text small { font-size: 13px; color: var(--hint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.a-lock { font-size: 11.5px !important; }
 @keyframes a-pulse { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 22%, transparent); } }
 .a-testout { justify-self: center; margin: 6px 0 2px; }
 .a-practice .a-p-chart { grid-column: 1 / -1; --pc: var(--sky); }

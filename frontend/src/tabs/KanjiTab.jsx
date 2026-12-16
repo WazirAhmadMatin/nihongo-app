@@ -7,6 +7,9 @@ import { api } from '../api'
 import { useT } from '../i18n'
 import { Art } from '../art'
 import Icon from '../Icon'
+import { Sheet, tick } from '../quiz/controls'
+import { m, AnimatePresence } from 'motion/react'
+import { SPRING } from '../motion/Press'
 import SkyChart from '../kanji/SkyChart'
 import WordVoice from '../WordVoice'
 import { stopAllSounds } from '../sounds'
@@ -22,9 +25,6 @@ const useS = () => { const { lang } = useT(); return [KS[lang] || KS.en, lang] }
 const meaningOf = (w, lang) => (lang === 'fa' && w?.persian) || w?.english || ''
 const kw = (d, lang) => (lang === 'fa' ? d?.fa : d?.kw) || ''
 const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1', 'Other']
-const SECTIONS = ['onyomi', 'kunyomi', 'words', 'meaning', 'strokes', 'jlpt', 'mixed']
-const PRACTICE = ['flash', 'speed', 'look', 'build', 'match', 'write', 'weak']
-const PRAC_ICON = { flash: '札', speed: '速', look: '似', build: '組', match: '対', write: '書', weak: '弱' }
 
 // Readings have no recorded clips: the phone's own Japanese voice reads them, where it has one
 function speak(text) {
@@ -97,10 +97,9 @@ function Home({ o, setO, go, onOpen }) {
   const [scope, setScope] = useState(o.learned ? 'learned' : 'N5')
   const picked = useRef(false)
   useEffect(() => { if (o.learned && !picked.current) setScope('learned') }, [o.learned])
-  const [mock, setMock] = useState(false)
   const [q, setQ] = useState('')
   const [miss, setMiss] = useState(false)
-  const [pane, setPane] = useState(() => visit.kanjiPane || 'learn')
+  const [pane, setPane] = useState(() => (PANES.includes(visit.kanjiPane) ? visit.kanjiPane : 'learn'))
   const pickPane = p => { setPane(p); visit.kanjiPane = p }
   const [mapMode, setMapMode] = useState('sky')
   const plan = o.plan
@@ -110,7 +109,6 @@ function Home({ o, setO, go, onOpen }) {
   if (!plan) return (
     <div className="k-home">
       <h1 className="it-title jp" lang="ja">漢字</h1>
-      <p className="it-sub">{s.lede}</p>
       <ol className="k-how">
         {s.how.map(([g, t, sub], j) => (
           <li key={t} style={{ '--d': `${j * 90}ms` }}>
@@ -173,7 +171,7 @@ function Home({ o, setO, go, onOpen }) {
         </div>
       </section>
 
-      <UpNext o={o} go={go} onPractice={() => pickPane('practice')} />
+      <UpNext o={o} go={go} onPractice={() => pickPane('play')} />
       {o.week && <WeekStrip week={o.week} />}
 
       {o.milestone && (
@@ -199,42 +197,7 @@ function Home({ o, setO, go, onOpen }) {
       </ul>
       </>}
 
-      {(pane === 'practice' || pane === 'quiz') && <>
-      <p className="k-sub k-sub-top">{pane === 'practice' ? s.practiceSub : s.quizSub}</p>
-      <div className="k-scope" role="radiogroup" aria-label={s.chooseKanji}>
-        <button className={`chip ${scope === 'learned' ? 'is-on' : ''}`} onClick={() => { picked.current = true; setScope('learned') }}>{s.myKanji}</button>
-        {LEVELS.slice(0, 5).map(lv => <button key={lv} className={`chip ${scope === lv ? 'is-on' : ''}`} onClick={() => { picked.current = true; setScope(lv) }}>{lv}</button>)}
-      </div>
-      {scope === 'learned' && !o.learned && <p className="k-empty-note"><span className="jp" lang="ja" aria-hidden="true">空</span>{s.emptyLearned}</p>}
-      </>}
-      {pane === 'practice' && <div className="k-practice">
-        {PRACTICE.map(p => {
-          const off = p === 'weak' ? !o.learned : scope === 'learned' && !o.learned
-          const go2 = p === 'flash' ? { name: 'cards', scope }
-            : p === 'weak' ? { name: 'quiz', section: 'mixed', scope: 'weak', count: 10, practice: true }
-            : p === 'speed' ? { name: 'quiz', section: 'speed', scope, count: 40, speed: true }
-            : { name: 'quiz', section: p, scope, count: p === 'match' ? 12 : 10 }
-          return (
-            <button key={p} className={`k-ptile k-p-${p}`} disabled={off} onClick={() => go(go2)}>
-              <span className="k-ptile-ic jp" lang="ja" aria-hidden="true">{PRAC_ICON[p]}</span>
-              <b>{s.prac[p][0]}</b><span>{s.prac[p][1]}</span>
-            </button>
-          )
-        })}
-      </div>}
-
-      {pane === 'quiz' && <>
-      <label className="k-mock"><input type="checkbox" checked={mock} onChange={e => setMock(e.target.checked)} /> {s.mock}</label>
-      <div className="k-sections">
-        {SECTIONS.map(sec => (
-          <button key={sec} className={`k-section k-sec-${sec}`} disabled={scope === 'learned' && !o.learned}
-            onClick={() => go({ name: 'quiz', section: sec, scope, count: mock ? 20 : 10, timed: mock })}>
-            <b>{s.sections[sec]}</b><span>{s.sectionSub[sec]}</span>
-          </button>
-        ))}
-      </div>
-
-      </>}
+      {pane === 'play' && <PlayPane o={o} s={s} scope={scope} setScope={v => { picked.current = true; setScope(v) }} go={go} />}
 
       {pane === 'map' && <>
       <form className="k-search" onSubmit={e => { e.preventDefault(); const c = find(o, q); setMiss(!c); if (c) onOpen(c) }}>
@@ -254,7 +217,68 @@ function Home({ o, setO, go, onOpen }) {
   )
 }
 
-const PANES = ['learn', 'practice', 'quiz', 'map']
+const PANES = ['learn', 'play', 'map']
+
+// Play: practice and quizzes as one game menu (like the word quiz). Which kanji on top, four
+// one-tap cards, the JLPT mock test, and every other drill in a sheet.
+const PLAY_MORE = [
+  ...['look', 'build', 'match', 'write'].map(p => ({ id: p, practice: true })),
+  ...['onyomi', 'kunyomi', 'words', 'meaning', 'strokes'].map(sec => ({ id: sec, practice: false })),
+]
+function PlayPane({ o, s, scope, setScope, go }) {
+  const [more, setMore] = useState(false)
+  const none = scope === 'learned' && !o.learned               // "My kanji" before the first lesson
+  const card = (tone, glyph, [title, sub], to, off = none) => (
+    <m.button key={title} className={`qm-card t-${tone} k-play-card`} disabled={off} whileTap={off ? undefined : { scale: 0.95 }} transition={SPRING}
+      onClick={() => { tick(); go(to) }}>
+      <span className="k-play-ic jp" lang="ja" aria-hidden="true">{glyph}</span>
+      <b>{title}</b><span className="qm-sub">{sub}</span>
+    </m.button>
+  )
+  const drill = d => d.practice
+    ? { name: 'quiz', section: d.id, scope, count: d.id === 'match' ? 12 : 10 }
+    : { name: 'quiz', section: d.id, scope, count: 10 }
+  return (
+    <>
+      <div className="k-scope" role="radiogroup" aria-label={s.chooseKanji}>
+        <button className={`chip ${scope === 'learned' ? 'is-on' : ''}`} onClick={() => setScope('learned')}>{s.myKanji}</button>
+        {LEVELS.slice(0, 5).map(lv => <button key={lv} className={`chip ${scope === lv ? 'is-on' : ''}`} onClick={() => setScope(lv)}>{lv}</button>)}
+      </div>
+      {none && <p className="k-empty-note"><span className="jp" lang="ja" aria-hidden="true">空</span>{s.emptyLearned}</p>}
+      <div className="qm-grid">
+        {card('teal', '札', s.prac.flash, { name: 'cards', scope })}
+        {card('coral', '混', s.quickQuiz, { name: 'quiz', section: 'mixed', scope, count: 10 })}
+        {card('sun', '速', s.prac.speed, { name: 'quiz', section: 'speed', scope, count: 40, speed: true })}
+        {card('sky', '弱', s.prac.weak, { name: 'quiz', section: 'mixed', scope: 'weak', count: 10, practice: true }, !o.learned)}
+      </div>
+      <button className="step k-mock-row" disabled={none} onClick={() => go({ name: 'quiz', section: 'jlpt', scope, count: 20, timed: true })}>
+        <span className="step-dot k-play-dot jp" lang="ja" aria-hidden="true">試</span>
+        <span className="step-text"><b>{s.mockTest[0]}</b><span>{s.mockTest[1]}</span></span>
+        <Icon name="chev" size={18} className="step-chev" />
+      </button>
+      <button className="qm-own" disabled={none} onClick={() => { tick(); setMore(true) }}>{s.moreDrills(PLAY_MORE.length)}</button>
+      <AnimatePresence>
+        {more && <Sheet key="more" title={s.moreDrills(PLAY_MORE.length)} onClose={() => setMore(false)}>
+          {[true, false].map(pr => (
+            <section key={String(pr)}>
+              <p className="qm-lab">{pr ? s.drillsPractice : s.drillsQuiz}</p>
+              <div className="k-drills">
+                {PLAY_MORE.filter(d => d.practice === pr).map(d => {
+                  const [title, sub] = pr ? s.prac[d.id] : [s.sections[d.id], s.sectionSub[d.id]]
+                  return (
+                    <button key={d.id} className="k-section" onClick={() => { setMore(false); go(drill(d)) }}>
+                      <b>{title}</b><span>{sub}</span>
+                    </button>
+                  )
+                })}
+              </div>
+            </section>
+          ))}
+        </Sheet>}
+      </AnimatePresence>
+    </>
+  )
+}
 
 // The last 7 days, one bubble each: did you learn or review kanji that day?
 function WeekStrip({ week }) {

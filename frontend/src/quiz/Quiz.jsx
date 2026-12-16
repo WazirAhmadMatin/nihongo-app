@@ -154,7 +154,7 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
 
   if (phase === 'empty') return (
     <div className="screen"><div className="empty"><Art id="notfound" size={150} />{empty}</div>
-      <button className="btn-plain" onClick={() => setPhase('setup')}>{t('changeSettings')}</button></div>
+      <button className="btn-plain" onClick={() => setPhase('setup')}>{t('otherQuizzes')}</button></div>
   )
   if (phase === 'nohearts') return <div className="screen"><OutOfHearts hearts={hearts} onBack={() => setPhase('setup')}
                                      onRefilled={h => { setHearts(h); setPhase('setup') }} /></div>

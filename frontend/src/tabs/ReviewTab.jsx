@@ -212,14 +212,10 @@ export default function ReviewTab({ onDone, onQuiz }) {
   const pct = total ? ((session.done + taught) / total) * 100 : 0
   return (
     <div className="screen">
-      <div className="fc-head">
-        <h2>{t('fcTitle')}</h2>
-        <span className="fc-count">{num(session.done + taught + 1)} / {num(total)}</span>
-      </div>
       <Trail pct={pct} mood={shown ? 'hello' : 'unsure'} />
       <div className="counter">
         <span>{teach ? t('newWord') : item.taught ? t('quickCheck') : t('reviewL')}</span>
-        <span>{t('left', queue.length)}</span>
+        <span className="fc-count">{num(session.done + taught + 1)} / {num(total)}</span>
       </div>
 
       {heartToast > 0 && <div className="heart-toast" role="status">+1 ❤️ {t('heartEarned')}</div>}
@@ -262,7 +258,7 @@ export default function ReviewTab({ onDone, onQuiz }) {
       {teach ? (
         <>
           <Press className="btn" onClick={learn}>{t('gotIt')}</Press>
-          <p className="note swipe-hint">{t('teachNote')}</p>
+          {taught === 0 && <p className="note swipe-hint">{t('teachNote')}</p>}   {/* how it works: once, on the first new word */}
         </>
       ) : shown ? (
         <>

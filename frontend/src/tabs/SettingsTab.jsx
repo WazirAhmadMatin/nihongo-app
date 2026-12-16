@@ -1,38 +1,52 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { api } from '../api'
-import { LEVELS, Seg, useOpenLevels } from '../levels'
+import { LEVELS, useOpenLevels } from '../levels'
 import LevelPath from '../badges/LevelPath'
 import { useT, LANGS } from '../i18n'
 import Icon from '../Icon'
 import { Art } from '../art'
+import { Switch, LevelChips, CountDial } from '../quiz/controls'
 
+const PER_DAY = [0, 5, 10, 15, 20, 30, 50]
+
+// Settings save themselves: each change goes to the server at once (the display name when you
+// leave its box), and a small "Saved" note shows that it did. The same touch controls as the quiz.
 export default function SettingsTab({ onSaved }) {
   const [u,      setU]      = useState(null)
-  const [saving, setSaving] = useState(false)
-  const [saved,  setSaved]  = useState(false)
+  const [saved,  setSaved]  = useState(0)             // goes up after each save: the "Saved" note shows
+  const [lockedTap, setLockedTap] = useState(null)    // a locked level tapped: how to open it
   const [words,  setWords]  = useState([])
   const [form,   setForm]   = useState({ word: '', reading: '', meaning: '' })
   const [err,    setErr]    = useState(null)
   const { t, num, lang, setLang, serverMsg } = useT()
   const open = useOpenLevels()
+  const lastName = useRef(null)
 
   useEffect(() => {
-    api.me().then(d => setU(d.user)).catch(e => setErr(serverMsg(e.message)))
+    api.me().then(d => { setU(d.user); lastName.current = d.user.public_name || '' }).catch(e => setErr(serverMsg(e.message)))
     api.myWords().then(d => setWords(d.words)).catch(() => {})
   }, [])
+  useEffect(() => {                                   // the note fades after a moment
+    if (!saved) return
+    const id = setTimeout(() => setSaved(0), 1600)
+    return () => clearTimeout(id)
+  }, [saved])
 
-  const set = (k, v) => { setU(p => ({ ...p, [k]: v })); setSaved(false) }
-
-  async function save() {
-    setSaving(true)
+  async function save(next) {
     try {
-      const { level, new_per_day, public_name, exam_date, romaji } = u
+      const { level, new_per_day, public_name, exam_date, romaji } = next
       await api.saveSettings({ level, new_per_day: Number(new_per_day), romaji: !!romaji,
                                public_name: public_name || null, exam_date: exam_date || null })
-      setSaved(true)
+      setSaved(n => n + 1)
       onSaved?.()
     } catch (e) { alert(serverMsg(e.message)) }
-    finally { setSaving(false) }
+  }
+  // change one setting and save it now
+  const set = (k, v) => setU(p => { const next = { ...p, [k]: v }; save(next); return next })
+  const saveName = () => {
+    if ((u.public_name || '') === lastName.current) return
+    lastName.current = u.public_name || ''
+    save(u)
   }
 
   async function addWord(e) {
@@ -58,54 +72,57 @@ export default function SettingsTab({ onSaved }) {
   if (err) return <div className="empty">{t('settingsFailed', err)}</div>
   if (!u)  return <div className="empty">{t('loading')}</div>
 
+  // the open levels and the next locked one (tap it to see how it opens), as in the quiz's options
+  const nextLocked = LEVELS.filter(Boolean).find(l => !open.includes(l))
+  const levels = LEVELS.filter(l => l && (open.includes(l) || l === nextLocked))
+  const perDay = PER_DAY.includes(Number(u.new_per_day)) ? PER_DAY : [...PER_DAY, Number(u.new_per_day)].sort((a, b) => a - b)
   return (
-    <div className="screen">
+    <div className="screen settings">
+      {saved > 0 && <div className="heart-toast" role="status" key={saved}>✓ {t('saved')}</div>}
+
       <h2 className="group-title">{lang === 'fa' ? 'زبان / Language' : 'Language / زبان'}</h2>
-      <Seg options={Object.keys(LANGS)} value={lang} onChange={setLang} label={l => LANGS[l]} />
+      <Switch options={Object.keys(LANGS)} value={lang} onChange={setLang} label={l => LANGS[l]} ariaLabel={t('language')} />
       <p className="note">{t('langNote')}</p>
 
-      <h2 className="group-title">{t('study')}</h2>
-      <div className="group">
-        <label className="row">
-          <div className="row-main"><div className="row-title">{t('myLevel')}</div><div className="row-sub">{t('myLevelSub')}</div></div>
-          <select value={u.level} onChange={e => set('level', e.target.value)}>
-            {LEVELS.filter(Boolean).map(l => <option key={l} value={l} disabled={!open.includes(l)}>{open.includes(l) ? l : `🔒 ${l}`}</option>)}
-          </select>
-        </label>
+      <h2 className="group-title">{t('myLevel')}</h2>
+      <LevelChips levels={levels} value={u.level} ariaLabel={t('myLevel')} isLocked={l => !open.includes(l)}
+        onPick={l => { setLockedTap(null); set('level', l) }} onLocked={l => setLockedTap(l)}
+        label={(l, locked) => <>{locked && <Art id="icon_lock" size={16} />}{l}</>} />
+      {lockedTap ? <LevelPath compact level={lockedTap} /> : <p className="note">{t('myLevelSub')}</p>}
+
+      <h2 className="group-title">{t('perDay')}</h2>
+      <CountDial values={perDay} value={Number(u.new_per_day)} onChange={n => set('new_per_day', n)} label={num}
+        ariaLabel={t('perDay')} less={t('fewer')} more={t('more')} unit={t('aDay')} />
+
+      <div className="group settings-rows">
         <label className="row">
           <div className="row-main"><div className="row-title">{t('romajiSetting')}</div><div className="row-sub">{t('romajiSettingSub')}</div></div>
           <input type="checkbox" className="switch" checked={!!u.romaji} onChange={e => set('romaji', e.target.checked)} />
         </label>
         <label className="row">
-          <div className="row-main"><div className="row-title">{t('perDay')}</div></div>
-          <select value={u.new_per_day} onChange={e => set('new_per_day', e.target.value)}>
-            {[0, 5, 10, 15, 20, 30, 50].map(n => <option key={n} value={n}>{num(n)}</option>)}
-          </select>
-        </label>
-        <label className="row">
           <div className="row-main"><div className="row-title">{t('examDate')}</div></div>
           <input type="date" value={u.exam_date || ''} onChange={e => set('exam_date', e.target.value)} />
         </label>
-      </div>
-
-
-      {open.length < LEVELS.filter(Boolean).length && <LevelPath compact />}
-
-      <h2 className="group-title">{t('ranking')}</h2>
-      <div className="group">
         <label className="row">
-          <div className="row-main"><div className="row-title">{t('displayName')}</div></div>
+          <div className="row-main"><div className="row-title">{t('displayName')}</div><div className="row-sub">{t('rankingNote')}</div></div>
           <input type="text" maxLength={24} placeholder={t('hidden')} dir="auto" value={u.public_name || ''}
-            onChange={e => set('public_name', e.target.value)} />
+            onChange={e => setU(p => ({ ...p, public_name: e.target.value }))} onBlur={saveName}
+            onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur() }} enterKeyHint="done" />
         </label>
       </div>
-      <p className="note">{t('rankingNote')}</p>
 
-      <div style={{ marginTop: 20 }}>
-        <button className="btn" onClick={save} disabled={saving}>{saving ? t('saving') : saved ? t('saved') : t('save')}</button>
-      </div>
-
-      <h2 className="group-title" style={{ marginTop: 32 }}>{t('myWords')}</h2>
+      <h2 className="group-title" style={{ marginTop: 28 }}>{t('myWords')}</h2>
+      {words.length > 0 && (
+        <div className="group" style={{ marginBottom: 12 }}>
+          {words.map(w => (
+            <div className="row" key={w.id}>
+              <bdi className="jp" style={{ fontSize: 19, fontWeight: 600 }}>{w.kanji}</bdi>
+              <div className="row-main"><div className="row-sub" style={{ marginTop: 0 }}>{w.reading && <bdi className="jp">{w.reading}</bdi>}{w.reading ? ': ' : ''}<bdi>{w.english}</bdi></div></div>
+              <button className="btn-text btn-danger" onClick={() => delWord(w)}>{t('del')}</button>
+            </div>
+          ))}
+        </div>
+      )}
       <form onSubmit={addWord} className="group">
         <label className="row"><div className="row-main"><div className="row-title">{t('word')}</div></div>
           <input type="text" placeholder="猫舌" value={form.word} required className="jp"
@@ -119,19 +136,6 @@ export default function SettingsTab({ onSaved }) {
         <button className="row" type="submit"><Icon name="plus" style={{ color: 'var(--link)' }} /><div className="row-main"><div className="row-title" style={{ color: 'var(--link)', fontWeight: 600 }}>{t('addWord')}</div></div></button>
       </form>
       <p className="note">{t('myWordsNote')}</p>
-
-      {words.length === 0 && <div className="empty-mini"><Art id="notebook" size={88} /><span>{t('myWordsEmpty')}</span></div>}
-      {words.length > 0 && (
-        <div className="group" style={{ marginTop: 12 }}>
-          {words.map(w => (
-            <div className="row" key={w.id}>
-              <bdi className="jp" style={{ fontSize: 19, fontWeight: 600 }}>{w.kanji}</bdi>
-              <div className="row-main"><div className="row-sub" style={{ marginTop: 0 }}>{w.reading && <bdi className="jp">{w.reading}</bdi>}{w.reading ? ': ' : ''}<bdi>{w.english}</bdi></div></div>
-              <button className="btn-text btn-danger" onClick={() => delWord(w)}>{t('del')}</button>
-            </div>
-          ))}
-        </div>
-      )}
     </div>
   )
 }

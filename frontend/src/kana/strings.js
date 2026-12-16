@@ -19,7 +19,7 @@ export const AS = {
     firstBanner: 'Start with the alphabet, one short lesson at a time. Flashcards, quizzes and kanji open when you pass the hiragana and katakana final tests.',
     putOff: 'Skip it and open everything now',
     testOut: s => `Already know ${s}? Take the final test`,
-    locked: 'Finish the lesson before', kataLocked: 'Opens after the hiragana test',
+    kataLocked: 'Opens after the hiragana test',
     kinds: { learn: 'Lesson', marks: 'Lesson', combo: 'Lesson', extra: 'Lesson', check: 'Checkpoint', test: 'Final test' },
     min: m => `about ${m} min`,
     // the first question
@@ -84,7 +84,7 @@ export const AS = {
     firstBanner: 'اول الفبا، هر بار یک درس کوتاه. فلش‌کارت‌ها، آزمونک‌ها و کانجی بعد از قبولی در آزمون‌های نهایی هیراگانا و کاتاکانا باز می‌شوند.',
     putOff: 'رد کن و همه‌چیز را همین حالا باز کن',
     testOut: s => `${s} را بلدی؟ آزمون نهایی را بده`,
-    locked: 'اول درس قبلی را تمام کن', kataLocked: 'بعد از آزمون هیراگانا باز می‌شود',
+    kataLocked: 'بعد از آزمون هیراگانا باز می‌شود',
     kinds: { learn: 'درس', marks: 'درس', combo: 'درس', extra: 'درس', check: 'ایست بازرسی', test: 'آزمون نهایی' },
     min: m => `حدود ${m} دقیقه`,
     askTitle: 'حروف ژاپنی را می‌توانی بخوانی؟',

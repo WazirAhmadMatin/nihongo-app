@@ -261,7 +261,7 @@ function PlanStep({ goal, minutes, setMinutes, remind, setRemind, onDone, busy, 
         <button type="button" className={`ob-switch ${remind ? 'is-on' : ''}`} onClick={() => setRemind(remind ? '' : '20:00')}
           aria-pressed={!!remind} aria-label={s.reminder} />
       </label>
-      <p className="ob-note">{remind ? s.reminderNote : s.reminderOff}</p>
+      {remind && <p className="ob-note">{s.reminderNote}</p>}
       <button className="btn ob-go" onClick={onDone} disabled={busy}>{busy ? s.saving : s.start}</button>
       {failed && <p className="join-still" role="alert">{s.failed}</p>}
       <p className="ob-free">{s.freeNote}</p>
