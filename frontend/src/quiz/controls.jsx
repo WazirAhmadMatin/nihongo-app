@@ -238,31 +238,30 @@ export function WheelSheetRow({ title, values, value, onChange, label, done }) {
         <span className="pick-row-value">{label(value)}</span>
         <span className="pick-row-chev" aria-hidden>⌄</span>
       </button>
-      {createPortal(
-        <AnimatePresence>
-          {open && <Sheet key="s" title={title} onClose={close} done={done}>
-            <Wheel values={values} value={draft} onChange={setDraft} label={label} ariaLabel={title} itemH={44} rows={5} className="wheel-wide" />
-          </Sheet>}
-        </AnimatePresence>, document.body)}
+      <AnimatePresence>
+        {open && <Sheet key="s" title={title} onClose={close} footer={<button className="btn" onClick={close}>{done}</button>}>
+          <Wheel values={values} value={draft} onChange={setDraft} label={label} ariaLabel={title} itemH={44} rows={5} className="wheel-wide" />
+        </Sheet>}
+      </AnimatePresence>
     </>
   )
 }
 
-function Sheet({ title, onClose, done, children }) {
+// A bottom sheet on <body> (a screen's slide-in would trap a fixed sheet). Telegram's back and Esc close it.
+export function Sheet({ title, onClose, footer, className = '', children }) {
   useBack(onClose)
   useEffect(() => {
     const k = e => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k)
   }, [onClose])
-  return (
+  return createPortal(
     <m.div className="pick-back" onClick={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-      <m.div className="pick-sheet" role="dialog" aria-modal="true" aria-label={title} onClick={e => e.stopPropagation()}
+      <m.div className={`pick-sheet ${className}`} role="dialog" aria-modal="true" aria-label={title} onClick={e => e.stopPropagation()}
         initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }} transition={{ type: 'spring', stiffness: 420, damping: 38 }}>
         <div className="pick-grab" aria-hidden />
         <h3 className="qs-title">{title}</h3>
-        {children}
-        <button className="btn" onClick={onClose}>{done}</button>
+        <div className="pick-body">{children}</div>
+        {footer}
       </m.div>
-    </m.div>
-  )
+    </m.div>, document.body)
 }

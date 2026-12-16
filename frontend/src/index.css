@@ -695,9 +695,6 @@ mark { background: color-mix(in srgb, var(--sun) 45%, transparent); color: inher
 .option-main b { display: block; font-family: var(--display); font-size: 17px; font-weight: 700; }
 .option-main span { display: block; font-size: 13px; color: var(--hint); line-height: 1.35; margin-top: 1px; }
 .option-aside { font-size: 12px; color: var(--hint); font-weight: 600; white-space: nowrap; }
-.option.quick { background: var(--sun-soft); border-color: var(--edge); box-shadow: var(--shadow); margin-bottom: 6px; }
-[data-theme="dark"] .option.quick { border-color: var(--edge-soft); }
-.option.quick .option-glyph { background: var(--sun); color: #3a2a00; }
 .lv-badge {
   width: 100%; height: 100%; border-radius: 14px; display: grid; place-items: center;
   background: var(--lv); color: #fff; font-family: var(--display); font-size: 16px; font-weight: 700;
@@ -721,7 +718,6 @@ mark { background: color-mix(in srgb, var(--sun) 45%, transparent); color: inher
   font-size: 12px; color: var(--accent); padding: 0 8px;
 }
 [data-theme="dark"] .now-playing { color: var(--link); }
-
 
 /* ── Badges, paw points, streak rescue ───────────────────────── */
 .badge-art { display: block; flex: none; }
@@ -1350,8 +1346,6 @@ input.switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2
 .hearts .h-off { opacity: .55; }
 .hearts .h-on:last-of-type { animation: heart-in .35s ease-out; }
 @keyframes heart-in { from { transform: scale(.4); } }
-.hearts-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 4px 0 12px;
-  padding: 8px 12px; border-radius: 14px; background: var(--surface); font-size: 13px; color: var(--hint); }
 .no-hearts { text-align: center; padding: 18px 8px 8px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .no-hearts h2 { margin: 6px 0 0; font-size: 22px; }
 .no-hearts .hearts { font-size: 24px; }
@@ -1387,23 +1381,8 @@ input.switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2
 .podium-art { flex: none; width: 44px; height: 44px; border-radius: 50%; margin-inline-end: 4px; }
 .share-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 
-/* ── Quiz setup on one screen ── */
-.qsetup { padding-bottom: 170px; }
-.qsetup .option.quick { margin: 4px 0 8px; }
-.qs-section { margin-top: 18px; }
+/* ── Quiz menu shared bits ── */
 .qs-title { font-family: var(--display); font-size: 17px; font-weight: 700; margin: 0 4px 10px; }
-.qs-note { font-size: 12.5px; color: var(--hint); margin: 8px 6px 0; line-height: 1.45; }
-.qtype-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.qtype {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px; text-align: start;
-  background: var(--surface); border: 1px solid var(--edge-soft); border-radius: var(--r-md); box-shadow: var(--shadow);
-  transition: transform .08s, box-shadow .08s, background .15s, border-color .15s;
-}
-.qtype:active { transform: scale(.97); box-shadow: var(--shadow); }
-.qtype[aria-checked="true"] { background: var(--accent-soft); border-color: var(--accent); box-shadow: 0 4px 0 var(--accent); }
-.qtype-art { width: 52px; height: 52px; border-radius: 50%; margin-bottom: 2px; }
-.qtype b { font-family: var(--display); font-size: 16px; font-weight: 700; }
-.qtype span { font-size: 12px; color: var(--hint); line-height: 1.35; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip-lv {
   display: inline-flex; align-items: center; gap: 5px; padding: 9px 16px; border-radius: 999px; font-weight: 700; font-size: 15px;
@@ -1412,21 +1391,6 @@ input.switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2
 .chip-lv[aria-checked="true"] { background: var(--lv); border-color: var(--lv); color: #fff; box-shadow: 0 3px 0 color-mix(in srgb, var(--lv) 60%, #000); }
 .chip-lv.is-locked { opacity: .55; border-style: dashed; }
 .chip-lv .art { width: 16px; height: 16px; }
-.qs-foot {
-  position: fixed; z-index: 9; left: 50%; transform: translateX(-50%);
-  bottom: calc(92px + env(safe-area-inset-bottom)); width: min(528px, calc(100% - 32px));
-  display: flex;
-}
-.qs-start { flex-direction: column; gap: 0; height: auto; min-height: 60px; padding: 8px 14px 9px; }
-.qs-start-main { display: inline-flex; align-items: center; gap: 8px; }
-.qs-summary { font-family: var(--font, inherit); font-size: 12px; font-weight: 500; opacity: .85; line-height: 1.3; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-@media (max-width: 360px) {
-  .qtype span { display: none; } .qtype { padding: 10px; }
-}
-@media (max-height: 500px) and (orientation: landscape) {
-  .qs-foot { position: static; transform: none; width: auto; margin-top: 18px; background: none; backdrop-filter: none; }
-  .qsetup { padding-bottom: 24px; }
-}
 
 /* ── Progress in three views ── */
 .stats-screen { padding-top: 4px; }
@@ -1466,12 +1430,6 @@ input.switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2
 /* ── Hearts count, paw points, the guide ── */
 .hearts.is-count { align-items: center; gap: 4px; font-family: var(--display); font-size: 14px; color: var(--text); }
 .hearts.is-count img { animation: heart-in .35s ease-out; }
-.hearts-line { flex-wrap: wrap; }
-.hearts-hint { flex-basis: 100%; margin: 0; font-size: 12.5px; line-height: 1.4; }
-.qs-paw { display: flex; align-items: center; gap: 10px; margin: 18px 0 0; padding: 10px 12px; border-radius: 14px;
-  background: var(--sun-soft); color: #6b4a08; font-size: 13.5px; line-height: 1.4; }
-[data-theme="dark"] .qs-paw { background: #3a2e12; color: #ffe2a3; }
-.qs-paw .art { flex: none; }
 .paw-earned { display: flex; gap: 12px; align-items: flex-start; margin: 14px 0 0; padding: 12px 14px; border-radius: var(--r-md);
   background: var(--sun-soft); border: 2px solid #f0cf7a; text-align: start; }
 [data-theme="dark"] .paw-earned { background: #3a2e12; border-color: #6b5420; }
@@ -1807,11 +1765,6 @@ main > .screen, main > .empty { animation: screen-in .22s ease-out both; }
 .adm-rule { border: 0; border-top: 1px solid var(--line); margin: 8px 0; }
 
 /* quiz setup, simple view: a note and the Customize button; Start stays at the bottom */
-.qs-simple { margin: 14px 0 8px; display: grid; gap: 12px; }
-.qs-simple-text { color: var(--hint); font-size: 14.5px; line-height: 1.5; margin: 0; }
-.qs-custom { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
-.qs-custom-off { margin: 6px 0 0; }
-
 /* quiz results: the words missed, to see and hear once more */
 .remember { margin: 14px 0 4px; padding: 14px 14px 12px; border-radius: 16px; background: var(--surface); border: 1px solid var(--edge-soft, var(--line)); text-align: start; }
 .remember-title { font: 700 16px var(--display); margin: 0 0 8px; }
@@ -1830,11 +1783,6 @@ main > .screen, main > .empty { animation: screen-in .22s ease-out both; }
 .rank-join { width: 100%; margin-top: 10px; }
 
 /* ── Quiz option controls (quiz/controls.jsx) ── */
-.qtype { position: relative; }
-
-.qtype .qtype-check { display: grid !important; position: absolute; top: 10px; inset-inline-end: 10px; width: 22px; height: 22px; border-radius: 50%;
-  display: grid; place-items: center; background: var(--accent); color: var(--accent-text); }
-
 .chip-lv { position: relative; isolation: isolate; transition: color .2s, border-color .2s; }
 .chip-lv[aria-checked="true"] { background: var(--surface); box-shadow: none; }
 .chip-lv-pill { position: absolute; inset: -1px; z-index: -1; border-radius: inherit; background: var(--lv);
@@ -1924,4 +1872,62 @@ main > .screen, main > .empty { animation: screen-in .22s ease-out both; }
 @media (max-width: 360px) {
   .snap { padding-inline: 22px; } .snap-labels button { font-size: 11px; padding-inline: 3px; }
   .qdial-btn { width: 44px; height: 44px; }
+}
+
+/* ── Quiz menu (quiz/QuizSetup.jsx): play again, four ready quizzes, "make my own" sheet ── */
+.qmenu { padding-bottom: 110px; }
+.qm-hearts { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 2px 0 12px; }
+.qm-pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px 5px 9px; border-radius: 99px; background: var(--surface);
+  box-shadow: var(--shadow); font: 700 15px var(--display); }
+.qm-next { font-size: 12.5px; color: var(--hint); }
+.qm-warn { flex-basis: 100%; margin: 0; padding: 10px 12px; border-radius: 14px; background: var(--coral-soft); font-size: 13px; line-height: 1.45; }
+.qm-again { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 14px; border-radius: var(--r-lg); text-align: start;
+  background: var(--sun-soft); box-shadow: var(--shadow); }
+.qm-again-art { border-radius: 50%; flex: none; }
+.qm-again-main { flex: 1; min-width: 0; }
+.qm-again-main b { display: block; font: 700 17px var(--display); }
+.qm-again-main span { display: block; font-size: 12.5px; color: var(--hint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qm-go { flex: none; padding: 10px 16px; border-radius: 14px; background: var(--sun); color: #3a2a00; font: 700 15px var(--display);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--sun) 60%, #000); }
+.qm-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 20px 0 10px; }
+.qm-head .qs-title { margin: 0 4px; }
+.qm-head .switch { flex: 0 1 auto; padding: 3px; border-radius: 14px; }
+.qm-head .switch-opt { min-height: 32px; padding: 4px 12px; font-size: 13.5px; border-radius: 11px; }
+.qm-head .switch-thumb { border-radius: 11px; }
+.qm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.qm-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 14px; border-radius: var(--r-lg);
+  text-align: start; border: 1px solid var(--edge-soft); background: var(--surface); box-shadow: var(--shadow); min-height: 150px; }
+.qm-card.t-teal  { background: color-mix(in srgb, var(--accent) 8%, var(--surface)); }
+.qm-card.t-coral { background: color-mix(in srgb, var(--coral) 8%, var(--surface)); }
+.qm-card.t-sun   { background: color-mix(in srgb, var(--sun) 12%, var(--surface)); }
+.qm-card.t-sky   { background: color-mix(in srgb, var(--sky) 9%, var(--surface)); }
+.qm-card:disabled { opacity: .6; }
+.qm-art { margin-bottom: 6px; }
+.qm-art img { width: 56px; height: 56px; border-radius: 50%; display: block; }
+.qm-card b { font: 700 17px var(--display); line-height: 1.2; }
+.qm-sub { font-size: 12.5px; color: var(--hint); line-height: 1.35; }
+.qm-badge { position: absolute; top: 12px; inset-inline-end: 12px; min-width: 26px; padding: 2px 8px; border-radius: 99px; text-align: center;
+  font: 700 13px var(--display); font-style: normal; background: var(--coral); color: #fff; }
+.qm-own { width: 100%; margin-top: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px;
+  border-radius: var(--r-lg); border: 1.5px dashed var(--ring); color: var(--link); font: 600 16px var(--display); }
+.qm-own:active { transform: scale(.98); }
+/* the sheet */
+.qm-sheet { max-height: 90vh; max-height: 90dvh; grid-template-rows: auto auto minmax(0, 1fr) auto; }
+.pick-body { overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 16px; margin-inline: -16px; padding: 2px 16px 4px; }
+.qm-lab { display: flex; justify-content: space-between; margin: 0 4px 8px; font: 600 13.5px var(--display); color: var(--hint); }
+.qm-lab-val { color: var(--text); }
+.qm-types { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.qm-type { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 2px; border-radius: var(--r-md);
+  background: var(--surface); border: 1.5px solid var(--edge-soft); font: 600 12.5px var(--display); }
+.qm-type img { border-radius: 50%; }
+.qm-type[aria-checked="true"] { background: var(--accent-soft); border-color: var(--accent); box-shadow: 0 3px 0 var(--accent); }
+.qm-hint { margin: 8px 6px 0; font-size: 12.5px; color: var(--hint); }
+.qm-start { gap: 10px; }
+.qm-paw { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 99px; background: rgba(255, 255, 255, .22);
+  font: 600 13px var(--display); }
+[data-theme="dark"] .qm-paw { background: rgba(0, 0, 0, .16); }
+.qm-sheet .pick-row { margin-top: 10px; }
+@media (max-width: 360px) {
+  .qm-card { padding: 12px; min-height: 140px; } .qm-card b { font-size: 16px; }
+  .qm-type { font-size: 11px; }
 }

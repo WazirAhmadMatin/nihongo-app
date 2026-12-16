@@ -65,8 +65,11 @@ def test_new_words_come_first(client, user):
 def test_stop_and_missed_only(client, user):
     uid, h = user
     assert client.post("/quiz/start", json={"mode": "meaning", "missed_only": True}, headers=h).status_code == 404
+    assert client.get("/quiz/progress?mode=meaning", headers=h).json()["to_fix"] == 0
     client.post("/quiz/start", json={"level": "N5", "mode": "meaning", "total": 5}, headers=h)
     client.post("/quiz/answer", json={"answer": "wrong"}, headers=h)
+    assert client.get("/quiz/progress?mode=meaning", headers=h).json()["to_fix"] == 1      # the "Fix mistakes" card
+    assert client.get("/quiz/progress?level=N4&mode=meaning", headers=h).json()["to_fix"] == 0
     assert client.post("/quiz/stop", headers=h).json()["summary"]["total"] == 1
     assert client.post("/quiz/answer", json={"answer": "x"}, headers=h).status_code == 400
     assert client.post("/quiz/start", json={"mode": "meaning", "missed_only": True}, headers=h).status_code == 200
