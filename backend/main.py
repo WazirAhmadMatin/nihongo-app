@@ -822,7 +822,12 @@ def quiz_progress(level: Optional[str] = None, topic: Optional[int] = None, mode
     ids = [w["id"] for w in mode_pool(filter_words(level, topic), mode)]
     history = userdb.quiz_history(uid)
     seen = sum(1 for i in ids if i in history)
-    return {"seen": seen, "total": len(ids), "missed": sum(1 for i in ids if i in history and not history[i][1])}
+    # "Fix mistakes": the words a missed-only quiz of this type would ask (open levels, like /quiz/start)
+    wrong = [w for wid in userdb.wrong_counts(uid) if (w := BY_ID.get(wid))
+             and (not level or w["level"] == level.upper())]
+    to_fix = len(mode_pool(in_open(uid, wrong), mode))
+    return {"seen": seen, "total": len(ids), "missed": sum(1 for i in ids if i in history and not history[i][1]),
+            "to_fix": to_fix}
 
 
 @app.post("/quiz/answer")

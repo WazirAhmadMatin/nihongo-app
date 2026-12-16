@@ -1,15 +1,14 @@
-// Quiz setup: one Start button with sensible settings; "Customize" opens every choice (and stays
-// open for people who used it), the most used first.
-//   type (4 pictures) · level (chips with a sliding pill; locked ones explain how to open them) ·
-//   words (all / missed switch, topic wheel in a sheet) · length (a spinning wheel with − / +) ·
-//   timer (a snap slider, calm → fast) · what happens on a mistake · Start (always in reach, with a summary).
-// The controls themselves are in ./controls.jsx.
-// "Same as last time" at the top starts straight away with the previous settings.
+// Quiz setup as a game menu: tap a card and the quiz starts.
+//   hearts pill · "Play again" (the last settings) · level switch (only with 2+ open levels) ·
+//   four ready quizzes (Quick 10, Fix mistakes, Speed run, Reading drill) · "Make my own quiz",
+//   a sheet with every choice (type, level, topic, length, timer, on a mistake) and Start.
+// The sheet's controls are in ./controls.jsx. It closes on every return (visit.js).
 import { useState, useEffect } from 'react'
+import { AnimatePresence, m } from 'motion/react'
 import { api } from '../api'
 import { Art } from '../art'
-import { HeartRow, useCountdown, fmtWait } from './Hearts'
-import { LEVELS, levelLabel, useOpenLevels } from '../levels'
+import { useCountdown, fmtWait } from './Hearts'
+import { levelLabel, useOpenLevels, LEVELS } from '../levels'
 import LevelPath from '../badges/LevelPath'
 import { useT } from '../i18n'
 import Icon from '../Icon'
@@ -17,165 +16,176 @@ import { Glyph } from '../badges/BadgeArt'
 import { TIMER_MODES, timerMode } from '../badges/badges'
 import { quizPaw, PAW_FROM } from '../paw'
 import { visit } from '../visit'
-import { m } from 'motion/react'
 import { SPRING } from '../motion/Press'
-import { CountDial, Switch, LevelChips, SnapSlider, WheelSheetRow, tick } from './controls'
+import { CountDial, Switch, LevelChips, SnapSlider, WheelSheetRow, Sheet, tick } from './controls'
 
 export const MODES = ['meaning', 'reverse', 'reading', 'cloze']
 export const COUNTS = [5, 10, 15, 20, 25, 30, 40, 50]      // the server takes 1–100
-const TIMER_STOPS = TIMER_MODES.map(m => m.secs)           // calm → fast
+const TIMER_STOPS = TIMER_MODES.map(x => x.secs)           // calm → fast
 const GLYPH = { meaning: 'quiz_meaning', reverse: 'quiz_reverse', reading: 'quiz_reading', cloze: 'quiz_cloze' }
+const BASE = { mode: 'meaning', topic: null, missed: false, count: 10, retry: false, timeLimit: 20 }
 
 export function loadLast() {
   try {
     const s = JSON.parse(localStorage.getItem('quizLast'))
     if (!s || !MODES.includes(s.mode)) return null
-    if (!TIMER_MODES.some(m => m.secs === (s.timeLimit || 0))) s.timeLimit = 20      // an old timer (30 s): the slowest one now
+    if (!TIMER_MODES.some(x => x.secs === (s.timeLimit || 0))) s.timeLimit = 20      // an old timer (30 s): the slowest one now
     return s
   } catch { return null }
 }
 
-// Your hearts before a quiz, and when the next one comes back
-function HeartsLine({ h, hint = true }) {
-  const { t } = useT()
+// ❤ 10 · next heart in 1 h 20 min. With no hearts left, says how to get one.
+function HeartsPill({ h }) {
+  const { t, num } = useT()
   const left = useCountdown(h.next_in ?? null)
   return (
-    <div className="hearts-line">
-      <HeartRow hearts={h.hearts} max={h.max} small />
-      <span>{h.hearts >= h.max ? t('heartsFull') : t('nextHeartIn', fmtWait(left, t))}</span>
-      {(hint || h.hearts <= 0) && <p className="hearts-hint">{h.hearts > 0 ? t('heartsHint') : t('heartsNeedOne')}</p>}
+    <div className="qm-hearts">
+      <span className="qm-pill"><Art id="icon_heart" size={18} />{num(h.hearts)}</span>
+      {h.hearts < h.max && <span className="qm-next">{t('nextHeartIn', fmtWait(left, t))}</span>}
+      {h.hearts <= 0 && <p className="qm-warn">{t('heartsNeedOne')}</p>}
     </div>
   )
 }
 
-function Section({ title, children, note }) {
+// "+8–48 🐾" on a Start button
+function PawBadge({ count, secs }) {
+  const { num } = useT()
+  const lo = quizPaw(PAW_FROM, count, secs || 0)?.points, hi = quizPaw(100, count, secs || 0)?.points
+  if (!hi) return null
+  return <span className="qm-paw" dir="ltr">+{num(lo)}–{num(hi)} <Art id="icon_paw" size={16} /></span>
+}
+
+function Card({ tone, art, title, sub, badge, disabled, onClick }) {
   return (
-    <section className="qs-section">
-      <h3 className="qs-title">{title}</h3>
-      {children}
-      {note && <p className="qs-note">{note}</p>}
-    </section>
+    <m.button className={`qm-card t-${tone}`} disabled={disabled} whileTap={disabled ? undefined : { scale: 0.95 }} transition={SPRING}
+      onClick={() => { tick(); onClick() }}>
+      {badge != null && <em className="qm-badge">{badge}</em>}
+      <span className="qm-art">{art}</span>
+      <b>{title}</b>
+      <span className="qm-sub">{sub}</span>
+    </m.button>
   )
 }
 
 export default function QuizSetup({ settings, onChange, onStart, loading, hearts }) {
-  const { mode, level, topic, missed, count, retry, timeLimit } = settings
+  const { mode, level, topic, count, retry, timeLimit } = settings
   const open = useOpenLevels()
-  const [topics, setTopics] = useState([])
-  const [prog,   setProg]   = useState(null)
-  const [counts, setCounts] = useState({})
-  const [lockedTap, setLockedTap] = useState(null)        // a locked level was tapped: say how to open it
-  const [saved] = useState(loadLast)
-  const [custom, setCustom] = useState(() => !!visit.quizCustom)     // folded each time the Quiz tab opens
-  const customize = on => { tick(); setCustom(on); visit.quizCustom = on }
-  // "Same as last time" only when that quiz can still be played (its level is open; "mixed" needs two)
-  const last = saved && (saved.level ? open.includes(saved.level) : saved.missed || open.length > 1) ? saved : null
   const { t, num, fa, lang } = useT()
+  const [topics, setTopics] = useState([])
+  const [toFix, setToFix] = useState(null)
+  const [lockedTap, setLockedTap] = useState(null)        // the next locked level was tapped: say how to open it
+  const [saved] = useState(loadLast)
+  const [own, setOwn] = useState(() => !!visit.quizCustom)     // "Make my own" closes on every return
+  const showOwn = on => { setOwn(on); setLockedTap(null); visit.quizCustom = on }
+  // "Play again" only when that quiz can still be played (its level is open; "mixed" needs two)
+  const last = saved && (saved.level ? open.includes(saved.level) : saved.missed || open.length > 1) ? saved : null
 
-  useEffect(() => {
-    api.levels().then(d => setCounts(Object.fromEntries(d.levels.map(l => [l.level, l.count])))).catch(() => {})
-  }, [])
-  useEffect(() => {
-    setProg(null)
-    api.quizProgress({ level, topic: missed ? null : topic, mode }).then(setProg).catch(() => {})
-  }, [level, topic, mode, missed])
+  useEffect(() => { api.quizProgress({ level: null, topic: null, mode: 'meaning' }).then(p => setToFix(p.to_fix ?? 0)).catch(() => {}) }, [])
   useEffect(() => {
     setTopics([])
-    if (!level) return
+    if (!level || !own) return
     api.topics(level).then(d => setTopics(d.topics)).catch(() => {})
-  }, [level])
+  }, [level, own])
 
   const choose = patch => { setLockedTap(null); onChange({ ...settings, ...patch }) }
+  const go = preset => { if (!loading) onStart({ ...BASE, level, ...preset }) }
   const sep = fa ? '، ' : ', '
-  const describe = s => [t(`modes.${s.mode}`)[0], levelLabel(s.level, t), t('nQuestions', s.count), timerMode(s.timeLimit || 0, lang).name].join(sep)
-  const allCount = open.reduce((a, l) => a + (counts[l] || 0), 0)       // "all" = the open levels
-  const levels = LEVELS.filter(l => l || open.length > 1)                // "mixed" only when there's more than one
+  const short = s => [t(`modes.${s.mode}`)[0], s.missed ? t('qmFix') : levelLabel(s.level, t), num(s.count),
+    s.timeLimit ? t('secs', num(s.timeLimit)) : '∞'].join(sep)
   const tm = timerMode(timeLimit || 0, lang)
-  const words = level ? counts[level] : allCount
-  const met = prog && prog.total > 0 && (missed ? t('toFix', prog.missed)
-    : prog.seen >= prog.total ? t('metAll', prog.total) : t('metSome', prog.seen, prog.total))
+  // levels: the open ones (+ "mixed" with two or more), and the next locked one as a hint
+  const openLv = LEVELS.filter(l => l ? open.includes(l) : open.length > 1)
+  const nextLocked = LEVELS.find(l => l && !open.includes(l))
+  const lvLabel = (l, locked) => <>{locked && <Art id="icon_lock" size={16} />}{l ? l : t('levelDesc.all')}</>
 
   return (
-    <div className="screen qsetup">
-      {hearts && <HeartsLine h={hearts} hint={custom} />}   {/* the quick-quiz note already says how hearts work */}
+    <div className="screen qmenu">
+      {hearts && <HeartsPill h={hearts} />}
 
       {last && (
-        <button className="option quick" onClick={() => onStart(last)} disabled={loading}>
-          <span className="option-glyph" aria-hidden><Icon name="quiz" size={22} /></span>
-          <span className="option-main"><b>{t('lastTime')}</b><span>{describe(last)}</span></span>
-          <Icon name="chev" className="flip" />
-        </button>
+        <m.button className="qm-again" onClick={() => { tick(); onStart(last) }} disabled={loading} whileTap={{ scale: 0.97 }} transition={SPRING}>
+          <Art id={GLYPH[last.mode]} size={48} className="qm-again-art" />
+          <span className="qm-again-main"><b>{t('qmAgain')}</b><span>{short(last)}</span></span>
+          <span className="qm-go">{t('qmGo')}</span>
+        </m.button>
       )}
 
-      {!custom && (
-        <section className="qs-simple">
-          <p className="qs-simple-text">{t('quickQuizNote')}</p>
-          <button className="btn-plain qs-custom" onClick={() => customize(true)}><Icon name="gear" size={18} />{t('customizeQuiz')}</button>
-        </section>
-      )}
-      {custom && <>
-      <button className="btn-text qs-custom-off" onClick={() => customize(false)}>{t('simpleQuiz')}</button>
-      <Section title={t('qWhat')}>
-        <div className="qtype-grid" role="radiogroup" aria-label={t('qWhat')}>
-          {MODES.map(md => (
-            <m.button key={md} className="qtype" role="radio" aria-checked={mode === md} whileTap={{ scale: 0.95 }} transition={SPRING}
-              onClick={() => { if (mode !== md) { tick(); choose({ mode: md }) } }}>
-              <Art id={GLYPH[md]} size={52} className="qtype-art" />
-              <b>{t(`modes.${md}`)[0]}</b>
-              <span>{t(`modes.${md}`)[1]}</span>
-              {mode === md && <m.span className="qtype-check" aria-hidden initial={{ scale: 0 }} animate={{ scale: 1 }} transition={SPRING}><Icon name="check" size={14} /></m.span>}
-            </m.button>
-          ))}
-        </div>
-      </Section>
-
-      <Section title={t('qLevel')} note={lockedTap ? null : words ? [t('nWords', words), met].filter(Boolean).join(' · ') : met}>
-        <LevelChips levels={levels} value={level} ariaLabel={t('qLevel')}
-          isLocked={l => !!l && !open.includes(l)}
-          onLocked={l => setLockedTap(l)} onPick={l => choose({ level: l, topic: null })}
-          label={(l, locked) => <>{locked && <Art id="icon_lock" size={16} />}{l ? l : t('levelDesc.all')}</>} />
-        {lockedTap && <LevelPath compact level={lockedTap} />}
-      </Section>
-
-      <Section title={t('qWords')}>
-        <Switch options={[false, true]} value={!!missed} onChange={v => choose({ missed: v })} ariaLabel={t('qWords')}
-          label={v => v ? t('onlyMissed') : t('allWords')} />
-        {topics.length > 0 && !missed && (
-          <WheelSheetRow title={t('topic')} done={t('done')}
-            values={[null, ...topics.map(tp => tp.topic_no)]} value={topic ?? null}
-            onChange={v => choose({ topic: v })}
-            label={v => { if (v == null) return t('anyTopic'); const tp = topics.find(x => x.topic_no === v); return tp ? (fa ? tp.topic_ja : `${tp.topic_ja}（${tp.topic_en}）`) : '' }} />
-        )}
-      </Section>
-
-      <Section title={t('questions')}>
-        <CountDial values={COUNTS.includes(count) ? COUNTS : [...COUNTS, count].sort((a, b) => a - b)} value={count}
-          onChange={n => choose({ count: n })} label={num} ariaLabel={t('questions')} less={t('fewer')} more={t('more')} unit={t('qUnit')} />
-      </Section>
-
-      <Section title={t('timePerQ')} note={`${tm.sub}. ${timeLimit ? t('timeoutNote') : ''}`.trim()}>
-        <SnapSlider stops={TIMER_STOPS} value={timeLimit || 0} onChange={v => choose({ timeLimit: v })}
-          ariaLabel={t('timePerQ')} valueText={`${tm.name}, ${tm.sub}`}
-          thumb={v => <Glyph id={timerMode(v, lang).glyph} size={40} />}
-          stopLabel={v => v ? t('secs', num(v)) : '∞'} />
-        <p className="snap-name">{tm.name.replace(/ Mode$|^حالت /, '')}</p>
-      </Section>
-
-      <Section title={t('whenWrong')} note={retry ? t('tryAgainSub') : null}>
-        <Switch options={[false, true]} value={!!retry} onChange={v => choose({ retry: v })} ariaLabel={t('whenWrong')}
-          label={v => v ? t('tryAgain') : t('showAnswer')} />
-      </Section>
-
-      <p className="qs-paw"><Art id="icon_paw" size={22} />
-        <span>{t('pawPreview', num(quizPaw(PAW_FROM, count, timeLimit || 0).points), num(quizPaw(100, count, timeLimit || 0).points))}</span></p>
-      </>}
-
-      <div className="qs-foot">
-        <button className="btn qs-start" onClick={() => onStart()} disabled={loading}>
-          <span className="qs-start-main"><Icon name="quiz" />{loading ? t('starting') : t('startQuiz')}</span>
-          <small className="qs-summary" aria-live="polite">{describe(settings)}</small>
-        </button>
+      <div className="qm-head">
+        <h3 className="qs-title">{t('qmPick')}</h3>
+        {openLv.length > 1 && <Switch options={openLv} value={level} onChange={l => choose({ level: l, topic: null })}
+          label={l => l || t('levelDesc.all')} ariaLabel={t('qLevel')} />}
       </div>
+      <div className="qm-grid">
+        <Card tone="teal" art={<Art id="quiz_meaning" size={56} />} title={t('qmQuick')} sub={t('qmQuickSub', levelLabel(level, t))}
+          disabled={loading} onClick={() => go({})} />
+        <Card tone="coral" art={<Art id="notebook" size={56} />} title={t('qmFix')}
+          sub={toFix === 0 ? t('qmFixNone') : t('qmFixSub')} badge={toFix ? num(toFix) : null}
+          disabled={loading || toFix === 0} onClick={() => go({ missed: true, level: null, timeLimit: 0, count: Math.min(10, toFix) })} />
+        <Card tone="sun" art={<Glyph id="mode_flash" size={56} />} title={t('qmSpeed')} sub={t('qmSpeedSub')}
+          disabled={loading} onClick={() => go({ timeLimit: 10 })} />
+        <Card tone="sky" art={<Art id="quiz_reading" size={56} />} title={t('qmReading')} sub={t('qmReadingSub')}
+          disabled={loading} onClick={() => go({ mode: 'reading' })} />
+      </div>
+
+      <button className="qm-own" onClick={() => { tick(); showOwn(true) }}><Icon name="gear" size={18} />{t('qmOwn')}</button>
+
+      <AnimatePresence>
+        {own && (
+          <Sheet key="own" title={t('qmOwn')} onClose={() => showOwn(false)} className="qm-sheet"
+            footer={
+              <button className="btn qm-start" onClick={() => onStart({ ...settings, missed: false })} disabled={loading}>
+                <Icon name="quiz" />{loading ? t('starting') : t('startQuiz')}<PawBadge count={count} secs={timeLimit} />
+              </button>}>
+            <section>
+              <h4 className="qm-lab">{t('type')}</h4>
+              <div className="qm-types" role="radiogroup" aria-label={t('type')}>
+                {MODES.map(md => (
+                  <m.button key={md} role="radio" aria-checked={mode === md} className="qm-type" whileTap={{ scale: 0.93 }} transition={SPRING}
+                    onClick={() => { if (mode !== md) { tick(); choose({ mode: md }) } }}>
+                    <Art id={GLYPH[md]} size={40} />
+                    <span>{t(`modes.${md}`)[0]}</span>
+                  </m.button>
+                ))}
+              </div>
+              <p className="qm-hint">{t(`modes.${mode}`)[1]}</p>
+            </section>
+
+            <section>
+              <h4 className="qm-lab">{t('level')}</h4>
+              <LevelChips levels={nextLocked ? [...openLv, nextLocked] : openLv} value={level} ariaLabel={t('level')}
+                isLocked={l => !!l && !open.includes(l)} onLocked={l => setLockedTap(l)}
+                onPick={l => choose({ level: l, topic: null })} label={lvLabel} />
+              {lockedTap && <LevelPath compact level={lockedTap} />}
+              {topics.length > 0 && (
+                <WheelSheetRow title={t('topic')} done={t('done')}
+                  values={[null, ...topics.map(tp => tp.topic_no)]} value={topic ?? null}
+                  onChange={v => choose({ topic: v })}
+                  label={v => { if (v == null) return t('anyTopic'); const tp = topics.find(x => x.topic_no === v); return tp ? (fa ? tp.topic_ja : `${tp.topic_ja}（${tp.topic_en}）`) : '' }} />
+              )}
+            </section>
+
+            <section>
+              <h4 className="qm-lab">{t('questions')}</h4>
+              <CountDial values={COUNTS.includes(count) ? COUNTS : [...COUNTS, count].sort((a, b) => a - b)} value={count}
+                onChange={n => choose({ count: n })} label={num} ariaLabel={t('questions')} less={t('fewer')} more={t('more')} unit={t('qUnit')} />
+            </section>
+
+            <section>
+              <h4 className="qm-lab">{t('timePerQ')}<span className="qm-lab-val">{tm.name.replace(/ Mode$|^حالت /, '')}</span></h4>
+              <SnapSlider stops={TIMER_STOPS} value={timeLimit || 0} onChange={v => choose({ timeLimit: v })}
+                ariaLabel={t('timePerQ')} valueText={`${tm.name}, ${tm.sub}`}
+                thumb={v => <Glyph id={timerMode(v, lang).glyph} size={40} />}
+                stopLabel={v => v ? t('secs', num(v)) : '∞'} />
+            </section>
+
+            <section>
+              <h4 className="qm-lab">{t('whenWrong')}</h4>
+              <Switch options={[false, true]} value={!!retry} onChange={v => choose({ retry: v })} ariaLabel={t('whenWrong')}
+                label={v => v ? t('tryAgain') : t('showAnswer')} />
+            </section>
+          </Sheet>
+        )}
+      </AnimatePresence>
     </div>
   )
 }
