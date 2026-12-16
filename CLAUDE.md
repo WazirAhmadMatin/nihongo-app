@@ -41,7 +41,7 @@ kana course, kanji section, IT Japanese). Users must join the channel @NihongoLa
 - Channel: 5 posts a day at 08/11/14/17/20 JST. Never use time-of-day wording ("good morning"):
   readers are worldwide.
 - IT Japanese section is owner-only (`ADMIN_CHAT_ID` / `IT_USERS`).
-- Owner bot commands: `/admin` (usage, retention, taps), `/givehearts <@username or id> [n]`.
+- Owner bot commands: `/admin` (usage, retention, taps), `/givehearts <@username or id> [n]`, `/givehearts all [n]` (everyone, once a day).
 
 ## Claude Code setup in this repo
 - `.claude/hooks/guard.py` blocks edits to `.env*` files, lock files and `DEV_MODE=1` in deploy config.
