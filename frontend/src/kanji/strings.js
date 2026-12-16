@@ -43,7 +43,6 @@ export const KS = {
     meet: 'Meet the kanji', unit: n => `Unit ${n}`, todayKanji: "Today's 5 kanji", startLesson: 'Start the lesson', recap: 'Your 5 new kanji',
     tapToHear: 'Tap a reading to hear it', storyTitle: 'Story', keyReadings: 'Readings', practiceNow: 'Practice these now',
 
-    lede: 'Learn 5 kanji at a time: strokes, readings and real words. Then reviews keep them.',
     pickPlan: 'Choose your goal for 6 months',
     startFirst: 'Learn your first 5 kanji:', startFirstNote: 'About 5 minutes. You start on the steady plan and can change your goal any time.',
     pickPlanNow: 'Or choose a 6-month goal first',
@@ -58,7 +57,7 @@ export const KS = {
     lesson: 'New lesson', lessonNext: 'Next 5 kanji', lessonDoneToday: 'That\'s all the new kanji for today. Reviews keep them in your memory.',
     lessonBacklog: n => `Finish some reviews first: ${n} are waiting. New lessons come back below 50.`,
     start: 'Start', open: 'Open',
-    quizTitle: 'Kanji quiz', scope: 'Kanji', myKanji: 'My kanji', mock: 'Mock test (timed, 20 questions)',
+    quizTitle: 'Kanji quiz', scope: 'Kanji', myKanji: 'My kanji', mock: 'Mock test · 20, timed', normalQuiz: 'Quiz · 10',
     sections: { onyomi: "On'yomi", kunyomi: "Kun'yomi", words: 'Words', meaning: 'Meaning and parts', strokes: 'Strokes', jlpt: 'JLPT style', mixed: 'Mixed' },
     sectionSub: { onyomi: 'Chinese-style readings', kunyomi: 'Japanese readings', words: 'Words with the kanji', meaning: 'Meanings, look-alikes, parts', strokes: 'Write from memory', jlpt: '漢字読み · 表記 · 語形成 · 書き取り', mixed: 'A bit of everything' },
     levels: 'Levels', levelTest: lv => `${lv} level test`, best: p => `Best ${p}%`, testTake: 'Take the test',
@@ -146,7 +145,6 @@ export const KS = {
     meet: 'آشنایی با کانجی', unit: n => `بخش ${n}`, todayKanji: '۵ کانجی امروز', startLesson: 'شروع درس', recap: '۵ کانجی تازه‌ات',
     tapToHear: 'برای شنیدن روی خوانش بزن', storyTitle: 'داستان', keyReadings: 'خوانش‌ها', practiceNow: 'همین حالا تمرینشان کن',
 
-    lede: 'هر بار ۵ کانجی یاد بگیر: ترتیب خط‌ها، خوانش‌ها و واژه‌های واقعی. بعد مرورها نگهشان می‌دارند.',
     pickPlan: 'هدف ۶ ماهه‌ات را انتخاب کن',
     startFirst: 'نخستین ۵ کانجی‌ات را یاد بگیر:', startFirstNote: 'حدود ۵ دقیقه. با برنامهٔ پیوسته شروع می‌کنی و هر وقت خواستی می‌توانی هدف را عوض کنی.',
     pickPlanNow: 'یا اول هدف ۶ ماهه‌ات را انتخاب کن',
@@ -161,7 +159,7 @@ export const KS = {
     lesson: 'درس تازه', lessonNext: '۵ کانجی بعدی', lessonDoneToday: 'کانجی‌های تازهٔ امروز تمام شد. مرورها آن‌ها را در یادت نگه می‌دارند.',
     lessonBacklog: n => `اول چند مرور را تمام کن: ${n} مرور منتظر است. زیر ۵۰ که برسد درس تازه باز می‌شود.`,
     start: 'شروع', open: 'باز کردن',
-    quizTitle: 'آزمونک کانجی', scope: 'کانجی‌ها', myKanji: 'کانجی‌های من', mock: 'آزمون آزمایشی (زمان‌دار، ۲۰ سؤال)',
+    quizTitle: 'آزمونک کانجی', scope: 'کانجی‌ها', myKanji: 'کانجی‌های من', mock: 'آزمون آزمایشی · ۲۰، زمان‌دار', normalQuiz: 'آزمونک · ۱۰',
     sections: { onyomi: 'اون‌یومی', kunyomi: 'کون‌یومی', words: 'واژه‌ها', meaning: 'معنی و اجزا', strokes: 'نوشتن', jlpt: 'سبک JLPT', mixed: 'ترکیبی' },
     sectionSub: { onyomi: 'خوانش چینی', kunyomi: 'خوانش ژاپنی', words: 'واژه‌های این کانجی', meaning: 'معنی، شبیه‌ها، اجزا', strokes: 'نوشتن از حفظ', jlpt: '漢字読み · 表記 · 語形成 · 書き取り', mixed: 'از همه چیز کمی' },
     levels: 'سطح‌ها', levelTest: lv => `آزمون سطح ${lv}`, best: p => `بهترین ${p}٪`, testTake: 'شروع آزمون',

@@ -17,8 +17,8 @@ const S = {
     lede: 'From the job ad to the client demo, in 23 steps.',
     chapters: ['Getting the job', 'On the project team', 'Reading specs'],
     done: (a, b) => `${a} of ${b} stories done`, counts: c => `${c.vocab} words · ${c.expressions} phrases · ${c.templates} emails`,
-    how: 'How to study a step', howSteps: ['Learn the key words', 'Read and listen to the story', 'Check yourself'],
-    all: 'All steps', story: 'Story', words: 'Words', phrases: 'Phrases', emails: 'Emails', specs: 'Specs',
+    begin: 'Start', cont: 'Continue',
+    story: 'Story', words: 'Words', phrases: 'Phrases', emails: 'Emails', specs: 'Specs',
     keyFirst: 'Key words first', keyPhrases: 'Key phrases', readListen: 'Read and listen', playAll: 'Play the whole story', stop: 'Stop',
     tapHint: 'Tap an underlined word to see what it means.',
     check: 'Check yourself', checkAgain: 'Try the check again', back: 'Back',
@@ -34,8 +34,8 @@ const S = {
     lede: 'از آگهی کار تا دموی مشتری، در ۲۳ گام.',
     chapters: ['پیدا کردن کار', 'در تیم پروژه', 'خواندن مشخصات فنی'],
     done: (a, b) => `${a} از ${b} داستان انجام شد`, counts: c => `${c.vocab} واژه · ${c.expressions} عبارت · ${c.templates} ایمیل`,
-    how: 'هر گام را چطور بخوانیم', howSteps: ['واژه‌های کلیدی را یاد بگیر', 'داستان را بخوان و گوش بده', 'خودت را بسنج'],
-    all: 'همهٔ گام‌ها', story: 'داستان', words: 'واژه‌ها', phrases: 'عبارت‌ها', emails: 'ایمیل‌ها', specs: 'مشخصات',
+    begin: 'شروع', cont: 'ادامه',
+    story: 'داستان', words: 'واژه‌ها', phrases: 'عبارت‌ها', emails: 'ایمیل‌ها', specs: 'مشخصات',
     keyFirst: 'اول واژه‌های کلیدی', keyPhrases: 'عبارت‌های کلیدی', readListen: 'بخوان و گوش بده', playAll: 'پخش همهٔ داستان', stop: 'توقف',
     tapHint: 'روی واژهٔ خط‌دار بزن تا معنایش را ببینی.',
     check: 'خودت را بسنج', checkAgain: 'دوباره امتحان کن', back: 'قبلی',
@@ -403,7 +403,6 @@ function Unit({ id, next, onBack, onNext }) {
   return (
     <View.Provider value={{ furi, setFuri, en, setEn, words, openWord: setWord, clips, ...player }}>
       <div className="screen">
-        <button className="btn-text it-backlink" onClick={onBack}>‹ {s.all}</button>
         <p className="it-stepno">{n} / 23</p>
         <h1 className="it-title"><Jp segs={null} text={u.unit.title} /></h1>
         <p className="it-sub">{u.unit.title_en}</p>
@@ -449,10 +448,8 @@ export default function ITTab() {
         <p className="it-sub">{s.lede}</p>
         <div className="progress" aria-hidden="true"><div style={{ width: `${100 * o.missions_done / total}%` }} /></div>
         <p className="note">{s.done(num(o.missions_done), num(total))} · {s.counts(o.counts)}</p>
-      </section>
-      <section className="it-how">
-        <b>{s.how}</b>
-        <ol>{s.howSteps.map((x, i) => <li key={i}>{x}</li>)}</ol>
+        {first && <button className="btn it-go" onClick={() => open(first.id)}>
+          {o.missions_done ? s.cont : s.begin} · {num(Number(first.id.slice(1)))}. <span className="jp" lang="ja">{first.title}</span></button>}
       </section>
       {[1, 2, 3].map(ch => (
         <section key={ch}>

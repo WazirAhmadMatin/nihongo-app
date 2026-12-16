@@ -9,14 +9,12 @@ const RS = {
   en: {
     done: 'Quiz complete!', score: 'Right', hearts: 'Hearts left', paw: 'Paw points',
     share: 'Share result to Telegram', rank: (r, n) => `Weekly rank: #${r} · ${n} answers`, you: 'You', pc: '%',
-    hidden: 'Pick a public name in Settings to appear on the weekly board.', perfect: 'Perfect score!', great: 'One step closer to mastery!',
-    good: 'Nice work!', low: 'Keep practising: these words come back soon.',
+    hidden: 'Pick a public name in Settings to appear on the weekly board.',
   },
   fa: {
     done: 'آزمونک تمام شد!', score: 'پاسخ درست', hearts: 'قلب‌های باقی‌مانده', paw: 'امتیاز پنجه',
     share: 'فرستادن نتیجه به تلگرام', rank: (r, n) => `رتبهٔ ${r} این هفته · ${n} پاسخ`, you: 'شما', pc: '٪',
-    hidden: 'برای دیده شدن در رتبه‌بندی این هفته، در تنظیمات یک نام عمومی انتخاب کنید.', perfect: 'امتیاز کامل!', great: 'یک قدم به تسلط نزدیک‌تر!',
-    good: 'آفرین!', low: 'تمرین را ادامه دهید؛ این واژه‌ها به‌زودی دوباره می‌آیند.',
+    hidden: 'برای دیده شدن در رتبه‌بندی این هفته، در تنظیمات یک نام عمومی انتخاب کنید.',
   },
 }
 
@@ -46,7 +44,6 @@ export default function ResultTicket({ s, hearts, paw, level, onShare }) {
   const [board, setBoard] = useState(null)
   useEffect(() => { api.leaderboard().then(setBoard).catch(() => {}) }, [])
   const win = s.pct >= 60
-  const line = s.pct === 100 ? r.perfect : s.pct >= 80 ? r.great : win ? r.good : r.low
   const me = board?.me
   const faces = (board?.board || []).filter(x => !x.me).slice(0, 3)
 
@@ -64,8 +61,7 @@ export default function ResultTicket({ s, hearts, paw, level, onShare }) {
           {hearts && <div><b>❤️ {num(hearts.hearts)}</b><small>{r.hearts}</small></div>}
           <div><b>{paw?.points ? `+${num(paw.points)}` : num(0)}</b><small>{r.paw}</small></div>
         </div>
-        <p className="ticket-line">{line}</p>
-        {win && <button className="btn ticket-share" onClick={onShare}>
+        {win && <button className="btn-plain ticket-share" onClick={onShare}>
           <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 20.5 4l-3 16-5.5-4-3 3v-4.5l8-7.5-10 6z" fill="currentColor" /></svg>{r.share}
         </button>}
       </section>

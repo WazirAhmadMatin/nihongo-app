@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api'
 import { useT } from '../i18n'
-import { useMe, LevelTag } from '../levels'
+import { useMe } from '../levels'
 import BadgeArt from './BadgeArt'
 import { Art } from '../art'
 import { badgeText, TIER } from './badges'
@@ -58,7 +58,6 @@ export default function LevelPath({ compact = false, level = null }) {
           })}
         </ul>
       )}
-      {compact && <p className="lock-how"><LevelTag level={from} /> {t('pathCompact', from)}</p>}
     </div>
   )
 }

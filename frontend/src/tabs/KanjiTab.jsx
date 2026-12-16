@@ -7,6 +7,7 @@ import { api } from '../api'
 import { useT } from '../i18n'
 import { Art } from '../art'
 import Icon from '../Icon'
+import { Switch } from '../quiz/controls'
 import SkyChart from '../kanji/SkyChart'
 import WordVoice from '../WordVoice'
 import { stopAllSounds } from '../sounds'
@@ -110,7 +111,6 @@ function Home({ o, setO, go, onOpen }) {
   if (!plan) return (
     <div className="k-home">
       <h1 className="it-title jp" lang="ja">漢字</h1>
-      <p className="it-sub">{s.lede}</p>
       <ol className="k-how">
         {s.how.map(([g, t, sub], j) => (
           <li key={t} style={{ '--d': `${j * 90}ms` }}>
@@ -224,7 +224,7 @@ function Home({ o, setO, go, onOpen }) {
       </div>}
 
       {pane === 'quiz' && <>
-      <label className="k-mock"><input type="checkbox" checked={mock} onChange={e => setMock(e.target.checked)} /> {s.mock}</label>
+      <div className="k-mock"><Switch options={[false, true]} value={mock} onChange={setMock} label={v => v ? s.mock : s.normalQuiz} ariaLabel={s.quizTitle} /></div>
       <div className="k-sections">
         {SECTIONS.map(sec => (
           <button key={sec} className={`k-section k-sec-${sec}`} disabled={scope === 'learned' && !o.learned}

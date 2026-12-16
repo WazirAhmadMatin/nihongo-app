@@ -104,7 +104,7 @@ function Home({ o, go, onChanged }) {
         <div className="a-hero-text">
           <p className="a-eyebrow">{s.title}</p>
           <h1>{st.finished ? s.allDone : next ? next.title[lang] : s.title}</h1>
-          <p>{st.finished ? s.allDoneSub : s.lede}</p>
+          {(st.finished || !st.done) && <p>{st.finished ? s.allDoneSub : s.lede}</p>}   {/* the intro only until the first lesson */}
         </div>
         <div className="a-hero-bar"><div className="progress"><div className="progress-fill" style={{ width: `${pct}%` }} /></div>
           <span>{s.progress(num(st.done), num(st.total))}</span></div>
@@ -121,7 +121,7 @@ function Home({ o, go, onChanged }) {
         {['h', 'k'].map(x => <button key={x} role="tab" aria-pressed={script === x} aria-selected={script === x} onClick={() => setScript(x)}>
           <span className="jp" lang="ja">{x === 'h' ? 'あ' : 'ア'}</span> {x === 'h' ? s.hira : s.kata}</button>)}
       </div>
-      <p className="a-script-sub">{script === 'h' ? s.hiraSub : s.kataSub}</p>
+      <p className="a-script-sub">{script === 'h' ? s.hiraSub : st.hira ? s.kataSub : s.kataLocked}</p>
       <ol className="a-path">
         {o.lessons.filter(L => L.script === script).map(L => {
           const isDone = done.has(L.id), isOpen = open.has(L.id)
@@ -135,9 +135,8 @@ function Home({ o, go, onChanged }) {
                   <b>{L.title[lang]}</b>
                   <small className="jp" lang="ja">{L.items.length ? L.items.slice(0, 8).map(it => it.k).join(' ') : ''}
                     {L.kind === 'check' || L.kind === 'test' ? (best != null ? `${num(best)}%` : '') : ''}</small>
-                  {state === 'locked' && <small className="a-lock">{L.script === 'k' && !st.hira ? s.kataLocked : s.locked}</small>}
                 </span>
-                {state === 'here' ? <span className="step-go">{s.start}</span> : <Icon name="chev" size={18} className="step-chev" />}
+                <Icon name={state === 'locked' ? 'lock' : 'chev'} size={state === 'locked' ? 16 : 18} className="step-chev" />
               </button>
             </li>
           )
@@ -152,7 +151,8 @@ function Home({ o, go, onChanged }) {
         {[['all', s.bothScripts], ['h', s.hira], ['k', s.kata]].map(([v, t]) => <button key={v} className={`chip ${scope === v ? 'is-on' : ''}`} onClick={() => setScope(v)}>{t}</button>)}
       </div>}
       <div className="k-practice a-practice">
-        {['chart', 'mixed', 'listen', 'look', 'words', 'write', 'weak'].map(p => {
+        {/* before the first lesson only the chart can be used: the rest wait out of sight */}
+        {(learned ? ['chart', 'mixed', 'listen', 'look', 'words', 'write', 'weak'] : ['chart']).map(p => {
           const off = p === 'chart' ? false : p === 'weak' ? !o.weak.length : !learned
           return (
             <button key={p} className={`k-ptile a-p-${p}`} disabled={off} onClick={() => go(p === 'chart' ? { name: 'chart' } : { name: 'practice', mode: p, scope })}>

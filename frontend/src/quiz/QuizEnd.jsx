@@ -260,7 +260,6 @@ export default function QuizEnd({ summary, rewards, paw, pawTotal, onAgain, onRe
   const mostlyNew = mistakes.length > 0 && newMisses * 2 >= mistakes.length
   const mood = s.pct >= 80 ? 'proud' : s.pct >= 60 || mostlyNew ? 'unsure' : 'cry'
   const caption = s.pct < 60 && mostlyNew ? 'cat_new' : `cat_${mood}`
-  const verdict = s.pct >= 80 ? t('verdictGood') : s.pct >= 60 ? t('verdictOk') : mostlyNew ? t('verdictNew') : t('verdictBad')
   const pace = []
   if (s.avg_ms) pace.push(t('avgPace', Number(secs(s.avg_ms))))
   if (s.timed_out) pace.push(t('ranOut', s.timed_out))
@@ -286,7 +285,8 @@ export default function QuizEnd({ summary, rewards, paw, pawTotal, onAgain, onRe
       <div className="score rv" style={{ '--d': '.45s' }}>
         {/* the ticket above already shows the score; without it (an empty quiz) it goes here */}
         {!(s.total > 0) && <><b><CountUp value={s.correct} delay={500} format={num} /></b><span>{t('ofRight', s.correct, s.total, s.pct)}</span></>}
-        <p className="muted rv" style={{ '--d': '.9s', fontSize: 14, marginTop: 4 }}>{verdict}{pace.length ? ` ${pace.join(lang === 'fa' ? '، ' : ', ')}.` : ''}</p>
+        {/* the cat's caption above already gives the verdict: here only the pace */}
+        {pace.length > 0 && <p className="muted rv" style={{ '--d': '.9s', fontSize: 14, marginTop: 4 }}>{pace.join(lang === 'fa' ? '، ' : ', ')}.</p>}
       </div>
 
       {mistakes.length > 0 && <ToRemember words={mistakes} />}
@@ -315,7 +315,7 @@ export default function QuizEnd({ summary, rewards, paw, pawTotal, onAgain, onRe
           : planDone && onHome ? <button className="btn rv" style={{ '--d': '1s' }} onClick={onHome}>{t('backHome')}</button>
           : !trial && !rewards?.rescue && <button className="btn rv" style={{ '--d': '1s' }} onClick={onAgain}>{t('sameAgain')}</button>)}
         {!outOfHearts && planDone && onHome && <button className="btn-plain rv" style={{ '--d': '1.04s' }} onClick={onAgain}>{t('sameAgain')}</button>}
-        {!outOfHearts && !planDone && <button className="btn-plain rv" style={{ '--d': '1.08s' }} onClick={onReset}>{t('changeSettings')}</button>}
+        {!outOfHearts && !planDone && <button className="btn-plain rv" style={{ '--d': '1.08s' }} onClick={onReset}>{t('otherQuizzes')}</button>}
         {onHome && !(planDone && !outOfHearts) && <button className="btn-text rv" style={{ '--d': '1.12s' }} onClick={onHome}>{t('backHome')}</button>}
       </div>
 

@@ -95,7 +95,6 @@ export default function StatsTab({ onQuizMissed, onStartQuiz }) {
   const exam = s.exam_days_left
   const pctSign = lang === 'fa' ? '٪' : '%'
   const openLevels = s.levels.filter(lv => open.includes(lv.level))
-  const lockedLevels = s.levels.filter(lv => !open.includes(lv.level))
 
   const ranking = (
     <>
@@ -175,13 +174,6 @@ export default function StatsTab({ onQuizMissed, onStartQuiz }) {
                 </div>
               </div>
             ))}
-            {lockedLevels.length > 0 && (
-              <button className="row locked-levels" onClick={() => show('overview')}>
-                <Art id="icon_lock" size={22} />
-                <div className="row-main"><div className="row-sub" style={{ marginTop: 0 }}>{t('lockedLevelsRow', lockedLevels.map(l => l.level).join(' · '))}</div></div>
-                <Icon name="chev" className="flip" />
-              </button>
-            )}
           </div>
           <p className="note">{t('knownNote')}</p>
 

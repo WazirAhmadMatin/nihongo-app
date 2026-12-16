@@ -212,7 +212,7 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
           )}
         </div>
       </div>
-      {home && <p className="know-line">{home.kanji ? s.knowLine(num(home.known), num(home.kanji)) : home.known ? s.knowWords(num(home.known)) : s.knowFirst}</p>}
+      {home && !home.promise && <p className="know-line">{home.kanji ? s.knowLine(num(home.known), num(home.kanji)) : home.known ? s.knowWords(num(home.known)) : s.knowFirst}</p>}
 
       <Town words={home?.town || []}>
         <div className="town-talk">
