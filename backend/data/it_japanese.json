@@ -76038,7 +76038,7 @@
     },
     {
      "situation": "検索結果が一件もない時の動きは仕様のどこを見る？",
-     "situation_en": "Where do you look for the 'no results' behaviour?",
+     "situation_en": "Where do you look for the 'no results' behavior?",
      "options": [
       "該当データがない場合",
       "正常系だけ",
