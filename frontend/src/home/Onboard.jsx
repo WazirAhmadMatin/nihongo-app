@@ -1,7 +1,7 @@
 // The first run, right after joining the channel: four short screens before Home.
 //   0. Can you read hiragana? "Not yet" and "a little" put the alphabet first (goal: kana).
 //   1. Goal: a Japanese train line, Kana → N5 → N4 → N3 → N2 → N1, and the exam date.
-//   2. First win: one word (猫) with its sound and a celebration, before any rules.
+//   2. First lesson: three words (猫 犬 水) to see and hear, a 3-question check, a celebration.
 //   3. Plan: minutes a day on a dial, "N5 in X months", and the bot's reminder time.
 // The answers go to POST /onboard; the first word waits in the first review.
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -18,7 +18,11 @@ import './onboard.css'
 
 const GOALS = ['kana', 'N5', 'N4', 'N3', 'N2', 'N1']
 const MINUTES = [5, 10, 15, 20, 30]
-const FIRST = { id: 'N5-0603', kanji: '猫', reading: 'ねこ', en: 'cat', fa: 'گربه' }
+const FIRST3 = [                                   // the first lesson (backend home.FIRST_WORDS)
+  { id: 'N5-0603', kanji: '猫', reading: 'ねこ', en: 'cat', fa: 'گربه', pic: '🐱' },
+  { id: 'N5-0601', kanji: '犬', reading: 'いぬ', en: 'dog', fa: 'سگ', pic: '🐶' },
+  { id: 'N5-0037', kanji: '水', reading: 'みず', en: 'water', fa: 'آب', pic: '💧' },
+]
 // the line on the map (viewBox 300 × 320): where each station sits
 const STATION = { kana: [58, 292], N5: [58, 222], N4: [104, 166], N3: [168, 140], N2: [226, 92], N1: [226, 30] }
 
@@ -123,46 +127,74 @@ function GoalStep({ goal, setGoal, exam, setExam, onNext }) {
   )
 }
 
-function FirstWin({ onNext, kanaFirst }) {
-  const { lang } = useT()
+// The first lesson: meet three words (see, hear), then a 3-question check that can't go badly
+// (a miss shows the answer and moves on), then "you know N Japanese words".
+function MiniLesson({ onNext, kanaFirst }) {
+  const { lang, num } = useT()
   const s = OB[lang]
+  const [i, setI] = useState(0)                    // 0–2: meet a word; 3–5: check; 6: the win
   const [heard, setHeard] = useState(false)
-  const [won, setWon] = useState(false)
-  const t = useRef(null)
-  useEffect(() => () => clearTimeout(t.current), [])
-  function hear() {
-    if (CAN) play(FIRST.id, 'word')
-    setHeard(true)
-    clearTimeout(t.current)
-    t.current = setTimeout(() => {
-      setWon(true)
-      window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred?.('success')
-    }, 1300)
+  const [picked, setPicked] = useState(null)
+  const [right, setRight] = useState({})           // {word_id: answered right}
+  const order = useMemo(() => [1, 2, 0], [])       // the check asks them in another order
+  const meaning = w => (lang === 'fa' ? w.fa : w.en)
+  const big = w => (kanaFirst ? w.reading : w.kanji)
+  function hear(w) { if (CAN) play(w.id, 'word'); setHeard(true) }
+  useEffect(() => { setHeard(false); setPicked(null); if (i < 3 && CAN) play(FIRST3[i].id, 'word') }, [i])
+
+  if (i < 3) {
+    const w = FIRST3[i]
+    return (
+      <>
+        <h1 className="ob-title">{s.lessonTitle}</h1>
+        <p className="ob-route">{s.lessonOf(num(i + 1), num(3))}</p>
+        <m.div key={w.id} className="first-card" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
+          <div className="first-pic" aria-hidden="true">{w.pic}</div>
+          <div className="first-kanji jp" lang="ja">{big(w)}</div>
+          {!kanaFirst && <div className="first-reading jp" lang="ja">{w.reading}</div>}
+          <div className="first-meaning">{meaning(w)}</div>
+        </m.div>
+        <button className={`first-hear ${heard ? 'is-on' : ''}`} onClick={() => hear(w)}>
+          <span className="wave" aria-hidden="true">{Array.from({ length: 22 }, (_, k) => <i key={k} style={{ '--h': `${30 + ((k * 37) % 70)}%`, '--d': `${k * 45}ms` }} />)}</span>
+          <span className="first-hear-label">{s.tapHear} <Icon name="sound" size={18} /></span>
+        </button>
+        <button className="btn ob-go" onClick={() => setI(i + 1)}>{i < 2 ? s.nextWord : s.checkGo}</button>
+      </>
+    )
   }
+  if (i < 6) {
+    const w = FIRST3[order[i - 3]]
+    const choices = FIRST3.map(meaning)
+    function pick(c) {
+      if (picked) return
+      const ok = c === meaning(w)
+      setPicked(c)
+      setRight(r => ({ ...r, [w.id]: ok }))
+      window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred?.(ok ? 'success' : 'error')
+      setTimeout(() => setI(i + 1), ok ? 700 : 1500)
+    }
+    return (
+      <>
+        <h1 className="ob-title">{s.checkTitle}</h1>
+        <p className="ob-route">{s.lessonOf(num(i - 2), num(3))}</p>
+        <div className="first-card"><div className="first-kanji jp" lang="ja">{big(w)}</div></div>
+        <div className="ob-choices">
+          {choices.map(c => (
+            <button key={c} className={`choice ${picked && c === meaning(w) ? 'correct' : ''} ${picked === c && c !== meaning(w) ? 'wrong' : ''}`}
+              onClick={() => pick(c)} disabled={!!picked}>{c}</button>
+          ))}
+        </div>
+      </>
+    )
+  }
+  const n = Object.values(right).filter(Boolean).length
   return (
-    <>
-      <h1 className="ob-title">{s.firstTitle}</h1>
-      <div className="first-card">
-        {/* someone who can't read yet sees the word in hiragana, the alphabet they are about to learn */}
-        <div className="first-kanji jp" lang="ja">{kanaFirst ? FIRST.reading : FIRST.kanji}</div>
-        {!kanaFirst && <div className="first-reading jp" lang="ja">{FIRST.reading}</div>}
-        <div className="first-meaning">{lang === 'fa' ? FIRST.fa : FIRST.en}</div>
-      </div>
-      <button className={`first-hear ${heard ? 'is-on' : ''}`} onClick={hear}>
-        <span className="wave" aria-hidden="true">{Array.from({ length: 22 }, (_, i) => <i key={i} style={{ '--h': `${30 + ((i * 37) % 70)}%`, '--d': `${i * 45}ms` }} />)}</span>
-        <span className="first-hear-label">{s.tapHear} <Icon name="sound" size={18} /></span>
-      </button>
-      {!CAN && !won && <button className="btn-text ob-skip" onClick={hear}>{s.noSound}</button>}
-      <AnimatePresence>
-        {won && (
-          <m.div className="first-won" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
-            <div className="first-cat"><CatClip name="cat_dance" size={210} /><Lottie name="burst" size={280} className="first-fx" /></div>
-            <p className="first-banner">{s.learned}</p>
-            <button className="btn" onClick={onNext}>{s.keepGoing}</button>
-          </m.div>
-        )}
-      </AnimatePresence>
-    </>
+    <div className="first-won">
+      <h1 className="ob-title">{n === 3 ? s.perfect3 : s.gotN(num(n))}</h1>
+      <div className="first-cat"><CatClip name="cat_dance" size={190} /><Lottie name="burst" size={260} className="first-fx" /></div>
+      <p className="first-banner">{s.knowN(num(n || 1))}</p>
+      <button className="btn" onClick={() => onNext(right)}>{s.keepGoing}</button>
+    </div>
   )
 }
 
@@ -220,6 +252,8 @@ function PlanStep({ goal, minutes, setMinutes, remind, setRemind, onDone, busy, 
       <h1 className="ob-title">{s.planTitle}</h1>
       <Dial value={minutes} onChange={setMinutes} s={s} num={num} />
       {months && <p className="eta" style={{ '--c': `var(--${target})` }}><b>{target}</b> {s.etaIn(num(months))}</p>}
+      {/* the first week's promise (backend home.promise): Home tracks it for 7 days */}
+      <p className="ob-promise"><b>{s.promiseTitle}</b> {goal === 'kana' ? s.promiseKana : s.promiseWords(num(Math.max(25, Math.min(100, minutes * 5))))}</p>
       <label className="ob-row">
         <Icon name="bell" size={20} />
         <span>{s.reminder}</span>
@@ -246,13 +280,14 @@ export default function Onboard({ onDone }) {
   const [remind, setRemind] = useState('20:00')
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
+  const [first, setFirst] = useState(null)          // the mini lesson's check: {word_id: right}
   useEffect(() => { window.scrollTo(0, 0) }, [step])
   useBack(() => setStep(n => Math.max(0, n - 1)), step > 0 && !busy)   // Telegram's back: the step before
 
   async function finish() {
     setBusy(true); setFailed(false)
     try {
-      await api.onboard({ goal, minutes, reminder: remind || null, exam_date: exam || null })
+      await api.onboard({ goal, minutes, reminder: remind || null, exam_date: exam || null, first })
       try { localStorage.setItem('guideSeen', '1') } catch { /* storage off */ }   // the rules come later, on "?"
       onDone(goal)
     } catch { setFailed(true); setBusy(false) }
@@ -267,7 +302,7 @@ export default function Onboard({ onDone }) {
         transition={{ type: 'spring', stiffness: 380, damping: 34 }}>
         {step === 0 && <ReadStep onPick={g => { setGoal(g); setStep(1) }} />}
         {step === 1 && <GoalStep goal={goal} setGoal={setGoal} exam={exam} setExam={setExam} onNext={() => setStep(2)} />}
-        {step === 2 && <FirstWin kanaFirst={goal === 'kana'} onNext={() => setStep(3)} />}
+        {step === 2 && <MiniLesson kanaFirst={goal === 'kana'} onNext={r => { setFirst(r); setStep(3) }} />}
         {step === 3 && <PlanStep goal={goal} minutes={minutes} setMinutes={setMinutes} remind={remind} setRemind={setRemind}
           onDone={finish} busy={busy} failed={failed} />}
       </m.div>

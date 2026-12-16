@@ -215,3 +215,15 @@
 .tutor-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .tutor-send { height: 46px; padding: 0 16px; flex: none; }
 .tutor-cancel { flex: none; width: 40px; height: 40px; font-size: 22px; }
+
+/* the first week's promise */
+.promise { margin: 10px 0 4px; padding: 12px 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--edge-soft); display: grid; gap: 6px; }
+.promise.is-kept { border-color: var(--accent); }
+.promise-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.promise-head b { font-family: var(--display); font-size: 15.5px; }
+.promise-head small, .promise-what { color: var(--hint); font-size: 13px; }
+.promise-bar { height: 8px; border-radius: 99px; background: var(--sunken); overflow: hidden; }
+.promise-bar i { display: block; height: 100%; border-radius: inherit; background: var(--accent); transition: width .6s ease; }
+.share-btn { width: 100%; margin-top: 8px; }
+.share-note { color: var(--hint); font-size: 13.5px; text-align: center; margin: 8px 4px 0; }
+.share-note.is-bad { color: var(--danger); }

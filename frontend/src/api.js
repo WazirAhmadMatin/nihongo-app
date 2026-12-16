@@ -83,6 +83,7 @@ export const api = {
   me:          ()       => get('/me'),
   saveSettings:(values) => put('/me/settings', values),
   onboard:     (answers) => post('/onboard', answers),
+  shareProgress: () => post('/share/progress'),
   wordDone:    ()       => post('/home/word/done'),
   tutorStatus: ()       => get('/tutor/status'),
   tutorAsk:    (body)   => post('/tutor/ask', body),

@@ -1,4 +1,4 @@
-// "How it works": five short cards that explain the daily flow. Opens by itself the first time,
+// "How it works": three short cards that explain the daily flow. Opens by itself the first time,
 // and again from the ? button on Home.
 import { createPortal } from 'react-dom'
 import { useEffect, useRef, useState } from 'react'
@@ -12,9 +12,7 @@ export const STEPS = [
   { art: 'sticker_hello', id: 'welcome', clip: 'cat_wave' },
   { art: 'notebook',      id: 'review' },
   { art: 'quiz_meaning',  id: 'hearts' },
-  { art: 'icon_paw',      id: 'paw' },
-  { art: 'opened',        id: 'levels', clip: 'cat_door' },
-]
+]   // paw points and level medals are explained where they first appear (quiz results, Progress)
 
 export function guideSeen() {
   try { return !!localStorage.getItem(KEY) } catch { return true }      // no storage: don't nag

@@ -106,6 +106,39 @@ function bubbleFor(next, s, word, todo, num, steps) {
   return done ? `${s.doneOf(num(done), num(steps.length))} ${say}` : say
 }
 
+// The first week's promise: day N of 7 and the progress toward it, with a share button once kept
+function PromiseCard({ p, onShare }) {
+  const { lang, num } = useT()
+  const s = HS[lang]
+  const kept = p.have >= p.need
+  return (
+    <section className={`promise ${kept ? 'is-kept' : ''}`}>
+      <div className="promise-head"><b>{kept ? s.promiseKept : s.promise}</b><small>{s.promiseDay(num(p.day), num(p.days))}</small></div>
+      <div className="promise-bar" aria-hidden="true"><i style={{ width: `${Math.min(100, (100 * p.have) / p.need)}%` }} /></div>
+      <small className="promise-what">{p.kind === 'kana' ? s.promiseKana(num(p.have), num(p.need)) : s.promiseWords(num(p.have), num(p.need))}</small>
+      {kept && onShare}
+    </section>
+  )
+}
+
+// "Share my progress": the bot sends a picture to your own chat, ready to forward
+function ShareButton() {
+  const { lang } = useT()
+  const s = HS[lang]
+  const [state, setState] = useState(null)        // null | 'busy' | 'sent' | 'failed'
+  async function go() {
+    setState('busy')
+    try { await api.shareProgress(); setState('sent'); api.event('share', 'progress') } catch { setState('failed') }
+  }
+  if (state === 'sent') return <p className="share-note" role="status">{s.shared}</p>
+  return (
+    <>
+      <button className="btn-plain share-btn" onClick={go} disabled={state === 'busy'}>{state === 'busy' ? s.sharing : s.share}</button>
+      {state === 'failed' && <p className="share-note is-bad" role="alert">{s.shareFailed}</p>}
+    </>
+  )
+}
+
 function greeting(t) {
   const h = new Date().getHours()
   const [evening, morning, day] = t('greet')
@@ -171,7 +204,7 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
               <Art id="icon_flame" size={18} />{s.days(num(streak.current || 0))}
             </span>
           )}
-          {me?.rewards && (
+          {me?.rewards?.paw > 0 && (
             <button className="pill pill-paw" onClick={() => { try { localStorage.setItem('statsView', 'badges') } catch { /* storage off */ } onOpen('stats') }}
               aria-label={t('pawChipLabel', me.rewards.paw)}>
               <Art id="icon_paw" size={18} />{s.pts(num(me.rewards.paw))}
@@ -186,7 +219,7 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
           <PetCat scene={scene} />
           <div className="bubble" role="status">
             <b className="jp" lang="ja" dir="ltr">{error ? t('buddyOops') : `${greeting(t)}${name}!`}</b>
-            {error || !home ? summary : kana?.first ? `${s.planReady} ${s.planGo}` : allDone ? s.planDone
+            {error || !home ? summary : kana?.first ? s.nextKana : allDone ? s.planDone
               : bubbleFor(next, s, word, todo, num, steps)}
           </div>
         </div>
@@ -199,21 +232,24 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
 
       {kana?.first ? (
         <>
+          <Press className="btn today-go is-top" onClick={() => onOpen('kana')}>{AS[lang].homeGo}</Press>
           <h2 className="group-title">{s.planTitle}</h2>
           <AlphabetCard status={kana} onGo={() => onOpen('kana')} />
-          <Press className="btn today-go" onClick={() => onOpen('kana')}>{AS[lang].homeGo}</Press>
         </>
       ) : steps.length > 0 && (
         <>
           {/* the one button first, right under the cat, so it is on screen without scrolling */}
-          <Press className="btn today-go is-top" onClick={() => open(next ? next.go : 'quiz')}>
-            {next ? { word: s.goWord, cards: s.goCards, quiz: s.goQuiz }[next.id] : s.quizAgain}
+          <Press className="btn today-go is-top" onClick={() => open(next ? next.go : me?.kanji?.due ? 'kanji' : 'quiz')}>
+            {next ? { word: s.goWord, cards: s.goCards, quiz: s.goQuiz }[next.id] : me?.kanji?.due ? s.goKanji(num(me.kanji.due)) : s.quizAgain}
             {next?.id === 'cards' && todo > 0 && <span className="count">{num(todo)}</span>}
           </Press>
+          {allDone && !home?.promise && <ShareButton />}
+          {home?.promise && <PromiseCard p={home.promise} onShare={<ShareButton />} />}
           <h2 className="group-title">{s.planTitle}</h2>
           <TodayPlan me={me} todo={todo} onOpen={open} steps={steps} />
         </>
       )}
+      {kana?.first && home?.promise && <PromiseCard p={home.promise} onShare={<ShareButton />} />}
 
       {exam != null && (
         <div className="chips">
@@ -232,7 +268,7 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
         <span className="step-text"><b>{t('kanjiEntry')}</b><span>{me?.kanji?.due ? t('kanjiDue', me.kanji.due) : t('kanjiSub')}</span></span>
         <Icon name="chev" size={18} className="step-chev" />
       </button>
-      <LevelStep me={me} onOpen={onOpen} />
+      {!home?.promise && <LevelStep me={me} onOpen={onOpen} />}       {/* medals wait until the first week is over */}
       {me?.features?.it && <>
         <button className="step it-entry" onClick={() => onOpen('it')}>
           <span className="step-dot it-entry-dot" aria-hidden="true">IT</span>

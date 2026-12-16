@@ -5,6 +5,8 @@ summary()   what Home shows above the plan: words you know, kanji you can read, 
 onboard()   the first-run answers: goal (kana or a JLPT level), exam date, minutes a day,
             reminder time. The goal is stored as a counter; the rest are ordinary settings.
 estimate()  "N5 in 4 months": words between here and the goal at the chosen pace.
+promise()   the first week's promise: "read all of hiragana" or "know 50 words" in 7 days,
+            with where the learner is (Home shows it for the first 7 days).
 """
 import hashlib
 import math
@@ -21,6 +23,8 @@ MINUTES = (5, 10, 15, 20, 30)
 KANA_MONTHS = 0.5                                              # the alphabet course: about two weeks
 TOWN_WORDS = 6
 FIRST_WORD = "N5-0603"                                         # ねこ (猫), the first-run word
+FIRST_WORDS = (FIRST_WORD, "N5-0601", "N5-0037")               # ねこ 猫, いぬ 犬, みず 水: the first mini lesson
+PROMISE_DAYS = 7
 INDEX = {w["id"]: i for i, w in enumerate(vocab.WORDS)}
 
 
@@ -64,7 +68,10 @@ def needs_onboarding(uid: int) -> bool:
         return not c.execute("SELECT 1 FROM cards WHERE user_id=? LIMIT 1", (uid,)).fetchone()
 
 
-def onboard(uid: int, goal: str, minutes: int, reminder: str | None, exam_date: str | None) -> dict:
+def onboard(uid: int, goal: str, minutes: int, reminder: str | None, exam_date: str | None,
+            first: dict | None = None) -> dict:
+    """`first`: the mini lesson's check, {word_id: answered right}. Right ones count as known words
+    (graded Good, back tomorrow); missed ones wait in the first review."""
     if goal not in GOALS:
         raise ValueError("goal")
     minutes = min(MINUTES, key=lambda m: abs(m - int(minutes)))
@@ -77,7 +84,13 @@ def onboard(uid: int, goal: str, minutes: int, reminder: str | None, exam_date: 
     with conn() as c:
         _set(c, uid, "goal", GOAL_CODE[goal])
         _set(c, uid, "onboarded", 1)
-    userdb.add_card(uid, FIRST_WORD)                    # the first-win word waits in the first review
+        _set(c, uid, "onboard_day", userdb.today(user).toordinal())     # the 7-day promise starts today
+    first = {k: bool(v) for k, v in (first or {}).items() if k in FIRST_WORDS}
+    for wid in FIRST_WORDS if first else (FIRST_WORD,):
+        if first.get(wid):
+            userdb.grade(uid, wid, 2)                   # learned in the mini lesson: a known word already
+        else:
+            userdb.add_card(uid, wid)                   # waits in the first review
     return {"ok": True, "user": user, "estimate": estimate(goal, minutes)}
 
 
@@ -147,6 +160,25 @@ def town(uid: int) -> list[dict]:
     return out
 
 
+def promise(uid: int, user: dict, goal: str | None, known: int) -> dict | None:
+    """The first week's promise and how far along it is; None before onboarding or after 7 days."""
+    with conn() as c:
+        start = _counter(c, uid, "onboard_day")
+    if not start:
+        return None
+    day = userdb.today(user).toordinal() - start + 1
+    if not 1 <= day <= PROMISE_DAYS:
+        return None
+    if goal == "kana":
+        import kana
+        st = kana.status(uid)
+        hira = [L for L in kana.LESSONS if L["script"] == "h"]
+        have = len(hira) if st["hira"] else min(st["done"], len(hira))
+        return {"kind": "kana", "day": day, "days": PROMISE_DAYS, "have": have, "need": len(hira)}
+    need = max(25, min(100, (user.get("new_per_day") or 10) * 5))
+    return {"kind": "words", "day": day, "days": PROMISE_DAYS, "have": min(known, need), "need": need}
+
+
 def summary(uid: int, user: dict) -> dict:
     with conn() as c:
         known = sum(userdb.known_per_level(c, uid).values())
@@ -155,5 +187,5 @@ def summary(uid: int, user: dict) -> dict:
     per_day = user.get("new_per_day") or 10
     return {"known": known, "kanji": kanji_read, "town": town(uid), "word": word_of_day(uid, user),
             "goal": goal, "minutes": minutes_of(per_day), "estimate": estimate(goal, per_day, known),
-            "onboard": needs_onboarding(uid)}
+            "onboard": needs_onboarding(uid), "promise": promise(uid, user, goal, known)}
 
