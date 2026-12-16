@@ -177,6 +177,7 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
   const steps = planSteps(me, todo)
   const next = steps.find(x => !x.done && !x.locked)
   const allDone = steps.length > 0 && steps.every(x => x.done)
+  const firstKanji = allDone && home && !home.kanji          // day done and no kanji yet: the bonus is the first kanji lesson
   // The cat's moment follows the day: morning stretch, lunch, study, tea, sleep; all done; offline
   const scene = sceneFor(new Date().getHours(), { done: allDone, error: !!error })
   const word = home?.word
@@ -212,7 +213,7 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
           )}
         </div>
       </div>
-      {home && <p className="know-line">{home.known || home.kanji ? s.knowLine(num(home.known), num(home.kanji)) : s.knowFirst}</p>}
+      {home && <p className="know-line">{home.kanji ? s.knowLine(num(home.known), num(home.kanji)) : home.known ? s.knowWords(num(home.known)) : s.knowFirst}</p>}
 
       <Town words={home?.town || []}>
         <div className="town-talk">
@@ -233,17 +234,17 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
       {kana?.first ? (
         <>
           <Press className="btn today-go is-top" onClick={() => onOpen('kana')}>{AS[lang].homeGo}</Press>
-          <h2 className="group-title">{s.planTitle}</h2>
+          <h2 className="group-title">{s.nextTitle}</h2>
           <AlphabetCard status={kana} onGo={() => onOpen('kana')} />
         </>
       ) : steps.length > 0 && (
         <>
           {/* the one button first, right under the cat, so it is on screen without scrolling */}
-          <Press className="btn today-go is-top" onClick={() => open(next ? next.go : me?.kanji?.due ? 'kanji' : 'quiz')}>
-            {next ? { word: s.goWord, cards: s.goCards, quiz: s.goQuiz }[next.id] : me?.kanji?.due ? s.goKanji(num(me.kanji.due)) : s.quizAgain}
+          <Press className="btn today-go is-top" onClick={() => open(next ? next.go : me?.kanji?.due || firstKanji ? 'kanji' : 'quiz')}>
+            {next ? { word: s.goWord, cards: s.goCards, quiz: s.goQuiz }[next.id] : me?.kanji?.due ? s.goKanji(num(me.kanji.due)) : firstKanji ? s.goFirstKanji : s.quizAgain}
             {next?.id === 'cards' && todo > 0 && <span className="count">{num(todo)}</span>}
           </Press>
-          {allDone && !home?.promise && <ShareButton />}
+          {allDone && !(home?.promise && home.promise.have >= home.promise.need) && <ShareButton />}   {/* a kept promise shows it in its card */}
           {home?.promise && <PromiseCard p={home.promise} onShare={<ShareButton />} />}
           <h2 className="group-title">{s.planTitle}</h2>
           <TodayPlan me={me} todo={todo} onOpen={open} steps={steps} />

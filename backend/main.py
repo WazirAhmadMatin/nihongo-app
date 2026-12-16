@@ -130,6 +130,10 @@ class GradeRequest(BaseModel):
 class WordIdRequest(BaseModel):
     word_id: str
 
+class AddCardRequest(BaseModel):
+    word_id: str
+    tomorrow: bool = False          # quiz results: keep today's finished plan finished
+
 class TrackRequest(BaseModel):
     items: list[dict] = []
 
@@ -468,12 +472,12 @@ def hearts_refill(uid: int = Depends(me)):
 
 
 @app.post("/review/add")
-def review_add(req: WordIdRequest, uid: int = Depends(me)):
+def review_add(req: AddCardRequest, uid: int = Depends(me)):
     w = userdb.get_word(uid, req.word_id)
     if not w:
         raise HTTPException(404, "Word not found.")
     check_level(uid, w.get("level"))          # no words from a locked level
-    return {"added": userdb.add_card(uid, req.word_id)}
+    return {"added": userdb.add_card(uid, req.word_id, days=1 if req.tomorrow else 0)}
 
 # ── Usage numbers (screens and taps, for the owner's /admin) ─────────────────────
 @app.post("/track")
@@ -851,7 +855,7 @@ def quiz_answer(req: AnswerRequest, uid: int = Depends(me)):
     q["history"].append({
         "n": q["done"], "card": card_payload(w, mode, lang), "word": _brief(w), "answer": answer,
         "picked": None if timed_out else req.answer, "correct": ok, "timed_out": timed_out,
-        "ms": max(0, min(int(req.ms or 0), 600000)), "choices": detailed,
+        "ms": max(0, min(int(req.ms or 0), 600000)), "choices": detailed, "first_time": first_time,
     })
     heart = None
     if not ok and not q.get("free") and not first_time:

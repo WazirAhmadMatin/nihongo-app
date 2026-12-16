@@ -44,6 +44,9 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
   const [hearts, setHearts] = useState(() => me?.hearts || null)      // {hearts, max, next_in, refill_cost}
   const [outOfHearts, setOutOfHearts] = useState(false)
   const [empty, setEmpty] = useState(null)
+  // This quiz is the last step of today's plan (word of the day and flashcards done, no quiz yet):
+  // the results then lead back to Home, where the day is celebrated
+  const lastStep = useRef(false)
   const free = !!(settings.rescue || settings.trial)                    // rescue and Final Trial cost no hearts
   useEffect(() => { if (me?.hearts && phase !== 'question') setHearts(me.hearts) }, [me?.hearts])
   useFocus(phase === 'question')
@@ -69,7 +72,12 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
       const { mode, level, topic, missed, count, timeLimit } = s
       // a rescue challenge doesn't replace your own last settings
       if (!s.rescue && !s.trial) try { localStorage.setItem('quizLast', JSON.stringify(s)) } catch { /* storage off */ }
-      const q = await api.quizStart({ level, topic: missed ? null : topic, total: count, mode, missed_only: missed, time_limit: timeLimit, trial: !!s.trial, rescue: !!s.rescue })
+      // today's plan as it is now (the app's copy can be older than the flashcards just done)
+      const [q, now] = await Promise.all([
+        api.quizStart({ level, topic: missed ? null : topic, total: count, mode, missed_only: missed, time_limit: timeLimit, trial: !!s.trial, rescue: !!s.rescue }),
+        s.rescue || s.trial ? null : api.me().catch(() => null)])
+      const td = now?.today
+      lastStep.current = !!(td && now?.home?.word?.done && td.due + td.new === 0 && td.quizzes === 0)
       cards.current = { [q.card_number]: q }
       if (q.upcoming) cards.current[q.upcoming.card_number] = q.upcoming
       chain.current = Promise.resolve(); pending.current = null; failed.current = false
@@ -154,7 +162,7 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
   if (phase === 'setup') return <QuizSetup settings={settings} onChange={setSettings} onStart={start} loading={loading} hearts={hearts} />
   if (phase === 'end')   return <QuizEnd summary={summary} outOfHearts={outOfHearts ? hearts : null} hearts={hearts} level={settings.level}
                                   onRefilled={h => { setHearts(h); setOutOfHearts(false) }} rewards={settings.rescue ? rewards : null} paw={rewards?.quiz_paw}
-                                  pawTotal={rewards?.paw} onAgain={start} onHome={onHome} trial={!!settings.trial}
+                                  pawTotal={rewards?.paw} onAgain={start} onHome={onHome} trial={!!settings.trial} planDone={lastStep.current && !summary?.stopped}
                                   onRescueNext={() => start(rescuePreset(rewards.rescue, settings.level))} onReset={reset} />
 
   return (

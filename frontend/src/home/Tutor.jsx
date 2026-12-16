@@ -20,11 +20,14 @@ const POP = { initial: { opacity: 0, y: 10, scale: 0.97 }, animate: { opacity: 1
   transition: { type: 'spring', stiffness: 420, damping: 30 } }
 const shuffle = (list, seed) => list.map((x, i) => [x, Math.sin(seed * 97 + i * 13.7)]).sort((a, b) => a[1] - b[1]).map(x => x[0])
 
+// long words get smaller, so a word never breaks over two lines (いっしょ / に)
+const WORD_SIZE = [60, 60, 60, 60, 50, 42, 34]
+
 function WordCard({ w, s, lang }) {
   return (
     <div className="tutor-card">
       <p className="tutor-card-title">{s.wordOfDay}</p>
-      <div className="tutor-card-word jp" lang="ja">{w.kanji}</div>
+      <div className="tutor-card-word jp" lang="ja" style={{ fontSize: WORD_SIZE[Math.min([...(w.kanji || '')].length, 6)] }}>{w.kanji}</div>
       {w.reading && <div className="tutor-card-reading jp" lang="ja">({w.reading})</div>}
       <div className="tutor-card-meaning" dir="auto">{meaningOf(w, lang)}</div>
       <div className="tutor-card-hear"><WordVoice word={w} label={s.tapHear} text={s.tapHear} /></div>

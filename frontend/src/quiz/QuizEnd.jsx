@@ -192,6 +192,37 @@ function AnswerRow({ h, refEl, open, onToggle }) {
   )
 }
 
+// The words missed, right on the results: see them once more, hear them, and keep them as flashcards
+function ToRemember({ words }) {
+  const { t, lang } = useT()
+  const [added, setAdded] = useState(null)          // null | 'busy' | 'done'
+  const seen = new Set()
+  const list = words.filter(h => !seen.has(h.word.id) && seen.add(h.word.id)).slice(0, 6)
+  async function addAll() {
+    setAdded('busy')
+    await Promise.all(list.map(h => api.addReview(h.word.id, true).catch(() => null)))   // due tomorrow: today stays done
+    setAdded('done')
+    api.event('quiz_add_cards')
+  }
+  return (
+    <section className="remember rv" style={{ '--d': '.8s' }}>
+      <h3 className="remember-title">{t('toRemember')}</h3>
+      <ul>
+        {list.map(h => (
+          <li key={h.word.id}>
+            <span className="remember-jp jp" lang="ja" dir="ltr">{h.word.kanji}</span>
+            {h.word.reading && h.word.reading !== h.word.kanji && <span className="remember-read jp" lang="ja" dir="ltr">{h.word.reading}</span>}
+            <span className="remember-mean" dir="auto">{meaningOf(h.word, lang)}</span>
+            <WordVoice word={h.word} label={t('listen')} />
+          </li>
+        ))}
+      </ul>
+      {added === 'done' ? <p className="remember-added" role="status">{t('addedCards')}</p>
+        : <button className="btn-plain remember-add" disabled={added === 'busy'} onClick={addAll}>{t('addAllCards', list.length)}</button>}
+    </section>
+  )
+}
+
 // Share the score in Telegram: a message with a link to the bot (its preview shows the cat)
 async function shareScore(s, t) {
   let name = null
@@ -206,7 +237,7 @@ async function shareScore(s, t) {
   api.event('share')
 }
 
-export default function QuizEnd({ summary, rewards, paw, pawTotal, onAgain, onReset, onRescueNext, onHome, trial = false, outOfHearts = null, onRefilled, hearts = null, level = null }) {
+export default function QuizEnd({ summary, rewards, paw, pawTotal, onAgain, onReset, onRescueNext, onHome, trial = false, outOfHearts = null, onRefilled, hearts = null, level = null, planDone = false }) {
   const s = summary
   const { t, num, lang } = useT()
   const hist = s.history || []
@@ -222,8 +253,12 @@ export default function QuizEnd({ summary, rewards, paw, pawTotal, onAgain, onRe
   const refs = useRef([])
   const list = show === 'Mistakes' ? mistakes : hist
 
-  const mood = s.pct >= 80 ? 'proud' : s.pct >= 60 ? 'unsure' : 'cry'
-  const verdict = s.pct >= 80 ? t('verdictGood') : s.pct >= 60 ? t('verdictOk') : t('verdictBad')
+  // misses on words met for the first time are guesses, not failures: no crying cat for those
+  const newMisses = mistakes.filter(h => h.first_time).length
+  const mostlyNew = mistakes.length > 0 && newMisses * 2 >= mistakes.length
+  const mood = s.pct >= 80 ? 'proud' : s.pct >= 60 || mostlyNew ? 'unsure' : 'cry'
+  const caption = s.pct < 60 && mostlyNew ? 'cat_new' : `cat_${mood}`
+  const verdict = s.pct >= 80 ? t('verdictGood') : s.pct >= 60 ? t('verdictOk') : mostlyNew ? t('verdictNew') : t('verdictBad')
   const pace = []
   if (s.avg_ms) pace.push(t('avgPace', Number(secs(s.avg_ms))))
   if (s.timed_out) pace.push(t('ranOut', s.timed_out))
@@ -244,7 +279,7 @@ export default function QuizEnd({ summary, rewards, paw, pawTotal, onAgain, onRe
         {s.pct >= 80 && <Lottie name="burst" size={320} className="hero-fx" />}
       </div>
 
-      <h2 className="reveal-caption rv-pop" style={{ '--d': '.3s' }}>{t(`cat_${mood}`)}</h2>
+      <h2 className="reveal-caption rv-pop" style={{ '--d': '.3s' }}>{t(caption)}</h2>
 
       <div className="score rv" style={{ '--d': '.45s' }}>
         {/* the ticket above already shows the score; without it (an empty quiz) it goes here */}
@@ -252,7 +287,10 @@ export default function QuizEnd({ summary, rewards, paw, pawTotal, onAgain, onRe
         <p className="muted rv" style={{ '--d': '.9s', fontSize: 14, marginTop: 4 }}>{verdict}{pace.length ? ` ${pace.join(lang === 'fa' ? '، ' : ', ')}.` : ''}</p>
       </div>
 
-      {s.total > 0 && <PawEarned paw={s.stopped ? null : paw} stopped={s.stopped} total={s.total} secs={s.time_limit || 0} pct={s.pct}
+      {mistakes.length > 0 && <ToRemember words={mistakes} />}
+
+      {/* no paw points: the "score 75%" card only helps when it was close */}
+      {s.total > 0 && (paw || s.pct >= 50) && <PawEarned paw={s.stopped ? null : paw} stopped={s.stopped} total={s.total} secs={s.time_limit || 0} pct={s.pct}
         have={pawTotal} refillCost={outOfHearts?.refill_cost ?? 100} />}
 
       {outOfHearts && <OutOfHearts hearts={outOfHearts} ended onRefilled={onRefilled} />}
@@ -266,14 +304,17 @@ export default function QuizEnd({ summary, rewards, paw, pawTotal, onAgain, onRe
 
       {/* The next step: the next challenge quiz, then today's reviews (streak rescue); the same quiz
           again otherwise. The Final Trial is once a month, so it isn't offered again. */}
+      {planDone && <p className="plan-done-note rv" style={{ '--d': '.98s' }} role="status">{t('planDoneNote')}</p>}
       <div className="stack" style={{ marginTop: 16 }}>
         {!outOfHearts && (rewards?.rescue && rewards.rescue.done < rewards.rescue.need
           ? <button className="btn rv" style={{ '--d': '1s' }} onClick={onRescueNext}>{t('nextChallenge')}</button>
           : rewards?.rescue && rewards.rescue.due > 0
           ? <button className="btn rv" style={{ '--d': '1s' }} onClick={() => navigate('review')}>{t('finishReviews')}</button>
+          : planDone && onHome ? <button className="btn rv" style={{ '--d': '1s' }} onClick={onHome}>{t('backHome')}</button>
           : !trial && !rewards?.rescue && <button className="btn rv" style={{ '--d': '1s' }} onClick={onAgain}>{t('sameAgain')}</button>)}
-        {!outOfHearts && <button className="btn-plain rv" style={{ '--d': '1.08s' }} onClick={onReset}>{t('changeSettings')}</button>}
-        {onHome && <button className="btn-text rv" style={{ '--d': '1.12s' }} onClick={onHome}>{t('backHome')}</button>}
+        {!outOfHearts && planDone && onHome && <button className="btn-plain rv" style={{ '--d': '1.04s' }} onClick={onAgain}>{t('sameAgain')}</button>}
+        {!outOfHearts && !planDone && <button className="btn-plain rv" style={{ '--d': '1.08s' }} onClick={onReset}>{t('changeSettings')}</button>}
+        {onHome && !(planDone && !outOfHearts) && <button className="btn-text rv" style={{ '--d': '1.12s' }} onClick={onHome}>{t('backHome')}</button>}
       </div>
 
       <button className="analysis-toggle rv" style={{ '--d': '1.16s' }} aria-expanded={open} aria-controls="analysis" onClick={() => { if (!open) api.event('analysis'); setOpen(o => !o) }}>

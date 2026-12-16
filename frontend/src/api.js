@@ -92,7 +92,7 @@ export const api = {
   // spaced repetition
   reviewQueue: (limit = 30)        => get(`/review/queue?limit=${limit}`),
   grade:       (word_id, grade)    => post('/review/grade', { word_id, grade }),
-  addReview:   (word_id)           => post('/review/add',   { word_id }),
+  addReview:   (word_id, tomorrow = false) => post('/review/add', { word_id, tomorrow }),
 
   // personal words
   myWords:     ()                        => get('/mywords'),

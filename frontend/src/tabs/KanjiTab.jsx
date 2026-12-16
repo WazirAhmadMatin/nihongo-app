@@ -119,7 +119,7 @@ function Home({ o, setO, go, onOpen }) {
         ))}
       </ol>
       {/* a beginner starts at once on the steady plan; the goal can change any time (600 / 700 switch) */}
-      <button className="btn k-first" onClick={() => api.kanjiPlan(600).then(setO)}>
+      <button className="btn k-first" onClick={() => api.kanjiPlan(600).then(r => { setO(r); go({ name: 'lesson' }) })}>
         {s.startFirst} <span className="jp" lang="ja">日 月 木 山 川</span>
       </button>
       <p className="k-note">{s.startFirstNote}</p>

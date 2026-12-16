@@ -154,6 +154,9 @@ const STR = {
     cat_proud: 'Nailed it. Smug cat approves.', cat_unsure: 'Hmm… almost.', cat_cry: 'Tricky ones! Every miss is a word you now know better.',
     showAnalysis: 'Show result analysis', hideAnalysis: 'Hide result analysis', wordsMet: 'Words met in this level',
     verdictGood: 'Very good.', verdictOk: 'Not bad. Keep going.', verdictBad: 'These need more practice.',
+    cat_new: 'Lots of new words! Now you have met them.', verdictNew: 'Most of these were new to you.',
+    toRemember: 'Words to remember', addAllCards: n => `Add ${n} to my flashcards`, addedCards: "Added. You'll see them in tomorrow's flashcards.",
+    planDoneNote: "That was today's last step. Your plan for today is done!",
     avgPace: s => `${s} s per question on average`, ranOut: n => `${n} ran out of time`,
     metEvery: n => `You've met every word in this set (${n}).`,
     metOf: (a, b, c) => `${a} of ${b} words met. ${c} to go.`,
@@ -180,7 +183,7 @@ const STR = {
     fcTitle: 'Flashcard Review', wordBtn: 'Word', sentenceBtn: 'Sentence',
     sayIt: 'Say the reading and meaning, then tap the card.', showAnswerBtn: 'Show answer',
     gotIt: 'Got it', quickCheck: 'Quick check',
-    quickQuizNote: 'A quick quiz on words at your level. New words come first, and a wrong guess on a word you have never met costs no heart.',
+    quickQuizNote: 'A quick quiz on words at your level. A wrong answer costs 1 heart, but a guess on a word you have never met is free.',
     customizeQuiz: 'Customize: type, level, topic, timer', simpleQuiz: 'Hide the options',
     teachNote: 'A new word: listen, read the sentence, then tap “Got it”. It comes back in a moment to check.',
 
@@ -203,6 +206,7 @@ const STR = {
     thisWeek: 'This week', youMark: ' (you)', nAnswers: n => enPlural(n, 'answer'),
     nobody: 'Nobody has joined the ranking yet.',
     hiddenRank: "You're hidden from the ranking. Add a display name in Settings to join.",
+    joinRankAs: n => `Join the ranking as ${n}`, wordsKnownL: 'words you know',
     resetBtn: 'Reset my progress', resetConfirm: "Delete all your progress: reviews, streak and stats? This can't be undone.",
     statsFailed: e => `Couldn't load your progress: ${e}`,
 
@@ -358,6 +362,9 @@ const STR = {
     cat_proud: 'عالی بود! گربه راضی است.', cat_unsure: 'هوم… نزدیک بود.', cat_cry: 'سؤال‌های سختی بودند! هر اشتباه یعنی حالا آن واژه را بهتر می‌شناسید.',
     showAnalysis: 'نمایش تحلیل نتیجه', hideAnalysis: 'بستن تحلیل نتیجه', wordsMet: 'واژه‌های دیده‌شده در این سطح',
     verdictGood: 'خیلی خوب.', verdictOk: 'بد نیست. ادامه بدهید.', verdictBad: 'این‌ها تمرین بیشتری لازم دارند.',
+    cat_new: 'کلی واژهٔ تازه! حالا با آن‌ها آشنا شده‌اید.', verdictNew: 'بیشتر این واژه‌ها برایتان تازه بودند.',
+    toRemember: 'واژه‌هایی که باید به خاطر بسپارید', addAllCards: n => `افزودن ${n} واژه به فلش‌کارت‌هایم`, addedCards: 'اضافه شد. آن‌ها را در فلش‌کارت‌های فردا می‌بینید.',
+    planDoneNote: 'این آخرین قدم امروز بود. برنامهٔ امروزتان تمام شد!',
     avgPace: s => `به‌طور میانگین ${s} ثانیه برای هر سؤال`, ranOut: n => `${n} سؤال وقتش تمام شد`,
     metEvery: n => `همه واژه‌های این مجموعه را دیده‌اید (${n}).`,
     metOf: (a, b, c) => `${a} از ${b} واژه دیده شده. ${c} واژه مانده.`,
@@ -383,7 +390,7 @@ const STR = {
     fcTitle: 'مرور کارت‌ها', wordBtn: 'واژه', sentenceBtn: 'جمله',
     sayIt: 'خوانش و معنی را بگویید، بعد روی کارت بزنید.', showAnswerBtn: 'نشان دادن جواب',
     gotIt: 'یاد گرفتم', quickCheck: 'بررسی سریع',
-    quickQuizNote: 'یک آزمونک سریع از واژه‌های سطح شما. واژه‌های تازه اول می‌آیند و حدس نادرست دربارهٔ واژه‌ای که هنوز ندیده‌اید قلبی کم نمی‌کند.',
+    quickQuizNote: 'یک آزمونک سریع از واژه‌های سطح شما. هر پاسخ نادرست یک قلب کم می‌کند، ولی اگر واژه‌ای را که هنوز ندیده‌اید اشتباه حدس بزنید، قلبی کم نمی‌شود.',
     customizeQuiz: 'تنظیم: نوع، سطح، موضوع، زمان', simpleQuiz: 'بستن تنظیمات',
     teachNote: 'واژهٔ تازه: گوش کنید، جمله را بخوانید و بعد «یاد گرفتم» را بزنید. کمی بعد دوباره می‌پرسیم.',
 
@@ -404,6 +411,7 @@ const STR = {
     thisWeek: 'این هفته', youMark: ' (شما)', nAnswers: n => `${n} پاسخ`,
     nobody: 'هنوز کسی در رتبه‌بندی نیست.',
     hiddenRank: 'شما در رتبه‌بندی پنهان هستید. برای شرکت، در تنظیمات یک نام نمایشی بگذارید.',
+    joinRankAs: n => `پیوستن به رتبه‌بندی با نام ${n}`, wordsKnownL: 'واژه که بلدید',
     resetBtn: 'پاک کردن پیشرفت من', resetConfirm: 'همه پیشرفت شما (مرورها، روزهای پیاپی و آمار) پاک شود؟ این کار برگشت‌پذیر نیست.',
     statsFailed: e => `پیشرفت شما بارگذاری نشد: ${e}`,
 

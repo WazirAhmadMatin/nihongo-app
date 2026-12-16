@@ -28,14 +28,14 @@ export function loadLast() {
 }
 
 // Your hearts before a quiz, and when the next one comes back
-function HeartsLine({ h }) {
+function HeartsLine({ h, hint = true }) {
   const { t } = useT()
   const left = useCountdown(h.next_in ?? null)
   return (
     <div className="hearts-line">
       <HeartRow hearts={h.hearts} max={h.max} small />
       <span>{h.hearts >= h.max ? t('heartsFull') : t('nextHeartIn', fmtWait(left, t))}</span>
-      <p className="hearts-hint">{h.hearts > 0 ? t('heartsHint') : t('heartsNeedOne')}</p>
+      {(hint || h.hearts <= 0) && <p className="hearts-hint">{h.hearts > 0 ? t('heartsHint') : t('heartsNeedOne')}</p>}
     </div>
   )
 }
@@ -91,7 +91,7 @@ export default function QuizSetup({ settings, onChange, onStart, loading, hearts
 
   return (
     <div className="screen qsetup">
-      {hearts && <HeartsLine h={hearts} />}
+      {hearts && <HeartsLine h={hearts} hint={custom} />}   {/* the quick-quiz note already says how hearts work */}
 
       {last && (
         <button className="option quick" onClick={() => onStart(last)} disabled={loading}>

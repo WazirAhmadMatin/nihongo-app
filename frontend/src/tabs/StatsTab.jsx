@@ -82,6 +82,15 @@ export default function StatsTab({ onQuizMissed, onStartQuiz }) {
     load()
   }
 
+  // one tap to join the weekly ranking under your Telegram first name (Settings can change it)
+  const tgName = (window.Telegram?.WebApp?.initDataUnsafe?.user?.first_name || '').trim().slice(0, 24)
+  const [joining, setJoining] = useState(false)
+  async function joinRank() {
+    setJoining(true)
+    try { await api.saveSettings({ public_name: tgName }); setLb(await api.leaderboard()) } catch { /* stays hidden */ }
+    setJoining(false)
+  }
+
   if (err) return <div className="empty">{t('statsFailed', err)}</div>
   if (!s)  return <div className="empty">{t('loading')}</div>
 
@@ -103,7 +112,9 @@ export default function StatsTab({ onQuizMissed, onStartQuiz }) {
           </div>
         )) : <div className="row"><div className="row-main row-sub">{t('nobody')}</div></div>}
       </div>
-      {lb?.me && !lb.me.public && <p className="note">{t('hiddenRank')}</p>}
+      {lb?.me && !lb.me.public && (tgName
+        ? <button className="btn-plain rank-join" disabled={joining} onClick={joinRank}>{t('joinRankAs', tgName)}</button>
+        : <p className="note">{t('hiddenRank')}</p>)}
     </>
   )
 
@@ -119,7 +130,10 @@ export default function StatsTab({ onQuizMissed, onStartQuiz }) {
         <div className="pt-view">
           <div className="figures">
             <div className="figure f-sun"><Art id="icon_flame" size={26} /><b>{num(s.streak.current)}</b><span>{t('dayStreak')}</span></div>
-            <div className="figure f-sakura"><Icon name="trophy" /><b>{num(s.streak.best)}</b><span>{t('bestStreak')}</span></div>
+            {/* best streak only says something once it differs from today's; until then, the words you know */}
+            {s.streak.best > s.streak.current || me?.home?.known == null
+              ? <div className="figure f-sakura"><Icon name="trophy" /><b>{num(s.streak.best)}</b><span>{t('bestStreak')}</span></div>
+              : <div className="figure f-sakura"><Icon name="book" /><b>{num(me.home.known)}</b><span>{t('wordsKnownL')}</span></div>}
             <div className="figure f-sky"><Icon name="cards" /><b>{num(s.total_reviews)}</b><span>{t('answers')}</span></div>
             <div className="figure f-mint"><Icon name="target" /><b>{num(s.accuracy)}{pctSign}</b><span>{t('correct')}</span></div>
           </div>
