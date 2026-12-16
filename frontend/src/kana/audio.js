@@ -2,6 +2,7 @@
 // /kana_audio, listed in clips.json. A lesson loads all its clips before it starts (preload), so every
 // sound plays the moment it is tapped. Until a clip exists, the phone's own Japanese voice reads it.
 import { useEffect, useState } from 'react'
+import { onStopSounds } from '../sounds'
 
 let clips = null
 let loading = null
@@ -90,24 +91,28 @@ function speakText(text, id) {
 }
 
 // Play a clip by id, or say the text when there is no clip
+let request = 0   // a clip that fails after a newer tap or a stop must not fall back to speech
 export function play(id, text) {
   if (!id && !text) return
+  const me = ++request
   try { window.speechSynthesis?.cancel() } catch { /* none */ }
   const p = getPlayer()
   p.pause()
   const src = id && (ready.get(id) || (clips?.has(id) ? `/kana_audio/${id}.m4a` : null))
   if (src) {
     p.muted = false
-    p.onerror = () => text && speakText(text, id)
+    p.onerror = () => { if (me === request && text) speakText(text, id) }
     p.src = src
     p.currentTime = 0
     tell(id)
-    p.play().catch(() => (text ? speakText(text, id) : tell(null)))
+    p.play().catch(() => { if (me !== request) return; if (text) speakText(text, id); else tell(null) })
     if (!ready.has(id)) fetchClip(id)
   } else if (text) speakText(text, id || text)
 }
 
-export function stop() { player?.pause(); try { window.speechSynthesis?.cancel() } catch { /* none */ } tell(null) }
+export function stop() { request++; player?.pause(); try { window.speechSynthesis?.cancel() } catch { /* none */ } tell(null) }
+
+onStopSounds(stop)
 
 export function usePlaying() {
   const [id, setId] = useState(speaking)

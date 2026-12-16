@@ -71,6 +71,7 @@ export const KS = {
     on: "On'yomi", kun: "Kun'yomi", onSub: 'Chinese-style reading, mostly in compound words', kunSub: 'Japanese reading, often with kana after it',
     parts: 'Parts', story: 'Memory story', words: n => `Words in the app (${n})`, all: 'All', other: 'Other',
     knowWords: (a, b) => `You know ${a} of ${b} words with this kanji`, practice: 'Practice this kanji',
+    backTo: { lesson: 'Back to the lesson', review: 'Back to the review', quiz: 'Back to the quiz', cards: 'Back to the cards', other: 'Back' },
     likes: 'Easy to mix up with', addReview: '+ Review', inReview: 'In review', listen: 'Listen',
     noReading: 'No reading of this kind', seeAll: n => `See all ${n} words`,
     // lesson
@@ -166,6 +167,7 @@ export const KS = {
     on: 'اون‌یومی', kun: 'کون‌یومی', onSub: 'خوانش چینی، بیشتر در واژه‌های ترکیبی', kunSub: 'خوانش ژاپنی، اغلب با کانا پس از آن',
     parts: 'اجزا', story: 'داستان یادآور', words: n => `واژه‌های برنامه (${n})`, all: 'همه', other: 'دیگر',
     knowWords: (a, b) => `${a} از ${b} واژهٔ این کانجی را بلدی`, practice: 'تمرین همین کانجی',
+    backTo: { lesson: 'بازگشت به درس', review: 'بازگشت به مرور', quiz: 'بازگشت به آزمون', cards: 'بازگشت به کارت‌ها', other: 'بازگشت' },
     likes: 'با این‌ها اشتباه نگیر', addReview: '+ مرور', inReview: 'در مرور', listen: 'گوش بده',
     noReading: 'خوانشی از این نوع ندارد', seeAll: n => `دیدن هر ${n} واژه`,
     lessonOf: (a, b) => `کانجی ${a} از ${b}`, steps: ['آشنایی', 'نوشتن', 'اون‌یومی', 'کون‌یومی', 'واژه‌ها', 'سنجش'],
