@@ -171,3 +171,29 @@ def test_hints_add_something():
                   and not any(p in m for p in ("bath", "call", "mail", "medicine"))):
             bad.append((w["id"], m, h))
     assert not bad, bad[:10]
+
+
+def _kana_only(s):
+    return all("ぁ" <= ch <= "ゟ" or "゠" <= ch <= "ヿ" for ch in s)
+
+
+def test_japanese_words_are_spelled_right():
+    # Typos once slipped in from the scan: うるささい, バターー, ロコミ (口コミ), 傷者 (障がい者).
+    bad = []
+    for w in WORDS:
+        word, target = w["kanji"], w["example_target"] or ""
+        reading = w.get("reading") or word
+        plain = re.sub(r"[〜~①②③④]|\(.*?\)", "", word)
+        if re.search(r"ーー|(.)\1\1", plain):
+            bad.append((w["id"], word, "doubled"))
+        for p, r in zip(plain.split("／"), re.sub(r"[〜~]|\(.*?\)", "", reading).split("／")):
+            p = p[:-1] if p.endswith("な") and not r.endswith("な") else p
+            full = re.sub(r"[()]", "", re.sub(r"[〜~①②③④]", "", word.split("／")[0])) if "／" not in word else p
+            if _kana_only(p) and r not in (p, full, full[:-1] if full.endswith("な") else full):
+                bad.append((w["id"], word, reading))
+        # the word in the example sentence should be this word (allowing for conjugation)
+        stems = [s[:1] for s in plain.split("／") if s] + [re.sub(r"[〜~]|\(.*?\)", "", reading)[:2]]
+        ok = {"N5-0556", "N5-0785", "N4-0307", "N4-0943"}   # ひ→日, する→して, 空く→すいて, 〜の通り→通り
+        if target and w["id"] not in ok and not any(s and s in target for s in stems):
+            bad.append((w["id"], word, target))
+    assert not bad, bad[:10]
