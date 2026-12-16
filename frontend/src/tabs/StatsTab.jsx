@@ -6,10 +6,10 @@ import BadgeShelf from '../badges/BadgeShelf'
 import { useOpenLevels, useMe, LEVELS } from '../levels'
 import { Art } from '../art'
 import LevelPath from '../badges/LevelPath'
+import { visit } from '../visit'
 
 const WEEKS = 18
 const VIEWS = ['overview', 'badges', 'words']
-const VIEW_KEY = 'statsView'
 
 // The level ladder at a glance: N5 → N1, done / now / locked
 function Journey({ levels }) {
@@ -62,11 +62,9 @@ export default function StatsTab({ onQuizMissed, onStartQuiz }) {
   const open = useOpenLevels()
   const { me } = useMe()
   const { t, num, lang, serverMsg } = useT()
-  const [view, setView] = useState(() => {
-    try { const v = localStorage.getItem(VIEW_KEY); if (VIEWS.includes(v)) return v } catch { /* storage off */ }
-    return 'overview'
-  })
-  const show = v => { setView(v); window.scrollTo(0, 0); try { localStorage.setItem(VIEW_KEY, v) } catch { /* storage off */ } }
+  // Overview each time Progress opens, unless Home's paw chip asked for the badges
+  const [view, setView] = useState(() => (VIEWS.includes(visit.statsView) ? visit.statsView : 'overview'))
+  const show = v => { setView(v); window.scrollTo(0, 0); visit.statsView = v }
 
   async function load() {
     try {

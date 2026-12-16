@@ -84,8 +84,7 @@ function LevelStep({ me, onOpen }) {
   if (!lv) return null
   const owned = lv.next ? (lv.path?.[lv.current] || []).length : 0
   function go() {
-    try { localStorage.setItem('statsView', 'overview') } catch { /* storage off */ }
-    onOpen('stats')
+    onOpen('stats', null, { statsView: 'overview' })
   }
   return (
     <button className="step" onClick={go}>
@@ -206,7 +205,7 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
             </span>
           )}
           {me?.rewards?.paw > 0 && (
-            <button className="pill pill-paw" onClick={() => { try { localStorage.setItem('statsView', 'badges') } catch { /* storage off */ } onOpen('stats') }}
+            <button className="pill pill-paw" onClick={() => onOpen('stats', null, { statsView: 'badges' })}
               aria-label={t('pawChipLabel', me.rewards.paw)}>
               <Art id="icon_paw" size={18} />{s.pts(num(me.rewards.paw))}
             </button>
