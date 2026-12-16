@@ -7,13 +7,13 @@ import Lottie from '../Lottie'
 
 const RS = {
   en: {
-    done: 'Quiz complete!', score: 'Score', hearts: 'Hearts', paw: 'Paw points',
+    done: 'Quiz complete!', score: 'Right', hearts: 'Hearts left', paw: 'Paw points',
     share: 'Share result to Telegram', rank: (r, n) => `Weekly rank: #${r} · ${n} answers`, you: 'You', pc: '%',
     hidden: 'Pick a public name in Settings to appear on the weekly board.', perfect: 'Perfect score!', great: 'One step closer to mastery!',
     good: 'Nice work!', low: 'Keep practising: these words come back soon.',
   },
   fa: {
-    done: 'آزمونک تمام شد!', score: 'امتیاز', hearts: 'قلب‌ها', paw: 'امتیاز پنجه',
+    done: 'آزمونک تمام شد!', score: 'پاسخ درست', hearts: 'قلب‌های باقی‌مانده', paw: 'امتیاز پنجه',
     share: 'فرستادن نتیجه به تلگرام', rank: (r, n) => `رتبهٔ ${r} این هفته · ${n} پاسخ`, you: 'شما', pc: '٪',
     hidden: 'برای دیده شدن در رتبه‌بندی این هفته، در تنظیمات یک نام عمومی انتخاب کنید.', perfect: 'امتیاز کامل!', great: 'یک قدم به تسلط نزدیک‌تر!',
     good: 'آفرین!', low: 'تمرین را ادامه دهید؛ این واژه‌ها به‌زودی دوباره می‌آیند.',
@@ -59,8 +59,9 @@ export default function ResultTicket({ s, hearts, paw, level, onShare }) {
           {win && <Lottie name="burst" size={240} className="ticket-fx" />}
         </div>
         <div className="ticket-stats">
-          <div><b>{num(s.pct)}{r.pc}</b><small>{r.score}</small></div>
-          {hearts && <div><b>{num(hearts.hearts)}/{num(hearts.max)}</b><small>{r.hearts}</small></div>}
+          {/* the big number is the percent; here the plain count, and hearts with a heart so they never read as a score */}
+          <div><b>{num(s.correct)}/{num(s.total)}</b><small>{r.score}</small></div>
+          {hearts && <div><b>❤️ {num(hearts.hearts)}</b><small>{r.hearts}</small></div>}
           <div><b>{paw?.points ? `+${num(paw.points)}` : num(0)}</b><small>{r.paw}</small></div>
         </div>
         <p className="ticket-line">{line}</p>
@@ -68,7 +69,7 @@ export default function ResultTicket({ s, hearts, paw, level, onShare }) {
           <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 20.5 4l-3 16-5.5-4-3 3v-4.5l8-7.5-10 6z" fill="currentColor" /></svg>{r.share}
         </button>}
       </section>
-      {me && (
+      {me && (board?.board || []).length >= 3 && (       // a rank only means something with others on the board
         <section className="wk-rank rv" style={{ '--d': '.5s' }}>
           <b>{r.rank(num(me.rank), num(me.week))}</b>
           <div className="wk-faces">

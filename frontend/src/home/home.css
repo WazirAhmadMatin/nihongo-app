@@ -139,6 +139,7 @@
 .wotd b { font: 700 20px var(--display); }
 .wotd b .jp { font-family: var(--jp); }
 .today-go { margin-top: 14px; }
+.today-go.is-top { margin-top: 0; margin-bottom: 4px; }
 
 /* ── the cat tutor (a chat over the whole screen) ── */
 .tutor {

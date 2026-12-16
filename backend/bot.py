@@ -55,7 +55,8 @@ def user_of(update: Update) -> dict:
     u = update.effective_user
     chat = update.effective_chat
     return userdb.ensure_user(u.id, u.first_name, u.username,
-                              chat.id if chat and chat.type == "private" else None)
+                              chat.id if chat and chat.type == "private" else None,
+                              language_code=u.language_code)
 
 
 def plural(user, n, one, many):

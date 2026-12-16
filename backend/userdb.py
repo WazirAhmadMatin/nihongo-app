@@ -405,15 +405,17 @@ init()
 
 # ── Users ──────────────────────────────────────────────────────────────────────
 def ensure_user(user_id: int, first_name: str = None, username: str = None,
-                chat_id: int = None) -> dict:
+                chat_id: int = None, language_code: str = None) -> dict:
     with _lock, conn() as c:
         row = c.execute("SELECT * FROM users WHERE user_id=?", (user_id,)).fetchone()
         if not row:
             # ON CONFLICT: a brand-new user's first requests can arrive together (the bot and the app,
             # or two app calls on different servers); the second one just finds the row already there
-            c.execute("INSERT INTO users(user_id, first_name, username, created_at, chat_id, level) "
-                      "VALUES (?,?,?,?,?,?) ON CONFLICT(user_id) DO NOTHING",
-                      (user_id, first_name, username, time.time(), chat_id, LADDER[0]))
+            # a Persian Telegram starts in Persian (they can switch in Settings or with /language)
+            first_lang = "fa" if (language_code or "").lower().startswith("fa") else "en"
+            c.execute("INSERT INTO users(user_id, first_name, username, created_at, chat_id, level, lang) "
+                      "VALUES (?,?,?,?,?,?,?) ON CONFLICT(user_id) DO NOTHING",
+                      (user_id, first_name, username, time.time(), chat_id, LADDER[0], first_lang))
         else:
             sets, args = [], []
             for k, v in (("first_name", first_name), ("username", username), ("chat_id", chat_id)):
@@ -803,6 +805,14 @@ def pop_poll(poll_id: str) -> Optional[dict]:
         if row:
             c.execute("DELETE FROM polls WHERE poll_id=?", (poll_id,))
         return dict(row) if row else None
+
+
+def has_met(user_id: int, word_id: str) -> bool:
+    """Has this person seen the word before (a flashcard grade, a quiz or a bot poll)?
+    A wrong answer on a word they have never met costs no heart: guessing isn't failing."""
+    with conn() as c:
+        return c.execute("SELECT 1 FROM reviews WHERE user_id=? AND word_id=? LIMIT 1",
+                         (user_id, word_id)).fetchone() is not None
 
 
 def known_word_ids(user_id: int) -> set:

@@ -56,7 +56,7 @@ function TodayPlan({ me, todo, onOpen, steps }) {
   const { lang, num } = useT()
   const s = HS[lang]
   const next = steps.find(x => !x.done && !x.locked)?.id
-  const title = { word: s.step1(me.home.word?.kanji || ''), cards: s.step2(todo ? num(todo) : 0), quiz: s.step3 }
+  const title = { word: s.step1(me.home.word?.kanji || '', me.home.word ? meaningOf(me.home.word, lang).split(/[,،;]/)[0] : ''), cards: s.step2(todo ? num(todo) : 0), quiz: s.step3 }
   const note = x => x.done ? s.stCompleted : x.locked ? s.stLocked : x.id === next ? s.stInProgress
     : x.id === 'cards' && !todo ? s.stNothingDue : s.stReady
   return (
@@ -97,6 +97,13 @@ function LevelStep({ me, onOpen }) {
       <Icon name="chev" size={18} className="step-chev" />
     </button>
   )
+}
+
+// What the cat says: the next step of today's plan, and how far along the day is
+function bubbleFor(next, s, word, todo, num, steps) {
+  const done = steps.filter(x => x.done).length
+  const say = !next ? s.planGo : next.id === 'word' ? s.nextWord(word?.kanji || '') : next.id === 'cards' ? s.nextCards(todo ? num(todo) : 0) : s.nextQuiz
+  return done ? `${s.doneOf(num(done), num(steps.length))} ${say}` : say
 }
 
 function greeting(t) {
@@ -179,7 +186,8 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
           <PetCat scene={scene} />
           <div className="bubble" role="status">
             <b className="jp" lang="ja" dir="ltr">{error ? t('buddyOops') : `${greeting(t)}${name}!`}</b>
-            {error || !home ? summary : allDone ? s.planDone : `${s.planReady} ${s.planGo}`}
+            {error || !home ? summary : kana?.first ? `${s.planReady} ${s.planGo}` : allDone ? s.planDone
+              : bubbleFor(next, s, word, todo, num, steps)}
           </div>
         </div>
       </Town>
@@ -197,18 +205,13 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
         </>
       ) : steps.length > 0 && (
         <>
-          <h2 className="group-title">{s.planTitle}</h2>
-          <TodayPlan me={me} todo={todo} onOpen={open} steps={steps} />
-          {word && (
-            <button className="wotd" onClick={() => setTutor(true)}>
-              <small>{s.wordOfDay}:</small>
-              <b><span className="jp" lang="ja">{word.kanji}</span> <span dir="auto">({word.reading ? <span className="jp" lang="ja">{word.reading}</span> : null}{word.reading ? ' - ' : ''}{meaningOf(word, lang)})</span></b>
-            </button>
-          )}
-          <Press className="btn today-go" onClick={() => open(next ? next.go : 'quiz')}>
-            {next ? s.startToday : s.quizAgain}
+          {/* the one button first, right under the cat, so it is on screen without scrolling */}
+          <Press className="btn today-go is-top" onClick={() => open(next ? next.go : 'quiz')}>
+            {next ? { word: s.goWord, cards: s.goCards, quiz: s.goQuiz }[next.id] : s.quizAgain}
             {next?.id === 'cards' && todo > 0 && <span className="count">{num(todo)}</span>}
           </Press>
+          <h2 className="group-title">{s.planTitle}</h2>
+          <TodayPlan me={me} todo={todo} onOpen={open} steps={steps} />
         </>
       )}
 
@@ -246,7 +249,8 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
       )}
 
       {tutor && word && <Tutor word={word} onClose={() => setTutor(false)} onDone={onReload}
-        onReview={() => { setTutor(false); onOpen('review') }} />}
+        nextLabel={todo > 0 ? s.tutorNextCards : s.tutorNextQuiz}
+        onReview={() => { setTutor(false); onOpen(todo > 0 ? 'review' : 'quiz') }} />}
     </div>
   )
 }

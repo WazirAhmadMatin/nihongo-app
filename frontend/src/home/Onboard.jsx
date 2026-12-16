@@ -1,4 +1,5 @@
-// The first run, right after joining the channel: three short screens before Home.
+// The first run, right after joining the channel: four short screens before Home.
+//   0. Can you read hiragana? "Not yet" and "a little" put the alphabet first (goal: kana).
 //   1. Goal: a Japanese train line, Kana → N5 → N4 → N3 → N2 → N1, and the exam date.
 //   2. First win: one word (猫) with its sound and a celebration, before any rules.
 //   3. Plan: minutes a day on a dial, "N5 in X months", and the bot's reminder time.
@@ -77,6 +78,27 @@ function TrainLine({ goal, onPick, lang }) {
   )
 }
 
+function ReadStep({ onPick }) {
+  const { lang } = useT()
+  const s = OB[lang]
+  const opts = [['yes', 'N5', s.readYes, s.readYesSub], ['little', 'kana', s.readLittle, s.readLittleSub], ['no', 'kana', s.readNo, s.readNoSub]]
+  return (
+    <>
+      <h1 className="ob-title">{s.readTitle}</h1>
+      <div className="ob-read jp" lang="ja" dir="ltr" aria-hidden="true">あいうえお</div>
+      <p className="ob-route">{s.readSub}</p>
+      <div className="ob-choices">
+        {opts.map(([k, goal, label, sub]) => (
+          <button key={k} className="step ob-choice" onClick={() => onPick(goal)}>
+            <span className="step-text"><b>{label}</b><span>{sub}</span></span>
+            <Icon name="chev" size={18} className="step-chev" />
+          </button>
+        ))}
+      </div>
+    </>
+  )
+}
+
 function GoalStep({ goal, setGoal, exam, setExam, onNext }) {
   const { lang } = useT()
   const s = OB[lang]
@@ -101,7 +123,7 @@ function GoalStep({ goal, setGoal, exam, setExam, onNext }) {
   )
 }
 
-function FirstWin({ onNext }) {
+function FirstWin({ onNext, kanaFirst }) {
   const { lang } = useT()
   const s = OB[lang]
   const [heard, setHeard] = useState(false)
@@ -121,8 +143,9 @@ function FirstWin({ onNext }) {
     <>
       <h1 className="ob-title">{s.firstTitle}</h1>
       <div className="first-card">
-        <div className="first-kanji jp" lang="ja">{FIRST.kanji}</div>
-        <div className="first-reading jp" lang="ja">{FIRST.reading}</div>
+        {/* someone who can't read yet sees the word in hiragana, the alphabet they are about to learn */}
+        <div className="first-kanji jp" lang="ja">{kanaFirst ? FIRST.reading : FIRST.kanji}</div>
+        {!kanaFirst && <div className="first-reading jp" lang="ja">{FIRST.reading}</div>}
         <div className="first-meaning">{lang === 'fa' ? FIRST.fa : FIRST.en}</div>
       </div>
       <button className={`first-hear ${heard ? 'is-on' : ''}`} onClick={hear}>
@@ -237,14 +260,15 @@ export default function Onboard({ onDone }) {
 
   return (
     <div className="onboard">
-      <div className="ob-dots" aria-label={s.step(num(step + 1), num(3))}>
-        {[0, 1, 2].map(k => <i key={k} className={k <= step ? 'is-on' : ''} />)}
+      <div className="ob-dots" aria-label={s.step(num(step + 1), num(4))}>
+        {[0, 1, 2, 3].map(k => <i key={k} className={k <= step ? 'is-on' : ''} />)}
       </div>
       <m.div key={step} className="ob-step" initial={{ opacity: 0, x: lang === 'fa' ? -24 : 24 }} animate={{ opacity: 1, x: 0 }}
         transition={{ type: 'spring', stiffness: 380, damping: 34 }}>
-        {step === 0 && <GoalStep goal={goal} setGoal={setGoal} exam={exam} setExam={setExam} onNext={() => setStep(1)} />}
-        {step === 1 && <FirstWin onNext={() => setStep(2)} />}
-        {step === 2 && <PlanStep goal={goal} minutes={minutes} setMinutes={setMinutes} remind={remind} setRemind={setRemind}
+        {step === 0 && <ReadStep onPick={g => { setGoal(g); setStep(1) }} />}
+        {step === 1 && <GoalStep goal={goal} setGoal={setGoal} exam={exam} setExam={setExam} onNext={() => setStep(2)} />}
+        {step === 2 && <FirstWin kanaFirst={goal === 'kana'} onNext={() => setStep(3)} />}
+        {step === 3 && <PlanStep goal={goal} minutes={minutes} setMinutes={setMinutes} remind={remind} setRemind={setRemind}
           onDone={finish} busy={busy} failed={failed} />}
       </m.div>
     </div>

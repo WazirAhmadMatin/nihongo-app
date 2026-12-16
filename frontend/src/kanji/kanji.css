@@ -513,3 +513,4 @@
 .sky-current b { font: 700 18px var(--display); }
 .sky-none { color: var(--hint); font-size: 13px; }
 @media (prefers-reduced-motion: reduce) { .sky-node, .sky-dust { animation: none !important; } }
+.k-first { margin-top: 18px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }

@@ -227,6 +227,7 @@ export default function QuizQuestion({ question, onAnswer, onNext, retry }) {
     else if (result.correct) feedback = <><b className="ok">{t('right')}</b> {wordLabel(w)}</>
     else if (tried.length && picked === result.answer) feedback = <><b className="no">{t('gotItOnTry', tried.length + 1)}</b> {t('stillMiss')}</>
     else feedback = <><b className="no">{t('answerIs')} {ans(result.answer)}.</b> {whyOf(lastWrong)}</>
+    if (!result.correct && question.first_time) feedback = <>{feedback} <small className="feedback-free">{t('firstTimeFree')}</small></>
   }
 
   return (

@@ -839,7 +839,7 @@ def summary(f: Facts) -> dict:
     return {"paw": paw_balance(f.c, f.uid), "naps": f.n("naps"), "rescue": rescue_status(f)}
 
 
-def on_answer(uid: int, q: dict, ok: bool, word_id: str, ms: int = 0, timed_out: bool = False):
+def on_answer(uid: int, q: dict, ok: bool, word_id: str, ms: int = 0, timed_out: bool = False, met: bool = True):
     """Every quiz answer. Only counts things here: badges are given when the quiz
     ends, so nothing pops up in the middle of a quiz."""
     with conn() as c:
@@ -851,8 +851,8 @@ def on_answer(uid: int, q: dict, ok: bool, word_id: str, ms: int = 0, timed_out:
             q["_moment"] = 1
             _study_moment(f)
         _word_studied(f, word_id, ok)
-        # Butterfingers: three easy N5 words wrong in a row
-        q["n5_wrong"] = q.get("n5_wrong", 0) + 1 if (not ok and w.get("level") == "N5") else 0
+        # Butterfingers: three easy N5 words wrong in a row (words met before: a beginner's guesses don't count)
+        q["n5_wrong"] = q.get("n5_wrong", 0) + 1 if (not ok and met and w.get("level") == "N5") else 0
         if q["n5_wrong"] >= 3:
             _set_once(f, "butterfingers")
         if ok and limit and ms >= limit - 500:

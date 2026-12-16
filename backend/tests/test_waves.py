@@ -280,8 +280,11 @@ def test_habit_cat(client, user, clock, at):
 
 
 # ── Secret: inside a quiz ──────────────────────────────────────────────────────
-def test_butterfingers(client, user, clock):
+def test_butterfingers(client, user, clock, monkeypatch):
     _, h = user
+    # guesses on words never met don't count: a beginner isn't "butterfingers"
+    assert "butterfingers" not in ids(play(client, h, "1100011111", level="N5")["new_badges"])
+    monkeypatch.setattr(userdb, "has_met", lambda *a: True)
     assert "butterfingers" in ids(play(client, h, "1100011111", level="N5")["new_badges"])
 
 

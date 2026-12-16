@@ -83,7 +83,8 @@ QUIZ_MODES = ("meaning", "reverse", "reading", "cloze")
 
 def me(tg_user: dict = Depends(current_user)) -> int:
     """Authenticated user id; also makes sure the user exists in the DB and may use the app."""
-    userdb.ensure_user(tg_user["id"], tg_user.get("first_name"), tg_user.get("username"))
+    userdb.ensure_user(tg_user["id"], tg_user.get("first_name"), tg_user.get("username"),
+                      language_code=tg_user.get("language_code"))
     if not channel.check(tg_user["id"]):
         raise HTTPException(403, channel.info())          # the app shows "join the channel"
     return tg_user["id"]
@@ -92,7 +93,8 @@ def me(tg_user: dict = Depends(current_user)) -> int:
 @app.post("/channel/check")
 def channel_check(tg_user: dict = Depends(current_user)):
     """After "I've joined": ask Telegram again now."""
-    userdb.ensure_user(tg_user["id"], tg_user.get("first_name"), tg_user.get("username"))
+    userdb.ensure_user(tg_user["id"], tg_user.get("first_name"), tg_user.get("username"),
+                      language_code=tg_user.get("language_code"))
     return {"member": channel.check(tg_user["id"], fresh=True), **channel.info()}
 
 @app.get("/channel/preview")
@@ -730,6 +732,7 @@ def _make_card(uid: int, q: dict, index: int) -> dict:
     choices = make_choice_details(w, q["mode"], last=userdb.last_choices(uid, wid, q["mode"]), lang=lang)
     userdb.save_last_choices(uid, wid, q["mode"], choices)
     payload = {"card_number": index + 1, "quiz_total": q["total"], "time_limit": q["time_limit"],
+               "first_time": not userdb.has_met(uid, wid),       # a wrong answer then costs no heart
                **card_payload(w, q["mode"], lang), "choices": [c["text"] for c in choices],
                **({"roma": quiz_romaji(w, q["mode"], choices)} if w["level"] == "N5" else {}),
                # what the app needs to mark the answer the moment it is tapped (the server still records
@@ -828,8 +831,9 @@ def quiz_answer(req: AnswerRequest, uid: int = Depends(me)):
     answer = answer_of(w, mode, lang)
     timed_out = bool(req.timed_out)
     ok = (not timed_out) and norm(req.answer or "") == norm(answer)
+    first_time = not userdb.has_met(uid, w["id"])          # never met before: a wrong guess costs no heart
     userdb.record_quiz(uid, w["id"], ok, f"quiz:{mode}")
-    rewards.on_answer(uid, q, ok, w["id"], max(0, min(int(req.ms or 0), 600000)), timed_out)
+    rewards.on_answer(uid, q, ok, w["id"], max(0, min(int(req.ms or 0), 600000)), timed_out, met=not first_time)
     q["done"] += 1
     if ok:
         q["correct"] += 1
@@ -849,7 +853,7 @@ def quiz_answer(req: AnswerRequest, uid: int = Depends(me)):
         "ms": max(0, min(int(req.ms or 0), 600000)), "choices": detailed,
     })
     heart = None
-    if not ok and not q.get("free"):
+    if not ok and not q.get("free") and not first_time:
         heart = userdb.change_hearts(uid, -1)          # never below 0; the quiz always runs to the end
     heart = heart or userdb.hearts(uid)
     finished = q["done"] >= q["total"]
@@ -858,7 +862,7 @@ def quiz_answer(req: AnswerRequest, uid: int = Depends(me)):
         "correct": ok, "answer": answer, "word": public(w), "choices": detailed, "timed_out": timed_out,
         "streak": q["streak"], "quiz_done": q["done"], "quiz_total": q["total"],
         "quiz_correct": q["correct"], "finished": finished,
-        "hearts": heart, "out_of_hearts": out_of_hearts,
+        "hearts": heart, "out_of_hearts": out_of_hearts, "first_time": first_time,
     }
     if finished:
         result["summary"] = _summary(q, uid)

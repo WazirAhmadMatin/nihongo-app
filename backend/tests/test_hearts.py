@@ -15,11 +15,34 @@ def wrong(client, h):
     return client.post("/quiz/answer", json={"answer": "nope"}, headers=h).json()
 
 
+def meet(uid):
+    """Mark every word of the running quiz as met before (a wrong guess on a new word is free)."""
+    q = userdb.load_quiz(uid)
+    for wid in set(q["order"]) | {q["current"]["word_id"]}:
+        userdb.record_quiz(uid, wid, True, "bot:poll")
+
+
+def test_a_wrong_guess_on_a_word_never_met_costs_no_heart(client, user):
+    uid, h = user
+    client.get("/me", headers=h)
+    card = client.post("/quiz/start", json={"level": "N5", "mode": "meaning", "total": 5}, headers=h).json()
+    assert card["first_time"] is True
+    d = wrong(client, h)
+    assert d["first_time"] and d["hearts"]["hearts"] == 10            # new word: no heart lost
+    wid = d["word"]["id"]
+    assert userdb.has_met(uid, wid)                                   # next time it counts
+    client.post("/quiz/start", json={"level": "N5", "mode": "meaning", "total": 5}, headers=h)
+    meet(uid)
+    d = wrong(client, h)
+    assert not d["first_time"] and d["hearts"]["hearts"] == 9
+
+
 def test_wrong_answers_cost_hearts_but_the_quiz_runs_to_the_end(client, user):
     uid, h = user
     assert client.get("/me", headers=h).json()["hearts"] == {"hearts": 10, "max": 10, "next_in": None, "refill_cost": 100}
     userdb.change_hearts(uid, -7)                            # 3 left
     client.post("/quiz/start", json={"level": "N5", "mode": "meaning", "total": 10}, headers=h)
+    meet(uid)
     right = next(c["text"] for c in userdb.load_quiz(uid)["current"]["choices"] if c["correct"])
     d = client.post("/quiz/answer", json={"answer": right}, headers=h).json()
     assert d["hearts"]["hearts"] == 3 and not d["out_of_hearts"]

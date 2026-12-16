@@ -92,7 +92,7 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
     const k = question?.reveal
     const right = !extra?.timed_out && choice === k?.answer
     if (k) setProgress(p => ({ ...p, done: p.done + 1, correct: p.correct + (right ? 1 : 0) }))
-    if (k && !right && !free) setHearts(h => h && { ...h, hearts: Math.max(0, h.hearts - 1) })   // at once; the server confirms
+    if (k && !right && !free && !question.first_time) setHearts(h => h && { ...h, hearts: Math.max(0, h.hearts - 1) })   // at once; the server confirms
     const p = chain.current.then(() => api.quizAnswer(choice, extra))
     chain.current = p.catch(() => {})
     pending.current = p

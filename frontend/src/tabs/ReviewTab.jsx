@@ -66,6 +66,7 @@ export default function ReviewTab({ onDone, onQuiz }) {
   const [loading, setLoading] = useState(true)
   const [error,   setError]   = useState(null)
   const [session, setSession] = useState({ done: 0, again: 0 })
+  const [taught, setTaught] = useState(0)          // new words shown this visit (each also comes back as a check)
   const { t, lang, serverMsg, num } = useT()
 
   // Grades are saved in the background so the next card shows at once.
@@ -110,6 +111,23 @@ export default function ReviewTab({ onDone, onQuiz }) {
     return () => clearTimeout(id)
   }, [heartToast])
   const roma = !!me?.user?.romaji && w?.level === 'N5'          // rōmaji for N5 words, if turned on
+  // A word never seen before is taught first (answer side up), then asked a few cards later:
+  // nobody should be tested on a word the app hasn't shown them yet.
+  const teach = !!item?.is_new && !item?.taught
+  const open = shown || teach
+
+  function learn() {
+    if (!teach) return
+    stopVoice()
+    window.Telegram?.WebApp?.HapticFeedback?.impactOccurred?.('light')
+    lastGrade.current = 1
+    setTaught(n => n + 1)
+    setQueue(q => {
+      const rest = q.slice(1)
+      rest.splice(Math.min(rest.length, 3), 0, { ...item, taught: true })
+      return rest
+    })
+  }
 
   function reveal() {
     if (shown || !w) return
@@ -151,7 +169,8 @@ export default function ReviewTab({ onDone, onQuiz }) {
   useEffect(() => {
     function onKey(e) {
       if (!w) return
-      if (!shown && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); reveal() }
+      if (teach && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); learn() }
+      else if (!shown && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); reveal() }
       else if (shown && ['1', '2', '3', '4'].includes(e.key)) grade(Number(e.key) - 1)
     }
     window.addEventListener('keydown', onKey)
@@ -189,17 +208,17 @@ export default function ReviewTab({ onDone, onQuiz }) {
     </div>
   )
 
-  const total = session.done + queue.length
-  const pct = total ? (session.done / total) * 100 : 0
+  const total = session.done + taught + queue.length
+  const pct = total ? ((session.done + taught) / total) * 100 : 0
   return (
     <div className="screen">
       <div className="fc-head">
         <h2>{t('fcTitle')}</h2>
-        <span className="fc-count">{num(session.done + 1)} / {num(total)}</span>
+        <span className="fc-count">{num(session.done + taught + 1)} / {num(total)}</span>
       </div>
       <Trail pct={pct} mood={shown ? 'hello' : 'unsure'} />
       <div className="counter">
-        <span>{item.is_new ? t('newWord') : t('reviewL')}</span>
+        <span>{teach ? t('newWord') : item.taught ? t('quickCheck') : t('reviewL')}</span>
         <span>{t('left', queue.length)}</span>
       </div>
 
@@ -207,15 +226,15 @@ export default function ReviewTab({ onDone, onQuiz }) {
       {heartToast > 0 && <Lottie key={heartToast} name="heart" size={120} className="heart-fx" />}
       <div className="deck">
       <AnimatePresence initial={false} custom={lastGrade.current}>
-      <SwipeCard key={`${w.id}-${session.done}`} canSwipe={shown} onSwipe={g => grade(g, true)} labels={t('grades')}>
+      <SwipeCard key={`${w.id}-${session.done}-${item.taught ? 't' : ''}`} canSwipe={shown} onSwipe={g => grade(g, true)} labels={t('grades')}>
       <div className={`tango ${turning ? 'turn' : ''}`} onClick={reveal}
-        role={shown ? undefined : 'button'} aria-label={shown ? undefined : t('showAnswerBtn')}
-        style={{ cursor: shown ? 'default' : 'pointer' }}>
+        role={open ? undefined : 'button'} aria-label={open ? undefined : t('showAnswerBtn')}
+        style={{ cursor: open ? 'default' : 'pointer' }}>
         <div className="tango-meta"><LevelTag level={w.level} /></div>
-        {shown && w.reading && <div className="tango-reading is-top jp" lang="ja">{w.reading}</div>}
+        {open && w.reading && <div className="tango-reading is-top jp" lang="ja">{w.reading}</div>}
         <div className="tango-word" style={{ fontSize: wordSize(w.kanji) }}>{w.kanji}</div>
 
-        {shown ? (
+        {open ? (
           <>
             {roma && w.romaji && <span className="roma" style={{ textAlign: 'center' }}>{w.romaji}</span>}
             <div className="tango-meaning">{meaningOf(w, lang)}</div>
@@ -240,7 +259,12 @@ export default function ReviewTab({ onDone, onQuiz }) {
       </AnimatePresence>
       </div>
 
-      {shown ? (
+      {teach ? (
+        <>
+          <Press className="btn" onClick={learn}>{t('gotIt')}</Press>
+          <p className="note swipe-hint">{t('teachNote')}</p>
+        </>
+      ) : shown ? (
         <>
         <m.div className="grades" variants={grades} initial="hidden" animate="shown">
           {GRADES.map(b => (
