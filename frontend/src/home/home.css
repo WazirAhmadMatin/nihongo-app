@@ -108,7 +108,8 @@
 
 .town-talk { position: absolute; inset-inline: 8px; bottom: 8px; display: flex; align-items: flex-end; gap: 6px; }
 .town-talk .pet-cat { flex: none; width: 84px; height: 84px; }
-.town-talk .pet-cat .art, .town-talk .pet-cat .cat-clip { width: 84px !important; height: 84px !important; }
+.town-talk .pet-cat .art { width: 84px !important; height: 84px !important; }
+.town-talk .pet-cat .cat-sprite { --s: 84px !important; }
 .town-talk .bubble {
   margin-bottom: 8px; padding: 9px 12px; border-radius: 16px; font-size: 13.5px; line-height: 1.35;
   background: var(--surface); border: 1px solid var(--edge-soft); box-shadow: 0 6px 18px -8px rgba(0, 0, 0, .35);

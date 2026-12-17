@@ -4,6 +4,10 @@
 //   oops     head tilt, then a wave (wrong)      dance with a 合格 stamp (lesson or quiz done)
 //   lantern  the streak kept today               nap   on a cushion (out of hearts)
 //   lazy     on its back, tail swishing (nothing to do here)
+//   Home, by the time of day: stretch (morning), desk (study), tea (evening), sleep (night),
+//   books (asleep on the books: the day's plan done)
+//   door     opens a glowing gate (levels opened)    cable   tangled in a cable (can't connect)
+//   search   magnifying glass (nothing found)
 // once: plays one time and stops on the last frame (answers); otherwise it loops.
 // "Reduce motion": one still frame, no animation. Decorative unless given alt.
 // <CatSprite name="dance" size={120} />
@@ -12,8 +16,10 @@ const URLS = Object.fromEntries(Object.entries(
 ).map(([path, url]) => [path.split('/').pop().slice(0, -5), url]))
 
 // How long one run takes (s), and which frame stands for the whole moment when nothing moves
-const RUN = { wave: 1.2, jump: 0.9, oops: 1.3, dance: 1.1, lantern: 1.6, nap: 2.4, lazy: 1.8 }
-const STILL = { wave: 5, jump: 4, oops: 2, dance: 3, lantern: 4, nap: 3, lazy: 2 }
+const RUN = { wave: 1.2, jump: 0.9, oops: 1.3, dance: 1.1, lantern: 1.6, nap: 2.4, lazy: 1.8,
+  books: 2.4, desk: 2, stretch: 1.6, tea: 2, sleep: 2.4, door: 1.4, cable: 1.6, search: 1.8 }
+const STILL = { wave: 5, jump: 4, oops: 2, dance: 3, lantern: 4, nap: 3, lazy: 2,
+  books: 3, desk: 4, stretch: 7, tea: 4, sleep: 3, door: 7, cable: 2, search: 6 }
 
 export default function CatSprite({ name, size = 120, once = false, alt = '', className = '' }) {
   const url = URLS[name]

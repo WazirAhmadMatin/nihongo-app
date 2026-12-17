@@ -35,7 +35,7 @@ def test_commands_answer(client, user):
     for i, text in enumerate(["/start", "/help", "財布", "/quiz 2", "/today", "/stats", "/myid",
                               "/add 木漏れ日 こもれび sunlight through leaves", "/mywords"], 10):
         calls = replies_to(client, update(i, text, uid))
-        assert any(ep in ("sendMessage", "sendPoll", "sendPhoto") for ep, _ in calls), f"no reply to {text}"
+        assert any(ep in ("sendMessage", "sendPoll", "sendPhoto", "sendAnimation") for ep, _ in calls), f"no reply to {text}"
     myid = [p["text"] for ep, p in replies_to(client, update(99, "/myid", uid)) if ep == "sendMessage"]
     assert str(uid) in myid[0]
 
@@ -175,8 +175,9 @@ def test_stickers_pack_is_made_by_the_owner_and_used(client, user, monkeypatch):
     TG_CALLS.clear()
     replies_to(client, update(9202, "/start", uid))
     calls = [(ep, p) for ep, p in TG_CALLS if ep != "getMe"]
-    assert calls[0][0] == "sendPhoto"                                                      # the welcome card
-    assert calls[0][1]["photo"].endswith("/welcome.jpg") and "Open the app" in str(calls[0][1]["reply_markup"])
+    assert calls[0][0] == "sendAnimation"                                                  # the welcome card, waving
+    assert calls[0][1]["animation"].endswith("/welcome.mp4") and "Open the app" in str(calls[0][1]["reply_markup"])
+    assert "sendPhoto" not in [ep for ep, _ in calls]                                     # not twice
     bot._stickers.update(ids=None, checked=0.0)
 
 
@@ -187,8 +188,23 @@ def test_no_sticker_pack_no_problem(client, user):
     bot._stickers.update(ids=None, checked=0.0)
     TG_CALLS.clear()
     replies_to(client, update(9203, "/start", uid))
-    assert "sendPhoto" in [ep for ep, _ in TG_CALLS]                                      # the welcome still comes
+    assert "sendAnimation" in [ep for ep, _ in TG_CALLS]                                  # the welcome still comes
     bot._stickers.update(ids=None, checked=0.0)
+
+
+def test_welcome_falls_back_to_the_still_card(client, user, monkeypatch):
+    """Telegram can't fetch the waving cat: the still card comes instead, with the same button."""
+    import telegram
+    from conftest import TG_CALLS
+    uid, _ = user
+
+    async def broken(*a, **k):
+        raise telegram.error.BadRequest("Wrong file identifier/http url specified")
+    monkeypatch.setattr(telegram.Message, "reply_animation", broken)
+    TG_CALLS.clear()
+    replies_to(client, update(9204, "/start", uid))
+    photos = [p for ep, p in TG_CALLS if ep == "sendPhoto"]
+    assert len(photos) == 1 and photos[0]["photo"].endswith("/welcome.jpg") and "Open the app" in str(photos[0]["reply_markup"])
 
 
 def test_givehearts_only_for_the_owner(client, user, monkeypatch):

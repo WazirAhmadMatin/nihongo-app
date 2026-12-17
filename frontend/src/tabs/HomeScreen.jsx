@@ -1,7 +1,6 @@
 // Home: the study-buddy cat with today's plan, streak and exam chips, and the sections.
 import { useT, meaningOf } from '../i18n'
 import { Art, sceneFor } from '../art'
-import CatClip from '../CatClip'
 import CatSprite from '../CatSprite'
 import Icon from '../Icon'
 import SoundToggle from '../SoundToggle'
@@ -18,6 +17,11 @@ import { HS } from '../home/strings'
 import '../home/home.css'
 
 // Tap the cat: it purrs (or, after many taps, gets grumpy). Taps go to the server in batches.
+// The day's moments that move (the morning stretch plays once and stays sitting up); the
+// afternoon's season pictures stay still
+const MOVING = { home_morning: 'stretch', home_lunch: 'desk', home_study: 'desk', home_evening: 'tea',
+  home_night: 'sleep', done: 'books', offline: 'cable' }
+
 function PetCat({ scene }) {
   const [react, setReact] = useState(null)
   const taps = useRef({ n: 0, total: 0, timer: null, back: null })
@@ -32,8 +36,7 @@ function PetCat({ scene }) {
   }
   return (
     <button type="button" className={`pet-cat ${react ? 'is-' + react : ''}`} onClick={tap} aria-label="にゃ">
-      {scene === 'home_lunch' || scene === 'home_study'           // study time: the cat at its desk, moving
-        ? <CatClip name="cat_desk" size={116} className="pet-scene" />
+      {MOVING[scene] ? <CatSprite name={MOVING[scene]} once={scene === 'home_morning'} size={116} className="pet-scene" />
         : <Art id={scene} size={116} className="pet-scene" />}
       {react === 'purr' && <span className="pet-heart" aria-hidden="true">♥</span>}
       {react === 'grumpy' && <span className="pet-heart is-grumpy" aria-hidden="true">💢</span>}

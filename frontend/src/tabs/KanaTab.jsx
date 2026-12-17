@@ -74,7 +74,7 @@ export default function KanaTab({ onFinished }) {
   // Back from a lesson, practice round or the chart: the course's front page (asking first mid-lesson)
   useBack(() => confirmLeave(home), view.name !== 'home')
 
-  if (err) return <div className="screen"><div className="empty"><Art id="offline" size={120} />{err}</div></div>
+  if (err) return <div className="screen"><div className="empty"><CatSprite name="cable" size={120} />{err}</div></div>
   if (!o) return <div className="screen"><Loading className="loading jp" text={s.loading} /></div>
   const byId = Object.fromEntries(o.lessons.map(L => [L.id, L]))
   let body
@@ -504,7 +504,7 @@ function Done({ L, r, o, onDone, onNext, onAgain, onFinished }) {
   return (
     <div className="k-done a-done">
       {passed && <Confetti />}
-      {passed ? <CatSprite name="dance" size={140} /> : <Art id="notebook" size={130} />}
+      <CatSprite name={passed ? 'dance' : 'oops'} once={!passed} size={140} />
       <h2 className="it-title">{passed ? (L.kind === 'test' ? s.testDone : L.kind === 'check' ? s.checkDone : s.done) : s.notYet}</h2>
       {r.total > 0 && <p className="k-done-score">{s.score(num(r.correct), num(r.total))}</p>}
       {!passed && <p>{s.notYetSub(num(L.kind === 'check' || L.kind === 'test' ? o.pass : o.learn_pass))}</p>}
@@ -541,7 +541,7 @@ function Practice({ o, mode, scope, onDone, onAgain }) {
   }, [o, mode, scope, fa])
   if (end) return (
     <div className="k-done">
-      {end.correct >= end.total * 0.8 ? <CatSprite name="dance" size={130} /> : <Art id="notebook" size={120} />}
+      {end.correct >= end.total * 0.8 ? <CatSprite name="dance" size={130} /> : <CatSprite name="oops" once size={130} />}
       <h2 className="it-title">{s.practiceDone}</h2>
       <p>{s.score(num(end.correct), num(end.total))}</p>
       <button className="btn" onClick={onAgain}>{s.moreRound}</button>
