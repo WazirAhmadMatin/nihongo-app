@@ -4,7 +4,7 @@ Cut the app's Nano Banana art (art/ui/*.jpg) into pictures the app uses.
   • loose sheets (figures on white): each grid cell's figure on a transparent background
   • the app icon: the rounded square, as PNGs for the browser and Telegram
   • the loading cat: an 8-frame strip (already transparent) as one sprite for CSS steps()
-  • the moment cats (wave, jump, oops, dance, lantern, nap, lazy): 8-frame strips for CatSprite
+  • the moment cats (wave, jump, oops, dance, …, the Home scenes, door, cable, search): 8-frame strips for CatSprite
 Badge-like pictures go to frontend/src/badges/art/ (BadgeArt finds them by id); the rest to
 frontend/src/art/. Run after changing a sheet:  python tools/cut_art.py
 """
@@ -31,10 +31,9 @@ ROUND = {           # sheet: (rows, cols, names)
     "levels-2": (2, 4, [B + x for x in "n3_allround n2_words n2_ace n2_allround n1_words n1_ace n1_allround levels_open".split()]),
 }
 LOOSE = {           # sheet: (rows, cols, names, size)
-    "moments": (2, 4, ["done", "notfound", "notebook", None,  # None: unused (old still loading cat)
-                      "offline", "noheart", "locked", "opened"], 360),
-    "scenes": (2, 4, [B + "nap_day", B + "nap_used", B + "rescued", "home_morning", "home_study", "home_lunch",
-                      "home_evening", "home_night"], 360),
+    # None: not cut (replaced by moving CatSprite strips: done, notfound, offline, the Home scenes; old loader)
+    "moments": (2, 4, [None, None, "notebook", None, None, "noheart", "locked", "opened"], 360),
+    "scenes": (2, 4, [B + "nap_day", B + "nap_used", B + "rescued", None, None, None, None, None], 360),
     "seasons": (1, 4, ["season_spring", "season_summer", "season_autumn", "season_winter"], 360),
     "icons": (2, 4, ["icon_heart", "icon_heart_empty", "icon_paw", "icon_flame", "icon_pillow", "icon_lock",
                      "icon_sakura", "icon_bell"], 128),
@@ -189,7 +188,8 @@ def loader_strip(frames=8, crop=(60, 60, 660, 660), px=240):
     strip.save(os.path.join(PUBLIC, "cat-loading.webp"), quality=75, alpha_quality=90, method=6)
 
 
-SPRITES = ("wave", "jump", "oops", "dance", "lantern", "nap", "lazy")
+SPRITES = ("wave", "jump", "oops", "dance", "lantern", "nap", "lazy",
+           "books", "desk", "stretch", "tea", "sleep", "door", "cable", "search")
 SPRITE_OUT = os.path.join(ROOT, "frontend", "src", "assets", "sprites")
 
 

@@ -127,17 +127,25 @@ def today_text(user: dict) -> str:
 
 # ── Commands ───────────────────────────────────────────────────────────────────
 async def start(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
-    """The welcome card (Tokyo Night picture, frontend/public/welcome.jpg) with one button into the app.
-    The app's first run then asks the goal (the alphabet or a JLPT level), so the bot asks nothing more."""
+    """The welcome card with one button into the app: the waving cat moving (frontend/public/welcome.mp4,
+    shown by Telegram like a GIF), else the still card (welcome.jpg), else the words alone. Both are
+    drawn by tools/build_welcome.py. The app's first run then asks the goal (the alphabet or a JLPT
+    level), so the bot asks nothing more."""
     user = user_of(update)
     name = E(update.effective_user.first_name or "")
     buttons = InlineKeyboardMarkup([[open_app_button(user, tr(user, "open_now"))], *lang_buttons().inline_keyboard])
+    card = dict(caption=tr(user, "welcome_card", name=name), parse_mode=ParseMode.HTML, reply_markup=buttons)
+    base = WEBAPP_URL.rstrip("/")
     try:
-        await update.message.reply_photo(WEBAPP_URL.rstrip("/") + "/welcome.jpg", caption=tr(user, "welcome_card", name=name),
-                                         parse_mode=ParseMode.HTML, reply_markup=buttons)
+        await update.message.reply_animation(base + "/welcome.mp4", **card)
+        return
+    except Exception as e:                           # Telegram couldn't fetch or play it: the still card
+        log.info("welcome animation failed: %s", e)
+    try:
+        await update.message.reply_photo(base + "/welcome.jpg", **card)
     except Exception as e:                           # no picture (address not reachable): the words still come
         log.info("welcome picture failed: %s", e)
-        await update.message.reply_text(tr(user, "welcome_card", name=name), parse_mode=ParseMode.HTML, reply_markup=buttons)
+        await update.message.reply_text(card["caption"], parse_mode=ParseMode.HTML, reply_markup=buttons)
 
 
 async def help_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):

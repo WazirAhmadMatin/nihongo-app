@@ -56,6 +56,8 @@ class FakeTG(BaseRequest):
                "sendMessage": {**msg, "text": p.get("text", "")},
                "sendPhoto": {**msg, "caption": p.get("caption", ""),
                              "photo": [{"file_id": "P", "file_unique_id": "P", "width": 1280, "height": 960}]},
+               "sendAnimation": {**msg, "caption": p.get("caption", ""),
+                                 "animation": {"file_id": "A", "file_unique_id": "A", "width": 960, "height": 720, "duration": 3}},
                "sendDocument": {**msg, "caption": p.get("caption", ""),
                                 "document": {"file_id": "D", "file_unique_id": "D", "file_name": "x.json"}},
                "sendPoll": {**msg, "poll": {"id": f"poll{len(TG_CALLS)}", "question": p.get("question", ""),

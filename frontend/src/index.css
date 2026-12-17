@@ -1060,6 +1060,7 @@ mark { background: color-mix(in srgb, var(--sun) 45%, transparent); color: inher
 @media (max-height: 520px) {
   .bp-card { padding: 14px 18px; }
   .bp-art { width: 84px; height: 84px; margin-bottom: 4px; }
+  .bp-cat { --s: 96px !important; }
   .bp-title { font-size: 21px; }
   .bp-body { margin-top: 4px; }
   .bp-card .btn { margin-top: 10px; }
@@ -1067,6 +1068,7 @@ mark { background: color-mix(in srgb, var(--sun) 45%, transparent); color: inher
 @media (max-height: 360px) {
   .bp-backdrop { padding: 10px; }
   .bp-art { width: 64px; height: 64px; }
+  .bp-cat { --s: 72px !important; }
   .bp-jp { display: none; }
   .bp-body { font-size: 13.5px; }
   .bp-points { margin-top: 6px; }
@@ -1390,6 +1392,7 @@ input.switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2
 .empty-mini { display: flex; align-items: center; gap: 12px; padding: 10px 6px; color: var(--hint); font-size: 14px; line-height: 1.45; }
 .empty-mini .art { flex: none; }
 .pet-cat .pet-scene { width: 116px; height: 116px; transition: transform .2s; }
+.pet-cat .cat-sprite.pet-scene { width: var(--s); height: var(--s); }
 .pet-cat.is-purr .pet-scene { transform: scale(1.06) rotate(-3deg); }
 .pet-cat.is-grumpy .pet-scene { transform: scale(.94); filter: saturate(.7); }
 .option-glyph .mode-art { width: 44px; height: 44px; border-radius: 50%; }
@@ -1492,9 +1495,8 @@ input.switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2
 .join-gate .btn, .join-gate .btn-plain { width: 100%; }
 .join-gate .join-still { color: var(--danger, #c0392b); font-size: 14px; margin-top: 4px; }
 
-/* ── Moving cats (CatClip videos, CatSprite strips) ── */
-.cat-clip { display: block; object-fit: contain; background: transparent; pointer-events: none; flex: none; }
-.bp-card .cat-clip.bp-art { margin: 0 auto; }
+/* ── Moving cats (CatSprite strips) ── */
+.bp-cat { display: block; position: relative; margin: 0 auto 6px; }
 .feedback:has(.feedback-cat) { display: flex; align-items: center; gap: 10px; text-align: start; }
 .feedback-cat { margin: -8px 0; }
 .paw-earned b { display: flex; align-items: center; gap: 6px; }

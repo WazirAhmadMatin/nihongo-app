@@ -3,7 +3,6 @@ import { api } from '../api'
 import { Example, LevelTag, wordSize, useMe } from '../levels'
 import { useT, meaningOf, exampleOf } from '../i18n'
 import { useFocus } from '../hooks/useTelegram'
-import { Art } from '../art'
 import Trail from '../Trail'
 import WordVoice, { stopVoice } from '../WordVoice'
 import { m, AnimatePresence, useMotionValue, useTransform } from 'motion/react'
@@ -187,7 +186,7 @@ export default function ReviewTab({ onDone, onQuiz }) {
   if ((loading || fetching.current) && !w) return <Loading className="empty" size={130} text={t('loadingCards')} />
   if (error) return (
     <div className="screen">
-      <div className="empty"><Art id="offline" size={140} />{t('cardsFailed', error)}</div>
+      <div className="empty"><CatSprite name="cable" size={140} />{t('cardsFailed', error)}</div>
       <button className="btn-plain" onClick={() => fetchMore(true)}>{t('retry')}</button>
     </div>
   )

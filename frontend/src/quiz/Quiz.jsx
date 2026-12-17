@@ -12,10 +12,9 @@ import { useFocus, useLeaveGuard, askConfirm } from '../hooks/useTelegram'
 import Trail from '../Trail'
 import { useOpenLevels, useMe } from '../levels'
 import { HeartRow, OutOfHearts } from './Hearts'
-import { Art } from '../art'
 import { music } from '../music'
 import Loading from '../Loading'
-import { preloadSprites } from '../CatSprite'
+import CatSprite, { preloadSprites } from '../CatSprite'
 
 export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset = null, onHome }) {
   const open = useOpenLevels()
@@ -156,7 +155,7 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
   }
 
   if (phase === 'empty') return (
-    <div className="screen"><div className="empty"><Art id="notfound" size={150} />{empty}</div>
+    <div className="screen"><div className="empty"><CatSprite name="search" size={150} />{empty}</div>
       <button className="btn-plain" onClick={() => setPhase('setup')}>{t('otherQuizzes')}</button></div>
   )
   if (phase === 'nohearts') return <div className="screen"><OutOfHearts hearts={hearts} onBack={() => setPhase('setup')}

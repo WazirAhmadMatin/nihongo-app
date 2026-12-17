@@ -69,7 +69,7 @@ export default function KanjiTab() {
   useBack(() => (page ? setPages(p => p.slice(0, -1)) : confirmLeave(home)), !!page || view.name !== 'home')
 
   let body
-  if (err) body = <div className="empty"><Art id="offline" size={120} />{err}</div>
+  if (err) body = <div className="empty"><CatSprite name="cable" size={120} />{err}</div>
   else if (!o) body = <Loading className="loading jp" text={s.loading} />
   else if (view.name === 'lesson') body = <Lesson onDone={home} onOpen={setPage} />
   else if (view.name === 'review') body = <Review onDone={home} onOpen={setPage} />
@@ -1017,7 +1017,7 @@ function QuizRun({ section, scope, count, timed, speed, practice: forced, onDone
   if (!qs.length) return <div className="empty"><CatSprite name="lazy" size={120} />{scope === 'weak' ? s.weakEmpty : s.emptyLearned}<button className="btn" onClick={onDone}>{s.backHome}</button></div>
   if (end) return (
     <div className="k-done">
-      {end.pct >= 80 ? <CatSprite name="dance" size={140} /> : <Art id="notebook" size={130} />}
+      <CatSprite name={end.pct >= 80 ? 'dance' : 'oops'} once={end.pct < 80} size={140} />
       <h2 className="it-title">{speed ? s.speedDone(num(end.correct)) : s.result(num(end.correct), num(end.total))}</h2>
       {end.test && <p><b>{end.test.passed ? s.testPassed : s.testNot}</b> {s.best(num(end.test.best))}</p>}
       {end.paw_earned > 0 && <p className="paw-earned"><Art id="icon_paw" size={20} /> {s.paw(num(end.paw_earned))}</p>}

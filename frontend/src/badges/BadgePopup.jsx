@@ -3,7 +3,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { useT } from '../i18n'
 import BadgeArt from './BadgeArt'
-import CatClip from '../CatClip'
+import CatSprite from '../CatSprite'
 import { badgeText, TIER, TIER_POINTS, POINTS } from './badges'
 import { BADGE_FAMILY } from './frames'
 import { useBack } from '../hooks/useTelegram'
@@ -52,7 +52,7 @@ function FlatMedal({ b, tier }) {
   return (
     <>
       <div className="bp-rays" aria-hidden="true" />
-      {b.id === 'levels_open' ? <CatClip name="cat_door" size={168} className="bp-art" />
+      {b.id === 'levels_open' ? <CatSprite name="door" once size={168} className="bp-cat" />
         : <BadgeArt id={b.id} tier={tier} size={132} level={b.level || 1} className="bp-art" />}
     </>
   )
