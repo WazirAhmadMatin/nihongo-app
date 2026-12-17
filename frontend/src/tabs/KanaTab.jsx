@@ -16,6 +16,7 @@ import { keyOf, lessonQuiz, lookQuiz, mixedQuiz, question, shuffle, wordSound } 
 import '../kanji/kanji.css'
 import '../kana/kana.css'
 import Loading from '../Loading'
+import CatSprite from '../CatSprite'
 
 const useS = () => { const { lang } = useT(); return [AS[lang] || AS.en, lang] }
 const hexOf = ch => ch.codePointAt(0).toString(16).padStart(5, '0')
@@ -387,7 +388,7 @@ function QuizRun({ qs: first, title, onEnd, leave }) {
   const retried = useRef(new Set())
   useFocus(true)
   useLeaveGuard(qs.length > 0, leave || s.leavePractice)
-  if (!qs.length) return <div className="empty">{s.weakEmpty}<button className="btn" onClick={() => onEnd({ correct: 0, total: 0, missed: [], right: [] })}>{s.backHome}</button></div>
+  if (!qs.length) return <div className="empty"><CatSprite name="lazy" size={120} />{s.weakEmpty}<button className="btn" onClick={() => onEnd({ correct: 0, total: 0, missed: [], right: [] })}>{s.backHome}</button></div>
   const q = qs[i]
   function answered(ok) {
     const sc = score.current
@@ -503,7 +504,7 @@ function Done({ L, r, o, onDone, onNext, onAgain, onFinished }) {
   return (
     <div className="k-done a-done">
       {passed && <Confetti />}
-      <Art id={passed ? 'done' : 'notebook'} size={130} />
+      {passed ? <CatSprite name="dance" size={140} /> : <Art id="notebook" size={130} />}
       <h2 className="it-title">{passed ? (L.kind === 'test' ? s.testDone : L.kind === 'check' ? s.checkDone : s.done) : s.notYet}</h2>
       {r.total > 0 && <p className="k-done-score">{s.score(num(r.correct), num(r.total))}</p>}
       {!passed && <p>{s.notYetSub(num(L.kind === 'check' || L.kind === 'test' ? o.pass : o.learn_pass))}</p>}
@@ -540,7 +541,7 @@ function Practice({ o, mode, scope, onDone, onAgain }) {
   }, [o, mode, scope, fa])
   if (end) return (
     <div className="k-done">
-      <Art id={end.correct >= end.total * 0.8 ? 'done' : 'notebook'} size={120} />
+      {end.correct >= end.total * 0.8 ? <CatSprite name="dance" size={130} /> : <Art id="notebook" size={120} />}
       <h2 className="it-title">{s.practiceDone}</h2>
       <p>{s.score(num(end.correct), num(end.total))}</p>
       <button className="btn" onClick={onAgain}>{s.moreRound}</button>

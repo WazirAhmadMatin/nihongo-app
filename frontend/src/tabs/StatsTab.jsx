@@ -8,6 +8,7 @@ import { Art } from '../art'
 import LevelPath from '../badges/LevelPath'
 import { visit } from '../visit'
 import Loading from '../Loading'
+import CatSprite from '../CatSprite'
 
 const WEEKS = 18
 const VIEWS = ['overview', 'badges', 'words']
@@ -196,7 +197,7 @@ export default function StatsTab({ onQuizMissed, onStartQuiz }) {
               </button>
             </div>
           ) : (
-            <div className="empty-mini"><Art id="done" size={80} /><span>{t('noMissedYet')}</span></div>
+            <div className="empty-mini"><CatSprite name="lazy" size={84} /><span>{t('noMissedYet')}</span></div>
           )}
 
           <div style={{ marginTop: 32, textAlign: 'center' }}>

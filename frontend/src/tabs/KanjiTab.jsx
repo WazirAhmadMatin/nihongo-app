@@ -21,6 +21,7 @@ import { KS } from '../kanji/strings'
 import '../kanji/kanji.css'
 import { visit } from '../visit'
 import Loading from '../Loading'
+import CatSprite from '../CatSprite'
 
 const useS = () => { const { lang } = useT(); return [KS[lang] || KS.en, lang] }
 const meaningOf = (w, lang) => (lang === 'fa' && w?.persian) || w?.english || ''
@@ -665,7 +666,7 @@ function Lesson({ onDone, onOpen }) {
   if (phase === 'done') return (
     <div className="k-done k-done-lesson">
       <Confetti />
-      <Art id="done" size={120} />
+      <CatSprite name="dance" size={130} />
       <h2 className="it-title">{s.lessonDone}</h2>
       <p className="k-eyebrow">{s.recap}</p>
       <div className="k-recap">
@@ -846,13 +847,13 @@ function Flashcards({ scope, onDone, onOpen, onAgain }) {
   useEffect(() => { api.kanjiCards(scope, 15).then(d => setDeck(d.cards)).catch(e => setErr(e.message)) }, [scope])
   if (err) return <div className="empty">{err}<button className="btn" onClick={onDone}>{s.backHome}</button></div>
   if (!deck) return <Loading className="loading jp" text={s.loading} />
-  if (!deck.length) return <div className="empty">{s.emptyLearned}<button className="btn" onClick={onDone}>{s.backHome}</button></div>
+  if (!deck.length) return <div className="empty"><CatSprite name="lazy" size={120} />{s.emptyLearned}<button className="btn" onClick={onDone}>{s.backHome}</button></div>
   const total = Object.keys(first).length
   if (i >= deck.length) {
     const known = Object.values(first).filter(Boolean).length
     return (
       <div className="k-done">
-        <Art id="done" size={120} />
+        <CatSprite name="dance" size={130} />
         <h2 className="it-title">{s.practiceDone}</h2>
         <p>{s.cardsDone(num(known), num(total))}</p>
         <button className="btn" onClick={onAgain}>{s.moreRound}</button>
@@ -929,7 +930,7 @@ function Review({ onDone, onOpen }) {
   if (!item) return (
     <div className="k-done">
       {log.some(x => x.passed) && <Confetti count={28} />}
-      <Art id="done" size={140} />
+      <CatSprite name="dance" size={140} />
       <p className={`k-done-score ${log.filter(x => x.passed).length * 2 >= log.length ? '' : 'low'}`}>{s.reviewScore(num(log.filter(x => x.passed).length), num(log.length))}</p>
       <h2 className="it-title">{s.reviewDone}</h2>
       <ul className="k-review-log">{log.map(x => <li key={x.kanji} className={x.passed ? 'ok' : 'no'}>
@@ -1013,10 +1014,10 @@ function QuizRun({ section, scope, count, timed, speed, practice: forced, onDone
 
   if (err) return <div className="empty">{err}<button className="btn" onClick={onDone}>{s.backHome}</button></div>
   if (!qs) return <Loading className="loading jp" text={s.loading} />
-  if (!qs.length) return <div className="empty">{scope === 'weak' ? s.weakEmpty : s.emptyLearned}<button className="btn" onClick={onDone}>{s.backHome}</button></div>
+  if (!qs.length) return <div className="empty"><CatSprite name="lazy" size={120} />{scope === 'weak' ? s.weakEmpty : s.emptyLearned}<button className="btn" onClick={onDone}>{s.backHome}</button></div>
   if (end) return (
     <div className="k-done">
-      <Art id={end.pct >= 80 ? 'done' : 'notebook'} size={130} />
+      {end.pct >= 80 ? <CatSprite name="dance" size={140} /> : <Art id="notebook" size={130} />}
       <h2 className="it-title">{speed ? s.speedDone(num(end.correct)) : s.result(num(end.correct), num(end.total))}</h2>
       {end.test && <p><b>{end.test.passed ? s.testPassed : s.testNot}</b> {s.best(num(end.test.best))}</p>}
       {end.paw_earned > 0 && <p className="paw-earned"><Art id="icon_paw" size={20} /> {s.paw(num(end.paw_earned))}</p>}

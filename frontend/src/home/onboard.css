@@ -44,6 +44,7 @@
 .ob-dots { display: flex; gap: 6px; justify-content: center; margin: 4px 0 12px; }
 .ob-dots i { width: 28px; height: 5px; border-radius: 9px; background: var(--edge); transition: background .3s; }
 .ob-dots i.is-on { background: var(--accent); }
+.ob-cat { display: block; margin: 0 auto -4px; }
 .ob-title { font: 700 28px/1.2 var(--display); text-align: center; margin: 10px 0 14px; }
 .ob-go { margin-top: 14px; }
 .ob-row {
@@ -102,8 +103,6 @@
 @keyframes wave { from { transform: scaleY(.4) } }
 .first-hear-label { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 10px; background: var(--sunken); font: 600 14px var(--display); }
 .first-won { display: grid; gap: 12px; justify-items: center; margin-top: 10px; }
-.first-cat { position: relative; display: grid; place-items: center; }
-.first-fx { position: absolute; pointer-events: none; }
 .first-banner { width: 100%; padding: 4px 14px 10px; text-align: center; color: var(--text); font: 700 20px var(--display); }
 .first-won .btn { width: 100%; }
 

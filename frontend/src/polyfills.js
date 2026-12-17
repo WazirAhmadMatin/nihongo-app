@@ -2,14 +2,6 @@
 // WebView). These ran the app into "Can't find variable: structuredClone" and similar.
 // Imported first in main.jsx, so they're in place before any other code runs.
 
-// Object.hasOwn: used by lottie-react when it compares animations
-if (!Object.hasOwn) {
-  Object.defineProperty(Object, 'hasOwn', {
-    value: (obj, key) => Object.prototype.hasOwnProperty.call(Object(obj), key),
-    configurable: true, writable: true,
-  })
-}
-
 // Array/String .at(): handy and easy to reach for, missing before iOS 15.4
 for (const P of [Array.prototype, String.prototype]) {
   if (!P.at) {

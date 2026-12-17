@@ -1,0 +1,33 @@
+// Our cat in a moment, from an 8-frame strip (src/assets/sprites, cut by tools/cut_art.py from
+// Matin's Nano Banana sheets) played with CSS steps(): no player, no video, about 65 KB each.
+//   wave     hello (welcome, first run)          jump  a right answer
+//   oops     head tilt, then a wave (wrong)      dance with a 合格 stamp (lesson or quiz done)
+//   lantern  the streak kept today               nap   on a cushion (out of hearts)
+//   lazy     on its back, tail swishing (nothing to do here)
+// once: plays one time and stops on the last frame (answers); otherwise it loops.
+// "Reduce motion": one still frame, no animation. Decorative unless given alt.
+// <CatSprite name="dance" size={120} />
+const URLS = Object.fromEntries(Object.entries(
+  import.meta.glob('./assets/sprites/*.webp', { eager: true, query: '?url', import: 'default' }),
+).map(([path, url]) => [path.split('/').pop().slice(0, -5), url]))
+
+// How long one run takes (s), and which frame stands for the whole moment when nothing moves
+const RUN = { wave: 1.2, jump: 0.9, oops: 1.3, dance: 1.1, lantern: 1.6, nap: 2.4, lazy: 1.8 }
+const STILL = { wave: 5, jump: 4, oops: 2, dance: 3, lantern: 4, nap: 3, lazy: 2 }
+
+export default function CatSprite({ name, size = 120, once = false, alt = '', className = '' }) {
+  const url = URLS[name]
+  if (!url) return null
+  const style = {
+    '--s': `${size}px`, '--img': `url(${url})`, '--t': `${RUN[name] || 1.2}s`,
+    '--n': once ? 1 : 'infinite', '--still': -(STILL[name] ?? 0),
+  }
+  return <span className={`cat-sprite ${className}`} style={style}
+    role={alt ? 'img' : undefined} aria-label={alt || undefined} aria-hidden={alt ? undefined : true} />
+}
+
+// Fetch strips before they are needed (the quiz asks for jump and oops when it opens), so the
+// first answer's cat shows at once instead of popping in.
+export function preloadSprites(...names) {
+  for (const n of names) if (URLS[n]) { const i = new Image(); i.src = URLS[n] }
+}

@@ -1,5 +1,5 @@
 // Hearts: 10 a day; a wrong quiz answer costs one (see backend userdb.hearts).
-import CatClip from '../CatClip'
+import CatSprite from '../CatSprite'
 import { useEffect, useState } from 'react'
 import { api } from '../api'
 import { useT } from '../i18n'
@@ -61,7 +61,7 @@ export function OutOfHearts({ hearts, onRefilled, onBack, ended = false }) {
   }
   return (
     <div className="no-hearts" role="status">
-      <CatClip name="cat_heart" size={ended ? 104 : 150} />
+      <CatSprite name="nap" size={ended ? 104 : 150} />
       <h2>{ended ? t('outOfHeartsEnded') : t('outOfHearts')}</h2>
       <HeartRow hearts={0} max={hearts?.max || 10} />
       <p className="no-hearts-sub">{left != null ? t('nextHeartIn', fmtWait(left, t)) : ''}</p>

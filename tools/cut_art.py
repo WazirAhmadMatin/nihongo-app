@@ -4,6 +4,7 @@ Cut the app's Nano Banana art (art/ui/*.jpg) into pictures the app uses.
   • loose sheets (figures on white): each grid cell's figure on a transparent background
   • the app icon: the rounded square, as PNGs for the browser and Telegram
   • the loading cat: an 8-frame strip (already transparent) as one sprite for CSS steps()
+  • the moment cats (wave, jump, oops, dance, lantern, nap, lazy): 8-frame strips for CatSprite
 Badge-like pictures go to frontend/src/badges/art/ (BadgeArt finds them by id); the rest to
 frontend/src/art/. Run after changing a sheet:  python tools/cut_art.py
 """
@@ -188,6 +189,36 @@ def loader_strip(frames=8, crop=(60, 60, 660, 660), px=240):
     strip.save(os.path.join(PUBLIC, "cat-loading.webp"), quality=75, alpha_quality=90, method=6)
 
 
+SPRITES = ("wave", "jump", "oops", "dance", "lantern", "nap", "lazy")
+SPRITE_OUT = os.path.join(ROOT, "frontend", "src", "assets", "sprites")
+
+
+def sprite_strips(frames=8, px=200, pad=0.04):
+    """art/ui/cat-<name>.webp (Nano Banana sheets, 8 frames side by side, already transparent) ->
+    frontend/src/assets/sprites/<name>.webp for CatSprite (src/CatSprite.jsx). One square is cut
+    at the same place from every frame: the smallest that holds everything any frame draws, so
+    the cat keeps its ground line and nothing jumps between frames."""
+    os.makedirs(SPRITE_OUT, exist_ok=True)
+    for name in SPRITES:
+        img = Image.open(os.path.join(SRC, f"cat-{name}.webp")).convert("RGBA")
+        cell, h = img.width // frames, img.height
+        a = np.asarray(img)[:, :, 3] > 8
+        cols = [a[:, i * cell:(i + 1) * cell] for i in range(frames)]
+        ys = np.where(np.any([c.any(axis=1) for c in cols], axis=0))[0]
+        xs = np.where(np.any([c.any(axis=0) for c in cols], axis=0))[0]
+        side = int(max(ys[-1] - ys[0], xs[-1] - xs[0]) * (1 + 2 * pad))
+        cx, cy = (xs[0] + xs[-1]) // 2, (ys[0] + ys[-1]) // 2
+        x0, y0 = cx - side // 2, min(max(cy - side // 2, 0), h - side) if side <= h else cy - side // 2
+        strip = Image.new("RGBA", (px * frames, px), (0, 0, 0, 0))
+        for i in range(frames):
+            f = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+            f.paste(img.crop((i * cell, 0, (i + 1) * cell, h)), (-x0, -y0))
+            strip.paste(f.resize((px, px), Image.LANCZOS), (i * px, 0))
+        out = os.path.join(SPRITE_OUT, f"{name}.webp")
+        strip.save(out, quality=72, alpha_quality=85, method=6)
+        print(name, f"{os.path.getsize(out) // 1024}KB")
+
+
 def main():
     os.makedirs(UI_OUT, exist_ok=True)
     for sheet, (r, c, names) in ROUND.items():
@@ -195,6 +226,7 @@ def main():
     for sheet, (r, c, names, size) in LOOSE.items():
         loose_sheet(sheet, r, c, names, size)
     loader_strip()
+    sprite_strips()
     app_icon()
     stickers()
     share_card()

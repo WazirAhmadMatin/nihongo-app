@@ -8,7 +8,7 @@ import Trail from '../Trail'
 import WordVoice, { stopVoice } from '../WordVoice'
 import { m, AnimatePresence, useMotionValue, useTransform } from 'motion/react'
 import Press, { SPRING } from '../motion/Press'
-import Lottie, { preloadLottie } from '../Lottie'
+import CatSprite, { preloadSprites } from '../CatSprite'
 import Loading from '../Loading'
 
 // Again / Hard / Good / Easy. `nextDays` mirrors the server's schedule so each
@@ -181,7 +181,7 @@ export default function ReviewTab({ onDone, onQuiz }) {
   // Running low: fetch the next batch while the last few cards are still showing
   useEffect(() => {
     if (session.done > 0 && queue.length <= 5) fetchMore()
-    if (queue.length <= 2) preloadLottie()                  // the "all done" animation, ready in time
+    if (queue.length <= 2) preloadSprites('dance')           // the "all done" cat, ready in time
   }, [queue.length])
 
   if ((loading || fetching.current) && !w) return <Loading className="empty" size={130} text={t('loadingCards')} />
@@ -195,11 +195,7 @@ export default function ReviewTab({ onDone, onQuiz }) {
   if (!w) return (
     <div className="screen">
       <div className="empty">
-        <div className="empty-art">
-          <Art id={session.done ? 'done' : 'home_night'} size={150} />
-          {session.done ? <Lottie name="burst" size={260} className="empty-fx" />
-            : <Lottie name="twinkle" loop size={240} className="empty-fx is-soft" />}
-        </div>
+        <CatSprite name={session.done ? 'dance' : 'lazy'} size={150} />
         <span className="jp">お疲れさまでした</span>
         {session.done ? t('allDone', session.done, session.again) : t('nothingDue')}
         <br />{t('moreToday')}
@@ -219,8 +215,7 @@ export default function ReviewTab({ onDone, onQuiz }) {
         <span className="fc-count">{num(session.done + taught + 1)} / {num(total)}</span>
       </div>
 
-      {heartToast > 0 && <div className="heart-toast" role="status">+1 ❤️ {t('heartEarned')}</div>}
-      {heartToast > 0 && <Lottie key={heartToast} name="heart" size={120} className="heart-fx" />}
+      {heartToast > 0 && <div key={heartToast} className="heart-toast" role="status">+1 <span className="toast-heart">❤️</span> {t('heartEarned')}</div>}
       <div className="deck">
       <AnimatePresence initial={false} custom={lastGrade.current}>
       <SwipeCard key={`${w.id}-${session.done}-${item.taught ? 't' : ''}`} canSwipe={shown} onSwipe={g => grade(g, true)} labels={t('grades')}>

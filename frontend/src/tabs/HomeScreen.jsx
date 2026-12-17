@@ -2,10 +2,11 @@
 import { useT, meaningOf } from '../i18n'
 import { Art, sceneFor } from '../art'
 import CatClip from '../CatClip'
+import CatSprite from '../CatSprite'
 import Icon from '../Icon'
 import SoundToggle from '../SoundToggle'
 import RescueCard from '../badges/RescueCard'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { api } from '../api'
 import Guide, { guideSeen } from '../Guide'
 import { AlphabetAsk, AlphabetCard } from '../kana/Ask'
@@ -36,6 +37,24 @@ function PetCat({ scene }) {
         : <Art id={scene} size={116} className="pet-scene" />}
       {react === 'purr' && <span className="pet-heart" aria-hidden="true">♥</span>}
       {react === 'grumpy' && <span className="pet-heart is-grumpy" aria-hidden="true">💢</span>}
+    </button>
+  )
+}
+
+// The first Home visit after the day's first study: the cat holds up a lantern for the kept
+// streak. Once a day (remembered on this phone), and gone at a tap.
+function StreakKept({ streak, s, num }) {
+  const day = new Date().toDateString()
+  const [show, setShow] = useState(() => {
+    if (!streak?.studied_today || !streak.current) return false
+    try { return localStorage.getItem('streakKept') !== day } catch { return false }   // no storage: it would show every visit
+  })
+  useEffect(() => { if (show) try { localStorage.setItem('streakKept', day) } catch { /* storage off */ } }, [show])
+  if (!show) return null
+  return (
+    <button type="button" className="streak-kept" onClick={() => setShow(false)} role="status">
+      <CatSprite name="lantern" size={72} />
+      <span><b>{s.streakKept(streak.current, num(streak.current))}</b><small>{s.streakKeptSub}</small></span>
     </button>
   )
 }
@@ -235,6 +254,7 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
         </div>
       </Town>
 
+      {!me?.rewards?.rescue && <StreakKept key={streak?.studied_today ? 'lit' : 'off'} streak={streak} s={s} num={num} />}
       <RescueCard me={me} onStart={onRescue} onChanged={onReload} />
 
       {kana?.ask && !asked && <AlphabetAsk onYes={() => choose('yes')} onNo={() => choose('no')} />}
