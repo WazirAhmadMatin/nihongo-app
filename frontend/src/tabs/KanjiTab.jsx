@@ -20,6 +20,7 @@ import Question, { Mark } from '../kanji/Question'
 import { KS } from '../kanji/strings'
 import '../kanji/kanji.css'
 import { visit } from '../visit'
+import Loading from '../Loading'
 
 const useS = () => { const { lang } = useT(); return [KS[lang] || KS.en, lang] }
 const meaningOf = (w, lang) => (lang === 'fa' && w?.persian) || w?.english || ''
@@ -68,7 +69,7 @@ export default function KanjiTab() {
 
   let body
   if (err) body = <div className="empty"><Art id="offline" size={120} />{err}</div>
-  else if (!o) body = <div className="loading jp"><Art id="loading" size={120} />{s.loading}</div>
+  else if (!o) body = <Loading className="loading jp" text={s.loading} />
   else if (view.name === 'lesson') body = <Lesson onDone={home} onOpen={setPage} />
   else if (view.name === 'review') body = <Review onDone={home} onOpen={setPage} />
   else if (view.name === 'quiz') body = <QuizRun key={view.round || 0} {...view} onDone={home} onOpen={setPage}
@@ -474,7 +475,7 @@ function KanjiPage({ ch, onClose, onOpen, onPractice, backTo, prev, onBack }) {
           <Icon name="chev" size={14} className="k-prev-ic" /><span className="jp" lang="ja">{prev}</span></button>}
         <button className="icon-btn k-close" onClick={onClose} aria-label="Close"><Icon name="x" /></button>
         {err && <div className="empty">{err}</div>}
-        {!d && !err && <div className="loading jp">{s.loading}</div>}
+        {!d && !err && <Loading className="loading jp" size={90} text={s.loading} />}
         {d && <>
           <header className="k-page-hero">
             <div className="k-big jp" lang="ja">{d.kanji}</div>
@@ -620,7 +621,7 @@ function Lesson({ onDone, onOpen }) {
   useEffect(() => { if (phase === 'done') haptic('success') }, [phase])
 
   if (err) return <div className="empty">{err}</div>
-  if (!les) return <div className="loading jp">{s.loading}</div>
+  if (!les) return <Loading className="loading jp" text={s.loading} />
   if (les.blocked) return <div className="empty">{les.blocked === 'backlog' ? s.lessonBacklog(les.due) : s.lessonDoneToday}
     <button className="btn" onClick={onDone}>{s.backHome}</button></div>
 
@@ -844,7 +845,7 @@ function Flashcards({ scope, onDone, onOpen, onAgain }) {
   useLeaveGuard(!!deck && i > 0 && i < deck.length, s.leavePractice)
   useEffect(() => { api.kanjiCards(scope, 15).then(d => setDeck(d.cards)).catch(e => setErr(e.message)) }, [scope])
   if (err) return <div className="empty">{err}<button className="btn" onClick={onDone}>{s.backHome}</button></div>
-  if (!deck) return <div className="loading jp">{s.loading}</div>
+  if (!deck) return <Loading className="loading jp" text={s.loading} />
   if (!deck.length) return <div className="empty">{s.emptyLearned}<button className="btn" onClick={onDone}>{s.backHome}</button></div>
   const total = Object.keys(first).length
   if (i >= deck.length) {
@@ -923,7 +924,7 @@ function Review({ onDone, onOpen }) {
   useLeaveGuard(!!data && i < queue.length && !err, s.leaveReview)
 
   if (err) return <div className="empty">{err}</div>
-  if (!data) return <div className="loading jp">{s.loading}</div>
+  if (!data) return <Loading className="loading jp" text={s.loading} />
   const item = queue[i]
   if (!item) return (
     <div className="k-done">
@@ -1011,7 +1012,7 @@ function QuizRun({ section, scope, count, timed, speed, practice: forced, onDone
   }
 
   if (err) return <div className="empty">{err}<button className="btn" onClick={onDone}>{s.backHome}</button></div>
-  if (!qs) return <div className="loading jp">{s.loading}</div>
+  if (!qs) return <Loading className="loading jp" text={s.loading} />
   if (!qs.length) return <div className="empty">{scope === 'weak' ? s.weakEmpty : s.emptyLearned}<button className="btn" onClick={onDone}>{s.backHome}</button></div>
   if (end) return (
     <div className="k-done">

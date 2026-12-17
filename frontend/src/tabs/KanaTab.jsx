@@ -15,6 +15,7 @@ import { idsOf, preload, sayItem, sayWord, stop, unlock, useKanaAudio, usePlayin
 import { keyOf, lessonQuiz, lookQuiz, mixedQuiz, question, shuffle, wordSound } from '../kana/quiz'
 import '../kanji/kanji.css'
 import '../kana/kana.css'
+import Loading from '../Loading'
 
 const useS = () => { const { lang } = useT(); return [AS[lang] || AS.en, lang] }
 const hexOf = ch => ch.codePointAt(0).toString(16).padStart(5, '0')
@@ -73,7 +74,7 @@ export default function KanaTab({ onFinished }) {
   useBack(() => confirmLeave(home), view.name !== 'home')
 
   if (err) return <div className="screen"><div className="empty"><Art id="offline" size={120} />{err}</div></div>
-  if (!o) return <div className="screen"><div className="loading jp"><Art id="loading" size={120} />{s.loading}</div></div>
+  if (!o) return <div className="screen"><Loading className="loading jp" text={s.loading} /></div>
   const byId = Object.fromEntries(o.lessons.map(L => [L.id, L]))
   let body
   if (view.name === 'lesson') body = <Lesson key={view.id + (view.round || 0)} o={o} L={byId[view.id]} onDone={home} onFinished={onFinished}

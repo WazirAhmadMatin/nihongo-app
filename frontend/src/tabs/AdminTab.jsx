@@ -3,6 +3,7 @@
 // English only: it's for the owner. Hover or long-press a mark for its exact numbers.
 import { useEffect, useState } from 'react'
 import { api } from '../api'
+import Loading from '../Loading'
 
 const pct = v => (v == null ? '–' : `${Math.round(v * 100)}%`)
 const short = d => { const [, m, day] = d.split('-'); return `${+m}/${+day}` }
@@ -13,7 +14,7 @@ export default function AdminTab() {
   const [group, setGroup] = useState('all')
   useEffect(() => { api.adminStats().then(setD).catch(e => setErr(e.message)) }, [])
   if (err) return <div className="empty">{err}</div>
-  if (!d) return <div className="loading">Loading…</div>
+  if (!d) return <Loading text="Loading…" />
   const s = d.survival
   return (
     <div className="screen admin">
