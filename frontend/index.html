@@ -10,6 +10,18 @@
     <meta property="og:description" content="JLPT N5 to N1 vocabulary: reviews, quizzes, medals and a cat that cheers you on." />
     <meta property="og:image" content="https://nihongo-app-pi.vercel.app/share.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- Light or dark before the app starts (useTelegram decides for good): Telegram's launch
+         colours, else the system setting -->
+    <script>
+      try {
+        var tp = new URLSearchParams(location.hash.slice(1)).get('tgWebAppThemeParams')
+        var bg = tp && JSON.parse(tp).bg_color, dark
+        if (bg) { var n = parseInt(bg.slice(1), 16); dark = ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 < 128 }
+        else dark = matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light')
+      } catch (e) { /* the app sets it a moment later */ }
+    </script>
+    <link rel="preload" href="/cat-loading.webp" as="image" type="image/webp" />
     <!-- defer: loads alongside the page and still runs before the app starts -->
     <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,7 +30,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <div id="root"></div>
+    <!-- The loading cat (index.css .cat-load) until React draws the app over it -->
+    <div id="root"><div class="loading" role="status"><span class="cat-load" aria-hidden="true"></span></div></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

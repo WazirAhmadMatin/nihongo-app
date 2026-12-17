@@ -6,7 +6,6 @@ import JoinGate from './JoinGate'
 import { api } from './api'
 import { LangContext, useDocumentLang, LANGS } from './i18n'
 import { MeContext } from './levels'
-import { Art } from './art'
 import HomeScreen  from './tabs/HomeScreen'
 import Icon from './Icon'
 import SoundToggle from './SoundToggle'
@@ -16,6 +15,7 @@ import { startTracking, trackScreen } from './track'
 import { AlphabetGate } from './kana/Ask'
 import { reloadOnce } from './update'
 import { stopAllSounds } from './sounds'
+import Loading from './Loading'
 
 startTracking()
 
@@ -213,14 +213,14 @@ export default function App() {
     return () => bb.offClick?.(back)
   }, [path, depth, tg, back])
 
-  if (!ready) return <div className="loading jp">読み込み中…</div>
+  if (!ready) return <Loading className="loading jp" text="読み込み中…" />
   // (the tab bar hides itself while a quiz or review is in progress: see useFocus)
 
   return (
     <LangContext.Provider value={{ lang, setLang }}>
     <MeContext.Provider value={{ me, reload: loadMe }}>
     {join ? <JoinGate info={join} /> : me?.home?.onboard && !onboarded ? (
-      <Suspense fallback={<div className="loading jp">読み込み中…</div>}>
+      <Suspense fallback={<Loading className="loading jp" text="読み込み中…" />}>
         <Onboard onDone={goal => { setOnboarded(true); loadMe(); if (goal === 'kana') open('kana') }} />
       </Suspense>
     ) : (
@@ -238,7 +238,7 @@ export default function App() {
       <m.main key={`${path || 'home'}-${visitNo}`} initial={{ opacity: 0, x: slide }} animate={{ opacity: 1, x: 0 }} transition={SLIDE}>
         {me?.kana?.first && !gateOff && AFTER_KANA.includes(path) ? (
           <AlphabetGate status={me.kana} onGo={() => open('kana')} onLater={() => setGateOff(true)} />
-        ) : <Suspense fallback={<div className="loading jp"><Art id="loading" size={120} />読み込み中…</div>}>
+        ) : <Suspense fallback={<Loading className="loading jp" text="読み込み中…" />}>
         {path === null       && <HomeScreen me={me} error={error} onOpen={open} onReload={loadMe}
                                   onRescue={(p, where) => where ? open(where) : open('quiz', { ...p, n: Date.now() })} />}
         {path === 'review'   && <ReviewTab onDone={goHome} onQuiz={() => open('quiz')} />}

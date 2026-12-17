@@ -11,6 +11,7 @@ import { trackScreen } from '../track'
 import { onStopSounds } from '../sounds'
 import { useBack, useLeaveGuard, confirmLeave } from '../hooks/useTelegram'
 import { visit } from '../visit'
+import Loading from '../Loading'
 
 const S = {
   en: {
@@ -394,7 +395,7 @@ function Unit({ id, next, onBack, onNext }) {
   useEffect(() => { setU(null); setTab('story'); api.itUnit(id).then(setU).catch(e => setErr(e.message)); window.scrollTo(0, 0) }, [id])
   useEffect(() => () => player.stop(), [id])                       // leaving a step stops the sound
   if (err) return <div className="empty">{err}</div>
-  if (!u) return <div className="loading jp"><Art id="loading" size={100} />{s.loading}</div>
+  if (!u) return <Loading className="loading jp" size={100} text={s.loading} />
   const words = Object.fromEntries(u.vocab.map(v => [v.id, v]))
   const markAdded = vid => setU(x => ({ ...x, vocab: x.vocab.map(v => v.id === vid ? { ...v, added: true } : v) }))
   const tabs = [['story', s.story, u.missions.length], ['words', s.words, u.vocab.length], ['phrases', s.phrases, u.expressions.length],
@@ -438,7 +439,7 @@ export default function ITTab() {
       onBack={() => { open(null); load(); window.scrollTo(0, 0) }} onNext={() => open(o.units[i + 1].id)} />
   }
   if (err) return <div className="empty">{err}</div>
-  if (!o) return <div className="loading jp"><Art id="loading" size={100} />{s.loading}</div>
+  if (!o) return <Loading className="loading jp" size={100} text={s.loading} />
   const total = o.counts.missions
   const first = o.units.find(u => !(u.tasks && u.passed === u.tasks))
   return (

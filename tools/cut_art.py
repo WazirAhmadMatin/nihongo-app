@@ -3,6 +3,7 @@ Cut the app's Nano Banana art (art/ui/*.jpg) into pictures the app uses.
   • round sheets (pictures in circles): a round picture with a transparent outside
   • loose sheets (figures on white): each grid cell's figure on a transparent background
   • the app icon: the rounded square, as PNGs for the browser and Telegram
+  • the loading cat: an 8-frame strip (already transparent) as one sprite for CSS steps()
 Badge-like pictures go to frontend/src/badges/art/ (BadgeArt finds them by id); the rest to
 frontend/src/art/. Run after changing a sheet:  python tools/cut_art.py
 """
@@ -29,7 +30,8 @@ ROUND = {           # sheet: (rows, cols, names)
     "levels-2": (2, 4, [B + x for x in "n3_allround n2_words n2_ace n2_allround n1_words n1_ace n1_allround levels_open".split()]),
 }
 LOOSE = {           # sheet: (rows, cols, names, size)
-    "moments": (2, 4, ["done", "notfound", "notebook", "loading", "offline", "noheart", "locked", "opened"], 360),
+    "moments": (2, 4, ["done", "notfound", "notebook", None,  # None: unused (old still loading cat)
+                      "offline", "noheart", "locked", "opened"], 360),
     "scenes": (2, 4, [B + "nap_day", B + "nap_used", B + "rescued", "home_morning", "home_study", "home_lunch",
                       "home_evening", "home_night"], 360),
     "seasons": (1, 4, ["season_spring", "season_summer", "season_autumn", "season_winter"], 360),
@@ -87,6 +89,8 @@ def loose_sheet(sheet, rows, cols, names, size):
     rgba, fg = transparent(img, holes=sheet == "icons")
     H, W = fg.shape
     for i, name in enumerate(names):
+        if name is None:
+            continue
         r, c = divmod(i, cols)
         y0, y1, x0, x1 = r * H // rows, (r + 1) * H // rows, c * W // cols, (c + 1) * W // cols
         cell = fg[y0:y1, x0:x1]
@@ -171,12 +175,26 @@ def app_icon():
     bg.resize((640, 640), Image.LANCZOS).save(os.path.join(ROOT, "art", "ui", "bot-photo.png"), optimize=True)
 
 
+def loader_strip(frames=8, crop=(60, 60, 660, 660), px=240):
+    """art/ui/cat-loading.webp: 8 frames on an even grid, the cat on the same ground line in each.
+    Same square cut from every cell, side by side in public/cat-loading.webp (index.html shows it
+    before the app starts, so it lives in public/ with a fixed name)."""
+    img = Image.open(os.path.join(SRC, "cat-loading.webp")).convert("RGBA")
+    cell = img.width // frames
+    strip = Image.new("RGBA", (px * frames, px), (0, 0, 0, 0))
+    for i in range(frames):
+        x0, y0, x1, y1 = crop
+        strip.paste(img.crop((i * cell + x0, y0, i * cell + x1, y1)).resize((px, px), Image.LANCZOS), (i * px, 0))
+    strip.save(os.path.join(PUBLIC, "cat-loading.webp"), quality=75, alpha_quality=90, method=6)
+
+
 def main():
     os.makedirs(UI_OUT, exist_ok=True)
     for sheet, (r, c, names) in ROUND.items():
         round_sheet(sheet, r, c, names)
     for sheet, (r, c, names, size) in LOOSE.items():
         loose_sheet(sheet, r, c, names, size)
+    loader_strip()
     app_icon()
     stickers()
     share_card()

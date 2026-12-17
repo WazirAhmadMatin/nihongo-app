@@ -14,6 +14,7 @@ import { useOpenLevels, useMe } from '../levels'
 import { HeartRow, OutOfHearts } from './Hearts'
 import { Art } from '../art'
 import { music } from '../music'
+import Loading from '../Loading'
 
 export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset = null, onHome }) {
   const open = useOpenLevels()
@@ -158,7 +159,7 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
   )
   if (phase === 'nohearts') return <div className="screen"><OutOfHearts hearts={hearts} onBack={() => setPhase('setup')}
                                      onRefilled={h => { setHearts(h); setPhase('setup') }} /></div>
-  if (phase === 'setup' && auto) return <div className="loading">{t('starting')}</div>
+  if (phase === 'setup' && auto) return <Loading text={t('starting')} />
   if (phase === 'setup') return <QuizSetup settings={settings} onChange={setSettings} onStart={start} loading={loading} hearts={hearts} />
   if (phase === 'end')   return <QuizEnd summary={summary} outOfHearts={outOfHearts ? hearts : null} hearts={hearts} level={settings.level}
                                   onRefilled={h => { setHearts(h); setOutOfHearts(false) }} rewards={settings.rescue ? rewards : null} paw={rewards?.quiz_paw}

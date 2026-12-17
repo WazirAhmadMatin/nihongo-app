@@ -9,6 +9,7 @@ import WordVoice, { stopVoice } from '../WordVoice'
 import { m, AnimatePresence, useMotionValue, useTransform } from 'motion/react'
 import Press, { SPRING } from '../motion/Press'
 import Lottie, { preloadLottie } from '../Lottie'
+import Loading from '../Loading'
 
 // Again / Hard / Good / Easy. `nextDays` mirrors the server's schedule so each
 // button can say roughly when the word comes back.
@@ -183,7 +184,7 @@ export default function ReviewTab({ onDone, onQuiz }) {
     if (queue.length <= 2) preloadLottie()                  // the "all done" animation, ready in time
   }, [queue.length])
 
-  if ((loading || fetching.current) && !w) return <div className="empty"><Art id="loading" size={130} />{t('loadingCards')}</div>
+  if ((loading || fetching.current) && !w) return <Loading className="empty" size={130} text={t('loadingCards')} />
   if (error) return (
     <div className="screen">
       <div className="empty"><Art id="offline" size={140} />{t('cardsFailed', error)}</div>

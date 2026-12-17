@@ -7,6 +7,7 @@ import { useOpenLevels, useMe, LEVELS } from '../levels'
 import { Art } from '../art'
 import LevelPath from '../badges/LevelPath'
 import { visit } from '../visit'
+import Loading from '../Loading'
 
 const WEEKS = 18
 const VIEWS = ['overview', 'badges', 'words']
@@ -90,7 +91,7 @@ export default function StatsTab({ onQuizMissed, onStartQuiz }) {
   }
 
   if (err) return <div className="empty">{t('statsFailed', err)}</div>
-  if (!s)  return <div className="empty">{t('loading')}</div>
+  if (!s)  return <Loading className="empty" text={t('loading')} />
 
   const exam = s.exam_days_left
   const pctSign = lang === 'fa' ? '٪' : '%'
@@ -154,7 +155,7 @@ export default function StatsTab({ onQuizMissed, onStartQuiz }) {
 
       {view === 'badges' && (
         <div className="pt-view">
-          {bd ? <BadgeShelf data={bd} onStartQuiz={onStartQuiz} /> : <div className="empty">{t('loading')}</div>}
+          {bd ? <BadgeShelf data={bd} onStartQuiz={onStartQuiz} /> : <Loading className="empty" size={90} text={t('loading')} />}
         </div>
       )}
 

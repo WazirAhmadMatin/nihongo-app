@@ -131,6 +131,17 @@ body.focus .app { padding-bottom: 0; }
 .back { color: var(--link); font-size: 16px; font-weight: 600; padding: 8px; text-align: start; }
 .screen { padding: 8px 16px 40px; }
 .loading { display: grid; place-items: center; min-height: 100vh; min-height: 100dvh; color: var(--hint); gap: 12px; }
+/* The loading cat (Loading.jsx, index.html): an 8-frame strip played with steps(); a still frame
+   (the cat holding its あ) when the phone asks for less motion */
+.cat-load {
+  display: block; width: var(--s, 120px); height: var(--s, 120px); margin: 0 auto;
+  background: url(/cat-loading.webp) 0 0 / calc(var(--s, 120px) * 8) 100% no-repeat;
+  animation: cat-load 1.2s steps(8) infinite;
+}
+@keyframes cat-load { to { background-position-x: calc(var(--s, 120px) * -8); } }
+@media (prefers-reduced-motion: reduce) {
+  .cat-load { animation: none; background-position-x: calc(var(--s, 120px) * -3); }
+}
 
 /* bottom tab bar */
 .tabbar {
@@ -368,6 +379,7 @@ mark { background: color-mix(in srgb, var(--sun) 45%, transparent); color: inher
 .empty { text-align: center; color: var(--hint); padding: 40px 20px; }
 .empty .jp { font-size: 24px; color: var(--text); display: block; margin-bottom: 6px; }
 .empty .cat-face { margin: 0 auto 14px; }
+.empty .cat-load { margin-bottom: 10px; }
 .searchbox { position: relative; }
 .searchbox .icon { position: absolute; top: 50%; inset-inline-start: 14px; transform: translateY(-50%); color: var(--hint); pointer-events: none; }
 .search {
