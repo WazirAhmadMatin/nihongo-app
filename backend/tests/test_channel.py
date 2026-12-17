@@ -110,4 +110,47 @@ def test_a_network_blip_is_tried_again_before_alerting(monkeypatch):
     def down(url, timeout=0):
         raise urllib.error.URLError(OSError(99, "Cannot assign requested address"))
     monkeypatch.setattr(urllib.request, "urlopen", down)
-    assert channel._ask_telegram(5) is None and len(reports) == 1     # twice in a row: the owner hears once
+    channel._trouble.clear()
+    assert channel._ask_telegram(5) is None and not reports           # one failed check: only logged
+    assert channel._ask_telegram(6) is None and not reports
+    assert channel._ask_telegram(7) is None and len(reports) == 1     # keeps happening: the owner hears
+
+
+def test_bot_gate_lets_people_in_on_a_timeout_without_alerting(monkeypatch):
+    import asyncio
+    import alerts
+    import bot
+    from telegram.error import BadRequest, TimedOut
+    monkeypatch.setenv("BOT_TOKEN", "x")
+    monkeypatch.setenv("REQUIRED_CHANNEL", "@chan")
+    monkeypatch.setattr(channel, "_recent", lambda uid: False)
+    monkeypatch.setattr(channel, "remember", lambda uid, ok: None)
+    real_sleep = asyncio.sleep
+    monkeypatch.setattr(asyncio, "sleep", lambda s: real_sleep(0))
+    reports = []
+    monkeypatch.setattr(alerts, "report", lambda *a, **k: reports.append((a, k)))
+    channel._trouble.clear()
+
+    class Member:
+        status, is_member = "member", None
+
+    class Bot:
+        def __init__(self, errors): self.errors, self.calls = list(errors), 0
+        async def get_chat_member(self, chat, uid, **kw):
+            self.calls += 1
+            if self.errors:
+                raise self.errors.pop(0)
+            return Member()
+
+    class Ctx:
+        def __init__(self, b): self.bot = b
+
+    b = Bot([TimedOut()])                                     # one timeout, then an answer
+    assert asyncio.run(bot._member(Ctx(b), 5)) is True and b.calls == 2 and not reports
+    b = Bot([TimedOut(), TimedOut()])                         # no answer twice: let in, no alert yet
+    assert asyncio.run(bot._member(Ctx(b), 5)) is True and not reports
+    b = Bot([BadRequest("User not found")])
+    assert asyncio.run(bot._member(Ctx(b), 5)) is False and not reports
+    b = Bot([BadRequest("Member list is inaccessible")])     # a real rights problem: alert at once
+    assert asyncio.run(bot._member(Ctx(b), 5)) is True and len(reports) == 1
+    assert "admin" in reports[0][1]["detail"]
