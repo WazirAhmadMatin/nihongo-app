@@ -7,6 +7,8 @@ an admin of that channel, or Telegram won't tell it who is a member.
 A member is checked again at most every RECHECK seconds, so most requests don't wait
 on Telegram. If Telegram can't answer (the bot isn't an admin, the network is down),
 people are let in and the owner gets an alert: a broken setting must never lock everyone out.
+A single network timeout is normal on serverless hosting, so it is only logged; the owner hears
+about network trouble when it keeps happening (TROUBLE_ALERT failures within TROUBLE_WINDOW).
 """
 import json
 import logging
@@ -22,6 +24,9 @@ import userdb
 log = logging.getLogger("channel")
 RECHECK = 6 * 3600
 MEMBER = {"creator", "administrator", "member"}
+TROUBLE_WINDOW = 600                     # seconds
+TROUBLE_ALERT = 3                        # network failures within the window before the owner hears
+_trouble: list[float] = []
 
 
 DEFAULT_CHANNEL = "@NihongoLandRN5"        # https://t.me/NihongoLandRN5
@@ -60,6 +65,17 @@ def _recent(uid: int) -> bool:
     return bool(row and row["member_at"] and time.time() - row["member_at"] < RECHECK)
 
 
+def network_trouble(e: BaseException) -> None:
+    """Telegram didn't answer (timeout, connection error). Log it; alert only if it keeps happening.
+    This is never an admin-rights problem: Telegram answers those with an error message."""
+    now = time.time()
+    _trouble[:] = [t for t in _trouble if now - t < TROUBLE_WINDOW] + [now]
+    log.warning("channel gate: Telegram did not answer (%s: %s); the person was let in", type(e).__name__, e)
+    if len(_trouble) >= TROUBLE_ALERT:
+        alerts.report("channel gate", e, detail=f"Telegram did not answer {len(_trouble)} times in "
+                      f"{TROUBLE_WINDOW // 60} min (network, not admin rights); people were let in")
+
+
 def remember(uid: int, ok: bool) -> None:
     with userdb.conn() as c:
         c.execute("UPDATE users SET member_at=? WHERE user_id=?", (time.time() if ok else None, uid))
@@ -67,13 +83,13 @@ def remember(uid: int, ok: bool) -> None:
 
 def _ask_telegram(uid: int, tries: int = 2) -> bool | None:
     """True/False from Telegram, or None when it couldn't say.
-    A network blip on the server (e.g. "Cannot assign requested address") is tried once more
-    before it counts as an error worth telling the owner about."""
+    A network blip on the server (e.g. "Cannot assign requested address", a timeout) is tried once
+    more; if that fails too it goes to network_trouble, which alerts only when it keeps happening."""
     q = urllib.parse.urlencode({"chat_id": channel(), "user_id": uid})
     for attempt in range(tries):
         try:
             with urllib.request.urlopen(f"https://api.telegram.org/bot{os.environ['BOT_TOKEN']}/getChatMember?{q}",
-                                        timeout=4) as r:
+                                        timeout=4 if attempt == 0 else 7) as r:
                 m = json.loads(r.read())["result"]
             return is_member_status(m.get("status"), m.get("is_member"))
         except urllib.error.HTTPError as e:
@@ -86,7 +102,7 @@ def _ask_telegram(uid: int, tries: int = 2) -> bool | None:
             if attempt + 1 < tries:
                 time.sleep(0.4)
                 continue
-            alerts.report("channel gate", e, detail="network error twice in a row; the person was let in")
+            network_trouble(e)
         except Exception as e:
             alerts.report("channel gate", e)
             return None

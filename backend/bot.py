@@ -20,7 +20,7 @@ from dotenv import load_dotenv
 from telegram import (BotCommand, InlineKeyboardButton, InlineKeyboardMarkup, MenuButtonWebApp,
                       Update, WebAppInfo)
 from telegram.constants import ParseMode
-from telegram.error import Forbidden
+from telegram.error import BadRequest, Forbidden, NetworkError
 from telegram.ext import (Application, ApplicationBuilder, ApplicationHandlerStop, CallbackQueryHandler,
                           CommandHandler, ContextTypes, MessageHandler, PollAnswerHandler, TypeHandler, filters)
 
@@ -735,17 +735,35 @@ async def _member(ctx, uid: int, fresh: bool = False) -> bool:
         return True
     if not fresh and channel._recent(uid):
         return True
-    try:
-        m = await ctx.bot.get_chat_member(channel.channel(), uid)
-    except Exception as e:
-        if "user not found" in str(e).lower():
-            channel.remember(uid, False)
-            return False
-        channel.alerts.report("channel gate", e, detail="is the bot an admin of the channel?")
-        return True                                  # can't tell: let them in
+    m = None
+    for attempt in range(2):
+        try:
+            m = await ctx.bot.get_chat_member(channel.channel(), uid,
+                                              read_timeout=5 if attempt == 0 else 8, connect_timeout=5)
+            break
+        except (BadRequest, Forbidden) as e:  # Telegram answered with an error (BadRequest is a NetworkError)
+            return _gate_error(uid, e)
+        except NetworkError as e:            # no answer: TimedOut, connection reset, ...
+            if attempt == 0:
+                await asyncio.sleep(0.3)
+                continue
+            channel.network_trouble(e)       # Telegram didn't answer: let them in, alert only if it repeats
+            return True
+        except Exception as e:
+            return _gate_error(uid, e)
     ok = channel.is_member_status(m.status, getattr(m, "is_member", None))
     channel.remember(uid, ok)
     return ok
+
+
+def _gate_error(uid: int, e: BaseException) -> bool:
+    """Telegram answered with an error. "user not found" means not a member; anything else
+    (e.g. "member list is inaccessible") usually means the bot lost its admin rights."""
+    if "user not found" in str(e).lower() or "participant_id_invalid" in str(e).lower():
+        channel.remember(uid, False)
+        return False
+    channel.alerts.report("channel gate", e, detail="is the bot still an admin of the channel?")
+    return True                                      # can't tell: let them in
 
 
 def join_buttons(user) -> InlineKeyboardMarkup:
