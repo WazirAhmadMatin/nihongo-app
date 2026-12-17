@@ -17,8 +17,9 @@ export default function Lottie({ name, loop = false, size = 160, className = '',
     FILES[`./lottie/${name}.json`]?.().then(d => on && setData(d)).catch(() => {})
     return () => { on = false }
   }, [name, reduce])
-  // lottie-web writes into the data it plays, so each player gets its own copy
-  const own = useMemo(() => data && structuredClone(data), [data])
+  // lottie-web writes into the data it plays, so each player gets its own copy.
+  // A JSON copy, not structuredClone: that is missing on older phones (iOS before 15.4).
+  const own = useMemo(() => data && JSON.parse(JSON.stringify(data)), [data])
   if (reduce || !own) return null
   return (
     <Suspense fallback={null}>
