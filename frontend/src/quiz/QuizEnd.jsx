@@ -12,9 +12,8 @@ import { music } from '../music'
 import { api } from '../api'
 import { timerMode } from '../badges/badges'
 import { PAW_FROM } from '../paw'
-import CatClip from '../CatClip'
+import CatSprite from '../CatSprite'
 import WordVoice from '../WordVoice'
-import Lottie from '../Lottie'
 import ResultTicket from './ResultTicket'
 import { navigate } from '../hooks/useTelegram'
 
@@ -24,13 +23,13 @@ function PawEarned({ paw, total, secs, pct, have, refillCost, stopped }) {
   const sign = n => (n > 0 ? '+' : n < 0 ? '−' : '±') + num(Math.abs(n))
   if (!paw) return (
     <div className="paw-earned is-none rv" style={{ '--d': '.95s' }} role="status">
-      <CatClip name="cat_shake" size={76} />
+      <CatSprite name="oops" once size={76} />
       <div><b>{stopped ? t('pawStopped') : t('pawNone', PAW_FROM)}</b><span>{t('pawNoneSub')}</span></div>
     </div>
   )
   return (
     <div className="paw-earned rv" style={{ '--d': '.95s' }} role="status">
-      <CatClip name={pct >= 100 ? 'cat_dance' : 'cat_hop'} size={76} />
+      <CatSprite name={pct >= 80 ? 'dance' : 'jump'} size={76} />
       <div>
         <b><Art id="icon_paw" size={22} />{t('plusPaw', num(paw.points))}</b>
         <ul className="paw-math">
@@ -277,7 +276,6 @@ export default function QuizEnd({ summary, rewards, paw, pawTotal, onAgain, onRe
       {s.total > 0 && <ResultTicket s={s} hearts={hearts} paw={s.stopped ? null : paw} level={level} onShare={() => shareScore(s, t)} />}
       <div className="reveal-hero is-small">
         <ResultCat win={s.pct >= 60} mood={mood} />
-        {s.pct >= 80 && <Lottie name="burst" size={320} className="hero-fx" />}
       </div>
 
       <h2 className="reveal-caption rv-pop" style={{ '--d': '.3s' }}>{t(caption)}</h2>
@@ -369,7 +367,7 @@ export default function QuizEnd({ summary, rewards, paw, pawTotal, onAgain, onRe
                     refEl={el => (refs.current[h.n - 1] = el)} />)}
                 </div>
               ) : (
-                <p className="empty"><Art id="done" size={96} />{t('noMistakes')}</p>
+                <p className="empty"><CatSprite name="lazy" size={110} />{t('noMistakes')}</p>
               )}
               <p className="note">{t('missedComeBack')}</p>
             </>

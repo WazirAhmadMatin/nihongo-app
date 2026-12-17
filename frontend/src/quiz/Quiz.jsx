@@ -15,6 +15,7 @@ import { HeartRow, OutOfHearts } from './Hearts'
 import { Art } from '../art'
 import { music } from '../music'
 import Loading from '../Loading'
+import { preloadSprites } from '../CatSprite'
 
 export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset = null, onHome }) {
   const open = useOpenLevels()
@@ -60,6 +61,7 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
     setNowPlaying(music.isOn() ? music.nowPlaying() : null)
   }, [phase])
   useEffect(() => () => music.setScene('calm'), [])
+  useEffect(() => { preloadSprites('jump', 'oops') }, [])   // the answer cats, ready for the first answer
   // opened from the streak rescue card: go straight to the challenge quiz
   useEffect(() => { if (preset) start(preset) }, [])
 

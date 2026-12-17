@@ -1,4 +1,4 @@
-import CatClip from '../CatClip'
+import CatSprite from '../CatSprite'
 import { useState, useEffect, useRef } from 'react'
 import { Example, LevelTag, wordSize, useRomaji } from '../levels'
 import { useT, meaningOf, exampleOf } from '../i18n'
@@ -247,7 +247,8 @@ export default function QuizQuestion({ question, onAnswer, onNext, retry }) {
         ))}
       </div>
       {feedback && <p className={`feedback ${solved && result.correct ? 'is-ok' : 'is-no'}`} role="status">
-        {waiting && <CatClip name="cat_sad" size={64} className="feedback-cat" />}<span>{feedback}</span></p>}
+        {solved && <CatSprite key={question.card_number} name={result.correct ? 'jump' : 'oops'} once size={result.correct ? 52 : 64} className="feedback-cat" />}
+        <span>{feedback}</span></p>}
       {waiting && !result.timed_out && picked && picked !== result.answer && <AskWhy key={question.card_number} question={question} picked={picked} />}
       {waiting && <button ref={go} className="btn quiz-continue" onClick={onNext}>{t('continue')}</button>}
     </>

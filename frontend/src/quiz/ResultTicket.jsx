@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react'
 import { useT } from '../i18n'
 import { api } from '../api'
-import Lottie from '../Lottie'
 
 const RS = {
   en: {
@@ -53,7 +52,6 @@ export default function ResultTicket({ s, hearts, paw, level, onShare }) {
         <h2 className="ticket-title">{r.done} {win ? '🎉' : ''}</h2>
         <div className="ticket-medal">
           {win ? <Medal label={level || '★'} /> : <span className="ticket-pct-big">{num(s.pct)}{r.pc}</span>}
-          {win && <Lottie name="burst" size={240} className="ticket-fx" />}
         </div>
         <div className="ticket-stats">
           {/* the big number is the percent; here the plain count, and hearts with a heart so they never read as a score */}

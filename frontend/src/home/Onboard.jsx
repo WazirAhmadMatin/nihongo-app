@@ -10,8 +10,7 @@ import { useT } from '../i18n'
 import { api } from '../api'
 import { useFocus, useBack } from '../hooks/useTelegram'
 import { play, CAN } from '../WordVoice'
-import CatClip from '../CatClip'
-import Lottie from '../Lottie'
+import CatSprite, { preloadSprites } from '../CatSprite'
 import Icon from '../Icon'
 import { OB } from './strings'
 import './onboard.css'
@@ -88,6 +87,7 @@ function ReadStep({ onPick }) {
   const opts = [['yes', 'N5', s.readYes, s.readYesSub], ['little', 'kana', s.readLittle, s.readLittleSub], ['no', 'kana', s.readNo, s.readNoSub]]
   return (
     <>
+      <CatSprite name="wave" size={112} className="ob-cat" />
       <h1 className="ob-title">{s.readTitle}</h1>
       <div className="ob-read jp" lang="ja" dir="ltr" aria-hidden="true">あいうえお</div>
       <p className="ob-route">{s.readSub}</p>
@@ -136,6 +136,7 @@ function MiniLesson({ onNext, kanaFirst }) {
   const [heard, setHeard] = useState(false)
   const [picked, setPicked] = useState(null)
   const [right, setRight] = useState({})           // {word_id: answered right}
+  useEffect(() => { preloadSprites('jump', 'oops', 'dance') }, [])   // the answer cats and the win, ready in time
   const order = useMemo(() => [1, 2, 0], [])       // the check asks them in another order
   const meaning = w => (lang === 'fa' ? w.fa : w.en)
   const big = w => (kanaFirst ? w.reading : w.kanji)
@@ -184,6 +185,7 @@ function MiniLesson({ onNext, kanaFirst }) {
               onClick={() => pick(c)} disabled={!!picked}>{c}</button>
           ))}
         </div>
+        {picked && <CatSprite key={i} name={picked === meaning(w) ? 'jump' : 'oops'} once size={72} className="ob-cat" />}
       </>
     )
   }
@@ -191,7 +193,7 @@ function MiniLesson({ onNext, kanaFirst }) {
   return (
     <div className="first-won">
       <h1 className="ob-title">{n === 3 ? s.perfect3 : s.gotN(num(n))}</h1>
-      <div className="first-cat"><CatClip name="cat_dance" size={190} /><Lottie name="burst" size={260} className="first-fx" /></div>
+      <CatSprite name="dance" size={190} className="ob-cat" />
       <p className="first-banner">{s.knowN(num(n || 1))}</p>
       <button className="btn" onClick={() => onNext(right)}>{s.keepGoing}</button>
     </div>

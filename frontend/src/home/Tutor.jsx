@@ -11,7 +11,7 @@ import { Example } from '../levels'
 import { api } from '../api'
 import { Art } from '../art'
 import WordVoice from '../WordVoice'
-import Lottie from '../Lottie'
+import CatSprite from '../CatSprite'
 import Icon from '../Icon'
 import { HS } from './strings'
 import { useBack } from '../hooks/useTelegram'
@@ -209,7 +209,7 @@ export default function Tutor({ word, onClose: close, onReview: review, onDone, 
         </AnimatePresence>
         <div ref={end} />
       </div>
-      {cheer > 0 && <Lottie key={cheer} name="burst" size={260} className="tutor-fx" />}
+      {cheer > 0 && <CatSprite key={cheer} name={finished ? 'dance' : 'jump'} once size={150} className="tutor-fx" />}
 
       <footer className="tutor-foot">
         {compose && (

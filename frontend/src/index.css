@@ -143,6 +143,17 @@ body.focus .app { padding-bottom: 0; }
   .cat-load { animation: none; background-position-x: calc(var(--s, 120px) * -3); }
 }
 
+/* our cat in a moment (CatSprite.jsx): 8 frames, the last one held when it plays once */
+.cat-sprite {
+  display: inline-block; flex: none; width: var(--s); height: var(--s); vertical-align: middle;
+  background: var(--img) 0 0 / calc(var(--s) * 8) 100% no-repeat;
+  animation: cat-sprite var(--t) steps(8, jump-none) var(--n) both;
+}
+@keyframes cat-sprite { to { background-position-x: calc(var(--s) * -7); } }
+@media (prefers-reduced-motion: reduce) {
+  .cat-sprite { animation: none; background-position-x: calc(var(--s) * var(--still)); }
+}
+
 /* bottom tab bar */
 .tabbar {
   position: fixed; z-index: 10; left: 50%; transform: translateX(-50%);
@@ -1368,7 +1379,9 @@ input.switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2
   padding: 8px 16px; border-radius: 99px; background: var(--surface); box-shadow: 0 6px 20px rgba(0,0,0,.18); font-weight: 700; font-size: 14px;
   animation: toast-in .25s ease-out; }
 @keyframes toast-in { from { opacity: 0; transform: translate(-50%, -8px); } }
-@media (prefers-reduced-motion: reduce) { .hearts .h-on:last-of-type, .heart-toast { animation: none; } }
+.toast-heart { display: inline-block; animation: toast-beat .9s .2s ease-in-out 2; }
+@keyframes toast-beat { 30% { transform: scale(1.45); } 60% { transform: scale(.9); } }
+@media (prefers-reduced-motion: reduce) { .hearts .h-on:last-of-type, .heart-toast, .toast-heart { animation: none; } }
 .tango .roma { text-align: center; }
 
 /* ── Nano Banana art ── */
@@ -1479,13 +1492,16 @@ input.switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2
 .join-gate .btn, .join-gate .btn-plain { width: 100%; }
 .join-gate .join-still { color: var(--danger, #c0392b); font-size: 14px; margin-top: 4px; }
 
-/* ── Moving cats (CatClip) ── */
+/* ── Moving cats (CatClip videos, CatSprite strips) ── */
 .cat-clip { display: block; object-fit: contain; background: transparent; pointer-events: none; flex: none; }
-.feedback:has(.feedback-cat) { display: flex; align-items: center; gap: 10px; text-align: start; }
-.paw-earned b { display: flex; align-items: center; gap: 6px; }
-.paw-earned .cat-clip { margin: -6px 0 -6px -4px; }
-.join-gate .cat-clip, .guide-card .cat-clip, .no-hearts .cat-clip { margin-inline: auto; }
 .bp-card .cat-clip.bp-art { margin: 0 auto; }
+.feedback:has(.feedback-cat) { display: flex; align-items: center; gap: 10px; text-align: start; }
+.feedback-cat { margin: -8px 0; }
+.paw-earned b { display: flex; align-items: center; gap: 6px; }
+.paw-earned .cat-sprite { margin: -6px 0 -6px -4px; }
+.guide-cat, .empty .cat-sprite, .k-done .cat-sprite { display: block; margin: 0 auto 6px; }
+.empty .cat-sprite { margin-bottom: 10px; }
+.empty-mini .cat-sprite { margin: -6px 0; }
 
 /* ── Today's steps (Home) ── */
 .today-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
@@ -1625,7 +1641,7 @@ main > .screen, main > .empty { animation: screen-in .22s ease-out both; }
 .ex-line .word-voice.is-sentence { width: 28px; height: 28px; margin-inline-start: 8px; vertical-align: middle; }
 .ans-voice { display: flex; justify-content: flex-end; margin-bottom: 6px; }
 
-/* ── Motion and Lottie ───────────────────────────────────────── */
+/* ── Motion ───────────────────────────────────────── */
 /* review deck: the leaving card and the next one share one spot */
 .deck { display: grid; }
 .deck > .swipe { grid-area: 1 / 1; position: relative; touch-action: pan-y; }
@@ -1637,13 +1653,6 @@ main > .screen, main > .empty { animation: screen-in .22s ease-out both; }
 .swipe-tag.is-good  { left: 14px;  color: var(--ok);     transform: rotate(-10deg); }
 .swipe-tag.is-again { right: 14px; color: var(--danger); transform: rotate(10deg); }
 .swipe-hint { text-align: center; margin-top: 10px; }
-
-/* Lottie effects sit over a picture without taking space or taps */
-.empty-art { position: relative; display: grid; place-items: center; }
-.empty-fx { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -55%); pointer-events: none; }
-.empty-fx.is-soft { opacity: .8; }
-.heart-fx { position: fixed; z-index: 39; left: 50%; top: calc(46px + env(safe-area-inset-top)); transform: translateX(-50%); pointer-events: none; }
-.hero-fx { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; z-index: 1; }
 
 /* ── Flashcard review (redesign): a stacked deck, separate Word and Sentence sounds, pill grades ── */
 .fc-count { font-variant-numeric: tabular-nums; }
@@ -1695,7 +1704,6 @@ main > .screen, main > .empty { animation: screen-in .22s ease-out both; }
 .ticket-medal .medal { filter: drop-shadow(0 10px 16px rgba(217, 154, 0, .35)); animation: medal-in .8s cubic-bezier(.3, 1.6, .5, 1) .3s both; }
 .medal-text { font: 700 28px var(--display); fill: #8a5a00; }
 @keyframes medal-in { from { transform: scale(.3) rotate(-25deg); opacity: 0 } }
-.ticket-fx { position: absolute; pointer-events: none; }
 .ticket-pct-big { font: 700 64px var(--display); color: var(--text); }
 .ticket-stats { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin-top: 8px; }
 .ticket-stats > div { display: grid; gap: 2px; padding: 0 6px; }

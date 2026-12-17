@@ -5,9 +5,7 @@ from PIL import Image
 
 OUT = sys.argv[1]
 CLIPS = {   # name: (source prefix, loop)
-    "cat_wave": ("f1614c99", False), "cat_desk": ("0bd4cd3f", True), "cat_hop": ("f91bcf80", False),
-    "cat_sad": ("5d51649e", False), "cat_dance": ("759270d7", False), "cat_shake": ("1adf5b75", False),
-    "cat_heart": ("64bbe5c6", True), "cat_door": ("403b7dc6", False),
+    "cat_desk": ("0bd4cd3f", True), "cat_door": ("403b7dc6", False),
 }
 W, H, FPS = 1920, 1080, 12
 up = "/mnt/user-data/uploads"
