@@ -1,8 +1,8 @@
 // "See it in anime": short anime lines that use the word, from Nadeshiko (nadeshiko.co).
 // The "Focus card" (Matin's pick): one scene at a time in a glowing card. A thumbnail with the show
 // and episode, ‹ dots ›, a big line with furigana and the word marked (tap it to hear it again), a
-// waveform with play, again and slow in one row, the meaning hidden until tapped (a plain
-// translation with the word's meaning highlighted, then the show's subtitle), swipe for the next scene, and a cat peeking over the card. The first scene
+// waveform with play, again and slow in one row, the meaning under a blur until tapped (Gemini's
+// plain translation with the word's meaning highlighted; the show's subtitle only if that fails), swipe for the next scene, and a cat peeking over the card. The first scene
 // plays by itself when the sheet opens.
 // Speed: when the button appears we ask the server for the word's lines from its cache only
 // (peek: free, never spends Nadeshiko quota), so cached words open at once with the picture
@@ -242,7 +242,7 @@ function Sheet({ word, onClose }) {
   function go(i) {
     if (i < 0 || i >= items.length || i === index) return
     audio.current?.pause()
-    setPlaying(false); setProgress(0); setIndex(i)
+    setPlaying(false); setProgress(0); setIndex(i); setShowEn(false)
     track('anime_next')
   }
   const onTouchStart = e => { touch.current = e.touches[0].clientX }
@@ -253,9 +253,9 @@ function Sheet({ word, onClose }) {
     if (Math.abs(dx) > 50) go(index + (dx < 0 ? 1 : -1))
   }
 
-  // the plain translation loads when the meaning is opened (not before: Gemini's free tier is small)
+  // the plain translation of the scene on screen (saved for good on the server, so each scene is asked once)
   useEffect(() => {
-    if (!showEn || !data?.plain || !it?.id) return
+    if (!data?.plain || !it?.id) return
     const k = `${lang}:${it.id}`
     if (plains.has(k)) { setPlain(p => ({ ...p, [k]: plains.get(k) })); return }
     setPlain(p => ({ ...p, [k]: '' }))
@@ -263,10 +263,16 @@ function Sheet({ word, onClose }) {
       .then(r => r?.text || null).catch(() => null)
       .then(text => { if (text) plains.set(k, text); setPlain(p => ({ ...p, [k]: text })) })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [showEn, it?.id, lang, data?.plain])
+  }, [it?.id, lang, data?.plain])
 
   const gloss = data?.gloss ? ((lang === 'fa' && data.gloss.fa) || data.gloss.en) : ''
   const plainText = it ? plain[`${lang}:${it.id}`] : undefined
+  // what the meaning box shows: Gemini's translation; Nadeshiko's subtitle if Gemini is off or failed
+  const waiting = !!data?.plain && plainText === ''
+  const useSub = !data?.plain || plainText === null
+  const meaning = waiting ? '' : useSub ? (it?.en || '') : (plainText || '')
+  const mLang = useSub ? 'en' : lang
+  const mGloss = data?.gloss ? ((mLang === 'fa' && data.gloss.fa) || data.gloss.en) : ''
   const link = data?.link || `https://nadeshiko.co/en/search/${encodeURIComponent(word.kanji || '')}`
   const empty = failed || (data && !items.length)
   const bars = it ? wave(it.id) : []
@@ -287,7 +293,7 @@ function Sheet({ word, onClose }) {
 
         <div className="anime-card-wrap">
           <CatSprite name={CAT} size={74} className="anime-cat" />
-          <div className="anime-card" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+          <div className={`anime-card ${showEn ? 'is-revealed' : ''}`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
             {!data && !failed && <div className="anime-skeleton" role="status" aria-label={t('animeLoading')}>
               <div className="anime-skel-top"><i /><span><b /><b /></span></div>
               <div className="anime-skel-line" /><div className="anime-skel-line is-short" />
@@ -335,16 +341,15 @@ function Sheet({ word, onClose }) {
                     aria-label={`${t('animeSlow')} 0.75×`} title={`${t('animeSlow')} 0.75×`}><span aria-hidden="true">🐢</span></button>
                 </div>}
 
-                {(it.en || data?.plain) && <button type="button" className={`anime-meaning ${showEn ? 'is-open' : ''}`} aria-expanded={showEn}
+                {(meaning || waiting) && <button type="button" className={`anime-meaning ${showEn ? 'is-open' : ''}`} aria-expanded={showEn}
+                  aria-label={showEn ? undefined : t('animeShowEn')}
                   onClick={() => { setShowEn(v => !v); if (!showEn) track('anime_meaning') }}>
-                  {!showEn && <span className="anime-meaning-title"><span aria-hidden="true">👁</span> {t('animeShowEn')}</span>}
-                  {showEn && data?.plain && plainText !== null && (plainText
-                    ? <span className="anime-trans" dir={lang === 'fa' ? 'rtl' : 'ltr'} lang={lang}>
-                        {(([a, b, c]) => <>{a}{b && <mark className="anime-hl">{b}</mark>}{c}</>)(marked(plainText, gloss))}
-                      </span>
-                    : <span className="anime-trans is-wait" aria-busy="true">…</span>)}
-                  {showEn && it.en && <span className="anime-subtitle" dir="ltr" lang="en">
-                    {data?.plain && plainText !== null && <b>{t('animeSubtitle')}: </b>}{it.en}</span>}
+                  {waiting
+                    ? <span className="anime-trans is-wait" aria-busy="true"><i /><i /></span>
+                    : <span className="anime-trans" dir={mLang === 'fa' ? 'rtl' : 'ltr'} lang={mLang}>
+                        {(([a, b, c]) => <>{a}{b && <mark className="anime-hl">{b}</mark>}{c}</>)(marked(meaning, mGloss))}
+                      </span>}
+                  {!showEn && <span className="anime-tap" aria-hidden="true">👆</span>}
                 </button>}
               </>
             )}

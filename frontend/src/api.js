@@ -77,8 +77,9 @@ export const api = {
     return get(`/words?${p}`)
   },
   word:        (id)    => get(`/words/${encodeURIComponent(id)}`),
-  anime:       (id)    => get(`/anime/${encodeURIComponent(id)}`),
-  animePeek:   (id)    => get(`/anime/${encodeURIComponent(id)}?peek=1`),   // cache only, no quota
+  // v= changes whenever the answer's shape changes: phones keep found answers for a day (Cache-Control)
+  anime:       (id)    => get(`/anime/${encodeURIComponent(id)}?v=3`),
+  animePeek:   (id)    => get(`/anime/${encodeURIComponent(id)}?peek=1&v=3`),   // cache only, no quota
   animePlain:  (id, scene, lang) => get(`/anime/${encodeURIComponent(id)}/plain/${encodeURIComponent(scene)}?lang=${lang}`),
   levels:      ()      => get('/levels'),
   topics:      (level) => get(`/topics?level=${level}`),
@@ -130,7 +131,7 @@ export const api = {
   itUnit:      (id)             => get(`/it/units/${encodeURIComponent(id)}`),
   itFinish:    (id, answers)    => post(`/it/finish/${encodeURIComponent(id)}`, { answers }),
   itAddWord:   (id)             => post('/it/words', { id }),
-  itAnime:     (id, peek = false) => get(`/it/anime/${encodeURIComponent(id)}${peek ? '?peek=1' : ''}`),
+  itAnime:     (id, peek = false) => get(`/it/anime/${encodeURIComponent(id)}?v=3${peek ? '&peek=1' : ''}`),
   itAnimePlain: (id, scene, lang) => get(`/it/anime/${encodeURIComponent(id)}/plain/${encodeURIComponent(scene)}?lang=${lang}`),
 
   // the alphabet course (hiragana and katakana)

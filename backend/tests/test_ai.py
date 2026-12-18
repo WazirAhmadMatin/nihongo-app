@@ -144,3 +144,16 @@ def test_explain_unknown_pick_not_cached(client, user, gemini):
 def test_admin_line(gemini):
     import bot
     assert "calls" in bot._ai_line()
+
+
+def test_owner_has_no_daily_cap_on_plain_translations(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    monkeypatch.setenv("ADMIN_CHAT_ID", "777000")
+    monkeypatch.setenv("AI_MINUTE_LIMIT", "100000")
+    monkeypatch.setenv("AI_DAILY_LIMIT", "100000")
+    import userdb
+    with userdb.conn() as c:
+        c.execute("DELETE FROM counters WHERE key LIKE ?", ("ai:%",))
+    assert all(ai.reserve(777000, "plain") is None for _ in range(ai.PLAIN_PER_DAY + 5))
+    assert all(ai.reserve(778000, "plain") is None for _ in range(ai.PLAIN_PER_DAY))
+    assert ai.reserve(778000, "plain") == "user"
