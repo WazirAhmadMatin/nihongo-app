@@ -122,11 +122,58 @@ def test_error_is_not_cached(client, user, nade, monkeypatch):
     assert anime.cached(anime.term_of(w)) is None
 
 
-def test_empty_result_kept_one_day(nade):
+def test_empty_result_kept_three_days(nade):
     anime.remember("ぬぬぬ", [])
-    assert anime.cached("ぬぬぬ") == []
     import time
-    assert anime.cached("ぬぬぬ", now=time.time() + 2 * 3600) is None
+    assert anime.cached("ぬぬぬ", now=time.time() + 2 * 86400) == []
+    assert anime.cached("ぬぬぬ", now=time.time() + 4 * 86400) is None
+
+
+def test_one_call_keeps_more_lines_than_shown(client, user, nade):
+    _, h = user
+    w = a_word()
+    r = client.get(f"/anime/{w['id']}", headers=h).json()
+    assert len(r["items"]) == anime.SHOW and nade[0]["take"] == anime.TAKE
+    kept = anime.cached(anime.term_of(w))
+    # one per show first, then a second line from a show already used (s2, same show as s1)
+    assert [i["id"] for i in kept] == ["s1", "s5", "s6", "s7", "s8", "s2"]
+
+
+def _expire(term):
+    with userdb.conn() as c:
+        c.execute("UPDATE anime_cache SET at=? WHERE key=?", (0.0, anime._ck(term)))
+
+
+def test_old_lines_shown_when_no_call_can_be_made(client, user, nade, monkeypatch):
+    _, h = user
+    w = a_word()
+    first = client.get(f"/anime/{w['id']}", headers=h).json()["items"]
+    _expire(anime.term_of(w))
+    monkeypatch.setenv("ANIME_DAILY_LIMIT", "1")              # budget used up by the first call
+    r = client.get(f"/anime/{w['id']}", headers=h).json()
+    assert r["items"] == first and "why" not in r and len(nade) == 1
+    monkeypatch.setenv("ANIME_DAILY_LIMIT", "100")
+    monkeypatch.setattr(anime, "_post", lambda b: None)        # Nadeshiko down
+    assert client.get(f"/anime/{w['id']}", headers=h).json()["items"] == first
+
+
+def test_empty_answer_never_replaces_good_lines(client, user, nade, monkeypatch):
+    _, h = user
+    w = a_word()
+    first = client.get(f"/anime/{w['id']}", headers=h).json()["items"]
+    _expire(anime.term_of(w))
+    monkeypatch.setattr(anime, "_post", lambda b: {"segments": []})
+    assert client.get(f"/anime/{w['id']}", headers=h).json()["items"] == first
+
+
+def test_admin_shows_cache_hits(client, user, nade):
+    import bot
+    _, h = user
+    w = a_word()
+    for _ in range(4):
+        client.get(f"/anime/{w['id']}", headers=h)
+    assert anime.cache_today() == (3, 1)
+    assert "cache answered 75% (3 of 4 taps)" in bot._anime_line()
 
 
 def test_anime_key_name(monkeypatch):

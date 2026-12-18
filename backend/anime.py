@@ -14,9 +14,14 @@ Quota (their free key: 10,000 requests a month, 150 a minute, Dec 2026):
   • ANIME_DAILY_LIMIT (default 300) → calls a day for the whole app (UTC), about 9,000 a month.
   • ANIME_MINUTE_LIMIT (default 60) → calls a minute for the whole app.
   • ANIME_PER_USER (default 40)     → calls a day for one user (cached words are free).
-  • answers are cached per word for ANIME_CACHE_DAYS (default 7) and shared by everybody;
-    a word with no lines is remembered for an hour.
+  • answers are cached per word and shared by everybody: fresh for ANIME_CACHE_DAYS (default 60),
+    and an older answer is still shown whenever a new call can't be made (budget used up,
+    Nadeshiko down), so a word that was ever found never comes back empty. A word with no lines
+    is remembered for ANIME_EMPTY_HOURS (default 72).
+  • one call keeps up to KEEP lines (one per show first), so more scenes can be shown later with
+    no extra calls; the app gets SHOW of them for now.
   • a call is counted BEFORE it is made; a 429 from Nadeshiko closes the rest of the day.
+  • /admin shows how many taps the cache answered today (anime:hit / anime:miss counters).
 """
 import hashlib
 import json
@@ -34,8 +39,9 @@ from userdb import conn
 API = "https://api.nadeshiko.co/v1/search"
 SITE = "https://nadeshiko.co/en/search/"
 TIMEOUT = 6                                    # seconds; Vercel's free functions stop at 10+
-SHOW = 4                                       # lines shown for a word
-TAKE = 12                                      # lines asked for (we keep one per show, best first)
+SHOW = 4                                       # lines the app shows for a word
+KEEP = 12                                      # lines cached per word (room for "more scenes" later)
+TAKE = 40                                      # lines asked for in the one call (same cost as 12)
 TAG = "anime:"                                 # counters keys (user -1 = the whole app)
 log = logging.getLogger("anime")
 
@@ -130,20 +136,42 @@ def used_today() -> tuple[int, int]:
         return _count(c, -1, everyone), _limit("ANIME_DAILY_LIMIT", 300)
 
 
+def _tally(kind: str) -> None:
+    """Count a tap the cache answered ("hit") or that needed Nadeshiko ("miss")."""
+    day = _keys(0)[3]
+    with conn() as c:
+        _bump(c, -1, f"{TAG}{kind}:{day}")
+
+
+def cache_today() -> tuple[int, int]:
+    """(taps answered from the cache, taps that needed a call) today, for /admin."""
+    day = _keys(0)[3]
+    with conn() as c:
+        return _count(c, -1, f"{TAG}hit:{day}"), _count(c, -1, f"{TAG}miss:{day}")
+
+
 # ── cache ──────────────────────────────────────────────────────────────────────
 def _ck(term: str) -> str:
     return hashlib.sha256(("v3\x1f" + term).encode()).hexdigest()[:40]    # v3: answers with readings
 
 
-def cached(term: str, now: float | None = None) -> list | None:
+def _stored(term: str, now: float | None = None) -> tuple[list, bool] | None:
+    """The cached lines for a term and whether they are still fresh, or None if never asked."""
     now = now if now is not None else time.time()
     with conn() as c:
         row = c.execute("SELECT data, at FROM anime_cache WHERE key=?", (_ck(term),)).fetchone()
     if not row:
         return None
     items = json.loads(row[0])
-    ttl = _limit("ANIME_CACHE_DAYS", 7) * 86400 if items else 3600     # no lines: ask again in an hour
-    return items if now - float(row[1]) < ttl else None
+    ttl = (_limit("ANIME_CACHE_DAYS", 60) * 86400 if items
+           else _limit("ANIME_EMPTY_HOURS", 72) * 3600)
+    return items, now - float(row[1]) < ttl
+
+
+def cached(term: str, now: float | None = None) -> list | None:
+    """Fresh cached lines for a term, or None."""
+    got = _stored(term, now)
+    return got[0] if got and got[1] else None
 
 
 def remember(term: str, items: list) -> None:
@@ -271,9 +299,10 @@ def _https(url) -> str:
 
 
 def _clean(data: dict) -> list[dict]:
-    """Keep SAFE lines with Japanese text, best first, one per show, at most SHOW."""
+    """Keep SAFE lines with Japanese text, best first: one per show, then (if there are
+    fewer shows than KEEP) second lines from shows already used. At most KEEP."""
     media = ((data or {}).get("includes") or {}).get("media") or {}
-    items, seen = [], set()
+    items, extra, seen = [], [], set()
     for s in (data or {}).get("segments") or []:
         if not isinstance(s, dict) or str(s.get("contentRating") or "").upper() != "SAFE":
             continue
@@ -281,13 +310,16 @@ def _clean(data: dict) -> list[dict]:
             continue
         ja = (s.get("textJa") or {}).get("content") or ""
         mid = s.get("mediaPublicId") or ""
-        if not ja or mid in seen:
+        if not ja:
+            continue
+        again = mid in seen
+        if again and len(items) + len(extra) >= KEEP:
             continue
         seen.add(mid)
         m = media.get(mid) or {}
         urls = s.get("urls") or {}
         en = s.get("textEn") or {}
-        items.append({
+        (extra if again else items).append({
             "id":      str(s.get("publicId") or ""),
             "ja":      _ruby(ja, (s.get("textJa") or {}).get("highlight") or "", (s.get("textJa") or {}).get("tokens")),
             "en":      (en.get("content") or "")[:300],
@@ -298,9 +330,9 @@ def _clean(data: dict) -> list[dict]:
             "show_ja": (m.get("nameJa") or "")[:80],
             "episode": s.get("episode") or 0,
         })
-        if len(items) >= SHOW:
+        if len(items) >= KEEP:
             break
-    return items
+    return (items + extra)[:KEEP]
 
 
 def request_body(term: str) -> dict:
@@ -331,17 +363,24 @@ def lines_for(uid: int, word: dict) -> dict:
     out = {"on": enabled(), "term": term, "link": site_link(term or word.get("kanji")), "items": []}
     if not term:
         return {**out, "why": "none"}
-    hit = cached(term)
-    if hit is not None:
-        return {**out, "items": hit}
+    got = _stored(term)
+    if got and got[1]:
+        _tally("hit")
+        return {**out, "items": got[0][:SHOW]}
+    stale = got[0] if got and got[0] else None   # an old answer beats an empty sheet
     why = reserve(uid)
     if why:
+        if stale and why != "off":
+            _tally("hit")
+            return {**out, "items": stale[:SHOW]}
         return {**out, "why": why}
+    _tally("miss")
     data = _post(request_body(term))
     if data is None and (last_error() or {}).get("status") in (400, 403, 422) and not reserve(uid):
         data = _post(simple_body(term))     # a filter our key may not use: try the plain search
     if data is None:
-        return {**out, "why": "error"}
+        return {**out, "items": stale[:SHOW]} if stale else {**out, "why": "error"}
     items = _clean(data)
-    remember(term, items)
-    return {**out, "items": items}
+    if items or not stale:                 # never swap good lines for an empty answer
+        remember(term, items)
+    return {**out, "items": (items or stale or [])[:SHOW]}
