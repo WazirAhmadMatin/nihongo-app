@@ -2000,16 +2000,10 @@ main > .screen, main > .empty { animation: screen-in .22s ease-out both; }
   background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
 .anime-pp.is-on { background: var(--accent); color: var(--accent-text); }
 .anime-pause { display: inline-flex; gap: 4px; } .anime-pause i { width: 4px; height: 14px; border-radius: 2px; background: currentColor; }
-.anime-wave { flex: 1.2; min-width: 0; display: flex; align-items: center; gap: 2px; height: 34px; }
+.anime-wave { flex: 1; min-width: 0; cursor: pointer; display: flex; align-items: center; gap: 2px; height: 34px; }
 .anime-wave i { flex: 1; min-width: 2px; border-radius: 2px; background: color-mix(in srgb, var(--hint) 45%, transparent); transition: background .1s linear; }
 .anime-wave i.is-lit { background: var(--accent); }
 .anime-wave.is-on i.is-lit { box-shadow: 0 0 6px color-mix(in srgb, var(--accent) 60%, transparent); }
-.anime-scrub { flex: 1; width: 100%; min-width: 60px; height: 20px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; }
-.anime-scrub::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--accent) var(--p), var(--edge) var(--p)); }
-.anime-scrub::-moz-range-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--accent) var(--p), var(--edge) var(--p)); }
-.anime-scrub::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; background: var(--accent);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); }
-.anime-scrub::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--accent); }
 
 .anime-meaning { position: relative; display: grid; gap: 2px; text-align: start; padding: 10px 40px 10px 12px; border-radius: 12px; cursor: pointer;
   border: 1px solid var(--edge); background: var(--sunken); color: var(--text); font: inherit; }
