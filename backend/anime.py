@@ -9,7 +9,7 @@ Natsume-197/Nadeshiko#770), on these terms, which this module keeps:
   • the app shows a small "from Nadeshiko" link.
 
 Quota (their free key: 10,000 requests a month, 150 a minute, Dec 2026):
-  • NADESHIKO_API_KEY unset         → no calls; the app shows a plain link to their website.
+  • NADESHIKO_API_KEY (or ANIME_KEY) unset → no calls; the app shows a plain link to their website.
   • ANIME_DAILY_LIMIT (default 300) → calls a day for the whole app (UTC), about 9,000 a month.
   • ANIME_MINUTE_LIMIT (default 60) → calls a minute for the whole app.
   • ANIME_PER_USER (default 40)     → calls a day for one user (cached words are free).
@@ -42,8 +42,13 @@ _KANJI = re.compile(r"[\u4e00-\u9fff々]")
 _JA = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff々ー]")
 
 
+def _key() -> str:
+    """The API key: NADESHIKO_API_KEY, or ANIME_KEY (the name used in Vercel)."""
+    return (os.getenv("NADESHIKO_API_KEY", "").strip() or os.getenv("ANIME_KEY", "").strip())
+
+
 def enabled() -> bool:
-    return bool(os.getenv("NADESHIKO_API_KEY", "").strip())
+    return bool(_key())
 
 
 def _limit(name: str, default: int) -> int:
@@ -152,7 +157,7 @@ def _post(body: dict) -> dict | None:
     """One search call. Returns the JSON answer, or None on any problem."""
     req = urllib.request.Request(API, data=json.dumps(body).encode(), headers={
         "Content-Type": "application/json", "Accept": "application/json",
-        "Authorization": "Bearer " + os.environ["NADESHIKO_API_KEY"].strip(),
+        "Authorization": "Bearer " + _key(),
         "User-Agent": "NihongoVocabBot/1.0"})
     try:
         with urllib.request.urlopen(req, timeout=TIMEOUT) as r:

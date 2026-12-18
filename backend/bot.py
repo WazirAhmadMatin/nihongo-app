@@ -498,7 +498,7 @@ def _ai_line() -> str:
 def _anime_line() -> str:
     import anime
     used, limit = anime.used_today()
-    return f"{used}/{limit} calls" if anime.enabled() else "off (no NADESHIKO_API_KEY)"
+    return f"{used}/{limit} calls" if anime.enabled() else "off (no ANIME_KEY)"
 
 
 async def admin_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):

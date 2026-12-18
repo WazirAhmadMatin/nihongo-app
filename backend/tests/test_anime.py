@@ -60,6 +60,7 @@ def test_terms():
 
 def test_off_without_key(client, user, monkeypatch):
     monkeypatch.delenv("NADESHIKO_API_KEY", raising=False)
+    monkeypatch.delenv("ANIME_KEY", raising=False)
     called = []
     monkeypatch.setattr(anime, "_post", lambda b: called.append(b))
     _, h = user
@@ -126,3 +127,9 @@ def test_empty_result_kept_one_day(nade):
     assert anime.cached("ぬぬぬ") == []
     import time
     assert anime.cached("ぬぬぬ", now=time.time() + 2 * 86400) is None
+
+
+def test_anime_key_name(monkeypatch):
+    monkeypatch.delenv("NADESHIKO_API_KEY", raising=False)
+    monkeypatch.setenv("ANIME_KEY", " k2 ")
+    assert anime.enabled() and anime._key() == "k2"
