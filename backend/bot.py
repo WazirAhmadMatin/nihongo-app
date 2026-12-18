@@ -501,6 +501,9 @@ def _anime_line() -> str:
         return "off (no ANIME_KEY)"
     used, limit = anime.used_today()
     line = f"{used}/{limit} calls"
+    hit, miss = anime.cache_today()
+    if hit + miss:
+        line += f", cache answered {round(100 * hit / (hit + miss))}% ({hit} of {hit + miss} taps)"
     err = anime.last_error()
     if err:
         import html
