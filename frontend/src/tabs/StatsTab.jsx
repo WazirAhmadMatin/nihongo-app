@@ -14,23 +14,79 @@ import CatSprite from '../CatSprite'
 const WEEKS = 18
 const VIEWS = ['overview', 'badges', 'words']
 
-// The level ladder at a glance: N5 → N1, done / now / locked
-function Journey({ levels }) {
-  const { t } = useT()
-  const unlocked = levels?.unlocked || ['N5']
-  const top = unlocked[unlocked.length - 1]
+// The road to the next level (Matin's chosen board, Dec 18): the alphabet, the level's words and
+// kanji, each on its own bar with one clear rule, and grammar to come. The cat sits on the card.
+function Road({ road }) {
+  const { t, num, lang } = useT()
+  if (!road) return null
+  const pct = (a, b) => (b ? Math.round((100 * a) / b) : 0)
+  const rows = [
+    { id: 'kana', glyph: 'あ', name: t('roadKana'), have: road.kana.done, of: road.kana.total, unit: t('roadLessons'), done: road.kana.finished },
+    { id: 'words', glyph: '語', name: t('roadWords', road.level), have: road.words.known, of: road.words.total, unit: t('roadKnown') },
+    { id: 'kanji', glyph: '漢', name: t('roadKanji', road.level), have: road.kanji.learned, of: road.kanji.total, unit: t('roadLearned') },
+  ]
   return (
-    <ol className="journey" aria-label={t('journey')}>
-      {LEVELS.filter(Boolean).map(lv => {
-        const state = !unlocked.includes(lv) ? 'locked' : lv === top ? 'now' : 'done'
-        return (
-          <li key={lv} className={`jn jn-${state}`} style={{ '--lv': `var(--${lv})` }}>
-            <span className="jn-dot">{state === 'locked' ? <Art id="icon_lock" size={18} /> : state === 'done' ? <Icon name="check" size={16} stroke={3} /> : lv}</span>
-            <span className="jn-name">{lv}</span>
-          </li>
-        )
-      })}
-    </ol>
+    <section className="road">
+      <CatSprite name="wave" size={64} once className="road-cat" />
+      <header className="road-head">
+        <b>{road.next ? t('roadTitle', road.next) : t('roadAll')}</b>
+        {road.next && <span className="road-chip" dir="ltr">{road.level} → {road.next}</span>}
+      </header>
+      {rows.map(r => (
+        <div key={r.id} className={`road-row is-${r.id} ${r.done ? 'is-done' : ''}`}>
+          <span className="road-glyph jp" lang="ja" aria-hidden="true">{r.done ? <Icon name="check" size={18} stroke={3} /> : r.glyph}</span>
+          <span className="road-main">
+            <span className="road-line"><b>{r.name}</b>
+              <small>{r.done ? t('roadDone') : `${num(r.have)} / ${num(r.of)} ${r.unit}`}</small></span>
+            <span className="road-bar" dir="ltr"><i style={{ width: `${r.done ? 100 : pct(r.have, r.of)}%` }} /></span>
+          </span>
+          <span className="road-pct">{num(r.done ? 100 : pct(r.have, r.of))}{lang === 'fa' ? '٪' : '%'}</span>
+        </div>
+      ))}
+      <div className="road-row is-soon">
+        <span className="road-glyph jp" lang="ja" aria-hidden="true">文</span>
+        <span className="road-main"><b>{t('roadGrammar')}</b></span>
+        <Icon name="lock" size={18} />
+      </div>
+      <p className="road-note">{t('roadNote')}</p>
+    </section>
+  )
+}
+
+// Your words: search any word, or the words you have met (newest first); each opens its word page
+function WordFinder() {
+  const { t, lang } = useT()
+  const [q, setQ] = useState('')
+  const [list, setList] = useState(null)
+  useEffect(() => {
+    let live = true
+    const id = setTimeout(() => {
+      api.words(q.trim() ? { search: q.trim(), limit: 30 } : { mine: true, limit: 30 })
+        .then(d => { if (live) setList(d.words) }).catch(() => { if (live) setList([]) })
+    }, q ? 250 : 0)
+    return () => { live = false; clearTimeout(id) }
+  }, [q])
+  const label = { known: t('wsKnown'), learning: t('wsLearning'), new: t('wsNew') }
+  return (
+    <section className="finder">
+      <label className="finder-box">
+        <Icon name="search" size={18} />
+        <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder={t('wordSearch')} aria-label={t('wordSearch')} dir="auto" />
+      </label>
+      {!q && <h2 className="group-title">{t('yourWords')}</h2>}
+      {list == null ? <Loading className="empty" size={70} text={t('loading')} />
+        : list.length === 0 ? <div className="empty-mini"><CatSprite name="search" size={84} /><span>{q ? t('noResults') : t('noWordsYet')}</span></div>
+        : <ul className="finder-list">
+          {list.map(w => (
+            <li key={w.id} {...wordLink(w)}>
+              <span className={`finder-dot is-${w.state}`} aria-hidden="true" />
+              <span className="finder-w"><b className="jp" lang="ja">{w.kanji}</b>{w.reading && w.reading !== w.kanji && <span className="jp" lang="ja"> {w.reading}</span>}
+                <small dir="auto">{meaningOf(w, lang)}</small></span>
+              <span className={`finder-state is-${w.state}`}>{label[w.state]}</span>
+            </li>
+          ))}
+        </ul>}
+    </section>
   )
 }
 
@@ -128,6 +184,11 @@ export default function StatsTab({ onQuizMissed, onStartQuiz }) {
 
       {view === 'overview' && (
         <div className="pt-view">
+          <Road road={s.road} />
+          {open.length < LEVELS.filter(Boolean).length && <>
+            <h2 className="group-title">{t('medalsTitle')}</h2>
+            <LevelPath variant="row" />
+          </>}
           <div className="figures">
             <div className="figure f-sun"><Art id="icon_flame" size={26} /><b>{num(s.streak.current)}</b><span>{t('dayStreak')}</span></div>
             {/* best streak only says something once it differs from today's; until then, the words you know */}
@@ -140,10 +201,6 @@ export default function StatsTab({ onQuizMissed, onStartQuiz }) {
           {exam != null && exam >= 0 && (
             <p className="note">{exam === 0 ? t('examIsToday') : t('examIsIn', exam, s.exam_date)}</p>
           )}
-
-          <h2 className="group-title">{t('journey')}</h2>
-          <Journey levels={me?.levels} />
-          {open.length < LEVELS.filter(Boolean).length && <LevelPath />}
 
           {ranking}
 
@@ -163,6 +220,7 @@ export default function StatsTab({ onQuizMissed, onStartQuiz }) {
 
       {view === 'words' && (
         <div className="pt-view">
+          <WordFinder />
           <h2 className="group-title">{t('byLevel')}</h2>
           <div className="group">
             {openLevels.map(lv => (

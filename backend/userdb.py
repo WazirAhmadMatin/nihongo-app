@@ -925,6 +925,15 @@ def known_per_level(c, user_id: int) -> dict:
     return out
 
 
+def met_words(user_id: int) -> list:
+    """Every word id met (in the cards or answered), the most recently seen first"""
+    with conn() as c:
+        last = {r[0]: r[1] for r in c.execute("SELECT word_id, MAX(ts) FROM reviews WHERE user_id=? GROUP BY word_id", (user_id,))}
+        for wid, t in c.execute("SELECT word_id, last_review FROM cards WHERE user_id=?", (user_id,)):
+            last[wid] = max(last.get(wid) or 0, t or 0)
+    return sorted(last, key=lambda w: -(last[w] or 0))
+
+
 def met_today(user_id: int) -> list:
     """Word ids (from the word lists) answered today or added to the cards today, newest first"""
     user = get_user(user_id) or ensure_user(user_id)

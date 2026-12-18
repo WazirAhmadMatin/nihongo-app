@@ -66,8 +66,9 @@ export const api = {
   channelCheck: () => post('/channel/check'),
   channelPreview: () => get('/channel/preview'),
   // words
-  words: ({ level, topic, search, limit = 50, offset = 0 } = {}) => {
+  words: ({ level, topic, search, mine = false, limit = 50, offset = 0 } = {}) => {
     const p = new URLSearchParams()
+    if (mine)           p.set('mine', '1')
     if (level)          p.set('level',  level)
     if (topic != null)  p.set('topic',  topic)
     if (search)         p.set('search', search)
