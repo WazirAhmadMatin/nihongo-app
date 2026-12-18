@@ -251,7 +251,8 @@ function Sheet({ word, onClose }) {
               <div className="anime-skel-top"><i /><span><b /><b /></span></div>
               <div className="anime-skel-line" /><div className="anime-skel-line is-short" />
             </div>}
-            {empty && <p className="anime-note">{data && !data.on ? t('animeOnSite') : t('animeNone')}</p>}
+            {empty && <p className="anime-note">{data && !data.on ? t('animeOnSite')
+              : (failed || ['error', 'busy', 'user'].includes(data?.why)) ? t('animeLater') : t('animeNone')}</p>}
             {it && (
               <>
                 <div className="anime-top">

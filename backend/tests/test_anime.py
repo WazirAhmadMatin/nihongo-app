@@ -134,6 +134,7 @@ def test_one_call_keeps_more_lines_than_shown(client, user, nade):
     w = a_word()
     r = client.get(f"/anime/{w['id']}", headers=h).json()
     assert len(r["items"]) == anime.SHOW and nade[0]["take"] == anime.TAKE
+    assert anime.TAKE <= 12 and anime.simple_body("猫")["take"] <= 12   # Nadeshiko refused take=40 (Dec 18)
     kept = anime.cached(anime.term_of(w))
     # one per show first, then a second line from a show already used (s2, same show as s1)
     assert [i["id"] for i in kept] == ["s1", "s5", "s6", "s7", "s8", "s2"]

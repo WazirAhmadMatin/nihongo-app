@@ -41,7 +41,8 @@ SITE = "https://nadeshiko.co/en/search/"
 TIMEOUT = 6                                    # seconds; Vercel's free functions stop at 10+
 SHOW = 4                                       # lines the app shows for a word
 KEEP = 12                                      # lines cached per word (room for "more scenes" later)
-TAKE = 40                                      # lines asked for in the one call (same cost as 12)
+TAKE = 12                                      # lines asked for in the one call (12 is what Nadeshiko
+                                               # accepted; 40 broke every search on Dec 18)
 TAG = "anime:"                                 # counters keys (user -1 = the whole app)
 log = logging.getLogger("anime")
 
@@ -152,7 +153,8 @@ def cache_today() -> tuple[int, int]:
 
 # ── cache ──────────────────────────────────────────────────────────────────────
 def _ck(term: str) -> str:
-    return hashlib.sha256(("v3\x1f" + term).encode()).hexdigest()[:40]    # v3: answers with readings
+    # v4: forgets the empty answers kept while every search was failing (Dec 18, take=40)
+    return hashlib.sha256(("v4\x1f" + term).encode()).hexdigest()[:40]
 
 
 def _stored(term: str, now: float | None = None) -> tuple[list, bool] | None:
