@@ -5,6 +5,7 @@ Cut the app's Nano Banana art (art/ui/*.jpg) into pictures the app uses.
   • the app icon: the rounded square, as PNGs for the browser and Telegram
   • the loading cat: an 8-frame strip (already transparent) as one sprite for CSS steps()
   • the moment cats (wave, jump, oops, dance, …, the Home scenes, door, cable, search): 8-frame strips for CatSprite
+  • the kanji town (art/ui/kanji-town.jpg): the kanji map's background, cut into tiles
 Badge-like pictures go to frontend/src/badges/art/ (BadgeArt finds them by id); the rest to
 frontend/src/art/. Run after changing a sheet:  python tools/cut_art.py
 """
@@ -233,7 +234,32 @@ def sprite_strips(frames=8, px=200, pad=0.04):
         print(name, f"{n} frames", f"{os.path.getsize(out) // 1024}KB")
 
 
+TOWN_OUT = os.path.join(ROOT, "frontend", "src", "assets", "town")
+TOWN_CUT = 992        # the sky with Fuji is above this line; one street section is the picture below it
+TOWN_TILES = 4        # a section in 4 tiles: the browser fetches each only when it nears the screen
+
+
+def town_tiles(q=68):
+    """art/ui/kanji-town.jpg (Matin's Nano Banana town, 1024x4096) -> frontend/src/assets/town/:
+    street-1..4.webp (the section below TOWN_CUT, top to bottom; the kanji map repeats it, the stone
+    path meets itself at the seams) and sky.webp (Fuji, once, at the end of the road). The path the
+    kanji stand on is traced in frontend/src/kanji/TownMap.jsx in this picture's pixels."""
+    os.makedirs(TOWN_OUT, exist_ok=True)
+    img = Image.open(os.path.join(SRC, "kanji-town.jpg")).convert("RGB")
+    w, h = img.size
+    step = (h - TOWN_CUT) // TOWN_TILES
+    parts = {"sky": (0, TOWN_CUT)}
+    for i in range(TOWN_TILES):
+        parts[f"street-{i + 1}"] = (TOWN_CUT + i * step, h if i == TOWN_TILES - 1 else TOWN_CUT + (i + 1) * step)
+    for name, (y0, y1) in parts.items():
+        out = os.path.join(TOWN_OUT, f"{name}.webp")
+        img.crop((0, y0, w, y1)).save(out, quality=q, method=6)
+        print(name, f"{y1 - y0}px", f"{os.path.getsize(out) // 1024}KB")
+
+
 def main():
+    if sys.argv[1:] == ["town"]:            # python tools/cut_art.py town: only the kanji town
+        return town_tiles()
     os.makedirs(UI_OUT, exist_ok=True)
     for sheet, (r, c, names) in ROUND.items():
         round_sheet(sheet, r, c, names)
@@ -244,6 +270,7 @@ def main():
     app_icon()
     stickers()
     share_card()
+    town_tiles()
     print(sum(len(v[2]) for v in ROUND.values()) + sum(len(v[2]) for v in LOOSE.values()), "pictures + app icon")
 
 
