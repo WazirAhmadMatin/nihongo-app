@@ -320,14 +320,38 @@ def anime_lines(word_id: str, peek: int = 0, uid: int = Depends(me)):
     """"See it in anime": a few short SAFE anime lines that use this word, from Nadeshiko.
     Without a key (or when today's budget is used) items is empty and the app shows the link.
     peek=1 answers from the cache only (never calls Nadeshiko): the app asks it before the tap,
-    so cached words open at once. Found lines may be kept by the browser for a day."""
+    so cached words open at once."""
     w = userdb.get_word(uid, word_id)
     if not w:
         raise HTTPException(404, "Word not found.")
-    out = anime.lines_for(uid, w, peek=bool(peek))
+    return _anime_answer(anime.lines_for(uid, w, peek=bool(peek)), w)
+
+
+def _anime_answer(out: dict, w: dict):
+    """The sheet's answer plus the word's own meaning (shown under each line, since subtitles are
+    loose) and whether plain translations are on. Found lines may be kept by the browser for a day."""
+    out = {**out, "gloss": {"en": w.get("english") or "", "fa": w.get("persian") or ""},
+           "plain": ai.plain_enabled()}
     if not out["items"]:
         return out
     return JSONResponse(out, headers={"Cache-Control": "private, max-age=86400"})
+
+
+def _anime_plain(uid: int, w: dict, scene_id: str, lang: str) -> dict:
+    item = anime.scene(w, scene_id)
+    if not item:
+        raise HTTPException(404, "Scene not found.")
+    meaning = (w.get("persian") if lang == "fa" else "") or w.get("english") or ""
+    return ai.plain(uid, scene_id, anime.scene_text(item), {"kanji": w.get("kanji"), "meaning": meaning}, lang)
+
+
+@app.get("/anime/{word_id}/plain/{scene_id}")
+def anime_plain(word_id: str, scene_id: str, lang: str = "en", uid: int = Depends(me)):
+    """A plain, literal translation of one cached anime line (Gemini, asked once per scene)."""
+    w = userdb.get_word(uid, word_id)
+    if not w:
+        raise HTTPException(404, "Word not found.")
+    return _anime_plain(uid, w, scene_id, lang)
 
 class ClientError(BaseModel):
     message: str
@@ -560,10 +584,15 @@ def it_anime(item_id: str, peek: int = 0, uid: int = Depends(it_user)):
     w = it_japanese.anime_word(item_id)
     if not w:
         raise HTTPException(404, "Not found.")
-    out = anime.lines_for(uid, w, peek=bool(peek))
-    if not out["items"]:
-        return out
-    return JSONResponse(out, headers={"Cache-Control": "private, max-age=86400"})
+    return _anime_answer(anime.lines_for(uid, w, peek=bool(peek)), w)
+
+
+@app.get("/it/anime/{item_id}/plain/{scene_id}")
+def it_anime_plain(item_id: str, scene_id: str, lang: str = "en", uid: int = Depends(it_user)):
+    w = it_japanese.anime_word(item_id)
+    if not w:
+        raise HTTPException(404, "Not found.")
+    return _anime_plain(uid, w, scene_id, lang)
 
 
 @app.post("/it/words")

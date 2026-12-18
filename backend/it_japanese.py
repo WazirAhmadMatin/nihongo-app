@@ -116,8 +116,8 @@ def anime_word(item_id: str) -> dict | None:
     """An IT word or phrase in the shape anime.lines_for reads ({kanji, reading})."""
     v = VOCAB.get(item_id)
     if v:
-        return {"kanji": v["term"], "reading": v.get("reading") or ""}
+        return {"kanji": v["term"], "reading": v.get("reading") or "", "english": v.get("meaning") or ""}
     e = EXPR.get(item_id)
     if e:
-        return {"kanji": e["phrase"], "reading": e.get("reading") or ""}
+        return {"kanji": e["phrase"], "reading": e.get("reading") or "", "english": e.get("meaning") or ""}
     return None

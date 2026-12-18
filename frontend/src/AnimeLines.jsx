@@ -25,6 +25,10 @@ const peeked = new Map()           // key → 'lines' | 'empty' | 'unknown' (the
 const fetchLines = (word, peek) => word.src === 'it'
   ? api.itAnime(word.id, peek) : (peek ? api.animePeek(word.id) : api.anime(word.id))
 const keyOf = word => `${word.src || 'w'}:${word.id}`
+// The plain, literal translation of one line (asked once per scene on the server; kept here too)
+const plains = new Map()
+const fetchPlain = (word, scene, lang) => word.src === 'it'
+  ? api.itAnimePlain(word.id, scene, lang) : api.animePlain(word.id, scene, lang)
 
 // One audio element for the whole app, first played inside the tap that opens the sheet: phones
 // only let a page start sound from a tap, and an element unlocked once may play again later, so
@@ -124,13 +128,14 @@ function Line({ ja, progress, on }) {
 }
 
 function Sheet({ word, onClose }) {
-  const { t, num } = useT()
+  const { t, num, lang } = useT()
   const [data, setData] = useState(cache.get(keyOf(word)) || null)
   const [failed, setFailed] = useState(false)
   const [playing, setPlaying] = useState(false)
   const [progress, setProgress] = useState(0)
   const [slow, setSlow] = useState(false)
   const [showEn, setShowEn] = useState(false)
+  const [plain, setPlain] = useState({})      // scene id → text, '' while loading, null when it failed
   const [index, setIndex] = useState(0)
   const [noPic, setNoPic] = useState({})
   const audio = useRef(null)
@@ -233,6 +238,20 @@ function Sheet({ word, onClose }) {
     if (Math.abs(dx) > 50) go(index + (dx < 0 ? 1 : -1))
   }
 
+  // the plain translation loads when the meaning is opened (not before: Gemini's free tier is small)
+  useEffect(() => {
+    if (!showEn || !data?.plain || !it?.id) return
+    const k = `${lang}:${it.id}`
+    if (plains.has(k)) { setPlain(p => ({ ...p, [k]: plains.get(k) })); return }
+    setPlain(p => ({ ...p, [k]: '' }))
+    fetchPlain(word, it.id, lang)
+      .then(r => r?.text || null).catch(() => null)
+      .then(text => { if (text) plains.set(k, text); setPlain(p => ({ ...p, [k]: text })) })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showEn, it?.id, lang, data?.plain])
+
+  const gloss = data?.gloss ? ((lang === 'fa' && data.gloss.fa) || data.gloss.en) : ''
+  const plainText = it ? plain[`${lang}:${it.id}`] : undefined
   const link = data?.link || `https://nadeshiko.co/en/search/${encodeURIComponent(word.kanji || '')}`
   const empty = failed || (data && !items.length)
   const bars = it ? wave(it.id) : []
@@ -286,6 +305,8 @@ function Sheet({ word, onClose }) {
                   onClick={() => play(0)} onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), play(0))}>
                   <Line ja={it.ja} progress={progress} on={playing || (progress > 0 && progress < 1)} />
                 </div>
+                {gloss && <p className="anime-gloss"><span className="jp" lang="ja" dir="ltr">{word.kanji}</span>
+                  <span aria-hidden="true">=</span> <span>{gloss}</span></p>}
 
                 {it.audio && <div className="anime-player" dir="ltr">
                   <button type="button" className={`anime-pp ${playing ? 'is-on' : ''}`} onClick={() => play()} aria-label={t('animePlay')}>
@@ -300,7 +321,14 @@ function Sheet({ word, onClose }) {
                 {it.en && <button type="button" className={`anime-meaning ${showEn ? 'is-open' : ''}`} aria-expanded={showEn}
                   onClick={() => { setShowEn(v => !v); if (!showEn) track('anime_meaning') }}>
                   <span className="anime-meaning-title">{showEn ? t('animeHideEn') : t('animeShowEn')}</span>
-                  <span className="anime-en" dir="ltr" lang="en">{it.en}</span>
+                  {data?.plain && plainText !== null && <span className="anime-plain">
+                    <small>{t('animePlain')}</small>
+                    <span className="anime-en" dir={lang === 'fa' ? 'rtl' : 'ltr'} lang={lang}>{plainText || '…'}</span>
+                  </span>}
+                  <span className="anime-plain">
+                    {data?.plain && plainText !== null && <small>{t('animeSubtitle')}</small>}
+                    <span className="anime-en" dir="ltr" lang="en">{it.en}</span>
+                  </span>
                   <span className="anime-tap" aria-hidden="true">👆</span>
                 </button>}
               </>
