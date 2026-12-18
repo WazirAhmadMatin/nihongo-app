@@ -128,6 +128,7 @@ export const api = {
   itUnit:      (id)             => get(`/it/units/${encodeURIComponent(id)}`),
   itFinish:    (id, answers)    => post(`/it/finish/${encodeURIComponent(id)}`, { answers }),
   itAddWord:   (id)             => post('/it/words', { id }),
+  itAnime:     (id, peek = false) => get(`/it/anime/${encodeURIComponent(id)}${peek ? '?peek=1' : ''}`),
 
   // the alphabet course (hiragana and katakana)
   kana:        ()                        => get('/kana'),
