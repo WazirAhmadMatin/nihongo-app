@@ -25,15 +25,17 @@ const TILES = [[sky, 992], [street1, 776], [street2, 776], [street3, 776], [stre
 const LESSON = 5
 const PAST = 3                          // learned kanji shown before this lesson
 
-// The middle of the stone path, traced by hand in picture pixels, bottom to top. Only the open stretches:
-// the torii, the rails and crossing, the station and the red bridge are left out, so no stone sits on them.
+// The middle of the stone path in picture pixels, bottom to top, found in the picture itself by
+// `python tools/trace_road.py` (halfway between the road's two edges). Only the open stretches: the torii,
+// the rails and crossing, the station and the red bridge are left out, so no stone sits on them.
 const RUNS = [
-  [[450, 3560], [500, 3480], [530, 3420], [610, 3370], [670, 3300], [690, 3230], [670, 3160], [630, 3100],
-    [560, 3060], [460, 3010], [360, 2950], [300, 2880], [290, 2800], [320, 2740], [400, 2690], [500, 2650],
-    [590, 2600], [645, 2540], [655, 2470], [620, 2410], [560, 2365], [480, 2325], [420, 2290]],
-  [[700, 1770], [745, 1730], [780, 1690], [795, 1645], [780, 1600]],
-  [[300, 1400], [265, 1375], [235, 1315], [250, 1255], [315, 1212], [400, 1180], [460, 1150], [505, 1118],
-    [545, 1085], [560, 1050], [535, 1015], [480, 985], [420, 960]],
+  [[457, 3555], [510, 3509], [559, 3459], [609, 3410], [655, 3358], [680, 3293], [654, 3229], [623, 3166],
+    [587, 3113], [523, 3087], [461, 3057], [394, 3036], [339, 2994], [293, 2942], [272, 2876], [291, 2810],
+    [343, 2763], [389, 2716], [451, 2686], [517, 2662], [578, 2629], [630, 2581], [654, 2517], [634, 2452],
+    [590, 2399], [529, 2364], [469, 2329], [425, 2314]],
+  [[733, 1796], [774, 1739], [778, 1670], [766, 1627]],
+  [[288, 1404], [244, 1352], [252, 1287], [309, 1246], [371, 1215], [435, 1186], [497, 1154], [529, 1097],
+    [514, 1036], [449, 1010], [415, 996]],
 ]
 const START_SIGN = [735, 3640]          // beside the torii: kanji learned
 const END_SIGN = [640, 905]             // at the temple stairs: kanji ahead

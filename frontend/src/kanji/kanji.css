@@ -563,14 +563,14 @@
 .kt-spot { position: absolute; z-index: 1; width: 0; height: 0; }
 .kt-spot.is-top { z-index: 3; }
 .kt-stone {
-  position: absolute; left: 0; top: 0; transform: translate(-50%, -60%);
+  position: absolute; left: 0; top: 0; transform: translate(-50%, -50%);
   width: calc(var(--stone) * 1.3); height: calc(var(--stone) * .9); padding: 0; cursor: pointer;
   display: grid; place-items: center; border-radius: 50%; border: none;
   font-size: calc(var(--stone) * .56); line-height: 1; color: #e6e9ee;
   background: radial-gradient(120% 90% at 50% 28%, #8c95a2, #5d6571 70%);
   box-shadow: 0 4px 0 #3c424b, 0 9px 12px -6px rgba(0, 0, 0, .65), inset 0 1px 0 rgba(255, 255, 255, .25);
 }
-.kt-stone:active { transform: translate(-50%, -54%); }
+.kt-stone:active { transform: translate(-50%, -46%); }
 .kt-stone .jp { font-weight: 700; text-shadow: 0 1px 0 rgba(0, 0, 0, .35); }
 .kt-stone.is-done { color: #fff; background: radial-gradient(120% 90% at 50% 28%, #4fe0cc, #1fa595 72%);
   box-shadow: 0 4px 0 #137466, 0 9px 12px -6px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .4); }
