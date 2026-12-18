@@ -3,6 +3,7 @@
 // Light theme is a sunny morning street with sakura; dark is the same street at night,
 // lanterns lit. The colours come from CSS (home.css), so one drawing serves both.
 import { useT } from '../i18n'
+import { wordLink } from '../lookup'
 
 // where signs hang (percent of the picture), nearest first
 const SLOTS = [
@@ -128,7 +129,7 @@ export default function Town({ words = [], children }) {
         {slots.map((p, i) => {
           const w = shown[i]
           return (
-            <span key={w ? w.id : `empty${i}`} className={`town-sign ${w ? '' : 'is-empty'}`}
+            <span key={w ? w.id : `empty${i}`} className={`town-sign ${w ? '' : 'is-empty'}`} {...wordLink(w)}
               style={{ insetInlineStart: lang === 'fa' ? `${100 - p.x}%` : `${p.x}%`, top: `${p.y}%`, '--d': `${i * 120}ms` }}>
               {w ? <>
                 {lang === 'fa' && <small className="town-fa" dir="rtl">{w.persian.split(/[،,]/)[0]}</small>}

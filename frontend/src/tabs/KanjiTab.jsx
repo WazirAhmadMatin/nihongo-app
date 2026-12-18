@@ -20,6 +20,7 @@ import Question, { Mark } from '../kanji/Question'
 import { KS } from '../kanji/strings'
 import '../kanji/kanji.css'
 import { visit } from '../visit'
+import { wordLink } from '../lookup'
 import Loading from '../Loading'
 import CatSprite from '../CatSprite'
 
@@ -54,7 +55,9 @@ function Kun({ r }) {
 
 export default function KanjiTab() {
   const [s] = useS()
-  const [view, setView] = useState({ name: 'home' })
+  // "Practice this kanji" on a kanji page opened from a word page elsewhere lands here
+  const [view, setView] = useState(() => visit.kanjiPractice
+    ? { name: 'quiz', section: 'mixed', scope: `k:${visit.kanjiPractice}`, count: 8 } : { name: 'home' })
   const [pages, setPages] = useState([])              // the kanji page over any view; a part or look-alike opened from it stacks
   const page = pages[pages.length - 1] || null
   const setPage = ch => setPages(ch ? [ch] : [])
@@ -450,7 +453,7 @@ function MapGrid({ o, level, onOpen }) {
 }
 
 // ── The kanji page (a sheet over the screen) ────────────────────────────────────
-function KanjiPage({ ch, onClose, onOpen, onPractice, backTo, prev, onBack }) {
+export function KanjiPage({ ch, onClose, onOpen, onPractice, backTo, prev, onBack }) {
   const [s, lang] = useS()
   const { num } = useT()
   const [d, setD] = useState(null)
@@ -545,13 +548,13 @@ function KanjiPage({ ch, onClose, onOpen, onPractice, backTo, prev, onBack }) {
             <ul className="k-words">
               {shown.map(w => (
                 <li key={w.id} className={w.known ? 'is-known' : ''}>
-                  <span className="k-w-main"><b className="jp" lang="ja"><Mark text={w.kanji} ch={d.kanji} /></b>
+                  <span className="k-w-main" {...wordLink(w)}><b className="jp" lang="ja"><Mark text={w.kanji} ch={d.kanji} /></b>
                     <span className="jp k-w-r" lang="ja">{w.reading}</span></span>
                   <span className="k-w-mean" dir="auto">{meaningOf(w, lang)}</span>
                   <span className="lv" style={{ '--lv': `var(--${w.level})` }}>{w.level}</span>
                   <WordVoice word={w} label={s.listen} />
-                  <button className="chip" disabled={w.known || added[w.id]} onClick={() => api.addReview(w.id).then(() => setAdded(a => ({ ...a, [w.id]: 1 }))).catch(() => {})}>
-                    {w.known || added[w.id] ? s.inReview : s.addReview}</button>
+                  <button className="chip" disabled={w.in_cards || added[w.id]} onClick={() => api.addReview(w.id).then(() => setAdded(a => ({ ...a, [w.id]: 1 }))).catch(() => {})}>
+                    {w.in_cards || added[w.id] ? s.inReview : s.addReview}</button>
                 </li>
               ))}
             </ul>

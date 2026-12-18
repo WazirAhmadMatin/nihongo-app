@@ -101,6 +101,7 @@
 .town-sign .town-fa { white-space: nowrap; }
 .town-sign .town-fa { font: 600 10.5px var(--fa); color: var(--hint); }
 .town-sign.is-empty { background: color-mix(in srgb, var(--sign) 55%, transparent); color: var(--hint); border: 1.5px dashed color-mix(in srgb, var(--hint) 60%, transparent); box-shadow: none; }
+.town-sign[data-word-link] { pointer-events: auto; cursor: pointer; }
 [data-theme="dark"] .town-sign:not(.is-empty) { box-shadow: 0 0 14px -2px var(--glow), 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); }
 @keyframes sign-in { from { opacity: 0; transform: translate(-50%, -30%) scale(.6) } }
 [dir=rtl] .town-sign { animation-name: sign-in-rtl; }
