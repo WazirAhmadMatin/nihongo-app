@@ -1,6 +1,6 @@
 // "See it in anime": short anime lines that use the word, from Nadeshiko (nadeshiko.co).
 // The "Focus card" (Matin's pick): one scene at a time in a glowing card. A thumbnail with the show
-// and episode, dots, a big line with furigana and the word marked, a waveform you can scrub, the
+// and episode, dots, a big line with furigana and the word marked, a waveform you can tap to jump, the
 // English blurred until tapped, Again / Slow, Previous / Next (or swipe), and a cat peeking over
 // the card. Nothing is fetched until the button is tapped (their free key has a monthly quota).
 // Pictures and audio play straight from Nadeshiko's servers (Nadeshiko has no video clips).
@@ -41,6 +41,7 @@ function wave(id) {
 // The line, lit up to `progress` (0–1) like karaoke while it plays. Pieces of the word sit in one box.
 function Line({ ja, progress, on }) {
   const total = ja.reduce((n, p) => n + p[0].length, 0) || 1
+  const size = total > 22 ? 'is-longer' : total > 12 ? 'is-long' : ''   // long lines get smaller and wrap
   let at = 0
   const groups = []                          // runs of marked / unmarked pieces
   for (const p of ja) {
@@ -56,7 +57,7 @@ function Line({ ja, progress, on }) {
       : <span key={key} className={lit ? 'is-lit' : ''}>{text}</span>
   }
   return (
-    <p className={`anime-ja jp ${on ? 'is-on' : ''}`} lang="ja" dir="ltr">
+    <p className={`anime-ja jp ${size} ${on ? 'is-on' : ''}`} lang="ja" dir="ltr">
       {groups.map((g, i) => g.mark
         ? <span key={i} className="is-mark">{g.pieces.map((p, j) => piece(p, j))}</span>
         : g.pieces.map((p, j) => piece(p, `${i}-${j}`)))}
@@ -208,12 +209,10 @@ function Sheet({ word, onClose }) {
                   <button type="button" className={`anime-pp ${playing ? 'is-on' : ''}`} onClick={() => play()} aria-label={t('animePlay')}>
                     {playing ? <span className="anime-pause" aria-hidden="true"><i /><i /></span> : <Icon name="play" size={16} />}
                   </button>
-                  <span className={`anime-wave ${playing ? 'is-on' : ''}`} aria-hidden="true">
+                  <span className={`anime-wave ${playing ? 'is-on' : ''}`} role="presentation"
+                    onClick={e => { const r = e.currentTarget.getBoundingClientRect(); seek((e.clientX - r.left) / r.width) }}>
                     {bars.map((h, i) => <i key={i} className={i < lit ? 'is-lit' : ''} style={{ height: `${Math.round(h * 100)}%` }} />)}
                   </span>
-                  <input type="range" className="anime-scrub" min="0" max="1000" value={Math.round(progress * 1000)}
-                    onChange={e => seek(Number(e.target.value) / 1000)} aria-label={t('animePlay')}
-                    style={{ '--p': `${progress * 100}%` }} />
                 </div>}
 
                 {it.en && <button type="button" className={`anime-meaning ${showEn ? 'is-open' : ''}`} aria-expanded={showEn}
