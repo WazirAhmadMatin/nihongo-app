@@ -257,9 +257,9 @@ def town_tiles(q=68):
         print(name, f"{y1 - y0}px", f"{os.path.getsize(out) // 1024}KB")
 
 
-# The kanji town's cat (art/ui/cat-lantern-walk.webp and cat-lantern-sit.webp: 8 frames each, walking
-# away for 4, then facing us). Each strip takes 4 frames: name -> (sheet, first frame).
-TOWN_CATS = {"walkaway": ("cat-lantern-walk", 0), "sit": ("cat-lantern-sit", 4)}
+# The kanji town's cat (art/ui/cat-lantern-sit.webp: 8 frames, walking away for 4, then sitting and facing
+# us). The strip takes 4 frames: name -> (sheet, first frame).
+TOWN_CATS = {"sit": ("cat-lantern-sit", 4)}
 
 
 def town_cats(px=200, pad=0.04):
