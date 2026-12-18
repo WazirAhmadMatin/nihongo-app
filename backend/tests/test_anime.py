@@ -134,6 +134,7 @@ def test_one_call_keeps_more_lines_than_shown(client, user, nade):
     w = a_word()
     r = client.get(f"/anime/{w['id']}", headers=h).json()
     assert len(r["items"]) == anime.SHOW and nade[0]["take"] == anime.TAKE
+    assert anime.TAKE <= 12 and anime.simple_body("猫")["take"] <= 12   # Nadeshiko refused take=40 (Dec 18)
     kept = anime.cached(anime.term_of(w))
     # one per show first, then a second line from a show already used (s2, same show as s1)
     assert [i["id"] for i in kept] == ["s1", "s5", "s6", "s7", "s8", "s2"]
@@ -262,3 +263,12 @@ def test_it_anime_owner_only(client, user, nade, monkeypatch):
     assert r["items"] and nade[0]["query"]["search"] == it_japanese.VOCAB[vid]["term"]
     assert client.get(f"/it/anime/{eid}?peek=1", headers=h).json()["why"] == "peek"
     assert client.get("/it/anime/nope", headers=h).status_code == 404
+
+
+def test_owner_has_no_per_user_cap(client, user, nade, monkeypatch):
+    uid, h = user
+    monkeypatch.setenv("ANIME_PER_USER", "1")
+    monkeypatch.setenv("ADMIN_CHAT_ID", str(uid))
+    ws = [w for w in WORDS if w["level"] == "N5" and anime.term_of(w)][5:7]
+    assert client.get(f"/anime/{ws[0]['id']}", headers=h).json()["items"]
+    assert client.get(f"/anime/{ws[1]['id']}", headers=h).json()["items"]
