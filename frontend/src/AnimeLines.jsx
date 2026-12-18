@@ -1,17 +1,22 @@
 // "See it in anime": short anime lines that use the word, from Nadeshiko (nadeshiko.co).
-// A listening card: one scene at a time (swipe for the next), the picture is the player, the line
-// lights up as it plays, furigana over kanji, Again / Slow, and the English hidden until asked.
-// Nothing is fetched until the button is tapped (their free key has a monthly quota).
+// The "Focus card" (Matin's pick): one scene at a time in a glowing card. A thumbnail with the show
+// and episode, dots, a big line with furigana and the word marked, a waveform you can scrub, the
+// English blurred until tapped, Again / Slow, Previous / Next (or swipe), and a cat peeking over
+// the card. Nothing is fetched until the button is tapped (their free key has a monthly quota).
 // Pictures and audio play straight from Nadeshiko's servers (Nadeshiko has no video clips).
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { api } from './api'
+import CatSprite, { hasSprite } from './CatSprite'
 import Icon from './Icon'
 import { useT } from './i18n'
 import { onStopSounds, stopAllSounds } from './sounds'
 import { track } from './track'
 
 const cache = new Map()            // word id → answer, for this visit
+const BARS = 34                    // waveform bars
+// the peeking cat: Matin's "listening" sheet once it is in assets/sprites, the reading cat until then
+const CAT = hasSprite('listen') ? 'listen' : 'desk'
 
 function openLink(url) {
   const tg = window.Telegram?.WebApp
@@ -22,41 +27,40 @@ function openLink(url) {
 // Clicks inside the sheet must not reach the card behind it (a portal still bubbles in React)
 const stop = e => e.stopPropagation()
 
-// The line, lit up to `progress` (0–1) like karaoke: each piece is lit once the audio passes its start.
+// A waveform drawn from the scene id: the same shape every time (we never download the audio to measure it)
+function wave(id) {
+  let h = 2166136261
+  for (const c of String(id)) h = Math.imul(h ^ c.charCodeAt(0), 16777619)
+  return Array.from({ length: BARS }, (_, i) => {
+    h = Math.imul(h ^ (h >>> 13), 1274126177)
+    const env = Math.sin(Math.PI * (i + 0.5) / BARS) ** 0.6           // louder in the middle
+    return 0.22 + 0.78 * env * (0.35 + 0.65 * ((h >>> 0) % 1000) / 1000)
+  })
+}
+
+// The line, lit up to `progress` (0–1) like karaoke while it plays. Pieces of the word sit in one box.
 function Line({ ja, progress, on }) {
   const total = ja.reduce((n, p) => n + p[0].length, 0) || 1
   let at = 0
+  const groups = []                          // runs of marked / unmarked pieces
+  for (const p of ja) {
+    const last = groups[groups.length - 1]
+    if (last && last.mark === !!p[1]) last.pieces.push(p)
+    else groups.push({ mark: !!p[1], pieces: [p] })
+  }
+  const piece = ([text, , reading], key) => {
+    const lit = on && at / total < progress
+    at += text.length
+    return reading
+      ? <ruby key={key} className={lit ? 'is-lit' : ''}>{text}<rt>{reading}</rt></ruby>
+      : <span key={key} className={lit ? 'is-lit' : ''}>{text}</span>
+  }
   return (
     <p className={`anime-ja jp ${on ? 'is-on' : ''}`} lang="ja" dir="ltr">
-      {ja.map(([text, mark, reading], i) => {
-        const lit = on && at / total < progress
-        at += text.length
-        const cls = `${mark ? 'is-mark' : ''} ${lit ? 'is-lit' : ''}`
-        return reading
-          ? <ruby key={i} className={cls}>{text}<rt>{reading}</rt></ruby>
-          : <span key={i} className={cls}>{text}</span>
-      })}
+      {groups.map((g, i) => g.mark
+        ? <span key={i} className="is-mark">{g.pieces.map((p, j) => piece(p, j))}</span>
+        : g.pieces.map((p, j) => piece(p, `${i}-${j}`)))}
     </p>
-  )
-}
-
-function Scene({ it, playing, progress, onPlay, showEn }) {
-  const { t } = useT()
-  const [noPic, setNoPic] = useState(false)
-  return (
-    <div className="anime-scene">
-      <button type="button" className={`anime-stage ${noPic || !it.image ? 'no-pic' : ''}`} onClick={() => it.audio && onPlay(it)}
-        aria-label={t('animePlay')} disabled={!it.audio}>
-        {it.image && !noPic && <img src={it.image} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setNoPic(true)} />}
-        {it.show && <span className="anime-chip" dir="ltr"><bdi>{it.show}</bdi>{it.episode ? ` · ${t('animeEp', it.episode)}` : ''}</span>}
-        {it.audio && <span className={`anime-big-play ${playing ? 'is-on' : ''}`}>
-          <Icon name={playing ? 'sound' : 'play'} size={26} />
-        </span>}
-        {it.audio && <span className="anime-progress"><i style={{ transform: `scaleX(${playing ? progress : 0})` }} /></span>}
-      </button>
-      <Line ja={it.ja} progress={progress} on={playing} />
-      {it.en && <p className={`anime-en ${showEn ? '' : 'is-hidden'}`} dir="ltr" lang="en" aria-hidden={!showEn}>{it.en}</p>}
-    </div>
   )
 }
 
@@ -64,13 +68,14 @@ function Sheet({ word, onClose }) {
   const { t, num } = useT()
   const [data, setData] = useState(cache.get(word.id) || null)
   const [failed, setFailed] = useState(false)
-  const [playing, setPlaying] = useState(null)
+  const [playing, setPlaying] = useState(false)
   const [progress, setProgress] = useState(0)
   const [slow, setSlow] = useState(false)
   const [showEn, setShowEn] = useState(false)
   const [index, setIndex] = useState(0)
+  const [noPic, setNoPic] = useState({})
   const audio = useRef(null)
-  const trackRef = useRef(null)
+  const touch = useRef(null)
 
   useEffect(() => {
     if (data) return
@@ -83,11 +88,11 @@ function Sheet({ word, onClose }) {
   useEffect(() => {
     const k = e => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', k)
-    const off = onStopSounds(() => { audio.current?.pause(); setPlaying(null) })
+    const off = onStopSounds(() => { audio.current?.pause(); setPlaying(false) })
     return () => { window.removeEventListener('keydown', k); off(); audio.current?.pause() }
   }, [onClose])
 
-  // follow the audio smoothly (timeupdate alone moves in jumps of a quarter second)
+  // follow the audio smoothly (timeupdate alone moves in quarter-second jumps)
   useEffect(() => {
     if (!playing) return
     let raf
@@ -102,92 +107,150 @@ function Sheet({ word, onClose }) {
 
   useEffect(() => { if (audio.current) audio.current.playbackRate = slow ? 0.75 : 1 }, [slow])
 
-  function play(it, again = false) {
-    if (playing === it.id && !again) { audio.current?.pause(); setPlaying(null); return }
-    stopAllSounds()
+  const items = data?.items || []
+  const it = items[index]
+
+  function player() {
     if (!audio.current) {
-      audio.current = new Audio()
-      audio.current.addEventListener('ended', () => { setProgress(1); setPlaying(null) })
-      audio.current.addEventListener('error', () => setPlaying(null))
+      const a = audio.current = new Audio()
+      a.addEventListener('ended', () => { setProgress(1); setPlaying(false) })
+      a.addEventListener('pause', () => setPlaying(false))
+      a.addEventListener('playing', () => setPlaying(true))
+      a.addEventListener('error', () => setPlaying(false))
     }
     const a = audio.current
-    if (a.dataset.id !== it.id) { a.src = it.audio; a.dataset.id = it.id }
-    a.currentTime = 0
+    if (it && a.dataset.id !== it.id) { a.src = it.audio; a.dataset.id = it.id }
     a.playbackRate = slow ? 0.75 : 1
-    setProgress(0)
-    a.play().then(() => { a.playbackRate = slow ? 0.75 : 1; setPlaying(it.id) }).catch(() => setPlaying(null))
-    track(again ? 'anime_again' : 'anime_play')
+    return a
   }
 
-  const items = data?.items || []
-  const cur = items[index]
-
-  function onScroll() {
-    const el = trackRef.current
-    if (!el) return
-    const i = Math.round(el.scrollLeft / el.clientWidth)
-    if (i !== index && i >= 0 && i < items.length) {
-      setIndex(i)
-      audio.current?.pause(); setPlaying(null); setProgress(0)
-    }
+  function play(from = null) {
+    if (!it?.audio) return
+    const a = player()
+    if (from == null && playing) { a.pause(); return }
+    stopAllSounds()
+    if (from != null || a.ended || progress >= 1) a.currentTime = from ?? 0
+    a.play().then(() => { a.playbackRate = slow ? 0.75 : 1 }).catch(() => setPlaying(false))
+    track(from === 0 ? 'anime_again' : 'anime_play')
   }
+
+  function seek(v) {
+    if (!it?.audio) return
+    const a = player()
+    setProgress(v)
+    const go = () => { if (a.duration) a.currentTime = v * a.duration }
+    if (a.duration) go(); else { a.addEventListener('loadedmetadata', go, { once: true }); a.load() }
+  }
+
   function go(i) {
-    const el = trackRef.current
-    if (el) el.scrollTo({ left: i * el.clientWidth, behavior: 'smooth' })
+    if (i < 0 || i >= items.length || i === index) return
+    audio.current?.pause()
+    setPlaying(false); setProgress(0); setIndex(i)
+    track('anime_next')
+  }
+  const onTouchStart = e => { touch.current = e.touches[0].clientX }
+  const onTouchEnd = e => {
+    if (touch.current == null) return
+    const dx = e.changedTouches[0].clientX - touch.current
+    touch.current = null
+    if (Math.abs(dx) > 50) go(index + (dx < 0 ? 1 : -1))
   }
 
   const link = data?.link || `https://nadeshiko.co/en/search/${encodeURIComponent(word.kanji || '')}`
   const empty = failed || (data && !items.length)
+  const bars = it ? wave(it.id) : []
+  const lit = Math.round(progress * BARS)
+  const reading = word.reading && word.reading !== word.kanji ? word.reading : ''
   return createPortal(
     <div className="it-sheet-back" onClick={onClose} onPointerDown={stop} onTouchStart={stop}>
-      <div className="it-sheet anime-sheet" role="dialog" aria-modal="true" aria-label={t('animeTitle')} onClick={stop}>
+      <div className="it-sheet anime-sheet" role="dialog" aria-modal="true" aria-label={t('animeBtn')} onClick={stop}>
         <div className="anime-head">
-          <h3>{t('animeTitle')}</h3>
-          <span className="anime-word jp" lang="ja">{word.kanji}</span>
+          <div>
+            <h3><span aria-hidden="true">🎬</span> {t('animeBtn')}</h3>
+            <p className="anime-sub">{t('animeYourWord')} <span className="anime-word jp" lang="ja" dir="ltr">
+              {word.kanji}{reading && <small>【{reading}】</small>}</span></p>
+          </div>
+          <button type="button" className="anime-x" onClick={onClose} aria-label={t('close')}><Icon name="x" size={18} /></button>
         </div>
 
-        {!data && !failed && <div className="anime-skeleton" role="status" aria-label={t('animeLoading')}>
-          <div className="anime-skel-pic" /><div className="anime-skel-line" /><div className="anime-skel-line is-short" />
-        </div>}
-        {empty && <p className="anime-note">{data && !data.on ? t('animeOnSite') : t('animeNone')}</p>}
+        <div className="anime-card-wrap">
+          <CatSprite name={CAT} size={74} className="anime-cat" />
+          <div className="anime-card" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+            {!data && !failed && <div className="anime-skeleton" role="status" aria-label={t('animeLoading')}>
+              <div className="anime-skel-top"><i /><span><b /><b /></span></div>
+              <div className="anime-skel-line" /><div className="anime-skel-line is-short" />
+            </div>}
+            {empty && <p className="anime-note">{data && !data.on ? t('animeOnSite') : t('animeNone')}</p>}
+            {it && (
+              <>
+                <div className="anime-top">
+                  <div className="anime-thumb">
+                    {it.image && !noPic[it.id]
+                      ? <img src={it.image} alt="" referrerPolicy="no-referrer" onError={() => setNoPic(p => ({ ...p, [it.id]: true }))} />
+                      : <Icon name="film" size={24} />}
+                  </div>
+                  <div className="anime-meta">
+                    {it.show && <span className="anime-chip" dir="ltr"><bdi>{it.show}</bdi>{it.episode ? ` · ${t('animeEp', it.episode)}` : ''}</span>}
+                    {items.length > 1 && <span className="anime-dots" dir="ltr">
+                      {items.map((x, i) => <button key={x.id} type="button" className={i === index ? 'is-on' : ''}
+                        onClick={() => go(i)} aria-label={`${num(i + 1)} / ${num(items.length)}`} />)}
+                      <small>({num(index + 1)} / {num(items.length)})</small>
+                    </span>}
+                  </div>
+                  <button type="button" className="anime-top-play" onClick={() => play()} disabled={!it.audio} aria-label={t('animePlay')}>
+                    <Icon name={playing ? 'sound' : 'play'} size={18} />
+                  </button>
+                </div>
 
-        {items.length > 0 && (
-          <>
-            <div className="anime-track" ref={trackRef} onScroll={onScroll} dir="ltr">
-              {items.map(it => (
-                <Scene key={it.id} it={it} playing={playing === it.id} progress={playing === it.id ? progress : 0}
-                  onPlay={play} showEn={showEn} />
-              ))}
-            </div>
-            {items.length > 1 && (
-              <div className="anime-dots" dir="ltr">
-                {items.map((it, i) => (
-                  <button key={it.id} type="button" className={i === index ? 'is-on' : ''} onClick={() => go(i)}
-                    aria-label={`${num(i + 1)} / ${num(items.length)}`} />
-                ))}
-              </div>
+                <Line ja={it.ja} progress={progress} on={playing || (progress > 0 && progress < 1)} />
+
+                {it.audio && <div className="anime-player" dir="ltr">
+                  <button type="button" className={`anime-pp ${playing ? 'is-on' : ''}`} onClick={() => play()} aria-label={t('animePlay')}>
+                    {playing ? <span className="anime-pause" aria-hidden="true"><i /><i /></span> : <Icon name="play" size={16} />}
+                  </button>
+                  <span className={`anime-wave ${playing ? 'is-on' : ''}`} aria-hidden="true">
+                    {bars.map((h, i) => <i key={i} className={i < lit ? 'is-lit' : ''} style={{ height: `${Math.round(h * 100)}%` }} />)}
+                  </span>
+                  <input type="range" className="anime-scrub" min="0" max="1000" value={Math.round(progress * 1000)}
+                    onChange={e => seek(Number(e.target.value) / 1000)} aria-label={t('animePlay')}
+                    style={{ '--p': `${progress * 100}%` }} />
+                </div>}
+
+                {it.en && <button type="button" className={`anime-meaning ${showEn ? 'is-open' : ''}`} aria-expanded={showEn}
+                  onClick={() => { setShowEn(v => !v); if (!showEn) track('anime_meaning') }}>
+                  <span className="anime-meaning-title">{showEn ? t('animeHideEn') : t('animeShowEn')}</span>
+                  <span className="anime-en" dir="ltr" lang="en">{it.en}</span>
+                  <span className="anime-tap" aria-hidden="true">👆</span>
+                </button>}
+              </>
             )}
-            <div className="anime-tools">
-              <button type="button" className="anime-tool" disabled={!cur?.audio} onClick={() => cur && play(cur, true)}>
-                <Icon name="replay" size={18} /><span>{t('animeAgain')}</span>
-              </button>
-              <button type="button" className={`anime-tool ${slow ? 'is-on' : ''}`} aria-pressed={slow} onClick={() => setSlow(v => !v)}>
-                <span aria-hidden="true">🐢</span><span>{t('animeSlow')}</span>
-              </button>
-              <button type="button" className={`anime-tool ${showEn ? 'is-on' : ''}`} aria-pressed={showEn}
-                onClick={() => { setShowEn(v => !v); track('anime_meaning') }}>
-                <Icon name="book" size={18} /><span>{showEn ? t('animeHideEn') : t('animeShowEn')}</span>
-              </button>
-            </div>
-          </>
-        )}
+          </div>
+        </div>
+
+        {it && <>
+          <div className="anime-tools">
+            <button type="button" className="anime-tool" disabled={!it.audio} onClick={() => play(0)}>
+              <span>{t('animeAgain')}</span><Icon name="replay" size={18} />
+            </button>
+            <button type="button" className={`anime-tool ${slow ? 'is-on' : ''}`} aria-pressed={slow} onClick={() => setSlow(v => !v)}>
+              <span aria-hidden="true">🐢</span><span>{t('animeSlow')} <small dir="ltr">0.75×</small></span>
+            </button>
+          </div>
+          {items.length > 1 && <div className="anime-nav">
+            <button type="button" className="anime-step is-prev" disabled={index === 0} onClick={() => go(index - 1)}>
+              <Icon name="chev" size={16} /><span>{t('animePrev')}</span>
+            </button>
+            <button type="button" className="anime-step" disabled={index === items.length - 1} onClick={() => go(index + 1)}>
+              <span>{t('animeNext')}</span><Icon name="chev" size={16} />
+            </button>
+          </div>}
+        </>}
 
         {empty
           ? <button type="button" className="btn" onClick={() => { openLink(link); track('anime_site') }}>{t('animeOpenSite')}</button>
           : <button type="button" className="anime-credit" onClick={() => { openLink(link); track('anime_site') }}>
-              <span>{t('animeCredit')}</span> <Icon name="chev" size={14} />
+              {t('animeCredit')}
             </button>}
-        <button className="btn-plain" onClick={onClose}>{t('close')}</button>
       </div>
     </div>, document.body)
 }

@@ -193,30 +193,44 @@ SPRITES = ("wave", "jump", "oops", "dance", "lantern", "nap", "lazy",
 SPRITE_OUT = os.path.join(ROOT, "frontend", "src", "assets", "sprites")
 
 
+# Sheets that are a grid instead of one row: name -> (rows, cols), read left to right, top to bottom.
+# 16 frames move twice as smoothly as 8 (the listening cat in "See it in anime").
+GRIDS = {"listen": (4, 4)}
+
+
+def _cells(img, name, frames):
+    rows, cols = GRIDS.get(name, (1, frames))
+    cw, ch = img.width // cols, img.height // rows
+    return [(c * cw, r * ch, (c + 1) * cw, (r + 1) * ch) for r in range(rows) for c in range(cols)], cw, ch
+
+
 def sprite_strips(frames=8, px=200, pad=0.04):
-    """art/ui/cat-<name>.webp (Nano Banana sheets, 8 frames side by side, already transparent) ->
-    frontend/src/assets/sprites/<name>.webp for CatSprite (src/CatSprite.jsx). One square is cut
-    at the same place from every frame: the smallest that holds everything any frame draws, so
-    the cat keeps its ground line and nothing jumps between frames."""
+    """art/ui/cat-<name>.webp (Nano Banana sheets: 8 frames side by side, or a grid listed in GRIDS;
+    already transparent) -> frontend/src/assets/sprites/<name>.webp, one row, for CatSprite
+    (src/CatSprite.jsx). One square is cut at the same place from every frame: the smallest that
+    holds everything any frame draws, so the cat keeps its ground line and nothing jumps."""
     os.makedirs(SPRITE_OUT, exist_ok=True)
-    for name in SPRITES:
+    names = list(SPRITES) + [n for n in GRIDS if n not in SPRITES
+                             and os.path.exists(os.path.join(SRC, f"cat-{n}.webp"))]
+    for name in names:
         img = Image.open(os.path.join(SRC, f"cat-{name}.webp")).convert("RGBA")
-        cell, h = img.width // frames, img.height
+        boxes, cw, h = _cells(img, name, frames)
         a = np.asarray(img)[:, :, 3] > 8
-        cols = [a[:, i * cell:(i + 1) * cell] for i in range(frames)]
-        ys = np.where(np.any([c.any(axis=1) for c in cols], axis=0))[0]
-        xs = np.where(np.any([c.any(axis=0) for c in cols], axis=0))[0]
+        cells = [a[y0:y1, x0:x1] for x0, y0, x1, y1 in boxes]
+        ys = np.where(np.any([c.any(axis=1) for c in cells], axis=0))[0]
+        xs = np.where(np.any([c.any(axis=0) for c in cells], axis=0))[0]
         side = int(max(ys[-1] - ys[0], xs[-1] - xs[0]) * (1 + 2 * pad))
         cx, cy = (xs[0] + xs[-1]) // 2, (ys[0] + ys[-1]) // 2
         x0, y0 = cx - side // 2, min(max(cy - side // 2, 0), h - side) if side <= h else cy - side // 2
-        strip = Image.new("RGBA", (px * frames, px), (0, 0, 0, 0))
-        for i in range(frames):
+        n = len(boxes)
+        strip = Image.new("RGBA", (px * n, px), (0, 0, 0, 0))
+        for i, box in enumerate(boxes):
             f = Image.new("RGBA", (side, side), (0, 0, 0, 0))
-            f.paste(img.crop((i * cell, 0, (i + 1) * cell, h)), (-x0, -y0))
+            f.paste(img.crop(box), (-x0, -y0))
             strip.paste(f.resize((px, px), Image.LANCZOS), (i * px, 0))
         out = os.path.join(SPRITE_OUT, f"{name}.webp")
         strip.save(out, quality=72, alpha_quality=85, method=6)
-        print(name, f"{os.path.getsize(out) // 1024}KB")
+        print(name, f"{n} frames", f"{os.path.getsize(out) // 1024}KB")
 
 
 def main():
