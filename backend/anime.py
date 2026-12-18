@@ -357,13 +357,16 @@ def simple_body(term: str) -> dict:
             "filters": {"category": ["ANIME"], "contentRating": ["SAFE"]}, "include": ["media"]}
 
 
-def lines_for(uid: int, word: dict) -> dict:
-    """What the app shows for a word: {on, term, link, items, why}."""
+def lines_for(uid: int, word: dict, peek: bool = False) -> dict:
+    """What the app shows for a word: {on, term, link, items, why}.
+    peek: answer from the cache only (fresh or old), never call Nadeshiko and count nothing."""
     term = term_of(word)
     out = {"on": enabled(), "term": term, "link": site_link(term or word.get("kanji")), "items": []}
     if not term:
         return {**out, "why": "none"}
     got = _stored(term)
+    if peek:
+        return {**out, "items": got[0][:SHOW]} if got and got[0] else {**out, "why": "peek"}
     if got and got[1]:
         _tally("hit")
         return {**out, "items": got[0][:SHOW]}

@@ -1979,12 +1979,16 @@ main > .screen, main > .empty { animation: screen-in .22s ease-out both; }
 .anime-chip { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; font-weight: 600;
   color: var(--text); background: var(--sunken); border: 1px solid var(--edge); padding: 3px 9px; border-radius: 8px; }
 .anime-dots { display: inline-flex; align-items: center; gap: 5px; }
-.anime-dots button { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 1.5px solid var(--hint); background: transparent; cursor: pointer; }
-.anime-dots button.is-on { background: var(--accent); border-color: var(--accent); }
+.anime-dot { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 1.5px solid var(--hint); background: transparent; cursor: pointer; }
+.anime-dot.is-on { background: var(--accent); border-color: var(--accent); }
+.anime-arrow { width: 26px; height: 26px; padding: 0; display: grid; place-items: center; border-radius: 50%; cursor: pointer;
+  border: 1px solid var(--edge); background: var(--sunken); color: var(--text); }
+.anime-arrow:disabled { opacity: .35; cursor: default; }
+.anime-arrow.is-prev .icon { transform: scaleX(-1); }
+.anime-say { border-radius: 14px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.anime-say:active { background: var(--sunken); }
+.anime-say:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .anime-dots small { margin-inline-start: 4px; font-size: 12px; color: var(--hint); }
-.anime-top-play { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
-  border: 1.5px solid var(--edge); background: var(--sunken); color: var(--text); }
-.anime-top-play:disabled { opacity: .4; cursor: default; }
 
 .anime-ja { margin: 4px 0; font-size: 25px; font-weight: 800; line-height: 2.05; text-align: center; color: var(--text);
   word-break: normal; line-break: strict; overflow-wrap: anywhere; text-wrap: balance; }
@@ -2017,20 +2021,14 @@ main > .screen, main > .empty { animation: screen-in .22s ease-out both; }
 [dir="rtl"] .anime-tap { right: auto; left: 12px; }
 .anime-meaning.is-open .anime-tap { display: none; }
 
-.anime-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.anime-tool { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 8px; border-radius: 16px; cursor: pointer;
-  border: 1px solid var(--edge); background: var(--surface); color: var(--text); font-size: 16px; font-weight: 700; box-shadow: 0 3px 0 var(--edge); }
+.anime-tools { display: flex; justify-content: center; gap: 10px; }
+.anime-tool { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 6px 16px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--edge); background: var(--surface); color: var(--text); font-size: 14px; font-weight: 700; box-shadow: 0 2px 0 var(--edge); }
 .anime-tool small { font-weight: 600; color: var(--hint); }
 .anime-tool:active { translate: 0 2px; box-shadow: 0 1px 0 var(--edge); }
 .anime-tool:disabled { opacity: .45; cursor: default; }
 .anime-tool.is-on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-deep); box-shadow: 0 3px 0 var(--accent-deep); }
 [data-theme="dark"] .anime-tool.is-on { color: var(--accent); }
-.anime-nav { display: flex; justify-content: center; gap: 10px; }
-.anime-step { display: inline-flex; align-items: center; gap: 4px; padding: 8px 14px; border-radius: 10px; cursor: pointer;
-  border: 1px solid var(--edge); background: var(--surface); color: var(--text); font-size: 14px; font-weight: 600; }
-.anime-step:disabled { opacity: .4; cursor: default; }
-.anime-step.is-prev .icon, [dir="rtl"] .anime-step:not(.is-prev) .icon { transform: scaleX(-1); }
-[dir="rtl"] .anime-step.is-prev .icon { transform: none; }
 
 .anime-skeleton { display: grid; gap: 14px; }
 .anime-skel-top { display: flex; gap: 12px; align-items: center; }
