@@ -148,3 +148,76 @@ def test_opening_a_level_opens_only_the_next_one(client, locked_user):
     with userdb.conn() as c:                                    # losing a medal record later doesn't lock it again
         c.execute("DELETE FROM badges WHERE user_id=? AND badge_id='n5_ace'", (uid,))
     assert userdb.levels(uid)["unlocked"] == ["N5", "N4"]
+
+
+def play_test(client, h, uid, level, right=None):
+    """Take the jump-ahead test for a level, `right` answers right (all if None)."""
+    r = client.post("/quiz/start", json={"test": level, "mode": "meaning"}, headers=h)
+    assert r.status_code == 200, r.text
+    total = userdb.load_quiz(uid)["total"]
+    right = total if right is None else right
+    for i in range(total):
+        s = userdb.load_quiz(uid)
+        ans = next(c["text"] for c in s["current"]["choices"] if c["correct"]) if i < right else "nope"
+        d = client.post("/quiz/answer", json={"answer": ans}, headers=h).json()
+    return d
+
+
+def test_jump_ahead_test_opens_the_level_and_those_under_it(client, locked_user):
+    uid, h = locked_user
+    lv = client.get("/me", headers=h).json()["levels"]
+    assert lv["test"] == {"questions": 20, "pct": 85, "tried_today": []}
+    client.post("/quiz/start", json={"test": "N3", "mode": "meaning"}, headers=h)
+    q = userdb.load_quiz(uid)
+    levels = [vocab.BY_ID[w]["level"] for w in q["order"]]
+    assert q["total"] == 20 and set(levels) == {"N5", "N4"} and levels.count("N4") == 10
+    assert len(set(q["modes"])) == 4 and len(set(q["order"])) == 20      # mixed types, no word twice
+    client.post("/quiz/stop", headers=h)
+    userdb.delete_quiz(uid)
+    with userdb.conn() as c:                                   # a fresh try for the real run below
+        c.execute("DELETE FROM counters WHERE user_id=? AND key='place:N3'", (uid,))
+    hearts = userdb.hearts(uid)["hearts"]
+    d = play_test(client, h, uid, "N3", right=17)              # 85%: passes
+    assert d["test"] == {"level": "N3", "passed": True, "pct": 85, "need": 85}
+    assert userdb.hearts(uid)["hearts"] == hearts             # no hearts lost
+    me = client.get("/me", headers=h).json()
+    assert me["levels"]["unlocked"] == ["N5", "N4", "N3"] and me["user"]["level"] == "N3"
+    assert me["levels"]["next"] == "N2"
+    assert not any(b["id"].startswith(("n5_", "n4_", "grad_")) for b in d["new_badges"])    # no medals from a test
+
+
+def test_jump_ahead_test_fails_below_85_and_is_once_a_day(client, locked_user):
+    uid, h = locked_user
+    client.get("/me", headers=h)
+    d = play_test(client, h, uid, "N4", right=16)              # 80%: not enough
+    assert d["test"]["passed"] is False and userdb.levels(uid)["unlocked"] == ["N5"]
+    assert userdb.levels(uid)["test"]["tried_today"] == ["N4"]
+    r = client.post("/quiz/start", json={"test": "N4", "mode": "meaning"}, headers=h)
+    assert r.status_code == 400 and "tomorrow" in r.json()["detail"]
+    assert client.post("/quiz/start", json={"test": "N5", "mode": "meaning"}, headers=h).status_code == 400
+    with userdb.conn() as c:                                   # the next day: a new try
+        c.execute("UPDATE counters SET value=value-1 WHERE user_id=? AND key='place:N4'", (uid,))
+    assert userdb.levels(uid)["test"]["tried_today"] == []
+    assert client.post("/quiz/start", json={"test": "N4", "mode": "meaning"}, headers=h).status_code == 200
+
+
+def test_jump_ahead_test_needs_no_hearts(client, locked_user):
+    uid, h = locked_user
+    client.get("/me", headers=h)
+    userdb.change_hearts(uid, -userdb.hearts(uid)["hearts"])
+    assert client.post("/quiz/start", json={"level": "N5", "mode": "meaning"}, headers=h).status_code == 403
+    assert client.post("/quiz/start", json={"test": "N4", "mode": "meaning"}, headers=h).status_code == 200
+
+
+def test_kanji_lessons_bring_words_of_the_next_level(client, locked_user):
+    import kanji
+    uid, h = locked_user
+    client.get("/me", headers=h)
+    # a kanji whose easiest app word is N4, and one whose easiest is N3
+    first = lambda lv: next(ch for ch in kanji.ORDER if (ws := kanji.words_of(ch)) and ws[0]["level"] == lv)
+    n4, n3 = first("N4"), first("N3")
+    r = client.post("/kanji/lesson/done", json={"kanji": [n4, n3]}, headers=h).json()
+    with userdb.conn() as c:
+        levels = {vocab.BY_ID[x[0]]["level"] for x in c.execute("SELECT word_id FROM cards WHERE user_id=?", (uid,))}
+    assert kanji.words_of(n4)[0]["kanji"] in r["words_added"]       # the next level's word came along
+    assert "N4" in levels and "N3" not in levels                     # but nothing from further up

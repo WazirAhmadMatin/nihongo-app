@@ -5,10 +5,10 @@ import { useT } from './i18n'
 // The signed-in user (GET /me), for screens that need the open levels or the rōmaji setting.
 export const MeContext = createContext(null)
 export const useMe = () => useContext(MeContext) || {}
-// Levels the user can study now (N5 and N4 until N3–N1 are opened)
+// Levels the user can study now (only N5 until /me says more are open)
 export function useOpenLevels() {
   const { me } = useMe()
-  return me?.levels?.unlocked || ['N5', 'N4']
+  return me?.levels?.unlocked || ['N5']
 }
 // Rōmaji under N5 words, if the user turned it on
 export function useRomaji(level) {
@@ -17,6 +17,10 @@ export function useRomaji(level) {
 }
 
 export const LEVELS = [null, 'N5', 'N4', 'N3', 'N2', 'N1']
+// The jump-ahead test for a locked level, as quiz settings (20 questions, mixed types, no hearts)
+export const testPreset = lv => ({ test: lv, mode: 'meaning', level: null, topic: null, missed: false, count: 20, retry: false, timeLimit: 0 })
+// "N5" or "N5–N4": the levels a test for lv asks about
+export const levelsBelow = lv => { const l = LEVELS.slice(1, LEVELS.indexOf(lv)); return l.length > 1 ? `${l[0]}–${l[l.length - 1]}` : l[0] || '' }
 export const levelLabel = (l, t) => l == null ? t('all') : l === 'MY' ? t('mine') : l
 
 export function LevelTag({ level }) {

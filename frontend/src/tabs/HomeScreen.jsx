@@ -15,6 +15,7 @@ import Town from '../home/Town'
 import Tutor from '../home/Tutor'
 import { HS } from '../home/strings'
 import '../home/home.css'
+import { testPreset, levelsBelow } from '../levels'
 
 // Tap the cat: it purrs (or, after many taps, gets grumpy). Taps go to the server in batches.
 // The day's moments that move (the morning stretch plays once and stays sitting up); the
@@ -120,6 +121,26 @@ function LevelStep({ me, onOpen }) {
   return (
     <Tile glyph={<Icon name="trophy" size={22} />} cls="lv-tile" title={lv.next ? t('stepLevel', lv.next) : t('stepAllOpen')}
       sub={lv.next ? t('stepMedals', owned, lv.need) : ''} onClick={go} />
+  )
+}
+
+// Picked N4 or higher at the start, but only lower levels are open: offer the jump-ahead test
+function JumpCard({ me, onOpen }) {
+  const { t } = useT()
+  const goal = me?.home?.goal, L = me?.levels
+  const key = `jumpLater:${goal}`
+  const [later, setLater] = useState(() => { try { return !!localStorage.getItem(key) } catch { return false } })
+  if (!goal || !L?.test || !/^N[1-4]$/.test(goal) || L.unlocked.includes(goal) || L.test.tried_today?.includes(goal) || later) return null
+  function dismiss() { try { localStorage.setItem(key, '1') } catch { /* storage off */ } setLater(true) }
+  return (
+    <section className="today-card jump-card">
+      <b>{t('jumpTitle', goal)}</b>
+      <span className="muted">{t('jumpSub', goal, levelsBelow(goal))}</span>
+      <div className="jump-row">
+        <button className="btn" onClick={() => onOpen('quiz', { ...testPreset(goal), n: Date.now() })}>{t('testBtn', goal)}</button>
+        <button className="btn-plain" onClick={dismiss}>{t('jumpLater')}</button>
+      </div>
+    </section>
   )
 }
 
@@ -278,6 +299,7 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
           extra={allDone || (home?.promise && home.promise.have >= home.promise.need) ? <ShareButton /> : null} />
       )}
       {kana?.first && home?.promise && <section className="today-card"><PromiseLine p={home.promise} /></section>}
+      {!kana?.first && <JumpCard me={me} onOpen={onOpen} />}
 
       {exam != null && (
         <div className="chips">
@@ -291,7 +313,8 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
           sub={kana?.finished ? AS[lang].entryDone : AS[lang].entrySub} onClick={() => onOpen('kana')} />}
         <Tile glyph={<span className="jp" lang="ja">漢</span>} cls="kanji-tile" title={t('kanjiEntry')} hot={!!me?.kanji?.due}
           sub={me?.kanji?.due ? t('kanjiDue', me.kanji.due) : t('kanjiSub')} onClick={() => onOpen('kanji')} />
-        {!home?.promise && <LevelStep me={me} onOpen={onOpen} />}       {/* medals wait until the first week is over */}
+        {/* medals wait until the first week is over, unless the goal is above the open levels */}
+        {(!home?.promise || (/^N[1-4]$/.test(home?.goal || '') && !me?.levels?.unlocked?.includes(home.goal))) && <LevelStep me={me} onOpen={onOpen} />}
         {me?.features?.it && <Tile glyph="IT" cls="it-tile" title={<span className="jp" lang="ja">しごとの日本語</span>} sub={t('itSub')} onClick={() => onOpen('it')} />}
         {me?.features?.admin && <Tile glyph={<Icon name="chart" size={20} />} cls="admin-tile" title="Dashboard" sub="Owner only" onClick={() => onOpen('admin')} />}
       </div>

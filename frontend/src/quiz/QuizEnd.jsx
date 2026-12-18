@@ -243,7 +243,7 @@ async function shareScore(s, t) {
   api.event('share')
 }
 
-export default function QuizEnd({ summary, rewards, paw, pawTotal, onAgain, onReset, onRescueNext, onHome, trial = false, outOfHearts = null, onRefilled, hearts = null, level = null, planDone = false }) {
+export default function QuizEnd({ summary, rewards, paw, pawTotal, onAgain, onReset, onRescueNext, onHome, trial = false, test = null, outOfHearts = null, onRefilled, hearts = null, level = null, planDone = false }) {
   const s = summary
   const { t, num, lang } = useT()
   const hist = s.history || []
@@ -297,6 +297,13 @@ export default function QuizEnd({ summary, rewards, paw, pawTotal, onAgain, onRe
       {/* no paw points: the "score 75%" card only helps when it was close */}
       {s.total > 0 && (paw || s.pct >= 50) && <PawEarned paw={s.stopped ? null : paw} stopped={s.stopped} total={s.total} secs={s.time_limit || 0} pct={s.pct}
         have={pawTotal} refillCost={outOfHearts?.refill_cost ?? 100} />}
+
+      {test && (
+        <div className={`rescue-note test-note rv ${test.passed ? 'is-pass' : ''}`} style={{ '--d': '.95s' }} role="status">
+          <b>{test.passed ? t('testPass', test.level) : t('testFail', num(test.pct), num(test.need))}</b>
+          <span>{test.passed ? t('testPassSub') : t('testFailSub')}</span>
+        </div>
+      )}
 
       {outOfHearts && <OutOfHearts hearts={outOfHearts} ended onRefilled={onRefilled} />}
 
