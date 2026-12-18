@@ -1641,7 +1641,7 @@ main > .screen, main > .empty { animation: screen-in .22s ease-out both; }
 .word-voice.is-on { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
 .tango-meta .word-voice { margin-top: -6px; }
 .ex-line .word-voice.is-sentence { width: 28px; height: 28px; margin-inline-start: 8px; vertical-align: middle; }
-.ans-voice { display: flex; justify-content: flex-end; margin-bottom: 6px; }
+.ans-voice { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-bottom: 6px; }
 
 /* ── Motion ───────────────────────────────────────── */
 /* review deck: the leaving card and the next one share one spot */
@@ -1947,3 +1947,26 @@ main > .screen, main > .empty { animation: screen-in .22s ease-out both; }
 .settings .lv-chips { margin-top: 2px; }
 .settings .qdial { margin-top: 2px; }
 .settings-rows { margin-top: 18px; }
+
+/* "See it in anime" (Nadeshiko) */
+.word-voice.anime-btn { width: auto; border-radius: 999px; padding: 0 12px; gap: 6px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; }
+.anime-sheet { max-height: 86vh; overflow-y: auto; overscroll-behavior: contain; }
+.anime-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.anime-head h3 { margin: 0; font-size: 18px; }
+.anime-word { font-size: 20px; font-weight: 700; color: var(--accent); }
+.anime-note { margin: 4px 0; color: var(--hint); text-align: center; }
+.anime-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.anime-line { display: grid; gap: 4px; padding: 8px; border-radius: 16px; background: var(--sunken); }
+.anime-pic { position: relative; padding: 0; border: 0; background: #000; border-radius: 12px; overflow: hidden; cursor: pointer; aspect-ratio: 16 / 9; }
+.anime-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.anime-play { position: absolute; right: 8px; bottom: 8px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(0, 0, 0, .6); color: #fff; }
+.anime-play.is-on { background: var(--accent); color: var(--accent-text); }
+.anime-ja { margin: 4px 2px 0; font-size: 17px; line-height: 1.5; display: flex; flex-wrap: wrap; align-items: center; gap: 0; }
+.anime-ja mark { background: none; color: var(--accent); font-weight: 700; }
+.anime-ja .word-voice { margin-inline-start: 8px; width: 30px; height: 30px; }
+.anime-en { margin: 0 2px; font-size: 14px; color: var(--hint); }
+.anime-show { margin: 0 2px; font-size: 12px; color: var(--hint); opacity: .85; }
+.anime-credit { justify-self: center; display: inline-flex; align-items: center; gap: 4px; border: 0; background: none; color: var(--hint);
+  font-size: 13px; cursor: pointer; padding: 4px 8px; }
+.anime-credit b { color: var(--accent); }

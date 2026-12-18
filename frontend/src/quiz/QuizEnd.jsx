@@ -14,6 +14,7 @@ import { timerMode } from '../badges/badges'
 import { PAW_FROM } from '../paw'
 import CatSprite from '../CatSprite'
 import WordVoice from '../WordVoice'
+import AnimeButton from '../AnimeLines'
 import ResultTicket from './ResultTicket'
 import { navigate } from '../hooks/useTelegram'
 
@@ -164,7 +165,7 @@ function AnswerRow({ h, refEl, open, onToggle }) {
       </button>
       {open && (
         <div className="ans-more">
-          <div className="ans-voice"><WordVoice word={h.word} label={t('listen')} /></div>
+          <div className="ans-voice"><WordVoice word={h.word} label={t('listen')} /><AnimeButton word={h.word} /></div>
           <ul className="ans-opts">
             {h.choices.map(c => {
               const picked = c.text === h.picked

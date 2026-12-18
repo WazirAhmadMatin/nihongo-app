@@ -5,6 +5,7 @@ import { useT, meaningOf, exampleOf } from '../i18n'
 import { useFocus } from '../hooks/useTelegram'
 import Trail from '../Trail'
 import WordVoice, { stopVoice } from '../WordVoice'
+import AnimeButton from '../AnimeLines'
 import { m, AnimatePresence, useMotionValue, useTransform } from 'motion/react'
 import Press, { SPRING } from '../motion/Press'
 import CatSprite, { preloadSprites } from '../CatSprite'
@@ -233,6 +234,7 @@ export default function ReviewTab({ onDone, onQuiz }) {
             <div className="tango-sounds">
               <WordVoice word={w} label={t('listen')} text={t('wordBtn')} />
               {w.example_jp && <WordVoice word={w} part="sentence" label={t('listenSentence')} text={t('sentenceBtn')} />}
+              <AnimeButton word={w} />
             </div>
             {w.example_jp && (
               <>

@@ -76,6 +76,7 @@ export const api = {
     return get(`/words?${p}`)
   },
   word:        (id)    => get(`/words/${encodeURIComponent(id)}`),
+  anime:       (id)    => get(`/anime/${encodeURIComponent(id)}`),
   levels:      ()      => get('/levels'),
   topics:      (level) => get(`/topics?level=${level}`),
 

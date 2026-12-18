@@ -11,6 +11,7 @@ import { Example } from '../levels'
 import { api } from '../api'
 import { Art } from '../art'
 import WordVoice from '../WordVoice'
+import AnimeButton from '../AnimeLines'
 import CatSprite from '../CatSprite'
 import Icon from '../Icon'
 import { HS } from './strings'
@@ -30,7 +31,7 @@ function WordCard({ w, s, lang }) {
       <div className="tutor-card-word jp" lang="ja" style={{ fontSize: WORD_SIZE[Math.min([...(w.kanji || '')].length, 6)] }}>{w.kanji}</div>
       {w.reading && <div className="tutor-card-reading jp" lang="ja">({w.reading})</div>}
       <div className="tutor-card-meaning" dir="auto">{meaningOf(w, lang)}</div>
-      <div className="tutor-card-hear"><WordVoice word={w} label={s.tapHear} text={s.tapHear} /></div>
+      <div className="tutor-card-hear"><WordVoice word={w} label={s.tapHear} text={s.tapHear} /><AnimeButton word={w} /></div>
     </div>
   )
 }

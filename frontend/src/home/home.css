@@ -202,7 +202,7 @@
 .tutor-card-word { font-size: 60px; font-weight: 600; line-height: 1.15; margin-top: 4px; word-break: keep-all; overflow-wrap: anywhere; }
 .tutor-card-reading { color: var(--hint); font-size: 17px; }
 .tutor-card-meaning { font: 700 19px var(--display); margin-top: 4px; }
-.tutor-card-hear { display: flex; justify-content: center; margin-top: 8px; }
+.tutor-card-hear { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .tutor-sentence {
   width: min(300px, 80%); padding: 12px 14px; border-radius: 18px; background: var(--surface); border: 1px solid var(--edge-soft); box-shadow: var(--shadow);
 }
