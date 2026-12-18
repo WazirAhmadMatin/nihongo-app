@@ -10,6 +10,7 @@
 // (their free key has a monthly quota).
 // Pictures and audio play straight from Nadeshiko's servers (Nadeshiko has no video clips).
 import { useEffect, useRef, useState } from 'react'
+import { music } from './music'
 import { createPortal } from 'react-dom'
 import { api } from './api'
 import CatSprite, { hasSprite } from './CatSprite'
@@ -135,6 +136,11 @@ function Sheet({ word, onClose }) {
   const audio = useRef(null)
   const touch = useRef(null)
   const auto = useRef(false)
+
+  useEffect(() => {                  // the app's music fades out while the card is open
+    music.duck('anime-card', true)
+    return () => music.duck('anime-card', false)
+  }, [])
 
   useEffect(() => {                  // the shared audio element, with this sheet's listeners
     const a = audio.current = sharedAudio()
