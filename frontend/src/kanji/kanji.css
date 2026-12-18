@@ -585,9 +585,12 @@
   color: #0f8a7b; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .4); }
 .kt-stone.is-star .kt-badge { color: #fff; background: #f4b738; }
 .kt-badge.is-lock { color: #e6e9ee; background: #49505a; }
-/* the cat stands on the road just behind the gold stone (drawn first, so the stone covers its feet) */
-.kt-cat { position: absolute; left: 0; top: calc(var(--stone) * -1.75); transform: translateX(-50%); pointer-events: none;
-  filter: drop-shadow(0 5px 5px rgba(0, 0, 0, .5)); }
+/* our lantern cat on its own spot of road, feet on the road point; it walks there from the spot before */
+.kt-cat { position: absolute; z-index: 2; width: 0; height: 0; pointer-events: none; animation: kt-walk 1.5s ease-in-out .3s both; }
+.kt-cat.is-sat { animation: none; }
+.kt-cat .cat-sprite { position: absolute; left: 0; bottom: 0; transform: translate(-50%, 12%); filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .35)); }
+@keyframes kt-walk { from { left: var(--x0); top: var(--y0); } }
+@media (prefers-reduced-motion: reduce) { .kt-cat { animation: none; } }
 
 /* a paper lantern standing on the road, its lesson label right under it */
 .kt-lantern { position: absolute; left: 0; top: 0; transform: translate(-50%, -62%); display: flex; flex-direction: column; align-items: center;

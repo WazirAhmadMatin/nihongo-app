@@ -6,7 +6,7 @@
 // bar, so the Continue button and the top bar never cover the page or Telegram's buttons.
 //
 //   done     teal stone with a check (a gold star once mastered)
-//   current  the gold stone, with the cat holding a lantern right behind it
+//   current  the gold stone; our lantern cat walks up the road and sits on its own spot just before it
 //   next     the rest of this lesson: pale stones with a gold rim
 //   locked   the next lesson: grey stones with a padlock (they still open their kanji page)
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -117,6 +117,7 @@ export default function TownMap({ o, s, onOpen, go, onPractice, onAll, tools }) 
     for (const k of learned.slice(here < 0 ? -12 : -PAST)) out.push(['stone', k, o.states[k] === '1' ? 'is-done' : 'is-done is-star'])
     fresh.forEach((k, j) => {
       if (j % LESSON === 0) out.push(['lantern', lesson + j / LESSON, j === 0 ? 'is-lit' : ''])
+      if (j === 0) out.push(['cat'])
       out.push(['stone', k, j === 0 ? 'is-here' : j < LESSON ? 'is-next' : 'is-locked'])
     })
     return out
@@ -124,6 +125,9 @@ export default function TownMap({ o, s, onOpen, go, onPractice, onAll, tools }) 
   const step = 0.96 / (Math.max(items.length, 12) - 1)
   const spots = items.map((it, i) => [it, along(0.02 + i * step)])
   const hereAt = (spots.find(([it]) => it[2] === 'is-here') || spots[spots.length - 1] || [null, [50, 50]])[1]
+  const catIdx = spots.findIndex(([it]) => it[0] === 'cat')
+  // the cat walks up from the spot before its own (seen from behind), then sits and faces us
+  const [sat, setSat] = useState(() => !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
 
   // the box fills the screen from its top down to the tab bar
   const box = useRef(null)
@@ -165,8 +169,6 @@ export default function TownMap({ o, s, onOpen, go, onPractice, onAll, tools }) 
     return (
       <div key={`k${k}`} className={`kt-spot ${cls === 'is-here' ? 'is-top' : ''}`} style={{ left: `${x}%`, top: `${y}%` }}>
         {lv && <span className={`kt-lv ${side}`} style={{ '--lv': `var(--${lv === 'Other' ? 'MY' : lv})` }}>{lv === 'Other' ? '+' : lv}</span>}
-        {/* the cat stands on the road right behind the gold stone, so it is never off the path */}
-        {cls === 'is-here' && <CatSprite name="lantern" size={58} className="kt-cat" />}
         <button className={`kt-stone ${cls}`} lang="ja" onClick={() => { haptic(); onOpen(ch) }}
           aria-label={`${ch}: ${s.states[['new', 'learning', 'mastered', 'locked'][+st]]}`}>
           <span className="jp">{ch}</span>
@@ -205,7 +207,16 @@ export default function TownMap({ o, s, onOpen, go, onPractice, onAll, tools }) 
         <div className="kt-pic" dir="ltr">
           {TILES.map(([src, th]) => <img key={src} src={src} width={IW} height={th} alt="" decoding="async" />)}
           {o.learned > 0 && board(START_SIGN, s.townLearned(num(o.learned)), 'start')}
-          {spots.map(([it, at]) => (it[0] === 'stone' ? stone(it, at) : lantern(it, at)))}
+          {spots.map(([it, at]) => (it[0] === 'stone' ? stone(it, at) : it[0] === 'lantern' ? lantern(it, at) : null))}
+          {catIdx >= 0 && (() => {
+            const [x1, y1] = spots[catIdx][1], [x0, y0] = catIdx > 0 ? spots[catIdx - 1][1] : [x1, y1 + 3]
+            return (
+              <div className={`kt-cat ${sat ? 'is-sat' : ''}`} onAnimationEnd={e => e.target === e.currentTarget && setSat(true)}
+                style={{ '--x0': `${x0}%`, '--y0': `${y0}%`, left: `${x1}%`, top: `${y1}%` }}>
+                <CatSprite name={sat ? "sit" : "walkaway"} size={60} />
+              </div>
+            )
+          })()}
           {board(END_SIGN, here < 0 ? s.townAllDone : s.townAhead(num(ahead)), 'end')}
         </div>
       </div>
