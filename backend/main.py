@@ -113,6 +113,7 @@ class QuizStartRequest(BaseModel):
     trial: bool = False          # Maneki Legend's Final Trial
     rescue: bool = False         # a streak rescue challenge (costs no hearts)
     test: Optional[str] = None   # a jump-ahead test for this locked level (costs no hearts)
+    today: bool = False          # the daily path's quiz: the words met today
 
 class EventRequest(BaseModel):
     name: str
@@ -355,7 +356,7 @@ def get_me(uid: int = Depends(me)):
         "rewards": {k: r.get(k) for k in ("paw", "naps", "rescue", "nap_used", "rank")},
         "new_badges": r["new_badges"],
         "features": {"it": it_japanese.allowed(uid), "admin": is_owner(uid)},
-        "kanji": {"due": kanji.due_count(uid)},
+        "kanji": kanji.today_step(uid),       # the kanji stop of today's path (due, next lesson)
         "kana": kana.status(uid),
         "home": home.summary(uid, user),
     }
@@ -814,6 +815,9 @@ def next_card(uid: int, q: dict) -> dict:
     return card
 
 
+TODAY_MIN = 4          # fewer words met today: the path's quiz is the usual one at the user's level
+
+
 @app.post("/quiz/start")
 def quiz_start(req: QuizStartRequest, uid: int = Depends(me)):
     if req.mode not in QUIZ_MODES:
@@ -850,7 +854,12 @@ def quiz_start(req: QuizStartRequest, uid: int = Depends(me)):
         card = next_card(uid, q)
         userdb.save_quiz(uid, q)
         return card
-    if req.missed_only:
+    today_ids = userdb.met_today(uid) if req.today else []
+    if len(today_ids) >= TODAY_MIN:             # the daily path's quiz: today's words (else the usual quiz)
+        words = [BY_ID[wid] for wid in today_ids]
+        req = req.model_copy(update={"total": min(req.total, len(words)), "level": None, "topic": None,
+                                     "missed_only": False})
+    elif req.missed_only:
         words = [w for wid in wrong if (w := BY_ID.get(wid))]
         if req.level:
             words = [w for w in words if w["level"] == req.level.upper()]
