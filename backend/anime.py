@@ -132,7 +132,7 @@ def used_today() -> tuple[int, int]:
 
 # ── cache ──────────────────────────────────────────────────────────────────────
 def _ck(term: str) -> str:
-    return hashlib.sha256(("v2\x1f" + term).encode()).hexdigest()[:40]    # v2: drops answers cached by v1
+    return hashlib.sha256(("v3\x1f" + term).encode()).hexdigest()[:40]    # v3: answers with readings
 
 
 def cached(term: str, now: float | None = None) -> list | None:
@@ -214,6 +214,58 @@ def _parts(highlight: str, content: str) -> list[list]:
     return out
 
 
+def _mark_ranges(highlight: str) -> list[tuple[int, int]]:
+    """Character ranges of the plain text that <mark> wrapped."""
+    out, pos, start = [], 0, None
+    for piece in re.split(r"(</?mark>)", highlight or ""):
+        if piece == "<mark>":
+            start = pos
+        elif piece == "</mark>":
+            if start is not None:
+                out.append((start, pos))
+            start = None
+        else:
+            pos += len(re.sub(r"<[^>]*>", "", piece))
+    return out
+
+
+def _ruby(content: str, highlight: str, tokens) -> list[list]:
+    """The line as [text, marked, reading] pieces, readings over kanji only (from Nadeshiko's tokens).
+    Falls back to _parts (no readings) when the tokens don't line up with the text."""
+    marks = _mark_ranges(highlight) if highlight and "<mark>" in highlight else []
+    hit = lambda b, e: int(any(b < me and e > mb for mb, me in marks))
+    if not isinstance(tokens, list) or not tokens:
+        return [[t, m, ""] for t, m in _parts(highlight, content)]
+    out, pos = [], 0
+    try:
+        for tok in sorted(tokens, key=lambda t: t["b"]):
+            b, e = int(tok["b"]), int(tok["e"])
+            if b < pos or e > len(content) or b > e:
+                raise ValueError("overlap")
+            if b > pos:
+                out.append([content[pos:b], hit(pos, b), ""])
+            pieces = tok.get("f") or [{"t": content[b:e]}]
+            if "".join(str(p.get("t", "")) for p in pieces) != content[b:e]:
+                pieces = [{"t": content[b:e]}]
+            m = hit(b, e)
+            for p in pieces:
+                r = str(p.get("r") or "")
+                out.append([str(p["t"]), m, r if _KANJI.search(str(p["t"])) else ""])
+            pos = e
+        if pos < len(content):
+            out.append([content[pos:], hit(pos, len(content)), ""])
+    except (KeyError, TypeError, ValueError):
+        return [[t, m, ""] for t, m in _parts(highlight, content)]
+    # join neighbours that have no reading and the same mark, so the app draws fewer spans
+    joined = []
+    for t, m, r in out:
+        if joined and not r and not joined[-1][2] and joined[-1][1] == m:
+            joined[-1][0] += t
+        elif t:
+            joined.append([t, m, r])
+    return joined
+
+
 def _https(url) -> str:
     return url if isinstance(url, str) and url.startswith("https://") else ""
 
@@ -237,7 +289,7 @@ def _clean(data: dict) -> list[dict]:
         en = s.get("textEn") or {}
         items.append({
             "id":      str(s.get("publicId") or ""),
-            "ja":      _parts((s.get("textJa") or {}).get("highlight") or "", ja),
+            "ja":      _ruby(ja, (s.get("textJa") or {}).get("highlight") or "", (s.get("textJa") or {}).get("tokens")),
             "en":      (en.get("content") or "")[:300],
             "en_mt":   bool(en.get("isMachineTranslated")),
             "image":   _https(urls.get("imageUrl")),

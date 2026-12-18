@@ -87,7 +87,7 @@ def test_safe_only_one_per_show_and_cached(client, user, nade):
     assert len(items) == anime.SHOW
     assert [i["id"] for i in items] == ["s1", "s5", "s6", "s7"]   # s2 same show, s3/s4 not SAFE
     assert items[0]["show"] == "Cat Show" and items[0]["episode"] == 3
-    assert items[0]["ja"] == [["猫", 1], ["がいる", 0]]
+    assert items[0]["ja"] == [["猫", 1, ""], ["がいる", 0, ""]]
     assert all("<" not in p[0] for i in items for p in i["ja"])   # HTML never passed on
     assert items[0]["image"].startswith("https://") and "video" not in items[0]
     # second ask (any user) is served from the cache
@@ -166,3 +166,17 @@ def test_admin_line_shows_last_error(nade):
 def test_lowercase_rating_is_read():
     data = {"segments": [{**seg(1), "contentRating": "safe", "status": "active"}], "includes": {}}
     assert len(anime._clean(data)) == 1
+
+
+def test_readings_from_tokens():
+    content = "猫が食べた"
+    toks = [{"s": "猫", "b": 0, "e": 1, "f": [{"t": "猫", "r": "ねこ"}]},
+            {"s": "が", "b": 1, "e": 2},
+            {"s": "食べた", "b": 2, "e": 5, "f": [{"t": "食", "r": "た"}, {"t": "べた"}]}]
+    out = anime._ruby(content, "<mark>猫</mark>が食べた", toks)
+    assert out == [["猫", 1, "ねこ"], ["が", 0, ""], ["食", 0, "た"], ["べた", 0, ""]]
+    # tokens that don't match the text: no readings, still marked
+    bad = [{"s": "x", "b": 0, "e": 9}]
+    assert anime._ruby(content, "<mark>猫</mark>が食べた", bad) == [["猫", 1, ""], ["が食べた", 0, ""]]
+    # kana pieces never get a reading
+    assert anime._ruby("ねこ", "", [{"b": 0, "e": 2, "f": [{"t": "ねこ", "r": "ねこ"}]}]) == [["ねこ", 0, ""]]
