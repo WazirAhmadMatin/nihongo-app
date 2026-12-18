@@ -127,6 +127,7 @@ export function useBackDepth() {
 }
 
 // Move to another main screen from anywhere (App listens): goes through the same leave check as a tab tap
-export function navigate(path, preset = null) {
-  window.dispatchEvent(new CustomEvent('nav', { detail: { path, preset } }))
+// intent: what the new screen shows first, e.g. { kanjiPractice: '日' } (kept in visit.js)
+export function navigate(path, preset = null, intent = null) {
+  window.dispatchEvent(new CustomEvent('nav', { detail: { path, preset, intent } }))
 }

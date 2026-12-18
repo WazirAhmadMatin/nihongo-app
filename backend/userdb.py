@@ -727,13 +727,18 @@ def stats(user_id: int) -> dict:
                         (user_id,)).fetchone()
         missed = c.execute("""SELECT word_id, COUNT(*) n FROM reviews WHERE user_id=? AND correct=0
                               GROUP BY word_id ORDER BY n DESC, MAX(ts) DESC LIMIT 10""", (user_id,)).fetchall()
-    per = {lv: {"level": lv, "total": len(vocab.filter_words(lv)), "learning": 0, "mastered": 0}
+        states = word_states(c, user_id)
+    # known / learning: the app's one rule (word_states); mastered: a card three weeks or more away
+    per = {lv: {"level": lv, "total": len(vocab.filter_words(lv)), "known": 0, "learning": 0, "mastered": 0}
            for lv in vocab.LEVELS}
+    for wid, st in states.items():
+        w = vocab.BY_ID.get(wid)
+        if w and w["level"] in per:
+            per[w["level"]][st] += 1
     for cd in cards:
         w = vocab.BY_ID.get(cd["word_id"])
-        if not w or (cd["reps"] == 0 and cd["ivl"] == 0):
-            continue
-        per[w["level"]]["mastered" if cd["ivl"] >= MASTERED_DAYS else "learning"] += 1
+        if w and w["level"] in per and cd["ivl"] >= MASTERED_DAYS:
+            per[w["level"]]["mastered"] += 1
     exam = user.get("exam_date")
     return {
         "streak": streak(user_id, user),
@@ -870,17 +875,68 @@ LADDER = vocab.LEVELS                       # N5, N4, N3, N2, N1
 PATH_NEED = 3
 
 
+# ── What a learner knows: ONE rule for the whole app ─────────────────────────
+# Home, Progress, the kanji pages, the word page and the level medals all count a word the same way:
+#   known    = the latest answer to it (a review or a quiz) was right
+#   learning = met (in the cards, or answered once) but not known
+#   new      = never met
+# A future section (grammar points) should keep the same three states.
+def _latest(c, user_id: int, ids=None) -> dict:
+    """{word_id: latest answer right (1/0)}, for all the user's words or only `ids`"""
+    sql, args = "SELECT word_id, correct FROM reviews WHERE user_id=?", [user_id]
+    if ids is not None:
+        ids = list(ids)
+        if not ids:
+            return {}
+        sql += f" AND word_id IN ({','.join('?' * len(ids))})"
+        args += ids
+    last = {}
+    for wid, ok in c.execute(sql + " ORDER BY ts", args):
+        last[wid] = ok
+    return last
+
+
+def word_states(c, user_id: int, ids=None) -> dict:
+    """{word_id: "known" | "learning"} for every word met (only `ids` if given); missing = new"""
+    last = _latest(c, user_id, ids)
+    sql, args = "SELECT word_id FROM cards WHERE user_id=?", [user_id]
+    if ids is not None:
+        ids = list(ids)
+        if not ids:
+            return {}
+        sql += f" AND word_id IN ({','.join('?' * len(ids))})"
+        args += ids
+    out = {r[0]: "learning" for r in c.execute(sql, args)}
+    for wid, ok in last.items():
+        out[wid] = "known" if ok else "learning"
+    return out
+
+
 def known_per_level(c, user_id: int) -> dict:
     """{level: words whose latest answer (quiz or review) was right}"""
-    last = {}
-    for wid, ok in c.execute("SELECT word_id, correct FROM reviews WHERE user_id=? ORDER BY ts", (user_id,)):
-        last[wid] = ok
     out = {lv: 0 for lv in vocab.LEVELS}
-    for wid, ok in last.items():
+    for wid, ok in _latest(c, user_id).items():
         w = vocab.BY_ID.get(wid)
         if w and ok and w["level"] in out:
             out[w["level"]] += 1
     return out
+
+
+def word_record(user_id: int, word_id: str) -> dict:
+    """The word page's "you and this word": state, the card, and every answer so far"""
+    with conn() as c:
+        card = c.execute("SELECT ivl, due, reps FROM cards WHERE user_id=? AND word_id=?",
+                         (user_id, word_id)).fetchone()
+        rows = c.execute("SELECT day, correct FROM reviews WHERE user_id=? AND word_id=? ORDER BY ts",
+                         (user_id, word_id)).fetchall()
+    state = "new"
+    if card or rows:
+        state = "known" if rows and rows[-1][1] else "learning"
+    misses = [r[0] for r in rows if not r[1]]
+    return {"state": state, "in_cards": bool(card), "due": card["due"] if card else None,
+            "interval": round(card["ivl"]) if card else 0,
+            "answers": len(rows), "right": sum(1 for r in rows if r[1]),
+            "last_miss": misses[-1] if misses else None}
 
 
 def levels(user_id: int, user: Optional[dict] = None) -> dict:

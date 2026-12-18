@@ -8,6 +8,7 @@ import { Art } from '../art'
 import LevelPath from '../badges/LevelPath'
 import { visit } from '../visit'
 import Loading from '../Loading'
+import { wordLink } from '../lookup'
 import CatSprite from '../CatSprite'
 
 const WEEKS = 18
@@ -168,10 +169,10 @@ export default function StatsTab({ onQuizMissed, onStartQuiz }) {
               <div className="row" key={lv.level} style={{ display: 'block' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                   <span className="lv" style={{ '--lv': `var(--${lv.level})`, fontSize: 14 }}>{lv.level}</span>
-                  <span className="row-sub">{t('knownOf', lv.mastered, lv.learning, lv.total)}</span>
+                  <span className="row-sub">{t('knownOf', lv.known, lv.learning, lv.total)}</span>
                 </div>
                 <div className="bar" dir="ltr">
-                  <span style={{ width: `${(lv.mastered / lv.total) * 100}%`, background: `var(--${lv.level})` }} />
+                  <span style={{ width: `${(lv.known / lv.total) * 100}%`, background: `var(--${lv.level})` }} />
                   <span style={{ width: `${(lv.learning / lv.total) * 100}%`, background: `color-mix(in srgb, var(--${lv.level}) 35%, transparent)` }} />
                 </div>
               </div>
@@ -183,7 +184,7 @@ export default function StatsTab({ onQuizMissed, onStartQuiz }) {
           {s.most_missed.length > 0 ? (
             <div className="group">
               {s.most_missed.map(w => (
-                <div className="row" key={w.id}>
+                <div className="row" key={w.id} {...wordLink(w)}>
                   <bdi className="jp" style={{ fontSize: 20, fontWeight: 600, minWidth: 64 }}>{w.kanji}</bdi>
                   <div className="row-main">
                     <div className="row-sub" style={{ marginTop: 0 }}>{w.reading && <bdi className="jp">{w.reading}</bdi>}{w.reading ? ': ' : ''}{meaningOf(w, lang)}</div>

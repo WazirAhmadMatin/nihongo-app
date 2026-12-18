@@ -152,17 +152,33 @@ def detail(uid: int, ch: str) -> dict:
     with conn() as c:
         card = c.execute("SELECT * FROM kanji_cards WHERE user_id=? AND kanji=?", (uid, ch)).fetchone()
         ids = [w["id"] for w in out["words"]]
-        known = set()
+        states = userdb.word_states(c, uid, ids)          # the app's one "known" rule
+        in_cards = set()
         if ids:
             q = ",".join("?" * len(ids))
-            known = {r[0] for r in c.execute(f"SELECT word_id FROM cards WHERE user_id=? AND reps>0 AND word_id IN ({q})",
-                                             (uid, *ids))}
+            in_cards = {r[0] for r in c.execute(f"SELECT word_id FROM cards WHERE user_id=? AND word_id IN ({q})",
+                                                (uid, *ids))}
     out["state"] = state_of(dict(card) if card else None)
     out["due"] = card["due"] if card else None
-    out["known_words"] = len(known)
+    out["known_words"] = sum(1 for st in states.values() if st == "known")
     for w in out["words"]:
-        w["known"] = w["id"] in known
+        w["state"] = states.get(w["id"], "new")
+        w["known"] = w["state"] == "known"
+        w["in_cards"] = w["id"] in in_cards
     return out
+
+
+def in_word(uid: int, text: str) -> list[dict]:
+    """The kanji of a word that have a kanji page, each with this learner's state (for the word page)"""
+    chars = list(dict.fromkeys(ch for ch in text or "" if ch in K))
+    if not chars:
+        return []
+    with conn() as c:
+        q = ",".join("?" * len(chars))
+        cards = {r["kanji"]: dict(r) for r in c.execute(
+            f"SELECT * FROM kanji_cards WHERE user_id=? AND kanji IN ({q})", (uid, *chars))}
+    return [{"kanji": ch, "kw": K[ch]["kw"], "fa": K[ch]["fa"], "level": K[ch]["lv"],
+             "state": state_of(cards.get(ch))} for ch in chars]
 
 
 # ── Plan and overview ─────────────────────────────────────────────────────────

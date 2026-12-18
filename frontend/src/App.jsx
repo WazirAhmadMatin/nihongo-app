@@ -16,6 +16,7 @@ import { AlphabetGate } from './kana/Ask'
 import { reloadOnce } from './update'
 import { stopAllSounds } from './sounds'
 import Loading from './Loading'
+import LookUp from './LookUp'
 
 startTracking()
 
@@ -177,9 +178,10 @@ export default function App() {
   // intent: what the new screen should show first, e.g. { statsView: 'badges' }
   const open = (p, quizPreset = null, intent = null) => {
     if (p === null) return goHome()
-    if (p === path && !quizPreset) { goBack(); return }       // its own tab again: back to the section's front page
+    if (p === path && !quizPreset && !intent) { goBack(); return }       // its own tab again: back to the section's front page
     confirmLeave(() => {
       resetVisit(intent)                                      // a new screen starts on its front page, options folded
+      if (p === path) setVisitNo(n => n + 1)                  // same screen with a new intent: start it again
       setPreset(quizPreset)
       setPath(p); window.scrollTo(0, 0)
       history.replaceState(null, '', `#${p}`)
@@ -190,7 +192,7 @@ export default function App() {
 
   // navigate('review') from inside a screen (e.g. "Review cards to earn hearts")
   useEffect(() => {
-    const on = e => openRef.current(e.detail.path, e.detail.preset ? { ...e.detail.preset, n: Date.now() } : null)
+    const on = e => openRef.current(e.detail.path, e.detail.preset ? { ...e.detail.preset, n: Date.now() } : null, e.detail.intent)
     window.addEventListener('nav', on)
     return () => window.removeEventListener('nav', on)
   }, [])
@@ -267,6 +269,7 @@ export default function App() {
           )
         })}
       </nav>
+      <LookUp path={path} />
       <BadgePopup />
     </div>
     )}

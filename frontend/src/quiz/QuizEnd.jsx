@@ -15,6 +15,8 @@ import { PAW_FROM } from '../paw'
 import CatSprite from '../CatSprite'
 import WordVoice from '../WordVoice'
 import AnimeButton from '../AnimeLines'
+import { wordLink } from '../lookup'
+import Icon from '../Icon'
 import ResultTicket from './ResultTicket'
 import { navigate } from '../hooks/useTelegram'
 
@@ -165,7 +167,9 @@ function AnswerRow({ h, refEl, open, onToggle }) {
       </button>
       {open && (
         <div className="ans-more">
-          <div className="ans-voice"><WordVoice word={h.word} label={t('listen')} /><AnimeButton word={h.word} /></div>
+          <div className="ans-voice"><WordVoice word={h.word} label={t('listen')} /><AnimeButton word={h.word} />
+            <button type="button" className="word-voice is-pill" aria-label={t('moreLabel')} {...wordLink(h.word)}>
+              <Icon name="book" size={18} /><span>{t('moreBtn')}</span></button></div>
           <ul className="ans-opts">
             {h.choices.map(c => {
               const picked = c.text === h.picked
@@ -210,7 +214,7 @@ function ToRemember({ words }) {
       <ul>
         {list.map(h => (
           <li key={h.word.id}>
-            <span className="remember-w">
+            <span className="remember-w" {...wordLink(h.word)}>
               <span className="remember-jp jp" lang="ja" dir="ltr">{h.word.kanji}</span>
               {h.word.reading && h.word.reading !== h.word.kanji && <span className="remember-read jp" lang="ja" dir="ltr">{h.word.reading}</span>}
             </span>

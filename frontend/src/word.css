@@ -1,0 +1,42 @@
+/* The word page (WordSheet.jsx): a sheet from the bottom, like the kanji page, over any screen */
+.ws-back { position: fixed; inset: 0; z-index: 62; background: rgba(8, 12, 16, .55); display: flex; align-items: flex-end; justify-content: center;
+  animation: ws-fade .18s ease-out; }
+.ws-sheet { position: relative; width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; overscroll-behavior: contain;
+  background: var(--bg); border-radius: 26px 26px 0 0; padding: 18px 16px calc(24px + env(safe-area-inset-bottom));
+  animation: ws-up .25s cubic-bezier(.2, .9, .3, 1); }
+@keyframes ws-fade { from { opacity: 0 } }
+@keyframes ws-up { from { transform: translateY(40px); opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .ws-back, .ws-sheet { animation: none; } }
+.ws-close { position: absolute; top: 12px; inset-inline-end: 12px; }
+.ws-prev { position: absolute; top: 16px; inset-inline-start: 16px; display: inline-flex; align-items: center; gap: 4px; }
+.ws-prev-ic { transform: scaleX(-1); }
+.ws-hero { text-align: center; padding: 18px 8px 6px; }
+.ws-reading { color: var(--hint); font-size: 17px; }
+.ws-word { font-size: clamp(40px, 13vw, 64px); line-height: 1.15; font-weight: 600; overflow-wrap: anywhere; }
+.ws-mean { font: 600 19px var(--display); margin: 4px 0 12px; }
+.ws-chips { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; }
+.ws-status { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin: 16px 0 6px; padding: 12px 14px;
+  border-radius: var(--r-md); background: var(--sunken); }
+.ws-status.is-known { background: var(--mint-soft); }
+.ws-status.is-learning { background: var(--accent-soft); }
+.ws-status > div { display: grid; gap: 2px; min-width: 0; }
+.ws-status b { font: 600 16px var(--display); }
+.ws-status span, .ws-status small { color: var(--hint); font-size: 13.5px; }
+.ws-in { color: var(--accent); font-weight: 700; font-size: 13.5px; white-space: nowrap; }
+.ws-in.is-off { color: var(--hint); font-weight: 500; white-space: normal; text-align: end; }
+.ws-add { flex: none; }
+.ws-block { margin-top: 14px; }
+.ws-kanji { display: grid; gap: 8px; }
+.ws-k { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface);
+  border: 1px solid var(--edge-soft); color: var(--text); font: inherit; text-align: start; cursor: pointer; }
+.ws-k-g { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; font-size: 30px; background: var(--sun-soft); flex: none; }
+.ws-k.is-learning .ws-k-g, .ws-k.is-mastered .ws-k-g, .ws-k.is-locked .ws-k-g { background: var(--mint-soft); }
+.ws-k-t { display: grid; flex: 1; min-width: 0; }
+.ws-k-t b { font-size: 15px; }
+.ws-k-t small { color: var(--hint); font-size: 12.5px; }
+.ws-k.is-learning small, .ws-k.is-mastered small, .ws-k.is-locked small { color: var(--ok); font-weight: 600; }
+.ws-k-go { color: var(--hint); flex: none; }
+[dir="rtl"] .ws-k-go { transform: scaleX(-1); }
+/* any word on screen that opens its page */
+[data-word-link] { cursor: pointer; border-radius: 6px; }
+[data-word-link]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

@@ -6,6 +6,8 @@ import { useFocus } from '../hooks/useTelegram'
 import Trail from '../Trail'
 import WordVoice, { stopVoice } from '../WordVoice'
 import AnimeButton from '../AnimeLines'
+import { wordLink } from '../lookup'
+import Icon from '../Icon'
 import { m, AnimatePresence, useMotionValue, useTransform } from 'motion/react'
 import Press, { SPRING } from '../motion/Press'
 import CatSprite, { preloadSprites } from '../CatSprite'
@@ -235,6 +237,9 @@ export default function ReviewTab({ onDone, onQuiz }) {
               <WordVoice word={w} label={t('listen')} text={t('wordBtn')} />
               {w.example_jp && <WordVoice word={w} part="sentence" label={t('listenSentence')} text={t('sentenceBtn')} />}
               <AnimeButton word={w} />
+              <button type="button" className="word-voice is-pill" aria-label={t('moreLabel')} {...wordLink(w)}>
+                <Icon name="book" size={18} /><span>{t('moreBtn')}</span>
+              </button>
             </div>
             {w.example_jp && (
               <>

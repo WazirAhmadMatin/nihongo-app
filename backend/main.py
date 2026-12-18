@@ -298,10 +298,15 @@ def get_words(level: Optional[str] = None, topic: Optional[int] = None,
 
 @app.get("/words/{word_id}")
 def get_word(word_id: str, uid: int = Depends(me)):
+    """The word page, the same wherever a word is tapped: the word, the learner's record with it
+    (the app's one known/learning/new rule) and its kanji, each linking to its kanji page."""
     w = userdb.get_word(uid, word_id)
     if not w:
         raise HTTPException(404, "Word not found.")
-    return public(w)
+    lv = w.get("level")
+    can_add = lv not in vocab.LEVELS or lv in open_levels(uid)
+    return {**public(w), "me": {**userdb.word_record(uid, word_id), "can_add": can_add},
+            "kanji_in": kanji.in_word(uid, w.get("kanji", ""))}
 
 @app.get("/anime/{word_id}")
 def anime_lines(word_id: str, peek: int = 0, uid: int = Depends(me)):
