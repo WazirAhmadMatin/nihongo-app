@@ -14,10 +14,10 @@ Quota (their free key: 10,000 requests a month, 150 a minute, Dec 2026):
   • ANIME_DAILY_LIMIT (default 300) → calls a day for the whole app (UTC), about 9,000 a month.
   • ANIME_MINUTE_LIMIT (default 60) → calls a minute for the whole app.
   • ANIME_PER_USER (default 40)     → calls a day for one user (cached words are free).
-  • answers are cached per word and shared by everybody: fresh for ANIME_CACHE_DAYS (default 120),
+  • answers are cached per word and shared by everybody: kept for good (ANIME_CACHE_DAYS, default 0 = never expire),
     and an older answer is still shown whenever a new call can't be made (budget used up,
     Nadeshiko down), so a word that was ever found never comes back empty. A word with no lines
-    is remembered for ANIME_EMPTY_HOURS (default 72).
+    is remembered for ANIME_EMPTY_HOURS (default 720, 30 days).
   • one call keeps up to KEEP lines (one per show first), so more scenes can be shown later with
     no extra calls; the app gets SHOW of them for now.
   • a call is counted BEFORE it is made; a 429 from Nadeshiko closes the rest of the day.
@@ -25,8 +25,8 @@ Quota (their free key: 10,000 requests a month, 150 a minute, Dec 2026):
 
 Background fill (Matin, Dec 18: "as close to unlimited as the free key allows"):
   • /anime-fill/run (CRON_SECRET; GitHub Actions calls it every 30 minutes) looks up words nobody
-    has opened yet, one call per word, N5 first, then N4, IT, N3, N2, N1. Once every word has an
-    answer it re-asks the oldest ones before they go stale, so a tap almost never needs a call.
+    has opened yet, one call per word, N5 first, then N4, IT, N3, N2, N1. Answers are kept for good,
+    so once every word has one the fill stops calling (ANIME_REFRESH_DAYS > 0 re-asks old ones).
   • ANIME_FILL_DAILY (default 200) → fill calls a day; ANIME_FILL_BATCH (default 6) → per run.
   • the fill also counts in ANIME_DAILY_LIMIT and stops ANIME_FILL_ROOM (default 100) calls short
     of it, so live taps always keep room. 300 a day ≈ 9,000 a month, under the 10,000 key limit.
@@ -175,8 +175,10 @@ def _stored(term: str, now: float | None = None) -> tuple[list, bool] | None:
     if not row:
         return None
     items = json.loads(row[0])
-    ttl = (_limit("ANIME_CACHE_DAYS", 120) * 86400 if items
-           else _limit("ANIME_EMPTY_HOURS", 72) * 3600)
+    if items and not _limit("ANIME_CACHE_DAYS", 0):
+        return items, True                       # found lines are kept for good (Matin, Dec 18)
+    ttl = (_limit("ANIME_CACHE_DAYS", 0) * 86400 if items
+           else _limit("ANIME_EMPTY_HOURS", 720) * 3600)
     return items, now - float(row[1]) < ttl
 
 
@@ -419,7 +421,9 @@ def scene_text(item: dict) -> str:
 
 
 # ── background fill ────────────────────────────────────────────────────────────
-REFRESH_DAYS = 90                          # the fill re-asks answers older than this (fresh: 120)
+def _refresh_days() -> int:
+    """The fill re-asks answers older than this many days; 0 (default) never: answers are kept."""
+    return _limit("ANIME_REFRESH_DAYS", 0)
 
 
 def _all_terms() -> list[str]:
@@ -442,8 +446,8 @@ def _all_terms() -> list[str]:
 
 
 def _fill_queue(now: float | None = None) -> tuple[list[str], int, int]:
-    """(terms to ask next, terms with an answer, all terms): never-asked first, then answers
-    older than REFRESH_DAYS, oldest first."""
+    """(terms to ask next, terms with an answer, all terms): never-asked first, then (only with
+    ANIME_REFRESH_DAYS) answers older than that, oldest first."""
     now = now if now is not None else time.time()
     terms = _all_terms()
     with conn() as c:
@@ -453,7 +457,7 @@ def _fill_queue(now: float | None = None) -> tuple[list[str], int, int]:
         a = at.get(_ck(t))
         if a is None:
             missing.append(t)
-        elif now - a > REFRESH_DAYS * 86400:
+        elif _refresh_days() and now - a > _refresh_days() * 86400:
             old.append((a, t))
     return missing + [t for _, t in sorted(old)], len(terms) - len(missing), len(terms)
 
