@@ -1,6 +1,7 @@
 """"See it in anime" (Nadeshiko): key off → link only, SAFE-only filter, cache, caps, no HTML passed on.
 Nadeshiko is never called: anime._post is replaced by a fake."""
 import json
+import time
 
 import pytest
 
@@ -272,3 +273,60 @@ def test_owner_has_no_per_user_cap(client, user, nade, monkeypatch):
     ws = [w for w in WORDS if w["level"] == "N5" and anime.term_of(w)][5:7]
     assert client.get(f"/anime/{ws[0]['id']}", headers=h).json()["items"]
     assert client.get(f"/anime/{ws[1]['id']}", headers=h).json()["items"]
+
+
+# ── background fill ─────────────────────────────────────────────────────────────
+def test_fill_asks_unasked_words_first_n5_first(nade, monkeypatch):
+    monkeypatch.setenv("ANIME_FILL_BATCH", "3")
+    r = anime.fill()
+    assert r["asked"] == 3 and r["found"] == 3 and r["why"] == "batch"
+    first = anime._all_terms()[:3]
+    assert [b["query"]["search"] for b in nade] == first
+    n5 = {anime.term_of(w) for w in WORDS if w["level"] == "N5"}
+    assert set(first) <= n5
+    assert all(anime.cached(t) for t in first)
+    r2 = anime.fill()                                   # the next run moves on
+    assert [b["query"]["search"] for b in nade[3:]] == anime._all_terms()[3:6]
+    assert r2["done"] == 6 and anime.fill_progress()[0] == 6
+
+
+def test_fill_skips_words_already_cached_and_leaves_room_for_taps(nade, monkeypatch):
+    t0 = anime._all_terms()[0]
+    anime.remember(t0, [])                              # asked before (no lines): not asked again
+    monkeypatch.setenv("ANIME_FILL_BATCH", "50")
+    monkeypatch.setenv("ANIME_DAILY_LIMIT", "10")
+    monkeypatch.setenv("ANIME_FILL_ROOM", "4")
+    r = anime.fill()
+    assert r["asked"] == 6 and r["why"] == "budget"     # stops 4 calls short of the day's 10
+    assert t0 not in [b["query"]["search"] for b in nade]
+    assert anime.used_today()[0] == 6
+
+
+def test_fill_daily_cap_and_stop_on_error(nade, monkeypatch):
+    monkeypatch.setenv("ANIME_FILL_DAILY", "2")
+    assert anime.fill(batch=10)["asked"] == 2
+    assert anime.fill(batch=10)["why"] == "budget"
+    monkeypatch.setenv("ANIME_FILL_DAILY", "100")
+    monkeypatch.setattr(anime, "_post", lambda b: None)
+    r = anime.fill(batch=10)
+    assert r["asked"] == 1 and r["why"] == "error"
+
+
+def test_fill_refreshes_old_answers_when_all_are_asked(nade, monkeypatch):
+    terms = anime._all_terms()
+    old = time.time() - (anime.REFRESH_DAYS + 1) * 86400
+    with userdb.conn() as c:
+        for i, t in enumerate(terms):
+            c.execute("INSERT INTO anime_cache(key, data, at) VALUES (?,?,?)",
+                      (anime._ck(t), "[]", old + i if t in terms[5:7] else time.time()))
+    q, done, total = anime._fill_queue()
+    assert q == terms[5:7] and done == total
+    assert anime.fill()["asked"] == 2
+
+
+def test_fill_off_without_key_and_endpoint_needs_secret(client, monkeypatch):
+    monkeypatch.delenv("NADESHIKO_API_KEY", raising=False)
+    monkeypatch.delenv("ANIME_KEY", raising=False)
+    assert client.get("/anime-fill/run").status_code == 403
+    r = client.get("/anime-fill/run", headers={"Authorization": "Bearer s3cret"})
+    assert r.status_code == 200 and r.json()["why"] == "off"

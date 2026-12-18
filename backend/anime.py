@@ -14,7 +14,7 @@ Quota (their free key: 10,000 requests a month, 150 a minute, Dec 2026):
   • ANIME_DAILY_LIMIT (default 300) → calls a day for the whole app (UTC), about 9,000 a month.
   • ANIME_MINUTE_LIMIT (default 60) → calls a minute for the whole app.
   • ANIME_PER_USER (default 40)     → calls a day for one user (cached words are free).
-  • answers are cached per word and shared by everybody: fresh for ANIME_CACHE_DAYS (default 60),
+  • answers are cached per word and shared by everybody: fresh for ANIME_CACHE_DAYS (default 120),
     and an older answer is still shown whenever a new call can't be made (budget used up,
     Nadeshiko down), so a word that was ever found never comes back empty. A word with no lines
     is remembered for ANIME_EMPTY_HOURS (default 72).
@@ -22,6 +22,15 @@ Quota (their free key: 10,000 requests a month, 150 a minute, Dec 2026):
     no extra calls; the app gets SHOW of them for now.
   • a call is counted BEFORE it is made; a 429 from Nadeshiko closes the rest of the day.
   • /admin shows how many taps the cache answered today (anime:hit / anime:miss counters).
+
+Background fill (Matin, Dec 18: "as close to unlimited as the free key allows"):
+  • /anime-fill/run (CRON_SECRET; GitHub Actions calls it every 30 minutes) looks up words nobody
+    has opened yet, one call per word, N5 first, then N4, IT, N3, N2, N1. Once every word has an
+    answer it re-asks the oldest ones before they go stale, so a tap almost never needs a call.
+  • ANIME_FILL_DAILY (default 200) → fill calls a day; ANIME_FILL_BATCH (default 6) → per run.
+  • the fill also counts in ANIME_DAILY_LIMIT and stops ANIME_FILL_ROOM (default 100) calls short
+    of it, so live taps always keep room. 300 a day ≈ 9,000 a month, under the 10,000 key limit.
+    ~9,400 searchable terms → about 7 weeks for the first pass.
 """
 import hashlib
 import json
@@ -166,7 +175,7 @@ def _stored(term: str, now: float | None = None) -> tuple[list, bool] | None:
     if not row:
         return None
     items = json.loads(row[0])
-    ttl = (_limit("ANIME_CACHE_DAYS", 60) * 86400 if items
+    ttl = (_limit("ANIME_CACHE_DAYS", 120) * 86400 if items
            else _limit("ANIME_EMPTY_HOURS", 72) * 3600)
     return items, now - float(row[1]) < ttl
 
@@ -393,3 +402,100 @@ def lines_for(uid: int, word: dict, peek: bool = False) -> dict:
     if items or not stale:                 # never swap good lines for an empty answer
         remember(term, items)
     return {**out, "items": (items or stale or [])[:SHOW]}
+
+
+# ── background fill ────────────────────────────────────────────────────────────
+REFRESH_DAYS = 90                          # the fill re-asks answers older than this (fresh: 120)
+
+
+def _all_terms() -> list[str]:
+    """Every searchable term, in fill order, without repeats."""
+    import it_japanese
+    import vocab
+    by = {lv: [] for lv in vocab.LEVELS}
+    for w in vocab.WORDS:
+        by.setdefault(w.get("level"), []).append(w)
+    it = ([{"kanji": v["term"], "reading": v.get("reading") or ""} for v in it_japanese.VOCAB.values()]
+          + [{"kanji": e["phrase"], "reading": e.get("reading") or ""} for e in it_japanese.EXPR.values()])
+    out, seen = [], set()
+    for group in (by.get("N5", []), by.get("N4", []), it, by.get("N3", []), by.get("N2", []), by.get("N1", [])):
+        for w in group:
+            t = term_of(w)
+            if t and t not in seen:
+                seen.add(t)
+                out.append(t)
+    return out
+
+
+def _fill_queue(now: float | None = None) -> tuple[list[str], int, int]:
+    """(terms to ask next, terms with an answer, all terms): never-asked first, then answers
+    older than REFRESH_DAYS, oldest first."""
+    now = now if now is not None else time.time()
+    terms = _all_terms()
+    with conn() as c:
+        at = {k: float(a) for k, a in c.execute("SELECT key, at FROM anime_cache").fetchall()}
+    missing, old = [], []
+    for t in terms:
+        a = at.get(_ck(t))
+        if a is None:
+            missing.append(t)
+        elif now - a > REFRESH_DAYS * 86400:
+            old.append((a, t))
+    return missing + [t for _, t in sorted(old)], len(terms) - len(missing), len(terms)
+
+
+def _fill_reserve(now: float | None = None) -> bool:
+    """Take one fill call: inside ANIME_FILL_DAILY, the minute cap, and leaving ANIME_FILL_ROOM
+    of today's ANIME_DAILY_LIMIT for live taps."""
+    _, everyone, minute, day = _keys(0, now)
+    fill = f"{TAG}fill:{day}"
+    with conn() as c:
+        if (_count(c, -1, fill) >= _limit("ANIME_FILL_DAILY", 200)
+                or _count(c, -1, everyone) >= _limit("ANIME_DAILY_LIMIT", 300) - _limit("ANIME_FILL_ROOM", 100)
+                or _count(c, -1, minute) >= _limit("ANIME_MINUTE_LIMIT", 60)):
+            return False
+        for k in (fill, everyone, minute):
+            _bump(c, -1, k)
+    return True
+
+
+def fill(batch: int | None = None, seconds: float = 7.0) -> dict:
+    """One background run: ask Nadeshiko about up to `batch` words that need it. Stops early on
+    any failure (Nadeshiko down, quota) or when the time is nearly up (Vercel stops at 10 s)."""
+    if not enabled():
+        return {"asked": 0, "why": "off"}
+    batch = batch if batch is not None else _limit("ANIME_FILL_BATCH", 6)
+    start = time.monotonic()
+    queue, done, total = _fill_queue()
+    asked = found = 0
+    why = "done" if not queue else None
+    for term in queue[:batch]:
+        if time.monotonic() - start > seconds:
+            why = "time"
+            break
+        if not _fill_reserve():
+            why = "budget"
+            break
+        asked += 1
+        data = _post(request_body(term))
+        if data is None and (last_error() or {}).get("status") in (400, 403, 422) and _fill_reserve():
+            data = _post(simple_body(term))
+        if data is None:
+            why = "error"
+            break
+        items = _clean(data)
+        got = _stored(term)
+        if items or not (got and got[0]):          # never swap good lines for an empty answer
+            remember(term, items)
+        elif got:
+            remember(term, got[0])                 # still mark it as asked today
+        found += bool(items)
+        if got is None:
+            done += 1
+    return {"asked": asked, "found": found, "done": done, "total": total, "why": why or "batch"}
+
+
+def fill_progress() -> tuple[int, int]:
+    """(terms with an answer, all searchable terms), for /admin."""
+    _, done, total = _fill_queue()
+    return done, total
