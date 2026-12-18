@@ -25,6 +25,7 @@ const P = {
   train:  <><rect x="6" y="3.5" width="12" height="14" rx="3" /><path d="M6 10.5h12M9 14.5h.01M15 14.5h.01M8.5 21l2-3.5M15.5 21l-2-3.5" /></>,
   send:   <><path d="M4 11.5 20 4l-6.5 16-2.5-6.5z" /></>,
   film:   <><rect x="3.5" y="5.5" width="17" height="13" rx="2.5" /><path d="M10 9.3v5.4l4.5-2.7z" fill="currentColor" /></>,
+  replay: <><path d="M5 12a7 7 0 1 0 2.2-5.1" /><path d="M5 4.5v4h4" /></>,
   sparkle:<><path d="M12 4v4M12 16v4M4 12h4M16 12h4M7 7l2 2M15 15l2 2M17 7l-2 2M9 15l-2 2" /></>,
 }
 
