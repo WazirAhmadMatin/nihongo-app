@@ -547,7 +547,8 @@ async def admin_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
             f"<b>Screens (7 days)</b>\n{rank(a['screens'])}\n\n"
             f"<b>Most tapped (7 days)</b>\n{rank(a['taps'])}\n\n"
             f"<b>Newest</b>\n{who}\n\n"
-            f"Charts: open the dashboard below. /export sends a pseudonymous data file for analysis/.")
+            f"Charts: open the dashboard below. /user @name shows one person's history. "
+            f"/export sends a pseudonymous data file for analysis/.")
     await update.message.reply_text(text, parse_mode="HTML", reply_markup=InlineKeyboardMarkup(
         [[open_app_button(None, "📊 Dashboard", "#admin")]]))
 
@@ -564,6 +565,30 @@ async def export_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     buf = io.BytesIO(json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode())
     await update.message.reply_document(buf, filename=f"nihongo_export_{data['today']}.json",
                                         caption=f"{len(data['users'])} users, pseudonymous. Keep it out of GitHub.")
+
+
+async def user_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
+    """Owner only: /user <@username or user id> shows one person's activity history. Anyone else gets no reply."""
+    if not _is_admin(update):
+        return
+    import html
+    import user_record
+    who = " ".join(ctx.args or []).strip()
+    if not who:
+        await update.message.reply_text("Usage: /user <@username or user id>\nExample: /user @matin")
+        return
+    uid, close = user_record.find(who)
+    if uid is None:
+        msg = f"No user {html.escape(who)} found."
+        if close:
+            msg += "\nDid you mean:\n" + "\n".join(
+                f"• {html.escape(u['first_name'] or '?')}" + (f" (@{html.escape(u['username'])})" if u.get("username") else "")
+                + f" · <code>/user {u['user_id']}</code>" for u in close)
+        else:
+            msg += " They need to open the bot first (and a username only works if they have one in Telegram)."
+        await update.message.reply_text(msg, parse_mode="HTML")
+        return
+    await update.message.reply_text(user_record.text(user_record.record(uid)), parse_mode="HTML")
 
 
 async def givehearts_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
@@ -856,7 +881,7 @@ def build_app(polling: bool = True) -> Application:
         "myid": myid_cmd, "language": language_cmd,
         "stickers": stickers_cmd,
         "admin": admin_cmd, "broadcast": broadcast_cmd, "post": post_cmd, "givehearts": givehearts_cmd,
-        "export": export_cmd,   # not in the command menu: owner only
+        "export": export_cmd, "user": user_cmd,   # not in the command menu: owner only
     }
     app.add_handler(TypeHandler(Update, gate), group=-1)      # channel members only (see channel.py)
     for name, fn in handlers.items():

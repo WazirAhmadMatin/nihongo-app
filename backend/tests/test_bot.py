@@ -264,3 +264,33 @@ def test_givehearts_all_gives_everyone_once(client, user, monkeypatch):
     assert "already given" in sent[-1]["text"] and "reply_markup" not in sent[-1]
     sent = [p for ep, p in replies_to(client, update(408, "/givehearts all lots", uid)) if ep == "sendMessage"]
     assert "between 1 and 10000" in sent[-1]["text"]
+
+
+def test_user_record_only_for_the_owner(client, user, monkeypatch):
+    """/user <@username or id>: one person's history, for the owner only."""
+    import analytics, vocab
+    uid, _ = user
+    other = uid + 31
+    replies_to(client, update(700, "/start", uid))
+    userdb.ensure_user(other, "Rita", "Safari_Rita")
+    w1, w2 = vocab.filter_words("N5")[:2]
+    userdb.record_quiz(other, w1["id"], True, "quiz:meaning")
+    userdb.record_quiz(other, w2["id"], False, "bot:poll")
+    analytics.visit(other)
+    analytics.record(other, [{"name": "screen", "detail": "kanji"}, {"name": "tap", "detail": "home: Start"},
+                             {"name": "anime_play", "detail": ""}])
+    monkeypatch.setenv("ADMIN_CHAT_ID", str(uid + 1))
+    assert not [c for c in replies_to(client, update(701, "/user @Safari_Rita", uid)) if c[0] == "sendMessage"]
+    monkeypatch.setenv("ADMIN_CHAT_ID", str(uid))
+    for i, who in enumerate(["@safari_rita", str(other)], 702):
+        sent = [p for ep, p in replies_to(client, update(i, f"/user {who}", uid)) if ep == "sendMessage"]
+        t = sent[0]["text"]
+        assert "Rita (@Safari_Rita)" in t and str(other) in t
+        assert "Answers: 2 (50% right)" in t and "Days studied: 1" in t and "Streak: 1 now" in t
+        assert "app quizzes 1 (1 right)" in t and "bot polls 1 (0 right)" in t
+        assert "N5: 1 known, 1 learning" in t and "kanji 1" in t and "home: Start 1" in t
+        assert "1 plays and taps" in t and "Days the app was opened: 1" in t and "Hearts:" in t
+    miss = [p for ep, p in replies_to(client, update(710, "/user rit", uid)) if ep == "sendMessage"][0]["text"]
+    assert "Did you mean" in miss and f"/user {other}" in miss
+    usage = [p for ep, p in replies_to(client, update(711, "/user", uid)) if ep == "sendMessage"][0]["text"]
+    assert "Usage" in usage
