@@ -521,116 +521,112 @@
 .k-play-dot { font: 500 18px "Noto Serif JP", "Hiragino Mincho ProN", serif; }
 .k-drills { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-/* ── The kanji town (TownMap.jsx): stepping stones on the path of an illustrated town ─────────────── */
-/* no entrance zoom: scaling a road this tall would shift the walker by thousands of pixels */
+/* ── The kanji town (TownMap.jsx): a stretch of stone path through an illustrated town ─────────────────── */
+/* its own box from below the panes down to the tab bar; the picture scrolls inside it */
 .k-pane > .kt { animation: none; }
-.kt { position: relative; margin: 4px -16px 0; --stone: clamp(40px, 11.5vw, 54px); }
+.kt { position: relative; margin: 0 -16px; overflow: hidden; border-radius: 22px 22px 0 0; background: #1c2630;
+  --stone: clamp(36px, 10vw, 46px); }
+.kt-scroll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+  -webkit-overflow-scrolling: touch; }
+.kt-scroll::-webkit-scrollbar { display: none; }
+.kt-pic { position: relative; }
+.kt-pic img { display: block; width: 100%; height: auto; }
+
 .kt-bar {
-  position: sticky; top: 52px; z-index: 4; margin: 0 12px -78px;
-  display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 14px 14px;
-  border-radius: 20px; color: #f5efe2;
-  background: rgba(22, 26, 36, .72); border: 1px solid rgba(255, 255, 255, .1);
+  position: absolute; z-index: 4; top: 10px; left: 10px; right: 10px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 12px 12px;
+  border-radius: 18px; color: #f5efe2;
+  background: rgba(22, 26, 36, .74); border: 1px solid rgba(255, 255, 255, .1);
   backdrop-filter: blur(12px) saturate(1.2); -webkit-backdrop-filter: blur(12px) saturate(1.2);
   box-shadow: 0 12px 28px -14px rgba(0, 0, 0, .7);
 }
-.kt-bar-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; }
-.kt-bar-main b { font: 700 21px var(--display); letter-spacing: .01em; }
-.kt-chip { padding: 2px 8px; border-radius: 8px; font: 700 13px var(--display); color: #072523;
-  background: color-mix(in srgb, var(--lv) 78%, #fff); }
-.kt-count { margin-inline-start: 2px; font-size: 13px; opacity: .72; font-variant-numeric: tabular-nums; }
-.kt-more { flex: none; display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border-radius: 50%; cursor: pointer;
+.kt-bar-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.kt-bar-main b { font: 700 20px var(--display); }
+.kt-chip { padding: 2px 8px; border-radius: 8px; font: 700 12px var(--display); color: #072523; background: #5fe3cf; }
+.kt-more { flex: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border-radius: 50%; cursor: pointer;
   color: inherit; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .14); }
 .kt-more.is-on { background: rgba(45, 212, 191, .25); border-color: #2dd4bf; }
 .kt-tray { flex-basis: 100%; margin-top: 2px; }
 .kt-tray .k-search { margin: 0; }
 .kt-tray .k-mapmode { margin: 8px 0 0; }
-.kt-review { flex: none; border: none; cursor: pointer; padding: 8px 16px; border-radius: 99px;
-  font: 700 15px var(--display); color: #fff; background: linear-gradient(180deg, #ff7a6e, #f0594d);
+.kt-review { flex: none; border: none; cursor: pointer; padding: 7px 14px; border-radius: 99px;
+  font: 700 14px var(--display); color: #fff; background: linear-gradient(180deg, #ff7a6e, #f0594d);
   box-shadow: 0 3px 0 #b83a31, 0 8px 18px -8px rgba(240, 89, 77, .8); }
 .kt-review:active { transform: translateY(2px); box-shadow: 0 1px 0 #b83a31; }
-.kt-progress { flex-basis: 100%; height: 4px; border-radius: 4px; background: rgba(255, 255, 255, .14); overflow: hidden; }
+.kt-progress { flex-basis: 100%; display: flex; align-items: center; gap: 10px; }
+.kt-progress > span { flex: 1; height: 5px; border-radius: 4px; background: rgba(255, 255, 255, .14); overflow: hidden; }
 .kt-progress i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #2dd4bf, #ffd36a); }
+.kt-progress small { font-size: 12px; opacity: .75; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-.kt-road { display: flex; flex-direction: column-reverse; background: #1c2630; overflow: clip; }
-.kt-street { position: relative; aspect-ratio: 1024 / 3104;
-  background: linear-gradient(#26343a, #2b3a35 40%, #31332f); }
-.kt-tiles img { display: block; width: 100%; height: auto; }
-/* the seam where one street's torii meets the terraces of the next: a band of evening mist */
-.kt-street::before { content: ''; position: absolute; z-index: 1; inset: -44px 0 auto; height: 88px; pointer-events: none;
-  background: radial-gradient(60% 50% at 30% 50%, rgba(214, 226, 236, .16), transparent 70%),
-    radial-gradient(50% 45% at 78% 55%, rgba(214, 226, 236, .12), transparent 70%),
-    linear-gradient(rgba(30, 40, 50, 0), rgba(30, 40, 50, .78) 45%, rgba(30, 40, 50, .78) 55%, rgba(30, 40, 50, 0)); }
-.kt-sky { position: relative; }
-.kt-sky img { display: block; width: 100%; height: auto; }
-.kt-goal { position: absolute; left: 50%; bottom: 14%; transform: translateX(-50%); margin: 0; white-space: nowrap;
-  padding: 6px 14px; border-radius: 99px; font: 700 13px var(--display); color: #4a3214; background: #f6e7c8;
-  box-shadow: 0 3px 0 #b99a62; }
-
-.kt-spot { position: absolute; z-index: 2; width: 0; height: 0; }
+.kt-spot { position: absolute; z-index: 1; width: 0; height: 0; }
+.kt-spot.is-top { z-index: 3; }
 .kt-stone {
-  position: absolute; left: 0; top: 0; transform: translate(-50%, -58%);
-  width: calc(var(--stone) * 1.28); height: calc(var(--stone) * .9); padding: 0; cursor: pointer;
+  position: absolute; left: 0; top: 0; transform: translate(-50%, -60%);
+  width: calc(var(--stone) * 1.3); height: calc(var(--stone) * .9); padding: 0; cursor: pointer;
   display: grid; place-items: center; border-radius: 50%; border: none;
   font-size: calc(var(--stone) * .5); line-height: 1; color: #e6e9ee;
   background: radial-gradient(120% 90% at 50% 28%, #8c95a2, #5d6571 70%);
-  box-shadow: 0 5px 0 #3c424b, 0 10px 14px -6px rgba(0, 0, 0, .65), inset 0 1px 0 rgba(255, 255, 255, .25);
-  transition: transform .15s;
+  box-shadow: 0 4px 0 #3c424b, 0 9px 12px -6px rgba(0, 0, 0, .65), inset 0 1px 0 rgba(255, 255, 255, .25);
 }
-.kt-stone:active { transform: translate(-50%, -52%); }
+.kt-stone:active { transform: translate(-50%, -54%); }
 .kt-stone .jp { font-weight: 700; text-shadow: 0 1px 0 rgba(0, 0, 0, .35); }
 .kt-stone.is-done { color: #fff; background: radial-gradient(120% 90% at 50% 28%, #4fe0cc, #1fa595 72%);
-  box-shadow: 0 5px 0 #137466, 0 10px 14px -6px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .4); }
-.kt-stone.is-next { color: #fff4dc; background: radial-gradient(120% 90% at 50% 28%, rgba(255, 238, 200, .5), rgba(120, 104, 74, .55) 75%);
-  box-shadow: 0 0 0 2px #f3d28a, 0 0 16px 2px rgba(255, 208, 110, .45), 0 5px 0 rgba(90, 74, 44, .8); }
-.kt-stone.is-here { z-index: 1; width: calc(var(--stone) * 1.5); height: calc(var(--stone) * 1.05); font-size: calc(var(--stone) * .6);
+  box-shadow: 0 4px 0 #137466, 0 9px 12px -6px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .4); }
+.kt-stone.is-next { color: #fff4dc; background: radial-gradient(120% 90% at 50% 28%, rgba(255, 238, 200, .55), rgba(110, 94, 66, .72) 75%);
+  box-shadow: 0 0 0 2px #f3d28a, 0 0 14px 2px rgba(255, 208, 110, .45), 0 4px 0 rgba(90, 74, 44, .85); }
+.kt-stone.is-here { width: calc(var(--stone) * 1.5); height: calc(var(--stone) * 1.04); font-size: calc(var(--stone) * .6);
   color: #5a3a06; background: radial-gradient(120% 90% at 50% 26%, #ffe9a6, #f4b738 72%);
-  box-shadow: 0 6px 0 #b9801a, 0 0 0 4px rgba(255, 222, 130, .55), 0 0 30px 8px rgba(255, 200, 80, .5);
+  box-shadow: 0 5px 0 #b9801a, 0 0 0 4px rgba(255, 222, 130, .55), 0 0 26px 6px rgba(255, 200, 80, .5);
   animation: kt-glow 2.4s ease-in-out infinite; }
 .kt-stone.is-here .jp { text-shadow: 0 1px 0 rgba(255, 255, 255, .5); }
-@keyframes kt-glow { 50% { box-shadow: 0 6px 0 #b9801a, 0 0 0 7px rgba(255, 222, 130, .35), 0 0 40px 12px rgba(255, 200, 80, .6); } }
-.kt-badge { position: absolute; right: -2px; bottom: -4px; display: grid; place-items: center;
-  width: 18px; height: 18px; border-radius: 50%; font: normal 700 11px/1 var(--body, sans-serif);
+@keyframes kt-glow { 50% { box-shadow: 0 5px 0 #b9801a, 0 0 0 7px rgba(255, 222, 130, .35), 0 0 36px 10px rgba(255, 200, 80, .6); } }
+.kt-badge { position: absolute; right: -3px; bottom: -3px; display: grid; place-items: center;
+  width: 17px; height: 17px; border-radius: 50%; font: normal 700 10px/1 system-ui, sans-serif;
   color: #0f8a7b; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .4); }
 .kt-stone.is-star .kt-badge { color: #fff; background: #f4b738; }
 .kt-badge.is-lock { color: #e6e9ee; background: #49505a; }
-.kt-cat { position: absolute; top: calc(var(--stone) * -1.5); pointer-events: none; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .5)); }
-.kt-cat.is-right { left: calc(var(--stone) * .4); }
-.kt-cat.is-left { right: calc(var(--stone) * .4); }
+/* the cat stands beside the gold stone, above everything around it */
+.kt-cat { position: absolute; top: calc(var(--stone) * -1.55); pointer-events: none; filter: drop-shadow(0 5px 5px rgba(0, 0, 0, .5)); }
+.kt-cat.is-right { left: calc(var(--stone) * .45); }
+.kt-cat.is-left { right: calc(var(--stone) * .45); }
 
-.kt-lantern { position: absolute; left: 0; top: 0; transform: translate(-50%, -78%); display: grid; justify-items: center;
-  padding: 0; border: none; background: none; color: inherit; pointer-events: none; }
-button.kt-lantern { pointer-events: auto; cursor: pointer; }
-.kt-lantern svg { width: calc(var(--stone) * .78); height: auto; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .55)); }
-.tl-roof { fill: #3a3f47; } .tl-post { fill: #6f7680; } .tl-box { fill: #8a919b; }
-.tl-light { fill: #4a4f57; }
-.kt-lantern.is-lit .tl-light { fill: #ffd36a; }
-.kt-lantern.is-lit svg { filter: drop-shadow(0 0 10px rgba(255, 196, 80, .8)) drop-shadow(0 4px 4px rgba(0, 0, 0, .5)); }
-.kt-lantern.is-now svg { animation: kt-flicker 2.2s ease-in-out infinite; }
-@keyframes kt-flicker { 50% { filter: drop-shadow(0 0 16px rgba(255, 196, 80, 1)) drop-shadow(0 4px 4px rgba(0, 0, 0, .5)); } }
-.kt-lesson { margin-top: 2px; padding: 2px 8px; border-radius: 7px; white-space: nowrap;
-  font: 700 11px var(--display); color: #4a3214; background: #f6e7c8; border: 1px solid #c9a96b; }
-.kt-lantern:not(.is-lit) .kt-lesson { opacity: .78; }
+/* a paper lantern standing on the road, its lesson label right under it */
+.kt-lantern { position: absolute; left: 0; top: 0; transform: translate(-50%, -62%); display: flex; flex-direction: column; align-items: center;
+  padding: 0; border: none; background: none; color: inherit; font: inherit; }
+button.kt-lantern { cursor: pointer; }
+.kt-lantern svg { width: calc(var(--stone) * .62); height: auto; overflow: visible; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .55)); }
+.tl-cap { fill: #2a2320; } .tl-tassel { stroke: #2a2320; stroke-width: 2; }
+.tl-paper { fill: #6e3b34; } .tl-rib { stroke: rgba(0, 0, 0, .28); stroke-width: 1.2; fill: none; }
+.kt-lantern.is-lit .tl-paper { fill: #f05a3c; }
+.kt-lantern.is-lit svg { filter: drop-shadow(0 0 8px rgba(255, 150, 70, .95)) drop-shadow(0 3px 3px rgba(0, 0, 0, .5));
+  animation: kt-flicker 2.2s ease-in-out infinite; }
+@keyframes kt-flicker { 50% { filter: drop-shadow(0 0 14px rgba(255, 170, 80, 1)) drop-shadow(0 3px 3px rgba(0, 0, 0, .5)); } }
+.kt-lesson { margin-top: -2px; padding: 1px 7px; border-radius: 6px; white-space: nowrap;
+  font: 700 11px var(--display); color: #4a3214; background: #f6e7c8; border: 1px solid #c9a96b; box-shadow: 0 2px 4px rgba(0, 0, 0, .35); }
+.kt-lantern:not(.is-lit) .kt-lesson { background: #d9cdb4; color: #5b4a33; }
 
-.kt-sign { position: absolute; top: calc(var(--stone) * -1.3); z-index: -1; padding: 3px 9px 4px;
-  font: 800 14px var(--display); color: #fff6e6; border-radius: 4px;
-  background: linear-gradient(#9a6a3d, #7a4f2a); border: 2px solid #5a3818; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .15), 0 3px 6px rgba(0, 0, 0, .45);
-  text-shadow: 0 1px 0 rgba(0, 0, 0, .4); }
-.kt-sign::before { content: ''; position: absolute; top: 100%; left: 50%; width: 5px; height: 22px; margin-left: -2.5px; background: #5a3818; }
-.kt-sign::after { content: ''; position: absolute; left: 6px; right: 6px; bottom: -2px; height: 3px; border-radius: 2px; background: var(--lv); }
-.kt-sign.is-right { left: calc(var(--stone) * .9); }
-.kt-sign.is-left { right: calc(var(--stone) * .9); }
+/* wooden signs: where a level begins, and the two boards that open the full list */
+.kt-lv, .kt-board { font: 800 13px var(--display); color: #fff6e6; text-shadow: 0 1px 0 rgba(0, 0, 0, .4);
+  background: linear-gradient(#9a6a3d, #7a4f2a); border: 2px solid #5a3818; border-radius: 5px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .15), 0 3px 6px rgba(0, 0, 0, .45); }
+.kt-lv { position: absolute; top: calc(var(--stone) * -1.2); padding: 2px 8px 3px; }
+.kt-lv::after { content: ''; position: absolute; left: 5px; right: 5px; bottom: -2px; height: 3px; border-radius: 2px; background: var(--lv); }
+.kt-lv.is-right { left: calc(var(--stone) * .85); }
+.kt-lv.is-left { right: calc(var(--stone) * .85); }
+.kt-board { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); padding: 5px 10px 6px; white-space: nowrap; cursor: pointer; }
+.kt-board::before { content: ''; position: absolute; z-index: -1; top: 100%; left: 50%; width: 5px; height: 18px; margin-left: -2.5px; background: #5a3818; }
 
-.kt-go-wrap { position: sticky; bottom: calc(86px + env(safe-area-inset-bottom)); z-index: 4; padding: 0 12px; margin-top: -64px; }
-.kt-go { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; position: relative;
-  font-size: 18px; padding: 15px 44px; }
-.kt-go .jp { font-size: 20px; }
+.kt-go { position: absolute; z-index: 4; left: 12px; right: 12px; bottom: 12px; width: auto;
+  display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 17px; padding: 14px 44px; }
+.kt-go .jp { font-size: 19px; }
 .kt-go-chev { position: absolute; inset-inline-end: 16px; }
 [dir="rtl"] .kt-go-chev { transform: scaleX(-1); }
-.kt-go.is-quiet { background: rgba(22, 26, 36, .82); color: #f5efe2; box-shadow: none; backdrop-filter: blur(8px); }
-@media (prefers-reduced-motion: reduce) { .kt-stone.is-here, .kt-lantern.is-now svg { animation: none; } }
+.kt-go.is-quiet { background: rgba(22, 26, 36, .85); color: #f5efe2; box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .kt-stone.is-here, .kt-lantern.is-lit svg { animation: none; } }
 
 /* light theme: the town keeps its evening; the glass and the button go light around it */
-[data-theme="light"] .kt-bar { color: #1b2430; background: rgba(255, 252, 245, .82); border-color: rgba(0, 0, 0, .06); }
+[data-theme="light"] .kt-bar { color: #1b2430; background: rgba(255, 252, 245, .85); border-color: rgba(0, 0, 0, .06); }
 [data-theme="light"] .kt-more { background: rgba(0, 0, 0, .05); border-color: rgba(0, 0, 0, .08); }
-[data-theme="light"] .kt-progress { background: rgba(0, 0, 0, .08); }
-[data-theme="light"] .kt-go.is-quiet { background: rgba(255, 252, 245, .9); color: #1b2430; }
+[data-theme="light"] .kt-chip { background: #12a594; color: #fff; }
+[data-theme="light"] .kt-progress > span { background: rgba(0, 0, 0, .08); }
+[data-theme="light"] .kt-go.is-quiet { background: rgba(255, 252, 245, .92); color: #1b2430; }

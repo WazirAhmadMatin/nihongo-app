@@ -230,12 +230,12 @@ function Home({ o, setO, go, onOpen }) {
       {pane === 'play' && <PlayPane o={o} s={s} scope={scope} setScope={v => { picked.current = true; setScope(v) }} go={go} />}
 
       {pane === 'map' && (mapMode === 'town'
-        ? <TownMap o={o} s={s} onOpen={onOpen} go={go} onPractice={() => pickPane('play')} tools={mapTools} />
+        ? <TownMap o={o} s={s} onOpen={onOpen} go={go} onPractice={() => pickPane('play')} onAll={() => setMapMode('journey')} tools={mapTools} />
         : <>
           {mapTools}
           {mapMode === 'sky' && o.units ? <SkyChart o={o} s={s} onOpen={onOpen} /> : mapMode === 'journey' && o.units ? <Journey o={o} onOpen={onOpen} onLevels={() => setMapMode('levels')} /> : <KanjiMap o={o} onOpen={onOpen} />}
         </>)}
-      {pane === 'map' && <p className="k-note">{s.draft}<br />{s.credit}</p>}
+      {pane === 'map' && mapMode !== 'town' && <p className="k-note">{s.draft}<br />{s.credit}</p>}
       </div>
     </div>
   )
