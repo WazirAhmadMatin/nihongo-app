@@ -866,8 +866,11 @@ def delete_quiz(user_id: int):
 # N5 is open from the start. Each level has four medals (rewards.PATH); earning three of
 # them opens the next level: N5 → N4 → N3 → N2 → N1. Always a ladder: a level is open only
 # when every level below it is. Once opened, a level stays open.
+# A jump-ahead test opens a level directly: 20 questions on the words of the levels below it,
+# mixed quiz types, 85% or more. No hearts, one try per level a day.
 LADDER = vocab.LEVELS                       # N5, N4, N3, N2, N1
 PATH_NEED = 3
+TEST_QUESTIONS, TEST_PCT = 20, 85
 
 
 def known_per_level(c, user_id: int) -> dict:
@@ -889,6 +892,10 @@ def levels(user_id: int, user: Optional[dict] = None) -> dict:
     user = user or get_user(user_id) or {}
     with conn() as c:
         owned = {r[0] for r in c.execute("SELECT badge_id FROM badges WHERE user_id=?", (user_id,))}
+        tries = {k[6:]: v for k, v in c.execute(
+            "SELECT key, value FROM counters WHERE user_id=? AND key LIKE ?", (user_id, "place:%"))}
+    day = today(user).toordinal()
+    tested = [lv for lv in LADDER[1:] if int(tries.get(lv) or 0) == day]
     kept = {x for x in (user.get("unlocked") or "").split(",") if x}
     path = {lv: [m for m in (f"{lv.lower()}_words", f"{lv.lower()}_ace", f"{lv.lower()}_allround",
                              f"grad_{lv.lower()}") if m in owned] for lv in LADDER}
@@ -912,7 +919,33 @@ def levels(user_id: int, user: Optional[dict] = None) -> dict:
         user.update(changes)
     nxt = LADDER[len(unlocked)] if len(unlocked) < len(LADDER) else None
     return {"unlocked": unlocked, "next": nxt, "current": unlocked[-1] if nxt else None,
-            "path": path, "need": PATH_NEED, "just_unlocked": just}
+            "path": path, "need": PATH_NEED, "just_unlocked": just,
+            "test": {"questions": TEST_QUESTIONS, "pct": TEST_PCT, "tried_today": tested}}
+
+
+def start_level_test(user_id: int, target: str) -> list[str]:
+    """A jump-ahead test for a locked level: uses up today's try, returns the levels it covers."""
+    user = get_user(user_id) or {}
+    info = levels(user_id, user)
+    if target not in LADDER[1:] or target in info["unlocked"]:
+        raise ValueError("That level is already open.")
+    if target in info["test"]["tried_today"]:
+        raise ValueError("You tried this test today. Come back tomorrow.")
+    with _lock, conn() as c:
+        c.execute("""INSERT INTO counters(user_id, key, value) VALUES (?,?,?)
+                     ON CONFLICT(user_id, key) DO UPDATE SET value=excluded.value""",
+                  (user_id, f"place:{target}", today(user).toordinal()))
+    return list(LADDER[:LADDER.index(target)])
+
+
+def pass_level_test(user_id: int, target: str) -> dict:
+    """Passed: the level and every level under it open, and it becomes the user's level."""
+    user = get_user(user_id) or {}
+    kept = [x for x in (user.get("unlocked") or "").split(",") if x]
+    opened = [lv for lv in LADDER if lv in kept or LADDER.index(lv) <= LADDER.index(target)]
+    with _lock, conn() as c:
+        c.execute("UPDATE users SET unlocked=?, level=? WHERE user_id=?", (",".join(opened), target, user_id))
+    return levels(user_id)
 
 
 # ── Hearts ────────────────────────────────────────────────────────────────────

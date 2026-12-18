@@ -1,14 +1,29 @@
 // The level ladder: N5 is open; three of a level's four medals open the next level.
-// Shows the medals of the level you're on now, and how close you are to each.
+// Shows the medals of the level you're on now, and how close you are to each, and the
+// jump-ahead test that opens the level straight away (one try a day).
 import { useEffect, useState } from 'react'
 import { api } from '../api'
 import { useT } from '../i18n'
-import { useMe } from '../levels'
+import { useMe, testPreset } from '../levels'
+import { navigate } from '../hooks/useTelegram'
 import BadgeArt from './BadgeArt'
 import { Art } from '../art'
 import { badgeText, TIER } from './badges'
 
 let cache = null                         // the badge progress, shared by every card on screen
+// The jump-ahead test for a locked level: a button, or "tried today"
+export function LevelTest({ level, L }) {
+  const { t, num } = useT()
+  if (!L?.test) return null
+  if (L.test.tried_today?.includes(level)) return <p className="lock-test is-tried">{t('testTried')}</p>
+  return (
+    <div className="lock-test">
+      <button className="btn-plain" onClick={() => navigate('quiz', testPreset(level))}>{t('testBtn', level)}</button>
+      <span>{t('testSub', num(L.test.questions), num(L.test.pct))}</span>
+    </div>
+  )
+}
+
 const medalsOf = lv => [`${lv}_words`, `${lv}_ace`, `${lv}_allround`, `grad_${lv}`]
 
 export default function LevelPath({ compact = false, level = null }) {
@@ -37,6 +52,7 @@ export default function LevelPath({ compact = false, level = null }) {
         </div>
         <span className="path-count" aria-label={t('pathCount', have, L.need)}>{num(have)}/{num(L.need)}</span>
       </div>
+      <LevelTest level={target} L={L} />
       {!compact && (
         <ul className="path-medals">
           {medalsOf(from.toLowerCase()).map(id => {

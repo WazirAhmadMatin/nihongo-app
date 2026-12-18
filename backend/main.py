@@ -112,6 +112,7 @@ class QuizStartRequest(BaseModel):
     time_limit: int = 0          # seconds per question, 0 = no limit
     trial: bool = False          # Maneki Legend's Final Trial
     rescue: bool = False         # a streak rescue challenge (costs no hearts)
+    test: Optional[str] = None   # a jump-ahead test for this locked level (costs no hearts)
 
 class EventRequest(BaseModel):
     name: str
@@ -241,7 +242,7 @@ def get_topics(level: str):
                         headers=STATIC)
 
 
-LOCKED_MSG = "This level is locked. Earn 3 medals of the level before it to open it."
+LOCKED_MSG = "This level is locked. Earn 3 medals of the level before it, or pass its jump-ahead test, to open it."
 NO_HEARTS = "No hearts left. Review your cards to earn one, wait for the next heart, or refill with paw points."
 
 
@@ -744,21 +745,53 @@ def _make_card(uid: int, q: dict, index: int) -> dict:
     """Build question number index+1 of this quiz: {"payload": what the app shows, "current": the
     word and its options, kept to check the answer}."""
     order = q.get("order") or []
+    mode = quiz_mode(q, index)
     wid = order[index] if index < len(order) else random.choice(q["pool"])   # small pool: repeat
     w = BY_ID[wid]
     lang = q.get("lang", "en")
     # Never the same layout twice in a row: the right answer moves, earlier wrong options are swapped
-    choices = make_choice_details(w, q["mode"], last=userdb.last_choices(uid, wid, q["mode"]), lang=lang)
-    userdb.save_last_choices(uid, wid, q["mode"], choices)
+    choices = make_choice_details(w, mode, last=userdb.last_choices(uid, wid, mode), lang=lang)
+    userdb.save_last_choices(uid, wid, mode, choices)
     payload = {"card_number": index + 1, "quiz_total": q["total"], "time_limit": q["time_limit"],
                "first_time": not userdb.has_met(uid, wid),       # a wrong answer then costs no heart
-               **card_payload(w, q["mode"], lang), "choices": [c["text"] for c in choices],
-               **({"roma": quiz_romaji(w, q["mode"], choices)} if w["level"] == "N5" else {}),
+               **card_payload(w, mode, lang), "choices": [c["text"] for c in choices],
+               **({"roma": quiz_romaji(w, mode, choices)} if w["level"] == "N5" else {}),
                # what the app needs to mark the answer the moment it is tapped (the server still records
                # and checks it); a determined user could read this, which is fine for a study quiz
-               "reveal": {"answer": answer_of(w, q["mode"], lang), "why": [c["why"] for c in choices],
+               "reveal": {"answer": answer_of(w, mode, lang), "why": [c["why"] for c in choices],
                           "word": public(w)}}
     return {"payload": payload, "current": {"word_id": wid, "choices": choices}}
+
+
+def quiz_mode(q: dict, index: int) -> str:
+    """The quiz type of question index+1: one type for the whole quiz, or each its own (jump-ahead test)."""
+    modes = q.get("modes")
+    return modes[index] if modes and index < len(modes) else q["mode"]
+
+
+def level_test_order(below: list[str], total: int, history: dict) -> tuple[list[str], list[str]]:
+    """Words and quiz types for a jump-ahead test: half the questions from the level right below
+    the one being opened, the rest from the levels under it; the four quiz types in turn, unseen
+    words first. A word that doesn't fit a type is asked by its meaning."""
+    top, rest = below[-1], below[:-1]
+    slots = [top if i % 2 == 0 or not rest else rest[(i // 2) % len(rest)] for i in range(total)]
+    random.shuffle(slots)
+    by_level = {lv: filter_words(lv) for lv in below}
+    order, modes, used = [], [], set()
+    for i, lv in enumerate(slots):
+        mode = QUIZ_MODES[i % len(QUIZ_MODES)]
+        pool = [w for w in mode_pool(by_level[lv], mode) if w["id"] not in used]
+        if not pool:
+            mode, pool = "meaning", [w for w in mode_pool(by_level[lv], "meaning") if w["id"] not in used]
+        if not pool:
+            continue
+        random.shuffle(pool)
+        pool.sort(key=lambda w: w["id"] in history)             # unseen words first
+        w = pool[0]
+        used.add(w["id"])
+        order.append(w["id"])
+        modes.append(mode)
+    return order, modes
 
 
 def next_card(uid: int, q: dict) -> dict:
@@ -787,12 +820,31 @@ def quiz_start(req: QuizStartRequest, uid: int = Depends(me)):
             raise HTTPException(400, str(e))
         req = req.model_copy(update={"level": t["level"], "total": t["total"], "time_limit": t["secs"],
                                      "topic": None, "missed_only": False})
-    # the Final Trial and a streak rescue have their own rules; every other quiz needs a heart
-    free = bool(req.trial) or (bool(req.rescue) and bool(rewards.rescue_status_for(uid)))
+    below = None
+    if req.test:                 # a jump-ahead test: uses up today's try for that level
+        try:
+            below = userdb.start_level_test(uid, req.test.upper())
+        except ValueError as e:
+            raise HTTPException(400, str(e))
+        req = req.model_copy(update={"level": None, "topic": None, "missed_only": False, "trial": False,
+                                     "rescue": False, "total": userdb.TEST_QUESTIONS, "time_limit": 0})
+    # the Final Trial, a streak rescue and a jump-ahead test have their own rules; every other quiz needs a heart
+    free = bool(below) or bool(req.trial) or (bool(req.rescue) and bool(rewards.rescue_status_for(uid)))
     if not free and userdb.hearts(uid)["hearts"] <= 0:
         raise HTTPException(403, NO_HEARTS)
     check_level(uid, req.level)               # a locked level, whatever kind of quiz
     wrong = userdb.wrong_counts(uid)
+    if below:
+        order, modes = level_test_order(below, userdb.TEST_QUESTIONS, userdb.quiz_history(uid))
+        q = {"mode": "mixed", "modes": modes, "test": req.test.upper(), "lang": userdb.lang_of(userdb.get_user(uid)),
+             "pool": order, "total": len(order), "order": order, "time_limit": 0,
+             "done": 0, "correct": 0, "streak": 0, "seen": [], "history": [],
+             "wrong": {k: v for k, v in wrong.items() if k in BY_ID}, "current": None,
+             "missed_before": {}, "level": None, "path_level": None, "trial": False, "free": True}
+        q.update(rewards.on_quiz_start(uid))
+        card = next_card(uid, q)
+        userdb.save_quiz(uid, q)
+        return card
     if req.missed_only:
         words = [w for wid in wrong if (w := BY_ID.get(wid))]
         if req.level:
@@ -849,7 +901,7 @@ def quiz_answer(req: AnswerRequest, uid: int = Depends(me)):
     q = userdb.load_quiz(uid)
     if not q or not q.get("current"):
         raise HTTPException(400, "No active quiz. Start a new one.")
-    w, mode = BY_ID[q["current"]["word_id"]], q["mode"]
+    w, mode = BY_ID[q["current"]["word_id"]], quiz_mode(q, q["done"])
     choices = q["current"]["choices"]
     lang = q.get("lang", "en")
     answer = answer_of(w, mode, lang)
@@ -890,7 +942,13 @@ def quiz_answer(req: AnswerRequest, uid: int = Depends(me)):
     }
     if finished:
         result["summary"] = _summary(q, uid)
-        r = rewards.on_quiz_end(uid, result["summary"], mode, q)
+        r = rewards.on_quiz_end(uid, result["summary"], q["mode"], q)
+        if q.get("test"):       # a jump-ahead test: the level opens at 85%
+            passed = q["done"] >= q["total"] and result["summary"]["pct"] >= userdb.TEST_PCT
+            result["test"] = {"level": q["test"], "passed": passed, "pct": result["summary"]["pct"],
+                              "need": userdb.TEST_PCT}
+            if passed:
+                result["levels"] = userdb.pass_level_test(uid, q["test"])
         result["new_badges"] = r.pop("new_badges")
         result["rewards"] = r
         userdb.delete_quiz(uid)
