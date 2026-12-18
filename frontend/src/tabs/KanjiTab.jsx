@@ -11,6 +11,7 @@ import { Sheet, tick } from '../quiz/controls'
 import { m, AnimatePresence } from 'motion/react'
 import { SPRING } from '../motion/Press'
 import SkyChart from '../kanji/SkyChart'
+import TownMap from '../kanji/TownMap'
 import WordVoice from '../WordVoice'
 import { stopAllSounds } from '../sounds'
 import { HeartRow } from '../quiz/Hearts'
@@ -117,7 +118,7 @@ function Home({ o, setO, go, onOpen }) {
   const [miss, setMiss] = useState(false)
   const [pane, setPane] = useState(() => (PANES.includes(visit.kanjiPane) ? visit.kanjiPane : 'learn'))
   const pickPane = p => { setPane(p); visit.kanjiPane = p }
-  const [mapMode, setMapMode] = useState('sky')
+  const [mapMode, setMapMode] = useState('town')
   const plan = o.plan
   const goal = plan || 700
   const [goals, setGoals] = useState(false)       // the goal list stays folded: start first, choose later
@@ -154,6 +155,19 @@ function Home({ o, setO, go, onOpen }) {
       </>}
     </div>
   )
+
+  // the map's search and views: above the map, or in the town's top bar (the town fills the screen)
+  const mapTools = <>
+      <form className="k-search" onSubmit={e => { e.preventDefault(); const c = find(o, q); setMiss(!c); if (c) onOpen(c) }}>
+        <Icon name="search" size={18} />
+        <input value={q} onChange={e => setQ(e.target.value)} placeholder={s.search} enterKeyHint="search" />
+      </form>
+      {miss && <p className="k-note">{s.notFound}</p>}
+      <div className="k-mapmode seg" role="tablist">
+        {['town', 'sky', 'journey', 'levels'].map(m => <button key={m} role="tab" aria-pressed={mapMode === m} aria-selected={mapMode === m}
+          onClick={() => { setMapMode(m); window.scrollTo(0, 0) }}>{s.mapModes[m]}</button>)}
+      </div>
+    </>
 
   const pct = Math.min(100, Math.round(100 * o.mastered / goal))
   const blocked = o.lesson_blocked
@@ -215,19 +229,13 @@ function Home({ o, setO, go, onOpen }) {
 
       {pane === 'play' && <PlayPane o={o} s={s} scope={scope} setScope={v => { picked.current = true; setScope(v) }} go={go} />}
 
-      {pane === 'map' && <>
-      <form className="k-search" onSubmit={e => { e.preventDefault(); const c = find(o, q); setMiss(!c); if (c) onOpen(c) }}>
-        <Icon name="search" size={18} />
-        <input value={q} onChange={e => setQ(e.target.value)} placeholder={s.search} enterKeyHint="search" />
-      </form>
-      {miss && <p className="k-note">{s.notFound}</p>}
-      <div className="k-mapmode seg" role="tablist">
-        {['sky', 'journey', 'levels'].map(m => <button key={m} role="tab" aria-pressed={mapMode === m} aria-selected={mapMode === m}
-          onClick={() => setMapMode(m)}>{s.mapModes[m]}</button>)}
-      </div>
-      {mapMode === 'sky' && o.units ? <SkyChart o={o} s={s} onOpen={onOpen} /> : mapMode === 'journey' && o.units ? <Journey o={o} onOpen={onOpen} onLevels={() => setMapMode('levels')} /> : <KanjiMap o={o} onOpen={onOpen} />}
-      <p className="k-note">{s.draft}<br />{s.credit}</p>
-      </>}
+      {pane === 'map' && (mapMode === 'town'
+        ? <TownMap o={o} s={s} onOpen={onOpen} go={go} onPractice={() => pickPane('play')} tools={mapTools} />
+        : <>
+          {mapTools}
+          {mapMode === 'sky' && o.units ? <SkyChart o={o} s={s} onOpen={onOpen} /> : mapMode === 'journey' && o.units ? <Journey o={o} onOpen={onOpen} onLevels={() => setMapMode('levels')} /> : <KanjiMap o={o} onOpen={onOpen} />}
+        </>)}
+      {pane === 'map' && <p className="k-note">{s.draft}<br />{s.credit}</p>}
       </div>
     </div>
   )
