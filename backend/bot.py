@@ -588,7 +588,9 @@ async def user_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
             msg += " They need to open the bot first (and a username only works if they have one in Telegram)."
         await update.message.reply_text(msg, parse_mode="HTML")
         return
-    await update.message.reply_text(user_record.text(user_record.record(uid)), parse_mode="HTML")
+    rec = user_record.record(uid)
+    await update.message.reply_text(user_record.text(rec), parse_mode="HTML")
+    await update.message.reply_text(user_record.settings_text(rec), parse_mode="HTML")
 
 
 async def givehearts_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
