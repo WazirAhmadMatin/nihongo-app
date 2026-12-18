@@ -6,7 +6,7 @@
 // bar, so the Continue button and the top bar never cover the page or Telegram's buttons.
 //
 //   done     teal stone with a check (a gold star once mastered)
-//   current  the gold stone, with the cat holding a lantern beside it
+//   current  the gold stone, with the cat holding a lantern right behind it
 //   next     the rest of this lesson: pale stones with a gold rim
 //   locked   the next lesson: grey stones with a padlock (they still open their kanji page)
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -165,13 +165,14 @@ export default function TownMap({ o, s, onOpen, go, onPractice, onAll, tools }) 
     return (
       <div key={`k${k}`} className={`kt-spot ${cls === 'is-here' ? 'is-top' : ''}`} style={{ left: `${x}%`, top: `${y}%` }}>
         {lv && <span className={`kt-lv ${side}`} style={{ '--lv': `var(--${lv === 'Other' ? 'MY' : lv})` }}>{lv === 'Other' ? '+' : lv}</span>}
+        {/* the cat stands on the road right behind the gold stone, so it is never off the path */}
+        {cls === 'is-here' && <CatSprite name="lantern" size={58} className="kt-cat" />}
         <button className={`kt-stone ${cls}`} lang="ja" onClick={() => { haptic(); onOpen(ch) }}
           aria-label={`${ch}: ${s.states[['new', 'learning', 'mastered', 'locked'][+st]]}`}>
           <span className="jp">{ch}</span>
           {st !== '0' && <i className="kt-badge" aria-hidden="true">{st === '1' ? '✓' : '★'}</i>}
           {cls === 'is-locked' && <i className="kt-badge is-lock" aria-hidden="true"><Icon name="lock" size={9} /></i>}
         </button>
-        {cls === 'is-here' && <CatSprite name="lantern" size={56} className={`kt-cat ${side}`} />}
       </div>
     )
   }
