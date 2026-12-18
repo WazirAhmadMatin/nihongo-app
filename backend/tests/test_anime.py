@@ -227,3 +227,16 @@ def test_readings_from_tokens():
     assert anime._ruby(content, "<mark>猫</mark>が食べた", bad) == [["猫", 1, ""], ["が食べた", 0, ""]]
     # kana pieces never get a reading
     assert anime._ruby("ねこ", "", [{"b": 0, "e": 2, "f": [{"t": "ねこ", "r": "ねこ"}]}]) == [["ねこ", 0, ""]]
+
+
+def test_peek_never_calls_nadeshiko(client, user, nade):
+    _, h = user
+    w = a_word()
+    r = client.get(f"/anime/{w['id']}?peek=1", headers=h)
+    assert r.json()["why"] == "peek" and r.json()["items"] == [] and not nade
+    assert "max-age" not in r.headers.get("cache-control", "")
+    full = client.get(f"/anime/{w['id']}", headers=h)
+    assert full.headers["cache-control"] == "private, max-age=86400"
+    r = client.get(f"/anime/{w['id']}?peek=1", headers=h).json()
+    assert r["items"] == full.json()["items"] and len(nade) == 1
+    assert anime.cache_today() == (0, 1)             # a peek is not a tap

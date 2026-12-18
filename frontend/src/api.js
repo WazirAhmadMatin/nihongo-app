@@ -77,6 +77,7 @@ export const api = {
   },
   word:        (id)    => get(`/words/${encodeURIComponent(id)}`),
   anime:       (id)    => get(`/anime/${encodeURIComponent(id)}`),
+  animePeek:   (id)    => get(`/anime/${encodeURIComponent(id)}?peek=1`),   // cache only, no quota
   levels:      ()      => get('/levels'),
   topics:      (level) => get(`/topics?level=${level}`),
 

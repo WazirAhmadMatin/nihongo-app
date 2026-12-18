@@ -1,8 +1,13 @@
 // "See it in anime": short anime lines that use the word, from Nadeshiko (nadeshiko.co).
 // The "Focus card" (Matin's pick): one scene at a time in a glowing card. A thumbnail with the show
-// and episode, dots, a big line with furigana and the word marked, a waveform you can tap to jump, the
-// English blurred until tapped, Again / Slow, Previous / Next (or swipe), and a cat peeking over
-// the card. Nothing is fetched until the button is tapped (their free key has a monthly quota).
+// and episode, ‹ dots ›, a big line with furigana and the word marked (tap it to hear it again), a
+// waveform with the one play button (tap the bars to jump), the English blurred until tapped,
+// Again / Slow pills, swipe for the next scene, and a cat peeking over the card. The first scene
+// plays by itself when the sheet opens.
+// Speed: when the button appears we ask the server for the word's lines from its cache only
+// (peek: free, never spends Nadeshiko quota), so cached words open at once with the picture
+// loaded; the next scene's picture and audio load while you listen. Only the tap may call Nadeshiko
+// (their free key has a monthly quota).
 // Pictures and audio play straight from Nadeshiko's servers (Nadeshiko has no video clips).
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -14,6 +19,37 @@ import { onStopSounds, stopAllSounds } from './sounds'
 import { track } from './track'
 
 const cache = new Map()            // word id → answer, for this visit
+const peeked = new Set()           // word ids already looked up in the server cache
+
+// One audio element for the whole app, first played inside the tap that opens the sheet: phones
+// only let a page start sound from a tap, and an element unlocked once may play again later, so
+// the first scene can start by itself when its lines arrive.
+const SILENT = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='
+let shared = null
+function sharedAudio() { return shared || (shared = new Audio()) }
+function unlockAudio() {
+  const a = sharedAudio()
+  if (a.src && a.src !== SILENT) return
+  a.src = SILENT
+  a.play().catch(() => {})
+}
+
+function warm(item) {               // start loading a scene's picture and audio
+  if (!item) return
+  if (item.image) new Image().src = item.image
+  if (item.audio) { const a = new Audio(); a.preload = 'auto'; a.src = item.audio }
+}
+
+/** Look the word up in the server's cache before the tap (free); keeps the answer if it has lines. */
+function peek(id) {
+  if (cache.has(id) || peeked.has(id)) return
+  peeked.add(id)
+  api.animePeek(id).then(d => {
+    if (!d.items?.length) return
+    cache.set(id, d)
+    if (d.items[0].image) new Image().src = d.items[0].image
+  }).catch(() => {})
+}
 const BARS = 34                    // waveform bars
 // the peeking cat: Matin's "listening" sheet once it is in assets/sprites, the reading cat until then
 const CAT = hasSprite('listen') ? 'listen' : 'desk'
@@ -77,6 +113,15 @@ function Sheet({ word, onClose }) {
   const [noPic, setNoPic] = useState({})
   const audio = useRef(null)
   const touch = useRef(null)
+  const auto = useRef(false)
+
+  useEffect(() => {                  // the shared audio element, with this sheet's listeners
+    const a = audio.current = sharedAudio()
+    const on = { ended: () => { setProgress(1); setPlaying(false) }, pause: () => setPlaying(false),
+      playing: () => setPlaying(true), error: () => setPlaying(false) }
+    for (const k in on) a.addEventListener(k, on[k])
+    return () => { for (const k in on) a.removeEventListener(k, on[k]); a.pause() }
+  }, [])
 
   useEffect(() => {
     if (data) return
@@ -90,7 +135,7 @@ function Sheet({ word, onClose }) {
     const k = e => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', k)
     const off = onStopSounds(() => { audio.current?.pause(); setPlaying(false) })
-    return () => { window.removeEventListener('keydown', k); off(); audio.current?.pause() }
+    return () => { window.removeEventListener('keydown', k); off() }
   }, [onClose])
 
   // follow the audio smoothly (timeupdate alone moves in quarter-second jumps)
@@ -112,14 +157,7 @@ function Sheet({ word, onClose }) {
   const it = items[index]
 
   function player() {
-    if (!audio.current) {
-      const a = audio.current = new Audio()
-      a.addEventListener('ended', () => { setProgress(1); setPlaying(false) })
-      a.addEventListener('pause', () => setPlaying(false))
-      a.addEventListener('playing', () => setPlaying(true))
-      a.addEventListener('error', () => setPlaying(false))
-    }
-    const a = audio.current
+    const a = audio.current = audio.current || sharedAudio()
     if (it && a.dataset.id !== it.id) { a.src = it.audio; a.dataset.id = it.id }
     a.playbackRate = slow ? 0.75 : 1
     return a
@@ -134,6 +172,16 @@ function Sheet({ word, onClose }) {
     a.play().then(() => { a.playbackRate = slow ? 0.75 : 1 }).catch(() => setPlaying(false))
     track(from === 0 ? 'anime_again' : 'anime_play')
   }
+
+  // the first scene plays by itself (if the phone allows it; if not, the play button is there)
+  useEffect(() => {
+    if (auto.current || !it?.audio) return
+    auto.current = true
+    play(0)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [it?.id])
+
+  useEffect(() => { warm(items[index + 1]) }, [items, index])   // the next scene is ready to go
 
   function seek(v) {
     if (!it?.audio) return
@@ -193,17 +241,21 @@ function Sheet({ word, onClose }) {
                   <div className="anime-meta">
                     {it.show && <span className="anime-chip" dir="ltr"><bdi>{it.show}</bdi>{it.episode ? ` · ${t('animeEp', it.episode)}` : ''}</span>}
                     {items.length > 1 && <span className="anime-dots" dir="ltr">
-                      {items.map((x, i) => <button key={x.id} type="button" className={i === index ? 'is-on' : ''}
+                      <button type="button" className="anime-arrow is-prev" disabled={index === 0}
+                        onClick={() => go(index - 1)} aria-label={t('animePrev')}><Icon name="chev" size={14} /></button>
+                      {items.map((x, i) => <button key={x.id} type="button" className={`anime-dot ${i === index ? 'is-on' : ''}`}
                         onClick={() => go(i)} aria-label={`${num(i + 1)} / ${num(items.length)}`} />)}
+                      <button type="button" className="anime-arrow" disabled={index === items.length - 1}
+                        onClick={() => go(index + 1)} aria-label={t('animeNext')}><Icon name="chev" size={14} /></button>
                       <small>({num(index + 1)} / {num(items.length)})</small>
                     </span>}
                   </div>
-                  <button type="button" className="anime-top-play" onClick={() => play()} disabled={!it.audio} aria-label={t('animePlay')}>
-                    <Icon name={playing ? 'sound' : 'play'} size={18} />
-                  </button>
                 </div>
 
-                <Line ja={it.ja} progress={progress} on={playing || (progress > 0 && progress < 1)} />
+                <div className="anime-say" role="button" tabIndex={it.audio ? 0 : -1} aria-label={t('animeAgain')}
+                  onClick={() => play(0)} onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), play(0))}>
+                  <Line ja={it.ja} progress={progress} on={playing || (progress > 0 && progress < 1)} />
+                </div>
 
                 {it.audio && <div className="anime-player" dir="ltr">
                   <button type="button" className={`anime-pp ${playing ? 'is-on' : ''}`} onClick={() => play()} aria-label={t('animePlay')}>
@@ -229,20 +281,12 @@ function Sheet({ word, onClose }) {
         {it && <>
           <div className="anime-tools">
             <button type="button" className="anime-tool" disabled={!it.audio} onClick={() => play(0)}>
-              <span>{t('animeAgain')}</span><Icon name="replay" size={18} />
+              <Icon name="replay" size={15} /><span>{t('animeAgain')}</span>
             </button>
             <button type="button" className={`anime-tool ${slow ? 'is-on' : ''}`} aria-pressed={slow} onClick={() => setSlow(v => !v)}>
               <span aria-hidden="true">🐢</span><span>{t('animeSlow')} <small dir="ltr">0.75×</small></span>
             </button>
           </div>
-          {items.length > 1 && <div className="anime-nav">
-            <button type="button" className="anime-step is-prev" disabled={index === 0} onClick={() => go(index - 1)}>
-              <Icon name="chev" size={16} /><span>{t('animePrev')}</span>
-            </button>
-            <button type="button" className="anime-step" disabled={index === items.length - 1} onClick={() => go(index + 1)}>
-              <span>{t('animeNext')}</span><Icon name="chev" size={16} />
-            </button>
-          </div>}
         </>}
 
         {empty
@@ -258,11 +302,13 @@ function Sheet({ word, onClose }) {
 export default function AnimeButton({ word }) {
   const { t } = useT()
   const [open, setOpen] = useState(false)
-  if (!word?.id || !/[\u3040-\u30ff\u4e00-\u9fff]/.test(word.kanji || word.reading || '')) return null
+  const ok = !!word?.id && /[\u3040-\u30ff\u4e00-\u9fff]/.test(word.kanji || word.reading || '')
+  useEffect(() => { if (ok) peek(word.id) }, [ok, word?.id])
+  if (!ok) return null
   return (
     <>
       <button type="button" className="word-voice is-pill anime-btn" data-track="anime"
-        onClick={e => { e.stopPropagation(); setOpen(true) }} onPointerDown={stop}>
+        onClick={e => { e.stopPropagation(); unlockAudio(); setOpen(true) }} onPointerDown={stop}>
         <Icon name="film" size={18} /><span>{t('animeBtn')}</span>
       </button>
       {open && <Sheet word={word} onClose={() => setOpen(false)} />}

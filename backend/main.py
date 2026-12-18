@@ -304,13 +304,18 @@ def get_word(word_id: str, uid: int = Depends(me)):
     return public(w)
 
 @app.get("/anime/{word_id}")
-def anime_lines(word_id: str, uid: int = Depends(me)):
+def anime_lines(word_id: str, peek: int = 0, uid: int = Depends(me)):
     """"See it in anime": a few short SAFE anime lines that use this word, from Nadeshiko.
-    Without a key (or when today's budget is used) items is empty and the app shows the link."""
+    Without a key (or when today's budget is used) items is empty and the app shows the link.
+    peek=1 answers from the cache only (never calls Nadeshiko): the app asks it before the tap,
+    so cached words open at once. Found lines may be kept by the browser for a day."""
     w = userdb.get_word(uid, word_id)
     if not w:
         raise HTTPException(404, "Word not found.")
-    return anime.lines_for(uid, w)
+    out = anime.lines_for(uid, w, peek=bool(peek))
+    if not out["items"]:
+        return out
+    return JSONResponse(out, headers={"Cache-Control": "private, max-age=86400"})
 
 class ClientError(BaseModel):
     message: str
