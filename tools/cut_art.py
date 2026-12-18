@@ -257,9 +257,40 @@ def town_tiles(q=68):
         print(name, f"{y1 - y0}px", f"{os.path.getsize(out) // 1024}KB")
 
 
+# The kanji town's cat (art/ui/cat-lantern-walk.webp and cat-lantern-sit.webp: 8 frames each, walking
+# away for 4, then facing us). Each strip takes 4 frames: name -> (sheet, first frame).
+TOWN_CATS = {"walkaway": ("cat-lantern-walk", 0), "sit": ("cat-lantern-sit", 4)}
+
+
+def town_cats(px=200, pad=0.04):
+    """The 4 chosen frames of each sheet in one row (src/assets/sprites/<name>.webp, for CatSprite). The
+    square is cut so its bottom edge is the cat's feet (the shadow under them), the same in every frame:
+    the map stands the cat by that edge on the road."""
+    for name, (sheet, first) in TOWN_CATS.items():
+        img = Image.open(os.path.join(SRC, sheet + ".webp")).convert("RGBA")
+        boxes, cw, h = _cells(img, sheet, 8)
+        boxes = boxes[first:first + 4]
+        a = np.asarray(img)[:, :, 3] > 8
+        cells = [a[y0:y1, x0:x1] for x0, y0, x1, y1 in boxes]
+        ys = np.where(np.any([c.any(axis=1) for c in cells], axis=0))[0]
+        xs = np.where(np.any([c.any(axis=0) for c in cells], axis=0))[0]
+        side = int(max(ys[-1] - ys[0], xs[-1] - xs[0]) * (1 + pad))
+        cx = (xs[0] + xs[-1]) // 2
+        x0, y0 = cx - side // 2, ys[-1] + 1 - side        # bottom edge = the lowest pixel (the feet)
+        strip = Image.new("RGBA", (px * 4, px), (0, 0, 0, 0))
+        for i, box in enumerate(boxes):
+            f = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+            f.paste(img.crop(box), (-x0, -y0))
+            strip.paste(f.resize((px, px), Image.LANCZOS), (i * px, 0))
+        out = os.path.join(SPRITE_OUT, f"{name}.webp")
+        strip.save(out, quality=72, alpha_quality=85, method=6)
+        print(name, f"{os.path.getsize(out) // 1024}KB")
+
+
 def main():
-    if sys.argv[1:] == ["town"]:            # python tools/cut_art.py town: only the kanji town
-        return town_tiles()
+    if sys.argv[1:] == ["town"]:            # python tools/cut_art.py town: only the kanji town and its cat
+        town_tiles()
+        return town_cats()
     os.makedirs(UI_OUT, exist_ok=True)
     for sheet, (r, c, names) in ROUND.items():
         round_sheet(sheet, r, c, names)
@@ -271,6 +302,7 @@ def main():
     stickers()
     share_card()
     town_tiles()
+    town_cats()
     print(sum(len(v[2]) for v in ROUND.values()) + sum(len(v[2]) for v in LOOSE.values()), "pictures + app icon")
 
 
