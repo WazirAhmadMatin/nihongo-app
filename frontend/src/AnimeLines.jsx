@@ -41,6 +41,7 @@ function wave(id) {
 // The line, lit up to `progress` (0–1) like karaoke while it plays. Pieces of the word sit in one box.
 function Line({ ja, progress, on }) {
   const total = ja.reduce((n, p) => n + p[0].length, 0) || 1
+  const size = total > 22 ? 'is-longer' : total > 12 ? 'is-long' : ''   // long lines get smaller and wrap
   let at = 0
   const groups = []                          // runs of marked / unmarked pieces
   for (const p of ja) {
@@ -56,7 +57,7 @@ function Line({ ja, progress, on }) {
       : <span key={key} className={lit ? 'is-lit' : ''}>{text}</span>
   }
   return (
-    <p className={`anime-ja jp ${on ? 'is-on' : ''}`} lang="ja" dir="ltr">
+    <p className={`anime-ja jp ${size} ${on ? 'is-on' : ''}`} lang="ja" dir="ltr">
       {groups.map((g, i) => g.mark
         ? <span key={i} className="is-mark">{g.pieces.map((p, j) => piece(p, j))}</span>
         : g.pieces.map((p, j) => piece(p, `${i}-${j}`)))}

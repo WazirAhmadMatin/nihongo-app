@@ -1986,13 +1986,15 @@ main > .screen, main > .empty { animation: screen-in .22s ease-out both; }
   border: 1.5px solid var(--edge); background: var(--sunken); color: var(--text); }
 .anime-top-play:disabled { opacity: .4; cursor: default; }
 
-.anime-ja { margin: 4px 0; font-size: 25px; font-weight: 800; line-height: 2.05; text-align: center; color: var(--text); word-break: keep-all; }
+.anime-ja { margin: 4px 0; font-size: 25px; font-weight: 800; line-height: 2.05; text-align: center; color: var(--text);
+  word-break: normal; line-break: strict; overflow-wrap: anywhere; text-wrap: balance; }
+.anime-ja.is-long { font-size: 21px; } .anime-ja.is-longer { font-size: 18px; line-height: 2.2; }
 .anime-ja rt { font-size: 11px; font-weight: 600; color: var(--hint); }
 .anime-ja span, .anime-ja ruby { transition: color .12s linear; }
 .anime-ja.is-on span, .anime-ja.is-on ruby { color: color-mix(in srgb, var(--text) 45%, transparent); }
 .anime-ja.is-on .is-lit { color: var(--text); }
 .anime-ja .is-mark, .anime-ja .is-mark > * { color: #2b2100 !important; }
-.anime-ja .is-mark { background: var(--sun); border-radius: 6px; padding: 0 4px; box-shadow: 0 2px 0 color-mix(in srgb, var(--sun) 60%, #000); }
+.anime-ja .is-mark { white-space: nowrap; background: var(--sun); border-radius: 6px; padding: 0 4px; box-shadow: 0 2px 0 color-mix(in srgb, var(--sun) 60%, #000); }
 .anime-ja .is-mark rt { color: var(--hint); }
 
 .anime-player { display: flex; align-items: center; gap: 10px; }
