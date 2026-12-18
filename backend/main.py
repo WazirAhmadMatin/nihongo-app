@@ -1147,6 +1147,14 @@ def due_reminders(user: dict) -> list[tuple[str, dict]]:
     return out
 
 
+@app.get("/anime-fill/run")
+def run_anime_fill(request: Request, key: Optional[str] = None):
+    """Every 30 minutes (GitHub Actions, reminders.yml): look up a few more words on Nadeshiko
+    so taps are answered from the cache. Needs CRON_SECRET."""
+    _check_key(key, request)
+    return anime.fill()
+
+
 @app.get("/reminders/run")
 async def run_reminders(request: Request, key: Optional[str] = None):
     _check_key(key, request)

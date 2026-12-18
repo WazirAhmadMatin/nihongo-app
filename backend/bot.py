@@ -504,6 +504,8 @@ def _anime_line() -> str:
     hit, miss = anime.cache_today()
     if hit + miss:
         line += f", cache answered {round(100 * hit / (hit + miss))}% ({hit} of {hit + miss} taps)"
+    done, total = anime.fill_progress()
+    line += f", words ready {done}/{total}"
     err = anime.last_error()
     if err:
         import html

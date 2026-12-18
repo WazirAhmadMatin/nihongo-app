@@ -26,3 +26,11 @@ jobs:
             exit 0
           fi
           curl -fsS --max-time 60 -H "Authorization: Bearer $CRON_SECRET" "$BACKEND_URL/reminders/run"
+      - name: Fill the anime cache a little
+        # a few Nadeshiko look-ups per run (backend/anime.py, fill); a failure here never fails the job
+        env:
+          BACKEND_URL: ${{ secrets.BACKEND_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          [ -n "$BACKEND_URL" ] && [ -n "$CRON_SECRET" ] || exit 0
+          curl -sS --max-time 30 -H "Authorization: Bearer $CRON_SECRET" "$BACKEND_URL/anime-fill/run" || true
