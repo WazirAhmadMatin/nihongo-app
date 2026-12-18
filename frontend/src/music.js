@@ -10,7 +10,7 @@ import { api } from './api'
 // on the first tap. It pauses when the app is hidden, and the on/off choice is saved.
 
 const STORE = 'music'
-let ctx = null, master = null, buses = {}, scene = null, timer = null
+let ctx = null, master = null, duckBus = null, buses = {}, scene = null, timer = null
 let enabled = (() => { try { return localStorage.getItem(STORE) !== 'off' } catch { return true } })()
 const listeners = new Set()
 
@@ -119,8 +119,9 @@ function boot() {
   master = ctx.createGain(); master.gain.value = .9
   const comp = ctx.createDynamicsCompressor()
   master.connect(comp).connect(ctx.destination)
+  duckBus = ctx.createGain(); duckBus.gain.value = ducks.size ? 0 : 1; duckBus.connect(master)
   for (const name of Object.keys(SONGS)) {
-    buses[name] = ctx.createGain(); buses[name].gain.value = 0; buses[name].connect(master)
+    buses[name] = ctx.createGain(); buses[name].gain.value = 0; buses[name].connect(duckBus)
   }
   timer = setInterval(tick, 40)
   document.addEventListener('visibilitychange', () => {
@@ -142,6 +143,67 @@ function apply() {
   if (enabled && !document.hidden) ctx.resume()
 }
 
+// ── ducking: the music fades out while any other sound plays ──
+// Word, sentence, kana, kanji, IT and anime clips (any <audio>/new Audio()), the phone's own voice,
+// and while the anime card is open. It fades back in a moment after the last one stops, so a run
+// of quick clips doesn't make the music pump up and down between them.
+const ducks = new Set()
+let duckTimer = null
+const DUCK_DOWN = .35, DUCK_UP = 1.2, DUCK_WAIT = 700
+function rampDuck(target, secs) {
+  if (!duckBus) return
+  const g = duckBus.gain, now = ctx.currentTime
+  g.cancelScheduledValues(now); g.setValueAtTime(g.value, now); g.linearRampToValueAtTime(target, now + secs)
+}
+function hold(key) {
+  clearTimeout(duckTimer); duckTimer = null
+  if (!ducks.has(key)) { ducks.add(key); rampDuck(0, DUCK_DOWN) }
+}
+function release(key) {
+  if (!ducks.delete(key) || ducks.size) return
+  clearTimeout(duckTimer)
+  duckTimer = setTimeout(() => { duckTimer = null; if (!ducks.size) rampDuck(1, DUCK_UP) }, DUCK_WAIT)
+}
+
+function watchMedia() {
+  const P = window.HTMLMediaElement?.prototype
+  if (!P || P.play.__ducks) return
+  const seen = new WeakSet()
+  const silent = el => el.muted || el.volume === 0 || /^data:/.test(el.currentSrc || el.src || '')
+  const orig = P.play
+  P.play = function () {
+    const el = this
+    if (!seen.has(el)) {
+      seen.add(el)
+      el.addEventListener('play', () => { if (!silent(el)) hold(el) })
+      for (const e of ['pause', 'ended', 'error', 'emptied']) el.addEventListener(e, () => release(el))
+    }
+    const r = orig.apply(el, arguments)
+    if (r?.catch) r.catch(() => release(el))
+    return r
+  }
+  P.play.__ducks = true
+}
+
+function watchSpeech() {
+  const ss = window.speechSynthesis
+  if (!ss || ss.speak.__ducks) return
+  const orig = ss.speak.bind(ss)
+  let poll = null
+  ss.speak = u => {
+    orig(u)
+    if (!u?.text) return                          // the empty line that unlocks speech on phones
+    hold('speech')
+    clearInterval(poll)
+    let quiet = 0
+    poll = setInterval(() => {                    // onend isn't reliable on every phone: watch .speaking
+      quiet = ss.speaking || ss.pending ? 0 : quiet + 1
+      if (quiet >= 2) { clearInterval(poll); release('speech') }
+    }, 200)
+  }
+  ss.speak.__ducks = true
+}
+
 // Start on the first tap anywhere (browsers block sound before that)
 function unlock() {
   window.removeEventListener('pointerdown', unlock, true)
@@ -149,6 +211,7 @@ function unlock() {
   if (enabled && boot()) apply()
 }
 if (typeof window !== 'undefined') {
+  try { watchMedia(); watchSpeech() } catch { /* old browser: no ducking */ }
   window.addEventListener('pointerdown', unlock, true)
   window.addEventListener('keydown', unlock, true)
 }
@@ -173,6 +236,9 @@ export const music = {
     return enabled
   },
   subscribe(f) { listeners.add(f); return () => listeners.delete(f) },
+  // duck(key, true) fades the music out until duck(key, false), e.g. while the anime card is open
+  duck(key, on) { on ? hold(key) : release(key) },
+  duckLevel: () => (duckBus ? duckBus.gain.value : 1),   // 0 = faded out, 1 = full (for checks)
   // Short jingles over the music for the results screen
   win() {
     if (!enabled || !ctx) return
