@@ -1,8 +1,8 @@
 // "See it in anime": short anime lines that use the word, from Nadeshiko (nadeshiko.co).
 // The "Focus card" (Matin's pick): one scene at a time in a glowing card. A thumbnail with the show
 // and episode, ‹ dots ›, a big line with furigana and the word marked (tap it to hear it again), a
-// waveform with the one play button (tap the bars to jump), the English blurred until tapped,
-// Again / Slow pills, swipe for the next scene, and a cat peeking over the card. The first scene
+// waveform with play, again and slow in one row, the meaning hidden until tapped (a plain
+// translation with the word's meaning highlighted, then the show's subtitle), swipe for the next scene, and a cat peeking over the card. The first scene
 // plays by itself when the sheet opens.
 // Speed: when the button appears we ask the server for the word's lines from its cache only
 // (peek: free, never spends Nadeshiko quota), so cached words open at once with the picture
@@ -98,6 +98,21 @@ function wave(id) {
     const env = Math.sin(Math.PI * (i + 0.5) / BARS) ** 0.6           // louder in the middle
     return 0.22 + 0.78 * env * (0.35 + 0.65 * ((h >>> 0) % 1000) / 1000)
   })
+}
+
+// The plain translation with the word's meaning marked: Gemini wraps it in ⟦ ⟧; older saved
+// translations have no marks, so then the first meaning from the word list that appears is marked.
+function marked(text, gloss) {
+  const m = /^(.*?)⟦(.+?)⟧(.*)$/s.exec(text)
+  if (m) return [m[1], m[2], m[3]]
+  const plainText = text.replace(/[⟦⟧]/g, '')
+  const low = plainText.toLowerCase()
+  const words = (gloss || '').split(/[,;/،؛()]/).map(x => x.replace(/^(to|a|an|the)\s+/i, '').trim()).filter(x => x.length > 1)
+  for (const w of words) {
+    const i = low.indexOf(w.toLowerCase())
+    if (i >= 0) return [plainText.slice(0, i), plainText.slice(i, i + w.length), plainText.slice(i + w.length)]
+  }
+  return [plainText, '', '']
 }
 
 // The line, lit up to `progress` (0–1) like karaoke while it plays. Pieces of the word sit in one box.
@@ -263,8 +278,9 @@ function Sheet({ word, onClose }) {
         <div className="anime-head">
           <div>
             <h3><span aria-hidden="true">🎬</span> {t('animeBtn')}</h3>
-            <p className="anime-sub">{t('animeYourWord')} <span className="anime-word jp" lang="ja" dir="ltr">
-              {word.kanji}{reading && <small>【{reading}】</small>}</span></p>
+            <p className="anime-sub"><span className="anime-word jp" lang="ja" dir="ltr">
+              {word.kanji}{reading && <small>【{reading}】</small>}</span>
+              {gloss && <span className="anime-gloss">{gloss}</span>}</p>
           </div>
           <button type="button" className="anime-x" onClick={onClose} aria-label={t('close')}><Icon name="x" size={18} /></button>
         </div>
@@ -296,7 +312,6 @@ function Sheet({ word, onClose }) {
                         onClick={() => go(i)} aria-label={`${num(i + 1)} / ${num(items.length)}`} />)}
                       <button type="button" className="anime-arrow" disabled={index === items.length - 1}
                         onClick={() => go(index + 1)} aria-label={t('animeNext')}><Icon name="chev" size={14} /></button>
-                      <small>({num(index + 1)} / {num(items.length)})</small>
                     </span>}
                   </div>
                 </div>
@@ -305,8 +320,6 @@ function Sheet({ word, onClose }) {
                   onClick={() => play(0)} onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), play(0))}>
                   <Line ja={it.ja} progress={progress} on={playing || (progress > 0 && progress < 1)} />
                 </div>
-                {gloss && <p className="anime-gloss"><span className="jp" lang="ja" dir="ltr">{word.kanji}</span>
-                  <span aria-hidden="true">=</span> <span>{gloss}</span></p>}
 
                 {it.audio && <div className="anime-player" dir="ltr">
                   <button type="button" className={`anime-pp ${playing ? 'is-on' : ''}`} onClick={() => play()} aria-label={t('animePlay')}>
@@ -316,36 +329,27 @@ function Sheet({ word, onClose }) {
                     onClick={e => { const r = e.currentTarget.getBoundingClientRect(); seek((e.clientX - r.left) / r.width) }}>
                     {bars.map((h, i) => <i key={i} className={i < lit ? 'is-lit' : ''} style={{ height: `${Math.round(h * 100)}%` }} />)}
                   </span>
+                  <button type="button" className="anime-mini" onClick={() => play(0)} aria-label={t('animeAgain')} title={t('animeAgain')}>
+                    <Icon name="replay" size={15} /></button>
+                  <button type="button" className={`anime-mini ${slow ? 'is-on' : ''}`} aria-pressed={slow} onClick={() => setSlow(v => !v)}
+                    aria-label={`${t('animeSlow')} 0.75×`} title={`${t('animeSlow')} 0.75×`}><span aria-hidden="true">🐢</span></button>
                 </div>}
 
-                {it.en && <button type="button" className={`anime-meaning ${showEn ? 'is-open' : ''}`} aria-expanded={showEn}
+                {(it.en || data?.plain) && <button type="button" className={`anime-meaning ${showEn ? 'is-open' : ''}`} aria-expanded={showEn}
                   onClick={() => { setShowEn(v => !v); if (!showEn) track('anime_meaning') }}>
-                  <span className="anime-meaning-title">{showEn ? t('animeHideEn') : t('animeShowEn')}</span>
-                  {data?.plain && plainText !== null && <span className="anime-plain">
-                    <small>{t('animePlain')}</small>
-                    <span className="anime-en" dir={lang === 'fa' ? 'rtl' : 'ltr'} lang={lang}>{plainText || '…'}</span>
-                  </span>}
-                  <span className="anime-plain">
-                    {data?.plain && plainText !== null && <small>{t('animeSubtitle')}</small>}
-                    <span className="anime-en" dir="ltr" lang="en">{it.en}</span>
-                  </span>
-                  <span className="anime-tap" aria-hidden="true">👆</span>
+                  {!showEn && <span className="anime-meaning-title"><span aria-hidden="true">👁</span> {t('animeShowEn')}</span>}
+                  {showEn && data?.plain && plainText !== null && (plainText
+                    ? <span className="anime-trans" dir={lang === 'fa' ? 'rtl' : 'ltr'} lang={lang}>
+                        {(([a, b, c]) => <>{a}{b && <mark className="anime-hl">{b}</mark>}{c}</>)(marked(plainText, gloss))}
+                      </span>
+                    : <span className="anime-trans is-wait" aria-busy="true">…</span>)}
+                  {showEn && it.en && <span className="anime-subtitle" dir="ltr" lang="en">
+                    {data?.plain && plainText !== null && <b>{t('animeSubtitle')}: </b>}{it.en}</span>}
                 </button>}
               </>
             )}
           </div>
         </div>
-
-        {it && <>
-          <div className="anime-tools">
-            <button type="button" className="anime-tool" disabled={!it.audio} onClick={() => play(0)}>
-              <Icon name="replay" size={15} /><span>{t('animeAgain')}</span>
-            </button>
-            <button type="button" className={`anime-tool ${slow ? 'is-on' : ''}`} aria-pressed={slow} onClick={() => setSlow(v => !v)}>
-              <span aria-hidden="true">🐢</span><span>{t('animeSlow')} <small dir="ltr">0.75×</small></span>
-            </button>
-          </div>
-        </>}
 
         {empty
           ? <button type="button" className="btn" onClick={() => { openLink(link); track('anime_site') }}>{t('animeOpenSite')}</button>
