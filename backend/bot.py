@@ -497,8 +497,17 @@ def _ai_line() -> str:
 
 def _anime_line() -> str:
     import anime
+    if not anime.enabled():
+        return "off (no ANIME_KEY)"
     used, limit = anime.used_today()
-    return f"{used}/{limit} calls" if anime.enabled() else "off (no ANIME_KEY)"
+    line = f"{used}/{limit} calls"
+    err = anime.last_error()
+    if err:
+        import html
+        from datetime import datetime, timezone
+        at = datetime.fromtimestamp(err["at"], timezone.utc).strftime("%H:%M UTC")
+        line += f", last error {err.get('status') or 'network'} at {at}: {html.escape(err.get('detail') or '')[:160]}"
+    return line
 
 
 async def admin_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):

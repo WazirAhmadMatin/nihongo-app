@@ -1,6 +1,6 @@
 // "See it in anime": a few short anime lines that use the word, from Nadeshiko (nadeshiko.co).
 // Nothing is fetched until the button is tapped (their free key has a monthly quota).
-// Pictures and audio play straight from Nadeshiko's servers, as they allowed.
+// Pictures, audio and the clip (on tap) play straight from Nadeshiko's servers.
 // Without a key on the server, or with no lines, the sheet offers a link to their website.
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -21,20 +21,32 @@ function openLink(url) {
 // Clicks inside the sheet must not reach the card behind it (a portal still bubbles in React)
 const stop = e => e.stopPropagation()
 
-function Line({ it, playing, onPlay }) {
+function Line({ it, playing, onPlay, onVideo }) {
   const { t } = useT()
   const [noPic, setNoPic] = useState(false)
+  const [video, setVideo] = useState(false)          // the clip replaces the picture once tapped
+  const [noVideo, setNoVideo] = useState(false)
+  const vid = useRef(null)
+  useEffect(() => onStopSounds(() => vid.current?.pause()), [])
+  const canVideo = !!it.video && !noVideo
+  function tapPic() {
+    if (canVideo) { onVideo(); setVideo(true); track('anime_video') }
+    else if (it.audio) onPlay(it)
+  }
   return (
     <li className="anime-line">
-      {it.image && !noPic && (
-        <button type="button" className="anime-pic" onClick={() => it.audio && onPlay(it)} aria-label={t('animePlay')}>
+      {video && canVideo ? (
+        <video ref={vid} className="anime-video" src={it.video} poster={it.image || undefined} autoPlay playsInline controls
+          preload="auto" onError={() => { setNoVideo(true); setVideo(false) }} />
+      ) : it.image && !noPic && (
+        <button type="button" className="anime-pic" onClick={tapPic} aria-label={t('animePlay')}>
           <img src={it.image} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setNoPic(true)} />
-          {it.audio && <span className={`anime-play ${playing ? 'is-on' : ''}`}><Icon name={playing ? 'sound' : 'play'} size={18} /></span>}
+          {(canVideo || it.audio) && <span className={`anime-play ${playing ? 'is-on' : ''}`}><Icon name={playing ? 'sound' : 'play'} size={18} /></span>}
         </button>
       )}
       <p className="anime-ja jp" lang="ja" dir="ltr">
         {it.ja.map(([text, mark], i) => mark ? <mark key={i}>{text}</mark> : <span key={i}>{text}</span>)}
-        {it.audio && (noPic || !it.image) && (
+        {it.audio && !video && (noPic || !it.image) && (
           <button type="button" className={`word-voice ${playing ? 'is-on' : ''}`} aria-label={t('animePlay')} onClick={() => onPlay(it)}>
             <Icon name="sound" size={16} />
           </button>
@@ -95,7 +107,7 @@ function Sheet({ word, onClose }) {
           <p className="anime-note">{data && !data.on ? t('animeOnSite') : t('animeNone')}</p>
         )}
         {items.length > 0 && <ul className="anime-list">{items.map(it =>
-          <Line key={it.id} it={it} playing={playing === it.id} onPlay={play} />)}</ul>}
+          <Line key={it.id} it={it} playing={playing === it.id} onPlay={play} onVideo={stopAllSounds} />)}</ul>}
         {(failed || (data && !items.length))
           ? <button type="button" className="btn" onClick={() => { openLink(link); track('anime_site') }}>{t('animeOpenSite')}</button>
           : <button type="button" className="anime-credit" onClick={() => { openLink(link); track('anime_site') }}>
