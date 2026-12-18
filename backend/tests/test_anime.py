@@ -330,3 +330,37 @@ def test_fill_off_without_key_and_endpoint_needs_secret(client, monkeypatch):
     assert client.get("/anime-fill/run").status_code == 403
     r = client.get("/anime-fill/run", headers={"Authorization": "Bearer s3cret"})
     assert r.status_code == 200 and r.json()["why"] == "off"
+
+
+# ── the word's meaning and the plain translation ────────────────────────────────
+def test_answer_carries_the_words_meaning(client, user, nade):
+    _, h = user
+    w = a_word()
+    r = client.get(f"/anime/{w['id']}", headers=h).json()
+    assert r["gloss"] == {"en": w["english"], "fa": w["persian"]} and r["plain"] is False
+    p = client.get(f"/anime/{a_word()['id']}?peek=1", headers=h).json()
+    assert p["gloss"]["en"] == w["english"]
+
+
+def test_plain_translation_off_by_default_and_cached_per_scene(client, user, nade, monkeypatch):
+    import ai
+    _, h = user
+    w = a_word()
+    client.get(f"/anime/{w['id']}", headers=h)
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    asked = []
+    monkeypatch.setattr(ai, "_post", lambda system, turns, mx=700: asked.append((system, turns)) or "There is a cat.")
+    assert client.get(f"/anime/{w['id']}/plain/s1", headers=h).json()["why"] == "off"
+    monkeypatch.setenv("ANIME_PLAIN", "1")
+    with userdb.conn() as c:
+        c.execute("DELETE FROM ai_cache")
+        c.execute("DELETE FROM counters WHERE key LIKE ?", ("ai:%",))
+    assert client.get(f"/anime/{w['id']}", headers=h).json()["plain"] is True
+    r = client.get(f"/anime/{w['id']}/plain/s1?lang=fa", headers=h).json()
+    assert r == {"text": "There is a cat.", "why": None}
+    system, turns = asked[0]
+    assert "Persian" in system and turns == [("user", "<line>猫がいる</line>")]
+    assert w["persian"] in system                         # the word's own meaning guides it
+    again = client.get(f"/anime/{w['id']}/plain/s1?lang=fa", headers=h).json()
+    assert again["text"] == "There is a cat." and len(asked) == 1     # once per scene for everybody
+    assert client.get(f"/anime/{w['id']}/plain/zzz", headers=h).status_code == 404   # only lines we keep

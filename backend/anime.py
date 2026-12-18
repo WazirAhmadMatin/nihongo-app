@@ -404,6 +404,20 @@ def lines_for(uid: int, word: dict, peek: bool = False) -> dict:
     return {**out, "items": (items or stale or [])[:SHOW]}
 
 
+def scene(word: dict, scene_id: str) -> dict | None:
+    """One cached line of a word, by its id (the plain translation only works on lines we keep)."""
+    term = term_of(word)
+    got = _stored(term) if term else None
+    for it in (got[0] if got else []):
+        if it.get("id") and it["id"] == scene_id:
+            return it
+    return None
+
+
+def scene_text(item: dict) -> str:
+    return "".join(str(p[0]) for p in item.get("ja") or [])
+
+
 # ── background fill ────────────────────────────────────────────────────────────
 REFRESH_DAYS = 90                          # the fill re-asks answers older than this (fresh: 120)
 
