@@ -1,7 +1,7 @@
 // Kanji: lessons of 5 kanji (strokes, on'yomi, kun'yomi, words), spaced reviews toward mastery,
 // a kanji page for every kanji, and kanji quizzes by section (incl. JLPT-style questions).
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { useFocus, useLeaveGuard, useBack, confirmLeave } from '../hooks/useTelegram'
+import { useFocus, useLeaveGuard, useBack, confirmLeave, navigate } from '../hooks/useTelegram'
 import { createPortal } from 'react-dom'
 import { api } from '../api'
 import { useT } from '../i18n'
@@ -24,7 +24,12 @@ import { wordLink } from '../lookup'
 import Loading from '../Loading'
 import CatSprite from '../CatSprite'
 
-const useS = () => { const { lang } = useT(); return [KS[lang] || KS.en, lang] }
+// Opened from Home's daily path, "back" leads to Today (the next stop), not the Kanji front page
+const useS = () => {
+  const { lang } = useT()
+  const s = KS[lang] || KS.en
+  return [visit.kanjiStart ? { ...s, backHome: s.backToday } : s, lang]
+}
 const meaningOf = (w, lang) => (lang === 'fa' && w?.persian) || w?.english || ''
 const kw = (d, lang) => (lang === 'fa' ? d?.fa : d?.kw) || ''
 const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1', 'Other']
@@ -55,9 +60,12 @@ function Kun({ r }) {
 
 export default function KanjiTab() {
   const [s] = useS()
-  // "Practice this kanji" on a kanji page opened from a word page elsewhere lands here
+  // Opened from elsewhere: "Practice this kanji" on a kanji page over a word page, or the kanji stop of
+  // Home's daily path (the reviews or the lesson; finishing it goes back to Home, the next stop)
+  const fromPath = useRef(visit.kanjiStart)
   const [view, setView] = useState(() => visit.kanjiPractice
-    ? { name: 'quiz', section: 'mixed', scope: `k:${visit.kanjiPractice}`, count: 8 } : { name: 'home' })
+    ? { name: 'quiz', section: 'mixed', scope: `k:${visit.kanjiPractice}`, count: 8 }
+    : visit.kanjiStart === 'review' || visit.kanjiStart === 'lesson' ? { name: visit.kanjiStart } : { name: 'home' })
   const [pages, setPages] = useState([])              // the kanji page over any view; a part or look-alike opened from it stacks
   const page = pages[pages.length - 1] || null
   const setPage = ch => setPages(ch ? [ch] : [])
@@ -66,7 +74,10 @@ export default function KanjiTab() {
   const load = () => api.kanji().then(d => { setO(d); setErr(null) }).catch(e => setErr(e.message))
   useEffect(() => { load() }, [])
   useEffect(() => stopAllSounds, [view.name, page])   // a slow clip never plays on the next view
-  const home = () => { setView({ name: 'home' }); load(); window.scrollTo(0, 0) }
+  const home = () => {
+    if (fromPath.current) { fromPath.current = null; navigate(null); return }
+    setView({ name: 'home' }); load(); window.scrollTo(0, 0)
+  }
   // Back: closes the kanji page first, then leaves a lesson, review, quiz or cards for the
   // section's front page (asking first while one is unfinished)
   useBack(() => (page ? setPages(p => p.slice(0, -1)) : confirmLeave(home)), !!page || view.name !== 'home')

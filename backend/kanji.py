@@ -712,6 +712,27 @@ def finish_quiz(uid: int, section: str, scope: str, correct: int, total: int) ->
     return {"pct": pct, "correct": correct, "total": total, "test": test, "paw_earned": paw}
 
 
+def level_count(uid: int, level: str) -> dict:
+    """Progress's road: kanji of one JLPT level learned so far, of how many"""
+    chars = [ch for ch in ORDER if K[ch]["lv"] == level]
+    with conn() as c:
+        have = {r[0] for r in c.execute("SELECT kanji FROM kanji_cards WHERE user_id=?", (uid,))}
+    return {"learned": sum(1 for ch in chars if ch in have), "total": len(chars)}
+
+
+def today_step(uid: int) -> dict:
+    """The kanji stop on Home's daily path: reviews due, whether today's lesson is done, the next 5"""
+    day = _today(uid)
+    with conn() as c:
+        have = {r[0]: r[1] for r in c.execute("SELECT kanji, due FROM kanji_cards WHERE user_id=?", (uid,))}
+        plan = _counter(c, uid, "kanji_plan")
+        lessons = _counter(c, uid, f"kanji_lessons:{day.isoformat()}")
+    due = sum(1 for d in have.values() if d and d <= day.isoformat())
+    nxt = [ch for ch in ORDER if ch not in have][:LESSON_SIZE]
+    return {"due": due, "started": bool(have or plan), "learned": len(have), "lessons_today": lessons,
+            "lesson_open": due <= BACKLOG and lessons < MAX_LESSONS_DAY and bool(nxt), "next": "".join(nxt)}
+
+
 def due_count(uid: int) -> int:
     day = _today(uid)
     with conn() as c:

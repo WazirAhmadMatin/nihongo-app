@@ -12,13 +12,13 @@ import { badgeText, TIER } from './badges'
 
 let cache = null                         // the badge progress, shared by every card on screen
 // The jump-ahead test for a locked level: a button, or "tried today"
-export function LevelTest({ level, L }) {
+export function LevelTest({ level, L, hot = false }) {
   const { t, num } = useT()
   if (!L?.test) return null
   if (L.test.tried_today?.includes(level)) return <p className="lock-test is-tried">{t('testTried')}</p>
   return (
     <div className="lock-test">
-      <button className="btn-plain" onClick={() => navigate('quiz', testPreset(level))}>{t('testBtn', level)}</button>
+      <button className={hot ? 'btn test-hot' : 'btn-plain'} onClick={() => navigate('quiz', testPreset(level))}>{t('testBtn', level)}</button>
       <span>{t('testSub', num(L.test.questions), num(L.test.pct))}</span>
     </div>
   )
@@ -26,7 +26,8 @@ export function LevelTest({ level, L }) {
 
 const medalsOf = lv => [`${lv}_words`, `${lv}_ace`, `${lv}_allround`, `grad_${lv}`]
 
-export default function LevelPath({ compact = false, level = null }) {
+// variant="row" (Progress, Matin's chosen board): the four medals side by side, then the test
+export default function LevelPath({ compact = false, level = null, variant = 'list' }) {
   const { me } = useMe()
   const { t, lang, num } = useT()
   const [prog, setProg] = useState(cache)
@@ -42,6 +43,25 @@ export default function LevelPath({ compact = false, level = null }) {
   const owned = new Set(L.path?.[from] || [])
   const have = medalsOf(from.toLowerCase()).filter(id => owned.has(id)).length
   const far = target !== L.next                              // a level further up: open the next one first
+  if (variant === 'row') return (
+    <div className="lock-card medal-row-card">
+      <p className="lock-sub">{far ? t('pathFar', L.next, target) : t('pathSub', L.need, from, L.next)}
+        <b className="path-count" aria-label={t('pathCount', have, L.need)}>{num(have)}/{num(L.need)}</b></p>
+      <ul className="medal-row">
+        {medalsOf(from.toLowerCase()).map(id => {
+          const got = owned.has(id), tx = badgeText(id, lang), p = prog?.[id]
+          return (
+            <li key={id} className={got ? 'is-got' : ''} title={got ? t('pathGot') : tx.hint}>
+              <BadgeArt id={id} tier={TIER[id]} size={54} locked={!got} />
+              <b>{tx.name}</b>
+              {!got && p && p.goal > 1 && <span className="lock-bar" aria-hidden="true"><span style={{ width: `${Math.min(100, p.value / p.goal * 100)}%` }} /></span>}
+            </li>
+          )
+        })}
+      </ul>
+      <LevelTest level={target} L={L} hot />
+    </div>
+  )
   return (
     <div className={`lock-card ${compact ? 'is-compact' : ''}`}>
       <div className="lock-head">

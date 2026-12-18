@@ -66,8 +66,9 @@ export const api = {
   channelCheck: () => post('/channel/check'),
   channelPreview: () => get('/channel/preview'),
   // words
-  words: ({ level, topic, search, limit = 50, offset = 0 } = {}) => {
+  words: ({ level, topic, search, mine = false, limit = 50, offset = 0 } = {}) => {
     const p = new URLSearchParams()
+    if (mine)           p.set('mine', '1')
     if (level)          p.set('level',  level)
     if (topic != null)  p.set('topic',  topic)
     if (search)         p.set('search', search)
@@ -102,8 +103,8 @@ export const api = {
   delMyWord:   (id)                      => del(`/mywords/${encodeURIComponent(id)}`),
 
   // quiz
-  quizStart:  ({ level, topic = null, total = 10, mode = 'meaning', missed_only = false, time_limit = 0, trial = false, rescue = false, test = null }) =>
-                post('/quiz/start', { level, topic, total, mode, missed_only, time_limit, trial, rescue, test }),
+  quizStart:  ({ level, topic = null, total = 10, mode = 'meaning', missed_only = false, time_limit = 0, trial = false, rescue = false, test = null, today = false, around = null }) =>
+                post('/quiz/start', { level, topic, total, mode, missed_only, time_limit, trial, rescue, test, today, around }),
   refillHearts: () => post('/hearts/refill'),
   botInfo:    () => get('/bot/info'),
   quizAnswer: (answer, { timed_out = false, ms = null } = {}) => post('/quiz/answer', { answer, timed_out, ms }),

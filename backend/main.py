@@ -113,6 +113,8 @@ class QuizStartRequest(BaseModel):
     trial: bool = False          # Maneki Legend's Final Trial
     rescue: bool = False         # a streak rescue challenge (costs no hearts)
     test: Optional[str] = None   # a jump-ahead test for this locked level (costs no hearts)
+    today: bool = False          # the daily path's quiz: the words met today
+    around: Optional[str] = None # "Practice now" on a word page: this word and the words close to it
 
 class EventRequest(BaseModel):
     name: str
@@ -262,13 +264,15 @@ def in_open(uid: int, words: list[dict]) -> list[dict]:
 
 @app.get("/words")
 def get_words(level: Optional[str] = None, topic: Optional[int] = None,
-              search: Optional[str] = None, limit: int = 100, offset: int = 0,
+              search: Optional[str] = None, limit: int = 100, offset: int = 0, mine: bool = False,
               uid: int = Depends(me)):
     if level and level.upper() != "MY":
         check_level(uid, level)
     if search and search.strip() and offset == 0:
         rewards.on_search(uid)               # Detective: searched the word list 50 times
-    if level and level.upper() == "MY":
+    if mine:                                 # Progress's word list: the words you have met, newest first
+        words = [w for wid in userdb.met_words(uid) if (w := userdb.get_word(uid, wid))]
+    elif level and level.upper() == "MY":
         words = userdb.my_words(uid)
         if search:
             q = search.lower()
@@ -279,7 +283,7 @@ def get_words(level: Optional[str] = None, topic: Optional[int] = None,
             words = [w for w in words if w["topic_no"] == topic]
     else:
         words = filter_words(level, topic)
-    if not level:
+    if not level and not mine:
         words = in_open(uid, words)
     limit = max(1, min(limit, 500))
     page = words[offset:offset + limit]
@@ -290,8 +294,10 @@ def get_words(level: Optional[str] = None, topic: Optional[int] = None,
             in_reviews = {r[0] for r in c.execute(
                 f"SELECT word_id FROM cards WHERE user_id=? AND word_id IN ({','.join('?' * len(ids))})",
                 (uid, *ids))}
+    with userdb.conn() as c:
+        states = userdb.word_states(c, uid, ids)
     return {
-        "words":  [{**public(w), "in_reviews": w["id"] in in_reviews} for w in page],
+        "words":  [{**public(w), "in_reviews": w["id"] in in_reviews, "state": states.get(w["id"], "new")} for w in page],
         "total":  len(words),
         "offset": offset,
     }
@@ -355,7 +361,7 @@ def get_me(uid: int = Depends(me)):
         "rewards": {k: r.get(k) for k in ("paw", "naps", "rescue", "nap_used", "rank")},
         "new_badges": r["new_badges"],
         "features": {"it": it_japanese.allowed(uid), "admin": is_owner(uid)},
-        "kanji": {"due": kanji.due_count(uid)},
+        "kanji": kanji.today_step(uid),       # the kanji stop of today's path (due, next lesson)
         "kana": kana.status(uid),
         "home": home.summary(uid, user),
     }
@@ -826,6 +832,28 @@ def next_card(uid: int, q: dict) -> dict:
     return card
 
 
+TODAY_MIN = 4          # fewer words met today: the path's quiz is the usual one at the user's level
+
+
+def words_around(uid: int, word_id: str, n: int = 6) -> list[str]:
+    """A word page's "Practice now": the word, then words sharing a kanji with it, then its topic;
+    words you have met come first, all from open levels"""
+    w = BY_ID.get(word_id)
+    if not w:
+        return []
+    ok = set(open_levels(uid))
+    if w["level"] not in ok:
+        return []
+    chars = {ch for ch in w["kanji"] if ch in kanji.K}
+    near = [x for x in WORDS if x["id"] != word_id and x["level"] in ok and chars & set(x["kanji"])]
+    near += [x for x in WORDS if x["id"] != word_id and x["level"] in ok and x.get("topic_no") == w.get("topic_no")
+             and x not in near]
+    with userdb.conn() as c:
+        met = userdb.word_states(c, uid, [x["id"] for x in near])
+    near.sort(key=lambda x: x["id"] not in met)          # stable: met words first, kanji before topic
+    return [word_id] + [x["id"] for x in near[:n - 1]]
+
+
 @app.post("/quiz/start")
 def quiz_start(req: QuizStartRequest, uid: int = Depends(me)):
     if req.mode not in QUIZ_MODES:
@@ -862,7 +890,12 @@ def quiz_start(req: QuizStartRequest, uid: int = Depends(me)):
         card = next_card(uid, q)
         userdb.save_quiz(uid, q)
         return card
-    if req.missed_only:
+    today_ids = userdb.met_today(uid) if req.today else words_around(uid, req.around) if req.around else []
+    if len(today_ids) >= TODAY_MIN:             # the daily path's quiz: today's words (else the usual quiz)
+        words = [BY_ID[wid] for wid in today_ids]
+        req = req.model_copy(update={"total": min(req.total, len(words)), "level": None, "topic": None,
+                                     "missed_only": False})
+    elif req.missed_only:
         words = [w for wid in wrong if (w := BY_ID.get(wid))]
         if req.level:
             words = [w for w in words if w["level"] == req.level.upper()]
@@ -1029,7 +1062,19 @@ def refresh_cats(request: Request, key: Optional[str] = None):
 # ── Stats ──────────────────────────────────────────────────────────────────────
 @app.get("/stats")
 def get_stats(uid: int = Depends(me)):
-    return userdb.stats(uid)
+    out = userdb.stats(uid)
+    # Progress's road to the next level: the alphabet, the level's words and kanji, one rule each
+    # (words: known = latest answer right; kanji: learned in a lesson). Grammar joins here later.
+    lv = userdb.levels(uid)
+    cur = lv["current"] or "N5"
+    words = next((x for x in out["levels"] if x["level"] == cur), {"known": 0, "total": 0})
+    k = kana.status(uid)
+    out["road"] = {"level": cur, "next": lv["next"],
+                   "kana": {"done": k["done"], "total": k["total"],
+                            "finished": k["finished"] or k["choice"] == "no"},   # "no" = can read kana already
+                   "words": {"known": words["known"], "total": words["total"]},
+                   "kanji": kanji.level_count(uid, cur)}
+    return out
 
 
 @app.get("/badges")

@@ -128,20 +128,47 @@
 .today-go { margin-top: 14px; }
 .today-go.is-top { margin-top: 0; margin-bottom: 4px; }
 
-/* ── today's card: the 3-step bar, the one Start button, the promise ── */
+/* ── today's card: progress ring, the one Continue button, the path's stops, the promise ── */
 .today-card { margin: 12px 0 4px; padding: 14px; border-radius: 22px; background: var(--surface); border: 1px solid var(--edge-soft);
   box-shadow: var(--shadow); display: grid; gap: 12px; }
 .today-card .today-go { margin: 0; display: grid; justify-items: center; gap: 1px; }
 .today-go-main { display: inline-flex; align-items: center; gap: 8px; }
 .today-go-sub { font: 600 13px var(--ui); opacity: .8; }
-.today-bar { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.tb-step { width: 100%; display: grid; gap: 6px; text-align: center; color: var(--hint); font: 600 12.5px var(--display); padding: 2px 0; }
-.tb-step i { display: block; height: 6px; border-radius: 99px; background: var(--sunken); }
-.tb-step.is-done i { background: var(--accent-deep); }
-.tb-step.is-done { color: var(--text); }
-.tb-step.is-next i { background: var(--accent); box-shadow: 0 0 10px var(--glow); }
-.tb-step.is-next { color: var(--text); }
-.tb-step.is-locked { opacity: .6; cursor: default; }
+.path-head { display: grid; gap: 8px; padding: 10px 12px; border-radius: 14px; background: var(--sunken); }
+.path-head b { font: 700 12px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--hint); }
+.path-bar { height: 6px; border-radius: 99px; background: color-mix(in srgb, var(--hint) 22%, transparent); overflow: hidden; }
+.path-bar i { display: block; height: 100%; border-radius: inherit; background: var(--accent); transition: width .4s; }
+/* the stops: numbered dots on one line, each stop a card */
+.path { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.path li { position: relative; display: flex; gap: 10px; align-items: center; }
+.path li::before { content: ''; position: absolute; inset-inline-start: 13px; top: -10px; bottom: -10px; width: 2px; background: var(--edge); }
+.path li:first-child::before { top: 50%; }
+.path li:last-child::before { bottom: 50%; }
+.path li.is-done::before, .path li.is-next::before { background: var(--accent); }
+.path li.is-soon::before { background: none; border-inline-start: 2px dashed var(--edge); width: 0; }
+.ps-dot { position: relative; z-index: 1; flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--surface); border: 2px solid var(--edge); color: var(--hint); font: 700 12.5px var(--display); }
+li.is-done .ps-dot { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+li.is-next .ps-dot { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+li.is-bonus .ps-dot { background: var(--sun-soft); border-color: var(--sun); color: var(--text); }
+.path-stop { position: relative; flex: 1; min-width: 0; display: flex; gap: 10px; align-items: center; min-height: 54px; padding: 9px 12px;
+  border-radius: 14px; background: var(--surface); border: 1.5px solid var(--edge-soft); text-align: start; color: var(--text); font: inherit; }
+li.is-done .path-stop { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+li.is-next .path-stop { border-color: var(--sun); background: color-mix(in srgb, var(--sun-soft) 55%, var(--surface));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sun) 22%, transparent), 0 8px 20px -12px var(--sun); padding-inline-end: 64px; }
+li.is-locked .path-stop { opacity: .55; cursor: default; }
+li.is-soon .path-stop { border-style: dashed; background: transparent; color: var(--hint); cursor: default; }
+li.is-soon .ps-dot { border-style: dashed; }
+.ps-text { display: grid; flex: 1; min-width: 0; }
+.ps-text b { font-size: 15px; font-weight: 650; }
+.ps-text small { color: var(--hint); font-size: 12.5px; }
+.ps-check { flex: none; color: var(--accent); }
+li.is-soon .ps-check { color: var(--hint); }
+.ps-cat { position: absolute; inset-inline-end: 2px; bottom: 0; pointer-events: none; }
+/* Continue stays in reach above the tab bar while the path scrolls */
+.today-card .today-go { position: sticky; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 2; }
+.today-go-arrow { margin-inline-start: 2px; }
+[dir="rtl"] .today-go-arrow { transform: scaleX(-1); }
 .today-promise { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--hint); }
 .today-promise .promise-bar { flex: 1; height: 6px; }
 .today-promise b { color: var(--text); font-variant-numeric: tabular-nums; }

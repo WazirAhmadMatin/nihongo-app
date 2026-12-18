@@ -321,18 +321,26 @@ function Sheet({ word, onClose }) {
 }
 
 /** The "See it in anime" pill. word: {id, kanji, reading, src?} (src 'it' for the IT section).
- *  Hidden for words with no Japanese to search, and for words searched lately with no lines. */
-export default function AnimeButton({ word }) {
+ *  Hidden for words with no Japanese to search, and for words searched lately with no lines.
+ *  variant="card" (the word page): a card with the first scene's picture and show when the server
+ *  already has them. */
+export default function AnimeButton({ word, variant = 'pill' }) {
   const { t } = useT()
   const [open, setOpen] = useState(false)
   const [empty, setEmpty] = useState(false)
+  const [hint, setHint] = useState(null)
   const btn = useRef(null)
   const ok = !!word?.id && /[\u3040-\u30ff\u4e00-\u9fff]/.test(word.kanji || word.reading || '')
   useEffect(() => {                  // look it up once the button is on screen
     setEmpty(false)
+    setHint(ok ? cache.get(keyOf(word)) || null : null)
     if (!ok || !btn.current) return
     let live = true
-    const look = () => peek(word).then(got => live && setEmpty(got === 'empty'))
+    const look = () => peek(word).then(got => {
+      if (!live) return
+      setEmpty(got === 'empty')
+      if (got === 'lines') setHint(cache.get(keyOf(word)) || null)
+    })
     if (!('IntersectionObserver' in window)) { look(); return () => { live = false } }
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); look() } })
     io.observe(btn.current)
@@ -340,12 +348,28 @@ export default function AnimeButton({ word }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ok, word?.id, word?.src])
   if (!ok || (empty && !open)) return null
+  const go = e => { e.stopPropagation(); unlockAudio(); setOpen(true) }
+  const first = hint?.items?.[0]
   return (
     <>
-      <button ref={btn} type="button" className="word-voice is-pill anime-btn" data-track="anime"
-        onClick={e => { e.stopPropagation(); unlockAudio(); setOpen(true) }} onPointerDown={stop}>
-        <Icon name="film" size={18} /><span>{t('animeBtn')}</span>
-      </button>
+      {variant === 'card' ? (
+        <button ref={btn} type="button" className="ws-anime" data-track="anime" onClick={go} onPointerDown={stop}>
+          <span className="ws-anime-pic">
+            {first?.image ? <img src={first.image} alt="" referrerPolicy="no-referrer" /> : <Icon name="film" size={26} />}
+            <span className="ws-anime-play"><Icon name="play" size={14} /></span>
+          </span>
+          <span className="ws-anime-text">
+            <b>{t('animeCredit')}</b>
+            <small dir="ltr">{first?.show ? <bdi>{first.show}{first.episode ? ` · ${t('animeEp', first.episode)}` : ''}</bdi> : t('animeBtn')}</small>
+          </span>
+          <span className="ws-anime-wave" aria-hidden="true">{wave(word.id).slice(0, 12).map((h, i) => <i key={i} style={{ height: `${Math.round(h * 100)}%` }} />)}</span>
+        </button>
+      ) : (
+        <button ref={btn} type="button" className="word-voice is-pill anime-btn" data-track="anime"
+          onClick={go} onPointerDown={stop}>
+          <Icon name="film" size={18} /><span>{t('animeBtn')}</span>
+        </button>
+      )}
       {open && <Sheet word={word} onClose={() => setOpen(false)} />}
     </>
   )

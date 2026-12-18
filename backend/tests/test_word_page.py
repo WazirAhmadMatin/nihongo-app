@@ -62,3 +62,21 @@ def test_one_known_rule_in_progress_home_and_kanji(client, user):
     with userdb.conn() as c:
         assert userdb.word_states(c, uid, [w["id"], "N5-nope"]) == {w["id"]: "learning"}
         assert userdb.word_states(c, uid, []) == {}
+
+
+def test_progress_road_and_my_word_list(client, user):
+    uid, h = user
+    a, b = _word("明日"), _word("ねこ")
+    for w, g in ((a, 2), (b, 0)):
+        client.post("/review/add", json={"word_id": w["id"]}, headers=h)
+        client.post("/review/grade", json={"word_id": w["id"], "grade": g}, headers=h)
+    road = client.get("/stats", headers=h).json()["road"]
+    assert road["level"] == "N5" and road["words"]["known"] == 1 and road["words"]["total"] > 500
+    assert road["kanji"]["learned"] == 0 and road["kanji"]["total"] > 50 and road["kana"]["total"] > 10
+    mine = client.get("/words?mine=1", headers=h).json()["words"]
+    assert [w["id"] for w in mine] == [b["id"], a["id"]]          # the newest first
+    assert [w["state"] for w in mine] == ["learning", "known"]
+    found = client.get("/words?search=tomorrow", headers=h).json()["words"]
+    assert any(w["id"] == a["id"] and w["state"] == "known" for w in found)
+    client.post("/kanji/lesson/done", json={"kanji": ["日"]}, headers=h)
+    assert client.get("/stats", headers=h).json()["road"]["kanji"]["learned"] == 1

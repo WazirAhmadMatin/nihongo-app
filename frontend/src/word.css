@@ -1,42 +1,78 @@
-/* The word page (WordSheet.jsx): a sheet from the bottom, like the kanji page, over any screen */
+/* The word page (WordSheet.jsx): a sheet from the bottom, like the kanji page, over any screen.
+   Look: Matin's chosen board (Dec 18): centred word, a status pill, kanji tiles, the example and the
+   anime scene as cards, grammar (soon), and two actions at the bottom; a cat peeks over the top. */
 .ws-back { position: fixed; inset: 0; z-index: 62; background: rgba(8, 12, 16, .55); display: flex; align-items: flex-end; justify-content: center;
   animation: ws-fade .18s ease-out; }
-.ws-sheet { position: relative; width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; overscroll-behavior: contain;
-  background: var(--bg); border-radius: 26px 26px 0 0; padding: 18px 16px calc(24px + env(safe-area-inset-bottom));
+.ws-sheet { position: relative; width: 100%; max-width: 560px; background: var(--bg); border-radius: 26px 26px 0 0;
   animation: ws-up .25s cubic-bezier(.2, .9, .3, 1); }
+.ws-scroll { max-height: 88vh; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; padding: 14px 16px 0; border-radius: inherit; }
 @keyframes ws-fade { from { opacity: 0 } }
 @keyframes ws-up { from { transform: translateY(40px); opacity: 0 } }
 @media (prefers-reduced-motion: reduce) { .ws-back, .ws-sheet { animation: none; } }
-.ws-close { position: absolute; top: 12px; inset-inline-end: 12px; }
-.ws-prev { position: absolute; top: 16px; inset-inline-start: 16px; display: inline-flex; align-items: center; gap: 4px; }
+.ws-grip { width: 40px; height: 5px; border-radius: 9px; background: var(--edge); margin: 0 auto 4px; }
+.ws-cat { position: absolute; top: -50px; inset-inline-end: 70px; pointer-events: none; z-index: 1; }
+.ws-close { position: absolute; z-index: 2; top: 12px; inset-inline-end: 12px; }
+.ws-prev { position: absolute; top: 16px; inset-inline-start: 16px; display: inline-flex; align-items: center; gap: 4px; z-index: 1; }
 .ws-prev-ic { transform: scaleX(-1); }
-.ws-hero { text-align: center; padding: 18px 8px 6px; }
-.ws-reading { color: var(--hint); font-size: 17px; }
-.ws-word { font-size: clamp(40px, 13vw, 64px); line-height: 1.15; font-weight: 600; overflow-wrap: anywhere; }
-.ws-mean { font: 600 19px var(--display); margin: 4px 0 12px; }
-.ws-chips { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; }
-.ws-status { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin: 16px 0 6px; padding: 12px 14px;
-  border-radius: var(--r-md); background: var(--sunken); }
-.ws-status.is-known { background: var(--mint-soft); }
-.ws-status.is-learning { background: var(--accent-soft); }
-.ws-status > div { display: grid; gap: 2px; min-width: 0; }
-.ws-status b { font: 600 16px var(--display); }
-.ws-status span, .ws-status small { color: var(--hint); font-size: 13.5px; }
-.ws-in { color: var(--accent); font-weight: 700; font-size: 13.5px; white-space: nowrap; }
-.ws-in.is-off { color: var(--hint); font-weight: 500; white-space: normal; text-align: end; }
-.ws-add { flex: none; }
+
+.ws-hero { text-align: center; padding: 14px 8px 4px; display: grid; justify-items: center; gap: 2px; }
+.ws-reading { color: var(--hint); font-size: 16px; }
+.ws-word { font-size: clamp(40px, 13vw, 60px); line-height: 1.15; font-weight: 700; overflow-wrap: anywhere; }
+.ws-mean { font: 600 18px var(--display); color: var(--accent); margin-bottom: 6px; }
+.ws-chips { display: flex; gap: 8px; justify-content: center; align-items: center; }
+.ws-pill { margin: 10px 0 0; display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 0 4px; padding: 6px 14px; border-radius: 99px;
+  font-size: 13.5px; background: var(--sunken); color: var(--hint); }
+.ws-pill b { font-weight: 700; color: var(--text); }
+.ws-pill.is-known { background: var(--mint-soft); color: var(--mint); }
+.ws-pill.is-known b { color: var(--mint); }
+.ws-pill.is-learning { background: var(--accent-soft); color: var(--accent-deep); }
+.ws-pill.is-learning b { color: var(--accent-deep); }
+[data-theme="dark"] .ws-pill.is-learning, [data-theme="dark"] .ws-pill.is-learning b { color: var(--accent); }
+.ws-record { color: var(--hint); font-size: 12.5px; margin-top: 4px; }
+
 .ws-block { margin-top: 14px; }
-.ws-kanji { display: grid; gap: 8px; }
-.ws-k { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: var(--r-md); background: var(--surface);
-  border: 1px solid var(--edge-soft); color: var(--text); font: inherit; text-align: start; cursor: pointer; }
-.ws-k-g { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; font-size: 30px; background: var(--sun-soft); flex: none; }
+.ws-label { font: 700 11.5px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--hint); margin: 0 2px 8px; }
+.ws-kanji { display: flex; gap: 8px; flex-wrap: wrap; }
+.ws-k { display: flex; gap: 8px; align-items: center; padding: 8px 12px 8px 8px; border-radius: var(--r-md); background: var(--surface);
+  border: 1px solid var(--edge-soft); color: var(--text); font: inherit; text-align: start; cursor: pointer; box-shadow: var(--shadow); }
+[dir="rtl"] .ws-k { padding: 8px 8px 8px 12px; }
+.ws-k-g { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; font-size: 26px; background: var(--sun-soft); flex: none; }
 .ws-k.is-learning .ws-k-g, .ws-k.is-mastered .ws-k-g, .ws-k.is-locked .ws-k-g { background: var(--mint-soft); }
-.ws-k-t { display: grid; flex: 1; min-width: 0; }
-.ws-k-t b { font-size: 15px; }
-.ws-k-t small { color: var(--hint); font-size: 12.5px; }
+.ws-k-t { display: grid; min-width: 0; }
+.ws-k-t b { font-size: 14px; }
+.ws-k-t small { color: var(--hint); font-size: 11.5px; }
 .ws-k.is-learning small, .ws-k.is-mastered small, .ws-k.is-locked small { color: var(--ok); font-weight: 600; }
-.ws-k-go { color: var(--hint); flex: none; }
-[dir="rtl"] .ws-k-go { transform: scaleX(-1); }
+
+.ws-example { padding: 12px 14px; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--edge-soft); }
+.ws-example .example-jp { margin: 0; font-size: 17px; }
+.ws-example .example-jp mark { background: var(--sun-soft); color: inherit; border-radius: 4px; padding: 0 2px; }
+.ws-example .example-en { margin: 4px 0 0; color: var(--hint); }
+
+/* the anime scene as a card (AnimeLines.jsx, variant="card") */
+.ws-anime { width: 100%; display: flex; gap: 12px; align-items: center; padding: 10px; border-radius: var(--r-md); background: var(--surface);
+  border: 1px solid var(--edge-soft); color: var(--text); font: inherit; text-align: start; cursor: pointer; box-shadow: var(--shadow); }
+.ws-anime-pic { position: relative; flex: none; width: 96px; height: 60px; border-radius: 10px; overflow: hidden; display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--sky-soft), var(--sakura-soft)); color: var(--hint); }
+.ws-anime-pic img { width: 100%; height: 100%; object-fit: cover; }
+.ws-anime-play { position: absolute; inset-inline-start: 6px; bottom: 6px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(0, 0, 0, .55); color: #fff; }
+.ws-anime-text { display: grid; flex: 1; min-width: 0; }
+.ws-anime-text b { font-size: 14.5px; }
+.ws-anime-text small { color: var(--hint); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ws-anime-wave { display: flex; gap: 2px; align-items: center; height: 22px; flex: none; }
+.ws-anime-wave i { width: 2px; border-radius: 2px; background: var(--accent); opacity: .7; }
+
+.ws-soon { display: flex; gap: 8px; align-items: center; justify-content: center; padding: 14px; border-radius: var(--r-md);
+  border: 1.5px dashed var(--edge); color: var(--hint); font-size: 14px; }
+
+.ws-actions { position: sticky; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px -16px 0;
+  padding: 12px 16px calc(14px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--edge-soft); }
+.ws-actions > :only-child { grid-column: 1 / -1; }
+.ws-actions .btn, .ws-actions .btn-plain { margin: 0; min-height: 48px; display: grid; place-items: center; text-align: center; }
+.ws-actions .ws-practice { background: var(--coral); border-color: var(--coral); color: #fff; box-shadow: 0 4px 0 color-mix(in srgb, var(--coral) 60%, #000); }
+.ws-in { color: var(--accent); font-weight: 700; font-size: 14px; }
+.ws-in.is-off { color: var(--hint); font-weight: 500; font-size: 13px; }
+
 /* any word on screen that opens its page */
 [data-word-link] { cursor: pointer; border-radius: 6px; }
 [data-word-link]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
