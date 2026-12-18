@@ -213,7 +213,7 @@ export default function TownMap({ o, s, onOpen, go, onPractice, onAll, tools }) 
             return (
               <div className={`kt-cat ${sat ? 'is-sat' : ''}`} onAnimationEnd={e => e.target === e.currentTarget && setSat(true)}
                 style={{ '--x0': `${x0}%`, '--y0': `${y0}%`, left: `${x1}%`, top: `${y1}%` }}>
-                <CatSprite name={sat ? "sit" : "walkaway"} size={60} />
+                <CatSprite name={sat ? 'sit' : 'walkaway'} size={60} />
               </div>
             )
           })()}
