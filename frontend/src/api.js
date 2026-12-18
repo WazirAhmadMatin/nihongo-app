@@ -102,8 +102,8 @@ export const api = {
   delMyWord:   (id)                      => del(`/mywords/${encodeURIComponent(id)}`),
 
   // quiz
-  quizStart:  ({ level, topic = null, total = 10, mode = 'meaning', missed_only = false, time_limit = 0, trial = false, rescue = false }) =>
-                post('/quiz/start', { level, topic, total, mode, missed_only, time_limit, trial, rescue }),
+  quizStart:  ({ level, topic = null, total = 10, mode = 'meaning', missed_only = false, time_limit = 0, trial = false, rescue = false, test = null }) =>
+                post('/quiz/start', { level, topic, total, mode, missed_only, time_limit, trial, rescue, test }),
   refillHearts: () => post('/hearts/refill'),
   botInfo:    () => get('/bot/info'),
   quizAnswer: (answer, { timed_out = false, ms = null } = {}) => post('/quiz/answer', { answer, timed_out, ms }),
