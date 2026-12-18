@@ -6,6 +6,7 @@ import { createPortal } from 'react-dom'
 import { api } from '../api'
 import { useT } from '../i18n'
 import { Art } from '../art'
+import AnimeButton from '../AnimeLines'
 import Icon from '../Icon'
 import { trackScreen } from '../track'
 import { onStopSounds } from '../sounds'
@@ -188,6 +189,7 @@ function WordCard({ v, onAdd, busy }) {
         </span>
       </div>
       <p className="it-meaning">{v.meaning}</p>
+      <AnimeButton word={{ id: v.id, kanji: v.term, reading: v.reading, src: 'it' }} />
       <div className="it-example">
         <p><Jp segs={v.example_r} text={v.example} /> <PlayBtn id={`${v.id}-x`} /></p>
         <En>{v.example_en}</En>
@@ -323,6 +325,7 @@ function Phrases({ items }) {
             <PlayBtn id={e.id} />
           </div>
           <p className="it-meaning">{e.meaning}</p>
+          <AnimeButton word={{ id: e.id, kanji: e.phrase, reading: e.reading, src: 'it' }} />
           <p className="it-when">{e.when}</p>
           <dl className="it-ladder">
             {[[s.friends, 'casual'], [s.polite, 'polite'], [s.veryPolite, 'very_polite']]
