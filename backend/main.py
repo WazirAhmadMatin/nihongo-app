@@ -16,7 +16,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-import ai, alerts, analytics, gifs, home, it_japanese, kana, kanji, retention, rewards, romaji, userdb, vocab
+import ai, alerts, anime, analytics, gifs, home, it_japanese, kana, kanji, retention, rewards, romaji, userdb, vocab
 import logging
 log = logging.getLogger("api")
 from auth import current_user, DEV_MODE
@@ -302,6 +302,15 @@ def get_word(word_id: str, uid: int = Depends(me)):
     if not w:
         raise HTTPException(404, "Word not found.")
     return public(w)
+
+@app.get("/anime/{word_id}")
+def anime_lines(word_id: str, uid: int = Depends(me)):
+    """"See it in anime": a few short SAFE anime lines that use this word, from Nadeshiko.
+    Without a key (or when today's budget is used) items is empty and the app shows the link."""
+    w = userdb.get_word(uid, word_id)
+    if not w:
+        raise HTTPException(404, "Word not found.")
+    return anime.lines_for(uid, w)
 
 class ClientError(BaseModel):
     message: str

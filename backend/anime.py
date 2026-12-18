@@ -1,0 +1,251 @@
+""""See it in anime": short anime lines that use a word, from Nadeshiko (https://nadeshiko.co).
+
+The Nadeshiko maintainers allowed one shared API key for the whole bot (GitHub issue
+Natsume-197/Nadeshiko#770), on these terms, which this module keeps:
+  • caching results is fine, but we never copy the corpus, republish it or train on it:
+    we ask only when someone taps the button, for one word, and keep a few lines per word;
+  • images and audio play straight from Nadeshiko's servers (we only pass their URLs on);
+  • only SAFE-rated lines are shown (filtered in the request AND again on the answer);
+  • the app shows a small "from Nadeshiko" link.
+
+Quota (their free key: 10,000 requests a month, 150 a minute, Dec 2026):
+  • NADESHIKO_API_KEY unset         → no calls; the app shows a plain link to their website.
+  • ANIME_DAILY_LIMIT (default 300) → calls a day for the whole app (UTC), about 9,000 a month.
+  • ANIME_MINUTE_LIMIT (default 60) → calls a minute for the whole app.
+  • ANIME_PER_USER (default 40)     → calls a day for one user (cached words are free).
+  • answers are cached per word for ANIME_CACHE_DAYS (default 7) and shared by everybody;
+    a word with no lines is remembered for a day.
+  • a call is counted BEFORE it is made; a 429 from Nadeshiko closes the rest of the day.
+"""
+import hashlib
+import json
+import logging
+import os
+import re
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from urllib.parse import quote
+
+from userdb import conn
+
+API = "https://api.nadeshiko.co/v1/search"
+SITE = "https://nadeshiko.co/en/search/"
+TIMEOUT = 6                                    # seconds; Vercel's free functions stop at 10+
+SHOW = 4                                       # lines shown for a word
+TAKE = 12                                      # lines asked for (we keep one per show, best first)
+TAG = "anime:"                                 # counters keys (user -1 = the whole app)
+log = logging.getLogger("anime")
+
+_KANJI = re.compile(r"[\u4e00-\u9fff々]")
+_JA = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff々ー]")
+
+
+def enabled() -> bool:
+    return bool(os.getenv("NADESHIKO_API_KEY", "").strip())
+
+
+def _limit(name: str, default: int) -> int:
+    try:
+        return max(0, int(os.getenv(name, default)))
+    except ValueError:
+        return default
+
+
+# ── which text to search ────────────────────────────────────────────────────────
+def term_of(word: dict) -> str | None:
+    """The text to search for a word, or None when a search would be useless.
+    '〜さん' → 'さん', '(お)さけ' → 'おさけ', 'カレー(ライス)' → 'カレー', 'スマホ／スマートフォン' → 'スマホ'."""
+    for raw in (word.get("kanji") or "", word.get("reading") or ""):
+        t = re.split(r"[／/・、,，;；]", raw.strip())[0]
+        t = re.sub(r"^\((.+?)\)", r"\1", t)                 # leading optional part is kept: (お)さけ
+        t = re.sub(r"[(（].*?[)）]", "", t)                  # other optional parts are dropped
+        t = re.sub(r"[〜~～…\s]", "", t)
+        if not _JA.search(t):
+            continue                                       # '0', 'ATM': not Japanese enough to search
+        if len(t) < 2 and not _KANJI.search(t):
+            continue                                       # one kana ('つ') matches everything
+        return t[:20]
+    return None
+
+
+def site_link(term: str | None) -> str:
+    return SITE + quote(term or "", safe="")
+
+
+# ── budget ─────────────────────────────────────────────────────────────────────
+def _count(c, uid: int, key: str) -> int:
+    row = c.execute("SELECT value FROM counters WHERE user_id=? AND key=?", (uid, key)).fetchone()
+    return int(row[0]) if row else 0
+
+
+def _bump(c, uid: int, key: str) -> None:
+    c.execute("""INSERT INTO counters(user_id, key, value) VALUES (?,?,1)
+                 ON CONFLICT(user_id, key) DO UPDATE SET value=counters.value+1""", (uid, key))
+
+
+def _keys(uid: int, now: float | None = None):
+    t = datetime.fromtimestamp(now if now is not None else time.time(), timezone.utc)
+    day, minute = t.strftime("%Y-%m-%d"), t.strftime("%Y-%m-%dT%H:%M")
+    return f"{TAG}user:{day}", f"{TAG}day:{day}", f"{TAG}min:{minute}", day
+
+
+def reserve(uid: int, now: float | None = None) -> str | None:
+    """Take one call from today's budget. None if allowed, else why not: "off", "user" or "busy"."""
+    if not enabled():
+        return "off"
+    mine, everyone, minute, day = _keys(uid, now)
+    with conn() as c:
+        if _count(c, uid, mine) >= _limit("ANIME_PER_USER", 40):
+            return "user"
+        if (_count(c, -1, everyone) >= _limit("ANIME_DAILY_LIMIT", 300)
+                or _count(c, -1, minute) >= _limit("ANIME_MINUTE_LIMIT", 60)):
+            return "busy"
+        _bump(c, uid, mine)
+        _bump(c, -1, everyone)
+        _bump(c, -1, minute)
+        c.execute("DELETE FROM counters WHERE user_id=-1 AND key LIKE ? AND key < ?",
+                  (f"{TAG}min:%", f"{TAG}min:{day}"))
+    return None
+
+
+def _close_day() -> None:
+    _, everyone, _, _ = _keys(0)
+    with conn() as c:
+        c.execute("""INSERT INTO counters(user_id, key, value) VALUES (-1,?,?)
+                     ON CONFLICT(user_id, key) DO UPDATE SET value=excluded.value""",
+                  (everyone, _limit("ANIME_DAILY_LIMIT", 300)))
+
+
+def used_today() -> tuple[int, int]:
+    _, everyone, _, _ = _keys(0)
+    with conn() as c:
+        return _count(c, -1, everyone), _limit("ANIME_DAILY_LIMIT", 300)
+
+
+# ── cache ──────────────────────────────────────────────────────────────────────
+def _ck(term: str) -> str:
+    return hashlib.sha256(term.encode()).hexdigest()[:40]
+
+
+def cached(term: str, now: float | None = None) -> list | None:
+    now = now if now is not None else time.time()
+    with conn() as c:
+        row = c.execute("SELECT data, at FROM anime_cache WHERE key=?", (_ck(term),)).fetchone()
+    if not row:
+        return None
+    items = json.loads(row[0])
+    days = _limit("ANIME_CACHE_DAYS", 7) if items else 1
+    return items if now - float(row[1]) < days * 86400 else None
+
+
+def remember(term: str, items: list) -> None:
+    with conn() as c:
+        c.execute("""INSERT INTO anime_cache(key, data, at) VALUES (?,?,?)
+                     ON CONFLICT(key) DO UPDATE SET data=excluded.data, at=excluded.at""",
+                  (_ck(term), json.dumps(items, ensure_ascii=False), time.time()))
+
+
+# ── the call ───────────────────────────────────────────────────────────────────
+def _post(body: dict) -> dict | None:
+    """One search call. Returns the JSON answer, or None on any problem."""
+    req = urllib.request.Request(API, data=json.dumps(body).encode(), headers={
+        "Content-Type": "application/json", "Accept": "application/json",
+        "Authorization": "Bearer " + os.environ["NADESHIKO_API_KEY"].strip(),
+        "User-Agent": "NihongoVocabBot/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+            return json.loads(r.read())
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
+        status = getattr(e, "code", None)
+        if status == 429:                   # over their rate limit or monthly quota: stop for today
+            _close_day()
+        log.warning("nadeshiko call failed: %s %s", status, type(e).__name__)
+        return None
+
+
+def _parts(highlight: str, content: str) -> list[list]:
+    """'<mark>彼女</mark>に会いたい' → [['彼女', 1], ['に会いたい', 0]]. Never passes HTML on."""
+    if not highlight or "<mark>" not in highlight:
+        return [[content, 0]] if content else []
+    out = []
+    for i, piece in enumerate(re.split(r"</?mark>", highlight)):
+        piece = re.sub(r"<[^>]*>", "", piece)
+        if piece:
+            out.append([piece, i % 2])
+    return out
+
+
+def _https(url) -> str:
+    return url if isinstance(url, str) and url.startswith("https://") else ""
+
+
+def _clean(data: dict) -> list[dict]:
+    """Keep SAFE lines with Japanese text, best first, one per show, at most SHOW."""
+    media = ((data or {}).get("includes") or {}).get("media") or {}
+    items, seen = [], set()
+    for s in (data or {}).get("segments") or []:
+        if not isinstance(s, dict) or s.get("contentRating") != "SAFE":
+            continue
+        if s.get("status") not in (None, "ACTIVE"):
+            continue
+        ja = (s.get("textJa") or {}).get("content") or ""
+        mid = s.get("mediaPublicId") or ""
+        if not ja or mid in seen:
+            continue
+        seen.add(mid)
+        m = media.get(mid) or {}
+        urls = s.get("urls") or {}
+        en = s.get("textEn") or {}
+        items.append({
+            "id":      str(s.get("publicId") or ""),
+            "ja":      _parts((s.get("textJa") or {}).get("highlight") or "", ja),
+            "en":      (en.get("content") or "")[:300],
+            "en_mt":   bool(en.get("isMachineTranslated")),
+            "image":   _https(urls.get("imageUrl")),
+            "audio":   _https(urls.get("audioUrl")),
+            "show":    (m.get("nameEn") or m.get("nameRomaji") or m.get("nameJa") or "")[:80],
+            "show_ja": (m.get("nameJa") or "")[:80],
+            "episode": s.get("episode") or 0,
+        })
+        if len(items) >= SHOW:
+            break
+    return items
+
+
+def request_body(term: str) -> dict:
+    return {
+        "query": {"search": term, "matchMode": "WORD"},
+        "take": TAKE,
+        # easiest full sentences first: right for learners
+        "sort": {"mode": "DIFFICULTY_ASC"},
+        "filters": {
+            "category": ["ANIME"],
+            "contentRating": ["SAFE"],
+            "status": ["ACTIVE"],
+            "languages": [],                       # match the Japanese only, not the translations
+            "segmentLengthChars": {"min": 3, "max": 40},
+        },
+        "include": ["media"],
+    }
+
+
+def lines_for(uid: int, word: dict) -> dict:
+    """What the app shows for a word: {on, term, link, items, why}."""
+    term = term_of(word)
+    out = {"on": enabled(), "term": term, "link": site_link(term or word.get("kanji")), "items": []}
+    if not term:
+        return {**out, "why": "none"}
+    hit = cached(term)
+    if hit is not None:
+        return {**out, "items": hit}
+    why = reserve(uid)
+    if why:
+        return {**out, "why": why}
+    data = _post(request_body(term))
+    if data is None:
+        return {**out, "why": "error"}
+    items = _clean(data)
+    remember(term, items)
+    return {**out, "items": items}

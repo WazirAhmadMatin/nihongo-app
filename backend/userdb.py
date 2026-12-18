@@ -172,6 +172,11 @@ CREATE TABLE IF NOT EXISTS ai_cache (
     text  TEXT,
     at    {FLOAT}
 );
+CREATE TABLE IF NOT EXISTS anime_cache (
+    key   TEXT PRIMARY KEY,
+    data  TEXT,
+    at    {FLOAT}
+);
 CREATE TABLE IF NOT EXISTS channel_log (
     id    {SERIAL},
     at    {FLOAT},
