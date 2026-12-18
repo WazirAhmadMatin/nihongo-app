@@ -434,3 +434,34 @@ def test_old_saved_translation_gets_marked_once(client, user, nade, monkeypatch)
     assert r["text"] == "Look, a kitty." + ai.NO_MARK and len(calls) == 1
     client.get(f"/anime/{w['id']}/plain/s1", headers=h)
     assert len(calls) == 1                                              # never asked again
+
+
+# ── the word is always marked in the Japanese line ──────────────────────────────
+def test_line_without_mark_gets_the_word_marked():
+    w = {"kanji": "行く", "reading": "いく"}
+    ja = [["明日", 0, "あした"], ["、学校に", 0, ""], ["行", 0, "い"], ["きたくないよ。", 0, ""]]
+    got = anime._ensure_mark(ja, w)
+    assert [p for p in got if p[1]] == [["行", 1, "い"]]                  # the kanji stem, ruby kept
+    assert "".join(p[0] for p in got) == "明日、学校に行きたくないよ。"
+    plain = [["猫がいるよ", 0, ""]]
+    assert anime._ensure_mark(plain, {"kanji": "猫", "reading": "ねこ"}) == [["猫", 1, ""], ["がいるよ", 0, ""]]
+    marked = [["猫", 1, ""], ["だ", 0, ""]]
+    assert anime._ensure_mark(marked, {"kanji": "犬"}) is marked         # Nadeshiko's mark wins
+
+
+def test_tokens_mark_conjugated_forms_when_highlight_is_missing():
+    toks = [{"s": "行きたい", "d": "行く", "r": "イキタイ", "b": 0, "e": 4, "p": "動詞", "f": [{"t": "行", "r": "い"}, {"t": "きたい"}]},
+            {"s": "よ", "d": "よ", "r": "ヨ", "b": 4, "e": 5, "p": "助詞"}]
+    got = anime._ruby("行きたいよ", "行きたいよ", toks, "行く")
+    assert got[0] == ["行", 1, "い"] and ["きたい", 1, ""] in got and got[-1] == ["よ", 0, ""]
+
+
+def test_served_lines_are_marked(client, user, nade, monkeypatch):
+    _, h = user
+    w = a_word()
+    unmarked = json.loads(json.dumps(ANSWER))
+    for sgm in unmarked["segments"]:
+        sgm["textJa"]["highlight"] = ""
+    monkeypatch.setattr(anime, "_post", lambda b: unmarked)
+    items = client.get(f"/anime/{w['id']}", headers=h).json()["items"]
+    assert items and all(any(p[1] for p in i["ja"]) for i in items if anime.term_of(w) in "".join(p[0] for p in i["ja"]))

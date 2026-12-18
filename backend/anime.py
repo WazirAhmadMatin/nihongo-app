@@ -271,10 +271,16 @@ def _mark_ranges(highlight: str) -> list[tuple[int, int]]:
     return out
 
 
-def _ruby(content: str, highlight: str, tokens) -> list[list]:
+def _ruby(content: str, highlight: str, tokens, base: str = "") -> list[list]:
     """The line as [text, marked, reading] pieces, readings over kanji only (from Nadeshiko's tokens).
-    Falls back to _parts (no readings) when the tokens don't line up with the text."""
+    Falls back to _parts (no readings) when the tokens don't line up with the text. When the answer
+    has no <mark>, tokens whose dictionary form is the word (行きたい → 行く) are marked."""
     marks = _mark_ranges(highlight) if highlight and "<mark>" in highlight else []
+    if not marks and base and isinstance(tokens, list):
+        marks = [(int(t["b"]), int(t["e"])) for t in tokens
+                 if isinstance(t, dict) and t.get("d") == base and "b" in t and "e" in t]
+        if marks and not any(t.get("f") for t in tokens if isinstance(t, dict)):
+            highlight = content[:marks[0][0]] + "<mark>" + content[marks[0][0]:marks[0][1]] + "</mark>" + content[marks[0][1]:]
     hit = lambda b, e: int(any(b < me and e > mb for mb, me in marks))
     if not isinstance(tokens, list) or not tokens:
         return [[t, m, ""] for t, m in _parts(highlight, content)]
@@ -312,7 +318,7 @@ def _https(url) -> str:
     return url if isinstance(url, str) and url.startswith("https://") else ""
 
 
-def _clean(data: dict) -> list[dict]:
+def _clean(data: dict, term: str = "") -> list[dict]:
     """Keep SAFE lines with Japanese text, best first: one per show, then (if there are
     fewer shows than KEEP) second lines from shows already used. At most KEEP."""
     media = ((data or {}).get("includes") or {}).get("media") or {}
@@ -335,7 +341,7 @@ def _clean(data: dict) -> list[dict]:
         en = s.get("textEn") or {}
         (extra if again else items).append({
             "id":      str(s.get("publicId") or ""),
-            "ja":      _ruby(ja, (s.get("textJa") or {}).get("highlight") or "", (s.get("textJa") or {}).get("tokens")),
+            "ja":      _ruby(ja, (s.get("textJa") or {}).get("highlight") or "", (s.get("textJa") or {}).get("tokens"), term),
             "en":      (en.get("content") or "")[:300],
             "en_mt":   bool(en.get("isMachineTranslated")),
             "image":   _https(urls.get("imageUrl")),
@@ -371,7 +377,50 @@ def simple_body(term: str) -> dict:
             "filters": {"category": ["ANIME"], "contentRating": ["SAFE"]}, "include": ["media"]}
 
 
+_KANA_END = re.compile(r"[\u3040-\u309f]+$")
+
+
+def _ensure_mark(ja: list, word: dict) -> list:
+    """Make sure the line marks the word, for lines saved without a mark: the word as written, its
+    reading, or its kanji stem for conjugated forms (行く → 行 in 行きたい). Ruby pieces stay whole."""
+    if not ja or any(p[1] for p in ja):
+        return ja
+    text = "".join(p[0] for p in ja)
+    cands = []
+    for raw in (term_of(word) or "", word.get("kanji") or "", word.get("reading") or ""):
+        for c in (raw, _KANA_END.sub("", raw)):
+            if c and (len(c) >= 2 or _KANJI.search(c)) and c not in cands:
+                cands.append(c)
+    for c in cands:                                  # the fullest form first
+        b = text.find(c)
+        if b >= 0:
+            e = b + len(c)
+            break
+    else:
+        return ja
+    out, pos = [], 0
+    for t, _, r in ja:
+        s0, s1 = pos, pos + len(t)
+        pos = s1
+        if s1 <= b or s0 >= e:
+            out.append([t, 0, r])
+        elif r:                                      # a ruby piece: mark it whole
+            out.append([t, 1, r])
+        else:
+            i, j = max(b, s0) - s0, min(e, s1) - s0
+            out += [x for x in ([t[:i], 0, ""], [t[i:j], 1, ""], [t[j:], 0, ""]) if x[0]]
+    return out
+
+
 def lines_for(uid: int, word: dict, peek: bool = False) -> dict:
+    """_lines_for, with the word marked in every line (also in lines saved before that was done)."""
+    out = _lines_for(uid, word, peek)
+    if out.get("items"):
+        out["items"] = [{**it, "ja": _ensure_mark(it.get("ja") or [], word)} for it in out["items"]]
+    return out
+
+
+def _lines_for(uid: int, word: dict, peek: bool = False) -> dict:
     """What the app shows for a word: {on, term, link, items, why}.
     peek: answer from the cache only (fresh or old), never call Nadeshiko and count nothing;
     why "empty" means the word was searched lately and has no lines (the app hides its button)."""
@@ -400,7 +449,7 @@ def lines_for(uid: int, word: dict, peek: bool = False) -> dict:
         data = _post(simple_body(term))     # a filter our key may not use: try the plain search
     if data is None:
         return {**out, "items": stale[:SHOW]} if stale else {**out, "why": "error"}
-    items = _clean(data)
+    items = _clean(data, term)
     if items or not stale:                 # never swap good lines for an empty answer
         remember(term, items)
     return {**out, "items": (items or stale or [])[:SHOW]}
@@ -501,7 +550,7 @@ def fill(batch: int | None = None, seconds: float = 7.0) -> dict:
         if data is None:
             why = "error"
             break
-        items = _clean(data)
+        items = _clean(data, term)
         got = _stored(term)
         if items or not (got and got[0]):          # never swap good lines for an empty answer
             remember(term, items)
