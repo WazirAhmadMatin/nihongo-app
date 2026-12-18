@@ -89,7 +89,7 @@ def test_safe_only_one_per_show_and_cached(client, user, nade):
     assert items[0]["show"] == "Cat Show" and items[0]["episode"] == 3
     assert items[0]["ja"] == [["猫", 1], ["がいる", 0]]
     assert all("<" not in p[0] for i in items for p in i["ja"])   # HTML never passed on
-    assert items[0]["image"].startswith("https://") and "video" not in items[0]
+    assert items[0]["image"].startswith("https://") and items[0]["video"] == "https://cdn.example/v.mp4"
     # second ask (any user) is served from the cache
     r2 = client.get(f"/anime/{w['id']}", headers=h).json()
     assert r2["items"] == items and len(nade) == 1
@@ -126,10 +126,43 @@ def test_empty_result_kept_one_day(nade):
     anime.remember("ぬぬぬ", [])
     assert anime.cached("ぬぬぬ") == []
     import time
-    assert anime.cached("ぬぬぬ", now=time.time() + 2 * 86400) is None
+    assert anime.cached("ぬぬぬ", now=time.time() + 2 * 3600) is None
 
 
 def test_anime_key_name(monkeypatch):
     monkeypatch.delenv("NADESHIKO_API_KEY", raising=False)
     monkeypatch.setenv("ANIME_KEY", " k2 ")
     assert anime.enabled() and anime._key() == "k2"
+
+
+def test_refused_request_falls_back_and_is_shown_in_admin(client, user, nade, monkeypatch):
+    """A 403 on the full request (a filter our key may not use) → one plain search; /admin shows the error."""
+    bodies = []
+
+    def fake(body):
+        bodies.append(body)
+        if len(bodies) == 1:
+            anime._note_error(403, "FORBIDDEN filter not allowed")
+            return None
+        anime._note_error(None)
+        return json.loads(json.dumps(ANSWER))
+    monkeypatch.setattr(anime, "_post", fake)
+    _, h = user
+    w = a_word()
+    r = client.get(f"/anime/{w['id']}", headers=h).json()
+    assert r["items"] and len(bodies) == 2
+    assert bodies[1] == anime.simple_body(anime.term_of(w))
+    assert "status" not in bodies[0]["filters"]
+    assert anime.last_error() is None
+
+
+def test_admin_line_shows_last_error(nade):
+    import bot
+    anime._note_error(401, "AUTH_CREDENTIALS_INVALID bad <key>")
+    line = bot._anime_line()
+    assert "401" in line and "AUTH_CREDENTIALS_INVALID" in line and "&lt;key&gt;" in line
+
+
+def test_lowercase_rating_is_read():
+    data = {"segments": [{**seg(1), "contentRating": "safe", "status": "active"}], "includes": {}}
+    assert len(anime._clean(data)) == 1

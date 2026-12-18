@@ -4,7 +4,8 @@ The Nadeshiko maintainers allowed one shared API key for the whole bot (GitHub i
 Natsume-197/Nadeshiko#770), on these terms, which this module keeps:
   • caching results is fine, but we never copy the corpus, republish it or train on it:
     we ask only when someone taps the button, for one word, and keep a few lines per word;
-  • images and audio play straight from Nadeshiko's servers (we only pass their URLs on);
+  • images, audio and the short video clip play straight from Nadeshiko's servers (we only pass
+    their URLs on; a clip loads only when its picture is tapped);
   • only SAFE-rated lines are shown (filtered in the request AND again on the answer);
   • the app shows a small "from Nadeshiko" link.
 
@@ -14,7 +15,7 @@ Quota (their free key: 10,000 requests a month, 150 a minute, Dec 2026):
   • ANIME_MINUTE_LIMIT (default 60) → calls a minute for the whole app.
   • ANIME_PER_USER (default 40)     → calls a day for one user (cached words are free).
   • answers are cached per word for ANIME_CACHE_DAYS (default 7) and shared by everybody;
-    a word with no lines is remembered for a day.
+    a word with no lines is remembered for an hour.
   • a call is counted BEFORE it is made; a 429 from Nadeshiko closes the rest of the day.
 """
 import hashlib
@@ -131,7 +132,7 @@ def used_today() -> tuple[int, int]:
 
 # ── cache ──────────────────────────────────────────────────────────────────────
 def _ck(term: str) -> str:
-    return hashlib.sha256(term.encode()).hexdigest()[:40]
+    return hashlib.sha256(("v2\x1f" + term).encode()).hexdigest()[:40]    # v2: drops answers cached by v1
 
 
 def cached(term: str, now: float | None = None) -> list | None:
@@ -141,8 +142,8 @@ def cached(term: str, now: float | None = None) -> list | None:
     if not row:
         return None
     items = json.loads(row[0])
-    days = _limit("ANIME_CACHE_DAYS", 7) if items else 1
-    return items if now - float(row[1]) < days * 86400 else None
+    ttl = _limit("ANIME_CACHE_DAYS", 7) * 86400 if items else 3600     # no lines: ask again in an hour
+    return items if now - float(row[1]) < ttl else None
 
 
 def remember(term: str, items: list) -> None:
@@ -154,20 +155,51 @@ def remember(term: str, items: list) -> None:
 
 # ── the call ───────────────────────────────────────────────────────────────────
 def _post(body: dict) -> dict | None:
-    """One search call. Returns the JSON answer, or None on any problem."""
+    """One search call. Returns the JSON answer, or None on any problem (kept for /admin)."""
     req = urllib.request.Request(API, data=json.dumps(body).encode(), headers={
         "Content-Type": "application/json", "Accept": "application/json",
         "Authorization": "Bearer " + _key(),
         "User-Agent": "NihongoVocabBot/1.0"})
     try:
         with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-            return json.loads(r.read())
+            data = json.loads(r.read())
+        _note_error(None)
+        return data
     except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
         status = getattr(e, "code", None)
+        detail = ""
+        try:                                # RFC 7807 body: code, title, detail, errors
+            p = json.loads(e.read()) if hasattr(e, "read") else {}
+            detail = " ".join(str(x) for x in (p.get("code"), p.get("detail") or p.get("title"),
+                                               json.dumps(p["errors"], ensure_ascii=False) if p.get("errors") else None) if x)
+        except Exception:
+            detail = str(getattr(e, "reason", "") or type(e).__name__)
         if status == 429:                   # over their rate limit or monthly quota: stop for today
             _close_day()
-        log.warning("nadeshiko call failed: %s %s", status, type(e).__name__)
+        log.warning("nadeshiko call failed: %s %s", status, detail[:300])
+        _note_error(status, detail)
         return None
+
+
+ERR_KEY = "_last_error"                     # a row of anime_cache (word keys are 40 hex characters)
+
+
+def _note_error(status, detail: str = "") -> None:
+    """Keep the last failure for /admin; a success clears it."""
+    with conn() as c:
+        if status is None and detail == "":
+            c.execute("DELETE FROM anime_cache WHERE key=?", (ERR_KEY,))
+            return
+        c.execute("""INSERT INTO anime_cache(key, data, at) VALUES (?,?,?)
+                     ON CONFLICT(key) DO UPDATE SET data=excluded.data, at=excluded.at""",
+                  (ERR_KEY, json.dumps({"status": status, "detail": (detail or "")[:300]}, ensure_ascii=False),
+                   time.time()))
+
+
+def last_error() -> dict | None:
+    with conn() as c:
+        row = c.execute("SELECT data, at FROM anime_cache WHERE key=?", (ERR_KEY,)).fetchone()
+    return {**json.loads(row[0]), "at": float(row[1])} if row else None
 
 
 def _parts(highlight: str, content: str) -> list[list]:
@@ -191,9 +223,9 @@ def _clean(data: dict) -> list[dict]:
     media = ((data or {}).get("includes") or {}).get("media") or {}
     items, seen = [], set()
     for s in (data or {}).get("segments") or []:
-        if not isinstance(s, dict) or s.get("contentRating") != "SAFE":
+        if not isinstance(s, dict) or str(s.get("contentRating") or "").upper() != "SAFE":
             continue
-        if s.get("status") not in (None, "ACTIVE"):
+        if str(s.get("status") or "ACTIVE").upper() != "ACTIVE":
             continue
         ja = (s.get("textJa") or {}).get("content") or ""
         mid = s.get("mediaPublicId") or ""
@@ -210,6 +242,7 @@ def _clean(data: dict) -> list[dict]:
             "en_mt":   bool(en.get("isMachineTranslated")),
             "image":   _https(urls.get("imageUrl")),
             "audio":   _https(urls.get("audioUrl")),
+            "video":   _https(urls.get("videoUrl")),
             "show":    (m.get("nameEn") or m.get("nameRomaji") or m.get("nameJa") or "")[:80],
             "show_ja": (m.get("nameJa") or "")[:80],
             "episode": s.get("episode") or 0,
@@ -228,12 +261,17 @@ def request_body(term: str) -> dict:
         "filters": {
             "category": ["ANIME"],
             "contentRating": ["SAFE"],
-            "status": ["ACTIVE"],
             "languages": [],                       # match the Japanese only, not the translations
             "segmentLengthChars": {"min": 3, "max": 40},
         },
         "include": ["media"],
     }
+
+
+def simple_body(term: str) -> dict:
+    """The fallback when Nadeshiko refuses the full request: only what we cannot do without."""
+    return {"query": {"search": term}, "take": TAKE,
+            "filters": {"category": ["ANIME"], "contentRating": ["SAFE"]}, "include": ["media"]}
 
 
 def lines_for(uid: int, word: dict) -> dict:
@@ -249,6 +287,8 @@ def lines_for(uid: int, word: dict) -> dict:
     if why:
         return {**out, "why": why}
     data = _post(request_body(term))
+    if data is None and (last_error() or {}).get("status") in (400, 403, 422) and not reserve(uid):
+        data = _post(simple_body(term))     # a filter our key may not use: try the plain search
     if data is None:
         return {**out, "why": "error"}
     items = _clean(data)

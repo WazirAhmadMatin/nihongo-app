@@ -1958,6 +1958,7 @@ main > .screen, main > .empty { animation: screen-in .22s ease-out both; }
 .anime-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .anime-line { display: grid; gap: 4px; padding: 8px; border-radius: 16px; background: var(--sunken); }
 .anime-pic { position: relative; padding: 0; border: 0; background: #000; border-radius: 12px; overflow: hidden; cursor: pointer; aspect-ratio: 16 / 9; }
+.anime-video { width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #000; display: block; }
 .anime-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .anime-play { position: absolute; right: 8px; bottom: 8px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
   background: rgba(0, 0, 0, .6); color: #fff; }
