@@ -110,7 +110,8 @@ def reserve(uid: int, now: float | None = None) -> str | None:
         return "off"
     mine, everyone, minute, day = _keys(uid, now)
     with conn() as c:
-        if _count(c, uid, mine) >= _limit("ANIME_PER_USER", 40):
+        owner = str(uid) == os.getenv("ADMIN_CHAT_ID", "").strip()     # the owner tests a lot
+        if not owner and _count(c, uid, mine) >= _limit("ANIME_PER_USER", 40):
             return "user"
         if (_count(c, -1, everyone) >= _limit("ANIME_DAILY_LIMIT", 300)
                 or _count(c, -1, minute) >= _limit("ANIME_MINUTE_LIMIT", 60)):

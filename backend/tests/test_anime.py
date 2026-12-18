@@ -263,3 +263,12 @@ def test_it_anime_owner_only(client, user, nade, monkeypatch):
     assert r["items"] and nade[0]["query"]["search"] == it_japanese.VOCAB[vid]["term"]
     assert client.get(f"/it/anime/{eid}?peek=1", headers=h).json()["why"] == "peek"
     assert client.get("/it/anime/nope", headers=h).status_code == 404
+
+
+def test_owner_has_no_per_user_cap(client, user, nade, monkeypatch):
+    uid, h = user
+    monkeypatch.setenv("ANIME_PER_USER", "1")
+    monkeypatch.setenv("ADMIN_CHAT_ID", str(uid))
+    ws = [w for w in WORDS if w["level"] == "N5" and anime.term_of(w)][5:7]
+    assert client.get(f"/anime/{ws[0]['id']}", headers=h).json()["items"]
+    assert client.get(f"/anime/{ws[1]['id']}", headers=h).json()["items"]
