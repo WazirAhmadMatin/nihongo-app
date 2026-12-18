@@ -6,7 +6,7 @@
 // bar, so the Continue button and the top bar never cover the page or Telegram's buttons.
 //
 //   done     teal stone with a check (a gold star once mastered)
-//   current  the gold stone; our lantern cat walks up the road and sits on its own spot just before it
+//   current  the gold stone; our lantern cat hops onto its own spot of road just before it and sits
 //   next     the rest of this lesson: pale stones with a gold rim
 //   locked   the next lesson: grey stones with a padlock (they still open their kanji page)
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -126,9 +126,6 @@ export default function TownMap({ o, s, onOpen, go, onPractice, onAll, tools }) 
   const spots = items.map((it, i) => [it, along(0.02 + i * step)])
   const hereAt = (spots.find(([it]) => it[2] === 'is-here') || spots[spots.length - 1] || [null, [50, 50]])[1]
   const catIdx = spots.findIndex(([it]) => it[0] === 'cat')
-  // the cat walks up from the spot before its own (seen from behind), then sits and faces us
-  const [sat, setSat] = useState(() => !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
-
   // the box fills the screen from its top down to the tab bar
   const box = useRef(null)
   const scroller = useRef(null)
@@ -208,15 +205,11 @@ export default function TownMap({ o, s, onOpen, go, onPractice, onAll, tools }) 
           {TILES.map(([src, th]) => <img key={src} src={src} width={IW} height={th} alt="" decoding="async" />)}
           {o.learned > 0 && board(START_SIGN, s.townLearned(num(o.learned)), 'start')}
           {spots.map(([it, at]) => (it[0] === 'stone' ? stone(it, at) : it[0] === 'lantern' ? lantern(it, at) : null))}
-          {catIdx >= 0 && (() => {
-            const [x1, y1] = spots[catIdx][1], [x0, y0] = catIdx > 0 ? spots[catIdx - 1][1] : [x1, y1 + 3]
-            return (
-              <div className={`kt-cat ${sat ? 'is-sat' : ''}`} onAnimationEnd={e => e.target === e.currentTarget && setSat(true)}
-                style={{ '--x0': `${x0}%`, '--y0': `${y0}%`, left: `${x1}%`, top: `${y1}%` }}>
-                <CatSprite name={sat ? 'sit' : 'walkaway'} size={60} />
-              </div>
-            )
-          })()}
+          {catIdx >= 0 && (
+            <div className="kt-cat" style={{ left: `${spots[catIdx][1][0]}%`, top: `${spots[catIdx][1][1]}%` }}>
+              <CatSprite name="sit" size={46} />
+            </div>
+          )}
           {board(END_SIGN, here < 0 ? s.townAllDone : s.townAhead(num(ahead)), 'end')}
         </div>
       </div>
