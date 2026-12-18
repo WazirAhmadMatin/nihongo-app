@@ -12,6 +12,8 @@ import WordVoice from './WordVoice'
 import AnimeButton from './AnimeLines'
 import Icon from './Icon'
 import Loading from './Loading'
+import CatSprite from './CatSprite'
+import { navigate } from './hooks/useTelegram'
 import './word.css'
 
 const WS = {
@@ -24,10 +26,11 @@ const WS = {
       known: 'Your latest answer was right.',
     },
     nextIn: n => (n <= 0 ? 'Next review: today' : n === 1 ? 'Next review: tomorrow' : `Next review in ${n} days`),
-    add: '+ Add to my cards', adding: 'Adding…', added: 'In your cards ✓', locked: 'Opens with its level',
+    add: 'Add to my cards', adding: 'Adding…', added: 'In your cards ✓', locked: 'Opens with its level',
     record: (r, n) => `Answered right ${r} of ${n}`, missed: d => `Last missed ${d}`,
     kanji: 'Kanji in this word', kState: { new: 'Not learned yet', learning: 'Learned', mastered: 'Mastered', locked: 'Locked in' },
-    example: 'Example', listen: 'Listen', sentence: 'Sentence', word: 'Word',
+    example: 'Example sentence', listen: 'Listen', sentence: 'Sentence', word: 'Word',
+    grammarSoon: 'Grammar in this word (soon)', practice: 'Practice now',
   },
   fa: {
     loading: 'در حال بارگذاری…', close: 'بستن', back: 'بازگشت',
@@ -38,10 +41,11 @@ const WS = {
       known: 'آخرین جواب شما درست بود.',
     },
     nextIn: n => (n <= 0 ? 'مرور بعدی: امروز' : n === 1 ? 'مرور بعدی: فردا' : `مرور بعدی: ${n} روز دیگر`),
-    add: '+ افزودن به کارت‌هایم', adding: 'در حال افزودن…', added: 'در کارت‌های شما ✓', locked: 'همراه با سطح خودش باز می‌شود',
+    add: 'افزودن به کارت‌هایم', adding: 'در حال افزودن…', added: 'در کارت‌های شما ✓', locked: 'همراه با سطح خودش باز می‌شود',
     record: (r, n) => `${r} بار از ${n} بار درست جواب داده‌اید`, missed: d => `آخرین اشتباه: ${d}`,
     kanji: 'کانجی‌های این واژه', kState: { new: 'هنوز یاد نگرفته‌اید', learning: 'یاد گرفته‌اید', mastered: 'مسلط شده‌اید', locked: 'تثبیت‌شده' },
-    example: 'مثال', listen: 'گوش بده', sentence: 'جمله', word: 'واژه',
+    example: 'جملهٔ نمونه', listen: 'گوش بده', sentence: 'جمله', word: 'واژه',
+    grammarSoon: 'دستور زبان این واژه (به‌زودی)', practice: 'تمرین کنید',
   },
 }
 
@@ -66,10 +70,17 @@ export default function WordSheet({ id, onClose, prev }) {
   const date = d => new Date(d + 'T00:00:00').toLocaleDateString(lang === 'fa' ? 'fa-IR' : 'en-US', { month: 'short', day: 'numeric' })
   const due = daysFromToday(me?.due)
 
+  function practice() {
+    onClose()
+    navigate('quiz', { mode: 'meaning', level: null, topic: null, missed: false, count: 6, retry: false, timeLimit: 0, around: w.id })
+  }
+
   return createPortal(
     <div className="ws-back" onClick={onClose}>
-      <div className="ws-sheet" onClick={e => e.stopPropagation()} role="dialog" aria-modal="true"
-        aria-label={w?.kanji || s.word}>
+      <div className="ws-sheet" onClick={e => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={w?.kanji || s.word}>
+        <CatSprite name="wave" size={64} once className="ws-cat" />
+        <div className="ws-scroll">
+        <div className="ws-grip" aria-hidden="true" />
         {prev && <button className="chip ws-prev" onClick={onClose} aria-label={s.back}>
           <Icon name="chev" size={14} className="ws-prev-ic" /><span className="jp" lang="ja">{prev}</span></button>}
         <button className="icon-btn ws-close" onClick={onClose} aria-label={s.close}><Icon name="x" /></button>
@@ -81,43 +92,50 @@ export default function WordSheet({ id, onClose, prev }) {
             <div className="ws-word jp" lang="ja">{w.kanji}</div>
             <div className="ws-mean" dir="auto">{meaningOf(w, lang)}</div>
             <div className="ws-chips">
-              <WordVoice word={w} label={s.listen} text={s.word} />
-              <AnimeButton word={w} />
+              <WordVoice word={w} label={s.listen} />
               <LevelTag level={w.level} />
             </div>
+            <p className={`ws-pill is-${me.state}`}>
+              <b>{s.state[me.state]}{me.state === 'known' ? ' ✓' : ''}</b>
+              {me.in_cards && due != null && me.state !== 'new' ? <span> · {s.nextIn(due)}</span> : <span> · {s.stateSub[me.state]}</span>}
+            </p>
+            {me.answers > 0 && <small className="ws-record">{s.record(num(me.right), num(me.answers))}{me.last_miss ? ` · ${s.missed(date(me.last_miss))}` : ''}</small>}
           </header>
 
-          <section className={`ws-status is-${me.state}`}>
-            <div>
-              <b>{s.state[me.state]}</b>
-              <span>{me.in_cards && due != null && me.state !== 'new' ? s.nextIn(due) : s.stateSub[me.state]}</span>
-              {me.answers > 0 && <small>{s.record(num(me.right), num(me.answers))}{me.last_miss ? ` · ${s.missed(date(me.last_miss))}` : ''}</small>}
-            </div>
-            {me.in_cards || adding === 'done' ? <span className="ws-in">{s.added}</span>
-              : me.can_add ? <button className="chip ws-add" disabled={adding === 'busy'} onClick={add}>{adding === 'busy' ? s.adding : s.add}</button>
-              : <span className="ws-in is-off">{s.locked}</span>}
-          </section>
-
           {w.kanji_in.length > 0 && <section className="ws-block">
-            <h3 className="group-title">{s.kanji}</h3>
+            <h3 className="ws-label">{s.kanji}</h3>
             <div className="ws-kanji">
               {w.kanji_in.map(k => (
-                <button key={k.kanji} className={`ws-k is-${k.state}`} onClick={() => lookUp({ kind: 'kanji', ch: k.kanji })}>
+                <button key={k.kanji} className={`ws-k is-${k.state}`} onClick={() => lookUp({ kind: 'kanji', ch: k.kanji })}
+                  aria-label={`${k.kanji} · ${lang === 'fa' ? k.fa : k.kw} · ${s.kState[k.state]}`}>
                   <span className="ws-k-g jp" lang="ja">{k.kanji}</span>
                   <span className="ws-k-t"><b dir="auto">{lang === 'fa' ? k.fa : k.kw}</b><small>{s.kState[k.state]}</small></span>
-                  <Icon name="chev" size={16} className="ws-k-go" />
                 </button>
               ))}
             </div>
           </section>}
 
-          {w.example_jp && <section className="ws-block">
-            <h3 className="group-title">{s.example}</h3>
-            <p className="example-jp ex-line" dir="ltr"><Example text={`「${w.example_jp}」`} target={w.example_target} />
+          {w.example_jp && <section className="ws-block ws-example">
+            <h3 className="ws-label">{s.example}</h3>
+            <p className="example-jp ex-line" dir="ltr"><Example text={w.example_jp} target={w.example_target} />
               <WordVoice word={w} part="sentence" label={s.listen} /></p>
             <p className="example-en" dir="auto">{exampleOf(w, lang)}</p>
           </section>}
+
+          <section className="ws-block"><AnimeButton word={w} variant="card" /></section>
+
+          <section className="ws-block ws-soon" aria-disabled="true">
+            <Icon name="lock" size={18} /><span>{s.grammarSoon}</span>
+          </section>
+
+          <div className="ws-actions">
+            {me.in_cards || adding === 'done' ? <span className="btn-plain ws-in">{s.added}</span>
+              : me.can_add ? <button className="btn-plain" disabled={adding === 'busy'} onClick={add}>{adding === 'busy' ? s.adding : s.add}</button>
+              : <span className="btn-plain ws-in is-off">{s.locked}</span>}
+            {me.can_add && <button className="btn ws-practice" onClick={practice}>{s.practice}</button>}
+          </div>
         </>}
+        </div>
       </div>
     </div>,
     document.body,

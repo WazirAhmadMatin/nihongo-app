@@ -75,10 +75,10 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
     try {
       const { mode, level, topic, missed, count, timeLimit } = s
       // a rescue challenge (or the daily path's quiz) doesn't replace your own last settings
-      if (!s.rescue && !s.trial && !s.test && !s.today) try { localStorage.setItem('quizLast', JSON.stringify(s)) } catch { /* storage off */ }
+      if (!s.rescue && !s.trial && !s.test && !s.today && !s.around) try { localStorage.setItem('quizLast', JSON.stringify(s)) } catch { /* storage off */ }
       // today's plan as it is now (the app's copy can be older than the flashcards just done)
       const [q, now] = await Promise.all([
-        api.quizStart({ level, topic: missed ? null : topic, total: count, mode, missed_only: missed, time_limit: timeLimit, trial: !!s.trial, rescue: !!s.rescue, test: s.test || null, today: !!s.today }),
+        api.quizStart({ level, topic: missed ? null : topic, total: count, mode, missed_only: missed, time_limit: timeLimit, trial: !!s.trial, rescue: !!s.rescue, test: s.test || null, today: !!s.today, around: s.around || null }),
         s.rescue || s.trial || s.test ? null : api.me().catch(() => null)])
       const td = now?.today
       lastStep.current = !!(td && now?.home?.word?.done && td.due + td.new === 0 && td.quizzes === 0)

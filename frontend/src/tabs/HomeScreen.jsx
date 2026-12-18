@@ -111,8 +111,10 @@ function stopText(x, s, me, num) {
   }
 }
 
-// Today's card: how far along the day is, the one Continue button, then the path's stops (each
-// opens its step too), and the first week's promise (or, after that week, what you know).
+// Today's card (the look of Matin's chosen board, Dec 18): "Today's path · 2/4" with a bar, the stops
+// as cards on one line (done ✓, the current one lit with the cat peeking, bonus stops, grammar to
+// come), the one Continue button that stays above the tab bar, then the first week's promise
+// (or, after that week, what you know). Each stop opens its step too.
 function TodayCard({ me, steps, bonus, onStep, onStart, startLabel, startSub, startCount, extra }) {
   const { lang, num } = useT()
   const s = HS[lang]
@@ -120,34 +122,40 @@ function TodayCard({ me, steps, bonus, onStep, onStart, startLabel, startSub, st
   const next = steps.find(x => !x.done && !x.locked)?.id
   const done = steps.filter(x => x.done).length
   const p = home.promise
+  const stops = [...steps, ...bonus, { id: 'grammar', soon: true }]
   return (
     <section className="today-card" aria-label={s.planTitle}>
       <div className="path-head">
-        <span className="path-ring" style={{ '--pct': `${(100 * done) / steps.length}%` }} aria-hidden="true"><i>{num(done)}/{num(steps.length)}</i></span>
-        <span><b>{s.planTitle}</b><small>{s.planSub}</small></span>
+        <b>{s.planTitle} · {num(done)}/{num(steps.length)}</b>
+        <span className="path-bar" aria-hidden="true"><i style={{ width: `${(100 * done) / steps.length}%` }} /></span>
       </div>
-      <Press className="btn today-go" onClick={onStart}>
-        <span className="today-go-main">{startLabel}{startCount > 0 && <span className="count">{num(startCount)}</span>}</span>
-        {startSub && <small className="today-go-sub" dir="auto">{startSub}</small>}
-      </Press>
       <ol className="path">
-        {[...steps, ...bonus].map((x, i) => {
-          const [title, sub] = stopText(x, s, me, num)
+        {stops.map((x, i) => {
+          const [title, sub] = x.soon ? [s.stGrammar, null] : stopText(x, s, me, num)
           const chars = x.next && (x.id === 'kanji' || x.id === 'firstKanji') ? x.next : ''
+          const now = x.id === next
+          const cls = [x.done && 'is-done', now && 'is-next', x.locked && 'is-locked', x.bonus && 'is-bonus', x.soon && 'is-soon'].filter(Boolean).join(' ')
           return (
-            <li key={x.id}>
-              <button className={`path-stop ${x.done ? 'is-done' : ''} ${x.id === next ? 'is-next' : ''} ${x.locked ? 'is-locked' : ''} ${x.bonus ? 'is-bonus' : ''}`}
-                disabled={x.locked} onClick={() => onStep(x)} aria-current={x.id === next ? 'step' : undefined}>
-                <span className="ps-dot" aria-hidden="true">{x.done ? '✓' : x.bonus ? '+' : num(i + 1)}</span>
+            <li key={x.id} className={cls}>
+              <span className="ps-dot" aria-hidden="true">{x.done ? '✓' : x.bonus ? '+' : num(i + 1)}</span>
+              <button className="path-stop" disabled={x.locked || x.soon} onClick={() => onStep(x)} aria-current={now ? 'step' : undefined}>
                 <span className="ps-text">
                   <b dir="auto">{title}</b>
                   {(sub || chars) && <small dir="auto">{chars ? <span className="jp" lang="ja">{[...chars].join(' ')}</span> : sub}</small>}
                 </span>
+                {x.done && <Icon name="check" size={20} className="ps-check" />}
+                {x.soon && <Icon name="lock" size={18} className="ps-check" />}
+                {now && <CatSprite name="wave" size={60} once className="ps-cat" />}
               </button>
             </li>
           )
         })}
       </ol>
+      <Press className="btn today-go" onClick={onStart}>
+        <span className="today-go-main">{startLabel}{startCount > 0 && <span className="count">{num(startCount)}</span>}
+          <Icon name="chev" size={18} className="today-go-arrow" /></span>
+        {startSub && <small className="today-go-sub" dir="auto">{startSub}</small>}
+      </Press>
       {p ? <PromiseLine p={p} /> : home && (
         <p className="today-know">{home.kanji ? s.knowLine(num(home.known), num(home.kanji)) : home.known ? s.knowWords(num(home.known)) : s.knowFirst}</p>
       )}

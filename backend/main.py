@@ -114,6 +114,7 @@ class QuizStartRequest(BaseModel):
     rescue: bool = False         # a streak rescue challenge (costs no hearts)
     test: Optional[str] = None   # a jump-ahead test for this locked level (costs no hearts)
     today: bool = False          # the daily path's quiz: the words met today
+    around: Optional[str] = None # "Practice now" on a word page: this word and the words close to it
 
 class EventRequest(BaseModel):
     name: str
@@ -818,6 +819,25 @@ def next_card(uid: int, q: dict) -> dict:
 TODAY_MIN = 4          # fewer words met today: the path's quiz is the usual one at the user's level
 
 
+def words_around(uid: int, word_id: str, n: int = 6) -> list[str]:
+    """A word page's "Practice now": the word, then words sharing a kanji with it, then its topic;
+    words you have met come first, all from open levels"""
+    w = BY_ID.get(word_id)
+    if not w:
+        return []
+    ok = set(open_levels(uid))
+    if w["level"] not in ok:
+        return []
+    chars = {ch for ch in w["kanji"] if ch in kanji.K}
+    near = [x for x in WORDS if x["id"] != word_id and x["level"] in ok and chars & set(x["kanji"])]
+    near += [x for x in WORDS if x["id"] != word_id and x["level"] in ok and x.get("topic_no") == w.get("topic_no")
+             and x not in near]
+    with userdb.conn() as c:
+        met = userdb.word_states(c, uid, [x["id"] for x in near])
+    near.sort(key=lambda x: x["id"] not in met)          # stable: met words first, kanji before topic
+    return [word_id] + [x["id"] for x in near[:n - 1]]
+
+
 @app.post("/quiz/start")
 def quiz_start(req: QuizStartRequest, uid: int = Depends(me)):
     if req.mode not in QUIZ_MODES:
@@ -854,7 +874,7 @@ def quiz_start(req: QuizStartRequest, uid: int = Depends(me)):
         card = next_card(uid, q)
         userdb.save_quiz(uid, q)
         return card
-    today_ids = userdb.met_today(uid) if req.today else []
+    today_ids = userdb.met_today(uid) if req.today else words_around(uid, req.around) if req.around else []
     if len(today_ids) >= TODAY_MIN:             # the daily path's quiz: today's words (else the usual quiz)
         words = [BY_ID[wid] for wid in today_ids]
         req = req.model_copy(update={"total": min(req.total, len(words)), "level": None, "topic": None,

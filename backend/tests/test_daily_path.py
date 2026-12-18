@@ -37,3 +37,14 @@ def test_today_quiz_with_few_words_is_the_usual_quiz(client, user):
     client.post("/review/grade", json={"word_id": w["id"], "grade": 2}, headers=h)
     q = client.post("/quiz/start", json={"today": True, "total": 10, "level": "N5"}, headers=h).json()
     assert q["quiz_total"] == 10
+
+
+def test_practice_now_quizzes_the_word_and_its_neighbours(client, user):
+    uid, h = user
+    w = next(x for x in vocab.WORDS if x["kanji"] == "明日")
+    q = client.post("/quiz/start", json={"around": w["id"], "total": 6}, headers=h).json()
+    import userdb
+    order = userdb.load_quiz(uid)["order"]
+    assert q["quiz_total"] == 6 and w["id"] in order and len(set(order)) == 6
+    near = [vocab.BY_ID[i] for i in order if i != w["id"]]
+    assert any(set("明日") & set(x["kanji"]) for x in near)

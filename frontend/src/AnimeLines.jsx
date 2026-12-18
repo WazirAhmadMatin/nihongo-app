@@ -41,14 +41,20 @@ function warm(item) {               // start loading a scene's picture and audio
 }
 
 /** Look the word up in the server's cache before the tap (free); keeps the answer if it has lines. */
+const peeking = new Map()          // word id → the peek on its way (so a second caller can wait for it)
 function peek(id) {
-  if (cache.has(id) || peeked.has(id)) return
+  if (cache.has(id)) return Promise.resolve(cache.get(id))
+  if (peeking.has(id)) return peeking.get(id)
+  if (peeked.has(id)) return Promise.resolve(null)
   peeked.add(id)
-  api.animePeek(id).then(d => {
-    if (!d.items?.length) return
+  const p = api.animePeek(id).then(d => {
+    if (!d.items?.length) return null
     cache.set(id, d)
     if (d.items[0].image) new Image().src = d.items[0].image
-  }).catch(() => {})
+    return d
+  }).catch(() => null).finally(() => peeking.delete(id))
+  peeking.set(id, p)
+  return p
 }
 const BARS = 34                    // waveform bars
 // the peeking cat: Matin's "listening" sheet once it is in assets/sprites, the reading cat until then
@@ -224,7 +230,7 @@ function Sheet({ word, onClose }) {
 
         <div className="anime-card-wrap">
           <CatSprite name={CAT} size={74} className="anime-cat" />
-          <div className="anime-card" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+          <div className="ws-anime" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
             {!data && !failed && <div className="anime-skeleton" role="status" aria-label={t('animeLoading')}>
               <div className="anime-skel-top"><i /><span><b /><b /></span></div>
               <div className="anime-skel-line" /><div className="anime-skel-line is-short" />
@@ -298,19 +304,43 @@ function Sheet({ word, onClose }) {
     </div>, document.body)
 }
 
-/** The "See it in anime" pill. Hidden for words with no Japanese to search. */
-export default function AnimeButton({ word }) {
+/** The "See it in anime" pill. Hidden for words with no Japanese to search.
+ *  variant="card" (the word page): a card with the first scene's picture and show when the server
+ *  already has them. */
+export default function AnimeButton({ word, variant = 'pill' }) {
   const { t } = useT()
   const [open, setOpen] = useState(false)
   const ok = !!word?.id && /[\u3040-\u30ff\u4e00-\u9fff]/.test(word.kanji || word.reading || '')
-  useEffect(() => { if (ok) peek(word.id) }, [ok, word?.id])
+  const [hint, setHint] = useState(() => (ok ? cache.get(word.id) : null))
+  useEffect(() => {
+    if (!ok) return
+    let live = true
+    peek(word.id)?.then(d => { if (live && d) setHint(d) })
+    return () => { live = false }
+  }, [ok, word?.id])
   if (!ok) return null
+  const go = e => { e.stopPropagation(); unlockAudio(); setOpen(true) }
+  const first = hint?.items?.[0]
   return (
     <>
-      <button type="button" className="word-voice is-pill anime-btn" data-track="anime"
-        onClick={e => { e.stopPropagation(); unlockAudio(); setOpen(true) }} onPointerDown={stop}>
-        <Icon name="film" size={18} /><span>{t('animeBtn')}</span>
-      </button>
+      {variant === 'card' ? (
+        <button type="button" className="ws-anime" data-track="anime" onClick={go} onPointerDown={stop}>
+          <span className="ws-anime-pic">
+            {first?.image ? <img src={first.image} alt="" referrerPolicy="no-referrer" /> : <Icon name="film" size={26} />}
+            <span className="ws-anime-play"><Icon name="play" size={14} /></span>
+          </span>
+          <span className="ws-anime-text">
+            <b>{t('animeCredit')}</b>
+            <small dir="ltr">{first?.show ? <bdi>{first.show}{first.episode ? ` · ${t('animeEp', first.episode)}` : ''}</bdi> : t('animeBtn')}</small>
+          </span>
+          <span className="ws-anime-wave" aria-hidden="true">{wave(word.id).slice(0, 12).map((h, i) => <i key={i} style={{ height: `${Math.round(h * 100)}%` }} />)}</span>
+        </button>
+      ) : (
+        <button type="button" className="word-voice is-pill anime-btn" data-track="anime"
+          onClick={go} onPointerDown={stop}>
+          <Icon name="film" size={18} /><span>{t('animeBtn')}</span>
+        </button>
+      )}
       {open && <Sheet word={word} onClose={() => setOpen(false)} />}
     </>
   )
