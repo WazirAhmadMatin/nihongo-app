@@ -554,6 +554,18 @@ def it_finish(task_id: str, req: ITFinishRequest, uid: int = Depends(it_user)):
         raise HTTPException(404, "Not found.")
 
 
+@app.get("/it/anime/{item_id}")
+def it_anime(item_id: str, peek: int = 0, uid: int = Depends(it_user)):
+    """"See it in anime" for an IT word or phrase: the same sheet, cache and budget as /anime."""
+    w = it_japanese.anime_word(item_id)
+    if not w:
+        raise HTTPException(404, "Not found.")
+    out = anime.lines_for(uid, w, peek=bool(peek))
+    if not out["items"]:
+        return out
+    return JSONResponse(out, headers={"Cache-Control": "private, max-age=86400"})
+
+
 @app.post("/it/words")
 def it_add_word(req: ITWordRequest, uid: int = Depends(it_user)):
     try:

@@ -13,6 +13,7 @@ from userdb import conn
 DATA = json.load(open(os.path.join(os.path.dirname(__file__), "data", "it_japanese.json"), encoding="utf-8"))
 UNITS = {u["id"]: u for u in DATA["units"]}
 VOCAB = {v["id"]: v for v in DATA["vocab"]}
+EXPR = {e["id"]: e for e in DATA["expressions"]}
 def allowed(uid: int) -> bool:
     """For now the course is only for the owner (ADMIN_CHAT_ID), plus anyone listed in IT_USERS."""
     ids = {os.getenv("ADMIN_CHAT_ID", "").strip()} | {x.strip() for x in os.getenv("IT_USERS", "").split(",")}
@@ -109,3 +110,14 @@ def add_word(uid: int, vocab_id: str) -> dict:
         c.execute("INSERT INTO counters(user_id, key, value) VALUES (?,?,?) ON CONFLICT(user_id, key) DO NOTHING",
                   (uid, key, int(w["id"][1:])))
     return {"added": True, "word_id": w["id"]}
+
+
+def anime_word(item_id: str) -> dict | None:
+    """An IT word or phrase in the shape anime.lines_for reads ({kanji, reading})."""
+    v = VOCAB.get(item_id)
+    if v:
+        return {"kanji": v["term"], "reading": v.get("reading") or ""}
+    e = EXPR.get(item_id)
+    if e:
+        return {"kanji": e["phrase"], "reading": e.get("reading") or ""}
+    return None

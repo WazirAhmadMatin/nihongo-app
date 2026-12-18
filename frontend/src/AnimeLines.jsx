@@ -18,8 +18,12 @@ import { useT } from './i18n'
 import { onStopSounds, stopAllSounds } from './sounds'
 import { track } from './track'
 
-const cache = new Map()            // word id → answer, for this visit
-const peeked = new Set()           // word ids already looked up in the server cache
+const cache = new Map()            // key → answer, for this visit
+const peeked = new Map()           // key → 'lines' | 'empty' | 'unknown' (the server cache, looked up before the tap)
+// Where a word's lines come from: a vocabulary word (/anime) or an IT word or phrase (/it/anime, owner only)
+const fetchLines = (word, peek) => word.src === 'it'
+  ? api.itAnime(word.id, peek) : (peek ? api.animePeek(word.id) : api.anime(word.id))
+const keyOf = word => `${word.src || 'w'}:${word.id}`
 
 // One audio element for the whole app, first played inside the tap that opens the sheet: phones
 // only let a page start sound from a tap, and an element unlocked once may play again later, so
@@ -40,21 +44,32 @@ function warm(item) {               // start loading a scene's picture and audio
   if (item.audio) { const a = new Audio(); a.preload = 'auto'; a.src = item.audio }
 }
 
-/** Look the word up in the server's cache before the tap (free); keeps the answer if it has lines. */
-const peeking = new Map()          // word id → the peek on its way (so a second caller can wait for it)
-function peek(id) {
-  if (cache.has(id)) return Promise.resolve(cache.get(id))
-  if (peeking.has(id)) return peeking.get(id)
-  if (peeked.has(id)) return Promise.resolve(null)
-  peeked.add(id)
-  const p = api.animePeek(id).then(d => {
-    if (!d.items?.length) return null
-    cache.set(id, d)
-    if (d.items[0].image) new Image().src = d.items[0].image
-    return d
-  }).catch(() => null).finally(() => peeking.delete(id))
-  peeking.set(id, p)
-  return p
+// Look-ups run two at a time, so a list of words (the IT section) doesn't flood the server
+let running = 0
+const waiting = []
+function queued(job) {
+  return new Promise((resolve, reject) => {
+    waiting.push(() => job().then(resolve, reject).finally(() => { running--; if (waiting.length) { running++; waiting.shift()() } }))
+    if (running < 2) { running++; waiting.shift()() }
+  })
+}
+
+/** Look the word up in the server's cache before the tap (free). Keeps the answer if it has lines;
+ *  resolves to 'empty' when the word was searched lately and has none (its button is then hidden). */
+function peek(word) {
+  const k = keyOf(word)
+  if (cache.has(k)) return Promise.resolve('lines')
+  if (peeked.has(k)) return Promise.resolve(peeked.get(k))
+  peeked.set(k, 'unknown')
+  return queued(() => fetchLines(word, true)).then(d => {
+    if (d.items?.length) {
+      cache.set(k, d)
+      if (d.items[0].image) new Image().src = d.items[0].image
+    }
+    const got = d.items?.length ? 'lines' : d.why === 'empty' ? 'empty' : 'unknown'
+    peeked.set(k, got)
+    return got
+  }).catch(() => 'unknown')
 }
 const BARS = 34                    // waveform bars
 // the peeking cat: Matin's "listening" sheet once it is in assets/sprites, the reading cat until then
@@ -109,7 +124,7 @@ function Line({ ja, progress, on }) {
 
 function Sheet({ word, onClose }) {
   const { t, num } = useT()
-  const [data, setData] = useState(cache.get(word.id) || null)
+  const [data, setData] = useState(cache.get(keyOf(word)) || null)
   const [failed, setFailed] = useState(false)
   const [playing, setPlaying] = useState(false)
   const [progress, setProgress] = useState(0)
@@ -132,9 +147,10 @@ function Sheet({ word, onClose }) {
   useEffect(() => {
     if (data) return
     let live = true
-    api.anime(word.id).then(d => { if (!live) return; if (d.items?.length) cache.set(word.id, d); setData(d) })
+    fetchLines(word, false).then(d => { if (!live) return; if (d.items?.length) cache.set(keyOf(word), d); setData(d) })
       .catch(() => live && setFailed(true))
     return () => { live = false }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [word.id, data])
 
   useEffect(() => {
@@ -230,7 +246,7 @@ function Sheet({ word, onClose }) {
 
         <div className="anime-card-wrap">
           <CatSprite name={CAT} size={74} className="anime-cat" />
-          <div className="ws-anime" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+          <div className="anime-card" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
             {!data && !failed && <div className="anime-skeleton" role="status" aria-label={t('animeLoading')}>
               <div className="anime-skel-top"><i /><span><b /><b /></span></div>
               <div className="anime-skel-line" /><div className="anime-skel-line is-short" />
@@ -304,27 +320,40 @@ function Sheet({ word, onClose }) {
     </div>, document.body)
 }
 
-/** The "See it in anime" pill. Hidden for words with no Japanese to search.
+/** The "See it in anime" pill. word: {id, kanji, reading, src?} (src 'it' for the IT section).
+ *  Hidden for words with no Japanese to search, and for words searched lately with no lines.
  *  variant="card" (the word page): a card with the first scene's picture and show when the server
  *  already has them. */
 export default function AnimeButton({ word, variant = 'pill' }) {
   const { t } = useT()
   const [open, setOpen] = useState(false)
+  const [empty, setEmpty] = useState(false)
+  const [hint, setHint] = useState(null)
+  const btn = useRef(null)
   const ok = !!word?.id && /[\u3040-\u30ff\u4e00-\u9fff]/.test(word.kanji || word.reading || '')
-  const [hint, setHint] = useState(() => (ok ? cache.get(word.id) : null))
-  useEffect(() => {
-    if (!ok) return
+  useEffect(() => {                  // look it up once the button is on screen
+    setEmpty(false)
+    setHint(ok ? cache.get(keyOf(word)) || null : null)
+    if (!ok || !btn.current) return
     let live = true
-    peek(word.id)?.then(d => { if (live && d) setHint(d) })
-    return () => { live = false }
-  }, [ok, word?.id])
-  if (!ok) return null
+    const look = () => peek(word).then(got => {
+      if (!live) return
+      setEmpty(got === 'empty')
+      if (got === 'lines') setHint(cache.get(keyOf(word)) || null)
+    })
+    if (!('IntersectionObserver' in window)) { look(); return () => { live = false } }
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); look() } })
+    io.observe(btn.current)
+    return () => { live = false; io.disconnect() }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ok, word?.id, word?.src])
+  if (!ok || (empty && !open)) return null
   const go = e => { e.stopPropagation(); unlockAudio(); setOpen(true) }
   const first = hint?.items?.[0]
   return (
     <>
       {variant === 'card' ? (
-        <button type="button" className="ws-anime" data-track="anime" onClick={go} onPointerDown={stop}>
+        <button ref={btn} type="button" className="ws-anime" data-track="anime" onClick={go} onPointerDown={stop}>
           <span className="ws-anime-pic">
             {first?.image ? <img src={first.image} alt="" referrerPolicy="no-referrer" /> : <Icon name="film" size={26} />}
             <span className="ws-anime-play"><Icon name="play" size={14} /></span>
@@ -336,7 +365,7 @@ export default function AnimeButton({ word, variant = 'pill' }) {
           <span className="ws-anime-wave" aria-hidden="true">{wave(word.id).slice(0, 12).map((h, i) => <i key={i} style={{ height: `${Math.round(h * 100)}%` }} />)}</span>
         </button>
       ) : (
-        <button type="button" className="word-voice is-pill anime-btn" data-track="anime"
+        <button ref={btn} type="button" className="word-voice is-pill anime-btn" data-track="anime"
           onClick={go} onPointerDown={stop}>
           <Icon name="film" size={18} /><span>{t('animeBtn')}</span>
         </button>

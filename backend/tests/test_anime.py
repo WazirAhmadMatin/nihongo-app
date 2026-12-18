@@ -240,3 +240,25 @@ def test_peek_never_calls_nadeshiko(client, user, nade):
     r = client.get(f"/anime/{w['id']}?peek=1", headers=h).json()
     assert r["items"] == full.json()["items"] and len(nade) == 1
     assert anime.cache_today() == (0, 1)             # a peek is not a tap
+
+
+def test_peek_says_empty_for_words_with_no_lines(client, user, nade, monkeypatch):
+    _, h = user
+    w = a_word()
+    anime.remember(anime.term_of(w), [])
+    assert client.get(f"/anime/{w['id']}?peek=1", headers=h).json()["why"] == "empty"
+
+
+def test_it_anime_owner_only(client, user, nade, monkeypatch):
+    import it_japanese
+    uid, h = user
+    vid = next(iter(it_japanese.VOCAB))
+    eid = next(iter(it_japanese.EXPR))
+    monkeypatch.setenv("ADMIN_CHAT_ID", "1")
+    monkeypatch.setenv("IT_USERS", "")
+    assert client.get(f"/it/anime/{vid}", headers=h).status_code == 404 and not nade
+    monkeypatch.setenv("IT_USERS", str(uid))
+    r = client.get(f"/it/anime/{vid}", headers=h).json()
+    assert r["items"] and nade[0]["query"]["search"] == it_japanese.VOCAB[vid]["term"]
+    assert client.get(f"/it/anime/{eid}?peek=1", headers=h).json()["why"] == "peek"
+    assert client.get("/it/anime/nope", headers=h).status_code == 404
