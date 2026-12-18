@@ -378,3 +378,18 @@ def test_plain_translation_switch_and_cached_per_scene(client, user, nade, monke
     again = client.get(f"/anime/{w['id']}/plain/s1?lang=fa", headers=h).json()
     assert again["text"] == "There is a cat." and len(asked) == 1     # once per scene for everybody
     assert client.get(f"/anime/{w['id']}/plain/zzz", headers=h).status_code == 404   # only lines we keep
+
+
+def test_plain_translation_keeps_one_clean_mark(client, user, nade, monkeypatch):
+    import ai
+    _, h = user
+    w = a_word()
+    client.get(f"/anime/{w['id']}", headers=h)
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    with userdb.conn() as c:
+        c.execute("DELETE FROM ai_cache")
+        c.execute("DELETE FROM counters WHERE key LIKE ?", ("ai:%",))
+    answers = iter(["There is a ⟦cat⟧.", "A ⟦cat⟧ and a ⟦cat⟧."])
+    monkeypatch.setattr(ai, "_post", lambda system, turns, mx=700: next(answers))
+    assert client.get(f"/anime/{w['id']}/plain/s1", headers=h).json()["text"] == "There is a ⟦cat⟧."
+    assert client.get(f"/anime/{w['id']}/plain/s5", headers=h).json()["text"] == "A cat and a cat."
