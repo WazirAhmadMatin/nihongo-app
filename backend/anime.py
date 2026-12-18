@@ -4,8 +4,8 @@ The Nadeshiko maintainers allowed one shared API key for the whole bot (GitHub i
 Natsume-197/Nadeshiko#770), on these terms, which this module keeps:
   • caching results is fine, but we never copy the corpus, republish it or train on it:
     we ask only when someone taps the button, for one word, and keep a few lines per word;
-  • images, audio and the short video clip play straight from Nadeshiko's servers (we only pass
-    their URLs on; a clip loads only when its picture is tapped);
+  • images and audio play straight from Nadeshiko's servers (we only pass their URLs on;
+    Nadeshiko offers no playable video, so the app shows the picture and plays the audio);
   • only SAFE-rated lines are shown (filtered in the request AND again on the answer);
   • the app shows a small "from Nadeshiko" link.
 
@@ -242,7 +242,6 @@ def _clean(data: dict) -> list[dict]:
             "en_mt":   bool(en.get("isMachineTranslated")),
             "image":   _https(urls.get("imageUrl")),
             "audio":   _https(urls.get("audioUrl")),
-            "video":   _https(urls.get("videoUrl")),
             "show":    (m.get("nameEn") or m.get("nameRomaji") or m.get("nameJa") or "")[:80],
             "show_ja": (m.get("nameJa") or "")[:80],
             "episode": s.get("episode") or 0,

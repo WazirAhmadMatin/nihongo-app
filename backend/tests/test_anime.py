@@ -89,7 +89,7 @@ def test_safe_only_one_per_show_and_cached(client, user, nade):
     assert items[0]["show"] == "Cat Show" and items[0]["episode"] == 3
     assert items[0]["ja"] == [["猫", 1], ["がいる", 0]]
     assert all("<" not in p[0] for i in items for p in i["ja"])   # HTML never passed on
-    assert items[0]["image"].startswith("https://") and items[0]["video"] == "https://cdn.example/v.mp4"
+    assert items[0]["image"].startswith("https://") and "video" not in items[0]
     # second ask (any user) is served from the cache
     r2 = client.get(f"/anime/{w['id']}", headers=h).json()
     assert r2["items"] == items and len(nade) == 1
