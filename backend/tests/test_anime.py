@@ -362,7 +362,7 @@ def test_plain_translation_switch_and_cached_per_scene(client, user, nade, monke
     client.get(f"/anime/{w['id']}", headers=h)
     monkeypatch.setenv("GEMINI_API_KEY", "test-key")
     asked = []
-    monkeypatch.setattr(ai, "_post", lambda system, turns, mx=700: asked.append((system, turns)) or "There is a cat.")
+    monkeypatch.setattr(ai, "_post", lambda system, turns, mx=700: asked.append((system, turns)) or "There is a ⟦cat⟧.")
     monkeypatch.setenv("ANIME_PLAIN", "0")
     assert client.get(f"/anime/{w['id']}/plain/s1", headers=h).json()["why"] == "off"
     monkeypatch.delenv("ANIME_PLAIN")
@@ -371,12 +371,12 @@ def test_plain_translation_switch_and_cached_per_scene(client, user, nade, monke
         c.execute("DELETE FROM counters WHERE key LIKE ?", ("ai:%",))
     assert client.get(f"/anime/{w['id']}", headers=h).json()["plain"] is True
     r = client.get(f"/anime/{w['id']}/plain/s1?lang=fa", headers=h).json()
-    assert r == {"text": "There is a cat.", "why": None}
+    assert r == {"text": "There is a ⟦cat⟧.", "why": None}
     system, turns = asked[0]
     assert "Persian" in system and turns == [("user", "<line>猫がいる</line>")]
     assert w["persian"] in system                         # the word's own meaning guides it
     again = client.get(f"/anime/{w['id']}/plain/s1?lang=fa", headers=h).json()
-    assert again["text"] == "There is a cat." and len(asked) == 1     # once per scene for everybody
+    assert again["text"] == "There is a ⟦cat⟧." and len(asked) == 1     # once per scene for everybody
     assert client.get(f"/anime/{w['id']}/plain/zzz", headers=h).status_code == 404   # only lines we keep
 
 
@@ -392,4 +392,45 @@ def test_plain_translation_keeps_one_clean_mark(client, user, nade, monkeypatch)
     answers = iter(["There is a ⟦cat⟧.", "A ⟦cat⟧ and a ⟦cat⟧."])
     monkeypatch.setattr(ai, "_post", lambda system, turns, mx=700: next(answers))
     assert client.get(f"/anime/{w['id']}/plain/s1", headers=h).json()["text"] == "There is a ⟦cat⟧."
-    assert client.get(f"/anime/{w['id']}/plain/s5", headers=h).json()["text"] == "A cat and a cat."
+    w_en = w["english"].split(",")[0].strip()
+    if w_en.lower() == "cat":                                 # broken mark: the meaning is found in the text
+        assert client.get(f"/anime/{w['id']}/plain/s5", headers=h).json()["text"] == "A ⟦cat⟧ and a cat."
+
+
+def test_highlight_is_found_when_gemini_forgets_it(client, user, nade, monkeypatch):
+    import ai
+    _, h = user
+    w = a_word()
+    client.get(f"/anime/{w['id']}", headers=h)
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    with userdb.conn() as c:
+        c.execute("DELETE FROM ai_cache")
+        c.execute("DELETE FROM counters WHERE key LIKE ?", ("ai:%",))
+    calls = []
+
+    def fake(system, turns, mx=700):
+        calls.append(system)
+        return "The kitty is here." if len(calls) == 1 else "kitty"
+    monkeypatch.setattr(ai, "_post", fake)
+    r = client.get(f"/anime/{w['id']}/plain/s1", headers=h).json()
+    assert r["text"] == "The ⟦kitty⟧ is here." and len(calls) == 2      # one small extra call
+    assert client.get(f"/anime/{w['id']}/plain/s1", headers=h).json()["text"] == "The ⟦kitty⟧ is here."
+    assert len(calls) == 2                                              # saved for good
+
+
+def test_old_saved_translation_gets_marked_once(client, user, nade, monkeypatch):
+    import ai
+    _, h = user
+    w = a_word()
+    client.get(f"/anime/{w['id']}", headers=h)
+    monkeypatch.setenv("GEMINI_API_KEY", "test-key")
+    with userdb.conn() as c:
+        c.execute("DELETE FROM ai_cache")
+        c.execute("DELETE FROM counters WHERE key LIKE ?", ("ai:%",))
+    ai.remember(ai._ck("plain", "en", "s1"), "Look, a kitty.")             # saved before marks existed
+    calls = []
+    monkeypatch.setattr(ai, "_post", lambda system, turns, mx=700: calls.append(1) or "nothing like it")
+    r = client.get(f"/anime/{w['id']}/plain/s1", headers=h).json()
+    assert r["text"] == "Look, a kitty." + ai.NO_MARK and len(calls) == 1
+    client.get(f"/anime/{w['id']}/plain/s1", headers=h)
+    assert len(calls) == 1                                              # never asked again

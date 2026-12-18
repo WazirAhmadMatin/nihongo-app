@@ -37,7 +37,7 @@ API = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateC
 PACIFIC = ZoneInfo("America/Los_Angeles")      # Google's free-tier day ends at midnight Pacific
 TUTOR_PER_DAY = 8
 EXPLAIN_PER_DAY = 12
-PLAIN_PER_DAY = 25                             # plain translations of anime lines (cached per scene)
+PLAIN_PER_DAY = 60                             # plain translations of anime lines (cached per scene)
 PER_DAY = {"tutor": TUTOR_PER_DAY, "explain": EXPLAIN_PER_DAY, "plain": PLAIN_PER_DAY}
 MAX_IN = 300                                   # characters a user may type
 TIMEOUT = 9                                    # seconds; Vercel's free functions stop at 10+
@@ -128,7 +128,8 @@ def reserve(uid: int, kind: str, now: float | None = None) -> str | None:
     per = PER_DAY.get(kind, EXPLAIN_PER_DAY)
     mine, everyone, minute, day = _keys(uid, kind, now)
     with conn() as c:
-        if _count(c, uid, mine) >= per:
+        owner = kind == "plain" and str(uid) == os.getenv("ADMIN_CHAT_ID", "").strip()
+        if not owner and _count(c, uid, mine) >= per:
             return "user"
         if (_count(c, -1, everyone) >= _limit("AI_DAILY_LIMIT", 400)
                 or _count(c, -1, minute) >= _limit("AI_MINUTE_LIMIT", 12)):
@@ -289,14 +290,52 @@ def plain_enabled() -> bool:
     return enabled() and os.getenv("ANIME_PLAIN", "1").strip() != "0"
 
 
+FIND = """Below is a sentence in {lang} that translates a Japanese line containing the word {word}
+("{meaning}"). Copy, exactly as written in the sentence, the shortest run of words that translates
+{word}. Reply with only those words, nothing else. If no words translate it, reply with a dash."""
+
+_MARK = re.compile(r"^[^⟦⟧]*⟦[^⟦⟧]+⟧[^⟦⟧]*$")
+NO_MARK = "⟦⟧"                                  # saved at the end: looked for the word, found none
+
+
+def _find_mark(uid: int, text: str, word: dict, lang: str) -> str:
+    """Make sure a saved translation marks the word's meaning, so the app can highlight it.
+    First a plain search for the word's meaning; else one more small Gemini call (once per scene)."""
+    bare = text.replace("⟦", "").replace("⟧", "")
+    low = bare.lower()
+    for m in re.split(r"[,;/،؛()]", word.get("meaning") or ""):
+        m = re.sub(r"^(to|a|an|the)\s+", "", m.strip(), flags=re.I)
+        i = low.find(m.lower()) if len(m) > 1 else -1
+        if i >= 0:
+            return bare[:i] + "⟦" + bare[i:i + len(m)] + "⟧" + bare[i + len(m):]
+    if reserve(uid, "plain"):
+        return bare                              # no budget now: try again another time
+    got = _post(FIND.format(lang=LANG_NAME[lang], word=clean_input(word.get("kanji") or "")[:20],
+                            meaning=clean_input(word.get("meaning") or "")[:80]),
+                [("user", bare)], 40)
+    got = (got or "").strip().strip('"\'“”«».。')
+    i = bare.find(got) if got and got != "-" else -1
+    if i < 0:
+        return bare + NO_MARK
+    return bare[:i] + "⟦" + got + "⟧" + bare[i + len(got):]
+
+
 def plain(uid: int, scene_id: str, ja: str, word: dict, lang: str = "en") -> dict:
-    """A literal translation of one anime line, asked once per scene and language for everybody.
+    """A literal translation of one anime line, asked once per scene and language for everybody and
+    saved for good (Matin: never spend the free quota twice). The words that translate the studied
+    word are wrapped in ⟦ ⟧ for the app's highlight.
     Returns {"text": str|None, "why": None|"off"|"user"|"busy"|"error"}."""
     lang = lang if lang in LANG_NAME else "en"
     if not plain_enabled():
         return {"text": None, "why": "off"}
     key = _ck("plain", lang, scene_id)
     if hit := cached(key):
+        if not _MARK.match(hit) and not hit.endswith(NO_MARK):     # saved before marks: mark it once
+            userdb.commit_now()
+            fixed = _find_mark(uid, hit, word, lang)
+            if fixed != hit.replace("⟦", "").replace("⟧", ""):
+                remember(key, fixed)
+            hit = fixed
         return {"text": hit, "why": None, "cached": True}
     why = reserve(uid, "plain")
     if why:
@@ -308,8 +347,8 @@ def plain(uid: int, scene_id: str, ja: str, word: dict, lang: str = "en") -> dic
     if not text:
         return {"text": None, "why": "error"}
     text = text.split("\n")[0][:300]
-    if text.count("⟦") != 1 or text.count("⟧") != 1 or text.index("⟦") > text.index("⟧"):
-        text = text.replace("⟦", "").replace("⟧", "")   # a broken mark: the app finds the meaning itself
+    if not _MARK.match(text):                    # no mark, or a broken one: find the words another way
+        text = _find_mark(uid, text, word, lang)
     remember(key, text)
     return {"text": text, "why": None}
 
