@@ -123,11 +123,11 @@ def test_error_is_not_cached(client, user, nade, monkeypatch):
     assert anime.cached(anime.term_of(w)) is None
 
 
-def test_empty_result_kept_three_days(nade):
+def test_empty_result_kept_thirty_days(nade):
     anime.remember("ぬぬぬ", [])
     import time
-    assert anime.cached("ぬぬぬ", now=time.time() + 2 * 86400) == []
-    assert anime.cached("ぬぬぬ", now=time.time() + 4 * 86400) is None
+    assert anime.cached("ぬぬぬ", now=time.time() + 29 * 86400) == []
+    assert anime.cached("ぬぬぬ", now=time.time() + 31 * 86400) is None
 
 
 def test_one_call_keeps_more_lines_than_shown(client, user, nade):
@@ -148,6 +148,7 @@ def _expire(term):
 
 def test_old_lines_shown_when_no_call_can_be_made(client, user, nade, monkeypatch):
     _, h = user
+    monkeypatch.setenv("ANIME_CACHE_DAYS", "60")               # lines may go stale only with this set
     w = a_word()
     first = client.get(f"/anime/{w['id']}", headers=h).json()["items"]
     _expire(anime.term_of(w))
@@ -161,6 +162,7 @@ def test_old_lines_shown_when_no_call_can_be_made(client, user, nade, monkeypatc
 
 def test_empty_answer_never_replaces_good_lines(client, user, nade, monkeypatch):
     _, h = user
+    monkeypatch.setenv("ANIME_CACHE_DAYS", "60")               # lines may go stale only with this set
     w = a_word()
     first = client.get(f"/anime/{w['id']}", headers=h).json()["items"]
     _expire(anime.term_of(w))
@@ -312,16 +314,27 @@ def test_fill_daily_cap_and_stop_on_error(nade, monkeypatch):
     assert r["asked"] == 1 and r["why"] == "error"
 
 
-def test_fill_refreshes_old_answers_when_all_are_asked(nade, monkeypatch):
+def test_fill_refreshes_old_answers_only_when_asked_to(nade, monkeypatch):
     terms = anime._all_terms()
-    old = time.time() - (anime.REFRESH_DAYS + 1) * 86400
+    old = time.time() - 91 * 86400
     with userdb.conn() as c:
         for i, t in enumerate(terms):
             c.execute("INSERT INTO anime_cache(key, data, at) VALUES (?,?,?)",
                       (anime._ck(t), "[]", old + i if t in terms[5:7] else time.time()))
     q, done, total = anime._fill_queue()
-    assert q == terms[5:7] and done == total
+    assert q == [] and done == total                    # default: answers are kept for good
+    assert anime.fill()["asked"] == 0
+    monkeypatch.setenv("ANIME_REFRESH_DAYS", "90")
+    assert anime._fill_queue()[0] == terms[5:7]
     assert anime.fill()["asked"] == 2
+
+
+def test_found_lines_never_expire(nade):
+    anime.remember("猫", [{"id": "x"}])
+    assert anime.cached("猫", now=time.time() + 5 * 365 * 86400) == [{"id": "x"}]
+    anime.remember("犬", [])
+    assert anime.cached("犬", now=time.time() + 29 * 86400) == []
+    assert anime.cached("犬", now=time.time() + 31 * 86400) is None
 
 
 def test_fill_off_without_key_and_endpoint_needs_secret(client, monkeypatch):
@@ -337,12 +350,12 @@ def test_answer_carries_the_words_meaning(client, user, nade):
     _, h = user
     w = a_word()
     r = client.get(f"/anime/{w['id']}", headers=h).json()
-    assert r["gloss"] == {"en": w["english"], "fa": w["persian"]} and r["plain"] is False
+    assert r["gloss"] == {"en": w["english"], "fa": w["persian"]}
     p = client.get(f"/anime/{a_word()['id']}?peek=1", headers=h).json()
     assert p["gloss"]["en"] == w["english"]
 
 
-def test_plain_translation_off_by_default_and_cached_per_scene(client, user, nade, monkeypatch):
+def test_plain_translation_switch_and_cached_per_scene(client, user, nade, monkeypatch):
     import ai
     _, h = user
     w = a_word()
@@ -350,8 +363,9 @@ def test_plain_translation_off_by_default_and_cached_per_scene(client, user, nad
     monkeypatch.setenv("GEMINI_API_KEY", "test-key")
     asked = []
     monkeypatch.setattr(ai, "_post", lambda system, turns, mx=700: asked.append((system, turns)) or "There is a cat.")
+    monkeypatch.setenv("ANIME_PLAIN", "0")
     assert client.get(f"/anime/{w['id']}/plain/s1", headers=h).json()["why"] == "off"
-    monkeypatch.setenv("ANIME_PLAIN", "1")
+    monkeypatch.delenv("ANIME_PLAIN")
     with userdb.conn() as c:
         c.execute("DELETE FROM ai_cache")
         c.execute("DELETE FROM counters WHERE key LIKE ?", ("ai:%",))

@@ -283,9 +283,9 @@ def explain(uid: int, w: dict, mode: str, picked: str, picked_word: dict | None,
 
 
 def plain_enabled() -> bool:
-    """Plain translations of anime lines: on only with a Gemini key AND ANIME_PLAIN=1 (the lines are
-    Nadeshiko's, and Google's free tier may learn from prompts: switched on once Nadeshiko agrees)."""
-    return enabled() and os.getenv("ANIME_PLAIN", "").strip() == "1"
+    """Plain translations of anime lines: on with a Gemini key. ANIME_PLAIN=0 turns them off (the lines
+    are Nadeshiko's and Google's free tier may learn from prompts; Matin chose to go ahead, Dec 18)."""
+    return enabled() and os.getenv("ANIME_PLAIN", "1").strip() != "0"
 
 
 def plain(uid: int, scene_id: str, ja: str, word: dict, lang: str = "en") -> dict:
