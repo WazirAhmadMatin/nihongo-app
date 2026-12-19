@@ -99,7 +99,7 @@ def record(uid: int) -> dict | None:
     unlocked = [x for x in (user.get("unlocked") or "").split(",") if x] or [userdb.LADDER[0]]
     hearts = user.get("hearts")
     return {
-        "user": user, "today": today,
+        "user": user, "today": today, "counters": cnt,
         "joined": user.get("created_at"), "member_at": user.get("member_at"), "blocked_at": user.get("blocked_at"),
         "study_days": len(days), "first_day": days[0] if days else None, "last_day": days[-1] if days else None,
         "saved_days": len(saved), "streak": streak,
@@ -118,6 +118,61 @@ def record(uid: int) -> dict | None:
         "tutor": ai["tutor"], "explain": ai["explain"], "plain": ai["plain"], "tutor_days": len(ai_days),
         "tutor_screens": tutor_screens, "anime": ai["anime"], "anime_days": len(anime_days), "anime_taps": anime_taps,
     }
+
+
+SHOWN = {"user_id", "first_name", "username", "created_at", "member_at", "blocked_at", "lang", "tz", "level",
+         "unlocked", "hearts", "hearts_at", "hearts_day", "new_per_day", "word_time", "reminder_time", "notify",
+         "romaji", "public_name", "exam_date", "chat_id"}
+NAMED = {"goal", "onboarded", "onboard_day", "kana:choice", "kanji_plan", "kanji_start", "dark_days"}
+
+
+def settings_text(r: dict) -> str:
+    """Second /user message: every setting and choice stored for the person, then the raw rest."""
+    import home
+    e = lambda s: html.escape(str(s if s is not None else "-"))
+    u, cnt, t = r["user"], r["counters"], r["today"]
+    onoff = lambda v: "on" if v else "off"
+    day_of = lambda n: date.fromordinal(int(n)).isoformat() if n else "-"
+    goal = cnt.get("goal")
+    goal = home.GOALS[goal - 1] if goal and 1 <= goal <= len(home.GOALS) else "not set"
+    exam = u.get("exam_date")
+    if exam:
+        try:
+            exam += f" ({(date.fromisoformat(exam) - t).days} days left)"
+        except ValueError:
+            pass
+    lines = [
+        "<b>⚙️ Settings and choices</b>",
+        f"🌐 App language: {e({'en': 'English', 'fa': 'Persian'}.get(u.get('lang'), u.get('lang')))}",
+        f"🕒 Time zone: {e(u.get('tz'))}",
+        f"🎯 Goal (first-run answer): {e(goal)} · onboarded: {'yes, ' + day_of(cnt.get('onboard_day')) if cnt.get('onboarded') else 'no'}",
+        f"📆 Daily plan: {e(u.get('new_per_day'))} new words a day (about {home.minutes_of(u.get('new_per_day'))} min)",
+        f"📝 Exam date: {e(exam)}",
+        f"🔔 Reminders: {onoff(u.get('notify'))} · reminder time {e(u.get('reminder_time'))} · word time {e(u.get('word_time'))}",
+        f"🔤 Romaji shown: {onoff(u.get('romaji'))} · alphabet course answer: {e(r['kana']['choice'] or 'not asked')}",
+        f"🈷️ Kanji plan: {e(cnt.get('kanji_plan') or 'not set')}" + (f" (started {day_of(cnt.get('kanji_start'))})" if cnt.get("kanji_start") else ""),
+        f"🌙 Dark mode: used on {cnt.get('dark_days', 0)} days",
+        f"🏷️ Leaderboard name: {e(u.get('public_name') or '(first name)')}",
+        f"💬 Chat id: <code>{e(u.get('chat_id'))}</code>",
+        "(Telegram's own language and the app theme aren't stored on the server, only the choices above.)",
+    ]
+    rest = {k: v for k, v in u.items() if k not in SHOWN and v not in (None, "")}
+    if rest:
+        lines += ["", "<b>Other stored fields</b>", ", ".join(f"{e(k)}={e(v)}" for k, v in sorted(rest.items()))]
+    totals, families = {}, Counter()
+    for k, v in cnt.items():
+        if k in NAMED:
+            continue
+        if ":" in k:                                  # dated or per-item keys: count them by family
+            families[k.split(":")[0]] += 1
+        else:
+            totals[k] = v
+    if totals:
+        lines += ["", "<b>Counters</b>", ", ".join(f"{e(k)} {v}" for k, v in sorted(totals.items()))]
+    if families:
+        lines += ["", "<b>Stored records by kind</b>", ", ".join(f"{e(k)} {n}" for k, n in sorted(families.items()))]
+    out = "\n".join(lines)
+    return out if len(out) <= 4000 else out[:3990].rsplit(", ", 1)[0] + " …"
 
 
 def text(r: dict) -> str:
