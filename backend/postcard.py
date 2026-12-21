@@ -7,13 +7,16 @@ render_week()  the week's words on one page (Sundays)
 render_kanji() the kanji in a word: meaning, on and kun readings, strokes
 render_kanji_day() one kanji: how to write it stroke by stroke, its readings and words
 Each has a day and a night look. Fonts in data/fonts (tools/build_card_fonts.py),
-cats from data/stickers.
+cats from data/stickers. From 1 to 26 December (Japan time) the cards wear a Christmas look:
+snow, fairy lights, holly, presents and the Santa kitten (stickers/santa.png) (season(); CHANNEL_SEASON=off|xmas forces it).
 """
+import datetime as dt
 import io
+import math
 import os
 import random
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(__file__)
 FONTS = os.path.join(HERE, "data", "fonts")
@@ -101,36 +104,69 @@ def _reading(w):
 def _canvas(theme, chips, right):
     """Background, blobs, dots, chips on the left, a label on the right."""
     t = THEMES[theme]
-    img = Image.new("RGB", (W, H), t["bg"])
-    d = ImageDraw.Draw(img)
-    for (cx, cy, r), c in zip(((120, 140, 210), (980, 260, 170), (960, 1240, 240), (90, 1200, 150)), t["blobs"]):
-        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=c)
-    for yy in range(40, H, 54):
-        for xx in range(30 + (yy // 54 % 2) * 27, W, 54):
-            d.ellipse((xx - 2, yy - 2, xx + 2, yy + 2), fill=t["dots"])
+    xmas = season() == "xmas"
+    if xmas:
+        img = _xmas_backdrop(theme)
+        d = ImageDraw.Draw(img)
+    else:
+        img = Image.new("RGB", (W, H), t["bg"])
+        d = ImageDraw.Draw(img)
+        for (cx, cy, r), c in zip(((120, 140, 210), (980, 260, 170), (960, 1240, 240), (90, 1200, 150)), t["blobs"]):
+            d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=c)
+        for yy in range(40, H, 54):
+            for xx in range(30 + (yy // 54 % 2) * 27, W, 54):
+                d.ellipse((xx - 2, yy - 2, xx + 2, yy + 2), fill=t["dots"])
     f = _en(32, "SemiBold")
     x = 70
     for i, text in enumerate(c for c in chips if c):
-        x = _chip(d, x, 52, text, ACCENT if i == 0 else "white", "white" if i == 0 else INK, f) + 14
+        lead = RED if xmas else ACCENT
+        x = _chip(d, x, 52, text, lead if i == 0 else "white", "white" if i == 0 else INK, f) + 14
     if right:
-        d.text((W - 70, 83), right, font=_en(34, "SemiBold"), fill=t["head"], anchor="rm")
+        d.text((W - 70, 83), right, font=_en(34, "SemiBold"), fill=XMAS[theme]["head"] if xmas else t["head"], anchor="rm")
     return img, d
 
 
 def _finish(img, theme, bot, rng, card_bottom, note="Learn with the cat", cat_size=320, overlap=60):
     """The cat on the card's corner, the way to the bot, JPEG bytes."""
     t = THEMES[theme]
-    cat = Image.open(os.path.join(STICKERS, rng.choice(t["cats"]) + ".png")).convert("RGBA").resize((cat_size, cat_size), Image.LANCZOS)
+    xmas = season() == "xmas"
+    name = "santa" if xmas else rng.choice(t["cats"])         # at Christmas: the Santa kitten
+    if xmas:
+        cat_size = int(cat_size * 1.15)                          # no text on this sticker: the kitten itself is small
+    cat = Image.open(os.path.join(STICKERS, name + ".png")).convert("RGBA").resize((cat_size, cat_size), Image.LANCZOS)
     cat = cat.rotate(rng.choice((-7, -4, 4, 7)), resample=Image.BICUBIC, expand=True)
-    img.paste(cat, (W - cat.width - 10, min(card_bottom - overlap, H - cat.height)), cat)
-    d = ImageDraw.Draw(img)
+    cy = min(card_bottom - overlap, H - cat.height)
     fy, f = H - 78, _en(40, "SemiBold")
-    d.text((80, fy), note, font=f, fill=t["foot"], anchor="lm")
-    if bot:
-        _chip(d, 80 + _w(d, note, f) + 18, fy - 31, f"@{bot}", "white", ACCENT_DEEP, _en(32, "SemiBold"))
+    chip_f = _en(32, "SemiBold")
+    if xmas:                                                   # the Santa kitten in the left corner, words on the right
+        _presents(ImageDraw.Draw(img), cat.width + 190, 1232)
+        img.paste(cat, (10, cy), cat)
+        d = ImageDraw.Draw(img)
+        chip_w = (_w(d, f"@{bot}", chip_f) + 44) if bot else 0
+        d.text((W - 76, fy - 64), note, font=f, fill=XMAS[theme]["foot"], anchor="rm",   # on its own line, over the snow
+               stroke_width=6, stroke_fill="white")
+        if bot:
+            _chip(d, W - 70 - chip_w, fy - 31, f"@{bot}", "white", RED_DEEP, chip_f)
+    else:
+        img.paste(cat, (W - cat.width - 10, cy), cat)
+        d = ImageDraw.Draw(img)
+        d.text((80, fy), note, font=f, fill=t["foot"], anchor="lm")
+        if bot:
+            _chip(d, 80 + _w(d, note, f) + 18, fy - 31, f"@{bot}", "white", ACCENT_DEEP, chip_f)
     out = io.BytesIO()
     img.convert("RGB").save(out, "JPEG", quality=90, optimize=True)
     return out.getvalue()
+
+
+def _card(d, top, bottom, stripe=True):
+    """The big white card; at Christmas with snow on top, holly on the corner and a candy-cane stripe."""
+    _sticker_box(d, (60, top, W - 60, bottom), 54, "white")
+    if season() == "xmas":
+        if stripe:
+            _candy_border(d, top, bottom)
+        _snow_cap(d, top)
+        _holly(d, 118, top - 2)
+        _bow(d, W - 128, top + 2)
 
 
 def _top(card_h):
@@ -151,6 +187,218 @@ def _marked(d, line, x, y, font, target):
         fs = font.size
         d.rounded_rectangle((mx - 4, y + fs * .56, mx + _w(d, target, font) + 4, y + fs * 1.26), 10, fill=SUN_SOFT)
     d.text((x, y), line, font=font, fill=INK)
+
+
+# ── Christmas ──────────────────────────────────────────────────────────────────
+RED, RED_DEEP, GREEN, GREEN_DEEP, GOLD = "#e5484d", "#b8323a", "#2f9e5b", "#217a45", "#f5c542"
+XMAS = {
+    "day":   dict(bg="#f7f2ea", glow="#fff6d8", snow="#cdd9e0", hill="#ffffff", hill_line="#c9d6dd",
+                  head="#8a6f5a", foot=GREEN_DEEP, trees=("#cfe3d4", "#bcd8c4")),
+    "night": dict(bg="#101a24", glow="#1f3347", snow="#5d6f80", hill="#e9f1f6", hill_line="#9fb2c0",
+                  head="#9fb0c0", foot=GREEN_DEEP, trees=("#173326", "#1d3f2f")),
+}
+BULBS = (RED, GOLD, GREEN, "#3db5e6", "#ff8fb1")
+
+
+def season(now: dt.datetime | None = None) -> str:
+    """'xmas' from 1 to 26 December in Japan, else ''. CHANNEL_SEASON=off|xmas overrides."""
+    forced = os.environ.get("CHANNEL_SEASON", "").strip().lower()
+    if forced in ("off", "none", "0"):
+        return ""
+    if forced == "xmas":
+        return "xmas"
+    jst = (now or dt.datetime.now(dt.timezone.utc)).astimezone(dt.timezone(dt.timedelta(hours=9)))
+    return "xmas" if jst.month == 12 and jst.day <= 26 else ""
+
+
+def _flake(d, x, y, r, color, width=3):
+    """A six-armed snowflake with little branches."""
+    for a in range(0, 360, 60):
+        ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
+        d.line((x, y, x + r * ca, y + r * sa), fill=color, width=width)
+        bx, by = x + r * .55 * ca, y + r * .55 * sa
+        for side in (-35, 35):
+            cb, sb = math.cos(math.radians(a + side)), math.sin(math.radians(a + side))
+            d.line((bx, by, bx + r * .32 * cb, by + r * .32 * sb), fill=color, width=max(2, width - 1))
+
+
+def _sparkle(d, x, y, r, color):
+    """A four-pointed twinkle."""
+    q = r * .28
+    d.polygon([(x, y - r), (x + q, y - q), (x + r, y), (x + q, y + q), (x, y + r), (x - q, y + q), (x - r, y), (x - q, y - q)],
+              fill=color)
+
+
+def _tree(d, x, base, h, color):
+    """A soft pine tree silhouette in the background."""
+    for i in range(3):
+        w = h * (.62 - i * .15)
+        y0 = base - h * (.3 + i * .25)
+        d.polygon([(x - w / 2, y0 + h * .34), (x + w / 2, y0 + h * .34), (x, y0 - h * .12)], fill=color)
+    d.rectangle((x - h * .04, base - h * .02, x + h * .04, base + h * .06), fill=color)
+
+
+def _decorate(d, x, base, h, seed, star=False):
+    """Little baubles on a background tree, and a gold star on the tallest."""
+    r = random.Random(seed)
+    for i in range(3):
+        w = h * (.62 - i * .15)
+        yb = base - h * (.3 + i * .25) + h * .34
+        for k in (-.34, 0, .34):
+            if r.random() < .8:
+                bx, by, br = x + w * k, yb - h * .03 - (h * .04 if k == 0 else 0), max(4, h * .022)
+                d.ellipse((bx - br, by - br, bx + br, by + br), fill=r.choice(BULBS))
+    if star:
+        _star(d, x, base - h * .92, h * .07, GOLD)
+
+
+def _star(d, x, y, r, color, outline=None):
+    pts = [(x + (r if i % 2 == 0 else r * .45) * math.sin(math.pi * i / 5),
+            y - (r if i % 2 == 0 else r * .45) * math.cos(math.pi * i / 5)) for i in range(10)]
+    d.polygon(pts, fill=color, outline=outline, width=3 if outline else 0)
+
+
+def _box(d, x0, y0, x1, y1, fill, ribbon):
+    """One wrapped present with a ribbon and a bow."""
+    d.rounded_rectangle((x0, y0 + 8, x1, y1 + 8), 8, fill=INK)
+    d.rounded_rectangle((x0, y0, x1, y1), 8, fill=fill, outline=INK, width=4)
+    d.rounded_rectangle((x0 - 6, y0 - 4, x1 + 6, y0 + (y1 - y0) * .22), 6, fill=fill, outline=INK, width=4)   # lid
+    cx = (x0 + x1) / 2
+    d.rectangle((cx - 8, y0 - 2, cx + 8, y1 - 2), fill=ribbon)
+    d.line((cx - 8, y0 - 2, cx - 8, y1 - 2), fill=INK, width=3)
+    d.line((cx + 8, y0 - 2, cx + 8, y1 - 2), fill=INK, width=3)
+    lw = (x1 - x0) * .26
+    for sx in (-1, 1):
+        d.ellipse((cx + (0 if sx > 0 else -lw * 1.6), y0 - lw * .9, cx + (lw * 1.6 if sx > 0 else 0), y0 + 2),
+                  fill=ribbon, outline=INK, width=4)
+    d.ellipse((cx - 9, y0 - 13, cx + 9, y0 + 5), fill=ribbon, outline=INK, width=4)
+
+
+def _presents(d, right, ground):
+    """A tall green present and a small red one, waiting on the snow by the cat."""
+    _box(d, right - 150, ground - 112, right - 52, ground, GREEN, GOLD)
+    _box(d, right - 232, ground - 70, right - 132, ground + 4, RED, "#ffffff")
+
+
+def _bow(d, x, y):
+    """A red ribbon bow on the card's corner."""
+    for sx in (-1, 1):
+        loop = [(x + sx * 6, y)] + [(x + sx * (6 + 62 * math.sin(math.pi * t / 16) ** .8),
+                                     y - 34 * math.sin(2 * math.pi * t / 16) - 4) for t in range(1, 16)] + [(x + sx * 6, y)]
+        d.polygon(loop, fill=RED, outline=INK, width=4)
+        tail = [(x + sx * 4, y + 6), (x + sx * 40, y + 58), (x + sx * 26, y + 54), (x + sx * 18, y + 66), (x - sx * 2, y + 12)]
+        d.polygon(tail, fill=RED_DEEP, outline=INK, width=4)
+    d.rounded_rectangle((x - 14, y - 16, x + 14, y + 14), 9, fill=RED, outline=INK, width=4)
+    d.ellipse((x - 46, y - 22, x - 36, y - 12), fill="#ff9aa0")
+
+
+def _xmas_backdrop(theme):
+    """Warm paper, pine trees on a snowy hill, falling snow, glowing fairy lights."""
+    c = XMAS[theme]
+    img = Image.new("RGB", (W, H), c["bg"])
+    d = ImageDraw.Draw(img)
+    r = random.Random(25)
+    for x, base, h, col in ((70, 1215, 260, 0), (190, 1225, 190, 1), (930, 1195, 300, 1), (1040, 1220, 210, 0),
+                            (850, 1230, 160, 0)):
+        _tree(d, x, base, h, c["trees"][col])
+        _decorate(d, x, base, h, x, star=h >= 300)
+    hill = [(0, H)] + [(x, 1222 + 22 * math.sin(x / 150) + 10 * math.sin(x / 47)) for x in range(0, W + 10, 10)] + [(W, H)]
+    d.polygon(hill, fill=c["hill"])
+    d.line(hill[1:-1], fill=c["hill_line"], width=4, joint="curve")
+    for _ in range(140):
+        x, y, s = r.randrange(10, W - 10), r.randrange(140, 1210), r.choice((2, 3, 3, 4, 5))
+        d.ellipse((x - s, y - s, x + s, y + s), fill=c["snow"])
+    for _ in range(14):
+        _flake(d, r.randrange(30, W - 30), r.randrange(170, 1180), r.choice((12, 15, 19)), c["snow"])
+    for _ in range(12):
+        _sparkle(d, r.randrange(30, W - 30), r.randrange(170, 1180), r.choice((8, 11, 14)), GOLD)
+    glow = Image.new("RGBA", (W // 4, 60), (0, 0, 0, 0))     # soft light behind the bulbs, blurred small
+    g = ImageDraw.Draw(glow)
+    for x, y, col in _bulbs():
+        g.ellipse((x / 4 - 7, y / 4 - 3, x / 4 + 7, y / 4 + 11), fill=col + "88")
+    glow = glow.filter(ImageFilter.GaussianBlur(4)).resize((W, 240), Image.BILINEAR)
+    img = img.convert("RGBA")
+    img.alpha_composite(glow)
+    img = img.convert("RGB")
+    _lights(ImageDraw.Draw(img), theme)
+    return img
+
+
+def _wire(a, b):
+    return [(a + (b - a) * i / 20, 2 + 12 * math.sin(math.pi * i / 20)) for i in range(21)]
+
+
+HOOKS = (0, 216, 432, 648, 864, W)
+
+
+def _bulbs():
+    out = []
+    for k, (a, b) in enumerate(zip(HOOKS, HOOKS[1:])):
+        pts = _wire(a, b)
+        for j, i in enumerate((5, 10, 15)):
+            out.append((pts[i][0], pts[i][1], BULBS[(k * 3 + j) % len(BULBS)]))
+    return out
+
+
+def _lights(d, theme="day"):
+    """A string of fairy lights along the top edge."""
+    for a, b in zip(HOOKS, HOOKS[1:]):
+        d.line(_wire(a, b), fill="#3c4a3f" if theme == "day" else "#8d98a5", width=5, joint="curve")
+    for x, y, col in _bulbs():
+        d.rounded_rectangle((x - 6, y - 2, x + 6, y + 8), 3, fill="#6b7480", outline=INK, width=2)
+        d.ellipse((x - 10, y + 6, x + 10, y + 32), fill=col, outline=INK, width=3)
+        d.ellipse((x - 5, y + 11, x - 1, y + 18), fill="white")
+
+
+def _candy_border(d, top, bottom):
+    """A thin red-and-white candy-cane stripe just inside the card."""
+    box = (76, top + 16, W - 76, bottom - 16)
+    d.rounded_rectangle(box, 40, outline="#f3c9cb", width=6)
+    x0, y0, x1, y1 = box
+    step, dash = 30, 15
+    for x in range(int(x0) + 50, int(x1) - 50, step):          # red dashes along top and bottom
+        d.line((x, y0 + 3, x + dash, y0 + 3), fill=RED, width=6)
+        d.line((x, y1 - 3, x + dash, y1 - 3), fill=RED, width=6)
+    for y in range(int(y0) + 50, int(y1) - 50, step):          # and down the sides
+        d.line((x0 + 3, y, x0 + 3, y + dash), fill=RED, width=6)
+        d.line((x1 - 3, y, x1 - 3, y + dash), fill=RED, width=6)
+
+
+def _snow_cap(d, top):
+    """Soft snow resting on the card's top edge."""
+    xs = list(range(120, W - 110, 32))
+    rr = random.Random(top)
+    bumps = [(x, top - 6 + rr.choice((-5, 0, 3)), rr.choice((20, 24, 28, 30))) for x in xs]
+    for x, y, r in bumps:
+        d.ellipse((x - r - 5, y - r - 5, x + r + 5, y + r + 5), fill=INK)
+    for x, y, r in bumps:
+        d.ellipse((x - r, y - r, x + r, y + r), fill="white")
+    d.rectangle((xs[0], top - 4, xs[-1], top + 12), fill="white")
+    for x, y, r in bumps[2::5]:                                 # a touch of blue shade under the snow
+        d.arc((x - r + 6, y - r + 6, x + r - 6, y + r - 6), 20, 160, fill="#d7e6ee", width=4)
+
+
+def _leaf(d, x, y, angle, length):
+    """One spiky holly leaf from (x, y) pointing at `angle`."""
+    ca, sa = math.cos(math.radians(angle)), math.sin(math.radians(angle))
+    pts_l, pts_r = [], []
+    for i in range(13):
+        t = i / 12
+        wob = length * (.26 * math.sin(math.pi * t) + (.07 if i % 3 == 0 and 0 < i < 12 else 0))
+        px, py = x + ca * length * t, y + sa * length * t
+        pts_l.append((px - sa * wob, py + ca * wob))
+        pts_r.append((px + sa * wob, py - ca * wob))
+    d.polygon(pts_l + pts_r[::-1], fill=GREEN, outline=INK, width=4)
+    d.line((x, y, x + ca * length * .9, y + sa * length * .9), fill=GREEN_DEEP, width=3)
+
+
+def _holly(d, x, y):
+    """Two holly leaves and three berries."""
+    _leaf(d, x - 8, y, 192, 88)
+    _leaf(d, x + 8, y, -12, 88)
+    for bx, by in ((x - 15, y - 2), (x + 15, y - 2), (x, y + 18)):
+        d.ellipse((bx - 17, by - 17, bx + 17, by + 17), fill=RED, outline=INK, width=4)
+        d.ellipse((bx - 8, by - 10, bx - 2, by - 4), fill="white")
 
 
 # ── one word ───────────────────────────────────────────────────────────────────
@@ -178,7 +426,7 @@ def render(w: dict, bot: str | None = None, rng=random, theme: str = "day", numb
             break
     top = _top(card_h)
     card_bottom = top + card_h
-    _sticker_box(d, (60, top, W - 60, card_bottom), 54, "white")
+    _card(d, top, card_bottom)
 
     cx, y = W // 2, top + 70
     if reading:
@@ -227,7 +475,7 @@ def render_blank(w: dict, options: list[str], bot: str | None = None, rng=random
     of = _fit(d, max(options, key=lambda o: _w(d, o, _jp(50))), _jp, 50, 270, 26)
     top = _top(card_h)
     card_bottom = top + card_h
-    _sticker_box(d, (60, top, W - 60, card_bottom), 54, "white")
+    _card(d, top, card_bottom)
     y = top + 70
     for line in s_lines:                                 # the gap gets a yellow box with a "?"
         x = cx - _w(d, line, sf) / 2
@@ -269,7 +517,7 @@ def render_trio(words: list[dict], bot: str | None = None, rng=random, theme: st
     card_h = 50 + row_h * len(words) + 20
     top = _top(card_h)
     card_bottom = top + card_h
-    _sticker_box(d, (60, top, W - 60, card_bottom), 54, "white")
+    _card(d, top, card_bottom)
     y = top + 50
     for i, w in enumerate(words):
         if i:
@@ -299,7 +547,7 @@ def render_week(words: list[dict], bot: str | None = None, rng=random, theme: st
     card_h = 60 + rows * (th + gy) + 30
     top = _top(card_h)
     card_bottom = top + card_h
-    _sticker_box(d, (60, top, W - 60, card_bottom), 54, "white")
+    _card(d, top, card_bottom, stripe=False)   # the word tiles reach the edges
     for i, w in enumerate(words):
         x = (W - 2 * tw - gx) // 2 + (i % 2) * (tw + gx)
         y = top + 50 + (i // 2) * (th + gy)
@@ -338,7 +586,7 @@ def render_kanji(w: dict, parts: list[tuple[str, dict]], bot: str | None = None,
     card_h = head_h + row_h * len(parts) + 30
     top = _top(card_h)
     card_bottom = top + card_h
-    _sticker_box(d, (60, top, W - 60, card_bottom), 54, "white")
+    _card(d, top, card_bottom)
     y = top + 60
     if reading:
         d.text((cx, y), reading, font=_jp(44, False), fill=HINT, anchor="mt")
@@ -408,7 +656,7 @@ def render_phrase(p: dict, bot: str | None = None, rng=random, theme: str = "day
             break
     top = _top(card_h)
     card_bottom = top + card_h
-    _sticker_box(d, (60, top, W - 60, card_bottom), 54, "white")
+    _card(d, top, card_bottom)
     if p.get("warning"):                                 # slang: a small yellow note on the corner
         tag = "Friends only" if "friend" in p["warning"].lower() else "Careful"
         f = _en(28, "SemiBold")
@@ -541,7 +789,7 @@ def render_kanji_day(k: dict, strokes: dict | None, bot: str | None = None, rng=
     card_h = 60 + 330 + 40 + (50 + rows * (cell + 12) if n else 0) + 30 + len(words) * 62 + 50
     top = _top(card_h)
     card_bottom = top + card_h
-    _sticker_box(d, (60, top, W - 60, card_bottom), 54, "white")
+    _card(d, top, card_bottom)
     # the kanji, big, with its stroke numbers
     y = top + 60
     box = (100, y, 430, y + 330)
