@@ -135,14 +135,24 @@ def _finish(img, theme, bot, rng, card_bottom, note="Learn with the cat", cat_si
         cat_size = int(cat_size * 1.15)                          # no text on this sticker: the kitten itself is small
     cat = Image.open(os.path.join(STICKERS, name + ".png")).convert("RGBA").resize((cat_size, cat_size), Image.LANCZOS)
     cat = cat.rotate(rng.choice((-7, -4, 4, 7)), resample=Image.BICUBIC, expand=True)
-    if xmas:
-        _presents(ImageDraw.Draw(img), W - cat.width + 40, 1232)
-    img.paste(cat, (W - cat.width - 10, min(card_bottom - overlap, H - cat.height)), cat)
-    d = ImageDraw.Draw(img)
+    cy = min(card_bottom - overlap, H - cat.height)
     fy, f = H - 78, _en(40, "SemiBold")
-    d.text((80, fy), note, font=f, fill=XMAS[theme]["foot"] if xmas else t["foot"], anchor="lm")
-    if bot:
-        _chip(d, 80 + _w(d, note, f) + 18, fy - 31, f"@{bot}", "white", RED_DEEP if xmas else ACCENT_DEEP, _en(32, "SemiBold"))
+    chip_f = _en(32, "SemiBold")
+    if xmas:                                                   # the Santa kitten in the left corner, words on the right
+        _presents(ImageDraw.Draw(img), cat.width + 190, 1232)
+        img.paste(cat, (10, cy), cat)
+        d = ImageDraw.Draw(img)
+        chip_w = (_w(d, f"@{bot}", chip_f) + 44) if bot else 0
+        d.text((W - 76, fy - 64), note, font=f, fill=XMAS[theme]["foot"], anchor="rm",   # on its own line, over the snow
+               stroke_width=6, stroke_fill="white")
+        if bot:
+            _chip(d, W - 70 - chip_w, fy - 31, f"@{bot}", "white", RED_DEEP, chip_f)
+    else:
+        img.paste(cat, (W - cat.width - 10, cy), cat)
+        d = ImageDraw.Draw(img)
+        d.text((80, fy), note, font=f, fill=t["foot"], anchor="lm")
+        if bot:
+            _chip(d, 80 + _w(d, note, f) + 18, fy - 31, f"@{bot}", "white", ACCENT_DEEP, chip_f)
     out = io.BytesIO()
     img.convert("RGB").save(out, "JPEG", quality=90, optimize=True)
     return out.getvalue()
