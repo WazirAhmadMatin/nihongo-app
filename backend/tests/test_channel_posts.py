@@ -248,3 +248,24 @@ def test_join_screen_preview_shows_posts_and_real_count(client, monkeypatch):
     assert d["members"] == 1234                                # (the gate is off in tests: no channel name)
     assert [p["big"] for p in d["posts"]] == ["日本", "日", "水"]
     assert d["posts"][2]["en"] == "water" and d["posts"][2]["fa"] == "آب"
+
+
+def test_christmas_look_only_in_december(monkeypatch):
+    import io
+    import postcard
+    from PIL import Image
+    monkeypatch.delenv("CHANNEL_SEASON", raising=False)
+    jst = lambda m, d, h=0: dt.datetime(2026, m, d, h, tzinfo=dt.timezone(dt.timedelta(hours=9)))
+    assert postcard.season(jst(12, 1)) == postcard.season(jst(12, 26, 23)) == "xmas"
+    assert postcard.season(jst(12, 27)) == postcard.season(jst(11, 30, 23)) == postcard.season(jst(1, 5)) == ""
+    assert postcard.season(dt.datetime(2026, 12, 26, 16, tzinfo=dt.timezone.utc)) == ""    # 27 Dec already in Japan
+    monkeypatch.setenv("CHANNEL_SEASON", "off")
+    assert postcard.season(jst(12, 24)) == ""
+    w = next(w for w in vocab.WORDS if w["id"] == "N5-0041")
+    plain = Image.open(io.BytesIO(postcard.render(w, "b", random.Random(1))))
+    monkeypatch.setenv("CHANNEL_SEASON", "xmas")
+    for theme in ("day", "night"):                                   # every cat, both looks
+        for seed in range(6):
+            assert Image.open(io.BytesIO(postcard.render(w, "b", random.Random(seed), theme=theme))).size == (1080, 1350)
+    festive = Image.open(io.BytesIO(postcard.render(w, "b", random.Random(1))))
+    assert plain.tobytes() != festive.tobytes()
