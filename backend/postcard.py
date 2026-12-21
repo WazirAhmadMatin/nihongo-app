@@ -135,6 +135,8 @@ def _finish(img, theme, bot, rng, card_bottom, note="Learn with the cat", cat_si
     if xmas:
         cat = _santa_hat(cat, name)
     cat = cat.rotate(rng.choice((-7, -4, 4, 7)), resample=Image.BICUBIC, expand=True)
+    if xmas:
+        _presents(ImageDraw.Draw(img), W - cat.width + 40, 1232)
     img.paste(cat, (W - cat.width - 10, min(card_bottom - overlap, H - cat.height)), cat)
     d = ImageDraw.Draw(img)
     fy, f = H - 78, _en(40, "SemiBold")
@@ -154,6 +156,7 @@ def _card(d, top, bottom, stripe=True):
             _candy_border(d, top, bottom)
         _snow_cap(d, top)
         _holly(d, 118, top - 2)
+        _bow(d, W - 128, top + 2)
 
 
 def _top(card_h):
@@ -227,6 +230,60 @@ def _tree(d, x, base, h, color):
     d.rectangle((x - h * .04, base - h * .02, x + h * .04, base + h * .06), fill=color)
 
 
+def _decorate(d, x, base, h, seed, star=False):
+    """Little baubles on a background tree, and a gold star on the tallest."""
+    r = random.Random(seed)
+    for i in range(3):
+        w = h * (.62 - i * .15)
+        yb = base - h * (.3 + i * .25) + h * .34
+        for k in (-.34, 0, .34):
+            if r.random() < .8:
+                bx, by, br = x + w * k, yb - h * .03 - (h * .04 if k == 0 else 0), max(4, h * .022)
+                d.ellipse((bx - br, by - br, bx + br, by + br), fill=r.choice(BULBS))
+    if star:
+        _star(d, x, base - h * .92, h * .07, GOLD)
+
+
+def _star(d, x, y, r, color, outline=None):
+    pts = [(x + (r if i % 2 == 0 else r * .45) * math.sin(math.pi * i / 5),
+            y - (r if i % 2 == 0 else r * .45) * math.cos(math.pi * i / 5)) for i in range(10)]
+    d.polygon(pts, fill=color, outline=outline, width=3 if outline else 0)
+
+
+def _box(d, x0, y0, x1, y1, fill, ribbon):
+    """One wrapped present with a ribbon and a bow."""
+    d.rounded_rectangle((x0, y0 + 8, x1, y1 + 8), 8, fill=INK)
+    d.rounded_rectangle((x0, y0, x1, y1), 8, fill=fill, outline=INK, width=4)
+    d.rounded_rectangle((x0 - 6, y0 - 4, x1 + 6, y0 + (y1 - y0) * .22), 6, fill=fill, outline=INK, width=4)   # lid
+    cx = (x0 + x1) / 2
+    d.rectangle((cx - 8, y0 - 2, cx + 8, y1 - 2), fill=ribbon)
+    d.line((cx - 8, y0 - 2, cx - 8, y1 - 2), fill=INK, width=3)
+    d.line((cx + 8, y0 - 2, cx + 8, y1 - 2), fill=INK, width=3)
+    lw = (x1 - x0) * .26
+    for sx in (-1, 1):
+        d.ellipse((cx + (0 if sx > 0 else -lw * 1.6), y0 - lw * .9, cx + (lw * 1.6 if sx > 0 else 0), y0 + 2),
+                  fill=ribbon, outline=INK, width=4)
+    d.ellipse((cx - 9, y0 - 13, cx + 9, y0 + 5), fill=ribbon, outline=INK, width=4)
+
+
+def _presents(d, right, ground):
+    """A tall green present and a small red one, waiting on the snow by the cat."""
+    _box(d, right - 150, ground - 112, right - 52, ground, GREEN, GOLD)
+    _box(d, right - 232, ground - 70, right - 132, ground + 4, RED, "#ffffff")
+
+
+def _bow(d, x, y):
+    """A red ribbon bow on the card's corner."""
+    for sx in (-1, 1):
+        loop = [(x + sx * 6, y)] + [(x + sx * (6 + 62 * math.sin(math.pi * t / 16) ** .8),
+                                     y - 34 * math.sin(2 * math.pi * t / 16) - 4) for t in range(1, 16)] + [(x + sx * 6, y)]
+        d.polygon(loop, fill=RED, outline=INK, width=4)
+        tail = [(x + sx * 4, y + 6), (x + sx * 40, y + 58), (x + sx * 26, y + 54), (x + sx * 18, y + 66), (x - sx * 2, y + 12)]
+        d.polygon(tail, fill=RED_DEEP, outline=INK, width=4)
+    d.rounded_rectangle((x - 14, y - 16, x + 14, y + 14), 9, fill=RED, outline=INK, width=4)
+    d.ellipse((x - 46, y - 22, x - 36, y - 12), fill="#ff9aa0")
+
+
 def _xmas_backdrop(theme):
     """Warm paper, pine trees on a snowy hill, falling snow, glowing fairy lights."""
     c = XMAS[theme]
@@ -236,6 +293,7 @@ def _xmas_backdrop(theme):
     for x, base, h, col in ((70, 1215, 260, 0), (190, 1225, 190, 1), (930, 1195, 300, 1), (1040, 1220, 210, 0),
                             (850, 1230, 160, 0)):
         _tree(d, x, base, h, c["trees"][col])
+        _decorate(d, x, base, h, x, star=h >= 300)
     hill = [(0, H)] + [(x, 1222 + 22 * math.sin(x / 150) + 10 * math.sin(x / 47)) for x in range(0, W + 10, 10)] + [(W, H)]
     d.polygon(hill, fill=c["hill"])
     d.line(hill[1:-1], fill=c["hill_line"], width=4, joint="curve")
