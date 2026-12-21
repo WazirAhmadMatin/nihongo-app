@@ -8,7 +8,7 @@ render_kanji() the kanji in a word: meaning, on and kun readings, strokes
 render_kanji_day() one kanji: how to write it stroke by stroke, its readings and words
 Each has a day and a night look. Fonts in data/fonts (tools/build_card_fonts.py),
 cats from data/stickers. From 1 to 26 December (Japan time) the cards wear a Christmas look:
-snow, fairy lights, holly and a Santa hat on the cat (season(); CHANNEL_SEASON=off|xmas forces it).
+snow, fairy lights, holly, presents and the Santa kitten (stickers/santa.png) (season(); CHANNEL_SEASON=off|xmas forces it).
 """
 import datetime as dt
 import io
@@ -129,11 +129,11 @@ def _canvas(theme, chips, right):
 def _finish(img, theme, bot, rng, card_bottom, note="Learn with the cat", cat_size=320, overlap=60):
     """The cat on the card's corner, the way to the bot, JPEG bytes."""
     t = THEMES[theme]
-    name = rng.choice(t["cats"])
-    cat = Image.open(os.path.join(STICKERS, name + ".png")).convert("RGBA").resize((cat_size, cat_size), Image.LANCZOS)
     xmas = season() == "xmas"
+    name = "santa" if xmas else rng.choice(t["cats"])         # at Christmas: the Santa kitten
     if xmas:
-        cat = _santa_hat(cat, name)
+        cat_size = int(cat_size * 1.15)                          # no text on this sticker: the kitten itself is small
+    cat = Image.open(os.path.join(STICKERS, name + ".png")).convert("RGBA").resize((cat_size, cat_size), Image.LANCZOS)
     cat = cat.rotate(rng.choice((-7, -4, 4, 7)), resample=Image.BICUBIC, expand=True)
     if xmas:
         _presents(ImageDraw.Draw(img), W - cat.width + 40, 1232)
@@ -188,8 +188,6 @@ XMAS = {
                   head="#9fb0c0", foot=GREEN_DEEP, trees=("#173326", "#1d3f2f")),
 }
 BULBS = (RED, GOLD, GREEN, "#3db5e6", "#ff8fb1")
-# where the hat sits on each cat sticker: brim centre x, y (share of the size), width, tilt
-HATS = {"study": (.56, .37, .38, 10), "yatta": (.52, .34, .38, -8), "streak": (.50, .35, .38, 8)}
 
 
 def season(now: dt.datetime | None = None) -> str:
@@ -391,37 +389,6 @@ def _holly(d, x, y):
     for bx, by in ((x - 15, y - 2), (x + 15, y - 2), (x, y + 18)):
         d.ellipse((bx - 17, by - 17, bx + 17, by + 17), fill=RED, outline=INK, width=4)
         d.ellipse((bx - 8, by - 10, bx - 2, by - 4), fill="white")
-
-
-def _santa_hat(cat, name):
-    """A Santa hat drawn on the cat sticker (the sleepy cat keeps its own nightcap)."""
-    if name not in HATS:
-        return cat
-    fx, fy, fw, tilt = HATS[name]
-    s = 4                                                  # drawn big, then shrunk: smooth edges
-    bw = int(cat.width * fw) * s
-    hat = Image.new("RGBA", (int(bw * 1.5), int(bw * 1.1)), (0, 0, 0, 0))
-    h = ImageDraw.Draw(hat)
-    line = 4 * s
-    bx0, by1 = int(bw * .1), int(bw * 1.02)                   # brim bottom-left
-    bh = int(bw * .26)
-    cone = [(bx0 + bw * .06, by1 - bh * .6)]
-    for i in range(1, 16):                                    # left side up to a floppy tip
-        t = i / 15
-        cone.append((bx0 + bw * (.06 + .62 * t + .5 * t * t), by1 - bh * .6 - bw * (.72 * math.sin(math.pi / 2 * t)) + bw * .3 * t ** 3))
-    tip = cone[-1]
-    for i in range(14, -1, -1):                               # back down the right side
-        t = i / 15
-        cone.append((bx0 + bw * (.94 - .1 * t + .4 * t * t), by1 - bh * .6 - bw * (.5 * math.sin(math.pi / 2 * t)) + bw * .3 * t ** 3))
-    h.polygon(cone, fill=RED, outline=INK, width=line)
-    h.rounded_rectangle((bx0, by1 - bh, bx0 + bw, by1), bh // 2, fill="white", outline=INK, width=line)
-    pr = int(bw * .13)
-    h.ellipse((tip[0] - pr, tip[1] - pr, tip[0] + pr, tip[1] + pr), fill="white", outline=INK, width=line)
-    hat = hat.resize((hat.width // s, hat.height // s), Image.LANCZOS).rotate(-tilt, resample=Image.BICUBIC, expand=True)
-    cx, cy = cat.width * fx, cat.height * fy
-    out = cat.copy()
-    out.alpha_composite(hat, (int(cx - hat.width * (bx0 + bw / 2) / (bw * 1.5) ), int(cy - hat.height * .9)))
-    return out
 
 
 # ── one word ───────────────────────────────────────────────────────────────────
