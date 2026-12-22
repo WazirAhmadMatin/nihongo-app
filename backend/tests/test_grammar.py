@@ -215,3 +215,13 @@ def test_a_page_lesson_lays_a_sentence_over_both_languages_and_can_be_heard(clie
     for p in L["points"]:
         assert len(p["practice"]["ask"]["en"]) == len(p["practice"]["ask"]["fa"]) == 3
         assert len(p["examples"]) >= 8 and {x["snd"] for x in [p["practice"]["map"], *p["examples"]]} <= clips
+
+
+def test_the_n5_lessons_are_one_letter_with_every_point_in_it(client, user):
+    _, h = user
+    levels = {x["level"]: x for x in client.get("/grammar", headers=h).json()["levels"]}
+    letter = levels["N5"]["letter"]
+    assert levels["N4"]["letter"] is None and list(letter["parts"]) == [L["id"] for L in levels["N5"]["lessons"]]
+    for L in levels["N5"]["lessons"]:
+        part = letter["parts"][L["id"]]
+        assert part["en"] and part["fa"] and {p["id"] for p in L["points"]} == {s[2] for s in part["segs"]} - {""}

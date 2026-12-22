@@ -1,0 +1,29 @@
+/* The grammar letter (Letter.jsx) */
+.lt { display: grid; gap: 6px; }
+.lt-top { padding: 10px 4px 0; }
+.lt-top h1 { margin: 0; font: 700 25px/1.35 var(--display); }
+.lt-top span { color: var(--hint); font-size: 14.5px; }
+[lang="fa"] .lt-top h1 { font-family: var(--fa); }
+.lt-paper { display: grid; gap: 6px; }
+.lt-part { display: block; width: 100%; margin: 0; padding: 6px 8px 10px; border: 0; border-radius: 18px; background: none; color: var(--text); font-size: 21px; font-weight: 500; line-height: 2.25; text-align: left; cursor: pointer; }
+.lt-part rt { color: var(--hint); font: 500 .48em var(--ui); }
+.lt-part.is-on { background: var(--surface); }
+.lt-part.is-faint { color: var(--hint); }
+.lt-part.is-faint > .jp { display: block; filter: blur(4px); opacity: .45; user-select: none; -webkit-user-select: none; }
+.lt-part.is-next { color: var(--hint); }
+.lt-g { display: inline; margin: 0; padding: 0 1px; border: 0; background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 2px no-repeat; color: inherit; font: inherit; line-height: inherit; cursor: pointer; }
+.lt-g:active { background-color: var(--accent-soft); }
+.lt-gap { margin: 0 2px; padding: 2px 0; border-radius: 6px 6px 0 0; background: var(--sun-soft); box-shadow: inset 0 -2.5px var(--sun); }
+.lt-gap > span { visibility: hidden; }
+/* A part just learned writes itself in */
+.lt-part.is-fresh .lt-g { animation: lt-write .5s ease-out calc(.35s + var(--i) * .11s) both; }
+@keyframes lt-write { from { color: transparent; background-color: var(--sun-soft); } 60% { background-color: var(--sun-soft); } }
+@media (prefers-reduced-motion: reduce) { .lt-part.is-fresh .lt-g { animation: none; } }
+.lt .lt-foot { --tabs: calc(88px + env(safe-area-inset-bottom)); bottom: var(--tabs); z-index: 3; gap: 10px; margin: 0; padding: 0 0 4px; background: var(--bg); box-shadow: 0 -14px 18px var(--bg); }
+.lt-foot::after { content: ''; position: absolute; inset: 100% 0 auto; height: var(--tabs); background: var(--bg); }        /* nothing shows through around the tabs */
+.lt-about { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 66px; padding: 0 4px; }
+.lt-about > div { max-height: 112px; overflow-y: auto; }
+.lt-about b { font: 700 18px/1.4 var(--display); }
+.lt-about p { margin: 2px 0 0; color: var(--hint); font-size: 14.5px; line-height: 1.55; }
+[lang="fa"] .lt-about b { font-family: var(--fa); }
+.lt-about .icon-btn { flex: none; } .lt-about .icon-btn.is-on { background: var(--accent); color: var(--accent-text); }

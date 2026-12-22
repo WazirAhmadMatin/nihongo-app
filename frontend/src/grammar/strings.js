@@ -27,6 +27,9 @@ export const GS = {
     leavePlayed: 'Leave the lesson? You can go on from this point next time.',
     // Rule, examples, quick check (Page.jsx)
     hear: 'Listen', hearAll: 'Listen to the sentences', pause: 'Pause', whatSays: 'What does this mean?', putItIn: 'Tap it, or drag it into the sentence', tapWords: 'Tap a word to see what it means',
+    // The letter (Letter.jsx)
+    written: (a, b) => `${a} of ${b} parts written`, writeNext: 'Write the next part', writePart: 'Learn this part', readAgain: 'Do this lesson again',
+    letterHint: 'Finish the lesson and its grammar appears in the letter.', letterDone: 'You can read the whole letter!', gap: 'grammar to learn',
     state: { new: 'New', learning: 'In your reviews', known: 'You know it' },
   },
   fa: {
@@ -56,6 +59,9 @@ export const GS = {
     leavePlayed: 'از درس خارج می‌شوید؟ دفعهٔ بعد از همین نکته ادامه می‌دهید.',
     // Rule, examples, quick check (Page.jsx)
     hear: 'گوش کنید', hearAll: 'به جمله‌ها گوش کنید', pause: 'مکث', whatSays: 'این جمله یعنی چه؟', putItIn: 'روی آن بزنید یا آن را به داخل جمله بکشید', tapWords: 'روی هر کلمه بزنید تا معنی‌اش را ببینید',
+    // The letter (Letter.jsx)
+    written: (a, b) => `${a} بخش از ${b} بخش نوشته شده است`, writeNext: 'بخش بعدی را بنویسید', writePart: 'این بخش را یاد بگیرید', readAgain: 'این درس را دوباره انجام دهید',
+    letterHint: 'درس را تمام کنید تا نکته‌های دستوری‌اش در نامه نوشته شود.', letterDone: 'حالا می‌توانید همهٔ نامه را بخوانید!', gap: 'نکتهٔ دستوری که هنوز یاد نگرفته‌اید',
     state: { new: 'تازه', learning: 'در مرورهای شما', known: 'بلدید' },
   },
 }

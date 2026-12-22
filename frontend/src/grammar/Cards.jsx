@@ -41,10 +41,11 @@ export default function Cards({ items, voice, onLast }) {
     if (Math.abs(pull) > 80) move(k + (pull < 0 ? ahead : -ahead))
   }
   return (
-    <div className="pg-cards">
+    <div className={`pg-cards ${now != null ? 'is-now' : ''}`}>
+      <div className="pg-steps" role="img" aria-label={ratio(k + 1, items.length)}>{items.map((_, i) => <i key={i} className={i <= k ? 'is-on' : ''} />)}</div>
       <div className="pg-stack">
         <AnimatePresence initial={false} custom={side} mode="popLayout">
-          <motion.section key={k} className={`pg-card pg-one ${now === k ? 'is-now' : ''}`} aria-live="polite" custom={side} variants={CARD}
+          <motion.section key={k} className="pg-one" aria-live="polite" custom={side} variants={CARD}
             initial="from" animate="here" exit="gone" transition={{ type: 'spring', stiffness: 380, damping: 34 }}
             drag="x" dragSnapToOrigin dragElastic={.8} dragConstraints={{ left: 0, right: 0 }}
             onPointerDown={() => { dragged.current = false }} onDragStart={() => { dragged.current = true }} onDragEnd={dropped}
@@ -60,10 +61,9 @@ export default function Cards({ items, voice, onLast }) {
       <div className="pg-player">
         <button type="button" className="icon-btn" onClick={() => move(k - 1)} disabled={k === 0} aria-label={s.prevSentence}><Icon name="chev" size={20} className="k-prev-ic" /></button>
         {can && <motion.button type="button" className="pg-play" whileTap={{ scale: .9 }} onClick={() => { haptic('tap'); if (now != null) stop(); else read(last ? 0 : k) }}
-          aria-label={now != null ? s.pause : s.hearAll}><Icon name={now != null ? 'pause' : 'play'} size={26} /></motion.button>}
+          aria-label={now != null ? s.pause : s.hearAll}><Icon name={now != null ? 'pause' : 'play'} size={22} /></motion.button>}
         <button type="button" className="icon-btn" onClick={() => move(k + 1)} disabled={last} aria-label={s.nextSentence}><Icon name="chev" size={20} className="pg-next-ic" /></button>
       </div>
-      <p className="pg-count">{ratio(k + 1, items.length)}</p>
     </div>
   )
 }
