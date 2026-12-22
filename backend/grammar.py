@@ -24,6 +24,8 @@ with open(os.path.join(HERE, "data", "grammar_practice.json"), encoding="utf-8")
     PRACTICE = json.load(_f)                   # {point: guess, rule, forms …} (tools/build_practice.py)
 with open(os.path.join(HERE, "data", "grammar_examples.json"), encoding="utf-8") as _f:
     EXAMPLES = json.load(_f)                   # {point: sentences from easy to hard, step 0–2} (tools/build_examples.py)
+with open(os.path.join(HERE, "data", "grammar_letters.json"), encoding="utf-8") as _f:
+    LETTERS = json.load(_f)                    # {level: its lessons as one letter, a part each} (tools/build_letters.py)
 PAW = 5                                      # paw points for a lesson, once
 
 
@@ -138,7 +140,7 @@ def overview(uid: int) -> dict:
     return {
         "next": nxt["id"] if nxt else None,
         "levels": [{
-            "level": lv, "open": lv in open_,
+            "level": lv, "open": lv in open_, "letter": LETTERS.get(lv),
             "lessons": [{"id": L["id"], "title_en": L["title_en"], "title_fa": L["title_fa"], "extra": L["extra"], "best": best.get(L["id"]),
                          "points": [{**_brief(BY_ID[i]), "state": states[i]["state"]} for i in L["points"]]}
                         for L in LESSONS if L["level"] == lv],

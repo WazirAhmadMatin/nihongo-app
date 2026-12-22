@@ -54,10 +54,10 @@ export default function Point({ p, examples = true }) {
         <Pattern p={p} />
         <p dir={dir}>{meaning(p, lang)}</p>
       </header>
+      <p className="g-note" dir={dir}>{lang === 'fa' ? p.note_fa : p.note_en}</p>
       <section className="g-form"><h3>{s.form}</h3>
         <p className="jp" lang="ja" dir="ltr">{parts(lang === 'fa' ? p.form_fa : p.form, / · |・(?=V|N|〜|\u2068)/)}</p></section>
-      {examples && <Cards items={p.examples} voice={voice} />}
-      <p className="g-note" dir={dir}>{lang === 'fa' ? p.note_fa : p.note_en}</p>
+      {examples && <section><h3>{s.examples}</h3><Cards items={p.examples} voice={voice} /></section>}
       {p.links.length > 0 && <section><h3>{s.compare}</h3>
         <div className="g-rows">{p.links.map(x => <PointRow key={x.id} p={x} />)}</div></section>}
     </div>
@@ -74,14 +74,16 @@ export function PointSheet({ id, onClose, prev }) {
     <div className="ws-back" onClick={onClose}>
       <div className="ws-sheet" onClick={e => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={p ? patternOf(p, lang) : s.title}>
         <div className="ws-scroll g-sheet">
-          <div className="ws-grip" aria-hidden="true" />
-          {prev && <button className="chip ws-prev" onClick={onClose} aria-label={s.back}>
-            <Icon name="chev" size={14} className="ws-prev-ic" /><span className="jp" lang="ja" dir="ltr">{prev}</span></button>}
-          <button className="icon-btn ws-close" onClick={onClose} aria-label={s.close}><Icon name="x" /></button>
+          <div className="g-bar">
+            <div className="ws-grip" aria-hidden="true" />
+            {prev && <button className="chip g-prev" onClick={onClose} aria-label={s.back}>
+              <Icon name="chev" size={14} className="ws-prev-ic" /><span className="jp" lang="ja" dir="ltr">{prev}</span></button>}
+            {p && <><LevelTag level={p.level} /><span className={`g-state is-${p.me.state}`}>{s.state[p.me.state]}</span></>}
+            <button className="icon-btn ws-close" onClick={onClose} aria-label={s.close}><Icon name="x" /></button>
+          </div>
           {err && <div className="empty">{err}</div>}
           {!p && !err && <Loading className="loading jp" size={90} text={s.loading} />}
           {p && <>
-            <div className="g-sheet-top"><LevelTag level={p.level} /><span className={`g-state is-${p.me.state}`}>{s.state[p.me.state]}</span></div>
             <Point p={p} />
             <p className="g-from">{s.from(titleOf(p.lesson, lang))}<br />{s.realFrom}</p>
           </>}

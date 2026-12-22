@@ -16,6 +16,7 @@ import Jp from '../grammar/Jp'
 import Point, { ExtraDot, PointRow } from '../grammar/Point'
 import Play, { forgetPlace } from '../grammar/Play'
 import Page from '../grammar/Page'
+import Letter from '../grammar/Letter'
 import { Deck } from '../grammar/Teach'
 import { GS, titleOf } from '../grammar/strings'
 import { shuffle } from '../kana/quiz'
@@ -51,7 +52,7 @@ export default function GrammarTab({ onHome }) {
   return <div className="screen grammar-screen">{body}</div>
 }
 
-// ── The lessons, level by level ───────────────────────────────────────────────
+// ── The lessons, level by level: a letter where the level has one (grammar/Letter.jsx), else a list ───────────────────────────────────────────────
 function Course({ o, go }) {
   const [s, lang] = useS()
   const { num } = useT()
@@ -62,6 +63,11 @@ function Course({ o, go }) {
   const course = nextLevel || o.levels[o.levels.length - 1]  // the card on top is about the next lesson, whatever level is shown below
   const done = course.lessons.filter(x => x.best != null).length
   const next = nextLevel?.lessons.find(x => x.id === o.next)
+  const levels = o.levels.length > 1 && <div className="seg g-levels">
+    {o.levels.map(L => <button key={L.level} aria-pressed={L.level === level} onClick={() => setLevel(L.level)}>
+      {!L.open && <Icon name="lock" size={14} />} {L.level}</button>)}
+  </div>
+  if (cur.letter && cur.open) return <>{levels}<Letter key={level} level={cur} next={o.next} go={go} /></>
   return (
     <div className="a-home">
       <section className="a-hero g-hero">
@@ -76,10 +82,7 @@ function Course({ o, go }) {
         {next && <button className="btn a-go" onClick={() => go(next.id)}>{o.levels.some(L => L.lessons.some(x => x.best != null)) ? s.go : s.start}</button>}
       </section>
 
-      {o.levels.length > 1 && <div className="seg g-levels">
-        {o.levels.map(L => <button key={L.level} aria-pressed={L.level === level} onClick={() => setLevel(L.level)}>
-          {!L.open && <Icon name="lock" size={14} />} {L.level}</button>)}
-      </div>}
+      {levels}
       {!cur.open && <p className="a-script-sub">{s.lockedLevel(level)}</p>}
 
       <ol className="a-path">
