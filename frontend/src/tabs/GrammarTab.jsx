@@ -1,0 +1,224 @@
+// The grammar course (backend/grammar.py): lessons of a few points each. A lesson shows every point,
+// then asks one question about each; a missed one comes back at the end. Finished points join the reviews.
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { api } from '../api'
+import { useT } from '../i18n'
+import { useMe } from '../levels'
+import { useBack, useFocus, useLeaveGuard, confirmLeave } from '../hooks/useTelegram'
+import { visit } from '../visit'
+import { Art } from '../art'
+import Icon from '../Icon'
+import Loading from '../Loading'
+import CatSprite from '../CatSprite'
+import { Confetti } from '../quiz/Reveal'
+import QuizQuestionButton from '../quiz/QuizQuestionButton'
+import Jp from '../grammar/Jp'
+import Point, { PointRow } from '../grammar/Point'
+import { GS, titleOf } from '../grammar/strings'
+import { shuffle } from '../kana/quiz'
+import '../kanji/kanji.css'
+import '../kana/kana.css'
+import '../grammar/grammar.css'
+
+const useS = () => { const { lang } = useT(); return [GS[lang] || GS.en, lang] }
+
+function haptic(kind) {
+  try { window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred?.(kind) } catch { /* outside Telegram */ }
+}
+
+export default function GrammarTab({ onHome }) {
+  const [s] = useS()
+  const { reload } = useMe()
+  const fromPath = useRef(visit.grammarStart)              // opened from today's path: straight into the lesson
+  const [o, setO] = useState(null)
+  const [err, setErr] = useState(null)
+  const [lesson, setLesson] = useState(fromPath.current || null)
+  const load = () => api.grammar().then(d => { setO(d); setErr(null) }).catch(e => setErr(e.message))
+  useEffect(() => { load() }, [])
+  const go = id => { setLesson(id); window.scrollTo(0, 0) }
+  const leave = () => { if (fromPath.current) onHome(); else { go(null); load() } }
+  useBack(() => confirmLeave(leave), !!lesson)
+
+  let body
+  if (lesson) body = <Lesson key={lesson} id={lesson} onNext={go} onLeave={leave} onSaved={() => reload?.()}
+    leaveLabel={fromPath.current ? s.backToday : s.backHome} />
+  else if (err) body = <div className="empty"><CatSprite name="cable" size={120} />{err}</div>
+  else if (!o) body = <Loading className="loading jp" text={s.loading} />
+  else body = <Course o={o} go={go} />
+  return <div className="screen grammar-screen">{body}</div>
+}
+
+// ── The lessons, level by level ───────────────────────────────────────────────
+function Course({ o, go }) {
+  const [s, lang] = useS()
+  const { num } = useT()
+  const nextLevel = o.levels.find(L => L.lessons.some(x => x.id === o.next))
+  const [level, setLevel] = useState((nextLevel || o.levels[0]).level)
+  const [open, setOpen] = useState(null)                   // the lesson whose points are unfolded
+  const cur = o.levels.find(L => L.level === level)
+  const done = cur.lessons.filter(x => x.best != null).length
+  const next = nextLevel?.lessons.find(x => x.id === o.next)
+  return (
+    <div className="a-home">
+      <section className="a-hero g-hero">
+        <div className="a-hero-glyphs jp" lang="ja" aria-hidden="true"><span>文</span><span>法</span></div>
+        <div className="a-hero-text">
+          <p className="a-eyebrow">{s.title} · <span dir="ltr">{level}</span></p>
+          <h1>{next ? titleOf(next, lang) : s.allDone}</h1>
+          {(!next || !done) && <p>{next ? s.lede : s.allDoneSub}</p>}
+        </div>
+        <div className="a-hero-bar"><div className="progress"><div className="progress-fill" style={{ width: `${(100 * done) / cur.lessons.length}%` }} /></div>
+          <span>{s.progress(num(done), num(cur.lessons.length))}</span></div>
+        {next && <button className="btn a-go" onClick={() => go(next.id)}>{o.levels.some(L => L.lessons.some(x => x.best != null)) ? s.go : s.start}</button>}
+      </section>
+
+      {o.levels.length > 1 && <div className="seg g-levels">
+        {o.levels.map(L => <button key={L.level} aria-pressed={L.level === level} onClick={() => setLevel(L.level)}>
+          {!L.open && <Icon name="lock" size={14} />} {L.level}</button>)}
+      </div>}
+      {!cur.open && <p className="a-script-sub">{s.lockedLevel(level)}</p>}
+
+      <ol className="a-path">
+        {cur.lessons.map((L, i) => {
+          const state = L.best != null ? 'done' : !cur.open ? 'locked' : L.id === o.next ? 'here' : 'open'
+          const unfolded = open === L.id
+          return (
+            <li key={L.id} className={`a-node is-${state}`}>
+              <button aria-expanded={unfolded} onClick={() => setOpen(unfolded ? null : L.id)}>
+                <span className="a-node-dot" aria-hidden="true">{state === 'done' ? '✓' : num(i + 1)}</span>
+                <span className="a-node-text">
+                  <b>{titleOf(L, lang)}</b>
+                  <small>{s.points(num(L.points.length))}{L.best != null ? ` · ${s.best(num(L.best))}` : ''}</small>
+                </span>
+                <Icon name={state === 'locked' ? 'lock' : 'chev'} size={18} className={`step-chev g-chev ${unfolded ? 'is-open' : ''}`} />
+              </button>
+              {unfolded && <div className="g-unfold">
+                <div className="g-rows">{L.points.map(p => <PointRow key={p.id} p={p} />)}</div>
+                {cur.open && <button className="btn" onClick={() => go(L.id)}>{s.startLesson}</button>}
+              </div>}
+            </li>
+          )
+        })}
+      </ol>
+    </div>
+  )
+}
+
+// ── One lesson: its points, the questions, the result ─────────────────────────
+function Lesson({ id, onNext, onLeave, onSaved, leaveLabel }) {
+  const [s, lang] = useS()
+  const { num } = useT()
+  const [L, setL] = useState(null)
+  const [err, setErr] = useState(null)
+  const [i, setI] = useState(0)
+  const [phase, setPhase] = useState('learn')              // learn | quiz | saving | failed | done
+  const [score, setScore] = useState(null)
+  const [result, setResult] = useState(null)
+  useEffect(() => { api.grammarLesson(id).then(setL).catch(e => setErr(e.message)) }, [id])
+  useEffect(() => { window.scrollTo(0, 0) }, [i, phase])
+  useFocus(phase === 'learn' || phase === 'quiz')
+  useLeaveGuard((phase === 'learn' && i > 0) || phase === 'quiz', s.leave)
+
+  function save(sc) {
+    setScore(sc); setPhase('saving')
+    api.grammarFinish(id, sc.right, sc.missed)
+      .then(r => { setResult(r); setPhase('done'); haptic('success'); onSaved() })
+      .catch(() => setPhase('failed'))
+  }
+  if (err) return <div className="empty"><CatSprite name="cable" size={120} />{err}<button className="btn" onClick={onLeave}>{leaveLabel}</button></div>
+  if (!L || phase === 'saving') return <Loading className="loading jp" text={s.loading} />
+  if (phase === 'failed') return <div className="empty"><CatSprite name="cable" size={120} />{s.saveFailed}
+    <button className="btn" onClick={() => save(score)}>{s.retry}</button></div>
+  if (phase === 'done') return (
+    <div className="k-done">
+      <Confetti />
+      <CatSprite name="dance" size={140} />
+      <h2 className="it-title">{s.done}</h2>
+      <p className="g-score">{s.score(num(result.correct), num(result.total))}</p>
+      {result.added > 0 && <p>{s.toDeck}</p>}
+      {result.paw_earned > 0 && <p className="paw-earned"><Art id="icon_paw" size={20} /> {s.paw(num(result.paw_earned))}</p>}
+      <div className="g-rows">{L.points.map(p => <PointRow key={p.id} p={p} />)}</div>
+      {result.next && <button className="btn" onClick={() => onNext(result.next.id)}>{s.nextLesson}: {titleOf(result.next, lang)}</button>}
+      <button className={result.next ? 'btn-text' : 'btn'} onClick={onLeave}>{leaveLabel}</button>
+    </div>
+  )
+  if (phase === 'quiz') return <Check points={L.points} onEnd={save} />
+
+  const n = L.points.length
+  return (
+    <div className="k-lesson">
+      <div className="k-lesson-top">
+        <button className="icon-btn small k-back" onClick={() => setI(i - 1)} disabled={i === 0} aria-label={s.back}>
+          <Icon name="chev" size={18} style={{ transform: 'scaleX(-1)' }} /></button>
+        <div className="k-segs">{L.points.map((p, j) => <i key={p.id} className={j <= i ? 'on' : ''} />)}</div>
+        <span className="k-lesson-of" dir="ltr">{num(i + 1)}/{num(n)}</span>
+      </div>
+      {i === 0 && <p className="k-eyebrow">{titleOf(L, lang)}</p>}
+      <div key={i} className="k-stage"><Point p={L.points[i]} /></div>
+      <div className="k-actionbar">
+        <button className="btn" onClick={() => (i < n - 1 ? setI(i + 1) : setPhase('quiz'))}>{i < n - 1 ? s.next : s.toQuiz}</button>
+      </div>
+    </div>
+  )
+}
+
+const ask = p => {
+  const q = p.questions[Math.floor(Math.random() * p.questions.length)]
+  return { p, q, options: shuffle(q.options.map((segs, i) => ({ segs, ok: i === 0 }))) }      // the first one is right
+}
+
+// One question per point, in mixed order. onEnd({ right, missed }): how each went the first time
+function Check({ points, onEnd }) {
+  const [s] = useS()
+  const { num } = useT()
+  const first = useMemo(() => shuffle(points).map(ask), [points])
+  const [qs, setQs] = useState(first)
+  const [i, setI] = useState(0)
+  const score = useRef({ right: [], missed: [] })
+  const again = i >= first.length
+  function answered(ok) {
+    if (again) return
+    score.current[ok ? 'right' : 'missed'].push(qs[i].p.id)
+    if (!ok) setQs(list => [...list, ask(qs[i].p)])
+  }
+  return (
+    <div>
+      <div className="k-qbar">
+        <span>{again ? s.again : s.check}</span>
+        <div className="progress"><div className="progress-fill" style={{ width: `${(100 * i) / qs.length}%` }} /></div>
+        <span dir="ltr">{num(i + 1)}/{num(qs.length)}</span>
+      </div>
+      <Question key={i} {...qs[i]} again={again} onAnswer={answered} onNext={() => (i < qs.length - 1 ? setI(i + 1) : onEnd(score.current))} />
+    </div>
+  )
+}
+
+function Question({ p, q, options, again, onAnswer, onNext }) {
+  const [s, lang] = useS()
+  const [picked, setPicked] = useState(null)
+  const answered = picked != null
+  const correct = answered && options[picked].ok
+  function pick(j) {
+    if (answered) return
+    setPicked(j); haptic(options[j].ok ? 'success' : 'error'); onAnswer(options[j].ok)
+  }
+  return (
+    <div className="k-q">
+      <p className="k-q-prompt">{s.fill}</p>
+      <div className="k-q-sentence"><Jp segs={q.segs} blank={!answered} />
+        <small className="g-tr" dir={lang === 'fa' ? 'rtl' : 'ltr'}>{lang === 'fa' ? q.fa : q.en}</small></div>
+      <div className="choices">
+        {options.map((o, j) => (
+          <QuizQuestionButton key={j} jp disabled={answered} text={<Jp segs={o.segs} />}
+            state={!answered ? 'idle' : o.ok ? (j === picked ? 'correct' : 'reveal') : j === picked ? 'wrong' : 'idle'} onClick={() => pick(j)} />
+        ))}
+      </div>
+      {answered && <div className={`feedback k-feedback ${correct ? 'is-ok' : 'is-no'}`} role="status">
+        <b className={correct ? 'ok' : 'no'}>{correct ? s.right : s.wrong}</b>
+        {!correct && !again && <span className="a-fb-again"> {s.comesBack}</span>}
+        <div className="g-rows"><PointRow p={p} /></div>
+        <button className="btn quiz-continue" onClick={onNext}>{s.next}</button>
+      </div>}
+    </div>
+  )
+}

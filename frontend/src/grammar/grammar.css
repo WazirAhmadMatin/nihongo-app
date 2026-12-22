@@ -1,0 +1,51 @@
+/* The grammar section: lessons, a point's page, questions. Lesson chrome comes from kana.css and kanji.css. */
+.g-hero { background: linear-gradient(135deg, #12a594 0%, #1f8fbf 65%, #f2b705 135%); }
+.g-levels { margin: 4px 0 8px; }
+.g-chev { transition: transform .18s; transform: rotate(90deg); }
+.g-chev.is-open { transform: rotate(-90deg); }
+.is-locked > button > .g-chev { transform: none; }
+.g-unfold { display: grid; gap: 10px; padding: 8px 0 6px; padding-inline-start: 44px; }
+.g-unfold .btn { margin: 0; }
+.a-node .g-unfold .g-row { padding: 9px 12px; }
+.g-unfold .btn { justify-content: center; background: var(--accent); color: var(--accent-text); border: none; font: 700 16px var(--display); }
+
+.g-rows { display: grid; gap: 8px; width: 100%; }
+.g-row { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; align-items: center; width: 100%; padding: 10px 12px; text-align: start;
+  background: var(--surface); border: 1px solid var(--edge-soft); border-radius: var(--r-md); color: var(--text); font: inherit; cursor: pointer; }
+.g-row b { font-size: 17px; text-align: start; justify-self: start; }
+.g-row small { grid-column: 1; color: var(--hint); font-size: 13px; line-height: 1.45; }
+.g-row-end { grid-column: 2; grid-row: 1 / span 2; color: var(--hint); }
+[dir="rtl"] .g-row-end:not(.is-ok) { transform: scaleX(-1); }
+.g-row-end.is-ok { color: var(--ok); }
+
+.g-point { display: grid; gap: 14px; }
+.g-head { text-align: center; padding: 8px 4px 0; }
+.g-head h1 { margin: 0; font-size: clamp(26px, 8vw, 36px); line-height: 1.3; font-weight: 700; overflow-wrap: anywhere; }
+.g-head p { margin: 4px 0 0; color: var(--accent); font: 600 17px/1.45 var(--display); }
+[lang="fa"] .g-head p { font-family: var(--fa); }
+.g-point h3 { margin: 0 0 6px; font: 700 12px var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--hint); }
+[lang="fa"] .g-point h3 { font-family: var(--fa); letter-spacing: 0; }
+.g-form, .g-note { padding: 12px 14px; border-radius: var(--r-md); }
+.g-form { background: var(--accent-soft); }
+.g-form p { margin: 0; font-size: 18px; line-height: 1.5; }
+[dir="rtl"] .g-form p { text-align: right; }
+.g-note { background: var(--sun-soft); }
+.g-note p { margin: 0; font-size: 15px; line-height: 1.7; }
+.g-examples { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.g-examples li { padding: 12px 14px; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--edge-soft); }
+.g-examples small, .g-tr { display: block; margin-top: 4px; color: var(--hint); font-size: 14px; line-height: 1.5; }
+.g-examples .g-jp, .k-q-sentence .g-jp { display: block; font-size: 20px; line-height: 2; text-align: left; }
+
+.g-jp rt { font-size: .5em; color: var(--hint); font-family: var(--ui); }
+.g-jp mark { background: var(--sun-soft); color: inherit; border-radius: 6px; padding: 1px 3px; }
+.g-blank { display: inline-block; width: 3.2em; height: 1.1em; margin: 0 4px; vertical-align: -.15em; border-radius: 6px; background: var(--sunken);
+  border-bottom: 3px solid var(--accent); }
+.choice .g-jp { line-height: 1.7; }
+
+.g-sheet { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+.g-sheet-top { display: flex; gap: 8px; justify-content: center; align-items: center; margin-top: 34px; }
+.g-state { font-size: 12.5px; color: var(--hint); }
+.g-state.is-known { color: var(--ok); font-weight: 700; }
+.g-from { margin: 14px 0 0; text-align: center; color: var(--hint); font-size: 13px; }
+.g-score { margin: 0; font: 700 18px var(--display); }
+.k-feedback .g-rows { margin-top: 8px; }

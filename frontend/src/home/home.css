@@ -145,7 +145,6 @@
 .path li:first-child::before { top: 50%; }
 .path li:last-child::before { bottom: 50%; }
 .path li.is-done::before, .path li.is-next::before { background: var(--accent); }
-.path li.is-soon::before { background: none; border-inline-start: 2px dashed var(--edge); width: 0; }
 .ps-dot { position: relative; z-index: 1; flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
   background: var(--surface); border: 2px solid var(--edge); color: var(--hint); font: 700 12.5px var(--display); }
 li.is-done .ps-dot { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
@@ -157,13 +156,10 @@ li.is-done .path-stop { border-color: color-mix(in srgb, var(--accent) 55%, tran
 li.is-next .path-stop { border-color: var(--sun); background: color-mix(in srgb, var(--sun-soft) 55%, var(--surface));
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--sun) 22%, transparent), 0 8px 20px -12px var(--sun); padding-inline-end: 64px; }
 li.is-locked .path-stop { opacity: .55; cursor: default; }
-li.is-soon .path-stop { border-style: dashed; background: transparent; color: var(--hint); cursor: default; }
-li.is-soon .ps-dot { border-style: dashed; }
 .ps-text { display: grid; flex: 1; min-width: 0; }
 .ps-text b { font-size: 15px; font-weight: 650; }
 .ps-text small { color: var(--hint); font-size: 12.5px; }
 .ps-check { flex: none; color: var(--accent); }
-li.is-soon .ps-check { color: var(--hint); }
 .ps-cat { position: absolute; inset-inline-end: 2px; bottom: 0; pointer-events: none; }
 /* Continue stays in reach above the tab bar while the path scrolls */
 .today-card .today-go { position: sticky; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 2; }
@@ -188,8 +184,8 @@ li.is-soon .ps-check { color: var(--hint); }
 [data-theme="dark"] .more-glyph { color: var(--accent); }
 .more-glyph .jp { font: 500 24px var(--jp); }
 .kana-tile .more-glyph, .it-tile .more-glyph { background: var(--sky-soft); color: var(--sky); }
-.lv-tile .more-glyph { background: var(--sun-soft); color: #b07a00; }
-[data-theme="dark"] .lv-tile .more-glyph { color: var(--sun); }
+.lv-tile .more-glyph, .grammar-tile .more-glyph { background: var(--sun-soft); color: #b07a00; }
+[data-theme="dark"] .lv-tile .more-glyph, .grammar-tile .more-glyph { color: var(--sun); }
 .more-tile.is-next { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 8px 22px -12px var(--glow); }
 
 /* ── the cat tutor (a chat over the whole screen) ── */

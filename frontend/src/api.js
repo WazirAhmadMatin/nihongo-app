@@ -152,6 +152,12 @@ export const api = {
   kanjiAnswer:    (correct)          => post('/kanji/quiz/answer', { correct }),
   kanjiFinish:    (section, scope, correct, total) => post('/kanji/quiz/finish', { section, scope, correct, total }),
 
+  // grammar (its reviews are in the one deck)
+  grammar:       ()                   => get('/grammar'),
+  grammarLesson: (id)                 => get(`/grammar/lessons/${encodeURIComponent(id)}`),
+  grammarFinish: (id, right, missed)  => post(`/grammar/lessons/${encodeURIComponent(id)}/finish`, { right, missed }),
+  grammarPoint:  (id)                 => get(`/grammar/points/${encodeURIComponent(id)}`),
+
   // stats
   stats:       () => get('/stats'),
   leaderboard: () => get('/leaderboard'),

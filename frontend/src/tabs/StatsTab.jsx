@@ -14,8 +14,8 @@ import CatSprite from '../CatSprite'
 const WEEKS = 18
 const VIEWS = ['overview', 'badges', 'words']
 
-// The road to the next level (Matin's chosen board, Dec 18): the alphabet, the level's words and
-// kanji, each on its own bar with one clear rule, and grammar to come. The cat sits on the card.
+// The road to the next level (Matin's chosen board, Dec 18): the alphabet, the level's words,
+// kanji and grammar, each on its own bar with one clear rule. The cat sits on the card.
 function Road({ road }) {
   const { t, num, lang } = useT()
   if (!road) return null
@@ -24,6 +24,7 @@ function Road({ road }) {
     { id: 'kana', glyph: 'あ', name: t('roadKana'), have: road.kana.done, of: road.kana.total, unit: t('roadLessons'), done: road.kana.finished },
     { id: 'words', glyph: '語', name: t('roadWords', road.level), have: road.words.known, of: road.words.total, unit: t('roadKnown') },
     { id: 'kanji', glyph: '漢', name: t('roadKanji', road.level), have: road.kanji.learned, of: road.kanji.total, unit: t('roadLearned') },
+    { id: 'grammar', glyph: '文', name: t('roadGrammar', road.grammar.level), have: road.grammar.done, of: road.grammar.total, unit: t('roadLessons'), done: road.grammar.done === road.grammar.total },
   ]
   return (
     <section className="road">
@@ -43,11 +44,6 @@ function Road({ road }) {
           <span className="road-pct">{num(r.done ? 100 : pct(r.have, r.of))}{lang === 'fa' ? '٪' : '%'}</span>
         </div>
       ))}
-      <div className="road-row is-soon">
-        <span className="road-glyph jp" lang="ja" aria-hidden="true">文</span>
-        <span className="road-main"><b>{t('roadGrammar')}</b></span>
-        <Icon name="lock" size={18} />
-      </div>
       <p className="road-note">{t('roadNote')}</p>
     </section>
   )
