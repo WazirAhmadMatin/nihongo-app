@@ -90,7 +90,7 @@ function Course({ o, go }) {
               <button aria-expanded={unfolded} onClick={() => setOpen(unfolded ? null : L.id)}>
                 <span className="a-node-dot" aria-hidden="true">{state === 'done' ? '✓' : num(i + 1)}</span>
                 <span className="a-node-text">
-                  <b>{titleOf(L, lang)}</b>
+                  <b>{titleOf(L, lang)}{L.played && <span className="story-tag">{s.story}</span>}</b>
                   <small>{s.points(num(L.points.length))}{L.best != null ? ` · ${s.best(num(L.best))}` : ''}</small>
                 </span>
                 <Icon name={state === 'locked' ? 'lock' : 'chev'} size={18} className={`step-chev g-chev ${unfolded ? 'is-open' : ''}`} />

@@ -170,6 +170,23 @@ function TodayCard({ me, steps, bonus, onStep, onStart, startLabel, startSub, st
   )
 }
 
+// The grammar course, right under today's path: the lesson that comes next, and whether it is a story
+function GrammarCard({ g, onOpen }) {
+  const { lang } = useT()
+  const s = GS[lang] || GS.en
+  return (
+    <button type="button" className="grammar-card" onClick={onOpen}>
+      <CatSprite name="books" size={68} />
+      <span className="grammar-card-text">
+        <b>{s.title}</b>
+        <small>{g.next ? titleOf(g.next, lang) : s.allDone}</small>
+      </span>
+      {g.next?.played && <span className="story-tag">{s.story}</span>}
+      <Icon name="chev" size={18} className="step-chev" />
+    </button>
+  )
+}
+
 // Level medals: the old third step, now under "More to learn"
 function LevelStep({ me, onOpen }) {
   const { t } = useT()
@@ -373,6 +390,7 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
           extra={allDone || (home?.promise && home.promise.have >= home.promise.need) ? <ShareButton /> : null} />
       )}
       {kana?.first && home?.promise && <section className="today-card"><PromiseLine p={home.promise} /></section>}
+      {me?.grammar && !kana?.first && <GrammarCard g={me.grammar} onOpen={() => onOpen('grammar')} />}
       {!kana?.first && <JumpCard me={me} onOpen={onOpen} />}
 
       {exam != null && (
@@ -387,8 +405,6 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
           sub={kana?.finished ? AS[lang].entryDone : AS[lang].entrySub} onClick={() => onOpen('kana')} />}
         <Tile glyph={<span className="jp" lang="ja">漢</span>} cls="kanji-tile" title={t('kanjiEntry')}
           sub={t('kanjiSub')} onClick={() => onOpen('kanji')} />
-        {me?.grammar && !kana?.first && <Tile glyph={<span className="jp" lang="ja">文</span>} cls="grammar-tile" title={GS[lang].title}
-          sub={me.grammar.next ? titleOf(me.grammar.next, lang) : GS[lang].allDone} onClick={() => onOpen('grammar')} />}
         {/* medals wait until the first week is over, unless the goal is above the open levels */}
         {(!home?.promise || (/^N[1-4]$/.test(home?.goal || '') && !me?.levels?.unlocked?.includes(home.goal))) && <LevelStep me={me} onOpen={onOpen} />}
         {me?.features?.it && <Tile glyph="IT" cls="it-tile" title={<span className="jp" lang="ja">しごとの日本語</span>} sub={t('itSub')} onClick={() => onOpen('it')} />}

@@ -85,6 +85,10 @@ def _full(p: dict, state: dict) -> dict:
     return {**{k: v for k, v in p.items() if k != "links"}, "me": state, "links": [_brief(BY_ID[i]) for i in p["links"]]}
 
 
+def _played(L: dict) -> bool:
+    return all(i in SCENES for i in L["points"])
+
+
 def _next(best: dict, open_: list) -> Optional[dict]:
     return next((L for L in LESSONS if L["level"] in open_ and L["id"] not in best), None)
 
@@ -101,7 +105,7 @@ def overview(uid: int) -> dict:
         "next": nxt["id"] if nxt else None,
         "levels": [{
             "level": lv, "open": lv in open_,
-            "lessons": [{"id": L["id"], "title_en": L["title_en"], "title_fa": L["title_fa"], "best": best.get(L["id"]),
+            "lessons": [{"id": L["id"], "title_en": L["title_en"], "title_fa": L["title_fa"], "best": best.get(L["id"]), "played": _played(L),
                          "points": [{**_brief(BY_ID[i]), "state": states[i]["state"]} for i in L["points"]]}
                         for L in LESSONS if L["level"] == lv],
         } for lv in LEVELS]}
@@ -113,7 +117,7 @@ def lesson(uid: int, lesson_id: str) -> dict:
     if L["level"] not in open_levels(uid):
         raise PermissionError(L["level"])
     states = userdb.item_states(uid, L["points"])
-    return {**L, "played": all(i in SCENES for i in L["points"]),
+    return {**L, "played": _played(L),
             "points": [{**_full(BY_ID[i], states[i]), "scene": SCENES.get(i)} for i in L["points"]]}
 
 
@@ -169,7 +173,7 @@ def today_step(uid: int, levels: Optional[dict] = None) -> dict:
         row = c.execute("SELECT value FROM counters WHERE user_id=? AND key='grammar_day'", (uid,)).fetchone()
     nxt = _next(best, open_levels(uid, levels))
     return {"started": bool(best), "today": bool(row) and row[0] == day,
-            "next": {k: nxt[k] for k in ("id", "level", "title_en", "title_fa")} if nxt else None}
+            "next": {**{k: nxt[k] for k in ("id", "level", "title_en", "title_fa")}, "played": _played(nxt)} if nxt else None}
 
 
 def level_count(uid: int, level: str) -> dict:

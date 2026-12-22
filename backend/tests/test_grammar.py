@@ -110,7 +110,7 @@ def test_what_a_lesson_refuses(client, user):
 def test_the_first_level_is_open_to_all_and_the_rest_wait(client, locked_user):
     uid, h = locked_user
     assert client.get("/me", headers=h).json()["grammar"] == {"started": False, "today": False, "next": {
-        k: FIRST[k] for k in ("id", "level", "title_en", "title_fa")}}
+        **{k: FIRST[k] for k in ("id", "level", "title_en", "title_fa")}, "played": grammar._played(FIRST)}}
     late = next(L for L in grammar.LESSONS if L["level"] != FIRST["level"])
     assert client.get(f"/grammar/lessons/{late['id']}", headers=h).status_code == 403
     assert _finish(client, h, late).status_code == 403
@@ -182,6 +182,8 @@ def test_a_lesson_is_played_when_all_its_points_have_a_scene(client, user):
     get = lambda i: client.get(f"/grammar/lessons/{i}", headers=h).json()
     L = get("N5-07")
     assert L["played"] and all(p["scene"]["tiles"] for p in L["points"])
+    listed = {x["id"]: x["played"] for lv in client.get("/grammar", headers=h).json()["levels"] for x in lv["lessons"]}
+    assert listed["N5-07"] is True and listed[FIRST["id"]] is False
     plain = get(FIRST["id"])
     assert plain["played"] is False and plain["points"][0]["scene"] is None
     assert _finish(client, h, grammar.LESSON["N5-07"], missed=1).json()["added"] == len(L["points"])
