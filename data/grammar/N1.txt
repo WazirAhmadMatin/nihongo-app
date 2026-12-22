@@ -164,7 +164,7 @@ note-fa: تحسین زیادی در آن هست: هیچ‌کس و هیچ جای 
 ex: これは、京都{ならでは}の景色ですね。 | This is a view you'd only find in Kyoto. | این منظره خاص کیوتوست.
 ex: 手作り{ならではの}温かさがある。 | It has the warmth that only handmade things have. | گرمایی دارد که فقط در کار دست پیدا می‌شود.
 q: 専門家{ならではの / をおいての / ごときの / だにの}鋭い意見だった。 | It was a sharp opinion that only an expert could give. | نظر تیزبینانه‌ای بود که فقط از یک متخصص برمی‌آید.
-# G-N1-016 | 〜をおいて(ほかに〜ない)
+# G-N1-016 | 〜をおいて
 books: pd-n1
 form: N + をおいて + ほかに + 〜ない
 en: no one / nothing but
