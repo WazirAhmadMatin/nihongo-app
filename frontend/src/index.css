@@ -46,7 +46,7 @@
   --r-lg: 20px; --r-md: 14px; --r-sm: 10px;
 
   /* level inks, the train line's colours: Kana → N5 teal → N4 sky → N3 yellow → N2 orange → N1 coral */
-  --KANA: #7f8c96; --N5: #12a594; --N4: #2f8be6; --N3: #d99a00; --N2: #e8743b; --N1: #e5484d; --MY: #1d9aa0;
+  --KANA: #7f8c96; --N5: #12a594; --N4: #2f8be6; --N3: #d99a00; --N2: #e8743b; --N1: #e5484d; --MY: #1d9aa0; --IT: #5b6ee1;
 }
 
 [data-theme="dark"] {
@@ -80,7 +80,7 @@
   --danger: #ff6b6b;
   --right: #5aa2ff;
 
-  --KANA: #a9b4bd; --N5: #2dd4bf; --N4: #5aaaff; --N3: #ffd23f; --N2: #ff9a52; --N1: #ff6262;
+  --KANA: #a9b4bd; --N5: #2dd4bf; --N4: #5aaaff; --N3: #ffd23f; --N2: #ff9a52; --N1: #ff6262; --IT: #93a2ff;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }

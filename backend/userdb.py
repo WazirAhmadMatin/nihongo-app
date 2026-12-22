@@ -470,8 +470,6 @@ def _migrate_fa_iran(c):
                 c.execute(f"UPDATE {table} SET data=? WHERE {where}", (new, *vals[:-1]))
 
 
-init()
-
 # ── Users ──────────────────────────────────────────────────────────────────────
 def ensure_user(user_id: int, first_name: str = None, username: str = None,
                 chat_id: int = None, language_code: str = None) -> dict:
@@ -1223,3 +1221,6 @@ def quiz_history(user_id: int) -> dict:
                            (user_id, "quiz:%", "bot:poll")):
             out[r[0]] = (r[1], bool(r[2]))
     return out
+
+
+init()          # last: moving old progress needs the functions above

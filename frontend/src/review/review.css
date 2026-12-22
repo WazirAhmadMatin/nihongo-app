@@ -1,0 +1,21 @@
+/* The review deck: what the cards of the different kinds add to the word card (index.css .tango) */
+.rv-kana { font-size: 104px; }
+.rv-sound { font-size: 34px; margin-top: 4px; }
+.rv-kana-word { text-align: center; margin: 16px 0 0; font-size: 17px; }
+.rv-kana-word b { font-size: 22px; font-weight: 500; margin-inline: 4px; }
+.rv-hook { margin: 14px 0 0; padding: 10px 12px; border-radius: var(--r-md); background: var(--sun-soft); font-size: 14px; line-height: 1.55; }
+
+.rv-links { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--edge-soft); text-align: center; width: 100%; }
+.rv-links > small { display: block; color: var(--hint); font-size: 12.5px; margin-bottom: 8px; }
+.rv-links > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.rv-link { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; max-width: 100%; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--edge); color: var(--text); font: inherit; font-size: 13.5px; }
+.rv-link b { font-size: 18px; font-weight: 500; }
+.rv-link span { color: var(--hint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 130px; }
+.rv-link.is-mine { background: var(--mint-soft); border-color: transparent; }
+.rv-link.is-mine span { color: var(--text); }
+.rv-link:active { transform: scale(.97); }
+
+.rv-checks { margin-top: 14px; }
+.k-graded.ok .rv-link b, .k-graded.no .rv-link b { color: var(--text); }
+.k-graded .rv-links + .btn { margin-top: 10px; }

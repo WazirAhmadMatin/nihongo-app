@@ -1,4 +1,8 @@
 """The one review deck: words, IT words, kanji and kana on one schedule, and moving old progress into it."""
+import os
+import sqlite3
+import subprocess
+import sys
 from datetime import timedelta
 
 import pytest
@@ -236,3 +240,29 @@ def test_old_kana_lessons_become_cards_a_few_a_day(client, user):
     for x in have.values():
         per_day[x["due"]] = per_day.get(x["due"], 0) + 1
     assert min(per_day) > day.isoformat() and max(per_day.values()) <= 10
+
+
+def test_a_server_starts_on_a_database_from_before_the_deck(tmp_path):
+    """The move runs while userdb is being imported, so it is tried the same way: a fresh process"""
+    path = tmp_path / "old.sqlite"
+    c = sqlite3.connect(path)
+    c.executescript("""
+        CREATE TABLE cards (user_id INTEGER, word_id TEXT, reps INTEGER DEFAULT 0, ivl REAL DEFAULT 0, ease REAL DEFAULT 2.5,
+            due TEXT, lapses INTEGER DEFAULT 0, added TEXT, last_review REAL, PRIMARY KEY (user_id, word_id));
+        CREATE TABLE kanji_cards (user_id INTEGER, kanji TEXT, step INTEGER DEFAULT 0, due TEXT, learned TEXT, last TEXT,
+            lapses INTEGER DEFAULT 0, mastered TEXT, locked TEXT, PRIMARY KEY (user_id, kanji));
+        CREATE TABLE counters (user_id INTEGER, key TEXT, value INTEGER DEFAULT 0, PRIMARY KEY (user_id, key));
+        INSERT INTO cards(user_id, word_id, reps, ivl, due) VALUES (5, 'N5-0001', 2, 3, '2026-01-01'), (5, 'U1', 1, 1, '2026-01-01');
+        INSERT INTO kanji_cards(user_id, kanji, step, due) VALUES (5, '日', 2, '2026-01-01');
+        INSERT INTO counters VALUES (5, 'kana:l:H1', 90), (5, 'itword:IT-V-0001', 1);""")
+    c.close()
+    env = {k: v for k, v in os.environ.items() if k != "DATABASE_URL"} | {"USER_DB": str(path)}
+    for _ in range(2):
+        r = subprocess.run([sys.executable, "-c", "import userdb"], cwd=os.path.dirname(os.path.dirname(__file__)),
+                           env=env, capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr
+    c = sqlite3.connect(path)
+    got = {r[0]: r[1:] for r in c.execute("SELECT word_id, kind, ivl FROM cards")}
+    c.close()
+    assert got["N5-0001"] == ("word", 3) and got["IT-V-0001"] == ("it", 1) and got["K:日"] == ("kanji", 7)
+    assert sum(k.startswith("A:") for k in got) == 5 and "U1" not in got
