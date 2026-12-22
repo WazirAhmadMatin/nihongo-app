@@ -21,6 +21,7 @@ const P = {
   kanji:  <><path d="M12 3.5v2.2" /><path d="M5 9V6.5h14V9" /><path d="M8.2 10.5h7.6l-3.8 3" /><path d="M12 13.5v5.3c0 1.2-.8 1.7-2.4 1.7" /><path d="M5.5 15.6h13" /></>,
   lock:   <><rect x="5.5" y="10.5" width="13" height="9.5" rx="2.2" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></>,
   play:   <><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></>,
+  pause:  <><path d="M8.5 6v12M15.5 6v12" strokeWidth="3.2" /></>,
   bell:   <><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.5H5z" /><path d="M10 20.5a2 2 0 0 0 4 0" /></>,
   calendar:<><rect x="4" y="5.5" width="16" height="14.5" rx="2.5" /><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" /></>,
   train:  <><rect x="6" y="3.5" width="12" height="14" rx="3" /><path d="M6 10.5h12M9 14.5h.01M15 14.5h.01M8.5 21l2-3.5M15.5 21l-2-3.5" /></>,

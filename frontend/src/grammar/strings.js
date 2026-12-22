@@ -22,11 +22,11 @@ export const GS = {
     lookAgain: 'Not that one. Try again!', checkYourself: 'Check yourself', nextQuestion: 'Next question', theRule: 'The rule', moreAbout: 'More about this grammar',
     allForms: 'Its forms', commonMistake: 'A common mistake', yourLine: 'Your sentence', tapTiles: 'Tap the words in the right order',
     checkLine: 'Check', soClose: 'So close!', takeItOut: 'Tap it to take it out.', tooShort: 'Something is still missing.', otherOrder: 'The words are right. Try another order.',
-    perfect: 'Perfect!', buildIt: 'Build the sentence', steps: ['Easy', 'Medium', 'Hard'], seeExamples: 'See examples', ours: 'Our own sentence',
+    perfect: 'Perfect!', buildIt: 'Build the sentence', seeExamples: 'See examples', ours: 'Our own sentence',
     realFrom: 'Most sentences are by Japanese speakers on Tatoeba (CC BY 2.0 FR). Tap a name to open its source.', nextPoint: 'Next point', finishLesson: 'Finish the lesson',
     leavePlayed: 'Leave the lesson? You can go on from this point next time.',
-    // Lessons to read and hear (Page.jsx)
-    hear: 'Listen', hearAll: n => `Listen to all ${n}`, stop: 'Stop', fromEasy: 'From easy to hard', yourTurn: 'Your turn: which one fits?',
+    // Rule, examples, quick check (Page.jsx)
+    hear: 'Listen', hearAll: 'Listen to the sentences', pause: 'Pause', whatSays: 'What does this mean?',
     state: { new: 'New', learning: 'In your reviews', known: 'You know it' },
   },
   fa: {
@@ -51,11 +51,11 @@ export const GS = {
     lookAgain: 'این نیست. دوباره امتحان کنید!', checkYourself: 'خودتان را بسنجید', nextQuestion: 'سؤال بعدی', theRule: 'قاعده', moreAbout: 'بیشتر دربارهٔ این نکته',
     allForms: 'شکل‌های مختلف', commonMistake: 'یک اشتباه رایج', yourLine: 'جملهٔ شما', tapTiles: 'به ترتیب درست روی کلمه‌ها بزنید',
     checkLine: 'بررسی', soClose: 'خیلی نزدیک بود!', takeItOut: 'روی آن بزنید تا برداشته شود.', tooShort: 'هنوز چیزی کم است.', otherOrder: 'کلمه‌ها درست‌اند. ترتیب دیگری را امتحان کنید.',
-    perfect: 'عالی بود!', buildIt: 'جمله را بسازید', steps: ['آسان', 'متوسط', 'سخت'], seeExamples: 'مثال‌ها را ببینید', ours: 'جملهٔ خودمان',
+    perfect: 'عالی بود!', buildIt: 'جمله را بسازید', seeExamples: 'مثال‌ها را ببینید', ours: 'جملهٔ خودمان',
     realFrom: 'بیشتر این جمله‌ها را ژاپنی‌زبان‌ها در سایت \u2068Tatoeba\u2069 نوشته‌اند (\u2068CC BY 2.0 FR\u2069). ترجمهٔ فارسی از ماست. برای دیدن هر منبع، روی نامش بزنید.', nextPoint: 'نکتهٔ بعدی', finishLesson: 'پایان درس',
     leavePlayed: 'از درس خارج می‌شوید؟ دفعهٔ بعد از همین نکته ادامه می‌دهید.',
-    // Lessons to read and hear (Page.jsx)
-    hear: 'گوش کنید', hearAll: n => `هر ${n} جمله را بشنوید`, stop: 'توقف', fromEasy: 'از آسان به سخت', yourTurn: 'نوبت شما: کدام گزینه مناسب است؟',
+    // Rule, examples, quick check (Page.jsx)
+    hear: 'گوش کنید', hearAll: 'به جمله‌ها گوش کنید', pause: 'مکث', whatSays: 'این جمله یعنی چه؟',
     state: { new: 'تازه', learning: 'در مرورهای شما', known: 'بلدید' },
   },
 }

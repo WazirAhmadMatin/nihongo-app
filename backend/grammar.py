@@ -3,8 +3,8 @@
 Content comes from backend/data/grammar.sqlite, built from data/grammar/ (see tools/build_grammar.py);
 nothing here is written to it. A lesson whose points all have practice (data/grammar/practice.txt)
 teaches each one (rule, forms, sentences from easy to hard) and only then asks. When every point also has a
-"map" (a sentence laid over the learner's language), the lesson is one page per point, read and heard, with one
-question at its foot. A learner's place is kept in `counters`:
+"map" (a sentence laid over the learner's language), the lesson is three short screens per point: rule, sentences to hear, one
+question on the meaning. A learner's place is kept in `counters`:
   grammar:l:<lesson>  best score in % of that lesson's questions (the row means the lesson is done)
   grammar_day         the last day a grammar lesson was finished (ordinal)
 Finishing a lesson puts its points in the one review deck (deck.py), first seen again tomorrow.

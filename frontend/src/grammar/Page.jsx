@@ -1,9 +1,10 @@
-// A grammar lesson to read and hear: one page per point, nothing to tap through. A sentence is laid over the
-// learner's own language, piece by piece; then the rule, sentences from easy to hard that can all be heard with
-// one tap, a common mistake, and one question at the foot. A right answer turns the page.
-// Content: "map" lines in data/grammar/practice.txt. onEnd({ right, missed }) as in Play.jsx.
+// A grammar lesson in three calm screens per point: the rule with one sentence, the examples from easy to hard one
+// at a time (they are read aloud and move on by themselves), then one question on what a new sentence means.
+// Each screen has one thing to look at and one big button. A right answer goes on by itself.
+// Content: "map" and "ask" lines in data/grammar/practice.txt. onEnd({ right, missed }) as in Play.jsx.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useT } from '../i18n'
+import { useBack } from '../hooks/useTelegram'
 import Icon from '../Icon'
 import QuizQuestionButton from '../quiz/QuizQuestionButton'
 import { shuffle } from '../kana/quiz'
@@ -15,146 +16,146 @@ import { GS, meaning, patternOf } from './strings'
 import { useVoice } from './voice'
 import './page.css'
 
-const TURN = 1500                                           // ms to enjoy a right answer before the page turns
+const TURN = 1500                                           // ms to enjoy a right answer before the lesson goes on
+const SCREENS = 3
+const dirOf = lang => (lang === 'fa' ? 'rtl' : 'ltr')
 
 export default function Page({ id: lesson, points, onEnd, onStarted }) {
+  const { ratio } = useT()
   const [from] = useState(() => savedPlace(lesson, points))
-  const [i, setI] = useState(from?.i || 0)
+  const [at, setAt] = useState({ i: from?.i || 0, screen: 0 })
   const score = useRef({ right: from?.right || [], missed: from?.missed || [] })
-  useEffect(() => { window.scrollTo(0, 0) }, [i])
-  function checked(ok) {                                    // the first answer counts, also when the page is read again
-    const { right, missed } = score.current, id = points[i].id
-    if (!right.includes(id) && !missed.includes(id)) (ok ? right : missed).push(id)
+  const voice = useVoice()
+  const { i, screen } = at
+  const p = points[i], n = points.length
+  useEffect(() => { window.scrollTo(0, 0) }, [at])
+  useBack(() => show(screen - 1), screen > 0)               // on the rule, back leaves the lesson
+
+  function show(to) { voice.stop(); setAt({ i, screen: to }) }
+  function examples() {                                     // the tap that opens them may also start the voice
+    haptic('tap'); show(1)
+    if (voice.can) voice.play(p.examples, 0)
+  }
+  function checked(ok) {                                    // the first answer counts, also when the screen is seen again
+    const { right, missed } = score.current
+    if (!right.includes(p.id) && !missed.includes(p.id)) (ok ? right : missed).push(p.id)
     onStarted()
   }
   function next() {
-    if (i === points.length - 1) return onEnd(score.current)
+    if (i === n - 1) return onEnd(score.current)
     keepPlace(lesson, i + 1, score.current)
-    setI(i + 1)
+    setAt({ i: i + 1, screen: 0 })
   }
-  return <Sheet key={points[i].id} p={points[i]} i={i} n={points.length} onBack={() => setI(i - 1)} onChecked={checked} onNext={next} />
-}
-
-function Sheet({ p, i, n, onBack, onChecked, onNext }) {
-  const { lang, num, ratio } = useT()
-  const s = GS[lang] || GS.en
-  const dir = lang === 'fa' ? 'rtl' : 'ltr'
-  const x = p.practice
-  const lines = useMemo(() => [x.map, ...p.examples], [p])  // what can be heard: the first sentence is place 0
-  const { now, can, play, stop } = useVoice()
-  const list = useRef(null)
-  const all = useRef(false)                                 // reading them all: the page follows the voice
-  useEffect(() => {
-    if (!now || !all.current) return
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    list.current?.querySelector(`[data-k="${now}"]`)?.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' })
-  }, [now])
-  const hear = k => { haptic('tap'); all.current = false; if (now === k) stop(); else play(lines, k, k) }
-  const hearAll = () => { haptic('tap'); if (now) return stop(); all.current = true; play(lines, 1) }
 
   return (
     <div className="k-lesson pg">
       <div className="k-lesson-top">
-        <button className="icon-btn small k-back" onClick={onBack} disabled={i === 0} aria-label={s.back}>
-          <Icon name="chev" size={18} className="k-prev-ic" /></button>
-        <div className="k-segs">{Array.from({ length: n }, (_, j) => <i key={j} className={j <= i ? 'on' : ''} />)}</div>
+        <div className="k-segs">{points.map((x, j) =>
+          <i key={x.id} className={j < i ? 'on' : j === i ? 'half' : ''} style={{ '--p': `${(100 * (screen + 1)) / (SCREENS + 1)}%` }} />)}</div>
         <span className="k-lesson-of">{ratio(i + 1, n)}</span>
       </div>
-
-      <header className="g-head">
-        <h1 className="jp" lang="ja" dir="ltr">{patternOf(p, lang)}</h1>
-        <p dir={dir}>{meaning(p, lang)}</p>
-      </header>
-
-      <SideBySide m={x.map} lang={lang} dir={dir} on={now === 0} onHear={can ? () => hear(0) : null} label={s.hear} />
-      <p className="pg-rule" dir={dir}><Mixed text={own({ en: x.rule_en, fa: x.rule_fa }, lang)} /></p>
-
-      <section>
-        <div className="pg-bar">
-          <h2>{s.fromEasy}</h2>
-          {can && <button type="button" className="pg-all" onClick={hearAll} aria-pressed={!!now}>
-            <Icon name={now ? 'x' : 'sound'} size={18} />{now ? s.stop : s.hearAll(num(p.examples.length))}</button>}
-        </div>
-        <ul className="pg-list" ref={list}>
-          {p.examples.map((e, j) => (
-            <li key={e.jp} data-k={j + 1} className={`is-${e.step} ${now === j + 1 ? 'is-now' : ''}`}>
-              <div><Jp segs={e.segs} /><small dir={dir}>{own(e, lang)}</small><Source x={e.source} /></div>
-              {can && <button type="button" className="icon-btn small" onClick={() => hear(j + 1)} aria-label={s.hear}><Icon name="sound" size={18} /></button>}
-            </li>))}
-        </ul>
-      </section>
-
-      <section className="pg-care">
-        <h2>{s.commonMistake}</h2>
-        <p className="is-no" dir="ltr"><Icon name="x" size={18} /><span><Phrases line={x.mistake.wrong} /></span></p>
-        <p className="is-ok" dir="ltr"><Icon name="check" size={18} /><span><Phrases line={x.mistake.right} /></span></p>
-        <small dir={dir}><Mixed text={own(x.mistake, lang)} /></small>
-      </section>
-
-      <Ask p={p} last={i === n - 1} onPicked={ok => { stop(); onChecked(ok) }} onNext={onNext} />
+      <div key={`${i}.${screen}`} className="k-stage pg-screen">
+        {screen === 0 ? <Rule p={p} voice={voice} onDone={examples} />
+          : screen === 1 ? <Sentences items={p.examples} voice={voice} onDone={() => { haptic('tap'); show(2) }} />
+            : <Ask p={p} last={i === n - 1} onPicked={checked} onNext={next} />}
+      </div>
     </div>
   )
 }
 
-// The sentence in pieces, each over its own word in the learner's language; the same colours in the translation
-// show how the order differs.
-function SideBySide({ m, lang, dir, on, onHear, label }) {
-  const l = lang === 'fa' ? 'fa' : 'en'
-  const said = m[`said_${l}`], tags = Object.fromEntries(m[`tags_${l}`] || [])
-  const word = Object.fromEntries(said)
-  let n = 0
-  const colour = m.pieces.map((segs, j) => (segs.some(x => x[2] === 1) ? 'is-g' : tags[j + 1] ? '' : `is-c${n++}`))
-  return (
-    <section className={`pg-map ${on ? 'is-now' : ''}`}>
-      <div className="pg-pieces" dir="ltr">
-        {m.pieces.map((segs, j) => <span key={j} className={`pg-piece ${colour[j]}`}>
-          <Jp segs={segs.map(([t, r]) => [t, r, 0])} />
-          <small dir={dir} className={tags[j + 1] ? 'is-tag' : ''}>{tags[j + 1] || word[j + 1].replace(/[.。]$/, '')}</small></span>)}
+function Rule({ p, voice, onDone }) {
+  const { lang } = useT()
+  const s = GS[lang] || GS.en
+  const x = p.practice, m = x.map, l = lang === 'fa' ? 'fa' : 'en'
+  const word = Object.fromEntries([...m[`said_${l}`], ...(m[`tags_${l}`] || [])])
+  const said = m[`said_${l}`].map(([, t], j) => (j > 0 && !/^[’?؟]/.test(t) ? ' ' : '') + t).join('')
+  return <>
+    <header className="g-head">
+      <h1 className="jp" lang="ja" dir="ltr">{patternOf(p, lang)}</h1>
+      <p dir={dirOf(lang)}>{meaning(p, lang)}</p>
+    </header>
+    <div className="pg-main">
+      <p className="pg-rule" dir={dirOf(lang)}><Mixed text={own({ en: x.rule_en, fa: x.rule_fa }, lang)} /></p>
+      <section className="pg-card">
+        <div className="pg-pieces" dir="ltr">
+          {m.pieces.map((segs, j) => <span key={j}><Jp segs={segs} /><small dir={dirOf(lang)}>{word[j + 1].replace(/[.。]$/, '')}</small></span>)}
+        </div>
+        <p className="pg-said" dir={dirOf(lang)}>{said}</p>
+        {voice.can && <button type="button" className={`pg-hear ${voice.now === 0 ? 'is-on' : ''}`} onClick={() => { haptic('tap'); voice.play([m], 0) }}>
+          <Icon name="sound" size={18} />{s.hear}</button>}
+      </section>
+    </div>
+    <div className="k-actionbar"><button className="btn" onClick={onDone}>{s.seeExamples}</button></div>
+  </>
+}
+
+// One sentence at a time. While the voice reads, the card follows it to the end; the arrows work without it too.
+function Sentences({ items, voice, onDone }) {
+  const { lang, ratio } = useT()
+  const s = GS[lang] || GS.en
+  const [k, setK] = useState(0)
+  const { now, can, play, stop } = voice
+  useEffect(() => { if (now != null) setK(now) }, [now])
+  const read = from => play(items, from, items.length - 1, lang === 'fa' ? 'fa' : 'en')
+  function move(to) {
+    haptic('tap'); setK(to)
+    if (now != null) read(to)
+  }
+  const last = k === items.length - 1
+  const e = items[k]
+  return <>
+    <h2 className="pg-title">{s.examples}</h2>
+    <div className="pg-main">
+      <section className="pg-card pg-one" aria-live="polite">
+        <div key={k} className="pg-line">
+          <Jp segs={e.segs} />
+          <p className="pg-said" dir={dirOf(lang)}>{own(e, lang)}</p>
+        </div>
+        <Source x={e.source} />
+      </section>
+      <div className="pg-player">
+        <button type="button" className="icon-btn" onClick={() => move(k - 1)} disabled={k === 0} aria-label={s.prevSentence}><Icon name="chev" size={20} className="k-prev-ic" /></button>
+        {can && <button type="button" className="pg-play" onClick={() => { haptic('tap'); if (now != null) stop(); else read(last ? 0 : k) }}
+          aria-label={now != null ? s.pause : s.hearAll}><Icon name={now != null ? 'pause' : 'play'} size={26} /></button>}
+        <button type="button" className="icon-btn" onClick={() => move(k + 1)} disabled={last} aria-label={s.nextSentence}><Icon name="chev" size={20} className="pg-next-ic" /></button>
       </div>
-      <p className="pg-said" dir={dir}>{said.map(([k, t], j) => <span key={j}>{j > 0 && !/^[’?؟]/.test(t) ? ' ' : ''}<b className={colour[k - 1]}>{t}</b></span>)}</p>
-      <p className="pg-order" dir={dir}><Mixed text={m[`order_${l}`]} /></p>
-      {onHear && <button type="button" className="icon-btn small pg-hear" onClick={onHear} aria-label={label}><Icon name="sound" size={18} /></button>}
-    </section>
-  )
+      <p className="pg-count">{ratio(k + 1, items.length)}</p>
+    </div>
+    <div className="k-actionbar"><button className={last ? 'btn' : 'btn-plain'} onClick={onDone}>{s.check}</button></div>
+  </>
 }
 
 function Ask({ p, last, onPicked, onNext }) {
   const { lang } = useT()
   const s = GS[lang] || GS.en
-  const [q] = useState(() => p.questions[Math.floor(Math.random() * p.questions.length)])
-  const options = useMemo(() => shuffle(q.options.map((segs, i) => ({ segs, ok: i === 0 }))), [q])      // the first one is right
+  const x = p.practice
+  const options = useMemo(() => shuffle(own(x.ask, lang).map((text, i) => ({ text, ok: i === 0 }))), [])      // the first one is right
   const [picked, setPicked] = useState(null)
   const answered = picked != null, right = answered && options[picked].ok
-  const end = useRef(null)
-  const turn = useRef(onNext)
-  turn.current = onNext
+  const go = useRef(onNext)
+  go.current = onNext
   useEffect(() => {
-    if (!answered) return
-    if (!right) { end.current?.scrollIntoView({ block: 'end' }); return }
-    const t = setTimeout(() => turn.current(), TURN)
+    if (!right) return
+    const t = setTimeout(() => go.current(), TURN)
     return () => clearTimeout(t)
-  }, [answered, right])
+  }, [right])
   function pick(j) {
     if (answered) return
     setPicked(j); onPicked(options[j].ok); haptic(options[j].ok ? 'success' : 'error')
   }
-  const x = p.practice
-  const short = q.options.every(segs => segs.map(t => t[0]).join('').length <= 4)       // two next to each other
-  return (
-    <section className="pg-ask">
-      <h2>{s.yourTurn}</h2>
-      <div className="k-q-sentence"><Jp segs={q.segs} blank={!answered} />
-        <small className="g-tr" dir={lang === 'fa' ? 'rtl' : 'ltr'}>{own(q, lang)}</small></div>
-      <div className={`choices ${short ? 'is-short' : ''}`}>
-        {options.map((o, j) => <QuizQuestionButton key={j} jp disabled={answered} text={<Jp segs={o.segs} />}
+  return <>
+    <h2 className="pg-title">{s.whatSays}</h2>
+    <div className="pg-main">
+      <section className="pg-card pg-ask"><p dir="ltr"><Phrases line={x.ask.line} /></p></section>
+      <div className="choices">
+        {options.map((o, j) => <QuizQuestionButton key={j} disabled={answered} text={o.text}
           state={!answered ? 'idle' : o.ok ? (j === picked ? 'correct' : 'reveal') : j === picked ? 'wrong' : 'idle'} onClick={() => pick(j)} />)}
       </div>
-      {answered && <div className={`feedback ${right ? 'is-ok' : 'is-no'}`} role="status">
+      {answered && <div className="pg-told" role="status">
         <b className={right ? 'ok' : 'no'}>{right ? s.right : s.wrong}</b>
-        {!right && <p><Mixed text={own({ en: x.rule_en, fa: x.rule_fa }, lang)} /></p>}
+        {!right && <p dir={dirOf(lang)}><Mixed text={own({ en: x.rule_en, fa: x.rule_fa }, lang)} /></p>}
       </div>}
-      {answered && !right && <button className="btn" onClick={onNext}>{last ? s.finishLesson : s.nextPoint}</button>}
-      <i ref={end} />
-    </section>
-  )
+    </div>
+    {answered && !right && <div className="k-actionbar"><button className="btn" onClick={onNext}>{last ? s.finishLesson : s.nextPoint}</button></div>}
+  </>
 }

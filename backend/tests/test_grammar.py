@@ -213,4 +213,5 @@ def test_a_page_lesson_lays_a_sentence_over_both_languages_and_can_be_heard(clie
     clips = set(json.load(open(os.path.join(folder, "clips.json"), encoding="utf-8")))
     assert clips == set(grammar.spoken()) == {f[:-4] for f in os.listdir(folder) if f.endswith(".m4a")}
     for p in L["points"]:
+        assert len(p["practice"]["ask"]["en"]) == len(p["practice"]["ask"]["fa"]) == 3
         assert len(p["examples"]) >= 8 and {x["snd"] for x in [p["practice"]["map"], *p["examples"]]} <= clips

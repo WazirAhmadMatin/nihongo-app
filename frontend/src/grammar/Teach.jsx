@@ -141,11 +141,10 @@ export function Deck({ items, onDone, next }) {
   const go = j => { setK(j); setOpen(j < k) }
   const show = () => { haptic('tap'); setOpen(true) }
   return <>
-    <div key={k} className={`p-card p-sentence is-${x.step}`}>
+    <div key={k} className="p-card p-sentence">
       <div className="p-deck-top">
         <button type="button" className="icon-btn small" onClick={() => go(k - 1)} disabled={k === 0} aria-label={s.prevSentence}>
           <Icon name="chev" size={16} className="k-prev-ic" /></button>
-        <span className="p-step">{s.steps[x.step]}</span>
         <span className="k-lesson-of">{ratio(k + 1, items.length)}</span>
       </div>
       <p dir="ltr"><Jp segs={x.segs} /></p>

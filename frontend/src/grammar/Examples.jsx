@@ -1,4 +1,4 @@
-// A point's sentences from easy to hard, each with where it is from: Tatoeba (its author must be named), an old
+// A point's sentences from easy to hard, never labelled so (the owner's wish), each with where it is from: Tatoeba (its author must be named), an old
 // book, or us. Used in a lesson and on the grammar page. Content: data/grammar/examples.
 import { useT } from '../i18n'
 import Jp from './Jp'
@@ -31,10 +31,7 @@ export default function Examples({ items }) {
   const s = GS[lang] || GS.en
   if (!items[0].source) return <List items={items} lang={lang} />        // a level whose sentences are not graded yet
   return <>
-    {s.steps.map((name, k) => <section key={k} className={`g-step is-${k}`}>
-      <h4><span aria-hidden="true">{[0, 1, 2].map(j => <i key={j} className={j <= k ? 'on' : ''} />)}</span>{name}</h4>
-      <List items={items.filter(x => x.step === k)} lang={lang} />
-    </section>)}
+    <List items={items} lang={lang} />
     <p className="g-credit">{s.realFrom}</p>
   </>
 }

@@ -40,13 +40,6 @@ li.g-extra { display: flex; position: relative; padding: 12px 4px 4px; backgroun
 .g-examples small, .g-tr { display: block; margin-top: 4px; color: var(--hint); font-size: 14px; line-height: 1.5; }
 .g-examples .g-jp, .k-q-sentence .g-jp { display: block; font-size: 20px; line-height: 2; text-align: left; }
 
-.g-step + .g-step { margin-top: 16px; }
-.g-step h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font: 700 15px/1.5 var(--display); }
-[lang="fa"] .g-step h4 { font-family: var(--fa); }
-.g-step h4 span { display: inline-flex; align-items: end; gap: 3px; direction: ltr; }
-.g-step h4 i { width: 5px; height: 8px; border-radius: 2px; background: var(--edge); }
-.g-step h4 i:nth-child(2) { height: 12px; } .g-step h4 i:nth-child(3) { height: 16px; }
-.g-step h4 i.on { background: var(--accent); }
 .g-examples .g-source { display: block; margin-top: 2px; }
 .g-source { color: var(--hint); font: 500 12.5px/1.6 var(--ui); font-style: normal; }
 a.g-source { text-decoration: underline; text-underline-offset: 3px; }
