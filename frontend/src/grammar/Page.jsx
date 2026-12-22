@@ -139,12 +139,13 @@ function Ask({ p, last, onPicked, onNext }) {
     setPicked(j); onPicked(options[j].ok); haptic(options[j].ok ? 'success' : 'error')
   }
   const x = p.practice
+  const short = q.options.every(segs => segs.map(t => t[0]).join('').length <= 4)       // two next to each other
   return (
     <section className="pg-ask">
       <h2>{s.yourTurn}</h2>
       <div className="k-q-sentence"><Jp segs={q.segs} blank={!answered} />
         <small className="g-tr" dir={lang === 'fa' ? 'rtl' : 'ltr'}>{own(q, lang)}</small></div>
-      <div className="choices">
+      <div className={`choices ${short ? 'is-short' : ''}`}>
         {options.map((o, j) => <QuizQuestionButton key={j} jp disabled={answered} text={<Jp segs={o.segs} />}
           state={!answered ? 'idle' : o.ok ? (j === picked ? 'correct' : 'reveal') : j === picked ? 'wrong' : 'idle'} onClick={() => pick(j)} />)}
       </div>
