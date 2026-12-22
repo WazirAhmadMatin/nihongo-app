@@ -16,7 +16,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-import ai, alerts, anime, analytics, deck, expressions, gifs, grammar, home, it_japanese, kana, kanji, retention, rewards, romaji, userdb, vocab
+import ai, alerts, anime, analytics, deck, gifs, grammar, home, it_japanese, kana, kanji, retention, rewards, romaji, userdb, vocab
 import logging
 log = logging.getLogger("api")
 from auth import current_user, DEV_MODE
@@ -176,10 +176,6 @@ class KanjiQuizAnswerRequest(BaseModel):
 
 class KanaChoiceRequest(BaseModel):
     choice: str
-
-
-class ExpressionsFinishRequest(BaseModel):
-    missed: list[str] = []
 
 
 class KanaFinishRequest(BaseModel):
@@ -620,28 +616,6 @@ def it_add_word(req: ITWordRequest, uid: int = Depends(it_user)):
         return it_japanese.add_word(uid, req.id)
     except KeyError:
         raise HTTPException(404, "Word not found.")
-
-# ── Expressions (what people say, in short sets: see expressions.py) ────────────
-@app.get("/expressions")
-def expressions_overview(uid: int = Depends(me)):
-    return expressions.overview(uid)
-
-
-@app.get("/expressions/{set_id}")
-def expressions_set(set_id: str, uid: int = Depends(me)):
-    try:
-        return expressions.lesson(uid, set_id)
-    except KeyError:
-        raise HTTPException(404, "Not found.")
-
-
-@app.post("/expressions/{set_id}/finish")
-def expressions_finish(set_id: str, req: ExpressionsFinishRequest, uid: int = Depends(me)):
-    try:
-        return expressions.finish(uid, set_id, req.missed)
-    except KeyError:
-        raise HTTPException(404, "Not found.")
-
 
 # ── Hiragana and katakana (the alphabet course: see kana.py) ────────────────────
 @app.get("/kana")

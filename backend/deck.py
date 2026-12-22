@@ -1,4 +1,4 @@
-"""The one review deck: words, IT words, kanji, kana, expressions and grammar, each when its memory needs it.
+"""The one review deck: words, IT words, kanji, kana and grammar, each when its memory needs it.
 
 All kinds live in the same `cards` table and follow the same schedule (userdb.schedule). What differs
 is only how a card looks and how it is checked, and that is what a Kind says:
@@ -16,7 +16,6 @@ from dataclasses import dataclass
 from datetime import date
 from typing import Callable, Optional
 
-import expressions
 import grammar
 import it_japanese
 import items
@@ -91,8 +90,6 @@ KINDS: dict[str, Kind] = {
     "word": Kind(_load_words, lambda w, card: {"word": vocab.public(w)}, _word_links),
     "it": Kind(_load_it, lambda w, card: {"word": vocab.public(w)}, _word_links, allowed=it_japanese.allowed),
     "kanji": Kind(_load_kanji, kanji.review_item, _kanji_links, check=kanji.grade),
-    "expression": Kind(lambda uid, ids: {i: x for i in ids if (x := expressions.BY_ID.get(i))},
-                       lambda x, card: {"expression": x}, lambda x: []),
     "kana": Kind(_load_kana, lambda it, card: {"kana": it}, _kana_links),
     "grammar": Kind(_load_grammar, grammar.card, _grammar_links),
 }

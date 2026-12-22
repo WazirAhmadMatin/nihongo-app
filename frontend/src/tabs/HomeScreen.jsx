@@ -389,8 +389,6 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
           sub={t('kanjiSub')} onClick={() => onOpen('kanji')} />
         {me?.grammar && !kana?.first && <Tile glyph={<span className="jp" lang="ja">文</span>} cls="grammar-tile" title={GS[lang].title}
           sub={me.grammar.next ? titleOf(me.grammar.next, lang) : GS[lang].allDone} onClick={() => onOpen('grammar')} />}
-        {!kana?.first && <Tile glyph={<span className="jp" lang="ja">話</span>} cls="expr-tile" title={t('exprEntry')}
-          sub={t('exprSub')} onClick={() => onOpen('expressions')} />}
         {/* medals wait until the first week is over, unless the goal is above the open levels */}
         {(!home?.promise || (/^N[1-4]$/.test(home?.goal || '') && !me?.levels?.unlocked?.includes(home.goal))) && <LevelStep me={me} onOpen={onOpen} />}
         {me?.features?.it && <Tile glyph="IT" cls="it-tile" title={<span className="jp" lang="ja">しごとの日本語</span>} sub={t('itSub')} onClick={() => onOpen('it')} />}

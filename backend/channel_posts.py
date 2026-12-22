@@ -71,7 +71,8 @@ def phrases() -> list[dict]:
 
 
 def pick_phrase() -> dict | None:
-    """The next phrase not posted yet, in order; when all have been posted, start again."""
+    """The next phrase not posted yet, in order, taking turns between everyday expressions and the rest
+    (grammar, slang, set phrases); when all have been posted, start again."""
     ready = phrases()
     if not ready:
         return None
@@ -82,7 +83,10 @@ def pick_phrase() -> dict | None:
         if not fresh:
             c.execute("DELETE FROM counters WHERE user_id=-1 AND key LIKE ?", ("chanphrase:%",))
             fresh = ready
-        p = fresh[0]
+        everyday = [p for p in fresh if p["category"] == "everyday"]
+        rest = [p for p in fresh if p["category"] != "everyday"]
+        turn = (everyday, rest) if (len(ready) - len(fresh)) % 2 == 0 else (rest, everyday)
+        p = (turn[0] or turn[1])[0]
         c.execute("INSERT INTO counters(user_id, key, value) VALUES (-1, ?, 1) ON CONFLICT(user_id, key) DO NOTHING",
                   (f"chanphrase:{p['id']}",))
     return p
@@ -90,10 +94,12 @@ def pick_phrase() -> dict | None:
 
 def phrase_caption(p: dict) -> str:
     e = html.escape
-    kind = {"grammar": "Grammar", "slang": "Slang"}.get(p.get("source"), "Phrase")
+    kind = {"grammar": "Grammar", "slang": "Slang"}.get(p.get("source"), "Everyday")
     lines = [f"💬 <b>{e(p['phrase'])}</b>  {e(p['meaning'])}", f"<i>{e(p.get('when') or '')}</i>", ""]
     forms = [(n, p["register"].get(k)) for n, k in (("Casual", "casual"), ("Polite", "polite"), ("Very polite", "very_polite"))]
     lines += [f"• {n}: {e(v)}" for n, v in forms if v]
+    if p.get("kansai"):                              # the same thing in the dialect of Osaka, Kyoto and Kobe
+        lines += ["", f"🐙 In Kansai (Osaka dialect): <b>{e(p['kansai']['say'])}</b>", e(p["kansai"]["note"])]
     if p.get("warning"):
         lines += ["", f"⚠️ {e(p['warning'])}"]
     return "\n".join(lines + ["", _tags(p["level"], kind, "Phrase")])
