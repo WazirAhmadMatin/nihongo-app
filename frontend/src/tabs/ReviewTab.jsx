@@ -1,17 +1,18 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { api } from '../api'
-import { Example, LevelTag, wordSize, useMe } from '../levels'
-import { useT, meaningOf, exampleOf } from '../i18n'
+import { useMe } from '../levels'
+import { useT } from '../i18n'
 import { useFocus } from '../hooks/useTelegram'
 import Trail from '../Trail'
-import WordVoice, { stopVoice } from '../WordVoice'
-import AnimeButton from '../AnimeLines'
-import { wordLink } from '../lookup'
-import Icon from '../Icon'
+import { stopAllSounds } from '../sounds'
+import { FACES, KanjiCard, canShow, useRS } from '../review/faces'
 import { m, AnimatePresence, useMotionValue, useTransform } from 'motion/react'
 import Press, { SPRING } from '../motion/Press'
 import CatSprite, { preloadSprites } from '../CatSprite'
 import Loading from '../Loading'
+
+// The one review deck: words, IT words, kanji and kana that are due, then today's new words
+// (backend/deck.py). Every card has an id and a kind; the kind picks its face (review/faces.jsx).
 
 // Again / Hard / Good / Easy. `nextDays` mirrors the server's schedule so each
 // button can say roughly when the word comes back.
@@ -62,7 +63,8 @@ function nextDays(interval, g, t) {
   return d === 1 ? t('nextTomorrow') : d < 30 ? t('nextDays', d) : d < 365 ? t('nextMonths', Math.round(d / 30)) : t('nextYears', Math.round(d / 365))
 }
 
-export default function ReviewTab({ onDone, onQuiz }) {
+// kinds: only these kinds ('kana' while the learner is still on the alphabet)
+export default function ReviewTab({ onDone, onQuiz, kinds = null }) {
   const [queue,   setQueue]   = useState([])
   const [shown,   setShown]   = useState(false)
   const [turning, setTurning] = useState(false)
@@ -70,31 +72,32 @@ export default function ReviewTab({ onDone, onQuiz }) {
   const [error,   setError]   = useState(null)
   const [session, setSession] = useState({ done: 0, again: 0 })
   const [taught, setTaught] = useState(0)          // new words shown this visit (each also comes back as a check)
-  const { t, lang, serverMsg, num } = useT()
+  const { t, serverMsg, num } = useT()
+  const rs = useRS()
 
   // Grades are saved in the background so the next card shows at once.
-  // `saving` holds the request still running for each word; grades for the
-  // same word go one after another so the server sees them in order.
+  // `saving` holds the request still running for each card; grades for the
+  // same card go one after another so the server sees them in order.
   const lastGrade = useRef(2)                     // which way the card that just left flies
   const [swiped, setSwiped] = useState(() => { try { return !!localStorage.getItem('swiped') } catch { return true } })
   const saving   = useRef(new Map())
-  const graded   = useRef(new Set())   // every word graded this visit; "Again" cards come back locally
+  const graded   = useRef(new Set())   // every card graded this visit; "Again" cards come back locally
   const fetching = useRef(false)
   const queueNow = useRef(queue)
   queueNow.current = queue
 
   // Ask the server for due cards and add the ones we don't already hold.
-  // Words already graded this visit are skipped, so a card whose grade is
+  // Cards already graded this visit are skipped, so a card whose grade is
   // still saving (or just saved) never comes back twice.
   const fetchMore = useCallback(async (first = false) => {
     if (fetching.current) return
     fetching.current = true
     if (first || queueNow.current.length === 0) { setLoading(true); setError(null) }
     try {
-      const d = await api.reviewQueue(30)
+      const d = await api.deck(30, kinds)
       setQueue(q => {
-        const have = new Set([...q.map(x => x.word.id), ...graded.current])
-        return [...q, ...d.items.filter(x => !have.has(x.word.id))]
+        const have = new Set([...q.map(x => x.id), ...graded.current])
+        return [...q, ...d.items.filter(x => !have.has(x.id) && canShow(x))]
       })
     } catch (e) {
       if (queueNow.current.length === 0) setError(serverMsg(e.message))
@@ -104,8 +107,9 @@ export default function ReviewTab({ onDone, onQuiz }) {
   useEffect(() => { fetchMore(true) }, [fetchMore])
 
   const item = queue[0]
-  const w = item?.word
-  useFocus(!!w)
+  const w = item?.word                            // words and IT words only
+  const face = FACES[item?.kind]
+  useFocus(!!item)
   const { me, reload } = useMe()
   const [heartToast, setHeartToast] = useState(0)
   useEffect(() => {
@@ -121,7 +125,7 @@ export default function ReviewTab({ onDone, onQuiz }) {
 
   function learn() {
     if (!teach) return
-    stopVoice()
+    stopAllSounds()
     window.Telegram?.WebApp?.HapticFeedback?.impactOccurred?.('light')
     lastGrade.current = 1
     setTaught(n => n + 1)
@@ -133,8 +137,8 @@ export default function ReviewTab({ onDone, onQuiz }) {
   }
 
   function reveal() {
-    if (shown || !w) return
-    if (w.example_jp) api.event('example')            // Curious Cat: example sentences read
+    if (shown || !face) return
+    if (w?.example_jp) api.event('example')            // Curious Cat: example sentences read
     setTurning(true)
     setShown(true)
     setTimeout(() => setTurning(false), 340)
@@ -142,7 +146,7 @@ export default function ReviewTab({ onDone, onQuiz }) {
 
   function grade(g, bySwipe = false) {
     if (!item || !shown) return
-    stopVoice()
+    stopAllSounds()
     lastGrade.current = g
     if (bySwipe && !swiped) { setSwiped(true); try { localStorage.setItem('swiped', '1') } catch { /* storage off */ } }
     window.Telegram?.WebApp?.HapticFeedback?.impactOccurred?.(g === 0 ? 'medium' : 'light')
@@ -156,22 +160,43 @@ export default function ReviewTab({ onDone, onQuiz }) {
       return rest
     })
     // save in the background; if it fails, say so and put the card back
-    const id = w.id
+    const id = item.id
     graded.current.add(id)
     const p = (saving.current.get(id) || Promise.resolve()).then(() => api.grade(id, g)).then(r => {
       if (r?.heart_earned) { setHeartToast(n => n + 1); reload?.() }        // practice earned a heart back
     }).catch(e => {
       alert(serverMsg(e.message))
       setSession(s => ({ done: s.done - 1, again: s.again - (g === 0 ? 1 : 0) }))
-      setQueue(q => [item, ...q.filter(x => x.word.id !== id)])
+      setQueue(q => [item, ...q.filter(x => x.id !== id)])
     }).finally(() => { if (saving.current.get(id) === p) saving.current.delete(id) })
     saving.current.set(id, p)
+  }
+
+  // A kanji's checks: saved before moving on, because a miss brings fresh questions for the second try
+  async function gradeChecks(it, results) {
+    try {
+      const r = await api.grade(it.id, null, results)
+      graded.current.add(it.id)
+      if (r.heart_earned) { setHeartToast(n => n + 1); reload?.() }
+      return r
+    } catch (e) { alert(serverMsg(e.message)); throw e }
+  }
+  function afterChecks(it, r) {
+    stopAllSounds()
+    lastGrade.current = r.again ? 0 : 2
+    setSession(s => ({ done: s.done + 1, again: s.again + (r.again ? 1 : 0) }))
+    setQueue(q => {
+      const rest = q.slice(1)
+      if (r.item) rest.splice(Math.min(rest.length, 4), 0, r.item)
+      return rest
+    })
+    window.scrollTo(0, 0)
   }
 
   // Keyboard: space shows the answer, 1–4 grade (handy in Telegram Desktop)
   useEffect(() => {
     function onKey(e) {
-      if (!w) return
+      if (!face) return
       if (teach && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); learn() }
       else if (!shown && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); reveal() }
       else if (shown && ['1', '2', '3', '4'].includes(e.key)) grade(Number(e.key) - 1)
@@ -186,7 +211,7 @@ export default function ReviewTab({ onDone, onQuiz }) {
     if (queue.length <= 2) preloadSprites('dance')           // the "all done" cat, ready in time
   }, [queue.length])
 
-  if ((loading || fetching.current) && !w) return <Loading className="empty" size={130} text={t('loadingCards')} />
+  if ((loading || fetching.current) && !item) return <Loading className="empty" size={130} text={t('loadingCards')} />
   if (error) return (
     <div className="screen">
       <div className="empty"><CatSprite name="cable" size={140} />{t('cardsFailed', error)}</div>
@@ -194,13 +219,13 @@ export default function ReviewTab({ onDone, onQuiz }) {
     </div>
   )
 
-  if (!w) return (
+  if (!item) return (
     <div className="screen">
       <div className="empty">
         <CatSprite name={session.done ? 'dance' : 'lazy'} size={150} />
         <span className="jp">お疲れさまでした</span>
         {session.done ? t('allDone', session.done, session.again) : t('nothingDue')}
-        <br />{t('moreToday')}
+        <br />{kinds === 'kana' ? rs.lettersDone : t('moreToday')}
       </div>
       {onQuiz && <Press className="btn" onClick={onQuiz}>{t('stepQuizNext')}</Press>}
       <Press className={onQuiz ? 'btn-plain' : 'btn'} onClick={onDone}>{t('backHome')}</Press>
@@ -213,45 +238,22 @@ export default function ReviewTab({ onDone, onQuiz }) {
     <div className="screen">
       <Trail pct={pct} mood={shown ? 'hello' : 'unsure'} />
       <div className="counter">
-        <span>{teach ? t('newWord') : item.taught ? t('quickCheck') : t('reviewL')}</span>
+        <span>{teach ? t('newWord') : item.taught ? t('quickCheck') : rs.kind[item.kind] || t('reviewL')}</span>
         <span className="fc-count">{num(session.done + taught + 1)} / {num(total)}</span>
       </div>
 
       {heartToast > 0 && <div key={heartToast} className="heart-toast" role="status">+1 <span className="toast-heart">❤️</span> {t('heartEarned')}</div>}
+      {item.kind === 'kanji' ? (
+        <KanjiCard key={`${item.id}-${session.done}`} item={item} onGrade={r => gradeChecks(item, r)} onNext={r => afterChecks(item, r)} />
+      ) : <>
       <div className="deck">
       <AnimatePresence initial={false} custom={lastGrade.current}>
-      <SwipeCard key={`${w.id}-${session.done}-${item.taught ? 't' : ''}`} canSwipe={shown} onSwipe={g => grade(g, true)} labels={t('grades')}>
+      <SwipeCard key={`${item.id}-${session.done}-${item.taught ? 't' : ''}`} canSwipe={shown} onSwipe={g => grade(g, true)} labels={t('grades')}>
       <div className={`tango ${turning ? 'turn' : ''}`} onClick={reveal}
         role={open ? undefined : 'button'} aria-label={open ? undefined : t('showAnswerBtn')}
         style={{ cursor: open ? 'default' : 'pointer' }}>
-        <div className="tango-meta"><LevelTag level={w.level} /></div>
-        {open && w.reading && <div className="tango-reading is-top jp" lang="ja">{w.reading}</div>}
-        <div className="tango-word" style={{ fontSize: wordSize(w.kanji) }}>{w.kanji}</div>
-
-        {open ? (
-          <>
-            {roma && w.romaji && <span className="roma" style={{ textAlign: 'center' }}>{w.romaji}</span>}
-            <div className="tango-meaning">{meaningOf(w, lang)}</div>
-            {w.hint && lang === 'en' && <div className="tango-hint">{w.hint}</div>}
-            <div className="tango-sounds">
-              <WordVoice word={w} label={t('listen')} text={t('wordBtn')} />
-              {w.example_jp && <WordVoice word={w} part="sentence" label={t('listenSentence')} text={t('sentenceBtn')} />}
-              <AnimeButton word={w} />
-              <button type="button" className="word-voice is-pill" aria-label={t('moreLabel')} {...wordLink(w)}>
-                <Icon name="book" size={18} /><span>{t('moreBtn')}</span>
-              </button>
-            </div>
-            {w.example_jp && (
-              <>
-                <p className="example-jp ex-line tango-ex" dir="ltr"><Example text={`「${w.example_jp}」`} target={w.example_target} />
-                  {roma && w.example_romaji && <span className="roma">{w.example_romaji}</span>}</p>
-                <p className="example-en" dir="auto">{exampleOf(w, lang)}</p>
-              </>
-            )}
-          </>
-        ) : (
-          <p className="tango-prompt">{t('sayIt')}</p>
-        )}
+        <face.Front item={item} open={open} />
+        {open ? <face.Back item={item} roma={roma} /> : <p className="tango-prompt">{face.prompt ? face.prompt(rs) : t('sayIt')}</p>}
       </div>
       </SwipeCard>
       </AnimatePresence>
@@ -277,6 +279,7 @@ export default function ReviewTab({ onDone, onQuiz }) {
       ) : (
         <Press className="btn" onClick={reveal}>{t('showAnswerBtn')}</Press>
       )}
+      </>}
     </div>
   )
 }

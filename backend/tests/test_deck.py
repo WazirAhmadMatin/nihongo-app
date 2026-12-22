@@ -1,0 +1,268 @@
+"""The one review deck: words, IT words, kanji and kana on one schedule, and moving old progress into it."""
+import os
+import sqlite3
+import subprocess
+import sys
+from datetime import timedelta
+
+import pytest
+
+import deck
+import items
+import it_japanese
+import kana
+import kanji
+import userdb
+import vocab
+
+
+def _due_now(uid):
+    with userdb.conn() as c:
+        c.execute("UPDATE cards SET due='2000-01-01' WHERE user_id=?", (uid,))
+
+
+def _cards(uid):
+    with userdb.conn() as c:
+        return {r["word_id"]: dict(r) for r in c.execute("SELECT * FROM cards WHERE user_id=?", (uid,))}
+
+
+def test_ids_say_their_kind():
+    assert [items.kind_of(x) for x in ("N5-0001", "U12", "IT-V-0001", "K:日", "A:あ", "G-N4-012")] == \
+        ["word", "word", "it", "kanji", "kana", "grammar"]
+    assert items.text_of("K:日") == "日" and items.text_of("N5-0001") == "N5-0001"
+
+
+def test_one_deck_holds_every_kind(client, user):
+    uid, h = user
+    word = next(w for w in vocab.WORDS if w["kanji"] == "明日")
+    client.post("/review/add", json={"word_id": word["id"]}, headers=h)
+    client.post("/kanji/lesson/done", json={"kanji": ["日"]}, headers=h)
+    client.post("/kana/finish", json={"lesson": "H1", "correct": 5, "total": 5, "right": list("あいうえお")}, headers=h)
+    _due_now(uid)
+    d = client.get("/deck?limit=100", headers=h).json()
+    due = [x for x in d["items"] if not (x["is_new"] and x["id"] not in _cards(uid))]
+    kinds = d["kinds"]
+    assert kinds["kana"] == 5 and kinds["kanji"] == 1 and kinds["word"] >= 1 and d["due"] == sum(kinds.values()) == len(due)
+    assert client.get("/me", headers=h).json()["today"] | {"done": 0, "quizzes": 0} == \
+        {"due": d["due"], "new": d["new"], "kinds": kinds, "done": 0, "quizzes": 0}
+    by = {x["id"]: x for x in d["items"]}
+    # each card is tied to the others: the word to its kanji, the kanji to its words
+    assert {"id": "K:日", "in_cards": True}.items() <= next(x for x in by[word["id"]]["links"] if x["label"] == "日").items()
+    assert by["K:日"]["links"][0]["in_cards"] and by["K:日"]["questions"]
+    assert by["A:あ"]["kana"]["r"] == "a"
+    # only the letters, for a learner still on the alphabet
+    only = client.get("/deck?kinds=kana", headers=h).json()
+    assert {x["kind"] for x in only["items"]} == {"kana"} and only["new"] == 0
+
+
+def test_every_kind_is_graded_on_the_same_schedule(client, user):
+    uid, h = user
+    w = client.get("/deck", headers=h).json()["items"][0]["id"]
+    client.post("/review/add", json={"word_id": w}, headers=h)
+    client.post("/kanji/lesson/done", json={"kanji": ["日"]}, headers=h)
+    client.post("/kana/finish", json={"lesson": "H1", "correct": 1, "total": 1, "right": ["あ"]}, headers=h)
+    with userdb.conn() as c:
+        c.execute("UPDATE cards SET ivl=10, reps=3, ease=2.5, due='2000-01-01' WHERE user_id=?", (uid,))
+    before = client.get("/me", headers=h).json()["today"]
+    waits = [client.post("/review/grade", json=body, headers=h).json()["interval"] for body in (
+        {"word_id": w, "grade": 2}, {"word_id": "A:あ", "grade": 2},
+        {"word_id": "K:日", "results": {"meaning": True, "reading": True, "word": True, "write": True}})]
+    assert waits == [25, 25, 25]
+    after = client.get("/me", headers=h).json()["today"]
+    assert after["done"] == before["done"] + 3 and _cards(uid)["K:日"]["mastered"]
+    with userdb.conn() as c:                   # one answer log too
+        log = {r["word_id"]: r["kind"] for r in c.execute("SELECT word_id, kind FROM reviews WHERE user_id=?", (uid,))}
+    assert log["A:あ"] == "srs:kana" and log["K:日"] == "srs:kanji" and log[w] == "srs"
+
+
+def test_a_missed_kanji_comes_back_with_fresh_questions(client, user):
+    uid, h = user
+    client.post("/kanji/lesson/done", json={"kanji": ["日"]}, headers=h)
+    with userdb.conn() as c:                   # a review that would not ask for writing
+        c.execute("UPDATE cards SET ivl=3, reps=2, due='2000-01-01' WHERE user_id=? AND word_id='K:日'", (uid,))
+    q = client.get("/deck", headers=h).json()["items"][0]["questions"]
+    assert "write" not in {x["type"] for x in q}
+    r = client.post("/review/grade", json={"word_id": "K:日", "results": {"meaning": False}}, headers=h).json()
+    assert r["again"] and "write" in {x["type"] for x in r["item"]["questions"]}
+    assert client.get("/me", headers=h).json()["today"]["kinds"]["kanji"] == 1       # still due today
+    r = client.post("/review/grade", json={"word_id": "K:日", "results": {
+        "meaning": True, "reading": True, "word": True, "write": True}}, headers=h).json()
+    assert r["passed"] and r["interval"] == 1
+    assert "kanji" not in client.get("/me", headers=h).json()["today"]["kinds"]
+
+
+def test_bad_grades_are_refused(client, user):
+    _, h = user
+    client.post("/kanji/lesson/done", json={"kanji": ["日"]}, headers=h)
+    post = lambda **b: client.post("/review/grade", json=b, headers=h).status_code
+    assert post(word_id="K:日", grade=2) == 400                 # a kanji is graded by its checks
+    assert post(word_id="N5-0001") == 400 and post(word_id="N5-0001", grade=7) == 400
+    assert post(word_id="K:x", results={"meaning": True}) == 404 and post(word_id="A:x", grade=2) == 404
+    assert post(word_id="K:月", results={"meaning": True}) == 404     # not learned yet
+    assert post(word_id="G-N4-001", grade=2) == 404                  # no grammar section yet
+
+
+def test_kana_and_kanji_do_not_count_as_words(client, user):
+    uid, h = user
+    client.post("/kanji/lesson/done", json={"kanji": ["日"]}, headers=h)
+    client.post("/kana/finish", json={"lesson": "H1", "correct": 1, "total": 1, "right": ["あ"]}, headers=h)
+    with userdb.conn() as c:
+        c.execute("DELETE FROM cards WHERE user_id=? AND kind='word'", (uid,))
+        c.execute("UPDATE cards SET ivl=30, due='2000-01-01' WHERE user_id=?", (uid,))
+    new = client.get("/me", headers=h).json()["today"]["new"]
+    client.post("/review/grade", json={"word_id": "A:あ", "grade": 0}, headers=h)
+    import rewards
+    with userdb.conn() as c:
+        f = rewards.Facts(c, uid)
+        assert f.known == 0 and f.met_ids == set()
+    me = client.get("/me", headers=h).json()
+    assert me["today"]["new"] == new and me["home"]["known"] == 0 and me["home"]["town"] == []
+    s = client.get("/stats", headers=h).json()
+    assert s["most_missed"] == [] and sum(x["known"] + x["learning"] for x in s["levels"]) == 0
+    assert client.get("/words?mine=1", headers=h).json()["total"] == 0
+
+
+def test_kana_cards_follow_the_course(client, user):
+    uid, h = user
+    day = userdb.today(userdb.get_user(uid))
+    wait = lambda k: (_cards(uid)[f"A:{k}"]["due"], _cards(uid)[f"A:{k}"]["lapses"])
+    fin = lambda **b: client.post("/kana/finish", json={"correct": 1, "total": 1, **b}, headers=h)
+    fin(lesson="H1", missed=["あ"], right=["い"])
+    assert wait("あ")[0] == (day + timedelta(days=1)).isoformat() and wait("い")[0] == (day + timedelta(days=4)).isoformat()
+    # a test adds only what was missed; a right answer there on a card not due yet changes nothing
+    fin(lesson="HT", missed=["ぬ"], right=["い", "か"])
+    have = _cards(uid)
+    assert "A:ぬ" in have and "A:か" not in have and wait("い")[0] == (day + timedelta(days=4)).isoformat()
+    # a grade in the deck keeps the course's weak letters up to date
+    client.post("/review/grade", json={"word_id": "A:い", "grade": 0}, headers=h)
+    assert "い" in client.get("/kana", headers=h).json()["weak"]
+    assert client.get("/me", headers=h).json()["kana"]["cards"] == 3
+
+
+def test_item_states(client, user):
+    uid, h = user
+    client.post("/kanji/lesson/done", json={"kanji": ["日"]}, headers=h)
+    client.post("/review/grade", json={"word_id": "N5-0001", "grade": 2}, headers=h)
+    s = userdb.item_states(uid, ["K:日", "N5-0001", "G-N4-001"])
+    assert s["K:日"]["in_deck"] and s["K:日"]["state"] == "learning" and s["N5-0001"]["state"] == "known"
+    assert s["G-N4-001"] == {"state": "new", "in_deck": False, "due": None, "interval": 0, "reps": 0}
+
+
+def test_a_new_kind_only_needs_an_entry(client, user, monkeypatch):
+    """Room for grammar: one Kind, and the queue, the counts and grading include it"""
+    uid, h = user
+    point = {"id": "G-N4-001", "pattern": "〜ながら"}
+    monkeypatch.setitem(deck.KINDS, "grammar", deck.Kind(
+        load=lambda uid, ids: {i: point for i in ids if i == point["id"]},
+        face=lambda g, card: {"grammar": g, "seen": card["reps"]}, links=lambda g: []))
+    userdb.add_card(uid, point["id"])
+    x = next(x for x in client.get("/deck", headers=h).json()["items"] if x["kind"] == "grammar")
+    assert x["grammar"]["pattern"] == "〜ながら" and x["seen"] == 0
+    r = client.post("/review/grade", json={"word_id": point["id"], "grade": 3}, headers=h).json()
+    assert r["interval"] == 4 and "grammar" not in client.get("/me", headers=h).json()["today"]["kinds"]
+
+
+# ── Old progress ──────────────────────────────────────────────────────────────
+@pytest.fixture
+def old_user(user):
+    """A learner from before the one deck: rows as the old app wrote them"""
+    uid, h = user
+    day = userdb.today(userdb.get_user(uid))
+    iso = lambda n: (day + timedelta(days=n)).isoformat()
+    with userdb.conn() as c:
+        for ch, step, due, last, lapses, mastered, locked in (
+                ("日", 0, 1, None, 0, None, None), ("月", 3, 5, -16, 1, None, None),
+                ("木", 4, 30, -30, 0, iso(-30), None), ("山", 5, 0, -120, 0, iso(-200), iso(-120))):
+            c.execute("INSERT INTO kanji_cards(user_id, kanji, step, due, learned, last, lapses, mastered, locked) "
+                      "VALUES (?,?,?,?,?,?,?,?,?)", (uid, ch, step, iso(due), iso(-300), iso(last) if last else None,
+                                                     lapses, mastered, locked))
+    return uid, h, iso
+
+
+def test_old_kanji_keep_due_day_wait_and_mastery(client, old_user):
+    uid, h, iso = old_user
+    for _ in range(2):                                     # every start may run it: never twice
+        with userdb.conn() as c:
+            userdb._kanji_into_cards(c)
+    have = {k: v for k, v in _cards(uid).items() if v["kind"] == "kanji"}
+    assert {k: (v["ivl"], v["due"], v["lapses"]) for k, v in have.items()} == {
+        "K:日": (1, iso(1), 0), "K:月": (21, iso(5), 1), "K:木": (60, iso(30), 0), "K:山": (120, iso(0), 0)}
+    assert have["K:木"]["mastered"] == iso(-30) and have["K:山"]["locked"] == iso(-120)
+    o = client.get("/kanji", headers=h).json()
+    assert o["learned"] == 4 and o["mastered"] == 2 and o["locked"] == 1 and o["due"] == 1
+    # reviewed since the move: a later start doesn't put the old state back
+    client.post("/review/grade", json={"word_id": "K:山", "results": {"meaning": True}}, headers=h)
+    with userdb.conn() as c:
+        userdb._kanji_into_cards(c)
+    assert _cards(uid)["K:山"]["ivl"] == 300
+    client.post("/reset", headers=h)                       # and a reset stays a reset
+    with userdb.conn() as c:
+        userdb._kanji_into_cards(c)
+    assert _cards(uid) == {}
+
+
+def test_old_it_words_keep_their_schedule_and_answers(client, user, monkeypatch):
+    uid, h = user
+    monkeypatch.setenv("ADMIN_CHAT_ID", str(uid))
+    v = it_japanese.VOCAB["IT-V-0001"]
+    old = userdb.add_my_word(uid, v["term"], v["reading"], v["meaning"])
+    mine = userdb.add_my_word(uid, "猫舌", "ねこじた", "can't eat hot food")
+    userdb.grade(uid, old["id"], 3)
+    with userdb.conn() as c:
+        c.execute("INSERT INTO counters(user_id, key, value) VALUES (?,?,?)", (uid, "itword:IT-V-0001", int(old["id"][1:])))
+        userdb._it_words_into_cards(c)
+    have = _cards(uid)
+    assert old["id"] not in have and have["IT-V-0001"]["kind"] == "it" and have["IT-V-0001"]["ivl"] == 4
+    assert [w["id"] for w in userdb.my_words(uid)] == [mine["id"]] and mine["id"] in have
+    r = client.get("/words/IT-V-0001", headers=h).json()["me"]
+    assert r["state"] == "known" and r["answers"] == 1
+
+
+def test_old_kana_lessons_become_cards_a_few_a_day(client, user):
+    uid, h = user
+    other = uid + 1
+    userdb.ensure_user(other)
+    lessons = [L for L in kana.LESSONS if L["kind"] not in ("check", "test")]
+    with userdb.conn() as c:
+        put = lambda u, k, v: c.execute("INSERT INTO counters(user_id, key, value) VALUES (?,?,?) "
+                                        "ON CONFLICT(user_id, key) DO UPDATE SET value=excluded.value", (u, k, v))
+        for L in lessons:
+            put(uid, f"kana:l:{L['id']}", 90)
+        put(uid, "kana:l:H2", 20)                          # not passed
+        put(uid, "kana:m:あ", 2)
+        put(other, "kana:choice", 2); put(other, "kana:l:H1", 90)      # "I can read kana already"
+        userdb._kana_into_cards(c)
+    have = _cards(uid)
+    assert len(have) == len(kana.ITEMS) - 5 and "A:か" not in have and _cards(other) == {}
+    day = userdb.today(userdb.get_user(uid))
+    assert have["A:あ"]["due"] == (day + timedelta(days=1)).isoformat() and have["A:あ"]["ivl"] == 1
+    per_day = {}
+    for x in have.values():
+        per_day[x["due"]] = per_day.get(x["due"], 0) + 1
+    assert min(per_day) > day.isoformat() and max(per_day.values()) <= 10
+
+
+def test_a_server_starts_on_a_database_from_before_the_deck(tmp_path):
+    """The move runs while userdb is being imported, so it is tried the same way: a fresh process"""
+    path = tmp_path / "old.sqlite"
+    c = sqlite3.connect(path)
+    c.executescript("""
+        CREATE TABLE cards (user_id INTEGER, word_id TEXT, reps INTEGER DEFAULT 0, ivl REAL DEFAULT 0, ease REAL DEFAULT 2.5,
+            due TEXT, lapses INTEGER DEFAULT 0, added TEXT, last_review REAL, PRIMARY KEY (user_id, word_id));
+        CREATE TABLE kanji_cards (user_id INTEGER, kanji TEXT, step INTEGER DEFAULT 0, due TEXT, learned TEXT, last TEXT,
+            lapses INTEGER DEFAULT 0, mastered TEXT, locked TEXT, PRIMARY KEY (user_id, kanji));
+        CREATE TABLE counters (user_id INTEGER, key TEXT, value INTEGER DEFAULT 0, PRIMARY KEY (user_id, key));
+        INSERT INTO cards(user_id, word_id, reps, ivl, due) VALUES (5, 'N5-0001', 2, 3, '2026-01-01'), (5, 'U1', 1, 1, '2026-01-01');
+        INSERT INTO kanji_cards(user_id, kanji, step, due) VALUES (5, '日', 2, '2026-01-01');
+        INSERT INTO counters VALUES (5, 'kana:l:H1', 90), (5, 'itword:IT-V-0001', 1);""")
+    c.close()
+    env = {k: v for k, v in os.environ.items() if k != "DATABASE_URL"} | {"USER_DB": str(path)}
+    for _ in range(2):
+        r = subprocess.run([sys.executable, "-c", "import userdb"], cwd=os.path.dirname(os.path.dirname(__file__)),
+                           env=env, capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr
+    c = sqlite3.connect(path)
+    got = {r[0]: r[1:] for r in c.execute("SELECT word_id, kind, ivl FROM cards")}
+    c.close()
+    assert got["N5-0001"] == ("word", 3) and got["IT-V-0001"] == ("it", 1) and got["K:日"] == ("kanji", 7)
+    assert sum(k.startswith("A:") for k in got) == 5 and "U1" not in got

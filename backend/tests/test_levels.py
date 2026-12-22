@@ -218,6 +218,6 @@ def test_kanji_lessons_bring_words_of_the_next_level(client, locked_user):
     n4, n3 = first("N4"), first("N3")
     r = client.post("/kanji/lesson/done", json={"kanji": [n4, n3]}, headers=h).json()
     with userdb.conn() as c:
-        levels = {vocab.BY_ID[x[0]]["level"] for x in c.execute("SELECT word_id FROM cards WHERE user_id=?", (uid,))}
+        levels = {vocab.BY_ID[x[0]]["level"] for x in c.execute("SELECT word_id FROM cards WHERE user_id=? AND kind='word'", (uid,))}
     assert kanji.words_of(n4)[0]["kanji"] in r["words_added"]       # the next level's word came along
     assert "N4" in levels and "N3" not in levels                     # but nothing from further up

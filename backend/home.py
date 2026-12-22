@@ -65,7 +65,7 @@ def needs_onboarding(uid: int) -> bool:
     with conn() as c:
         if _counter(c, uid, "goal") or _counter(c, uid, "onboarded"):
             return False
-        return not c.execute("SELECT 1 FROM cards WHERE user_id=? LIMIT 1", (uid,)).fetchone()
+        return not c.execute(f"SELECT 1 FROM cards WHERE user_id=? AND {userdb.WORD_CARDS} LIMIT 1", (uid,)).fetchone()
 
 
 def onboard(uid: int, goal: str, minutes: int, reminder: str | None, exam_date: str | None,
@@ -147,7 +147,7 @@ def word_done(uid: int, user: dict) -> dict:
 def town(uid: int) -> list[dict]:
     """The last words you got right: they appear as signs in the town picture."""
     with conn() as c:
-        rows = c.execute("""SELECT word_id, MAX(ts) AS t FROM reviews WHERE user_id=? AND correct=1
+        rows = c.execute(f"""SELECT word_id, MAX(ts) AS t FROM reviews WHERE user_id=? AND correct=1 AND {userdb.WORD_ANSWERS}
                             GROUP BY word_id ORDER BY t DESC LIMIT ?""", (uid, TOWN_WORDS * 3)).fetchall()
     out = []
     for r in rows:
@@ -182,7 +182,7 @@ def promise(uid: int, user: dict, goal: str | None, known: int) -> dict | None:
 def summary(uid: int, user: dict) -> dict:
     with conn() as c:
         known = sum(userdb.known_per_level(c, uid).values())
-        kanji_read = c.execute("SELECT COUNT(*) FROM kanji_cards WHERE user_id=?", (uid,)).fetchone()[0]
+        kanji_read = c.execute("SELECT COUNT(*) FROM cards WHERE user_id=? AND kind='kanji'", (uid,)).fetchone()[0]
     goal = goal_of(uid)
     per_day = user.get("new_per_day") or 10
     return {"known": known, "kanji": kanji_read, "town": town(uid), "word": word_of_day(uid, user),

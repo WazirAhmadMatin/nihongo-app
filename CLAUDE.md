@@ -7,6 +7,9 @@ kana course, kanji section, IT Japanese). Users must join the channel @NihongoLa
 - `backend/`: FastAPI + python-telegram-bot, deployed on Vercel (webhook). Entry `main.py`, bot `bot.py`.
 - `frontend/`: React + Vite Mini App, deployed on Vercel.
 - User progress: Neon Postgres in production (`DATABASE_URL`), SQLite locally and in tests.
+- Reviews: one deck for every kind of item (word, IT word, kanji, kana; grammar next). Ids say the kind
+  (`backend/items.py`), all share `userdb.schedule` and the `cards` table; a new kind is one entry in
+  `backend/deck.py` and one card face in `frontend/src/review/faces.jsx`.
 - Vocabulary: `backend/data/jlpt_vocab.sqlite` (read-only, shipped with the backend).
 - Voices: Style-Bert-VITS2 in GitHub Actions ("Voices (natural)" workflow, `voices-sbv2.yml`).
   Cast: 小春音アミ よふかし (narrator), ささやきB (second woman), JVNV M1 (man), tune=calm.
