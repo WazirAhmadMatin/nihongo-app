@@ -12,7 +12,7 @@ export const GS = {
     fill: 'Which one fits?', right: 'Right!', wrong: 'Not quite.', again: 'One more try', comesBack: 'This one comes back at the end.',
     leave: 'Leave the lesson? This lesson will start over next time.',
     done: 'Lesson done!', score: (a, b) => `${a} of ${b} right the first time`,
-    toDeck: 'These points are in your reviews now. The first one comes tomorrow.', nextLesson: 'Next lesson', paw: n => `+${n} paw points`,
+    toDeck: 'These points are in your reviews now. The first one comes tomorrow.', nextLesson: 'Next lesson',
     saveFailed: "Couldn't save your result.", retry: 'Try again',
     // Lessons with practice (Play.jsx)
     tapToAdd: 'Tap it and see what changes', tapAgain: 'Tap it again to compare', nextWord: 'Next word', seeForms: 'See its forms',
@@ -34,12 +34,12 @@ export const GS = {
     start: 'شروع', go: 'درس بعدی', allDone: 'همهٔ درس‌ها تمام شد', allDoneSub: 'نکته‌های دستوری در مرورها برمی‌گردند.',
     lesson: n => `درس ${n}`, points: n => `${n} نکته`, best: n => `بهترین نتیجه ${n}٪`, extra: 'دستور زبان تکمیلی',
     lockedLevel: lv => `این درس‌ها همراه با سطح \u2068${lv}\u2069 باز می‌شوند.`,
-    startLesson: 'شروع درس', check: 'تمرین سریع', next: 'بعدی', toQuiz: 'آماده‌ام، از من بپرسید', backHome: 'همهٔ درس‌ها', backToday: 'برگشت به امروز',
+    startLesson: 'شروع درس', check: 'تمرین سریع', next: 'بعدی', toQuiz: 'آماده‌ام، از من بپرسید', backHome: 'همهٔ درس‌ها', backToday: 'برگشت به صفحهٔ امروز',
     form: 'طرز ساخت', note: 'خوب است بدانید', examples: 'مثال‌ها', compare: 'مقایسه کنید با', from: t => `از درسِ «${t}»`,
     fill: 'کدام گزینه در جای خالی می‌نشیند؟', right: 'درست است!', wrong: 'درست نیست.', again: 'یک بار دیگر', comesBack: 'این سؤال در پایان دوباره می‌آید.',
     leave: 'از درس خارج می‌شوید؟ دفعهٔ بعد این درس از اول شروع می‌شود.',
     done: 'درس تمام شد!', score: (a, b) => `بار اول به ${a} سؤال از ${b} سؤال درست جواب دادید`,
-    toDeck: 'این نکته‌ها به مرورهای شما اضافه شدند. اولین مرور فرداست.', nextLesson: 'درس بعدی', paw: n => `+${n} امتیاز پنجه`,
+    toDeck: 'این نکته‌ها به مرورهای شما اضافه شدند. اولین مرور فرداست.', nextLesson: 'درس بعدی',
     saveFailed: 'نتیجه ذخیره نشد.', retry: 'دوباره امتحان کنید',
     // Lessons with practice (Play.jsx)
     tapToAdd: 'روی آن بزنید و ببینید چه چیزی عوض می‌شود', tapAgain: 'برای مقایسه دوباره بزنید', nextWord: 'کلمهٔ بعدی', seeForms: 'شکل‌هایش را ببینید',

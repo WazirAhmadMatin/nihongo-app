@@ -1,0 +1,861 @@
+# G-N1-001
+ドアが開[あ]く{が早[はや]いか}、猫[ねこ]は外[そと]へ飛[と]び出[だ]した。 | No sooner had the door opened than the cat shot outside. | در باز نشده، گربه پرید بیرون. | own
+電車[でんしゃ]が止[と]まる{が早[はや]いか}、彼[かれ]は走[はし]り出[だ]した。 | No sooner had the train stopped than he started running. | قطار نایستاده، او شروع کرد به دویدن. | own
+妹[いもうと]は布団[ふとん]に入[はい]る{が早[はや]いか}、眠[ねむ]ってしまった。 | No sooner had my sister got into bed than she was asleep. | خواهر کوچکم به رختخواب نرفته، خوابش برد. | own
+彼女[かのじょ]は電話[でんわ]を切[き]る{が早[はや]いか}、部屋[へや]を出[で]て行[い]った。 | No sooner had she hung up than she left the room. | گوشی را نگذاشته، از اتاق بیرون رفت. | own
+授業[じゅぎょう]が終[お]わる{が早[はや]いか}、学生[がくせい]たちは食堂[しょくどう]へ急[いそ]いだ。 | No sooner had the class ended than the students hurried to the cafeteria. | کلاس تمام نشده، دانشجوها به طرف سلف دویدند. | own
+子[こ]どもは箱[はこ]を受[う]け取[と]る{が早[はや]いか}、リボンをほどいた。 | No sooner had the child been handed the box than they undid the ribbon. | بچه جعبه را نگرفته، روبانش را باز کرد. | own
+# G-N1-002
+座[すわ]る{や否[いな]や}、眠[ねむ]り込[こ]んでしまった。 | As soon as I sat down, I fell asleep. | تا نشستم، خوابم برد. | tatoeba 10668595 small_snow, CM
+彼[かれ]は警官[けいかん]を見[み]る{や否[いな]や}逃亡[とうぼう]した。 | As soon as he saw the policeman, he ran away. | تا چشمش به پلیس افتاد فرار کرد. | tatoeba 2261629 tommy_san, CK
+その一行[いっこう]が出発[しゅっぱつ]する{やいなや}、雨[あめ]が降[ふ]り出[だ]した。 | The party had no sooner started than it began to rain. | تا آن گروه راه افتاد، باران گرفت. | tatoeba 212330 bunbuku, CK
+一人[ひとり]になる{や否[いな]や}、彼女[かのじょ]はその手紙[てがみ]を開[ひら]いた。 | The moment she was alone she opened the letter. | تا تنها شد، نامه را باز کرد. | tatoeba 190475 tommy__san, CH
+家[いえ]に着[つ]く{やいなや}、彼[かれ]は床[ゆか]に倒[たお]れ込[こ]んだ。 | On arriving home, he laid himself on the floor. | تا به خانه رسید، روی زمین ولو شد. | tatoeba 187065 tommy__san, auxitt
+トムは目覚[めざ]まし時計[どけい]が鳴[な]る{や否[いな]や}、ベッドから飛[と]び起[お]きた。 | Tom jumped out of bed as soon as the alarm clock went off. | تا ساعت زنگ زد، تام از تخت پرید پایین. | tatoeba 8659812 bunbuku, CK
+# G-N1-003
+トムとメアリーは、二人[ふたり]とも部屋[へや]に入[はい]る{なり}話[はな]し始[はじ]めた。 | Tom and Mary started talking as soon as they both entered the room. | تام و مری تا وارد اتاق شدند شروع کردند به حرف زدن. | tatoeba 11782633 bunbuku, CK
+彼[かれ]は立[た]ち上[あ]がる{なり}、倒[たお]れてしまった。 | The instant he stood up, he collapsed. | تا بلند شد، افتاد زمین. | own
+母[はは]は電話[でんわ]に出[で]る{なり}、笑[わら]い出[だ]した。 | The instant my mother answered the phone, she burst out laughing. | مادرم تا گوشی را برداشت، زد زیر خنده. | own
+犬[いぬ]は私[わたし]を見[み]つける{なり}、走[はし]ってきた。 | The instant the dog spotted me, it came running. | سگ تا مرا دید، دوید طرفم. | own
+弟[おとうと]は朝[あさ]出[で]て行[い]った{なり}、まだ帰[かえ]らない。 | My brother went out in the morning and still hasn't come back. | برادر کوچکم صبح رفته و هنوز برنگشته. | own
+社長[しゃちょう]は会議室[かいぎしつ]に入[はい]る{なり}、大声[おおごえ]でどなった。 | The instant the president entered the meeting room, he started shouting. | رئیس شرکت تا وارد اتاق جلسه شد، شروع کرد به داد زدن. | own
+# G-N1-004
+お金[かね]が入[はい]る{そばから}、すぐ使[つか]ってしまうんだ。 | I spend money as soon as I get it. | هنوز پول به دستم نرسیده، خرجش می‌کنم. | tatoeba 9191453 bunbuku, CK
+作[つく]る{そばから}、子[こ]どもたちが食[た]べてしまう。 | As fast as I make them, the children eat them up. | هنوز درست نکرده‌ام، بچه‌ها می‌خورند. | own
+机[つくえ]をふく{そばから}、ほこりがたまる。 | No sooner do I wipe the desk than dust gathers again. | هنوز میز را پاک نکرده، دوباره خاک می‌نشیند. | own
+注意[ちゅうい]する{そばから}、また同[おな]じ間違[まちが]いをする。 | No sooner do I warn them than they make the same mistake again. | هنوز به او تذکر نداده‌ام، باز همان اشتباه را می‌کند. | own
+洗[あら]った{そばから}、子[こ]どもが服[ふく]を汚[よご]す。 | No sooner do I wash the clothes than the children get them dirty. | هنوز لباس‌ها را نشسته‌ام، بچه‌ها دوباره کثیفشان می‌کنند. | own
+庭[にわ]の草[くさ]は、抜[ぬ]く{そばから}また生[は]えてくる。 | No sooner do I pull out the weeds than they grow back. | علف‌های حیاط را هنوز نکنده، دوباره درمی‌آید. | own
+# G-N1-005
+トムが去[さ]っ{てからという}もの、とても寂[さび]しくてね。 | Since Tom has left, I've been very lonely. | از وقتی تام رفته، خیلی تنها شده‌ام. | tatoeba 9162696 small_snow, CK
+帰国[きこく]し{てからという}もの、すごく忙[いそが]しいんだよ。 | I've been very busy since I returned from abroad. | از وقتی به کشورم برگشته‌ام، سرم خیلی شلوغ است. | tatoeba 9066319 bunbuku, CK
+新[しん]学期[がっき]が始[はじ]まっ{てからという}もの、とっても忙[いそが]しいの。 | I've been very busy since the new term started. | از وقتی ترم جدید شروع شده، سرم خیلی شلوغ است. | tatoeba 145301 bunbuku, CK
+フルタイムで働[はたら]くようになっ{てからという}もの、たくさんの趣味[しゅみ]を手放[てばな]した。 | After I started working full-time, a lot of my hobbies fell by the wayside. | از وقتی تمام‌وقت کار می‌کنم، خیلی از سرگرمی‌هایم را کنار گذاشته‌ام. | tatoeba 11858121 small_snow, ddnktr
+犬[いぬ]を飼[か]っ{てからというもの}、毎朝[まいあさ]散歩[さんぽ]をしている。 | Ever since I got a dog, I've been going for a walk every morning. | از وقتی سگ آورده‌ام، هر روز صبح پیاده‌روی می‌کنم. | own
+この町[まち]に来[き]{てからというもの}、よく眠[ねむ]れるようになった。 | Ever since I came to this town, I've been sleeping well. | از وقتی به این شهر آمده‌ام، خوب می‌خوابم. | own
+# G-N1-006
+雨[あめ]がやんだ{とみるや}、子[こ]どもたちは外[そと]へ飛[と]び出[だ]した。 | The moment they saw that the rain had stopped, the children rushed outside. | بچه‌ها همین که دیدند باران بند آمده، دویدند بیرون. | own
+だれも見[み]ていない{とみるや}、猫[ねこ]は魚[さかな]を取[と]った。 | The moment the cat saw that no one was looking, it took the fish. | گربه همین که دید کسی نگاه نمی‌کند، ماهی را قاپید. | own
+勝[か]てない{とみるや}、彼[かれ]は試合[しあい]をやめてしまった。 | The moment he saw that he couldn't win, he quit the match. | همین که دید نمی‌تواند ببرد، بازی را رها کرد. | own
+客[きゃく]が買[か]いそうだ{とみると}、店員[てんいん]はすぐ話[はな]しかけてきた。 | Seeing that the customer looked likely to buy, the clerk came over at once. | فروشنده همین که دید مشتری خریدار است، فوری سر صحبت را باز کرد. | own
+私[わたし]が一人[ひとり]だ{とみるや}、男[おとこ]は近[ちか]づいてきた。 | The moment he saw that I was alone, the man came closer. | مرد همین که دید تنها هستم، نزدیک شد. | own
+相手[あいて]が弱[よわ]い{とみると}、彼[かれ]の態度[たいど]は急[きゅう]に大[おお]きくなる。 | When he sees that the other person is weak, he suddenly turns arrogant. | همین که می‌بیند طرف مقابل ضعیف است، یک‌دفعه گستاخ می‌شود. | own
+# G-N1-007
+東京[とうきょう]{を皮切[かわき]りに}、五[いつ]つの町[まち]で展覧会[てんらんかい]を開[ひら]く。 | Starting with Tokyo, we will hold the exhibition in five cities. | نمایشگاه را در پنج شهر برگزار می‌کنیم و از توکیو شروع می‌کنیم. | own
+この曲[きょく]{を皮切[かわき]りに}、彼女[かのじょ]の歌[うた]は次々[つぎつぎ]に売[う]れた。 | Starting with this song, her songs became hits one after another. | با این آهنگ شروع شد و ترانه‌هایش یکی پس از دیگری گل کرد. | own
+日本[にほん]{を皮切[かわき]りに}、アジアの国々[くにぐに]を旅[たび]した。 | Starting with Japan, I traveled around the countries of Asia. | سفرم به کشورهای آسیا را از ژاپن شروع کردم. | own
+スミスさんの質問[しつもん]{を皮切[かわき]りに}、みんなが手[て]を挙[あ]げ始[はじ]めた。 | Starting with Smith's question, everyone began to raise their hands. | با سؤال اسمیت شروع شد و همه یکی‌یکی دستشان را بلند کردند. | own
+明日[あした]の試合[しあい]{を皮切[かわき]りに}、一[いっ]か月[げつ]の大会[たいかい]が始[はじ]まる。 | Tomorrow's match kicks off a month-long tournament. | رقابت‌های یک‌ماهه با مسابقهٔ فردا آغاز می‌شود. | own
+その会社[かいしゃ]は、パンの店[みせ]{を皮切[かわき]りに}、いろいろな商売[しょうばい]を始[はじ]めた。 | Starting with a bakery, the company went into all kinds of business. | آن شرکت از یک نانوایی شروع کرد و بعد سراغ کسب‌وکارهای گوناگون رفت. | own
+# G-N1-008
+今月[こんげつ]{を限[かぎ]りに}、この店[みせ]は閉[し]まる。 | This shop will close for good at the end of this month. | این مغازه آخر این ماه برای همیشه بسته می‌شود. | own
+今日[きょう]{を限[かぎ]りに}、彼[かれ]には会[あ]わない。 | From today on, I will never see him again. | امروز آخرین بار بود؛ دیگر او را نمی‌بینم. | own
+この冬[ふゆ]{を限[かぎ]りに}、古[ふる]い列車[れっしゃ]は姿[すがた]を消[け]す。 | This winter is the last for the old trains. | این زمستان آخرین زمستان قطارهای قدیمی است. | own
+彼女[かのじょ]は、昨日[きのう]の舞台[ぶたい]{を限[かぎ]りに}歌[うた]をやめた。 | She gave up singing after yesterday's performance. | اجرای دیروز آخرین اجرایش بود و خوانندگی را کنار گذاشت. | own
+声[こえ]{を限[かぎ]りに}、友達[ともだち]の名前[なまえ]を呼[よ]んだ。 | I called my friend's name at the top of my voice. | با تمام صدایم اسم دوستم را فریاد زدم. | own
+三月[さんがつ]{を限[かぎ]りに}、三十年[さんじゅうねん]勤[つと]めた会社[かいしゃ]を辞[や]めます。 | At the end of March, I will leave the company where I have worked for thirty years. | آخر ماه مارس از شرکتی که سی سال در آن کار کرده‌ام می‌روم. | own
+# G-N1-009
+細部[さいぶ]{に至[いた]るまで}全[すべ]てが完璧[かんぺき]だった。 | Everything was perfect, down to the smallest detail. | همه چیز تا ریزترین جزئیات بی‌نقص بود. | tatoeba 3033017 tommy_san, AlanF_US
+子[こ]どもからお年寄[としよ]り{に至[いた]るまで}、みんなこの歌[うた]を知[し]っている。 | Everyone knows this song, from children right up to the elderly. | از بچه گرفته تا پیر، همه این ترانه را بلدند. | own
+机[つくえ]からペン一本[いっぽん]{に至[いた]るまで}、全部[ぜんぶ]売[う]ってしまった。 | I sold everything, from the desk right down to the last pen. | از میز گرفته تا آخرین خودکار، همه را فروختم. | own
+朝[あさ]の食事[しょくじ]から寝[ね]る時間[じかん]{に至[いた]るまで}、母[はは]が決[き]めている。 | My mother decides everything, from breakfast right down to bedtime. | از صبحانه گرفته تا ساعت خواب، همه را مادرم تعیین می‌کند. | own
+病気[びょうき]になる{に至[いた]って}、彼[かれ]はやっと仕事[しごと]を休[やす]んだ。 | Only when he fell ill did he finally take time off work. | فقط وقتی کارش به بیماری کشید بالاخره مرخصی گرفت. | own
+学校[がっこう]が調[しら]べる{に至[いた]って}、いじめの事実[じじつ]が分[わ]かった。 | Only when the school looked into it did the bullying come to light. | فقط وقتی کار به تحقیق مدرسه کشید ماجرای قلدری روشن شد. | own
+# G-N1-010
+桜[さくら]{に先駆[さきが]けて}、梅[うめ]の花[はな]が咲[さ]いた。 | The plum trees bloomed ahead of the cherry trees. | درخت‌های آلو زودتر از گیلاس‌ها شکوفه دادند. | own
+発売[はつばい]{に先駆[さきが]けて}、新[あたら]しい車[くるま]が公開[こうかい]された。 | The new car was unveiled ahead of its release. | خودروی جدید پیش از عرضه به بازار رونمایی شد. | own
+夜明[よあ]け{に先駆[さきが]けて}、市場[いちば]の一日[いちにち]が始[はじ]まる。 | The market's day begins ahead of the dawn. | روز بازار پیش از سپیده‌دم آغاز می‌شود. | own
+彼[かれ]は時代[じだい]{に先駆[さきが]けて}、新[あたら]しい音楽[おんがく]を作[つく]った。 | He made a new kind of music, ahead of his time. | او جلوتر از زمانهٔ خود موسیقی تازه‌ای ساخت. | own
+この大学[だいがく]は、ほかの大学[だいがく]{に先駆[さきが]けて}女性[じょせい]の入学[にゅうがく]を認[みと]めた。 | This university admitted women ahead of other universities. | این دانشگاه زودتر از دانشگاه‌های دیگر زنان را پذیرفت. | own
+大会[たいかい]{に先駆[さきが]けて}、選手[せんしゅ]たちの写真展[しゃしんてん]が開[ひら]かれた。 | A photo exhibition of the athletes was held ahead of the tournament. | پیش از مسابقات، نمایشگاه عکسی از ورزشکاران برگزار شد. | own
+# G-N1-011
+当選[とうせん]者[しゃ]の発表[はっぴょう]は、賞品[しょうひん]の発送[はっそう]{をもって}代[か]えさせていただきます。 | Instead of holding an announcement, we will send the prizes directly to the winners. | نام برندگان جداگانه اعلام نمی‌شود و ارسال جایزه خود به منزلهٔ اعلام است. | tatoeba 2690745 tommy_san, tsp_2
+三月三十一日[さんがつさんじゅういちにち]{をもって}、退職[たいしょく]いたします。 | I will be retiring as of March 31. | از تاریخ سی‌ویکم مارس بازنشسته می‌شوم. | own
+これ{をもって}、本日[ほんじつ]の会議[かいぎ]を終[お]わります。 | With this, today's meeting is closed. | با این سخن، جلسهٔ امروز را به پایان می‌برم. | own
+受付[うけつけ]は、五時[ごじ]{をもって}終了[しゅうりょう]しました。 | Registration closed at five o'clock. | پذیرش در ساعت پنج به پایان رسید. | own
+彼[かれ]の力[ちから]{をもって}すれば、必[かなら]ず成功[せいこう]する。 | With his ability, it is sure to succeed. | با توانایی او، موفقیت حتمی است. | own
+平和[へいわ]は、武器[ぶき]{をもって}は守[まも]れない。 | Peace cannot be protected by means of weapons. | صلح را با سلاح نمی‌شود حفظ کرد. | own
+# G-N1-012
+もう一息[ひといき]{というところです}。 | It's getting there. | دیگر چیزی نمانده. | tatoeba 194344 bunbuku, papabear
+彼[かれ]は教師[きょうし]としては、可[か]もなく不可[ふか]もなく{といったところです}。 | As a teacher, he's only so-so. | در معلمی، نه خوب است و نه بد؛ معمولی است. | tatoeba 10655977 small_snow, AlanF_US
+あのヘディングのゴールは技[わざ]あり{といったところだ}な。 | Let's just say that heading goal is impressive. | آن گل با ضربهٔ سر را باید به حساب مهارتش گذاشت. | tatoeba 11023109 small_snow, urro
+駅[えき]まで、歩[ある]いて十分[じゅっぷん]{といったところだ}。 | It's about ten minutes on foot to the station. | تا ایستگاه پیاده حدود ده دقیقه است. | own
+今年[ことし]の参加者[さんかしゃ]は、五十人[ごじゅうにん]{というところです}。 | There are about fifty participants this year, no more. | شرکت‌کننده‌های امسال حدود پنجاه نفرند. | own
+私[わたし]の日本語[にほんご]は、日常会話[にちじょうかいわ]ができる{といったところだ}。 | My Japanese is about at the level of everyday conversation. | ژاپنی‌ام در حد گفت‌وگوی روزمره است. | own
+# G-N1-013
+このドア、微動[びどう]{だに}しないよ。 | This door won't budge. | این در از جایش جم نمی‌خورد. | tatoeba 11299771 small_snow, AlanF_US
+それは予想[よそう]{だに}しない出来事[できごと]だった。 | That was an unexpected event. | اتفاقی بود که به فکرم هم نمی‌رسید. | tatoeba 10540142 small_snow, CK
+予想[よそう]{だに}しない経験[けいけん]をしました。 | I had an unexpected experience. | چیزی را تجربه کردم که حتی فکرش را هم نمی‌کردم. | tatoeba 10540404 small_snow, CK
+そんなことは、夢[ゆめ]に{だに}思[おも]わなかった。 | I never even dreamed of such a thing. | چنین چیزی را به خواب هم نمی‌دیدم. | own
+戦争[せんそう]の話[はなし]は、聞[き]く{だに}つらい。 | Stories of war are painful even to hear. | حتی شنیدن داستان‌های جنگ هم دردناک است. | own
+彼[かれ]がここに戻[もど]ってくるとは、予想[よそう]{だに}しなかった。 | I never even imagined that he would come back here. | حتی فکرش را هم نمی‌کردم که به اینجا برگردد. | own
+# G-N1-014
+一[いち]日[にち]{たりとも}英語[えいご]から離[はな]れるな。 | Do not stay away from English, even for a day. | حتی یک روز هم از انگلیسی دور نمان. | tatoeba 190255 small_snow, vxern
+彼女[かのじょ]は一[いち]秒[びょう]{たりとも}口[くち]をつぐんでいることができない。 | She simply cannot keep her mouth shut, not even for a second. | او حتی یک ثانیه هم نمی‌تواند ساکت بماند. | tatoeba 2214225 tommy_san, human600
+ご飯[はん]は、一粒[ひとつぶ]{たりとも}残[のこ]すな。 | Don't leave even a single grain of rice. | حتی یک دانه برنج هم باقی نگذار. | own
+あの日[ひ]のことは、一日[いちにち]{たりとも}忘[わす]れたことがない。 | Not for a single day have I forgotten what happened then. | آن روز را حتی یک روز هم از یاد نبرده‌ام. | own
+水[みず]は、一滴[いってき]{たりとも}むだにできない。 | We can't waste even a single drop of water. | حتی یک قطره آب را هم نباید هدر داد. | own
+関係者[かんけいしゃ]以外[いがい]は、一人[ひとり]{たりとも}中[なか]に入[い]れてはいけない。 | Not a single person may be let in except those concerned. | به‌جز افراد مسئول، حتی یک نفر را هم نباید راه داد. | own
+# G-N1-015
+観光[かんこう]地[ち]では地元[じもと]{ならでは}のものを食[た]べたい。 | I want to eat some local food where we're sightseeing. | در جاهای گردشگری دلم می‌خواهد غذاهای مخصوص همان جا را بخورم. | tatoeba 11025020 bunbuku, pip
+田舎[いなか]は何[なに]かと不便[ふべん]ですが、田舎[いなか]{ならでは}の良[よ]さもたくさんあります。 | The countryside is inconvenient, but it has many advantages that you will find nowhere else. | زندگی در روستا دردسرهایی دارد، ولی خوبی‌هایی هم دارد که فقط در روستا پیدا می‌شود. | tatoeba 3423911 tommy_san, tsp_2
+この味[あじ]は、母[はは]{ならでは}だ。 | Only my mother can make this taste. | این مزه فقط از دست مادرم برمی‌آید. | own
+これは子[こ]ども{ならではの}考[かんが]え方[かた]だ。 | This is a way of thinking that only a child has. | این طرز فکر فقط از یک بچه برمی‌آید. | own
+冬[ふゆ]{ならではの}楽[たの]しみは、温泉[おんせん]だ。 | A pleasure you can have only in winter is hot springs. | لذتی که فقط زمستان دارد چشمهٔ آب گرم است. | own
+小[ちい]さい店[みせ]{ならではの}、心[こころ]のこもったサービスがうれしい。 | I appreciate the heartfelt service that only a small shop can give. | خدمات صمیمانه‌ای که فقط در مغازه‌های کوچک پیدا می‌شود به دلم می‌نشیند. | own
+# G-N1-016
+結婚[けっこん]するなら、彼女[かのじょ]{をおいて}ほかにいない。 | If I marry, there is no one but her. | اگر قرار باشد ازدواج کنم، جز او هیچ‌کس نیست. | own
+花見[はなみ]をするなら、ここ{をおいて}ほかにない。 | For cherry blossom viewing, there is no place but here. | برای تماشای شکوفه‌ها جایی جز اینجا نیست. | own
+留学[りゅうがく]するなら、今年[ことし]{をおいて}ほかにない。 | If I'm going to study abroad, it can only be this year. | اگر بخواهم برای تحصیل به خارج بروم، وقتی جز امسال نیست. | own
+これを直[なお]せるのは、あの職人[しょくにん]{をおいて}ほかにいない。 | No one but that craftsman can fix this. | جز آن استادکار هیچ‌کس نمی‌تواند این را تعمیر کند. | own
+日本[にほん]を代表[だいひょう]する山[やま]といえば、富士山[ふじさん]{をおいて}ほかにない。 | When it comes to the mountain that represents Japan, there is none but Mt. Fuji. | کوهی که نماد ژاپن باشد، جز فوجی نیست. | own
+何[なに]{をおいて}も、まず安全[あんぜん]を考[かんが]えてください。 | Before anything else, please think of safety first. | پیش از هر چیز، اول به فکر ایمنی باشید. | own
+# G-N1-017
+真実[しんじつ]{のみ}が美[うつく]しい。 | Nothing is beautiful but the truth. | فقط حقیقت زیباست. | tatoeba 4894 bunbuku, AlanF_US
+この薬[くすり]は男性[だんせい]に{のみ}効果[こうか]があります。 | This drug only works for men. | این دارو فقط روی مردها اثر دارد. | tatoeba 11195054 small_snow, CK
+チケットは買[か]った日[ひ]を含[ふく]め、二[ふつ]日間[かかん]{のみ}有効[ゆうこう]です。 | Tickets are valid for just two days, including the day they're purchased. | بلیت فقط دو روز اعتبار دارد، با احتساب روز خرید. | tatoeba 10050019 small_snow, CK
+質問[しつもん]に{のみ}お答[こた]えください。時間[じかん]がありません。 | Please just answer the question. We haven't got time. | لطفاً فقط به سؤال‌ها جواب بدهید. وقت نداریم. | tatoeba 11998967 small_snow, sundown
+この食料[しょくりょう]品[ひん]店[てん]は自然[しぜん]食品[しょくひん]{のみ}を売[う]っている。 | This grocery store only sells organic food. | این خواربارفروشی فقط مواد غذایی طبیعی می‌فروشد. | tatoeba 4587160 omi31415, Hybrid
+できることは全部[ぜんぶ]した。今[いま]は{ただ}待[ま]つ{のみ}だ。 | I have done everything I can. Now I can only wait. | هر کاری از دستم برمی‌آمد کردم. حالا فقط باید صبر کنم. | own
+# G-N1-018
+彼[かれ]は漢字[かんじ]{はおろか}、ひらがなも書[か]けない。 | He can't write hiragana, let alone kanji. | کانجی که هیچ، هیراگانا هم نمی‌تواند بنویسد. | own
+車[くるま]{はおろか}、自転車[じてんしゃ]も持[も]っていない。 | I don't have a bicycle, let alone a car. | ماشین که هیچ، دوچرخه هم ندارم. | own
+熱[ねつ]があって、ご飯[はん]{はおろか}水[みず]も飲[の]めない。 | I have a fever and can't even drink water, let alone eat. | تب دارم و غذا که هیچ، آب هم نمی‌توانم بخورم. | own
+隣[となり]の人[ひと]とは、話[はなし]{はおろか}、あいさつもしたことがない。 | I've never even greeted my neighbor, let alone talked with them. | با همسایه‌ام حرف زدن که هیچ، سلام هم نکرده‌ام. | own
+この村[むら]には、病院[びょういん]{はおろか}薬屋[くすりや]さえない。 | This village doesn't even have a pharmacy, let alone a hospital. | این روستا بیمارستان که هیچ، داروخانه هم ندارد. | own
+貯金[ちょきん]{はおろか}、明日[あした]食[た]べる物[もの]にも困[こま]っている。 | Never mind savings, I don't even know what I'll eat tomorrow. | پس‌انداز که هیچ، محتاج غذای فردایم هستم. | own
+# G-N1-019
+久[ひさ]しぶりの休[やす]み{とあって}、父[ちち]はうれしそうだ。 | It being his first day off in a long time, my father looks happy. | چون بعد از مدت‌ها تعطیل است، پدرم خوشحال به نظر می‌رسد. | own
+半額[はんがく]{とあって}、店[みせ]は客[きゃく]でいっぱいだ。 | With everything at half price, the shop is full of customers. | چون همه چیز نصف قیمت است، مغازه پر از مشتری است. | own
+初[はじ]めての海外旅行[かいがいりょこう]{とあって}、彼女[かのじょ]は少[すこ]し緊張[きんちょう]している。 | It being her first trip abroad, she is a little nervous. | چون اولین سفر خارجی‌اش است، کمی اضطراب دارد. | own
+天気[てんき]のいい日曜日[にちようび]{とあって}、公園[こうえん]は家族連[かぞくづ]れでにぎわっている。 | It being a fine Sunday, the park is lively with families. | چون یکشنبه است و هوا هم خوب، پارک پر از خانواده‌هاست. | own
+決勝戦[けっしょうせん]{とあって}、応援[おうえん]にも力[ちから]が入[はい]る。 | It being the final, the cheering is all the louder. | چون مسابقهٔ فینال است، تشویق هم پرشورتر است. | own
+有名[ゆうめい]な先生[せんせい]の話[はなし]が聞[き]ける{とあって}、席[せき]はすぐに埋[う]まった。 | With a chance to hear a famous professor, the seats filled at once. | چون سخنرانی استاد مشهوری بود، صندلی‌ها فوری پر شد. | own
+# G-N1-020
+急[きゅう]な{こととて}、何[なに]も用意[ようい]できませんでした。 | As it was so sudden, I could not prepare anything. | چون ناگهانی بود، نتوانستم چیزی آماده کنم. | own
+休日[きゅうじつ]の{こととて}、電話[でんわ]に出[で]る者[もの]がおりませんでした。 | As it was a holiday, there was no one to answer the phone. | چون روز تعطیل بود، کسی نبود که تلفن را جواب بدهد. | own
+初[はじ]めての{こととて}、うまくご案内[あんない]できず申[もう]し訳[わけ]ありません。 | As it was my first time, I'm sorry that I could not guide you well. | چون بار اولم بود، ببخشید که نتوانستم خوب راهنمایی‌تان کنم. | own
+田舎[いなか]の{こととて}、大[たい]したおもてなしもできませんが。 | As this is the countryside, I'm afraid we can't offer you much. | چون اینجا روستاست، شرمنده که پذیرایی چندانی از دستمان برنمی‌آید. | own
+昔[むかし]の{こととて}、はっきりとは覚[おぼ]えていません。 | As it was long ago, I do not remember it clearly. | چون مال خیلی وقت پیش است، درست یادم نیست. | own
+知[し]らぬ{こととて}、ご無礼[ぶれい]をいたしました。 | I was discourteous, as I did not know. Please forgive me. | چون نمی‌دانستم، بی‌ادبی کردم. ببخشید. | own
+# G-N1-021
+愛[あい]すれ{ばこそ}彼女[かのじょ]と結婚[けっこん]したかった。 | It was because I loved her that I wanted to marry her. | درست چون دوستش داشتم می‌خواستم با او ازدواج کنم. | tatoeba 191562 small_snow, JimBreen
+君[きみ]を信[しん]じていれ{ばこそ}、この仕事[しごと]を頼[たの]んだのだ。 | It is precisely because I trust you that I asked you to do this. | درست چون به تو اعتماد دارم این کار را به تو سپردم. | own
+仲間[なかま]がいれ{ばこそ}、つらい練習[れんしゅう]も続[つづ]けられる。 | It is precisely because I have teammates that I can keep up the hard training. | درست چون هم‌تیمی دارم می‌توانم تمرین‌های سخت را ادامه بدهم. | own
+子[こ]どもの将来[しょうらい]を考[かんが]えれ{ばこそ}、厳[きび]しくしているのです。 | It is precisely because I think of my child's future that I am strict. | درست چون به فکر آیندهٔ فرزندم هستم سخت می‌گیرم. | own
+苦労[くろう]があれ{ばこそ}、喜[よろこ]びも大[おお]きい。 | It is precisely because there are hardships that the joy is so great. | درست چون سختی هست شادی هم این‌قدر بزرگ است. | own
+お客様[きゃくさま]がいらっしゃれ{ばこそ}、この店[みせ]も続[つづ]いているのです。 | It is precisely because we have customers that this shop goes on. | درست چون شما مشتری‌ها هستید این مغازه هم سرپاست. | own
+# G-N1-022
+すべての人間[にんげん]は死[し]ぬ。トムは人間[にんげん]である。{ゆえに}トムは死[し]ぬ。 | All men die. Tom is a man. Therefore, Tom will die. | همهٔ انسان‌ها می‌میرند. تام انسان است. از این رو تام هم می‌میرد. | tatoeba 2690741 tommy_san, WestofEden
+病気[びょうき]{ゆえに}、学校[がっこう]を休[やす]みがちだった。 | Because of illness, I was often absent from school. | به سبب بیماری اغلب از مدرسه غایب بودم. | own
+忙[いそが]しさ{ゆえに}、家族[かぞく]との時間[じかん]がない。 | Because of how busy I am, I have no time with my family. | به سبب پرمشغلگی وقتی برای خانواده‌ام ندارم. | own
+愛[あい]する{がゆえに}、別[わか]れることもある。 | Sometimes people part precisely because they love. | گاهی آدم‌ها به سبب عشق از هم جدا می‌شوند. | own
+子[こ]どもであるが{ゆえに}、許[ゆる]されることもある。 | Some things are forgiven because one is a child. | بعضی چیزها را به سبب بچه بودن می‌بخشند. | own
+彼[かれ]の優[やさ]しさ{ゆえの}うそだった。 | It was a lie he told out of kindness. | دروغی بود از سر مهربانی. | own
+# G-N1-023
+勝[か]た{んがために}、毎日[まいにち]練習[れんしゅう]した。 | I trained every day in order to win. | برای پیروزی هر روز تمرین کردم. | own
+子[こ]どもを守[まも]ら{んがために}、母親[ははおや]は戦[たたか]った。 | The mother fought in order to protect her child. | مادر برای حفظ جان فرزندش جنگید. | own
+真実[しんじつ]を知[し]ら{んがために}、彼女[かのじょ]は記者[きしゃ]になった。 | She became a reporter in order to learn the truth. | او برای پی بردن به حقیقت خبرنگار شد. | own
+店[みせ]を続[つづ]け{んがために}、父[ちち]は車[くるま]を売[う]った。 | My father sold his car in order to keep the shop going. | پدرم برای سرپا نگه داشتن مغازه ماشینش را فروخت. | own
+人[ひと]を助[たす]け{んがため}に、自分[じぶん]の命[いのち]を危険[きけん]にさらした。 | They put their own life in danger in order to save others. | برای نجات دیگران جان خودش را به خطر انداخت. | own
+医者[いしゃ]になら{んがために}、彼[かれ]は十年[じゅうねん]も努力[どりょく]を重[かさ]ねた。 | He kept up his efforts for ten years in order to become a doctor. | او برای پزشک شدن ده سال زحمت کشید. | own
+# G-N1-024
+馬鹿[ばか]{じゃあるまいし}。 | I'm not stupid. | مگر احمقم؟ | tatoeba 8898966 small_snow, CK
+気[き]にすんなって。世界[せかい]の終[お]わり{じゃあるまいし}。 | Don't worry. It's not the end of the world. | بی‌خیال! دنیا که به آخر نرسیده. | tatoeba 9795443 small_snow, CK
+ダイジェスト{じゃあるまいし}、説明[せつめい]とばしすぎでしょ？ | It's not like it's supposed to be a summary; aren't you leaving out too many explanatory details? | خلاصهٔ برنامه که نیست؛ توضیحت خیلی پرش دارد. | tatoeba 11030870 small_snow, pip
+ロボット{じゃあるまいし}、休[やす]まずに働[はたら]けないよ。 | I'm not a robot, you know: I can't work without a rest. | ربات که نیستم؛ بدون استراحت نمی‌توانم کار کنم. | own
+映画[えいが]{じゃあるまいし}、そんなにうまくいくわけがない。 | This isn't a movie: things can't go that well. | فیلم که نیست؛ محال است همه چیز این‌قدر خوب پیش برود. | own
+知[し]らない仲[なか]{ではあるまいし}、遠慮[えんりょ]しないでください。 | It's not as if we were strangers, so please don't hold back. | غریبه که نیستیم؛ لطفاً تعارف نکنید. | own
+# G-N1-025
+私[わたし]のアドバイスが必要[ひつよう]{とあれば}、喜[よろこ]んで。 | If you need my advice, I'd be glad to give it to you. | اگر پای راهنمایی من در میان باشد، با کمال میل. | tatoeba 1585474 bunbuku, CK
+必要[ひつよう]{とあれば}色々[いろいろ]と考[かんが]えていきたい。 | I would like to consider various options if necessary. | اگر لازم باشد، می‌خواهم به چیزهای مختلفی فکر کنم. | tatoeba 11025015 bunbuku, nana2capriccio
+君[きみ]のため{とあれば}、どこへでも行[い]くよ。 | If it's for you, I'll go anywhere. | اگر به خاطر تو باشد، هر جا لازم باشد می‌روم. | own
+急[いそ]ぎ{とあれば}、今夜[こんや]中[じゅう]に仕上[しあ]げましょう。 | If it is urgent, I will finish it tonight. | اگر عجله دارید، همین امشب تمامش می‌کنم. | own
+先生[せんせい]の命令[めいれい]{とあれば}、仕方[しかた]がない。 | If it's the teacher's order, there's no helping it. | اگر دستور معلم باشد، چاره‌ای نیست. | own
+娘[むすめ]の誕生日[たんじょうび]{とあれば}、仕事[しごと]を早[はや]く終[お]えて帰[かえ]るしかない。 | If it's my daughter's birthday, I just have to finish work early and go home. | اگر پای تولد دخترم در میان باشد، باید کار را زود تمام کنم و بروم خانه. | own
+# G-N1-026
+労[ろう]{なくして}益[えき]なし。 | No pain, no gain. | نابرده رنج گنج میسر نمی‌شود. | tatoeba 77389 arnab, Zifre
+リスク{なくして}、何[なに]も学[まな]べない。 | If no one ever took any risks, we'd never learn anything. | بدون خطر کردن چیزی یاد نمی‌گیری. | tatoeba 9974873 small_snow, DJ_Saidez
+彼[かれ]は何[なん]のあいさつも{なしに}帰[かえ]ってしまった。 | He returned home without telling us. | بدون هیچ خداحافظی‌ای رفت. | tatoeba 109404 small_snow, CK
+愛[あい]{なくして}、人[ひと]は生[い]きられない。 | People cannot live without love. | آدم بدون عشق نمی‌تواند زندگی کند. | own
+あなたの協力[きょうりょく]{なくしては}、この本[ほん]は書[か]けなかった。 | I could not have written this book without your cooperation. | بدون همکاری شما نمی‌توانستم این کتاب را بنویسم. | own
+連絡[れんらく]{なしに}休[やす]むのは困[こま]ります。 | It's a problem if you take time off without telling us. | اینکه بدون خبر دادن غیبت کنید مشکل‌ساز است. | own
+# G-N1-027
+天気[てんき]{いかんで}、旅行[りょこう]の予定[よてい]を変[か]えます。 | Depending on the weather, we will change our travel plans. | بسته به هوا برنامهٔ سفر را عوض می‌کنیم. | own
+考[かんが]え方[かた]{いかんで}、苦労[くろう]も楽[たの]しみになる。 | Depending on how you look at it, even hardship can be fun. | بسته به طرز فکرت، سختی هم می‌تواند لذت‌بخش باشد. | own
+試験[しけん]の点[てん]{いかんでは}、卒業[そつぎょう]できないかもしれない。 | Depending on my exam score, I might not be able to graduate. | بسته به نمرهٔ امتحانم، شاید نتوانم فارغ‌التحصیل شوم. | own
+年齢[ねんれい]の{いかんによらず}、だれでも参加[さんか]できます。 | Anyone can take part, regardless of age. | هر کسی، با هر سنی، می‌تواند شرکت کند. | own
+国籍[こくせき]の{いかんを問[と]わず}、力[ちから]のある人[ひと]を採用[さいよう]する。 | We hire capable people regardless of nationality. | ملیت هر چه باشد، افراد توانا را استخدام می‌کنیم. | own
+今後[こんご]の話[はな]し合[あ]い{いかんで}、両国[りょうこく]の関係[かんけい]が決[き]まる。 | The relationship between the two countries depends on the talks to come. | روابط دو کشور به گفت‌وگوهای آینده بستگی دارد. | own
+# G-N1-028
+雨[あめ]だろ{うが}晴[は]れだろ{うが}、行[い]くよ。 | I'll go, rain or shine. | چه باران بیاید چه آفتاب باشد، می‌روم. | tatoeba 13029024 small_snow, CM
+あいつが来[こ]{ようが}来[こ]{まいが}、俺[おれ]には関係[かんけい]ない。 | It makes no difference to me whether he comes or not. | چه بیاید چه نیاید، به من ربطی ندارد. | tatoeba 9817434 small_snow, CK
+雨[あめ]が降[ふ]ろ{うが}槍[やり]が降[ふ]ろ{うが}、俺[おれ]は行[い]く。 | No matter what happens, I'll go. | اگر سنگ هم از آسمان ببارد، من می‌روم. | tatoeba 10206694 small_snow, CK
+お前[まえ]が金持[かねも]ちだろ{うが}貧乏[びんぼう]だろ{うが}、俺[おれ]にとってはどうでもいいことなんだよ。 | It makes no difference to me whether you are rich or poor. | چه پولدار باشی چه فقیر، برای من فرقی نمی‌کند. | tatoeba 11200561 bunbuku, CK
+トムが居[い]{ようが}い{まいが}、気[き]にならない。 | I don't care whether Tom stays or not. | چه تام باشد چه نباشد، برایم مهم نیست. | tatoeba 8697762 small_snow, CK
+人[ひと]に笑[わら]われ{ようと}、私[わたし]は夢[ゆめ]をあきらめない。 | No matter if people laugh at me, I won't give up my dream. | هر چقدر هم به من بخندند، از رؤیایم دست نمی‌کشم. | own
+# G-N1-029
+ぶつくさ言[い]っ{たところで}しょうがない。 | Complaining won't change anything. | هر چقدر هم غر بزنی، فایده‌ای ندارد. | tatoeba 2315829 tommy_san, CK
+それをやっ{たところで}、何[なん]の得[とく]にもならないよ。 | You'll gain nothing from doing that. | این کار را هم که بکنی، چیزی نصیبت نمی‌شود. | tatoeba 10888782 bunbuku, CK
+もう一度[いちど]やってみ{たところで}無駄[むだ]だよ。 | There's no point in trying again. | دوباره هم که امتحان کنی، فایده ندارد. | tatoeba 9152795 bunbuku, moarplease
+何[なに]をやってみ{たところで}、私[わたし]は禁煙[きんえん]できそうにない。 | No matter what I try, I can't seem to give up smoking. | هر کاری هم که بکنم، انگار نمی‌توانم سیگار را ترک کنم. | tatoeba 1889593 bunbuku, CK
+私[わたし]が選挙[せんきょ]で一[いっ]票[ぴょう]入[い]れ{たところで}、何[なに]も変[か]わらないと思[おも]ってしまう。 | I figure my vote won't change anything. | فکر می‌کنم حتی اگر در انتخابات رأی هم بدهم، چیزی عوض نمی‌شود. | tatoeba 167605 KK_kaku_, CK
+泣[な]い{たところで}、なくした物[もの]は戻[もど]らない。 | Even if you cry, what you lost won't come back. | گریه هم که بکنی، چیزی که گم شده برنمی‌گردد. | own
+# G-N1-030
+良[よ]い助言[じょげん]{であれ}、理解[りかい]していなければ、それに従[したが]うことは出来[でき]ない。 | If you cannot understand good advise, you cannot obey it. | نصیحت، هر قدر هم خوب باشد، اگر آن را نفهمی، نمی‌توانی به آن عمل کنی. | tatoeba 1801018 e4zh1nmcz, Bah_Dure
+結果[けっか]がどう{であれ}、全力[ぜんりょく]を出[だ]そう。 | Whatever the result may be, let's give it our all. | نتیجه هر چه باشد، بیایید همهٔ توانمان را بگذاریم. | own
+どんな国[くに]{であれ}、文化[ぶんか]は大切[たいせつ]だ。 | Whatever the country, culture is important. | هر کشوری که باشد، فرهنگ مهم است. | own
+雨[あめ]{であれ}雪[ゆき]{であれ}、配達[はいたつ]は休[やす]めない。 | Be it rain or snow, deliveries can't stop. | چه باران باشد چه برف، کار پیک تعطیل نمی‌شود. | own
+それがうそ{であれ}本当[ほんとう]{であれ}、私[わたし]には関係[かんけい]ない。 | Be it a lie or the truth, it has nothing to do with me. | چه دروغ باشد چه راست، به من ربطی ندارد. | own
+たとえ王[おう]{であれ}、法律[ほうりつ]には従[したが]わなければならない。 | Even if one is a king, one must obey the law. | حتی اگر پادشاه هم باشد، باید از قانون پیروی کند. | own
+# G-N1-031
+母親[ははおや]{ともなると}、自分[じぶん]の時間[じかん]が少[すく]ない。 | When you become a mother, you have little time for yourself. | مادر که می‌شوی، وقت کمی برای خودت می‌ماند. | own
+春[はる]{ともなると}、公園[こうえん]は花[はな]でいっぱいになる。 | When it comes to spring, the park is full of flowers. | بهار که می‌شود، پارک پر از گل می‌شود. | own
+プロ{ともなれば}、練習[れんしゅう]の量[りょう]が違[ちが]う。 | When it comes to professionals, the amount of training is on another level. | در سطح حرفه‌ای‌ها، حجم تمرین چیز دیگری است. | own
+四十歳[よんじゅっさい]{ともなると}、体[からだ]のことが気[き]になり始[はじ]める。 | When you get to forty, you start to worry about your health. | به چهل‌سالگی که می‌رسی، کم‌کم نگران سلامتی‌ات می‌شوی. | own
+週末[しゅうまつ]{ともなれば}、この道[みち]は観光客[かんこうきゃく]であふれる。 | When the weekend comes, this street overflows with tourists. | آخر هفته که می‌شود، این خیابان پر از گردشگر می‌شود. | own
+一流[いちりゅう]のホテル{ともなると}、サービスも細[こま]かい。 | When it comes to a top-class hotel, the service is attentive too. | هتل که درجه‌یک باشد، خدماتش هم دقیق‌تر است. | own
+# G-N1-032
+彼[かれ]に貸[か]し{たが最後[さいご]}、本[ほん]は戻[もど]ってこない。 | Once you lend him a book, you'll never get it back. | کافی است کتاب را به او قرض بدهی تا دیگر رنگش را نبینی. | own
+寝[ね]{たが最後[さいご]}、父[ちち]は朝[あさ]まで起[お]きない。 | Once my father falls asleep, he won't wake up until morning. | پدرم کافی است خوابش ببرد تا دیگر تا صبح بیدار نشود. | own
+うそがばれ{たら最後[さいご]}、だれも信[しん]じてくれない。 | Once your lie is found out, nobody will believe you. | کافی است دروغت رو شود تا دیگر هیچ‌کس حرفت را باور نکند. | own
+ゲームを始[はじ]め{たが最後[さいご]}、弟[おとうと]は食事[しょくじ]も忘[わす]れる。 | Once my brother starts a game, he even forgets to eat. | برادر کوچکم کافی است بازی را شروع کند تا غذا خوردن هم یادش برود. | own
+この森[もり]は、迷[まよ]っ{たが最後[さいご]}、出[で]られないと言[い]われている。 | They say that once you get lost in this forest, you can never get out. | می‌گویند کافی است در این جنگل گم شوی تا دیگر راه بیرون آمدن را پیدا نکنی. | own
+母[はは]を怒[おこ]らせ{たら最後[さいご]}、一週間[いっしゅうかん]は口[くち]をきいてくれない。 | Once you make my mother angry, she won't speak to you for a week. | کافی است مادرم را عصبانی کنی تا یک هفته با تو حرف نزند. | own
+# G-N1-033
+子[こ]ども{といえども}、うそは許[ゆる]されない。 | Even a child is not allowed to lie. | حتی از بچه هم دروغ پذیرفته نیست. | own
+プロ{といえども}、緊張[きんちょう]することはある。 | Even professionals get nervous at times. | حتی حرفه‌ای‌ها هم گاهی مضطرب می‌شوند. | own
+夏[なつ]{といえども}、山[やま]の朝[あさ]は寒[さむ]い。 | Even in summer, mornings in the mountains are cold. | حتی در تابستان هم صبح‌های کوهستان سرد است. | own
+社長[しゃちょう]{といえども}、会社[かいしゃ]のお金[かね]を自由[じゆう]には使[つか]えない。 | Even the president cannot use the company's money freely. | حتی رئیس شرکت هم نمی‌تواند پول شرکت را هر طور خواست خرج کند. | own
+一円[いちえん]{といえども}、大切[たいせつ]なお金[かね]だ。 | Even one yen is precious money. | حتی یک ین هم پول است و ارزش دارد. | own
+どんなに親[した]しい友人[ゆうじん]{といえども}、言[い]ってはいけないことがある。 | Even with the closest of friends, there are things you mustn't say. | حتی به صمیمی‌ترین دوست هم بعضی حرف‌ها را نباید زد. | own
+# G-N1-034
+もっと早[はや]く来[く]れば間[ま]に合[あ]った{ものを}。 | If only you had come earlier, you would have made it! | حیف! اگر زودتر آمده بودی، می‌رسیدی. | own
+電話[でんわ]をくれれば、迎[むか]えに行[い]った{ものを}。 | If only you had called, I would have come to pick you up! | حیف! اگر زنگ زده بودی، می‌آمدم دنبالت. | own
+黙[だま]っていればいい{ものを}、彼[かれ]は全部[ぜんぶ]話[はな]してしまった。 | He could have just kept quiet, but he told them everything! | حیف! می‌توانست ساکت بماند، ولی همه را گفت. | own
+薬[くすり]を飲[の]めばすぐ治[なお]った{ものを}、がまんするからひどくなった。 | If only you had taken medicine, you would have got well at once; you put up with it, so it got worse! | حیف! دارو می‌خوردی زود خوب می‌شدی، ولی تحمل کردی و بدتر شد. | own
+あのとき買[か]っておけばよかった{ものを}。 | If only I had bought it then! | حیف! باید همان موقع می‌خریدمش. | own
+正直[しょうじき]に言[い]えばいい{ものを}、なぜうそをついたのだろう。 | They should just have been honest. Why did they lie? | حیف! می‌توانست راستش را بگوید؛ چرا دروغ گفت؟ | own
+# G-N1-035
+晴[は]れる{と思[おも]いきや}、午後[ごご]から雨[あめ]になった。 | I thought it would be sunny, but it rained from the afternoon. | فکر می‌کردم هوا آفتابی بماند، ولی از بعدازظهر باران گرفت. | own
+寝[ね]ている{と思[おも]いきや}、子[こ]どもはまだ起[お]きていた。 | I thought the child was asleep, but no, they were still awake. | فکر می‌کردم بچه خواب است، ولی هنوز بیدار بود. | own
+高[たか]い{と思[おも]いきや}、このかばんは二千円[にせんえん]だった。 | You'd think it would be expensive, but this bag was 2,000 yen. | فکر می‌کردم گران باشد، ولی این کیف دو هزار ین بود. | own
+負[ま]けた{と思[おも]いきや}、最後[さいご]の一分[いっぷん]で逆転[ぎゃくてん]した。 | Just when it seemed they had lost, they turned it around in the last minute. | فکر می‌کردیم باخته‌اند، ولی در دقیقهٔ آخر ورق برگشت. | own
+静[しず]かな人[ひと]{かと思[おも]いきや}、話[はな]すととても面白[おもしろ]い。 | You'd think they were a quiet person, but they're great fun to talk to. | فکر می‌کنی آدم ساکتی است، ولی سر صحبت که باز می‌شود خیلی بامزه است. | own
+やっと終[お]わった{と思[おも]いきや}、次[つぎ]の仕事[しごと]が待[ま]っていた。 | I thought I was finally done, but the next job was waiting. | فکر می‌کردم بالاخره تمام شده، ولی کار بعدی منتظرم بود. | own
+# G-N1-036
+先生[せんせい]の注意[ちゅうい]{をよそに}、学生[がくせい]たちはしゃべり続[つづ]けた。 | Ignoring the teacher's warnings, the students went on talking. | دانشجوها بی‌اعتنا به تذکر استاد به حرف زدن ادامه دادند. | own
+忙[いそが]しい母[はは]{をよそに}、父[ちち]はテレビを見[み]ている。 | Taking no notice of my busy mother, my father is watching TV. | پدرم بی‌اعتنا به مادرم که سرش شلوغ است تلویزیون می‌بیند. | own
+周[まわ]りの騒[さわ]ぎ{をよそに}、猫[ねこ]は眠[ねむ]っている。 | Unbothered by the noise around it, the cat is sleeping. | گربه بی‌اعتنا به هیاهوی اطراف خوابیده است. | own
+医者[いしゃ]の忠告[ちゅうこく]{をよそに}、彼[かれ]は酒[さけ]を飲[の]み続[つづ]けた。 | Ignoring the doctor's advice, he went on drinking. | او بی‌اعتنا به توصیهٔ پزشک به نوشیدن ادامه داد. | own
+人々[ひとびと]の期待[きたい]{をよそに}、会議[かいぎ]は何[なに]も決[き]めずに終[お]わった。 | In spite of people's hopes, the meeting ended without deciding anything. | برخلاف امید مردم، جلسه بدون هیچ تصمیمی تمام شد. | own
+物価[ぶっか]の上昇[じょうしょう]{をよそに}、高級車[こうきゅうしゃ]はよく売[う]れている。 | In spite of rising prices, luxury cars are selling well. | با وجود گرانی، خودروهای لوکس خوب فروش می‌روند. | own
+# G-N1-037
+雨[あめ]{をものともせず}、子[こ]どもたちはサッカーをしている。 | Undaunted by the rain, the children are playing soccer. | بچه‌ها باران را به هیچ می‌گیرند و فوتبال بازی می‌کنند. | own
+けが{をものともせず}、彼[かれ]は最後[さいご]まで戦[たたか]った。 | Undaunted by his injury, he fought to the end. | زخمش را به هیچ گرفت و تا آخر جنگید. | own
+寒[さむ]さ{をものともせず}、人々[ひとびと]は海[うみ]に入[はい]った。 | Undaunted by the cold, the people went into the sea. | مردم سرما را به هیچ گرفتند و به دریا زدند. | own
+失敗[しっぱい]{をものともせず}、彼女[かのじょ]は何度[なんど]も挑戦[ちょうせん]した。 | Undaunted by failure, she tried again and again. | شکست را به هیچ گرفت و بارها تلاش کرد. | own
+八十歳[はちじゅっさい]という年齢[ねんれい]{をものともせず}、祖父[そふ]は山[やま]に登[のぼ]る。 | Undaunted by his eighty years, my grandfather climbs mountains. | پدربزرگم هشتادسالگی‌اش را به هیچ می‌گیرد و کوهنوردی می‌کند. | own
+小[ちい]さなチームは、強[つよ]い相手[あいて]{をものともせず}勝[か]ち進[すす]んだ。 | Undaunted by strong opponents, the little team kept on winning. | تیم کوچک حریف‌های قدرتمند را به هیچ گرفت و همین‌طور بالا رفت. | own
+# G-N1-038
+彼[かれ]は危険[きけん]{をかえりみず}勇気[ゆうき]を示[しめ]した。 | He showed courage in the face of danger. | او بی‌اعتنا به خطر از خود شجاعت نشان داد. | tatoeba 108660 arnab, Eldad
+彼[かれ]は健康[けんこう]{を顧[かえり]みず}、毎晩[まいばん]遅[おそ]くまで働[はたら]いた。 | With no regard for his health, he worked late every night. | او بی‌اعتنا به سلامتی‌اش هر شب تا دیروقت کار می‌کرد. | own
+自分[じぶん]の命[いのち]{も顧[かえり]みず}、彼女[かのじょ]は火[ひ]の中[なか]へ戻[もど]った。 | With no regard for her own life, she went back into the fire. | او بی‌اعتنا به جان خودش به میان آتش برگشت. | own
+人[ひと]の迷惑[めいわく]{も顧[かえり]みず}、大声[おおごえ]で歌[うた]っている。 | They are singing loudly with no regard for others. | بی‌اعتنا به مزاحمت برای دیگران بلندبلند آواز می‌خواند. | own
+恥[はじ]{も顧[かえり]みず}、友人[ゆうじん]にお金[かね]を借[か]りた。 | Forgetting my shame, I borrowed money from a friend. | شرم را کنار گذاشتم و از دوستم پول قرض کردم. | own
+費用[ひよう]{を顧[かえり]みず}、彼[かれ]は夢[ゆめ]の家[いえ]を建[た]てた。 | With no regard for the cost, he built his dream house. | او بی‌اعتنا به هزینه خانهٔ رؤیایی‌اش را ساخت. | own
+# G-N1-039
+暑[あつ]かった昨日[きのう]{にひきかえ}、今日[きょう]は涼[すず]しい。 | In contrast to yesterday's heat, today is cool. | برعکس دیروز که گرم بود، امروز خنک است. | own
+静[しず]かな姉[あね]{にひきかえ}、妹[いもうと]はよくしゃべる。 | In contrast to her quiet older sister, the younger one talks a lot. | برعکس خواهر بزرگ که ساکت است، خواهر کوچک پرحرف است. | own
+昔[むかし]の子[こ]ども{にひきかえ}、今[いま]の子[こ]どもは外[そと]で遊[あそ]ばない。 | In contrast to children in the past, today's children don't play outside. | برعکس بچه‌های قدیم، بچه‌های امروز بیرون بازی نمی‌کنند. | own
+彼[かれ]の部屋[へや]はきれいだ。それ{にひきかえ}、私[わたし]の部屋[へや]はひどい。 | His room is tidy. Mine, in contrast, is awful. | اتاق او مرتب است. برعکس، اتاق من افتضاح است. | own
+駅前[えきまえ]のにぎやかさ{にひきかえ}、この辺[あた]りは人[ひと]がいない。 | In contrast to the bustle in front of the station, there is no one around here. | برعکس شلوغی جلوی ایستگاه، این طرف‌ها پرنده پر نمی‌زند. | own
+前[まえ]の部長[ぶちょう]{にひきかえ}、今[いま]の部長[ぶちょう]は人[ひと]の話[はなし]をよく聞[き]く。 | In contrast to the last manager, the present one listens to people. | برعکس مدیر قبلی، مدیر فعلی خوب به حرف دیگران گوش می‌دهد. | own
+# G-N1-040
+今日[きょう]は、昨日[きのう]{にもまして}暑[あつ]い。 | Today is even hotter than yesterday. | امروز حتی از دیروز هم گرم‌تر است. | own
+前[まえ]{にもまして}、仕事[しごと]が忙[いそが]しくなった。 | Work has become even busier than before. | کارم حتی از قبل هم بیشتر شده. | own
+いつ{にもまして}、母[はは]の料理[りょうり]がおいしい。 | My mother's cooking is even better than ever. | دستپخت مادرم حتی از همیشه هم خوشمزه‌تر است. | own
+だれ{にもまして}喜[よろこ]んだのは、父[ちち]だった。 | The one who was happiest of all was my father. | کسی که بیشتر از همه خوشحال شد، پدرم بود. | own
+美[うつく]しさ{にもまして}、彼女[かのじょ]の声[こえ]が忘[わす]れられない。 | Even more than her beauty, it is her voice that I can't forget. | صدایش را، حتی بیشتر از زیبایی‌اش، نمی‌توانم فراموش کنم. | own
+今年[ことし]は、例年[れいねん]{にもまして}観光客[かんこうきゃく]が多[おお]い。 | This year there are even more tourists than in other years. | امسال گردشگرها حتی از سال‌های دیگر هم بیشترند. | own
+# G-N1-041
+失業[しつぎょう]問題[もんだい]{もさることながら}、環境[かんきょう]問題[もんだい]も大切[たいせつ]だ。 | Although the unemployment problem can't be ignored, the environment problem is also very important. | بیکاری که جای خود دارد، محیط زیست هم مسئلهٔ مهمی است. | tatoeba 76053 bunbuku, Dejo
+歌[うた]{もさることながら}、彼女[かのじょ]はダンスも上手[じょうず]だ。 | Her singing is great, of course, but she dances well too. | آوازش که جای خود دارد، خوب هم می‌رقصد. | own
+景色[けしき]{もさることながら}、ここは空気[くうき]がいい。 | The view is great, of course, but the air here is good too. | منظره‌اش که جای خود دارد، هوای اینجا هم عالی است. | own
+値段[ねだん]{もさることながら}、大[おお]きさも問題[もんだい]だ。 | The price is a problem, of course, but so is the size. | قیمتش که جای خود دارد، اندازه‌اش هم مشکل است. | own
+この小説[しょうせつ]は、話[はなし]{もさることながら}、言葉[ことば]が美[うつく]しい。 | The story of this novel is good, of course, but its language is beautiful too. | داستان این رمان که جای خود دارد، زبانش هم زیباست. | own
+経験[けいけん]{もさることながら}、人柄[ひとがら]も大切[たいせつ]にしたい。 | Experience matters, of course, but I want to value character too. | تجربه که جای خود دارد، شخصیت آدم‌ها هم برایم مهم است. | own
+# G-N1-042
+降伏[こうふく]する{くらいなら}死[し]を選[えら]びます。 | I'd rather die than surrender. | به جای تسلیم شدن، مرگ را انتخاب می‌کنم. | tatoeba 740980 arihato, CK
+そんなことする{くらいなら}死[し]んだ方[ほう]がましだよ。 | I would rather die than do it. | اگر قرار باشد چنین کاری بکنم، همان بهتر که بمیرم. | tatoeba 9035865 bunbuku, CK
+バスを待[ま]つ{くらいなら}、歩[ある]いた方[ほう]がいいよ。 | I'd rather walk than wait for a bus. | به جای منتظر اتوبوس ماندن، بهتر است پیاده بروی. | tatoeba 9962575 bunbuku, CK
+お金[かね]を彼[かれ]にあげる{くらいなら}、捨[す]てた方[ほう]がましです。 | I would rather throw the money away than give it to him. | به جای دادن پول به او، بهتر است دورش بیندازم. | tatoeba 223944 small_snow, CK
+そこに行[い]く{ぐらいなら}、ここにいる方[ほう]がマシだよ。 | I'd rather stay here than go there. | به جای رفتن به آنجا، همین‌جا ماندن بهتر است. | tatoeba 9817327 small_snow, CK
+こんな高[たか]い服[ふく]を買[か]う{くらいなら}、旅行[りょこう]に行[い]きたい。 | Rather than buy such expensive clothes, I'd like to go on a trip. | به جای خریدن لباسی به این گرانی، ترجیح می‌دهم بروم سفر. | own
+# G-N1-043
+規則[きそく]{に即[そく]して}、処理[しょり]します。 | We will handle it in keeping with the rules. | مطابق مقررات رسیدگی می‌کنیم. | own
+自分[じぶん]の経験[けいけん]{に即[そく]して}、話[はな]してください。 | Please speak on the basis of your own experience. | لطفاً بر پایهٔ تجربهٔ خودتان صحبت کنید. | own
+法律[ほうりつ]{に即[そく]した}手続[てつづ]きが必要[ひつよう]です。 | A procedure in keeping with the law is required. | لازم است مراحل کار مطابق قانون طی شود. | own
+子[こ]どもの成長[せいちょう]{に即[そく]して}、教[おし]え方[かた]を変[か]える。 | I change my way of teaching in keeping with the child's growth. | روش تدریسم را متناسب با رشد بچه تغییر می‌دهم. | own
+現実[げんじつ]{に即[そく]して}考[かんが]えれば、この計画[けいかく]は難[むずか]しい。 | If we think in line with reality, this plan is difficult. | اگر بر پایهٔ واقعیت فکر کنیم، این طرح سخت است. | own
+実態[じったい]{に即[そく]した}対策[たいさく]でなければ、意味[いみ]がない。 | Measures are meaningless unless they fit the actual situation. | راهکاری که متناسب با وضع واقعی نباشد بی‌معنی است. | own
+# G-N1-044
+失敗[しっぱい]{を踏[ふ]まえて}、もう一度[いちど]やってみます。 | I'll learn from my failure and try once more. | با درس گرفتن از شکستم، یک بار دیگر امتحان می‌کنم. | own
+昨日[きのう]の話[はな]し合[あ]い{を踏[ふ]まえて}、次[つぎ]に進[すす]みましょう。 | Building on yesterday's discussion, let's move on. | با در نظر گرفتن گفت‌وگوی دیروز، برویم سراغ مرحلهٔ بعد. | own
+現在[げんざい]の状況[じょうきょう]{を踏[ふ]まえ}、大会[たいかい]は延期[えんき]します。 | In view of the present situation, the tournament will be postponed. | با در نظر گرفتن وضع فعلی، مسابقات را به تعویق می‌اندازیم. | own
+お客様[きゃくさま]の声[こえ]{を踏[ふ]まえて}、商品[しょうひん]を改良[かいりょう]した。 | We improved the product, taking into account what customers said. | با در نظر گرفتن نظر مشتری‌ها محصول را بهتر کردیم. | own
+歴史[れきし]{を踏[ふ]まえた}上[うえ]で、未来[みらい]を考[かんが]えたい。 | I want to think about the future with history in mind. | می‌خواهم با در نظر گرفتن تاریخ به آینده فکر کنم. | own
+事実[じじつ]{を踏[ふ]まえて}議論[ぎろん]しなければ、答[こた]えは出[で]ない。 | Unless we argue from the facts, we won't reach an answer. | تا بر پایهٔ واقعیت‌ها بحث نکنیم، به جواب نمی‌رسیم. | own
+# G-N1-045
+春[はる]{といわず}秋[あき]{といわず}、彼[かれ]は旅[たび]をしている。 | Spring and autumn alike, he is off traveling. | چه بهار چه پاییز، او همیشه در سفر است. | own
+顔[かお]{といわず}腕[うで]{といわず}、蚊[か]に刺[さ]された。 | I was bitten by mosquitoes all over, face and arms alike. | چه صورتم چه بازوهایم، همه جا را پشه زده. | own
+平日[へいじつ]{といわず}休日[きゅうじつ]{といわず}、店[みせ]は混[こ]んでいる。 | Weekdays and holidays alike, the shop is crowded. | چه روز کاری چه روز تعطیل، مغازه شلوغ است. | own
+壁[かべ]{といわず}天井[てんじょう]{といわず}、写真[しゃしん]がはってある。 | There are photos stuck everywhere, on the walls and the ceiling alike. | چه دیوار چه سقف، همه جا عکس چسبانده‌اند. | own
+大人[おとな]{といわず}子[こ]ども{といわず}、みんなが踊[おど]り出[だ]した。 | Adults and children alike, everyone started dancing. | چه بزرگ چه کوچک، همه شروع کردند به رقصیدن. | own
+家[いえ]の中[なか]{といわず}外[そと]{といわず}、猫[ねこ]の毛[け]だらけだ。 | Inside the house and out, there is cat hair everywhere. | چه توی خانه چه بیرونش، همه جا پر از موی گربه است. | own
+# G-N1-046
+声[こえ]{といい}話[はな]し方[かた]{といい}、姉[あね]は母[はは]によく似[に]ている。 | In both her voice and her way of talking, my older sister is just like my mother. | خواهر بزرگم هم صدایش و هم طرز حرف زدنش شبیه مادرم است. | own
+天気[てんき]{といい}景色[けしき]{といい}、最高[さいこう]の一日[いちにち]だった。 | What with the weather and the view, it was a perfect day. | هم هوا و هم منظره عالی بود؛ روز بی‌نظیری شد. | own
+広[ひろ]さ{といい}場所[ばしょ]{といい}、この部屋[へや]は理想的[りそうてき]だ。 | In both its size and its location, this room is ideal. | این اتاق هم از نظر اندازه و هم از نظر جا ایده‌آل است. | own
+デザイン{といい}色[いろ]{といい}、このくつは若者向[わかものむ]けだ。 | In both design and color, these shoes are for young people. | این کفش هم طرحش و هم رنگش جوان‌پسند است. | own
+性格[せいかく]{といい}頭[あたま]のよさ{といい}、彼[かれ]は申[もう]し分[ぶん]ない。 | In both character and intelligence, he leaves nothing to be desired. | او هم از نظر اخلاق و هم از نظر هوش کم و کسری ندارد. | own
+話[はなし]{といい}音楽[おんがく]{といい}、すばらしい映画[えいが]だった。 | Both the story and the music were wonderful in that film. | هم داستان و هم موسیقی آن فیلم فوق‌العاده بود. | own
+# G-N1-047
+煮[に]る{なり}焼[や]く{なり}、好[す]きにしてくれ。 | Do as you please. | هر بلایی می‌خواهی سرم بیاور. | tatoeba 10535720 bunbuku, CK
+バス{なり}タクシー{なり}で、早[はや]く帰[かえ]りなさい。 | Take a bus or a taxi or something, and go home quickly. | با اتوبوس، با تاکسی، با هر چه شد، زود برو خانه. | own
+暑[あつ]いなら、窓[まど]を開[あ]ける{なり}上着[うわぎ]を脱[ぬ]ぐ{なり}したら？ | If you're hot, why not open a window or take off your jacket or something? | اگر گرمت است، پنجره را باز کن، کتت را دربیاور، یک کاری بکن. | own
+分[わ]からなければ、友達[ともだち]{なり}先生[せんせい]{なり}に聞[き]けばいい。 | If you don't understand, just ask a friend or a teacher or someone. | اگر نمی‌فهمی، از دوستت، از معلم، از یکی بپرس. | own
+食[た]べる{なり}飲[の]む{なり}、好[す]きにしてください。 | Eat, drink or whatever: please do as you like. | بخورید، بنوشید، هر طور راحتید. | own
+いらない物[もの]は、売[う]る{なり}人[ひと]にあげる{なり}して片付[かたづ]けよう。 | Let's clear out the things we don't need by selling them or giving them away or something. | چیزهای اضافی را بفروشیم، ببخشیم، یک جوری از سر راه برداریم. | own
+# G-N1-048
+忙[いそが]しい{だの}眠[ねむ]い{だの}言[い]って、弟[おとうと]は手伝[てつだ]わない。 | My brother says he's busy, he's sleepy, and so on, and never helps. | برادر کوچکم هی می‌گوید سرم شلوغ است، خوابم می‌آید، و کمک نمی‌کند. | own
+部屋[へや]には、服[ふく]{だの}雑誌[ざっし]{だの}が落[お]ちている。 | Clothes, magazines and so on are lying around the room. | لباس و مجله و این‌جور چیزها کف اتاق ریخته. | own
+塩辛[しおから]い{だの}甘[あま]すぎる{だの}と、父[ちち]は料理[りょうり]に文句[もんく]を言[い]う。 | My father complains about the food: too salty, too sweet, and so on. | پدرم هی از غذا ایراد می‌گیرد که شور است، زیادی شیرین است. | own
+行[い]く{だの}行[い]かない{だの}、はっきりしない人[ひと]だ。 | I'm going, I'm not going: they can never make up their mind. | یک بار می‌گوید می‌روم، یک بار می‌گوید نمی‌روم؛ تکلیفش با خودش معلوم نیست. | own
+彼女[かのじょ]は、時計[とけい]{だの}指輪[ゆびわ]{だの}、高[たか]い物[もの]ばかり買[か]う。 | Watches, rings and so on: she buys nothing but expensive things. | ساعت و انگشتر و این‌جور چیزها؛ همه‌اش چیزهای گران می‌خرد. | own
+結婚[けっこん]しろ{だの}子[こ]どもはまだか{だの}と、親[おや]がうるさい。 | Get married, when are you having children, and so on: my parents keep on at me. | پدر و مادرم کلافه‌ام کرده‌اند؛ هی می‌گویند ازدواج کن، پس بچه چه شد. | own
+# G-N1-049
+波[なみ]に木[き]の葉[は]が浮[う]き{つ}沈[しず]み{つ}している。 | A leaf is bobbing up and down on the waves. | برگی روی موج‌ها هی بالا می‌آید و پایین می‌رود. | own
+先輩[せんぱい]と差[さ]し{つ}差[さ]され{つ}、酒[さけ]を飲[の]んだ。 | My senior and I drank, filling each other's cups in turn. | من و ارشدم نوبتی برای هم می‌ریختیم و می‌نوشیدیم. | own
+月[つき]が、雲[くも]の間[あいだ]に見[み]え{つ}隠[かく]れ{つ}している。 | The moon keeps appearing and disappearing among the clouds. | ماه لابه‌لای ابرها هی پیدا و ناپیدا می‌شود. | own
+世[よ]の中[なか]は持[も]ち{つ}持[も]たれ{つ}だから、遠慮[えんりょ]はいらないよ。 | The world runs on give and take, so don't hesitate. | دنیا بده‌بستان است، پس تعارف نکن. | own
+満員[まんいん]の電車[でんしゃ]で、押[お]し{つ}押[お]され{つ}一時間[いちじかん]も立[た]っていた。 | I stood for an hour on a packed train, pushing and being pushed. | یک ساعت در قطار پر از جمعیت سرپا بودم؛ هی هل می‌دادم و هل می‌خوردم. | own
+二[ふた]つのチームは、追[お]い{つ}追[お]われ{つ}の試合[しあい]をした。 | The two teams played a neck-and-neck match. | آن دو تیم مسابقه‌ای پایاپای داشتند؛ گاهی این جلو بود، گاهی آن. | own
+# G-N1-050
+今日[きょう]は一[いち]日[にち]中[じゅう]、雨[あめ]が降[ふ]っ{ては}止[や]み、降[ふ]っ{ては}止[や]みする、はっきりしない天気[てんき]だ。 | Today the weather was really changeable. The rain kept on stopping and starting all day long. | امروز هوا تکلیفش معلوم نیست؛ تمام روز هی باران می‌گیرد و بند می‌آید. | tatoeba 988074 bunbuku, Chrikaru
+作[つく]っ{ては}壊[こわ]し、作[つく]っ{ては}壊[こわ]しで、なかなか完成[かんせい]しない。 | I keep making it and breaking it up again, and it never gets finished. | هی می‌سازم و خراب می‌کنم، هی می‌سازم و خراب می‌کنم؛ تمام نمی‌شود که نمی‌شود. | own
+赤[あか]ちゃんは、泣[な]い{ては}眠[ねむ]り、起[お]き{ては}泣[な]いている。 | The baby cries and falls asleep, then wakes up and cries again. | نوزاد هی گریه می‌کند و می‌خوابد، هی بیدار می‌شود و گریه می‌کند. | own
+立[た]っ{ては}座[すわ]り、立[た]っ{ては}座[すわ]り、彼[かれ]は落[お]ち着[つ]かない。 | He keeps standing up and sitting down: he can't settle. | هی بلند می‌شود و می‌نشیند؛ آرام و قرار ندارد. | own
+辞書[じしょ]を引[ひ]い{ては}ノートに書[か]く。その繰[く]り返[かえ]しだった。 | I looked words up and wrote them in my notebook, over and over. | هی لغت پیدا می‌کردم و در دفترم می‌نوشتم؛ کارم همین بود. | own
+少[すこ]し歩[ある]い{ては}休[やす]み、歩[ある]い{ては}休[やす]みして、頂上[ちょうじょう]に着[つ]いた。 | Walking a little and resting, over and over, I reached the top. | هی کمی راه می‌رفتم و استراحت می‌کردم تا به قله رسیدم. | own
+# G-N1-051
+もうすっかり秋[あき]{めいて}きました。 | It looks as if autumn is really here. | دیگر حسابی بوی پاییز می‌آید. | tatoeba 194414 tommy_san, CM
+皮肉[ひにく]{めいた}ことを言[い]わないで。 | Don't say things that sound sarcastic. | این‌قدر نیش‌دار حرف نزن. | own
+先生[せんせい]の話[はなし]は、少[すこ]し説教[せっきょう]{めいて}いた。 | The teacher's talk was a bit like a sermon. | حرف‌های استاد کمی رنگ نصیحت داشت. | own
+事件[じけん]には、作[つく]り話[ばなし]{めいた}ところがある。 | There is something about the case that feels made up. | این ماجرا کمی به قصهٔ ساختگی می‌ماند. | own
+彼[かれ]は、秘密[ひみつ]{めいた}顔[かお]で笑[わら]った。 | He smiled with a secretive look. | لبخندی زد که انگار رازی در آن بود. | own
+朝晩[あさばん]は涼[すず]しくなり、秋[あき]{めいた}風[かぜ]が吹[ふ]いている。 | Mornings and evenings have turned cool, and an autumn-like wind is blowing. | صبح‌ها و شب‌ها خنک شده و بادی می‌وزد که بوی پاییز می‌دهد. | own
+# G-N1-052
+トムもメアリーも、黒[くろ]{ずくめ}の服装[ふくそう]だった。 | Tom and Mary were both dressed in black. | لباس تام و مری سرتاپا مشکی بود. | tatoeba 8950243 bunbuku, CK
+この学校[がっこう]は、規則[きそく]{ずくめ}だ。 | This school is nothing but rules. | این مدرسه همه‌اش قانون و مقررات است. | own
+今日[きょう]は、朝[あさ]からうれしいこと{ずくめ}だ。 | Today has been nothing but good things since morning. | امروز از صبح همه‌اش اتفاق‌های خوب می‌افتد. | own
+彼女[かのじょ]は、結婚式[けっこんしき]に白[しろ]{ずくめ}の服[ふく]で現[あらわ]れた。 | She turned up at the wedding dressed entirely in white. | او با لباسی سرتاپا سفید به عروسی آمد. | own
+テーブルの上[うえ]は、ごちそう{ずくめ}だった。 | The table was covered with nothing but delicious food. | روی میز سرتاسر غذاهای خوشمزه بود. | own
+残業[ざんぎょう]{ずくめ}の毎日[まいにち]で、本[ほん]を読[よ]む暇[ひま]もない。 | My days are nothing but overtime, with no time even to read. | روزهایم همه‌اش اضافه‌کاری است و وقت کتاب خواندن هم ندارم. | own
+# G-N1-053
+黙[だま]れ{とばかりに}、父[ちち]は私[わたし]をにらんだ。 | My father glared at me as if to say, “Be quiet!” | پدرم چنان نگاهم کرد که انگار می‌گفت «ساکت شو!» | own
+遊[あそ]んで{とばかりに}、犬[いぬ]がボールを持[も]ってきた。 | The dog brought its ball as if to say, “Play with me!” | سگ توپش را آورد، انگار می‌گفت «با من بازی کن!» | own
+もう終[お]わりだ{とばかりに}、彼女[かのじょ]は本[ほん]を閉[と]じた。 | She closed the book as if to say, “That's it.” | کتاب را بست، انگار می‌گفت «دیگر تمام شد.» | own
+ここぞ{とばかり}、選手[せんしゅ]は力[ちから]を出[だ]した。 | The player gave it everything, as if to say, “Now's the time!” | بازیکن همهٔ زورش را زد، انگار می‌گفت «وقتش همین حالاست!» | own
+君[きみ]が悪[わる]い{とばかりに}、みんなが私[わたし]を見[み]た。 | Everyone looked at me as if to say, “It's your fault.” | همه طوری نگاهم کردند که انگار می‌گفتند «تقصیر توست.» | own
+見[み]てくれ{とばかりに}、彼[かれ]は新[あたら]しい車[くるま]で現[あらわ]れた。 | He turned up in his new car as if to say, “Look at me!” | با ماشین جدیدش پیدایش شد، انگار می‌گفت «نگاهم کنید!» | own
+# G-N1-054
+トムは泣[な]か{んばかり}だった。 | Tom was about to cry. | چیزی نمانده بود تام گریه کند. | tatoeba 11173481 small_snow, CK
+彼女[かのじょ]は喜[よろこ]びのあまり跳[と]び上[あ]がら{んばかり}だった。 | She fairly jumped for joy. | چیزی نمانده بود از خوشحالی بال دربیاورد. | tatoeba 90613 bunbuku, sundown
+彼[かれ]はまるで私[わたし]たちが彼[かれ]を侮辱[ぶじょく]したと言[い]わ{んばかり}の態度[たいど]だった。 | He acted as though we had insulted him. | رفتارش طوری بود که انگار به او توهین کرده‌ایم. | tatoeba 1185858 bunbuku, CK
+窓[まど]が割[わ]れ{んばかりの}風[かぜ]が吹[ふ]いている。 | A wind is blowing that seems about to break the windows. | بادی می‌وزد که انگار همین حالا پنجره‌ها را می‌شکند. | own
+倒[たお]れ{んばかりに}疲[つか]れていた。 | I was so tired that I was about to collapse. | آن‌قدر خسته بودم که چیزی نمانده بود بیفتم. | own
+彼[かれ]は、つかみかから{んばかりの}勢[いきお]いで怒[おこ]った。 | He was so furious that he seemed about to grab me. | چنان عصبانی شد که انگار همین حالا یقه‌ام را می‌گیرد. | own
+# G-N1-055
+ボブは金槌[かなづち]の{ごとく}、全[まった]く泳[およ]げない。 | Bob can no more swim than a hammer can. | باب مثل سنگ ته آب می‌رود؛ اصلاً شنا بلد نیست. | tatoeba 3416701 arnab, CP
+サッカー界[かい]に新[あら]たなスターが彗星[すいせい]の{ごとく}現[あらわ]れた。 | A new star has appeared like a comet in the soccer world. | ستاره‌ای تازه مثل شهاب در دنیای فوتبال ظاهر شد. | tatoeba 10497148 Kojimano, DJ_Saidez
+彼女[かのじょ]は、花[はな]の{ごとく}美[うつく]しい。 | She is as beautiful as a flower. | او مثل گل زیباست. | own
+前[まえ]に述[の]べた{ごとく}、時間[じかん]がありません。 | As stated before, there is no time. | همان‌طور که پیش‌تر گفتم، وقت نداریم. | own
+彼[かれ]{ごとき}に負[ま]けるものか。 | I'd never lose to the likes of him! | من به یکی مثل او نمی‌بازم! | own
+一度[いちど]の失敗[しっぱい]{ごとき}で、あきらめるな。 | Don't give up over something like a single failure. | به خاطر چیزی مثل یک شکست کوچک تسلیم نشو. | own
+# G-N1-056
+彼[かれ]{なりの}カッコ良[よ]さがある。 | He's cool in his own way. | او به سبک خودش خوش‌تیپ است. | tatoeba 8467988 small_snow, User77813
+相手[あいて]には相手[あいて]{なりの}事情[じじょう]があるんだと思[おも]うことにしよう。 | I'm going to assume that they have their own circumstances. | سعی می‌کنم فکر کنم که طرف مقابل هم برای خودش دلایلی دارد. | tatoeba 10552053 small_snow, auxitt
+トムにはそれ{なりの}理由[りゆう]があった。 | Tom had a good reason. | تام هم برای خودش دلیلی داشت. | tatoeba 10320656 small_snow, CK
+私[わたし]{なりの}答[こた]えを出[だ]した。 | I came up with an answer of my own. | به شیوهٔ خودم به جوابی رسیدم. | own
+彼女[かのじょ]も、彼女[かのじょ]{なりに}努力[どりょく]している。 | She is making an effort too, in her own way. | او هم به شیوهٔ خودش تلاش می‌کند. | own
+お金[かね]がなければないで、ない{なりに}楽[たの]しめる。 | If you have no money, you can still have fun in your own way without it. | پول هم که نباشد، می‌شود با همان بی‌پولی یک جوری خوش بود. | own
+# G-N1-057
+彼女[かのじょ]は、話[はなし]を大[おお]げさにする{きらいがある}。 | She tends to exaggerate. | او عادت بدی دارد که هر چیزی را بزرگ می‌کند. | own
+私[わたし]は、何[なん]でも一人[ひとり]でやろうとする{きらいがある}。 | I have a tendency to try to do everything by myself. | عادت بدی دارم که می‌خواهم همهٔ کارها را تنهایی انجام بدهم. | own
+母[はは]は、心配[しんぱい]しすぎる{きらいがある}。 | My mother tends to worry too much. | مادرم عادت بدی دارد که زیادی نگران می‌شود. | own
+あの新聞[しんぶん]は、一方[いっぽう]の意見[いけん]だけを伝[つた]える{きらいがある}。 | That newspaper tends to report only one side's opinion. | آن روزنامه این ایراد را دارد که فقط نظر یک طرف را می‌نویسد. | own
+彼[かれ]は、難[むずか]しい言葉[ことば]を使[つか]いたがる{きらいがある}。 | He has a tendency to use difficult words. | او عادت بدی دارد که مدام کلمه‌های سخت به کار می‌برد. | own
+人[ひと]は、自分[じぶん]に都合[つごう]のいいことだけを信[しん]じる{きらいがある}。 | People tend to believe only what suits them. | آدم‌ها این ایراد را دارند که فقط چیزی را باور می‌کنند که به نفعشان است. | own
+# G-N1-058
+夢[ゆめ]への一[いっ]歩[ぽ]を踏[ふ]み出[だ]す{べく}体験[たいけん]入学[にゅうがく]に行[い]ってみた。 | I went to see the school so as to take the first step towards my dream. | برای برداشتن قدمی به سوی رؤیایم در کلاس آزمایشی شرکت کردم. | tatoeba 11037053 bunbuku, end
+友人[ゆうじん]を助[たす]ける{べく}、すぐに家[いえ]を出[で]た。 | I left home at once in order to help my friend. | برای کمک به دوستم فوری از خانه بیرون زدم. | own
+朝一番[あさいちばん]の電車[でんしゃ]に乗[の]る{べく}、五時[ごじ]に起[お]きた。 | I got up at five in order to catch the first train. | برای رسیدن به اولین قطار صبح ساعت پنج بیدار شدم. | own
+夢[ゆめ]をかなえる{べく}、彼女[かのじょ]は東京[とうきょう]へ出[で]た。 | She went to Tokyo in order to make her dream come true. | او برای رسیدن به رؤیایش به توکیو رفت. | own
+事故[じこ]を減[へ]らす{べく}、新[あたら]しい信号[しんごう]が付[つ]けられた。 | A new traffic light was installed in order to reduce accidents. | برای کم کردن تصادف‌ها چراغ راهنمایی جدیدی نصب شد. | own
+皆様[みなさま]のご期待[きたい]に応[こた]える{べく}、努力[どりょく]いたします。 | I will work hard in order to live up to your expectations. | برای برآوردن انتظارات شما تلاش خواهم کرد. | own
+# G-N1-059
+この橋[はし]渡[わた]る{べからず}。 | Don't cross this bridge. | عبور از این پل ممنوع. | tatoeba 10820483 small_snow, CK
+ここにゴミを捨[す]てる{べからず}。 | Don't throw trash here. | ریختن زباله در این محل ممنوع. | tatoeba 224487 bunbuku, CK
+初心[しょしん]忘[わす]る{べからず}だ。 | You shouldn't forget your original intentions. | نباید شور و نیت روز اول را از یاد برد. | tatoeba 10999797 small_snow, atitarev
+関係者[かんけいしゃ]以外[いがい]、立[た]ち入[い]る{べからず}。 | No entry except for authorized persons. | ورود افراد متفرقه ممنوع. | own
+働[はたら]かざる者[もの]、食[く]う{べからず}。 | If you don't work, you shall not eat. | هر که کار نکند، نباید نان بخورد. | own
+水[みず]は、生活[せいかつ]に欠[か]く{べからざる}ものだ。 | Water is something life cannot do without. | آب چیزی است که زندگی بدون آن ممکن نیست. | own
+# G-N1-060
+今年[ことし]の優勝[ゆうしょう]は、望[のぞ]む{べくもない}。 | There is no way we can hope to win the title this year. | امسال امیدی به قهرمانی نمی‌شود داشت. | own
+それがうそであることは、疑[うたが]う{べくもない}。 | There is no way to doubt that it is a lie. | در دروغ بودنش جای هیچ شکی نیست. | own
+子[こ]どもだった私[わたし]は、親[おや]の苦労[くろう]など知[し]る{べくもなかった}。 | As a child, I had no way of knowing my parents' hardships. | من که بچه بودم، محال بود از سختی‌های پدر و مادرم خبر داشته باشم. | own
+力[ちから]の差[さ]は大[おお]きく、勝[か]つ{べくもなかった}。 | The gap in strength was so great that there was no way we could win. | اختلاف قدرت آن‌قدر زیاد بود که محال بود ببریم. | own
+昔[むかし]の人[ひと]は、スマホなど想像[そうぞう]する{べくもなかった}。 | People long ago had no way of imagining such a thing as a smartphone. | محال بود مردم قدیم بتوانند چیزی مثل گوشی هوشمند را تصور کنند. | own
+祖母[そぼ]の手料理[てりょうり]の味[あじ]は、レストランでは望[のぞ]む{べくもない}。 | You can't hope to find the taste of my grandmother's cooking in a restaurant. | مزهٔ دستپخت مادربزرگم را محال است بشود در رستوران پیدا کرد. | own
+# G-N1-061
+それは、親[おや]にある{まじき}言葉[ことば]だ。 | Those words are unworthy of a parent. | چنین حرفی از پدر و مادر بعید است. | own
+弱[よわ]い者[もの]をいじめるとは、大人[おとな]にある{まじき}行[おこな]いだ。 | Picking on the weak is conduct unbecoming to an adult. | آزار ضعیف‌ترها از یک آدم بزرگ بعید است. | own
+患者[かんじゃ]の秘密[ひみつ]を話[はな]すのは、医者[いしゃ]にある{まじき}ことだ。 | Revealing a patient's secrets is unworthy of a doctor. | فاش کردن راز بیمار از یک پزشک بعید است. | own
+審判[しんぱん]にある{まじき}不公平[ふこうへい]な判定[はんてい]だった。 | It was an unfair call, unworthy of a referee. | داوری ناعادلانه‌ای بود که از یک داور بعید است. | own
+学生[がくせい]にある{まじき}態度[たいど]だと、先生[せんせい]に叱[しか]られた。 | The teacher scolded me, saying my attitude was unbecoming to a student. | استاد سرزنشم کرد که چنین رفتاری از یک دانشجو بعید است. | own
+記者[きしゃ]がうその記事[きじ]を書[か]くなど、ある{まじき}ことだ。 | For a reporter to write a false article is simply unacceptable. | اینکه خبرنگاری خبر دروغ بنویسد واقعاً ناپذیرفتنی است. | own
+# G-N1-062
+約束[やくそく]を破[やぶ]ったのだから、謝[あやま]ら{ずにはすまない}。 | I broke my promise, so I can't get away without apologizing. | زیر قولم زده‌ام، پس نمی‌شود عذرخواهی نکنم. | own
+ここまで来[き]たら、本当[ほんとう]のことを言[い]わ{ないではすまない}。 | Now that it has come this far, I can't get away without telling the truth. | حالا که کار به اینجا کشیده، نمی‌شود حقیقت را نگویم. | own
+先生[せんせい]に呼[よ]ばれては、行[い]か{ずにはすまない}。 | When the teacher calls for you, you can't get away without going. | وقتی معلم صدایت می‌کند، نمی‌شود نروی. | own
+友人[ゆうじん]の結婚式[けっこんしき]だから、出席[しゅっせき]し{ないではすまない}。 | It's my friend's wedding, so I can't get away without attending. | عروسی دوستم است، نمی‌شود شرکت نکنم. | own
+借[か]りたお金[かね]は、返[かえ]さ{ずにはすまない}。 | Borrowed money: you can't get away without paying it back. | پولی را که قرض کرده‌ای نمی‌شود پس ندهی. | own
+この問題[もんだい]は、専門家[せんもんか]に相談[そうだん]せ{ずにはすまない}だろう。 | We probably can't get away without consulting an expert about this problem. | دربارهٔ این مسئله احتمالاً نمی‌شود با کارشناس مشورت نکرد. | own
+# G-N1-063
+彼[かれ]の話[はなし]は、人[ひと]を笑[わら]わせ{ずにはおかない}。 | His stories never fail to make people laugh. | حرف‌هایش محال است آدم را به خنده نیندازد. | own
+この本[ほん]は、読[よ]む人[ひと]を泣[な]かせ{ずにはおかない}。 | This book never fails to make its readers cry. | این کتاب محال است خواننده را به گریه نیندازد. | own
+今度[こんど]こそ、謝[あやま]らせ{ないではおかない}。 | This time I'll make them apologize, no matter what. | این بار محال است بگذارم عذرخواهی نکند. | own
+彼女[かのじょ]の優[やさ]しさは、周[まわ]りの人[ひと]を変[か]え{ずにはおかない}。 | Her kindness is sure to change the people around her. | مهربانی‌اش محال است اطرافیانش را عوض نکند. | own
+このニュースは、世間[せけん]を驚[おどろ]かせ{ずにはおかない}だろう。 | This news is sure to surprise the public. | محال است این خبر مردم را شگفت‌زده نکند. | own
+悪[わる]いことをした者[もの]は、罰[ばっ]し{ないではおかない}。 | Those who have done wrong will certainly be punished. | محال است بگذارم کسی که کار بدی کرده بی‌مجازات بماند. | own
+# G-N1-064
+近所[きんじょ]の人[ひと]たちは家[いえ]の売却[ばいきゃく]{を余儀[よぎ]なくされた}。 | Our neighbors were forced to sell their house. | همسایه‌ها ناچار شدند خانه‌شان را بفروشند. | tatoeba 10131907 bunbuku, CK
+火山[かざん]噴火[ふんか]によって、多[おお]くの人[ひと]が避難[ひなん]{を余儀[よぎ]なくされた}。 | Because of the volcanic eruption, many people were forced to evacuate. | فوران آتشفشان خیلی‌ها را ناچار کرد خانه‌هایشان را ترک کنند. | tatoeba 10781846 KK_kaku_, hcougar
+その遅[おく]れは私[わたし]たちに高級[こうきゅう]ホテルでの宿泊[しゅくはく]{を余儀[よぎ]なくさせた}。 | The delay forced us to stay overnight in an expensive hotel. | آن تأخیر ما را ناچار کرد شب را در هتلی گران بمانیم. | tatoeba 1255133 bunbuku, CK
+雪[ゆき]のため、私[わたし]たちは一泊[いっぱく]{を余儀[よぎ]なくされた}。 | Because of the snow, we were forced to stay the night. | به خاطر برف ناچار شدیم یک شب بمانیم. | own
+客[きゃく]が減[へ]り、店[みせ]は閉店[へいてん]{を余儀[よぎ]なくされた}。 | With customers dwindling, the shop was forced to close. | مشتری‌ها کم شدند و مغازه ناچار به تعطیلی شد. | own
+父[ちち]の死[し]が、彼女[かのじょ]に帰国[きこく]{を余儀[よぎ]なくさせた}。 | Her father's death forced her to return to her country. | مرگ پدرش او را ناچار کرد به کشورش برگردد. | own
+# G-N1-065
+あまりのばかばかしさに、笑[わら]い{を禁[きん]じ得[え]なかった}。 | It was so silly that I couldn't help laughing. | آن‌قدر مسخره بود که نتوانستم جلوی خنده‌ام را بگیرم. | own
+子[こ]どもたちの話[はなし]に、同情[どうじょう]{を禁[きん]じ得[え]ない}。 | I can't help feeling sympathy at the children's story. | با شنیدن سرگذشت بچه‌ها نمی‌توانم دلسوزی نکنم. | own
+彼[かれ]の説明[せつめい]には、疑問[ぎもん]{を禁[きん]じ得[え]ない}。 | I can't help having doubts about his explanation. | نمی‌توانم در توضیحش شک نکنم. | own
+娘[むすめ]の花嫁姿[はなよめすがた]に、父[ちち]は涙[なみだ]{を禁[きん]じ得[え]なかった}。 | Seeing his daughter in her wedding dress, the father couldn't hold back his tears. | پدر با دیدن دخترش در لباس عروس نتوانست جلوی اشکش را بگیرد. | own
+町[まち]の変[か]わりように、寂[さび]しさ{を禁[きん]じ得[え]ません}。 | I can't help feeling sad at how the town has changed. | وقتی می‌بینم شهر این‌قدر عوض شده، نمی‌توانم دلم نگیرد. | own
+むだに命[いのち]が失[うしな]われたことに、憤[いきどお]り{を禁[きん]じ得[え]ない}。 | I can't help feeling outrage that lives were lost for nothing. | وقتی جان آدم‌ها این‌طور بیهوده از دست می‌رود، نمی‌توانم خشمگین نباشم. | own
+# G-N1-066
+ここしばらく、全[まった]く本[ほん]を読[よ]んでいないんです。お恥[は]ずかしい{限[かぎ]りです}。 | I haven't read a book in quite a while. It's enough to make me ashamed of myself. | مدتی است اصلاً کتاب نخوانده‌ام. واقعاً شرمنده‌ام. | tatoeba 3576084 arnab, mikecash
+毎日[まいにち]海[うみ]が見[み]られるなんて、うらやましい{限[かぎ]りだ}。 | You can see the sea every day? I'm so envious. | هر روز دریا را می‌بینی؟ واقعاً حسودی‌ام می‌شود. | own
+孫[まご]が元気[げんき]に育[そだ]ってくれて、うれしい{限[かぎ]りです}。 | I'm so happy that my grandchild is growing up healthy. | نوه‌ام سالم و سرحال بزرگ می‌شود؛ واقعاً خوشحالم. | own
+応援[おうえん]していたチームが負[ま]けて、残念[ざんねん]な{限[かぎ]りだ}。 | The team I was supporting lost. I'm so disappointed. | تیم محبوبم باخت؛ واقعاً حیف شد. | own
+こんなに大勢[おおぜい]の方[かた]が来[き]てくださり、ありがたい{限[かぎ]りです}。 | I'm so grateful that so many people have come. | از اینکه این همه عزیز تشریف آورده‌اید، واقعاً سپاسگزارم. | own
+あなたが隣[となり]にいてくれて、心強[こころづよ]い{限[かぎ]りです}。 | It's so reassuring to have you next to me. | شما که کنارم هستید، واقعاً دلم قرص است. | own
+# G-N1-067
+迷惑[めいわく]{極[きわ]まりない}人[ひと]ね。 | That person is extremely annoying, aren't they. | چه آدم بی‌اندازه مزاحمی! | tatoeba 11320552 small_snow, terrywallwork
+彼[かれ]は貧乏[びんぼう]{極[きわ]まりない}。 | He's as poor as can be. | او بی‌اندازه فقیر است. | tatoeba 2287147 bunbuku, CK
+この道[みち]は狭[せま]くて、不便[ふべん]{極[きわ]まりない}。 | This road is narrow and extremely inconvenient. | این راه باریک است و بی‌اندازه دردسرساز. | own
+彼[かれ]の自慢話[じまんばなし]は、退屈[たいくつ]{極[きわ]まりない}。 | His boasting is utterly boring. | پز دادن‌هایش بی‌اندازه حوصله‌سربر است. | own
+約束[やくそく]を忘[わす]れるとは、無責任[むせきにん]{極[きわ]まる}。 | To forget a promise is utterly irresponsible. | فراموش کردن قول نهایت بی‌مسئولیتی است. | own
+弱[よわ]い人[ひと]からお金[かね]を取[と]るとは、卑怯[ひきょう]{極[きわ]まりない}やり方[かた]だ。 | Taking money from the weak is an utterly cowardly way to act. | پول گرفتن از آدم‌های ضعیف کاری بی‌اندازه نامردانه است. | own
+# G-N1-068
+先生[せんせい]にほめていただき、感激[かんげき]{の至[いた]り}です。 | I'm deeply moved to receive your praise, Professor. | از تعریف شما بی‌نهایت خوشحال شدم، استاد. | own
+毎日[まいにち]の残業[ざんぎょう]で、疲労[ひろう]{の極[きわ]み}だ。 | With overtime every day, I'm at the height of exhaustion. | از بس هر روز اضافه‌کاری می‌کنم، به نهایت خستگی رسیده‌ام. | own
+こんな間違[まちが]いをして、赤面[せきめん]{の至[いた]り}です。 | I am truly ashamed to have made such a mistake. | از اینکه چنین اشتباهی کرده‌ام بی‌نهایت شرمنده‌ام. | own
+親友[しんゆう]を失[うしな]った彼[かれ]は、悲[かな]しみ{の極[きわ]み}にあった。 | Having lost his best friend, he was in the depths of sorrow. | او که صمیمی‌ترین دوستش را از دست داده بود، در نهایت اندوه بود. | own
+皆様[みなさま]にお集[あつ]まりいただき、恐縮[きょうしゅく]{の至[いた]り}に存[ぞん]じます。 | I am truly humbled that you have all gathered here. | از اینکه همه تشریف آورده‌اید بی‌نهایت سپاسگزارم. | own
+川[かわ]の水[みず]で冷[ひ]やしたスイカを食[た]べる。幸[しあわ]せ{の極[きわ]み}だ。 | Eating watermelon cooled in the river: the height of happiness. | خوردن هندوانه‌ای که در آب رودخانه خنک شده نهایت خوشبختی است. | own
+# G-N1-069
+私[わたし]は、この町[まち]を愛[あい]し{てやまない}。 | I never cease to love this town. | من تا همیشه عاشق این شهرم. | own
+皆様[みなさま]のご健康[けんこう]を、お祈[いの]りし{てやみません}。 | I never cease to pray for your good health. | همیشه از ته دل برای سلامتی همهٔ شما دعا می‌کنم. | own
+彼女[かのじょ]は、父親[ちちおや]を尊敬[そんけい]し{てやまない}。 | She never ceases to respect her father. | او همیشه از ته دل به پدرش احترام می‌گذارد. | own
+卒業生[そつぎょうせい]の活躍[かつやく]を期待[きたい]し{てやみません}。 | I never cease to hope that our graduates will do great things. | همیشه از ته دل امیدوارم فارغ‌التحصیلان ما بدرخشند. | own
+早[はや]く戦争[せんそう]が終[お]わることを、願[ねが]っ{てやまない}。 | I never cease to wish for the war to end soon. | همیشه از ته دل آرزو می‌کنم جنگ زودتر تمام شود. | own
+ここは、多[おお]くの作家[さっか]が愛[あい]し{てやまなかった}宿[やど]だ。 | This is an inn that many writers never ceased to love. | این مسافرخانه‌ای است که خیلی از نویسنده‌ها همیشه عاشقش بودند. | own
+# G-N1-070
+ばつが悪[わる]い{ったらありゃしない}。 | How embarrassing! | چه ضایع شدم! نگو و نپرس! | tatoeba 3467044 arnab, CK
+あの人[ひと]、厚[あつ]かましい{ったらありゃしない}。 | I've never seen someone as impudent as him. | آن آدم آن‌قدر پررو است که نگو! | tatoeba 10660138 small_snow, DJ_Saidez
+今朝[けさ]の寒[さむ]さ{といったらない}。 | There are no words for how cold it was this morning. | امروز صبح آن‌قدر سرد بود که نگو. | own
+弟[おとうと]の部屋[へや]の汚[きたな]さ{といったらない}。 | There are no words for how dirty my brother's room is. | اتاق برادر کوچکم آن‌قدر کثیف است که نگو. | own
+赤[あか]ちゃんのかわいさ{といったらなかった}。 | There are no words for how cute the baby was. | نوزاد آن‌قدر بامزه بود که نگو. | own
+待[ま]たされる時間[じかん]の長[なが]さ{といったらなかった}。 | There are no words for how long I was kept waiting. | آن‌قدر معطلم کردند که نگو. | own
+# G-N1-071
+それは見[み]る{に耐[た]えない}。 | I couldn't stand looking at it. | دیدنش عذاب است. | tatoeba 1204075 bunbuku, CK
+動物[どうぶつ]がいじめられているのは見[み]る{に堪[た]えない}。 | I can't stand to see animals being teased. | دیدن آزار حیوان‌ها عذاب است. | tatoeba 154832 bunbuku, CK
+彼[かれ]の下手[へた]な歌[うた]は、聞[き]く{にたえない}。 | His bad singing is unbearable to listen to. | آواز بد او را نمی‌شود تحمل کرد. | own
+この小説[しょうせつ]は、何度[なんど]も読[よ]む{にたえる}。 | This novel is worth reading again and again. | این رمان ارزش چند بار خواندن را دارد. | own
+とても人[ひと]に見[み]せる{にたえない}文章[ぶんしょう]だ。 | It's writing that I couldn't bear to show anyone. | نوشته‌ای است که اصلاً نمی‌شود به کسی نشانش داد. | own
+専門家[せんもんか]の批評[ひひょう]{にたえる}作品[さくひん]を作[つく]りたい。 | I want to make a work that can stand up to the experts' criticism. | می‌خواهم اثری بسازم که از پس نقد کارشناس‌ها بربیاید. | own
+# G-N1-072
+暑[あつ]く{てかなわん}わ。 | It's too hot. | از گرما کلافه شدم! | tatoeba 3496748 arnab, CK
+こう寒[さむ]く{てはかなわない}。 | This cold is unbearable. | از این سرما کلافه شدم. | own
+荷物[にもつ]が重[おも]く{てかなわない}。 | My bags are unbearably heavy. | از سنگینی بارم کلافه شدم. | own
+蚊[か]に刺[さ]されて、かゆく{てかなわない}。 | I've been bitten by mosquitoes and the itching is unbearable. | پشه نیشم زده و از خارش کلافه شده‌ام. | own
+毎日[まいにち]同[おな]じ話[はなし]を聞[き]かされ{てはかなわない}。 | Being made to listen to the same story every day is unbearable. | از بس هر روز همان حرف را می‌شنوم، کلافه شده‌ام. | own
+何[なん]でも私[わたし]のせいにされ{てはかなわない}。 | I can't stand being blamed for everything. | از اینکه همه چیز را گردن من می‌اندازند کلافه شده‌ام. | own
+# G-N1-073
+彼[かれ]は彼氏[かれし]{でも何[なん]でもない}のよ。ただの友達[ともだち]よ。 | He's not my boyfriend, or anything. He's just a friend. | او اصلاً دوست‌پسرم نیست. فقط دوستیم. | tatoeba 8613600 small_snow, Hybrid
+メアリーは彼女[かのじょ]{でも何[なん]でもない}よ。 | Mary's not my girlfriend, or anything. | مری به هیچ وجه دوست‌دخترم نیست. | tatoeba 8613609 small_snow, Hybrid
+こんな傷[きず]、痛[いた]{くもなんともない}。 | A cut like this doesn't hurt in the least. | این زخم ذره‌ای هم درد ندارد. | own
+君[きみ]の新[あたら]しい車[くるま]なんて、うらやまし{くもなんともない}よ。 | I'm not in the least envious of your new car. | به ماشین جدیدت ذره‌ای هم حسودی‌ام نمی‌شود. | own
+そんな物[もの]、欲[ほ]し{くもなんともない}。 | I don't want that thing in the least. | چنین چیزی را ذره‌ای هم نمی‌خواهم. | own
+毎日[まいにち]練習[れんしゅう]しているから、これくらい難[むずか]し{くもなんともない}。 | I practice every day, so this isn't the least bit difficult. | هر روز تمرین می‌کنم، این ذره‌ای هم سخت نیست. | own
+# G-N1-074
+返事[へんじ]{には及[およ]びません}。 | There is no need to reply. | نیازی به جواب دادن نیست. | own
+小[ちい]さなことですから、お礼[れい]{には及[およ]びません}。 | It's a small thing, so there is no need to thank me. | کار کوچکی بود، نیازی به تشکر نیست. | own
+急[いそ]ぐ{には及[およ]ばない}。時間[じかん]はまだある。 | There's no need to hurry. We still have time. | نیازی به عجله نیست. هنوز وقت داریم. | own
+今日中[きょうじゅう]に終[お]わらせる{には及[およ]びません}。 | There is no need to finish it today. | نیازی نیست تا آخر امروز تمامش کنید. | own
+みんなもう知[し]っているから、説明[せつめい]する{には及[およ]ばない}。 | Everyone already knows, so there's no need to explain. | همه می‌دانند، نیازی به توضیح نیست. | own
+駅[えき]まで送[おく]ってくださる{には及[およ]びません}。すぐそこですから。 | There's no need to see me off to the station. It's just over there. | نیازی نیست تا ایستگاه همراهی‌ام کنید. همین نزدیکی است. | own
+# G-N1-075
+彼[かれ]が失敗[しっぱい]したことは、べつだん驚[おどろ]く{にはあたらない}。 | It is no wonder that he failed. | شکست او اصلاً جای تعجب ندارد. | tatoeba 3450228 arnab, CM
+それくらいのことで、ほめる{にはあたらない}。 | Something like that isn't worth praising. | این کار جای تعریف ندارد. | own
+知[し]らなかったのだから、責[せ]める{にはあたらない}。 | They didn't know, so they don't deserve blame. | نمی‌دانست، پس جای سرزنش ندارد. | own
+試験[しけん]に落[お]ちても、恥[は]じる{にはあたらない}。 | Even if you fail an exam, it's nothing to be ashamed of. | رد شدن در امتحان جای خجالت ندارد. | own
+よくあることだから、心配[しんぱい]する{にはあたらない}。 | It happens often, so it's nothing to worry about. | زیاد پیش می‌آید، جای نگرانی ندارد. | own
+彼[かれ]が怒[おこ]ったからといって、不思議[ふしぎ]に思[おも]う{にはあたらない}。 | His getting angry is nothing to wonder at. | عصبانی شدن او جای تعجب ندارد. | own
+# G-N1-076
+上司[じょうし]に言[い]われたことをした{までだ}。 | I just did what my boss told me to do. | من فقط کاری را کردم که رئیسم گفته بود. | tatoeba 11998561 small_snow, Hybrid
+そう感[かん]じた{までです}。 | It's just a feeling. | فقط این‌طور حس کردم. | tatoeba 11156612 small_snow, CK
+断[ことわ]られたら、別[べつ]の人[ひと]に頼[たの]む{までだ}。 | If they say no, I'll just ask someone else. | اگر قبول نکند، از یکی دیگر می‌خواهم، همین. | own
+バスが来[こ]ないなら、タクシーに乗[の]る{までのことだ}。 | If the bus doesn't come, I'll just take a taxi. | اگر اتوبوس نیاید، تاکسی می‌گیرم، همین. | own
+お礼[れい]はいりません。近[ちか]くに来[き]たから寄[よ]った{までです}。 | No need to thank me. I just dropped by because I was in the area. | تشکر لازم نیست. فقط چون همین نزدیکی بودم سری زدم. | own
+彼[かれ]がだめだと言[い]うなら、私[わたし]一人[ひとり]でやる{までだ}。 | If he says no, I'll just do it alone. | اگر او نه بگوید، خودم تنهایی انجامش می‌دهم، همین. | own
+# G-N1-077
+けがをし{たらそれまでだ}。無理[むり]をするな。 | If you get injured, it's all over. Don't push yourself. | اگر آسیب ببینی، دیگر همه چیز تمام است. به خودت فشار نیاور. | own
+ここであきらめれ{ばそれまでだ}。 | If we give up here, it's all over. | اگر اینجا تسلیم شویم، دیگر همه چیز تمام است. | own
+鍵[かぎ]をなくし{たらそれまでだ}から、気[き]をつけて。 | If you lose the key, that's the end of it, so be careful. | اگر کلید را گم کنی، دیگر همه چیز تمام است، پس مراقب باش. | own
+どんなに速[はや]い車[くるま]でも、ガソリンがなけれ{ばそれまでだ}。 | However fast a car is, without gas it's all over. | ماشین هر چقدر هم سریع باشد، بنزین که نباشد کارش تمام است. | own
+高[たか]い花瓶[かびん]も、割[わ]れてしまえ{ばそれまでだ}。 | Even an expensive vase: once it breaks, that's that. | گلدان گران‌قیمت هم وقتی بشکند دیگر کارش تمام است. | own
+知[し]らないと言[い]われれ{ばそれまでだ}が、一応[いちおう]聞[き]いてみよう。 | If they say they don't know, that's that, but let's ask anyway. | اگر بگوید نمی‌دانم، دیگر حرفی نمی‌ماند، ولی حالا بپرسیم. | own
+# G-N1-078
+それは想像[そうぞう]{に難[かた]くない}。 | It's not hard to imagine. | تصورش سخت نیست. | tatoeba 12629415 Ninja, CK
+彼[かれ]がどんなに喜[よろこ]んだか、想像[そうぞう]{に難[かた]くない}。 | It's not hard to imagine how happy he was. | تصور اینکه چقدر خوشحال شد سخت نیست. | own
+彼女[かのじょ]が断[ことわ]った理由[りゆう]は、理解[りかい]{に難[かた]くない}。 | It's not hard to understand why she refused. | درک اینکه چرا قبول نکرد سخت نیست. | own
+戦争中[せんそうちゅう]の生活[せいかつ]の苦[くる]しさは、察[さっ]する{に難[かた]くない}。 | It's not hard to guess how hard life was during the war. | حدس زدن سختی زندگی در زمان جنگ دشوار نیست. | own
+この事故[じこ]が会社[かいしゃ]に与[あた]える影響[えいきょう]は、想像[そうぞう]{に難[かた]くない}。 | It's not hard to imagine the effect this accident will have on the company. | تصور تأثیر این حادثه بر شرکت سخت نیست. | own
+留学[りゅうがく]する娘[むすめ]を見送[みおく]る母[はは]の気持[きも]ちは、想像[そうぞう]{に難[かた]くない}。 | It's not hard to imagine how a mother feels seeing her daughter off to study abroad. | تصور حال مادری که دخترش را برای تحصیل در خارج بدرقه می‌کند سخت نیست. | own
+# G-N1-079
+取[と]る{に足[た]らない}問題[もんだい]です。 | That is a trivial problem. | مشکل بی‌اهمیتی است. | tatoeba 205421 KK_kaku_, CM
+この本[ほん]は、読[よ]む{に足[た]る}一冊[いっさつ]だ。 | This is a book worth reading. | این کتاب ارزش خواندن را دارد. | own
+彼女[かのじょ]は、尊敬[そんけい]する{に足[た]る}先生[せんせい]だ。 | She is a teacher worthy of respect. | او معلمی است که شایستهٔ احترام است. | own
+あんな相手[あいて]は、恐[おそ]れる{に足[た]りない}。 | An opponent like that isn't worth fearing. | چنان حریفی ارزش ترسیدن ندارد. | own
+満足[まんぞく]する{に足[た]る}結果[けっか]が出[で]た。 | We got a result good enough to be satisfied with. | نتیجه‌ای گرفتیم که جای رضایت دارد. | own
+彼[かれ]の言葉[ことば]は、信[しん]じる{に足[た]る}ものだろうか。 | Are his words worth believing? | آیا حرف‌هایش ارزش باور کردن را دارد؟ | own
+# G-N1-080
+ここにいてもらっ{ても差[さ]し支[つか]えありません}。 | You may stay here if you want to. | می‌توانید اینجا بمانید، اشکالی ندارد. | tatoeba 1169628 bunbuku, CK
+{差[さ]し支[つか]えなければ}同行[どうこう]したいのですが。 | I'd like to come along if you don't mind. | اگر اشکالی ندارد، می‌خواهم همراهتان بیایم. | tatoeba 2056709 bunbuku, CK
+彼[かれ]は二[に]十[じゅう]世紀[せいき]最高[さいこう]のピアニストだと言[い]って{差[さ]し支[つか]えない}でしょう。 | It may safely be said that he is the greatest pianist of the twentieth century. | اگر بگوییم او بزرگ‌ترین پیانیست قرن بیستم است، بیراه نگفته‌ایم. | tatoeba 107125 arnab, sundown
+ここに車[くるま]を止[と]め{ても差[さ]し支[つか]えない}ですか。 | Is it all right to park here? | اشکالی ندارد اینجا پارک کنم؟ | own
+この資料[しりょう]は、コピーし{ても差[さ]し支[つか]えありません}。 | There is no objection to copying these documents. | کپی گرفتن از این مدارک اشکالی ندارد. | own
+手術[しゅじゅつ]の次[つぎ]の日[ひ]から、歩[ある]い{ても差[さ]し支[つか]えない}そうだ。 | They say it is all right to walk from the day after the operation. | می‌گویند از فردای عمل راه رفتن اشکالی ندارد. | own
+# G-N1-081
+男[おとこ]{たるもの}泣[な]くな。 | You're a man, so don't cry. | مرد که گریه نمی‌کند. | tatoeba 11195053 small_snow, pip
+審判[しんぱん]{たる者[もの]}、どちらの味方[みかた]もしてはならない。 | One who is a referee must not take either side. | کسی که داور است نباید طرف هیچ‌کس را بگیرد. | own
+プロ{たる者[もの]}、時間[じかん]を守[まも]らなければならない。 | One who is a professional must be on time. | کسی که حرفه‌ای است باید وقت‌شناس باشد. | own
+社長[しゃちょう]{たる者[もの]}、社員[しゃいん]の生活[せいかつ]を考[かんが]えるものだ。 | One who is president thinks about the employees' lives. | کسی که رئیس شرکت است به زندگی کارمندانش فکر می‌کند. | own
+学生[がくせい]{たる者[もの]}、まず勉強[べんきょう]に励[はげ]むべきだ。 | One who is a student should first of all work hard at studying. | کسی که دانشجوست باید پیش از هر چیز درس بخواند. | own
+政治家[せいじか]{たる者[もの]}、国民[こくみん]にうそをついてはならない。 | One who is a politician must not lie to the people. | کسی که سیاستمدار است نباید به مردم دروغ بگوید. | own
+# G-N1-082
+先生[せんせい]{ともあろう者[もの]が}、時間[じかん]に遅[おく]れるとは。 | To think that a teacher, of all people, would be late! | از یک معلم بعید است دیر برسد! | own
+君[きみ]{ともあろう者[もの]が}、こんな間違[まちが]いをするなんて。 | To think that you, of all people, would make such a mistake! | از تو بعید است چنین اشتباهی بکنی! | own
+医者[いしゃ]{ともあろう者[もの]が}、患者[かんじゃ]の名前[なまえ]を忘[わす]れるとは。 | To think that a doctor would forget a patient's name! | از یک پزشک بعید است اسم بیمارش را فراموش کند! | own
+一流[いちりゅう]の会社[かいしゃ]{ともあろうものが}、そんなうそをつくとは。 | To think that a top company would tell such a lie! | از یک شرکت درجه‌یک بعید است چنین دروغی بگوید! | own
+裁判官[さいばんかん]{ともあろう者[もの]が}法律[ほうりつ]を破[やぶ]るとは、信[しん]じられない。 | I can't believe that a judge, of all people, would break the law. | باورم نمی‌شود؛ از یک قاضی بعید است قانون‌شکنی کند! | own
+あれほどの選手[せんしゅ]{ともあろう者[もの]が}、練習[れんしゅう]をなまけるとは残念[ざんねん]だ。 | It's a shame that a player of that class would slack off in training. | حیف! از بازیکنی در آن سطح بعید است از زیر تمرین در برود. | own
+# G-N1-083
+戦争[せんそう]の時代[じだい]{にあって}、彼[かれ]は平和[へいわ]を訴[うった]えた。 | In a time of war, he called for peace. | او در روزگار جنگ مردم را به صلح فرامی‌خواند. | own
+外国[がいこく]{にあっても}、日本人[にほんじん]であることを忘[わす]れない。 | Even in a foreign country, I never forget that I am Japanese. | حتی در کشوری خارجی هم فراموش نمی‌کنم که ژاپنی هستم. | own
+困難[こんなん]{にあっても}、希望[きぼう]を持[も]ち続[つづ]けた。 | Even in difficulty, they kept their hope. | حتی در سختی هم امیدش را از دست نداد. | own
+情報社会[じょうほうしゃかい]{にあっては}、正[ただ]しい知識[ちしき]が力[ちから]になる。 | In an information society, correct knowledge is power. | در جامعهٔ اطلاعاتی دانش درست قدرت می‌آورد. | own
+病床[びょうしょう]{にあっても}、彼女[かのじょ]は詩[し]を書[か]き続[つづ]けた。 | Even on her sickbed, she went on writing poems. | او حتی در بستر بیماری هم به شعر گفتن ادامه داد. | own
+責任[せきにん]ある立場[たちば]{にあって}、そのような発言[はつげん]は許[ゆる]されない。 | In a position of responsibility, such remarks are not acceptable. | در جایگاهی پرمسئولیت، چنین حرف‌هایی پذیرفته نیست. | own
+# G-N1-084
+五歳[ごさい]{にして}、彼女[かのじょ]はピアノの天才[てんさい]と呼[よ]ばれた。 | At just five years old, she was called a piano prodigy. | او در پنج‌سالگی نابغهٔ پیانو لقب گرفت. | own
+結婚[けっこん]十年目[じゅうねんめ]{にして}、子[こ]どもが生[う]まれた。 | Only in the tenth year of our marriage was our child born. | تازه در دهمین سال ازدواجمان بچه‌دار شدیم. | own
+彼[かれ]は歌手[かしゅ]{にして}、俳優[はいゆう]だ。 | He is both a singer and an actor. | او هم خواننده است و هم بازیگر. | own
+これは、彼[かれ]{にして}初[はじ]めてできることだ。 | This is something only he could do. | این کار فقط از دست او برمی‌آید. | own
+一夜[いちや]{にして}、町[まち]は雪[ゆき]に埋[う]もれた。 | In just one night, the town was buried in snow. | شهر در یک شب زیر برف مدفون شد. | own
+先生[せんせい]{にして}解[と]けない問題[もんだい]が、私[わたし]に解[と]けるはずがない。 | If even the teacher can't solve it, there's no way I can. | مسئله‌ای را که حتی معلم هم نمی‌تواند حل کند، معلوم است من نمی‌توانم. | own
+# G-N1-085
+命[いのち]{あっての}物種[ものだね]だ。無理[むり]をするな。 | Life comes first: nothing is possible without it. Don't overdo it. | تا جان هست، همه چیز هست. به خودت فشار نیاور. | own
+友達[ともだち]{あっての}学校生活[がっこうせいかつ]だ。 | School life owes everything to friends. | زندگی مدرسه با دوست‌هاست که معنا دارد. | own
+家族[かぞく]の支[ささ]え{あっての}成功[せいこう]です。 | My success is thanks to my family's support. | موفقیتم را مدیون حمایت خانواده‌ام هستم. | own
+読者[どくしゃ]{あっての}作家[さっか]だと、彼[かれ]はいつも言[い]う。 | He always says that a writer is nothing without readers. | همیشه می‌گوید نویسنده بدون خواننده هیچ است. | own
+努力[どりょく]{あっての}合格[ごうかく]だ。運[うん]ではない。 | Passing was the fruit of hard work, not luck. | قبولی‌ام نتیجهٔ تلاشم بود، نه شانس. | own
+水[みず]と緑[みどり]{あっての}町[まち]だから、自然[しぜん]を守[まも]りたい。 | This town exists thanks to its water and greenery, so I want to protect nature. | این شهر هر چه دارد از آب و سرسبزی‌اش است، پس می‌خواهم از طبیعتش محافظت کنم. | own
+# G-N1-086
+少[すこ]し{なりとも}、休[やす]んでください。 | Please rest, even just a little. | دست‌کم کمی استراحت کنید. | own
+電話[でんわ]で{なりとも}、声[こえ]が聞[き]きたい。 | I want to hear your voice, even just on the phone. | می‌خواهم صدایت را بشنوم، دست‌کم پشت تلفن. | own
+一口[ひとくち]{なりとも}、食[た]べてみてください。 | Please try it, even just a bite. | دست‌کم یک لقمه امتحان کنید. | own
+わずか{なりとも}、町[まち]のために寄付[きふ]をしたい。 | I'd like to donate to the town, even just a little. | می‌خواهم به شهر کمک مالی کنم، ولو اندک. | own
+夢[ゆめ]の中[なか]で{なりとも}、祖父[そふ]に会[あ]えたらいいのに。 | I wish I could see my grandfather, even just in a dream. | کاش پدربزرگم را می‌دیدم، دست‌کم در خواب. | own
+一言[ひとこと]{なりとも}相談[そうだん]してくれていれば、助[たす]けることができたのに。 | If they had said even just a word to me, I could have helped. | اگر دست‌کم یک کلمه به من گفته بود، می‌توانستم کمکش کنم. | own
+# G-N1-087
+彼女[かのじょ]は涙[なみだ]{ながらに}話[はな]した。 | She told her story in tears. | با چشم گریان حرف زد. | tatoeba 3402686 arnab, AlanF_US
+彼女[かのじょ]は涙[なみだ]{ながらに}友達[ともだち]と別[わか]れた。 | She parted from her friend in tears. | با چشم گریان از دوستش جدا شد. | tatoeba 86243 arnab, CM
+トムは生[う]まれ{ながらの}アスリートだ。 | Tom is a natural athlete. | تام ذاتاً ورزشکار است. | tatoeba 2357401 tommy_san, Spamster
+すべての人[ひと]は生[う]まれ{ながらに}平等[びょうどう]である。 | All men are created equal. | همهٔ انسان‌ها برابر به دنیا می‌آیند. | tatoeba 214432 bunbuku, CK
+昔[むかし]{ながらの}雑貨[ざっか]屋[や]という店構[みせがま]えだね。 | It looks like an old-fashioned general store. | ظاهرش مثل خرازی‌های قدیمی است. | tatoeba 11030869 small_snow, pip
+この店[みせ]では、昔[むかし]{ながらの}方法[ほうほう]で豆腐[とうふ]を作[つく]っている。 | At this shop they make tofu in the way it has always been made. | در این مغازه توفو را به همان روش قدیمی درست می‌کنند. | own
+# G-N1-088
+思[おも]う{がまま}に、絵[え]をかいた。 | I painted just as I pleased. | هر طور دلم خواست نقاشی کشیدم. | own
+彼[かれ]は、気[き]の向[む]く{がまま}に旅[たび]をした。 | He traveled just as the mood took him. | هر جا دلش خواست سفر کرد. | own
+人[ひと]に頼[たの]まれる{がまま}に、お金[かね]を貸[か]してしまった。 | I lent money just as I was asked to. | هر چه پول خواستند، بی‌چون‌وچرا قرض دادم. | own
+誘[さそ]われる{がまま}に、彼女[かのじょ]の家[いえ]へ行[い]った。 | I went to her house just as I was invited. | دعوتم کرد و من هم بی‌چون‌وچرا به خانه‌اش رفتم. | own
+小舟[こぶね]は、風[かぜ]の吹[ふ]く{がまま}に流[なが]されていった。 | The little boat drifted away just as the wind blew it. | قایق کوچک به هر سو که باد می‌وزید می‌رفت. | own
+事実[じじつ]をある{がまま}に、正直[しょうじき]に話[はな]してください。 | Please tell us the facts honestly, just as they are. | لطفاً واقعیت را همان‌طور که هست صادقانه بگویید. | own
+# G-N1-089
+挨拶[あいさつ]{がてら}ちょっと立[た]ち寄[よ]った。 | I just stopped by to say hi. | سری زدم که سلامی هم کرده باشم. | tatoeba 8748068 small_snow, Hybrid
+買[か]い物[もの]{がてら}、町[まち]を見[み]て歩[ある]いた。 | While out shopping, I walked around and looked at the town. | رفتم خرید و در همان راه شهر را هم گشتم. | own
+犬[いぬ]の散歩[さんぽ]{がてら}、手紙[てがみ]を出[だ]してきた。 | I mailed a letter while walking the dog. | سگ را که بیرون برده بودم، سر راه نامه را هم پست کردم. | own
+遊[あそ]び{がてら}、うちに寄[よ]ってください。 | Please drop by our place when you're out having fun. | هر وقت برای گردش بیرون آمدید، سری هم به ما بزنید. | own
+駅[えき]まで客[きゃく]を送[おく]り{がてら}、パンを買[か]った。 | I bought some bread while seeing my guest off to the station. | مهمان را که تا ایستگاه بدرقه می‌کردم، سر راه نان هم خریدم. | own
+ドライブ{がてら}、新[あたら]しくできた店[みせ]を見[み]に行[い]こう。 | Let's go for a drive and see the new shop on the way. | برویم با ماشین دوری بزنیم و در همان راه آن مغازهٔ تازه را هم ببینیم. | own
+# G-N1-090
+近況[きんきょう]の報告[ほうこく]{かたがた}、お手紙[てがみ]を差[さ]し上[あ]げます。 | I am writing to you, also by way of letting you know how I am. | این نامه را می‌نویسم که در ضمن از حال و روزم هم باخبرتان کرده باشم. | own
+退院[たいいん]のお祝[いわ]い{かたがた}、友人[ゆうじん]の家[いえ]を訪[たず]ねた。 | I visited my friend at home, also by way of celebrating their leaving the hospital. | به خانهٔ دوستم رفتم که در ضمن مرخص شدنش از بیمارستان را هم تبریک گفته باشم. | own
+新年[しんねん]のご挨拶[あいさつ]{かたがた}、お伺[うかが]いいたします。 | I will call on you, also to offer my New Year's greetings. | خدمتتان می‌رسم که در ضمن سال نو را هم تبریک گفته باشم. | own
+おわび{かたがた}、ご説明[せつめい]に参[まい]りました。 | I have come to explain, and also to apologize. | آمده‌ام توضیح بدهم و ضمناً عذرخواهی هم بکنم. | own
+お礼[れい]{かたがた}、国[くに]のお菓子[かし]をお持[も]ちしました。 | I have brought sweets from my country, also by way of thanks. | از شیرینی‌های کشورم آورده‌ام که در ضمن تشکری هم کرده باشم. | own
+墓参[はかまい]り{かたがた}、久[ひさ]しぶりにふるさとへ帰[かえ]った。 | I went back to my hometown for the first time in ages, also to visit the family grave. | بعد از مدت‌ها به زادگاهم برگشتم که در ضمن سر مزار هم رفته باشم. | own
+# G-N1-091
+彼[かれ]は、店[みせ]を営[いとな]む{かたわら}、絵[え]をかいている。 | Besides running a shop, he paints. | او در کنار مغازه‌داری نقاشی هم می‌کند. | own
+母[はは]は、子育[こそだ]ての{かたわら}、大学[だいがく]で学[まな]んだ。 | Besides raising children, my mother studied at university. | مادرم در کنار بزرگ کردن بچه‌ها در دانشگاه هم درس خواند. | own
+父[ちち]は、仕事[しごと]の{かたわら}、町[まち]の歴史[れきし]を調[しら]べている。 | Besides his job, my father researches the history of our town. | پدرم در کنار کارش دربارهٔ تاریخ شهر هم تحقیق می‌کند. | own
+彼女[かのじょ]は、医師[いし]として働[はたら]く{かたわら}、ボランティアもしている。 | Besides working as a doctor, she also volunteers. | او در کنار پزشکی کار داوطلبانه هم می‌کند. | own
+学業[がくぎょう]の{かたわら}、アルバイトで生活費[せいかつひ]をかせぐ学生[がくせい]が多[おお]い。 | Many students earn their living expenses with a part-time job besides their studies. | خیلی از دانشجوها در کنار درس با کار پاره‌وقت خرج زندگی‌شان را درمی‌آورند. | own
+彼[かれ]は小説[しょうせつ]を書[か]く{かたわら}、若[わか]い作家[さっか]を育[そだ]てている。 | Besides writing novels, he trains young writers. | او در کنار رمان‌نویسی نویسندگان جوان را هم پرورش می‌دهد. | own
+# G-N1-092
+あいつは何[なん]やかや{にかこつけ}て、いつも文句[もんく]ばかり言[い]っている。 | He is complaining about something or other all the time. | او همیشه هر چیزی را بهانه می‌کند و غر می‌زند. | tatoeba 3598515 arnab, sacredceltic
+病気[びょうき]{にかこつけて}、会社[かいしゃ]を休[やす]んだ。 | I took the day off, using illness as an excuse. | بیماری را بهانه کردم و سر کار نرفتم. | own
+勉強[べんきょう]{にかこつけて}、新[あたら]しいパソコンを買[か]ってもらった。 | I got a new computer, using my studies as an excuse. | درس را بهانه کردم تا برایم کامپیوتر جدید بخرند. | own
+忘年会[ぼうねんかい]{にかこつけて}、みんなで酒[さけ]を飲[の]む。 | We all drink together, using the year-end party as an excuse. | دورهمی آخر سال را بهانه می‌کنیم و همه با هم می‌نوشیم. | own
+本[ほん]を返[かえ]すの{にかこつけて}、彼女[かのじょ]に会[あ]いに行[い]った。 | I went to see her, using returning a book as an excuse. | پس دادن کتاب را بهانه کردم و به دیدنش رفتم. | own
+会議[かいぎ]{にかこつけて}、部長[ぶちょう]は毎月[まいつき]京都[きょうと]へ行[い]く。 | The manager goes to Kyoto every month, using meetings as an excuse. | مدیر هر ماه جلسه را بهانه می‌کند و به کیوتو می‌رود. | own
+# G-N1-093
+春[はる]の日差[ひざ]し{と相[あい]まって}、海[うみ]が美[うつく]しい。 | Together with the spring sunlight, the sea is beautiful. | دریا در کنار آفتاب بهاری زیبایی دیگری دارد. | own
+美[うつく]しい音楽[おんがく]が映像[えいぞう]{と相[あい]まって}、すばらしい映画[えいが]になった。 | The beautiful music combined with the images to make a wonderful film. | موسیقی زیبا دست به دست تصویر داد و فیلم فوق‌العاده‌ای شد. | own
+寒[さむ]さが空腹[くうふく]{と相[あい]まって}、とてもつらかった。 | The cold, combined with my hunger, was very hard to bear. | سرما با گرسنگی دست به دست هم داد و خیلی سخت گذشت. | own
+疲[つか]れがストレス{と相[あい]まって}、彼[かれ]は病気[びょうき]になった。 | Tiredness combined with stress, and he fell ill. | خستگی و استرس دست به دست هم داد و او بیمار شد. | own
+連休[れんきゅう]が好天[こうてん]{と相[あい]まって}、海辺[うみべ]は大変[たいへん]な人出[ひとで]だ。 | The long weekend combined with fine weather has brought huge crowds to the seaside. | تعطیلات و هوای خوب دست به دست هم داده و ساحل غلغله است. | own
+努力[どりょく]と幸運[こううん]が{相[あい]まって}、新[あたら]しい店[みせ]は大成功[だいせいこう]した。 | Hard work and good luck together made the new shop a great success. | تلاش و خوش‌شانسی دست به دست هم داد و مغازهٔ جدید حسابی گرفت. | own
+# G-N1-094
+この劇[げき]は三[さん]幕[まく]{からなる}。 | This play has three acts. | این نمایش سه پرده دارد. | tatoeba 222182 bunbuku, CM
+この町[まち]は、三[みっ]つの島[しま]{からなる}。 | This town is made up of three islands. | این شهر از سه جزیره تشکیل شده. | own
+水[みず]は、水素[すいそ]と酸素[さんそ]{からなる}。 | Water is made up of hydrogen and oxygen. | آب از هیدروژن و اکسیژن تشکیل شده. | own
+試験[しけん]は、筆記[ひっき]と面接[めんせつ]{からなります}。 | The exam consists of a written test and an interview. | امتحان از آزمون کتبی و مصاحبه تشکیل شده. | own
+五人[ごにん]の若者[わかもの]{からなる}バンドが、人気[にんき]を集[あつ]めている。 | A band made up of five young people is becoming popular. | گروهی موسیقی متشکل از پنج جوان محبوب شده. | own
+委員会[いいんかい]は、教師[きょうし]と保護者[ほごしゃ]{からなって}いる。 | The committee consists of teachers and parents. | کمیته از معلمان و اولیا تشکیل شده. | own
+# G-N1-095
+この味[あじ]は、日本人[にほんじん]の好[この]み{にかなって}いる。 | This taste suits Japanese preferences. | این مزه با سلیقهٔ ژاپنی‌ها جور است. | own
+礼儀[れいぎ]{にかなった}あいさつをする。 | I greet people in line with good manners. | مؤدبانه و مطابق آداب سلام می‌کنم. | own
+彼女[かのじょ]の希望[きぼう]{にかなう}仕事[しごと]が見[み]つかった。 | A job that fits her wishes was found. | کاری پیدا شد که با خواسته‌اش جور است. | own
+この椅子[いす]の形[かたち]は、人[ひと]の体[からだ]に合[あ]っていて、理[り]{にかなって}いる。 | The shape of this chair fits the human body and makes good sense. | شکل این صندلی با بدن انسان هماهنگ است و با عقل جور درمی‌آید. | own
+時代[じだい]の要求[ようきゅう]{にかなった}サービスを始[はじ]めたい。 | I want to start a service that meets the needs of the times. | می‌خواهم خدماتی راه بیندازم که با نیاز زمانه جور باشد. | own
+王[おう]のめがね{にかなう}者[もの]は、一人[ひとり]もいなかった。 | Not one person met with the king's approval. | حتی یک نفر هم مورد پسند شاه قرار نگرفت. | own
+# G-N1-096
+うちの犬[いぬ]{ときたら}、寝[ね]てばかりいる。 | As for our dog, it does nothing but sleep. | این سگ ما هم که همه‌اش خواب است! | own
+今日[きょう]の電車[でんしゃ]{ときたら}、もう三回[さんかい]も止[と]まった。 | As for today's train, it has already stopped three times. | قطار امروز هم که تا حالا سه بار ایستاده! | own
+私[わたし]の兄[あに]{ときたら}、約束[やくそく]を守[まも]ったことがない。 | As for my brother, he has never once kept a promise. | این برادر من هم که یک بار پای قولش نایستاده! | own
+隣[となり]の人[ひと]{ときたら}、夜中[よなか]に掃除機[そうじき]をかけるのよ。 | As for my neighbor, they vacuum in the middle of the night! | این همسایه هم که نصفه‌شب جاروبرقی می‌کشد! | own
+最近[さいきん]の天気[てんき]{ときたら}、雨[あめ]ばかりで洗濯物[せんたくもの]が乾[かわ]かない。 | As for the weather lately, it's nothing but rain and the laundry won't dry. | هوای این روزها هم که همه‌اش باران است و رخت‌ها خشک نمی‌شود! | own
+部長[ぶちょう]{ときたら}、自分[じぶん]の失敗[しっぱい]を部下[ぶか]のせいにするんだ。 | As for our manager, he blames his own mistakes on his staff. | این مدیر ما هم که اشتباه خودش را گردن زیردست‌هایش می‌اندازد! | own
+# G-N1-097
+そこにいる{とは}、思[おも]いもしなかった。 | I had no idea you were there. | اصلاً فکرش را هم نمی‌کردم که آنجا باشی. | tatoeba 12024151 small_snow, CK
+来[き]てくれる{とは}、思[おも]いもしなかったよ。 | I didn't expect you to come. | اصلاً فکرش را هم نمی‌کردم که بیایی. | tatoeba 11605196 small_snow, CK
+こんなにすばらしい本[ほん]を書[か]く{とは}、著者[ちょしゃ]はさぞかしりっぱな学者[がくしゃ]だろう。 | What a good scholar the author must be to write such a splendid book! | نوشتن کتابی به این خوبی! نویسنده‌اش حتماً دانشمند برجسته‌ای است. | tatoeba 217445 bunbuku, CM
+五月[ごがつ]に雪[ゆき]が降[ふ]る{とは}。 | To think that it would snow in May! | برف در ماه مه! | own
+彼[かれ]がうそをついていた{とは}、信[しん]じられない。 | I can't believe that he was lying! | باورم نمی‌شود که دروغ می‌گفته! | own
+あの小[ちい]さかった子[こ]が、もう大学生[だいがくせい]{とは}。 | To think that that little child is already a university student! | آن بچهٔ کوچولو دانشجو شده! | own
+# G-N1-098
+ママ{だって}知[し]ってるよ。 | Even my mom knows. | مامان هم می‌داند. | tatoeba 9483725 small_snow, Spamster
+子供[こども]{だって}できるよ。 | Even a child can do it. | بچه هم می‌تواند. | tatoeba 10271712 small_snow, CK
+トム{だって}チームの一員[いちいん]だよ。 | Tom is part of the team, too. | تام هم عضو تیم است. | tatoeba 8607048 bunbuku, CK
+欲[ほ]しいものがあれば何[なん]{だって}あげるよ。 | I'll give you anything that you want. | هر چه بخواهی به تو می‌دهم. | tatoeba 9868415 bunbuku, CK
+猫[ねこ]{だって}、寂[さび]しいときがある。 | Even cats feel lonely sometimes. | گربه‌ها هم گاهی احساس تنهایی می‌کنند. | own
+一円[いちえん]{だって}、むだにしたくない。 | I don't want to waste even one yen. | یک ین را هم نمی‌خواهم هدر بدهم. | own
+# G-N1-099
+どこに行[い]けばよい{のやら}。 | I don't know where to go. | نمی‌دانم کجا باید بروم. | tatoeba 10109350 small_snow, CK
+これはどこに置[お]いたらよい{のやら}。 | I'm not sure where I should put this. | نمی‌دانم این را کجا باید بگذارم. | tatoeba 11563253 small_snow, CK
+さて、どこから手[て]をつければいい{のやら}。 | So, where shall we begin? | خب، نمی‌دانم از کجا باید شروع کنم. | tatoeba 1220871 bunbuku, alphafour
+レポートを書[か]き上[あ]げるのに何[なん]時間[じかん]かかった{ことやら}。 | I'm not sure how many hours it took to finish the report. | خدا می‌داند چند ساعت طول کشید تا گزارش را تمام کنم. | tatoeba 11582500 small_snow, megamanenm
+何[なん]て言[い]ったらいい{のやら}......。 | I don't know what to say... | نمی‌دانم چه بگویم… | tatoeba 10752498 small_snow, megamanenm
+この雨[あめ]は、いつまで続[つづ]く{ことやら}。 | Who knows how long this rain will last. | خدا می‌داند این باران تا کی ادامه دارد. | own
+# G-N1-100
+トムはどこから{ともなく}現[あらわ]れた。 | Tom appeared from out of nowhere. | تام از جایی نامعلوم پیدایش شد. | tatoeba 2945150 tommy_san, CK
+彼[かれ]らはどこから{ともなく}突然[とつぜん]現[あらわ]れた。 | They suddenly appeared from nowhere. | ناگهان از جایی نامعلوم پیدایشان شد. | tatoeba 97767 bunbuku, CM
+風[かぜ]に乗[の]ってどこから{ともなく}金木犀[きんもくせい]の香[かお]りがした。秋[あき]を感[かん]じた瞬間[しゅんかん]だった。 | You could smell the fragrant olives as they rode the wind aimlessly. In that moment it felt like autumn. | عطر گل اوسمانتوس با باد از جایی نامعلوم رسید. لحظه‌ای بود که پاییز را حس کردم. | tatoeba 1181145 bunbuku, tsp_2
+聞[き]く{ともなく}、隣[となり]の席[せき]の話[はなし]を聞[き]いていた。 | Without really meaning to, I was listening to the people at the next table. | بی‌آنکه قصدش را داشته باشم، حرف‌های میز کناری را می‌شنیدم. | own
+どちらから{ともなく}、二人[ふたり]は笑[わら]い出[だ]した。 | The two started laughing, neither one first. | معلوم نشد اول کدامشان، ولی هر دو زدند زیر خنده. | own
+雑誌[ざっし]を読[よ]む{ともなしに}めくっていたら、知[し]っている顔[かお]があった。 | I was leafing through a magazine, not really reading it, when I saw a face I knew. | داشتم بی‌هدف مجله‌ای را ورق می‌زدم که چشمم به چهره‌ای آشنا افتاد. | own
+# G-N1-101
+頭[あたま]が痛[いた]くて、起[お]きよ{うにも}起[お]きられ{ない}。 | My head hurts so much that I can't get up even if I want to. | سرم آن‌قدر درد می‌کند که بخواهم هم نمی‌توانم بلند شوم. | own
+お金[かね]がなくて、買[か]お{うにも}買[か]え{ない}。 | I have no money, so I can't buy it even if I want to. | پول ندارم؛ بخواهم هم نمی‌توانم بخرمش. | own
+隣[となり]がうるさくて、寝[ね]よ{うにも}寝[ね]られ{ない}。 | My neighbors are so noisy that I can't sleep even if I want to. | همسایه آن‌قدر سروصدا می‌کند که بخواهم هم نمی‌توانم بخوابم. | own
+暗[くら]くて、読[よ]も{うにも}読[よ]め{なかった}。 | It was so dark that I couldn't read even if I wanted to. | آن‌قدر تاریک بود که می‌خواستم هم نمی‌توانستم بخوانم. | own
+道具[どうぐ]がないので、直[なお]そ{うにも}直[なお]せ{ない}。 | I have no tools, so I can't fix it even if I want to. | ابزار ندارم؛ بخواهم هم نمی‌توانم درستش کنم. | own
+終電[しゅうでん]が行[い]ってしまい、帰[かえ]ろ{うにも}帰[かえ]れ{ない}。 | The last train has gone, so I can't go home even if I want to. | آخرین قطار رفته؛ بخواهم هم نمی‌توانم برگردم خانه. | own
+# G-N1-102
+彼女[かのじょ]は、喜[よろこ]び{こそすれ}、怒[おこ]ることはない。 | If anything she'll be pleased; she won't be angry. | او خوشحال هم می‌شود، عصبانی که نمی‌شود. | own
+言葉[ことば]の違[ちが]い{こそあれ}、人[ひと]の心[こころ]は同[おな]じだ。 | Languages may differ, but people's hearts are the same. | زبان‌ها فرق دارند، ولی دل آدم‌ها یکی است. | own
+年[とし]の差[さ]{こそあれ}、二人[ふたり]はいい友達[ともだち]だ。 | There is an age gap, but the two are good friends. | اختلاف سن دارند، ولی دوست‌های خوبی‌اند. | own
+物価[ぶっか]は、上[あ]がり{こそすれ}、下[さ]がることはないだろう。 | Prices will only go up, if anything; they won't come down. | قیمت‌ها فقط بالاتر می‌رود، پایین که نمی‌آید. | own
+笑[わら]われ{こそすれ}、ほめられるとは思[おも]わなかった。 | I thought I'd be laughed at, if anything; I never expected praise. | فکر می‌کردم به من می‌خندند، نه اینکه تعریفم را بکنند. | own
+苦労[くろう]{こそあれ}、この仕事[しごと]は楽[たの]しい。 | It has its hardships, but this job is enjoyable. | این کار سختی دارد، ولی لذت‌بخش است. | own
+# G-N1-103
+夏[なつ]{ならいざ知[し]らず}、冬[ふゆ]にアイスは食[た]べたくない。 | In summer maybe, but I don't want ice cream in winter. | حالا تابستان بحثش جداست، ولی زمستان دلم بستنی نمی‌خواهد. | own
+他[ほか]の人[ひと]{ならいざ知[し]らず}、君[きみ]がそれを言[い]うのか。 | From others maybe, but you, of all people, say that? | بقیه بحثشان جداست، ولی تو دیگر چرا این حرف را می‌زنی؟ | own
+一日[いちにち]{ならいざ知[し]らず}、毎日[まいにち]これでは体[からだ]がもたない。 | For a day maybe, but my body won't last if every day is like this. | حالا یک روز باز یک چیزی، ولی اگر هر روز این‌طور باشد بدنم دوام نمی‌آورد. | own
+他人[たにん]{はいざ知[し]らず}、私[わたし]は彼[かれ]を信[しん]じている。 | I don't know about others, but I trust him. | دیگران را نمی‌دانم، ولی من به او اعتماد دارم. | own
+遠[とお]い国[くに]の話[はなし]{ならいざ知[し]らず}、これは隣[となり]の町[まち]で起[お]きたことだ。 | If it were about a distant country, maybe, but this happened in the next town. | اگر مال کشوری دور بود، باز یک چیزی، ولی این در شهر بغلی اتفاق افتاده. | own
+給料[きゅうりょう]がいい{ならいざ知[し]らず}、この金額[きんがく]では働[はたら]けない。 | If the pay were good, maybe, but I can't work for this amount. | اگر حقوقش خوب بود، باز یک چیزی، ولی با این مبلغ نمی‌شود کار کرد. | own
+# G-N1-104
+私[わたし]は、{断[だん]じて}あきらめ{ない}。 | I will absolutely never give up. | من به هیچ وجه تسلیم نمی‌شوم. | own
+これは、{断[だん]じて}偶然[ぐうぜん]では{ない}。 | This is absolutely not a coincidence. | این به هیچ وجه اتفاقی نیست. | own
+そんなことは、{断[だん]じて}認[みと]め{ない}。 | I will absolutely never accept such a thing. | چنین چیزی را به هیچ وجه قبول نمی‌کنم. | own
+彼[かれ]は、{断[だん]じて}そんなことをする人[ひと]では{ない}。 | He is absolutely not the kind of person who would do that. | او به هیچ وجه آدمی نیست که چنین کاری بکند. | own
+戦争[せんそう]は、{断[だん]じて}くり返[かえ]してはなら{ない}。 | War must absolutely never be repeated. | جنگ به هیچ وجه نباید تکرار شود. | own
+私[わたし]のしたことは、{断[だん]じて}お金[かね]のためではあり{ません}。 | What I did was absolutely not for money. | کاری که کردم به هیچ وجه به خاطر پول نبود. | own
+# G-N1-105
+初[はじ]めはさ、家[いえ]の仕事[しごと]を継[つ]ぐ気[き]は{さらさら}なかったんだ。 | At first, I didn't intend to take over the family business. | اولش اصلاً قصد نداشتم کار خانوادگی را ادامه بدهم. | tatoeba 10568424 bunbuku, CK
+結婚[けっこん]する気[き]は、{毛頭[もうとう]ない}。 | I don't have the slightest intention of getting married. | کوچک‌ترین قصدی برای ازدواج ندارم. | own
+人[ひと]をだますつもりは、{毛頭[もうとう]}あり{ません}でした。 | I did not have the slightest intention of deceiving anyone. | کوچک‌ترین قصدی برای فریب کسی نداشتم. | own
+彼女[かのじょ]に謝[あやま]る気[き]など、{さらさらない}。 | I don't have the slightest intention of apologizing to her. | کوچک‌ترین قصدی برای عذرخواهی از او ندارم. | own
+あなたを疑[うたが]う気持[きも]ちは、{毛頭[もうとう]ない}。 | I don't have the slightest doubt about you. | کوچک‌ترین شکی به تو ندارم. | own
+彼[かれ]には、この町[まち]を出[で]る気[き]は{さらさらない}ようだ。 | He doesn't seem to have the slightest intention of leaving this town. | انگار کوچک‌ترین قصدی برای رفتن از این شهر ندارد. | own
+# G-N1-106
+若[わか]いから元気[げんき]だとは、{一概[いちがい]に}言[い]え{ない}。 | You can't say across the board that young people are full of energy. | نمی‌شود به‌طور کلی گفت که هر که جوان است سرحال است. | own
+都会[とかい]の生活[せいかつ]が便利[べんり]だとは、{一概[いちがい]に}言[い]え{ない}。 | You can't say across the board that city life is convenient. | نمی‌شود به‌طور کلی گفت که زندگی شهری راحت است. | own
+どの薬[くすり]がいいかは、{一概[いちがい]に}は言[い]え{ません}。 | I can't say in general which medicine is best. | نمی‌شود به‌طور کلی گفت کدام دارو بهتر است. | own
+失敗[しっぱい]が悪[わる]いこととは、{一概[いちがい]に}決[き]めつけられ{ない}。 | You can't declare across the board that failure is bad. | نمی‌شود به‌طور کلی حکم داد که شکست بد است. | own
+彼[かれ]の意見[いけん]が間違[まちが]いだとは、{一概[いちがい]に}言[い]い切[き]れ{ない}。 | You can't say flatly that his opinion is wrong. | نمی‌شود با قاطعیت گفت که نظرش کاملاً غلط است. | own
+国[くに]によって習慣[しゅうかん]が違[ちが]うので、{一概[いちがい]に}比[くら]べることはでき{ない}。 | Customs differ from country to country, so you can't make a sweeping comparison. | رسم و رسوم هر کشور فرق دارد، پس نمی‌شود به‌طور کلی مقایسه‌شان کرد. | own
+# G-N1-107
+{いまだに}彼[かれ]から何[なん]の便[たよ]りもない。 | I have heard nothing from him yet. | هنوز هم هیچ خبری از او نیست. | tatoeba 228542 small_snow, CK
+{依然[いぜん]として}彼[かれ]から便[たよ]りがない。 | I still haven't heard from him. | همچنان خبری از او نیست. | tatoeba 191140 small_snow, CK
+日本[にほん]の経済[けいざい]は{依然[いぜん]として}安定[あんてい]している。 | The economy of Japan is still stable. | اقتصاد ژاپن همچنان باثبات است. | tatoeba 122625 tommy__san, CK
+事故[じこ]ったのは半年[はんとし]前[まえ]なのに、{未[いま]だに}首[くび]が痛[いた]むよ。 | Even though the accident was six months ago, my neck still hurts. | شش ماه پیش تصادف کردم، ولی هنوز هم گردنم درد می‌کند. | tatoeba 891342 bunbuku, Scott
+私[わたし]が十[じゅう]三[さん]歳[さい]の誕生[たんじょう]日[び]にあげた財布[さいふ]をトムは{いまだに}使[つか]っている。 | Tom is still using the wallet I gave him on his thirteenth birthday. | تام هنوز هم کیف پولی را که در تولد سیزده‌سالگی‌اش به او دادم استفاده می‌کند. | tatoeba 8602914 bunbuku, CK
+卒業[そつぎょう]して五年[ごねん]になるが、{いまだに}仕事[しごと]が見[み]つから{ない}。 | It's five years since I graduated, but I still haven't found a job. | پنج سال از فارغ‌التحصیلی‌ام می‌گذرد، ولی هنوز هم کار پیدا نکرده‌ام. | own
+# G-N1-108
+可能[かのう]性[せい]が{なくはない}。 | It's possible. | احتمالش صفر نیست. | tatoeba 3496778 arnab, CK
+行[い]きたく{ないでもない}。 | I kind of want to go. | بدم نمی‌آید بروم. | own
+彼[かれ]の言[い]うことも、理解[りかい]でき{なくもない}。 | I can sort of understand what he says, too. | حرفش را هم تا حدی می‌شود فهمید. | own
+この味[あじ]は、好[す]きで{なくもない}。 | I kind of like this taste. | از این مزه بدم نمی‌آید. | own
+頼[たの]まれれば、手伝[てつだ]わ{ないでもない}。 | If I'm asked, I might just help. | اگر از من بخواهند، شاید کمک کنم. | own
+辞[や]めたいと思[おも]うことが{ないでもない}。 | It's not as if I never feel like quitting. | این‌طور نیست که هیچ‌وقت به فکر استعفا نیفتم. | own
+# G-N1-109
+今[いま]さら騒[さわ]いでも{どうにもならない}よ。後[あと]の祭[まつ]りだよ。 | Yelling about it won't help now. You should have done that when it counted. | حالا دیگر هر چه سروصدا کنی فایده ندارد ها. کار از کار گذشته. | tatoeba 172847 bunbuku, CK
+君[きみ]の馬鹿[ばか]は{どうにもならない}。 | You are a hopeless idiot. | هیچ جور نمی‌شود حماقتت را درمان کرد. | tatoeba 178077 wakatyann630, WestofEden
+トムは{どうにもならない}状態[じょうたい]にいる。 | Tom is caught between a rock and a hard place. | تام در وضعی است که هیچ جور نمی‌شود کاری کرد. | tatoeba 1163673 bunbuku, CK
+お金[かね]がなくて、{どうにも}でき{ない}。 | I have no money, so there's nothing I can do, no matter what. | پول ندارم و هیچ جور نمی‌توانم کاری بکنم. | own
+暑[あつ]くて、{どうにも}眠[ねむ]れ{ない}。 | It's so hot that I can't sleep, no matter what. | آن‌قدر گرم است که هیچ جور خوابم نمی‌برد. | own
+彼[かれ]の態度[たいど]は、{どうにも}理解[りかい]でき{ない}。 | I can't understand his attitude, no matter how I try. | رفتارش را هیچ جور نمی‌توانم درک کنم. | own
+# G-N1-110
+{敢[あ]えて}やってみた。 | I took risks. | دل به دریا زدم و انجامش دادم. | tatoeba 3492791 arnab, CK
+{敢[あ]えて}危[あぶ]ない橋[はし]を渡[わた]ることにした。 | I took risks. | دل به دریا زدم و خطر کردم. | tatoeba 3492792 arnab, CK
+できただろうけど、{あえて}しなかった。 | I could have done that, but I chose not to. | احتمالاً می‌توانستم، ولی عمداً نکردم. | tatoeba 12361261 YumaSalty, CC
+{あえて}あの店[みせ]には行[い]かないようにしているんだ。 | I make a special point of avoiding that shop. | عمداً به آن مغازه نمی‌روم. | tatoeba 234531 bunbuku, CM
+彼女[かのじょ]は、{あえて}何[なに]も聞[き]かなかった。 | She deliberately asked nothing. | او عمداً چیزی نپرسید. | own
+失敗[しっぱい]すると分[わ]かっていたが、{あえて}挑戦[ちょうせん]した。 | I knew I would fail, but I dared to try all the same. | می‌دانستم شکست می‌خورم، ولی دل به دریا زدم. | own
+# G-N1-111
+人[ひと]に頼[たよ]っ{てばかりもいられない}。 | I can't just keep on relying on others. | نمی‌شود که همیشه به دیگران تکیه کنم. | own
+心配[しんぱい]し{てばかりもいられない}ので、仕事[しごと]に戻[もど]った。 | I couldn't just keep on worrying, so I went back to work. | نمی‌شد که مدام نگران باشم، پس برگشتم سر کار. | own
+遊[あそ]ん{でばかりもいられない}。来週[らいしゅう]は試験[しけん]だ。 | I can't just keep on having fun. I have an exam next week. | نمی‌شود که همه‌اش خوش بگذرانم. هفتهٔ آینده امتحان دارم. | own
+待[ま]っ{てばかりもいられない}から、こちらから電話[でんわ]しよう。 | We can't just keep on waiting, so let's call them ourselves. | نمی‌شود که همین‌طور منتظر بمانیم، خودمان زنگ بزنیم. | own
+昔[むかし]のことを後悔[こうかい]し{てばかりもいられない}。 | I can't just keep on regretting the past. | نمی‌شود که مدام حسرت گذشته را بخورم. | own
+私[わたし]も母親[ははおや]だから、怒[おこ]っ{てばかりもいられません}。 | I'm a mother, after all, so I can't just keep on being angry. | من هم مادرم، نمی‌شود که مدام عصبانی باشم. | own
+# G-N1-112
+飲[の]みすぎて、駅[えき]で寝[ね]てしまう{始末[しまつ]だ}。 | He drank too much and ended up falling asleep at the station. | آن‌قدر نوشید که آخرش کارش به خوابیدن در ایستگاه کشید. | own
+二人[ふたり]はけんかをして、ついに物[もの]を投[な]げ合[あ]う{始末[しまつ]だ}。 | The two quarreled and ended up throwing things at each other. | آن دو دعوا کردند و آخرش کار به پرت کردن وسایل به هم کشید. | own
+彼[かれ]は仕事[しごと]を休[やす]み続[つづ]け、とうとう首[くび]になる{始末[しまつ]だった}。 | He kept missing work and finally ended up getting fired. | آن‌قدر سر کار نرفت که آخرش کارش به اخراج کشید. | own
+自分[じぶん]で髪[かみ]を切[き]ったら、友達[ともだち]に笑[わら]われる{始末[しまつ]だ}。 | I cut my own hair and ended up being laughed at by my friends. | موهایم را خودم کوتاه کردم و آخرش مسخرهٔ دوستانم شدم. | own
+あの子[こ]は、叱[しか]ればすぐ家[いえ]を飛[と]び出[だ]す{始末[しまつ]で}、困[こま]っている。 | That child ends up running out of the house whenever scolded, and I'm at a loss. | آن بچه را که دعوا می‌کنی، کار به بیرون زدن از خانه می‌کشد؛ مانده‌ام چه کنم. | own
+安[やす]い車[くるま]を買[か]ったら、三日[みっか]で動[うご]かなくなる{始末[しまつ]だった}。 | I bought a cheap car, and it ended up dying in three days. | ماشین ارزانی خریدم که آخرش سه‌روزه از کار افتاد. | own
+# G-N1-113
+会議[かいぎ]は、毎月[まいつき]一回[いっかい]開[ひら]く{ものとする}。 | Meetings shall be held once a month. | جلسات ماهی یک بار برگزار خواهد شد. | own
+この部屋[へや]の鍵[かぎ]は、管理人[かんりにん]が持[も]つ{ものとする}。 | The key to this room shall be kept by the caretaker. | کلید این اتاق نزد سرایدار خواهد بود. | own
+会員[かいいん]は、規則[きそく]を守[まも]る{ものとする}。 | Members shall observe the rules. | اعضا موظف به رعایت مقررات هستند. | own
+借[か]りた本[ほん]は、二週間[にしゅうかん]以内[いない]に返[かえ]す{ものとする}。 | Borrowed books shall be returned within two weeks. | کتاب‌های امانتی باید ظرف دو هفته بازگردانده شود. | own
+契約[けいやく]は、両者[りょうしゃ]の合意[ごうい]によって終了[しゅうりょう]する{ものとする}。 | The contract shall end by agreement of both parties. | قرارداد با توافق دو طرف پایان خواهد یافت. | own
+部屋[へや]を壊[こわ]した場合[ばあい]は、借[か]り主[ぬし]が費用[ひよう]を払[はら]う{ものとする}。 | In case of damage to the room, the tenant shall bear the cost. | در صورت خسارت به اتاق، هزینه بر عهدهٔ مستأجر خواهد بود. | own
+# G-N1-114
+使[つか]わないものは買[か]わない{に限[かぎ]る}！ | Don't buy things you won't use. | چیزی را که لازم نداری بهتر است اصلاً نخری! | tatoeba 10357520 small_snow, DJ_Saidez
+朝[あさ]は、ブルーベリーマフィン{に限[かぎ]る}！ | There's only blueberry muffins for breakfast! | صبح‌ها هیچ چیز مثل مافین بلوبری نمی‌شود! | tatoeba 11149257 small_snow, urro
+ハイキングは秋[あき]{に限[かぎ]る}。 | Autumn is the best season for going on hikes. | برای پیاده‌روی در طبیعت هیچ فصلی مثل پاییز نمی‌شود. | tatoeba 198349 tommy_san, CK
+雨[あめ]の日[ひ]は外[そと]に出[で]ない{に限[かぎ]る}。 | The best bet on a rainy day is to remain indoors. | روز بارانی هیچ چیز مثل خانه ماندن نمی‌شود. | tatoeba 189566 KK_kaku_, Dejo
+英[えい]作文[さくぶん]の上達[じょうたつ]には英語[えいご]で日記[にっき]を付[つ]ける{に限[かぎ]る}。 | The best way to master English composition is to keep a diary in English. | برای پیشرفت در نوشتن انگلیسی هیچ چیز مثل خاطره‌نویسی به انگلیسی نمی‌شود. | tatoeba 188977 bunbuku, CK
+風邪[かぜ]のときは、温[あたた]かいスープ{に限[かぎ]る}。 | When you have a cold, nothing beats warm soup. | وقتی سرما خورده‌ای هیچ چیز مثل سوپ گرم نمی‌شود. | own
+# G-N1-115
+君[きみ]が僕[ぼく]を信[しん]じた{ためしがない}。 | You never believed me. | هیچ‌وقت نشده حرفم را باور کنی. | tatoeba 4900331 huizi99, CK
+あいつは約束[やくそく]を守[まも]った{ためしがない}。 | He never keeps his word. | هیچ‌وقت نشده پای قولش بایستد. | tatoeba 10515285 bunbuku, CK
+あなたって、必要[ひつよう]な時[とき]にいた{ためしがない}んだから！ | You're never there when I need you! | هیچ‌وقت نشده وقتی لازمت دارم باشی! | tatoeba 11748078 small_snow, sundown
+この傘[かさ]は、役[やく]に立[た]った{ためしがない}。 | This umbrella has never once been of any use. | هیچ‌وقت نشده این چتر به درد بخورد. | own
+兄[あに]にゲームで勝[か]った{ためしがない}。 | I have never once beaten my brother at a game. | هیچ‌وقت نشده در بازی از برادر بزرگم ببرم. | own
+父[ちち]の計画[けいかく]が、予定[よてい]どおりに進[すす]んだ{ためしがない}。 | My father's plans have never once gone on schedule. | هیچ‌وقت نشده نقشه‌های پدرم طبق برنامه پیش برود. | own
+# G-N1-116
+海[うみ]{とも}湖[みずうみ]{ともつかない}、大[おお]きな水面[すいめん]が見[み]えた。 | I saw a large stretch of water; I couldn't tell whether it was a sea or a lake. | پهنهٔ آب بزرگی دیدم که معلوم نبود دریاست یا دریاچه. | own
+彼[かれ]は、「はい」{とも}「いいえ」{ともつかない}声[こえ]を出[だ]した。 | He made a sound that could have been either yes or no. | صدایی از خودش درآورد که معلوم نبود «بله» است یا «نه». | own
+冗談[じょうだん]{とも}本気[ほんき]{ともつかない}顔[かお]で、彼女[かのじょ]は言[い]った。 | She said it with a look that could have been joking or serious. | طوری گفت که معلوم نبود شوخی است یا جدی. | own
+猫[ねこ]{とも}犬[いぬ]{ともつかない}動物[どうぶつ]の絵[え]だった。 | It was a picture of an animal; you couldn't tell whether it was a cat or a dog. | نقاشی حیوانی بود که معلوم نبود گربه است یا سگ. | own
+雨[あめ]{とも}雪[ゆき]{ともつかない}ものが、空[そら]から落[お]ちてきた。 | Something fell from the sky, neither quite rain nor quite snow. | چیزی از آسمان می‌بارید که معلوم نبود باران است یا برف. | own
+泣[な]き声[ごえ]{とも}歌[うた]{ともつかない}音[おと]が、森[もり]の奥[おく]から聞[き]こえた。 | From deep in the forest came a sound that could have been crying or singing. | از دل جنگل صدایی می‌آمد که معلوم نبود گریه است یا آواز. | own
+# G-N1-117
+雨[あめ]だが、風[かぜ]がない{だけましだ}。 | It's raining, but at least there's no wind. | باران می‌آید، ولی باز خوب است که باد نمی‌وزد. | own
+狭[せま]い部屋[へや]だが、窓[まど]がある{だけましだ}。 | It's a small room, but at least it has a window. | اتاق کوچکی است، ولی باز خوب است که پنجره دارد. | own
+席[せき]はないが、電車[でんしゃ]が動[うご]いている{だけましだ}。 | There are no seats, but at least the trains are running. | جای نشستن نیست، ولی باز خوب است که قطارها کار می‌کنند. | own
+試験[しけん]は難[むずか]しかったが、最後[さいご]まで書[か]けた{だけましだ}。 | The exam was hard, but at least I managed to finish it. | امتحان سخت بود، ولی باز خوب است که تا آخرش نوشتم. | own
+遅[おく]れても、連絡[れんらく]をくれる{だけまし}だよ。 | They may be late, but at least they let us know. | دیر می‌آید، ولی باز خوب است که خبر می‌دهد. | own
+ご飯[はん]とみそ汁[しる]だけだが、食[た]べられる{だけましだ}。 | It's only rice and miso soup, but at least there's something to eat. | فقط برنج است و سوپ میسو، ولی باز خوب است که چیزی برای خوردن هست. | own
+# G-N1-118
+彼[かれ]が成功[せいこう]する{か否[いな]か}は、彼[かれ]の努力[どりょく]次第[しだい]である。 | His success depends on the work he puts in. | موفق شدن یا نشدنش به تلاشش بستگی دارد. | tatoeba 119892 bunbuku, martinnicholson
+行[い]く{か否[いな]か}、今夜[こんや]決[き]める。 | I will decide tonight whether or not to go. | امشب تصمیم می‌گیرم بروم یا نه. | own
+彼[かれ]が来[く]る{か否[いな]か}、だれも知[し]らない。 | Nobody knows whether or not he will come. | هیچ‌کس نمی‌داند می‌آید یا نه. | own
+薬[くすり]が効[き]く{か否[いな]か}は、人[ひと]によって違[ちが]う。 | Whether or not the medicine works varies from person to person. | اثر کردن یا نکردن دارو در هر کس فرق دارد. | own
+信用[しんよう]できる{か否[いな]か}、よく考[かんが]えてください。 | Please think carefully about whether or not they can be trusted. | خوب فکر کنید که می‌شود اعتماد کرد یا نه. | own
+手術[しゅじゅつ]が必要[ひつよう]{か否[いな]か}を、医師[いし]が判断[はんだん]します。 | The doctor will judge whether or not an operation is necessary. | لازم بودن یا نبودن عمل را پزشک تشخیص می‌دهد. | own
+# G-N1-119
+君[きみ]が怒[おこ]る{のももっともだ}。 | You have good reason to be angry. | حق داری عصبانی باشی. | tatoeba 178922 small_snow, CK
+トムが怒[おこ]る{のも無理[むり]ない}よ。 | No wonder Tom got so angry. | تعجبی ندارد که تام عصبانی شود. | tatoeba 10758536 small_snow, CK
+あいつが怒[おこ]る{のも無理[むり]ない}って。 | No wonder he is so angry. | تعجبی ندارد که عصبانی است. | tatoeba 11455755 small_snow, CM
+彼[かれ]が自分[じぶん]の娘[むすめ]を誇[ほこ]りに思[おも]う{のももっともだ}。 | He may well be proud of his daughter. | حق دارد به دخترش افتخار کند. | tatoeba 3450213 arnab, Luornu
+初[はじ]めての仕事[しごと]だから、緊張[きんちょう]する{のも無理[むり]はない}。 | It's your first job, so it's no wonder you're nervous. | اولین کارت است، تعجبی ندارد که مضطرب باشی. | own
+こんなに高[たか]くては、売[う]れない{のも無理[むり]はない}。 | At this price, it's no wonder it doesn't sell. | با این قیمت تعجبی ندارد که فروش نرود. | own
+# G-N1-120
+火山[かざん]はいつ噴火[ふんか]し{てもおかしくない}。 | The volcano may erupt at any moment. | آتشفشان هر لحظه ممکن است فوران کند. | tatoeba 10289494 bunbuku, CK
+ここって、いつ事故[じこ]が起[お]き{てもおかしくない}わね。 | This place is an accident waiting to happen. | اینجا هر لحظه ممکن است تصادف شود. | tatoeba 11280727 small_snow, CM
+学者[がくしゃ]によれば、大[おお]きな地震[じしん]はいつ起[お]き{てもおかしくない}そうだ。 | According to some scholars, a major earthquake could occur at any moment now. | به گفتهٔ دانشمندان هر لحظه ممکن است زلزلهٔ بزرگی بیاید. | tatoeba 184335 KK_kaku_, CK
+どちらが勝[か]っ{てもおかしくない}。両[りょう]チームとも実力[じつりょく]はほぼ互角[ごかく]だからね。 | It's a tossup as to who will win; both teams are about the same in quality. | هر کدام ببرد جای تعجب ندارد. قدرت دو تیم تقریباً برابر است. | tatoeba 200797 KK_kaku_, papabear
+あんなに働[はたら]いたら、病気[びょうき]になっ{ても不思議[ふしぎ]ではない}。 | If you work that much, it wouldn't be surprising if you got ill. | با آن همه کار، اگر بیمار شوی جای تعجب ندارد. | own
+空[そら]が真[ま]っ暗[くら]だ。いつ雨[あめ]が降[ふ]っ{てもおかしくない}。 | The sky is pitch dark. It could rain at any moment. | آسمان سیاه شده. هر لحظه ممکن است باران بگیرد. | own
+# G-N1-121
+彼[かれ]は何[なに]か隠[かく]しているよう{に思[おも]えてならない}。 | I can't help feeling that he is hiding something. | نمی‌توانم این حس را از خودم دور کنم که چیزی را پنهان می‌کند. | own
+あの人[ひと]に、前[まえ]に会[あ]ったよう{に思[おも]えてならない}。 | I can't help feeling that I've met that person before. | نمی‌توانم این حس را از خودم دور کنم که او را قبلاً دیده‌ام. | own
+これは偶然[ぐうぜん]ではないよう{に思[おも]えてならない}。 | I can't help feeling that this is not a coincidence. | نمی‌توانم این حس را از خودم دور کنم که این اتفاقی نیست. | own
+時間[じかん]をむだにしているよう{に思[おも]えてなりません}。 | I can't help feeling that we're wasting time. | نمی‌توانم این حس را از خودم دور کنم که داریم وقت تلف می‌کنیم. | own
+彼女[かのじょ]の笑顔[えがお]が、悲[かな]しそう{に思[おも]えてならなかった}。 | I couldn't help feeling that her smile looked sad. | نمی‌توانستم این حس را از خودم دور کنم که لبخندش غمگین است. | own
+大事[だいじ]なことを忘[わす]れているよう{に思[おも]えてならない}。 | I can't help feeling that I'm forgetting something important. | نمی‌توانم این حس را از خودم دور کنم که چیز مهمی را فراموش کرده‌ام. | own
+# G-N1-122
+台風[たいふう]は、明日[あした]九州[きゅうしゅう]に近[ちか]づく{とみられる}。 | The typhoon is expected to approach Kyushu tomorrow. | انتظار می‌رود طوفان فردا به کیوشو نزدیک شود. | own
+事故[じこ]の原因[げんいん]は、運転手[うんてんしゅ]の不注意[ふちゅうい]{とみられる}。 | The cause of the accident is believed to be the driver's carelessness. | گمان می‌رود علت تصادف بی‌احتیاطی راننده بوده باشد. | own
+物価[ぶっか]は、来年[らいねん]も上[あ]がる{とみられている}。 | Prices are expected to rise next year too. | انتظار می‌رود قیمت‌ها سال آینده هم بالا برود. | own
+泥棒[どろぼう]は、二階[にかい]の窓[まど]から入[はい]った{とみられる}。 | The thief is believed to have got in through a second-floor window. | گمان می‌رود دزد از پنجرهٔ طبقهٔ دوم وارد شده باشد. | own
+この骨[ほね]は、一万年前[いちまんねんまえ]のもの{とみられています}。 | This bone is believed to be ten thousand years old. | گمان می‌رود این استخوان مال ده هزار سال پیش باشد. | own
+選挙[せんきょ]は、今[いま]の市長[しちょう]が有利[ゆうり]{とみられている}。 | The present mayor is believed to have the edge in the election. | گمان می‌رود در انتخابات بخت با شهردار فعلی باشد. | own
+# G-N1-123
+一点[いってん]の{疑[うたが]いもない}。 | I have no doubts at all. | کوچک‌ترین شکی نیست. | tatoeba 4212003 KK_kaku_, tripbeetle
+{疑[うたが]いの余地[よち]はない}。 | There's no room for doubt. | جای شک نیست. | tatoeba 182925 bunbuku, CM
+彼[かれ]が間違[まちが]っている{のは確[たし]か}です。 | It is certain that he is wrong. | بی‌شک او اشتباه می‌کند. | tatoeba 120503 tommy__san, CM
+あなたが試験[しけん]に受[う]かること{は確[たし]かだ}よ。 | That you will pass the exam is certain. | بی‌شک در امتحان قبول می‌شوی. | tatoeba 234026 small_snow, AlanF_US
+彼[かれ]が自分[じぶん]の利益[りえき]のために彼[かれ]らを援助[えんじょ]したこと{は確[たし]かだ}。 | It is certain that he helped them for his own benefit. | بی‌شک به خاطر منافع خودش به آن‌ها کمک کرده. | tatoeba 120208 arnab, secokit
+この絵[え]が本物[ほんもの]であることに、{疑[うたが]いの余地[よち]はない}。 | There is no doubt that this painting is genuine. | در اصل بودن این نقاشی جای شک نیست. | own
