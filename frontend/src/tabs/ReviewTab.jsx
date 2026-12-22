@@ -72,7 +72,7 @@ export default function ReviewTab({ onDone, onQuiz, kinds = null }) {
   const [error,   setError]   = useState(null)
   const [session, setSession] = useState({ done: 0, again: 0 })
   const [taught, setTaught] = useState(0)          // new words shown this visit (each also comes back as a check)
-  const { t, serverMsg, num } = useT()
+  const { t, serverMsg, ratio } = useT()
   const rs = useRS()
 
   // Grades are saved in the background so the next card shows at once.
@@ -239,7 +239,7 @@ export default function ReviewTab({ onDone, onQuiz, kinds = null }) {
       <Trail pct={pct} mood={shown ? 'hello' : 'unsure'} />
       <div className="counter">
         <span>{teach ? t('newWord') : item.taught ? t('quickCheck') : rs.kind[item.kind] || t('reviewL')}</span>
-        <span className="fc-count">{num(session.done + taught + 1)} / {num(total)}</span>
+        <span className="fc-count">{ratio(session.done + taught + 1, total)}</span>
       </div>
 
       {heartToast > 0 && <div key={heartToast} className="heart-toast" role="status">+1 <span className="toast-heart">❤️</span> {t('heartEarned')}</div>}

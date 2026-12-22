@@ -90,7 +90,7 @@ export default function KanaTab({ onFinished }) {
 // ── Home of the course ─────────────────────────────────────────────────────────
 function Home({ o, go, onChanged }) {
   const [s, lang] = useS()
-  const { num } = useT()
+  const { num, pct: percent } = useT()
   const st = o.status
   const done = new Set(o.done), open = new Set(o.open)
   const next = o.lessons.find(L => !done.has(L.id) && open.has(L.id))
@@ -136,7 +136,7 @@ function Home({ o, go, onChanged }) {
                 <span className="a-node-text">
                   <b>{L.title[lang]}</b>
                   <small className="jp" lang="ja">{L.items.length ? L.items.slice(0, 8).map(it => it.k).join(' ') : ''}
-                    {L.kind === 'check' || L.kind === 'test' ? (best != null ? `${num(best)}%` : '') : ''}</small>
+                    {L.kind === 'check' || L.kind === 'test' ? (best != null ? percent(best) : '') : ''}</small>
                 </span>
                 <Icon name={state === 'locked' ? 'lock' : 'chev'} size={state === 'locked' ? 16 : 18} className="step-chev" />
               </button>
@@ -185,7 +185,7 @@ const allItems = o => o.lessons.flatMap(L => L.items)
 // other lessons: meet only. Then the quiz. All the lesson's sounds load before it starts.
 function Lesson({ o, L, onDone, onNext, onAgain, onFinished }) {
   const [s, lang] = useS()
-  const { num } = useT()
+  const { num, ratio } = useT()
   const fa = lang === 'fa'
   const learnedItems = useMemo(() => allItems(o).filter(it => o.learned.includes(it.k)), [o])
   // wrong answers come from what the learner has seen; the whole course only when that is too little
@@ -269,10 +269,10 @@ function Lesson({ o, L, onDone, onNext, onAgain, onFinished }) {
     <div className="k-lesson">
       <div className="k-lesson-top">
         <button className="icon-btn small k-back" onClick={prevStep} disabled={i === 0 && step === 0} aria-label={s.back}>
-          <Icon name="chev" size={18} style={{ transform: 'scaleX(-1)' }} /></button>
+          <Icon name="chev" size={18} className="k-prev-ic" /></button>
         <div className="k-segs">{items.map((x, j) => <i key={x.k} className={j < i ? 'on' : j === i ? 'half' : ''}
           style={j === i ? { '--p': `${((step + 1) / steps.length) * 100}%` } : undefined} />)}</div>
-        <span className="k-lesson-of">{num(i + 1)}/{num(items.length)}</span>
+        <span className="k-lesson-of">{ratio(i + 1, items.length)}</span>
       </div>
       <div key={`${i}-${step}`} className="k-stage">
         {name === 'meet' && <Meet it={it} L={L} onNext={nextStep} />}
@@ -381,7 +381,7 @@ function Recall({ items, at, pool, look, onNext }) {
 // A run of questions; a missed one comes back once at the end. onEnd({ correct, total, missed, right })
 function QuizRun({ qs: first, title, onEnd, leave }) {
   const [s] = useS()
-  const { num } = useT()
+  const { num, ratio } = useT()
   const [qs, setQs] = useState(first)
   const [i, setI] = useState(0)
   const score = useRef({ correct: 0, total: first.length, missed: [], right: [] })
@@ -410,7 +410,7 @@ function QuizRun({ qs: first, title, onEnd, leave }) {
       <div className="k-qbar">
         <span>{i >= first.length ? s.tryAgain : title}</span>
         <div className="progress"><div className="progress-fill" style={{ width: `${100 * i / qs.length}%` }} /></div>
-        <span>{num(i + 1)}/{num(qs.length)}</span>
+        <span>{ratio(i + 1, qs.length)}</span>
       </div>
       <Question key={i} q={q} onAnswer={answered} onNext={next} again={i >= first.length} />
     </div>

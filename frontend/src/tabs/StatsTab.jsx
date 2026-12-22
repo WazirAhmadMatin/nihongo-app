@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { api } from '../api'
-import { useT, meaningOf } from '../i18n'
+import { useT, meaningOf, inputDir, localDay } from '../i18n'
 import Icon from '../Icon'
 import BadgeShelf from '../badges/BadgeShelf'
 import { useOpenLevels, useMe, LEVELS } from '../levels'
@@ -17,7 +17,7 @@ const VIEWS = ['overview', 'badges', 'words']
 // The road to the next level (Matin's chosen board, Dec 18): the alphabet, the level's words and
 // kanji, each on its own bar with one clear rule, and grammar to come. The cat sits on the card.
 function Road({ road }) {
-  const { t, num, lang } = useT()
+  const { t, lang, ratio, pct: percent } = useT()
   if (!road) return null
   const pct = (a, b) => (b ? Math.round((100 * a) / b) : 0)
   const rows = [
@@ -30,17 +30,17 @@ function Road({ road }) {
       <CatSprite name="wave" size={64} once className="road-cat" />
       <header className="road-head">
         <b>{road.next ? t('roadTitle', road.next) : t('roadAll')}</b>
-        {road.next && <span className="road-chip" dir="ltr">{road.level} → {road.next}</span>}
+        {road.next && <span className="road-chip"><bdi>{road.level}</bdi> {lang === 'fa' ? '←' : '→'} <bdi>{road.next}</bdi></span>}
       </header>
       {rows.map(r => (
         <div key={r.id} className={`road-row is-${r.id} ${r.done ? 'is-done' : ''}`}>
           <span className="road-glyph jp" lang="ja" aria-hidden="true">{r.done ? <Icon name="check" size={18} stroke={3} /> : r.glyph}</span>
           <span className="road-main">
             <span className="road-line"><b>{r.name}</b>
-              <small>{r.done ? t('roadDone') : `${num(r.have)} / ${num(r.of)} ${r.unit}`}</small></span>
-            <span className="road-bar" dir="ltr"><i style={{ width: `${r.done ? 100 : pct(r.have, r.of)}%` }} /></span>
+              <small>{r.done ? t('roadDone') : `${ratio(r.have, r.of)} ${r.unit}`}</small></span>
+            <span className="road-bar"><i style={{ width: `${r.done ? 100 : pct(r.have, r.of)}%` }} /></span>
           </span>
-          <span className="road-pct">{num(r.done ? 100 : pct(r.have, r.of))}{lang === 'fa' ? '٪' : '%'}</span>
+          <span className="road-pct">{percent(r.done ? 100 : pct(r.have, r.of))}</span>
         </div>
       ))}
       <div className="road-row is-soon">
@@ -71,7 +71,7 @@ function WordFinder() {
     <section className="finder">
       <label className="finder-box">
         <Icon name="search" size={18} />
-        <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder={t('wordSearch')} aria-label={t('wordSearch')} dir="auto" />
+        <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder={t('wordSearch')} aria-label={t('wordSearch')} dir={inputDir(q)} />
       </label>
       {!q && <h2 className="group-title">{t('yourWords')}</h2>}
       {list == null ? <Loading className="empty" size={70} text={t('loading')} />
@@ -90,12 +90,13 @@ function WordFinder() {
   )
 }
 
-// Study calendar: one square per day, last WEEKS weeks, Monday first
+// Study calendar: one square per day, last WEEKS weeks, Monday first (Saturday first in Persian)
 function Calendar({ days, today, label }) {
+  const { lang, num } = useT()
   const counts = Object.fromEntries(days.map(d => [d.day, d.reviews]))
   const end = new Date(today + 'T00:00:00')
   const first = new Date(end)
-  first.setDate(end.getDate() - ((end.getDay() + 6) % 7) - (WEEKS - 1) * 7)
+  first.setDate(end.getDate() - ((end.getDay() + (lang === 'fa' ? 1 : 6)) % 7) - (WEEKS - 1) * 7)
   const shade = n => n == null ? 'transparent'
     : n === 0 ? undefined
     : `color-mix(in srgb, var(--ok) ${n < 10 ? 35 : n < 30 ? 60 : n < 60 ? 80 : 100}%, transparent)`
@@ -106,11 +107,11 @@ function Calendar({ days, today, label }) {
       const d = new Date(first); d.setDate(first.getDate() + c * 7 + r)
       const key = d.toLocaleDateString('en-CA')
       const n = d > end ? null : (counts[key] || 0)
-      col.push(<i key={key} title={n != null ? `${key}: ${n}` : undefined} style={{ background: shade(n) }} />)
+      col.push(<i key={key} title={n != null ? `${localDay(key, lang)}: ${num(n)}` : undefined} style={{ background: shade(n) }} />)
     }
     cols.push(<div key={c}>{col}</div>)
   }
-  return <div className="cal" dir="ltr" aria-label={label}>{cols}</div>
+  return <div className="cal" aria-label={label}>{cols}</div>
 }
 
 export default function StatsTab({ onQuizMissed, onStartQuiz }) {
@@ -120,7 +121,7 @@ export default function StatsTab({ onQuizMissed, onStartQuiz }) {
   const [err, setErr] = useState(null)
   const open = useOpenLevels()
   const { me } = useMe()
-  const { t, num, lang, serverMsg } = useT()
+  const { t, num, pct, lang, serverMsg } = useT()
   // Overview each time Progress opens, unless Home's paw chip asked for the badges
   const [view, setView] = useState(() => (VIEWS.includes(visit.statsView) ? visit.statsView : 'overview'))
   const show = v => { setView(v); window.scrollTo(0, 0); visit.statsView = v }
@@ -152,7 +153,6 @@ export default function StatsTab({ onQuizMissed, onStartQuiz }) {
   if (!s)  return <Loading className="empty" text={t('loading')} />
 
   const exam = s.exam_days_left
-  const pctSign = lang === 'fa' ? '٪' : '%'
   const openLevels = s.levels.filter(lv => open.includes(lv.level))
 
   const ranking = (
@@ -196,10 +196,10 @@ export default function StatsTab({ onQuizMissed, onStartQuiz }) {
               ? <div className="figure f-sakura"><Icon name="trophy" /><b>{num(s.streak.best)}</b><span>{t('bestStreak')}</span></div>
               : <div className="figure f-sakura"><Icon name="book" /><b>{num(me.home.known)}</b><span>{t('wordsKnownL')}</span></div>}
             <div className="figure f-sky"><Icon name="cards" /><b>{num(s.total_reviews)}</b><span>{t('answers')}</span></div>
-            <div className="figure f-mint"><Icon name="target" /><b>{num(s.accuracy)}{pctSign}</b><span>{t('correct')}</span></div>
+            <div className="figure f-mint"><Icon name="target" /><b>{pct(s.accuracy)}</b><span>{t('correct')}</span></div>
           </div>
           {exam != null && exam >= 0 && (
-            <p className="note">{exam === 0 ? t('examIsToday') : t('examIsIn', exam, s.exam_date)}</p>
+            <p className="note">{exam === 0 ? t('examIsToday') : t('examIsIn', exam, localDay(s.exam_date, lang))}</p>
           )}
 
           {ranking}
@@ -229,7 +229,7 @@ export default function StatsTab({ onQuizMissed, onStartQuiz }) {
                   <span className="lv" style={{ '--lv': `var(--${lv.level})`, fontSize: 14 }}>{lv.level}</span>
                   <span className="row-sub">{t('knownOf', lv.known, lv.learning, lv.total)}</span>
                 </div>
-                <div className="bar" dir="ltr">
+                <div className="bar">
                   <span style={{ width: `${(lv.known / lv.total) * 100}%`, background: `var(--${lv.level})` }} />
                   <span style={{ width: `${(lv.learning / lv.total) * 100}%`, background: `color-mix(in srgb, var(--${lv.level}) 35%, transparent)` }} />
                 </div>

@@ -44,7 +44,7 @@
 .ob-dots { display: flex; gap: 6px; justify-content: center; margin: 4px 0 12px; }
 .ob-dots i { width: 28px; height: 5px; border-radius: 9px; background: var(--edge); transition: background .3s; }
 .ob-dots i.is-on { background: var(--accent); }
-.ob-cat { display: block; margin: 0 auto -4px; }
+.ob-cat.cat-sprite { display: block; margin: 0 auto -4px; }
 .ob-title { font: 700 28px/1.2 var(--display); text-align: center; margin: 10px 0 14px; }
 .ob-go { margin-top: 14px; }
 .ob-row {
@@ -78,6 +78,7 @@
 .station.is-goal .station-dot { transform: scale(1.35); background: var(--c); box-shadow: 0 0 0 4px var(--surface), 0 0 0 6px var(--c), 0 0 18px var(--c); }
 .station-name { position: absolute; left: 100%; margin-left: 2px; font: 700 17px var(--display); white-space: nowrap; color: var(--hint); }
 .station.is-on .station-name, .station.is-goal .station-name { color: var(--text); }
+.station.is-goal .station-name { margin-left: 10px; }   /* clear of the bigger dot's ring */
 .next-stop { position: absolute; transform: translate(-50%, -50%); pointer-events: none; display: flex; align-items: center; }
 .next-train { position: relative; z-index: 1; width: 40px; height: 40px; padding: 7px; border-radius: 12px; background: var(--surface); color: var(--accent);
   border: 2px solid var(--accent); box-shadow: 0 0 14px var(--glow); transform: translateX(-62px); }
