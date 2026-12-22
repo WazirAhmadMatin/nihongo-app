@@ -14,22 +14,13 @@ export const GS = {
     done: 'Lesson done!', score: (a, b) => `${a} of ${b} right the first time`,
     toDeck: 'These points are in your reviews now. The first one comes tomorrow.', nextLesson: 'Next lesson', paw: n => `+${n} paw points`,
     saveFailed: "Couldn't save your result.", retry: 'Try again',
-    story: 'Story',
-    // Played lessons (Play.jsx, Manga.jsx)
-    tapBubble: 'Tap a line to see what it means.', emptyBubble: 'The missing line', 
+    // Lessons you work out (Play.jsx)
     lookWhatChanges: 'Look what changes', noExplanation: 'No explanation yet. Can you work it out?', whatDoesItMean: x => `What does ${x} mean?`,
     youGotIt: 'You worked it out!', lookAgain: 'Not that one. Look again!', seeRule: 'See the rule', theRule: 'The rule', moreAbout: 'More about this grammar',
     allForms: 'Its forms', commonMistake: 'A common mistake', tryIt: 'Try it', yourLine: 'Your sentence', tapTiles: 'Tap the words in the right order',
     checkLine: 'Check', soClose: 'So close!', takeItOut: 'Tap it to take it out.', tooShort: 'Something is still missing.', otherOrder: 'The words are right. Try another order.',
-    perfect: 'Perfect!', seeEnd: 'See how the story ends', nextScene: 'Next scene', finishLesson: 'Finish the lesson',
-    leavePlayed: 'Leave the lesson? You can go on from this scene next time.',
-    kinds: {
-      manga: { name: 'Cat manga', ask: 'What will the cat say?', build: "Build the cat's line", goal: 'The cat wants to say:', gave: 'You just gave the cat its line.' },
-      news: { name: 'Cat News', ask: 'What is the headline?', build: 'Write the headline', goal: 'The headline says:', gave: 'You just wrote the headline.' },
-      chat: { name: 'Chat', ask: 'What will Tora answer?', build: 'Write the answer', goal: 'Tora wants to answer:', gave: 'Message sent.' },
-      sign: { name: 'Signs', ask: 'What does the sign say?', build: 'Write the sign', goal: 'The sign says:', gave: 'Your sign is ready.' },
-      old: { name: 'Old stories', ask: 'What is the last line?', build: 'Write the last line', goal: 'The story says:', gave: 'You just wrote the last line.' },
-    },
+    perfect: 'Perfect!', buildIt: 'Build the sentence', nextPoint: 'Next point', finishLesson: 'Finish the lesson',
+    leavePlayed: 'Leave the lesson? You can go on from this point next time.',
     state: { new: 'New', learning: 'In your reviews', known: 'You know it' },
   },
   fa: {
@@ -46,22 +37,13 @@ export const GS = {
     done: 'درس تمام شد!', score: (a, b) => `بار اول به ${a} سؤال از ${b} سؤال درست جواب دادید`,
     toDeck: 'این نکته‌ها به مرورهای شما اضافه شدند. اولین مرور فرداست.', nextLesson: 'درس بعدی', paw: n => `+${n} امتیاز پنجه`,
     saveFailed: 'نتیجه ذخیره نشد.', retry: 'دوباره امتحان کنید',
-    story: 'داستانی',
-    // درس‌های داستانی (Play.jsx, Manga.jsx)
-    tapBubble: 'روی هر جمله بزنید تا معنی‌اش را ببینید.', emptyBubble: 'جملهٔ جاافتاده',
+    // Lessons you work out (Play.jsx)
     lookWhatChanges: 'ببینید چه چیزی عوض می‌شود', noExplanation: 'فعلاً توضیحی نمی‌دهیم. می‌توانید خودتان حدس بزنید؟', whatDoesItMean: x => `${x} یعنی چه؟`,
     youGotIt: 'خودتان پیدایش کردید!', lookAgain: 'این نیست. یک بار دیگر نگاه کنید!', seeRule: 'قاعده را ببینید', theRule: 'قاعده', moreAbout: 'بیشتر دربارهٔ این نکته',
     allForms: 'شکل‌های مختلف', commonMistake: 'یک اشتباه رایج', tryIt: 'امتحان کنید', yourLine: 'جملهٔ شما', tapTiles: 'به ترتیب درست روی کلمه‌ها بزنید',
     checkLine: 'بررسی', soClose: 'خیلی نزدیک بود!', takeItOut: 'روی آن بزنید تا برداشته شود.', tooShort: 'هنوز چیزی کم است.', otherOrder: 'کلمه‌ها درست‌اند. ترتیب دیگری را امتحان کنید.',
-    perfect: 'عالی بود!', seeEnd: 'پایان داستان را ببینید', nextScene: 'صحنهٔ بعد', finishLesson: 'پایان درس',
-    leavePlayed: 'از درس خارج می‌شوید؟ دفعهٔ بعد از همین صحنه ادامه می‌دهید.',
-    kinds: {
-      manga: { name: 'مانگای گربه‌ای', ask: 'گربه چه می‌گوید؟', build: 'جملهٔ گربه را بسازید', goal: 'گربه می‌خواهد بگوید:', gave: 'جملهٔ گربه را شما ساختید.' },
-      news: { name: 'اخبار گربه‌ها', ask: 'تیتر خبر چیست؟', build: 'تیتر را بنویسید', goal: 'تیتر خبر این است:', gave: 'تیتر خبر را شما نوشتید.' },
-      chat: { name: 'چت', ask: '«تورا» چه جوابی می‌دهد؟', build: 'جواب را بنویسید', goal: '«تورا» می‌خواهد جواب بدهد:', gave: 'پیام فرستاده شد.' },
-      sign: { name: 'تابلوها', ask: 'روی تابلو چه نوشته؟', build: 'نوشتهٔ تابلو را بسازید', goal: 'روی تابلو نوشته:', gave: 'تابلوی شما آماده شد.' },
-      old: { name: 'داستان‌های قدیمی', ask: 'جملهٔ آخر چیست؟', build: 'جملهٔ آخر را بنویسید', goal: 'جملهٔ آخر داستان این است:', gave: 'جملهٔ آخر را شما نوشتید.' },
-    },
+    perfect: 'عالی بود!', buildIt: 'جمله را بسازید', nextPoint: 'نکتهٔ بعدی', finishLesson: 'پایان درس',
+    leavePlayed: 'از درس خارج می‌شوید؟ دفعهٔ بعد از همین نکته ادامه می‌دهید.',
     state: { new: 'تازه', learning: 'در مرورهای شما', known: 'بلدید' },
   },
 }

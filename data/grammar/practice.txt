@@ -1,30 +1,18 @@
-# G-N5-001 | Nice to meet you | خوشبختم
-panel: street | hai wave 5 left | はじめまして！/ソラです。 | Nice to meet you! I'm Sora. | سلام، خوشبختم! من سورا هستم.
-panel: dots | neko oops 3 left | は、/はじめまして… | N-nice to meet you… | خ… خوشبختم…
-panel: park | hai wave 3 right | お名前[なまえ]は？ | And your name is…? | اسم شما چیست؟
-last: rays neko:jump | わたし{は}/トラ{です}！ | I'm Tora! | من تورا هستم!
-pair: わたし＋ねこ | I + cat | من + گربه | わたし{は}/ねこ{です} | I am a cat | من گربه هستم
+# G-N5-001
+pair: わたし＋学生[がくせい] | I + student | من + دانشجو | わたし{は}/学生[がくせい]{です} | I am a student | من دانشجو هستم
 pair: これ＋水[みず] | this + water | این + آب | これ{は}/水[みず]{です} | This is water | این آب است
 pair: あした＋休[やす]み | tomorrow + day off | فردا + تعطیل | あした{は}/休[やす]み{です} | Tomorrow is a day off | فردا تعطیل است
 guess-en: … is … | … has … | … isn't …
 guess-fa: … … است | … … دارد | … … نیست
-rule: わたし・トラ > わたし{は}トラ{です}
+rule: わたし・学生[がくせい] > わたし{は}学生[がくせい]{です}
 rule-en: は comes after the thing you talk about. です closes the sentence, like “am, is, are”.
 rule-fa: は بعد از چیزی می‌آید که درباره‌اش حرف می‌زنید. です مثل «است» جمله را تمام می‌کند.
 form: ねこです | It's a cat (polite) | گربه است (مؤدبانه)
 form: ねこだ | It's a cat (to friends) | گربه است (خودمانی)
 form: ねこでした | It was a cat | گربه بود
-mistake: わたしわトラです | わたしはトラです | You hear “wa”, but you write は. | «وا» می‌شنوید، ولی は می‌نویسید.
-build: わたし / は / トラ / です
-extra: を | を marks the thing an action is done to. To say who you are, use は. | を چیزی را نشان می‌دهد که کاری روی آن انجام می‌شود. برای معرفی خودتان は لازم است.
-end-en: A new friend in town
-end-fa: یک دوست تازه در شهر
+mistake: わたしわ学生[がくせい]です | わたしは学生[がくせい]です | You hear “wa”, but you write は. | «وا» می‌شنوید، ولی は می‌نویسید.
 
-# G-N5-002 | Not a dog! | من سگ نیستم!
-panel: street | kuro wave 5 left | おや、/犬[いぬ]ですか。 | Oh, is that a dog? | اِ، این سگ است؟
-panel: dots | neko oops 4 left | え？/犬[いぬ]？ | Huh? A dog? | چی؟ سگ؟
-panel: stall | kuro wave 2 right | 小[ちい]さい/犬[いぬ]ですね。 | What a small dog. | چه سگ کوچکی.
-last: rays neko:jump kuro:oops | わたしは/犬[いぬ]{じゃ/ありません}！ | I'm not a dog! | من سگ نیستم!
+# G-N5-002
 pair: ねこです | It's a cat | گربه است | ねこ{じゃ/ありません} | It isn't a cat | گربه نیست
 pair: 学生[がくせい]です | I'm a student | دانشجو هستم | 学生[がくせい]{じゃ/ありません} | I'm not a student | دانشجو نیستم
 pair: 休[やす]みです | It's a day off | تعطیل است | 休[やす]み{じゃ/ありません} | It isn't a day off | تعطیل نیست
@@ -37,17 +25,8 @@ form: 犬[いぬ]じゃありません | not a dog (polite) | سگ نیست (م�
 form: 犬[いぬ]ではありません | not a dog (formal, written) | سگ نیست (رسمی و نوشتاری)
 form: 犬[いぬ]じゃない | not a dog (to friends) | سگ نیست (خودمانی)
 mistake: 犬[いぬ]ありません | 犬[いぬ]じゃありません | Without じゃ it sounds like “there is no dog”. | بدون じゃ معنی‌اش می‌شود «سگی وجود ندارد».
-build: わたし / は / 犬[いぬ] / じゃ / ありません
-extra: です | です says that you are one. | です یعنی «هستم»، نه «نیستم».
-end-en: A cat, thank you very much
-end-fa: گربه‌ام، لطفاً دقت کنید
 
-# G-N5-003 | Is it good? | خوشمزه است؟
-kind: chat
-panel: chat | hai wave 5 left | ここは/いい町[まち]です。 | This is a nice town. | اینجا شهر خوبی است.
-panel: chat | neko jump 3 right | はい！ | Yes! | بله!
-panel: chat | hai oops 4 left | 魚[さかな]の/店[みせ]も/あります。 | There's a fish shop too. | ماهی‌فروشی هم دارد.
-last: chat neko:jump *fish | 魚[さかな]は/おいしいです{か}。 | Is the fish good? | ماهی‌اش خوشمزه است؟
+# G-N5-003
 pair: 水[みず]です | It's water | آب است | 水[みず]です{か} | Is it water? | آب است؟
 pair: 休[やす]みです | It's a day off | تعطیل است | 休[やす]みです{か} | Is it a day off? | تعطیل است؟
 pair: 行[い]きます | I go | می‌روم | 行[い]きます{か} | Do you go? | می‌روید؟
@@ -60,16 +39,8 @@ form: 魚[さかな]ですか | Is it fish? (polite) | ماهی است؟ (مؤد
 form: 何[なん]ですか | What is it? | چیست؟
 form: 魚[さかな]？ | Fish? (to friends, voice goes up) | ماهی؟ (خودمانی، با لحن پرسشی)
 mistake: か魚[さかな]です | 魚[さかな]ですか | か never starts the sentence. It is always the last sound. | か هیچ وقت اول جمله نمی‌آید؛ همیشه آخرِ آن است.
-build: 魚[さかな] / は / おいしい / です / か
-extra: ね | ね means “isn't it?”: you already think so. To really ask, use か. | ね یعنی «مگر نه؟» و وقتی است که خودتان جواب را می‌دانید. برای پرسیدن، か لازم است.
-end-en: A photo is the best answer
-end-fa: بهترین جواب، یک عکس است
 
-# G-N5-004 | Me too! | من هم!
-panel: noren | hai wave 5 left | ラーメンを/ください。 | Ramen, please. | لطفاً یک رامن بدهید.
-panel: dots | kuro wave 4 left | はい、/ラーメン！ | Yes, one ramen! | چشم، یک رامن!
-panel: noren | kuro oops 3 right | トラさんは？ | And you, Tora? | شما چطور، تورا؟
-last: rays neko:jump hai:dance *ramen | わたし{も}/ラーメンです！ | Ramen for me too! | من هم رامن می‌خواهم!
+# G-N5-004
 pair: わたしは | I (as for me) | من | わたし{も} | me too | من هم
 pair: 水[みず]を/飲[の]みます | I drink water | آب می‌نوشم | 水[みず]{も}/飲[の]みます | I drink water too | آب هم می‌نوشم
 pair: ねこが/います | There is a cat | گربه هست | ねこ{も}/います | There is a cat too | گربه هم هست
@@ -81,17 +52,8 @@ rule-fa: も یعنی «هم» و جای は، が یا を را می‌گیرد
 form: わたしも | me too | من هم
 form: 魚[さかな]も水[みず]も | both fish and water | هم ماهی، هم آب
 mistake: わたしはも | わたしも | は and も never stand together. も pushes は out. | は و も کنار هم نمی‌آیند. با آمدن も، حرف は حذف می‌شود.
-build: わたし / も / ラーメン / です
-extra: は | は only says “as for me”. も says “me too”. | は فقط یعنی «من». برای «من هم»، も لازم است.
-end-en: Two bowls, coming up
-end-fa: دو کاسه رامن آماده شد
 
-# G-N5-005 | Whose fish? | ماهیِ چه کسی؟
-kind: news
-panel: street *fish | hai oops 4 left | 大[おお]きい/魚[さかな]です。 | It is a big fish. | یک ماهی بزرگ است.
-panel: text | hai oops 4 left | だれ{の}/魚[さかな]ですか。 | Whose fish is it? | این ماهیِ چه کسی است؟
-panel: text | hai oops 4 left | 犬[いぬ]{の}/魚[さかな]じゃ/ありません。 | It is not the dog's fish. | ماهیِ سگ نیست.
-last: rays neko:jump *fish | ねこ{の}/魚[さかな]です！ | It's the cat's fish! | ماهیِ گربه است!
+# G-N5-005
 pair: わたし＋本[ほん] | I + book | من + کتاب | わたし{の}本[ほん] | my book | کتابِ من
 pair: ねこ＋名前[なまえ] | cat + name | گربه + اسم | ねこ{の}名前[なまえ] | the cat's name | اسمِ گربه
 pair: 日本[にほん]＋車[くるま] | Japan + car | ژاپن + ماشین | 日本[にほん]{の}車[くるま] | a car from Japan | ماشینِ ژاپنی
@@ -104,16 +66,8 @@ form: わたしの本[ほん] | my book | کتابِ من
 form: だれの本[ほん]ですか | Whose book is it? | کتابِ چه کسی است؟
 form: わたしのです | It's mine | مال من است
 mistake: 魚[さかな]のねこ | ねこの魚[さかな] | The order matters: 魚のねこ is “the fish's cat”. | ترتیب مهم است: 魚のねこ یعنی «گربهٔ ماهی».
-build: ねこ / の / 魚[さかな] / です
-extra: は | ねこは魚です means “The cat is a fish”! | معنی ねこは魚です این است: «گربه ماهی است»!
-end-en: Case closed
-end-fa: پرونده بسته شد
 
-# G-N5-006 | The secret box | جعبهٔ اسرارآمیز
-panel: shop *apple | neko search 6 left | {これ}は/何[なん]ですか。 | What's this? | این چیست؟
-panel: dots | kuro wave 5 left | {それ}は/りんごです。 | That's an apple. | آن سیب است.
-panel: shop *box | kuro oops 4 left | {これ}は/ひみつです。 | This is a secret. | این یک راز است.
-last: rays neko:jump *box | {それ}は/魚[さかな]ですか！ | Is that a fish? | آن ماهی است؟
+# G-N5-006
 pair: わたし | near me | نزدیک من | {これ} | this | این
 pair: あなた | near you | نزدیک شما | {それ} | that, by you | آن (نزدیک شما)
 pair: 山[やま] | far away | دور از هر دو | {あれ} | that over there | آن (دور)
@@ -127,16 +81,8 @@ form: それ | that (near you) | آن (نزدیک شما)
 form: あれ | that over there | آن (دور)
 form: どれ | which one? | کدام؟
 mistake: これ本[ほん]は | この本[ほん]は | これ stands alone. Before a noun it becomes この. | これ تنها می‌آید. قبل از اسم می‌شود この.
-build: それ / は / 魚[さかな] / ですか
-extra: これ | The box is next to Kuro, not next to you. So it is それ. | جعبه کنار کورو است، نه کنار شما؛ پس それ درست است.
-end-en: Kuro says nothing
-end-fa: کورو چیزی نمی‌گوید
 
-# G-N5-007 | The best apple | بهترین سیب
-panel: shop *apple | kuro wave 5 left | いらっしゃい！ | Welcome! | خوش آمدید!
-panel: dots | neko search 6 left | りんごを/ください。 | An apple, please. | لطفاً یک سیب بدهید.
-panel: shop *apple | kuro oops 4 left | {どの}/りんごですか。 | Which apple? | کدام سیب؟
-last: rays neko:jump *apple | {この}/りんごを/ください！ | This apple, please! | لطفاً همین سیب را بدهید!
+# G-N5-007
 pair: これ | this | این | {この}本[ほん] | this book | این کتاب
 pair: それ | that | آن | {その}かばん | that bag | آن کیف
 pair: あれ | that over there | آن (دور) | {あの}山[やま] | that mountain over there | آن کوه
@@ -150,16 +96,8 @@ form: その本[ほん] | that book (near you) | آن کتاب (نزدیک شم�
 form: あの本[ほん] | that book over there | آن کتاب (دور)
 form: どの本[ほん] | which book? | کدام کتاب؟
 mistake: このはりんごです | これはりんごです | この always needs a noun right after it. | بعد از この حتماً باید اسم بیاید.
-build: この / りんご / を / ください
-extra: これ | これ can't stand before a noun. Use この. | これ قبل از اسم نمی‌آید. باید この بگویید.
-end-en: A very good choice
-end-fa: انتخاب خیلی خوبی بود
 
-# G-N5-008 | An emergency | وضعیت اضطراری
-panel: station | neko oops 2 left | トイレ…/トイレは？ | Toilet… where's the toilet? | دستشویی… دستشویی کو؟
-panel: dots | hai oops 4 left | {ここ}じゃ/ありません。 | It's not here. | اینجا نیست.
-panel: street | neko oops 4 left | {どこ}ですか！ | Where is it?! | پس کجاست؟!
-last: street kuro:wave neko:jump | トイレは/{あそこ}です！ | The toilet is over there! | دستشویی آنجاست!
+# G-N5-008
 pair: これ | this | این | {ここ} | here | اینجا
 pair: それ | that | آن | {そこ} | there, by you | آنجا (نزدیک شما)
 pair: あれ | that over there | آن (دور) | {あそこ} | over there | آنجا (دور)
@@ -173,20 +111,11 @@ form: そこ | there (near you) | آنجا (نزدیک شما)
 form: あそこ | over there | آنجا (دور)
 form: こちら | here, this way (polite, in shops) | اینجا، از این طرف (مؤدبانه، در مغازه‌ها)
 mistake: あこ | あそこ | ここ and そこ, but the far one is あそこ. | می‌گوییم ここ و そこ، ولی برای دور می‌گوییم あそこ.
-build: トイレ / は / あそこ / です
-extra: あれ | あれ is a thing. For a place, say あそこ. | あれ برای چیزهاست. برای جا باید あそこ بگویید.
-end-en: Just in time
-end-fa: درست به موقع
 
-# G-N5-009 | The party | مهمانی
-kind: chat
-panel: chat | hai jump 3 left | あした、/パーティーです！ | There's a party tomorrow! | فردا مهمانی است!
-panel: chat | neko jump 3 right | わあ！/{何[なん]}の/パーティーですか。 | Wow! What kind of party? | چه خوب! مهمانی به چه مناسبت است؟
-panel: chat | hai wave 5 left | ひみつです。 | It's a secret. | راز است.
-last: chat neko:oops *cake | パーティーは/{どこ}ですか。 | Where is the party? | مهمانی کجاست؟
+# G-N5-009
 pair: ここです | It's here | اینجاست | {どこ}ですか | Where is it? | کجاست؟
 pair: あしたです | It's tomorrow | فرداست | {いつ}ですか | When is it? | کِی است؟
-pair: ソラさんです | It's Sora | سوراست | {だれ}ですか | Who is it? | کیست؟
+pair: 山田[やまだ]さんです | It's Yamada | یاماداست | {だれ}ですか | Who is it? | کیست؟
 guess-en: asks “where?” | asks “when?” | asks “who?”
 guess-fa: می‌پرسد «کجا؟» | می‌پرسد «کِی؟» (زمان) | می‌پرسد «چه کسی؟»
 rule: ~ここ~です > {どこ}ですか
@@ -197,17 +126,8 @@ form: だれ | who | چه کسی
 form: いつ | when | کِی (زمان)
 form: いくら | how much (money) | چند (قیمت)
 mistake: どこはパーティーですか | パーティーはどこですか | は never follows a question word. | は هیچ وقت بعد از کلمهٔ پرسشی نمی‌آید.
-build: パーティー / は / どこ / ですか
-extra: いつ | You know when: tomorrow. You want to know where. | زمانش را می‌دانید: فردا. می‌خواهید جایش را بپرسید.
-end-en: Now it's not a secret
-end-fa: حالا دیگر راز نیست
 
-# G-N5-010 | A busy cat? | گربهٔ پُرکار؟
-kind: news
-panel: room | neko desk 4 left | トラさんは/町[まち]の/ねこです。 | Tora is a cat in our town. | تورا یکی از گربه‌های شهر ماست.
-panel: text | neko desk 4 left | 毎日[まいにち]/十時間[じゅうじかん]/寝[ね]{ます}。 | He sleeps ten hours every day. | هر روز ده ساعت می‌خوابد.
-panel: text | neko desk 4 left | きのうも/寝[ね]{ました}。 | He slept yesterday too. | دیروز هم خوابید.
-last: room neko:sleep | でも、/仕事[しごと]は/し{ません}！ | But he doesn't work! | ولی کار نمی‌کند!
+# G-N5-010
 pair: 食[た]べます | eat | می‌خورم | 食[た]べ{ません} | don't eat | نمی‌خورم
 pair: 行[い]きます | go | می‌روم | 行[い]き{ません} | don't go | نمی‌روم
 pair: します | do | می‌کنم | し{ません} | don't do | نمی‌کنم
@@ -221,18 +141,8 @@ form: 食[た]べません | don't eat | نمی‌خورم
 form: 食[た]べました | ate | خوردم
 form: 食[た]べませんでした | didn't eat | نخوردم
 mistake: きのう食[た]べます | きのう食[た]べました | Yesterday is over, so ます becomes ました. | دیروز گذشته است، پس ます می‌شود ました.
-build: でも / 仕事[しごと] / は / し / ません
-extra: ます | ます says that he works. The news says he doesn't. | ます یعنی کار می‌کند. خبر می‌گوید که کار نمی‌کند.
-end-en: Our reporter took this photo today
-end-fa: خبرنگار ما امروز این عکس را گرفت
 
-# G-N5-011 | A strange dream | یک خواب عجیب
-kind: old
-source: 夏目漱石「夢十夜」 | Natsume Soseki, “Ten Nights of Dreams” (1908). The last line is his. | ناتسومه سوسه‌کی، «ده شب رؤیا» (۱۹۰۸). جملهٔ آخر از خود اوست.
-panel: old | neko books 3 left | 先生[せんせい]は/本[ほん]{を}/書[か]きました。 | The teacher wrote books. | استاد کتاب می‌نوشت.
-panel: old | neko books 3 left | ある夜[よる]、/寝[ね]ました。 | One night, he slept. | یک شب خوابید.
-panel: old | neko books 3 left | 朝[あさ]、/話[はなし]{を}/書[か]きました。 | In the morning, he wrote a story. | صبح داستانی نوشت.
-last: night neko:sleep *moon | こんな/夢[ゆめ]{を}/見[み]た。 | I had a dream like this. | چنین خوابی دیدم.
+# G-N5-011
 pair: 本[ほん]＋読[よ]みます | book + read | کتاب + می‌خوانم | 本[ほん]{を}/読[よ]みます | I read a book | کتاب می‌خوانم
 pair: 水[みず]＋飲[の]みます | water + drink | آب + می‌نوشم | 水[みず]{を}/飲[の]みます | I drink water | آب می‌نوشم
 pair: 魚[さかな]＋買[か]います | fish + buy | ماهی + می‌خرم | 魚[さかな]{を}/買[か]います | I buy a fish | ماهی می‌خرم
@@ -244,17 +154,8 @@ rule-fa: を بعد از چیزی می‌آید که می‌خوانید، می�
 form: 夢[ゆめ]を見[み]ます | I have a dream (polite) | خواب می‌بینم (مؤدبانه)
 form: 夢[ゆめ]を見[み]た | I had a dream (as books write it) | خواب دیدم (زبان کتاب)
 mistake: 水[みず]お飲[の]みます | 水[みず]を飲[の]みます | を and お sound the same, but this job is only for を. | を و お یک صدا دارند، ولی این کار فقط با を است.
-build: こんな / 夢[ゆめ] / を / 見[み]た
-extra: に | に marks a time or a place. A dream is what you see, so を. | に زمان یا مکان را نشان می‌دهد. خواب چیزی است که می‌بینید، پس を.
-end-en: You wrote a famous first line
-end-fa: یک جملهٔ معروف ادبیات ژاپن را ساختید
 
-# G-N5-012 | An early breakfast | صبحانهٔ زودهنگام
-kind: chat
-panel: chat | hai wave 5 left | あした、/朝[あさ]ごはんを/食[た]べませんか。 | Would you like to have breakfast tomorrow? | فردا با هم صبحانه بخوریم؟
-panel: chat | neko jump 3 right | いいですね！ | Great! | چه خوب!
-panel: chat | hai oops 4 left | 何時[なんじ]{に}/起[お]きますか。 | What time do you get up? | ساعت چند بیدار می‌شوید؟
-last: chat neko:stretch *clock | 十二時[じゅうにじ]{に}/起[お]きます。 | I get up at twelve. | ساعت دوازده بیدار می‌شوم.
+# G-N5-012
 pair: 七時[しちじ] | seven o'clock | ساعت هفت | 七時[しちじ]{に}/起[お]きます | I get up at seven | ساعت هفت بیدار می‌شوم
 pair: 月曜日[げつようび] | Monday | دوشنبه | 月曜日[げつようび]{に}/会[あ]います | I'll meet you on Monday | دوشنبه همدیگر را می‌بینیم
 pair: 五月[ごがつ] | May | ماه مه | 五月[ごがつ]{に}/行[い]きます | I'll go in May | در ماه مه می‌روم
@@ -267,17 +168,8 @@ form: 七時[しちじ]に | at seven | ساعت هفت
 form: 日曜日[にちようび]に | on Sunday | روز یکشنبه
 form: あした | tomorrow (no に) | فردا (بدون に)
 mistake: あしたに行[い]きます | あした行[い]きます | あした, 今日 and 毎日 move with today, so they take no に. | あした، 今日 و 毎日 بدون に می‌آیند.
-build: 十二時[じゅうにじ] / に / 起[お]き / ます
-extra: を | を marks a thing you do something to. A time takes に. | を برای مفعول است. زمان に می‌گیرد.
-end-en: That's lunch, Tora
-end-fa: این دیگر ناهار است، تورا
 
-# G-N5-013 | Closed for an hour or two | یکی دو ساعت تعطیل
-kind: sign
-panel: street | neko jump 3 left | 魚[さかな]を/買[か]いましょう！ | Let's buy some fish! | بیایید ماهی بخریم!
-panel: dots | hai oops 4 left | あれ？/店[みせ]が…/休[やす]みです。 | Huh? The shop… is closed. | اِ؟ مغازه… تعطیل است.
-panel: stall | hai search 6 right | 紙[かみ]が/あります。 | There's a note. | یک یادداشت هست.
-last: sign kuro:sleep | 一時[いちじ]{から}/三時[さんじ]{まで}/昼寝[ひるね]です | Nap from one to three | از یک تا سه، وقت چُرت
+# G-N5-013
 pair: 九時[くじ]・五時[ごじ] | nine, five | نُه، پنج | 九時[くじ]{から}/五時[ごじ]{まで} | from nine to five | از نُه تا پنج
 pair: 月曜日[げつようび]・金曜日[きんようび] | Monday, Friday | دوشنبه، جمعه | 月曜日[げつようび]{から}/金曜日[きんようび]{まで} | from Monday to Friday | از دوشنبه تا جمعه
 pair: 家[いえ]・駅[えき] | home, station | خانه، ایستگاه | 家[いえ]{から}/駅[えき]{まで} | from home to the station | از خانه تا ایستگاه
@@ -290,16 +182,8 @@ form: 一時[いちじ]から | from one o'clock | از ساعت یک
 form: 三時[さんじ]まで | until three o'clock | تا ساعت سه
 form: 何時[なんじ]まで | until what time? | تا ساعت چند؟
 mistake: から一時[いちじ] | 一時[いちじ]から | から and まで come after the time, not before it. | から و まで بعد از زمان می‌آیند، نه قبل از آن.
-build: 一時[いちじ] / から / 三時[さんじ] / まで / 昼寝[ひるね] / です
-extra: に | に is one point in time. A stretch needs から and まで. | に فقط یک لحظه است. برای یک بازه から و まで لازم است.
-end-en: Please come back later
-end-fa: لطفاً بعداً تشریف بیاورید
 
-# G-N5-014 | Off we go | راه افتادیم
-panel: street | neko jump 3 left | いい/天気[てんき]ですね！ | Lovely weather, isn't it? | چه هوای خوبی!
-panel: dots | hai wave 5 left | そうですね。 | Yes, it is. | بله، همین‌طور است.
-panel: station | hai oops 4 right | どこ{へ}/行[い]きますか。 | Where are you going? | کجا می‌روید؟
-last: sea neko:jump hai:jump | 今日[きょう]は/海[うみ]{へ}/行[い]きます！ | Today I'm going to the sea! | امروز به دریا می‌روم!
+# G-N5-014
 pair: 京都[きょうと] | Kyoto | کیوتو | 京都[きょうと]{へ}/行[い]きます | I go to Kyoto | به کیوتو می‌روم
 pair: 日本[にほん] | Japan | ژاپن | 日本[にほん]{へ}/来[き]ました | I came to Japan | به ژاپن آمدم
 pair: 家[いえ] | home | خانه | 家[いえ]{へ}/帰[かえ]ります | I go home | به خانه برمی‌گردم
@@ -312,18 +196,8 @@ form: 海[うみ]へ行[い]きます | I go to the sea | به دریا می‌�
 form: 海[うみ]に行[い]きます | the same | همان معنی
 form: 家[いえ]に帰[かえ]ります | I go home | به خانه برمی‌گردم
 mistake: 海[うみ]を行[い]きます | 海[うみ]へ行[い]きます | を is for things. The place you go to takes へ or に. | を برای مفعول است. مقصد へ یا に می‌گیرد.
-build: 今日[きょう] / は / 海[うみ] / へ / 行[い]きます
-extra: を | The place you go to takes へ, not を. | مقصد へ می‌گیرد، نه を.
-end-en: Hello, sea!
-end-fa: سلام، دریا!
 
-# G-N5-015 | The river | رودخانه
-kind: old
-source: 昔話「桃太郎」 | “Momotaro, the Peach Boy”, an old Japanese tale, told in our words. | «موموتارو، پسر هلویی»، قصهٔ قدیمی ژاپنی، با بازنویسی خودمان.
-panel: old | hai sit 0 left | むかし、/おじいさんと/おばあさんが/いました。 | Long ago, there were an old man and an old woman. | در زمان‌های قدیم پیرمرد و پیرزنی بودند.
-panel: old | hai sit 0 left | おじいさんは/山[やま]へ/行[い]きました。 | The old man went to the mountain. | پیرمرد به کوه رفت.
-panel: old | hai sit 0 left | おばあさんは/どこへ/行[い]きましたか。 | Where did the old woman go? | پیرزن کجا رفت؟
-last: park *peach neko:jump | 川[かわ]へ/洗濯[せんたく]{に/行[い]きました}。 | She went to the river to do the washing. | برای شستن لباس به رودخانه رفت.
+# G-N5-015
 pair: 食[た]べます | eat | می‌خورم | 食[た]べ{に/行[い]きます} | go to eat | می‌روم غذا بخورم
 pair: 買[か]います | buy | می‌خرم | 買[か]い{に/行[い]きます} | go to buy | می‌روم بخرم
 pair: 見[み]ます | see | می‌بینم | 見[み]{に/行[い]きます} | go to see | می‌روم ببینم
@@ -336,19 +210,8 @@ form: 食[た]べに行[い]きます | go to eat | می‌روم غذا بخو�
 form: 食[た]べに来[き]ます | come to eat | می‌آیم غذا بخورم
 form: 買[か]い物[もの]に行[い]きます | go shopping | می‌روم خرید
 mistake: 食[た]べますに行[い]きます | 食[た]べに行[い]きます | ます always goes away before に. | قبل از に، همیشه ます حذف می‌شود.
-build: 川[かわ] / へ / 洗濯[せんたく] / に / 行[い]きました
-also: 洗濯[せんたく] / に / 川[かわ] / へ / 行[い]きました
-extra: を | The reason for going takes に, not を. | هدف رفتن に می‌گیرد، نه を.
-end-en: And then a giant peach came floating by…
-end-fa: و ناگهان یک هلوی خیلی بزرگ، شناور روی آب، از راه رسید…
 
-# G-N5-016 | The shining bamboo | بامبوی درخشان
-kind: old
-source: 「竹取物語」 | “The Tale of the Bamboo Cutter”, over 1,000 years old, told in our words. | «قصهٔ مرد بامبوچین»، با بیش از هزار سال قدمت، با بازنویسی خودمان.
-panel: old | hai sit 0 left | むかし、/おじいさん{が/いました}。 | Long ago, there was an old man. | در زمان‌های قدیم پیرمردی بود.
-panel: old | hai sit 0 left | 山[やま]に/竹[たけ]{が/ありました}。 | There was bamboo on the mountain. | در کوه بامبو بود.
-panel: old | hai sit 0 left | 竹[たけ]の中[なか]が/明[あか]るいです。 | It is bright inside one bamboo. | داخل یکی از بامبوها روشن است.
-last: night neko:sit *moon | 中[なか]{に}/女[おんな]の子[こ]{が/いました}。 | There was a girl inside. | داخل آن دختری بود.
+# G-N5-016
 pair: 本[ほん] | book | کتاب | 本[ほん]{が/あります} | There is a book | کتابی هست
 pair: 木[き] | tree | درخت | 木[き]{が/あります} | There is a tree | درختی هست
 pair: ねこ | cat | گربه | ねこ{が/います} | There is a cat | گربه‌ای هست
@@ -361,17 +224,8 @@ form: 本[ほん]があります | there is a book | کتابی هست
 form: ねこがいます | there is a cat | گربه‌ای هست
 form: ねこがいません | there is no cat | گربه‌ای نیست
 mistake: ねこがあります | ねこがいます | A cat is alive, so います. (A toy cat is あります!) | گربه جاندار است، پس います. (برای گربهٔ اسباب‌بازی می‌گوییم あります!)
-build: 中[なか] / に / 女[おんな]の子[こ] / が / いました
-extra: ありました | A girl is alive, so she takes いました. | دختر جاندار است، پس いました می‌آید.
-end-en: She came from the moon
-end-fa: او از ماه آمده بود
 
-# G-N5-017 | Where does Tora sleep? | تورا کجا می‌خوابد؟
-kind: news
-panel: park | neko lazy 2 left | トラさんは/昼寝[ひるね]が/好[す]きです。 | Tora likes naps. | تورا چُرت زدن را دوست دارد.
-panel: text | neko lazy 2 left | でも、/家[いえ]{で}/寝[ね]ません。 | But he doesn't sleep at home. | ولی در خانه نمی‌خوابد.
-panel: text | neko lazy 2 left | どこ{で}/寝[ね]ますか。 | Where does he sleep? | کجا می‌خوابد؟
-last: station neko:nap | 駅[えき]の/ベンチ{で}/寝[ね]ます！ | He sleeps on a station bench! | روی نیمکت ایستگاه می‌خوابد!
+# G-N5-017
 pair: 家[いえ]＋食[た]べます | home + eat | خانه + می‌خورم | 家[いえ]{で}/食[た]べます | I eat at home | در خانه غذا می‌خورم
 pair: 駅[えき]＋会[あ]います | station + meet | ایستگاه + می‌بینم | 駅[えき]{で}/会[あ]います | We meet at the station | در ایستگاه همدیگر را می‌بینیم
 pair: 公園[こうえん]＋遊[あそ]びます | park + play | پارک + بازی می‌کنم | 公園[こうえん]{で}/遊[あそ]びます | I play in the park | در پارک بازی می‌کنم
@@ -383,16 +237,8 @@ rule-fa: で را بعد از جایی بگذارید که کار در آن ان
 form: 家[いえ]で寝[ね]ます | I sleep at home (doing something: で) | در خانه می‌خوابم (انجام کار: で)
 form: 家[いえ]にいます | I am at home (just being: に) | در خانه هستم (فقط بودن: に)
 mistake: 公園[こうえん]に遊[あそ]びます | 公園[こうえん]で遊[あそ]びます | Playing is an action, so the park takes で. | بازی کردن یک کار است، پس پارک で می‌گیرد.
-build: 駅[えき] / の / ベンチ / で / 寝[ね]ます
-extra: に | に is for where something is. Sleeping is something you do, so で. | に برای جای بودن است. خوابیدن یک کار است، پس で.
-end-en: Please don't wake him
-end-fa: لطفاً بیدارش نکنید
 
-# G-N5-018 | Too far to walk | پیاده دور است
-panel: street | hai oops 4 left | 山[やま]は/遠[とお]いですね。 | The mountain is far away, isn't it? | کوه دور است، نه؟
-panel: dots | neko jump 3 left | 大丈夫[だいじょうぶ]です！ | No problem! | مشکلی نیست!
-panel: station | hai oops 4 right | 何[なに]{で}/行[い]きますか。 | How will we get there? | با چه وسیله‌ای می‌رویم؟
-last: station neko:jump hai:jump | 電車[でんしゃ]{で}/行[い]きましょう！ | Let's go by train! | بیایید با قطار برویم!
+# G-N5-018
 pair: バス＋行[い]きます | bus + go | اتوبوس + می‌روم | バス{で}/行[い]きます | I go by bus | با اتوبوس می‌روم
 pair: はし＋食[た]べます | chopsticks + eat | چوب غذاخوری + می‌خورم | はし{で}/食[た]べます | I eat with chopsticks | با چوب غذاخوری می‌خورم
 pair: 日本語[にほんご]＋話[はな]します | Japanese + speak | ژاپنی + حرف می‌زنم | 日本語[にほんご]{で}/話[はな]します | I speak in Japanese | به ژاپنی حرف می‌زنم
@@ -404,17 +250,8 @@ rule-fa: で را بعد از چیزی بگذارید که از آن استفا�
 form: 何[なに]で行[い]きますか | How will you go? | با چه وسیله‌ای می‌روید؟
 form: 歩[ある]いて行[い]きます | I'll walk (no で) | پیاده می‌روم (بدون で)
 mistake: 電車[でんしゃ]と行[い]きます | 電車[でんしゃ]で行[い]きます | と makes the train your friend. To use it, say で. | با と، قطار دوست همراهتان می‌شود! برای استفاده از آن で بگویید.
-build: 電車[でんしゃ] / で / 行[い]き / ましょう
-extra: と | と is for people you go with. A train takes で. | と برای همراهی با آدم‌هاست. قطار で می‌گیرد.
-end-en: Window seats, please
-end-fa: لطفاً کنار پنجره
 
-# G-N5-019 | Not alone | تنها نبودم
-kind: chat
-panel: chat | hai wave 5 left | 日曜日[にちようび]は/何[なに]を/しましたか。 | What did you do on Sunday? | یکشنبه چه کار کردید؟
-panel: chat | neko jump 3 right | 山[やま]へ/行[い]きました！ | I went to the mountains! | رفتم کوه!
-panel: chat | hai oops 4 left | ひとりで/行[い]きましたか。 | Did you go alone? | تنها رفتید؟
-last: chat neko:wave *fuji | いいえ、/クロさん{と}/行[い]きました。 | No, I went with Kuro. | نه، با کورو رفتم.
+# G-N5-019
 pair: 友[とも]だち | friend | دوست | 友[とも]だち{と}/話[はな]します | I talk with a friend | با دوستم حرف می‌زنم
 pair: 母[はは] | my mother | مادرم | 母[はは]{と}/買[か]い物[もの]します | I shop with my mother | با مادرم خرید می‌کنم
 pair: ねこ | cat | گربه | ねこ{と}/寝[ね]ます | I sleep with my cat | با گربه‌ام می‌خوابم
@@ -427,16 +264,8 @@ form: 友[とも]だちといっしょに | together with a friend | همراه 
 form: ひとりで | alone (not と) | تنها (بدون と)
 form: だれと | with whom? | با چه کسی؟
 mistake: ひとりと行[い]きます | ひとりで行[い]きます | Alone is ひとりで, with で. | «تنها» می‌شود ひとりで و با で می‌آید.
-build: いいえ / クロさん / と / 行[い]きました
-extra: で | で is for things you use, like a train. A person takes と. | で برای وسیله است، مثل قطار. آدم と می‌گیرد.
-end-en: What a view
-end-fa: چه منظره‌ای
 
-# G-N5-020 | The way to the park | راه پارک
-panel: street | neko oops 2 left | 公園[こうえん]は/どこですか。 | Where is the park? | پارک کجاست؟
-panel: dots | kuro wave 5 left | あそこです！ | It's over there! | آنجاست!
-panel: bridge | kuro oops 4 right | 橋[はし]が/ありますよ。 | There's a bridge, see? | یک پل هست، می‌بینید؟
-last: bridge neko:jump | この/橋[はし]{を}/渡[わた]ります！ | I'll cross this bridge! | از این پل رد می‌شوم!
+# G-N5-020
 pair: 道[みち]＋歩[ある]きます | street + walk | خیابان + راه می‌روم | 道[みち]{を}/歩[ある]きます | I walk along the street | در خیابان راه می‌روم
 pair: 橋[はし]＋渡[わた]ります | bridge + cross | پل + رد می‌شوم | 橋[はし]{を}/渡[わた]ります | I cross the bridge | از پل رد می‌شوم
 pair: 家[いえ]＋出[で]ます | home + leave | خانه + بیرون می‌روم | 家[いえ]{を}/出[で]ます | I leave home | از خانه بیرون می‌روم
@@ -449,40 +278,22 @@ form: 橋[はし]を渡[わた]ります | cross a bridge | از پل رد می�
 form: 公園[こうえん]を歩[ある]きます | walk through a park | در پارک قدم می‌زنم
 form: 電車[でんしゃ]を降[お]ります | get off a train | از قطار پیاده می‌شوم
 mistake: 道[みち]に歩[ある]きます | 道[みち]を歩[ある]きます | に is where you arrive. The street you walk along takes を. | に مقصد را نشان می‌دهد. خیابانی که در آن راه می‌روید を می‌گیرد.
-build: この / 橋[はし] / を / 渡[わた]ります
-extra: に | に is where you end up. You pass over a bridge, so を. | に مقصد را نشان می‌دهد. از روی پل فقط رد می‌شوید، پس を.
-end-en: One step at a time
-end-fa: قدم به قدم
 
-# G-N5-021 | Who ate the cake? | چه کسی کیک را خورد؟
-panel: room *cake | neko jump 3 left | わたしの/ケーキ！ | My cake! | کیکِ من!
-panel: dots | neko oops 4 left | あれ？/ありません！ | Huh? It's gone! | اِ؟ نیست!
-panel: room | hai oops 4 right | だれ{が}/食[た]べましたか。 | Who ate it? | چه کسی خورد؟
-last: rays neko:jump kuro:oops | クロさん{が}/ケーキを/食[た]べました！ | Kuro ate the cake! | کورو کیک را خورد!
+# G-N5-021
 pair: だれ | who | چه کسی | だれ{が}/来[き]ますか | Who is coming? | چه کسی می‌آید؟
-pair: ソラさん | Sora | سورا | ソラさん{が}/来[き]ます | Sora is the one coming | سورا می‌آید (نه کس دیگری)
+pair: 山田[やまだ]さん | Yamada | یامادا | 山田[やまだ]さん{が}/来[き]ます | Yamada is the one coming | یامادا می‌آید (نه کس دیگری)
 pair: 雨[あめ] | rain | باران | あ、雨[あめ]{が}/降[ふ]りました | Oh, it rained | اِ، باران آمد
 guess-en: It points out who or what did it | It says where it happened | It says how it was done
 guess-fa: نشان می‌دهد چه کسی یا چه چیزی این کار را کرد | نشان می‌دهد کجا اتفاق افتاد | نشان می‌دهد چطور انجام شد
-rule: クロさん > クロさん{が}
+rule: 佐藤[さとう]さん > 佐藤[さとう]さん{が}
 rule-en: が points a finger: this one, and no other. The answer to “who?” or “what?” takes が.
 rule-fa: が مثل انگشت اشاره است: همین یکی، نه کس دیگر. جوابِ «چه کسی؟» و «چه چیزی؟» با が می‌آید.
 form: だれが | who? (never だれは) | چه کسی؟ (هیچ وقت نمی‌گوییم だれは)
-form: クロさんが食[た]べました | It was Kuro who ate it | کورو خورد (نه کس دیگر)
-form: クロさんは食[た]べました | As for Kuro, he ate | کورو غذا خورد (دربارهٔ کورو)
+form: 佐藤[さとう]さんが食[た]べました | It was Sato who ate it | ساتو خورد (نه کس دیگر)
+form: 佐藤[さとう]さんは食[た]べました | As for Sato, he ate | ساتو غذا خورد (دربارهٔ ساتو)
 mistake: だれは食[た]べましたか | だれが食[た]べましたか | A question word is something unknown, so it can't take は. | کلمهٔ پرسشی چیز ناشناخته است و は نمی‌گیرد.
-build: クロさん / が / ケーキ / を / 食[た]べました
-also: ケーキ / を / クロさん / が / 食[た]べました
-extra: は | The question was “who?”, so the answer takes が, not は. | سؤال «چه کسی؟» بود، پس جواب が می‌گیرد، نه は.
-end-en: The cream on his nose says it all
-end-fa: خامهٔ روی دماغش همه چیز را لو داد
 
-# G-N5-022 | A picky eater | گربهٔ بدغذا
-kind: chat
-panel: chat | hai wave 5 left | 晩[ばん]ごはんは/魚[さかな]です。 | Dinner is fish. | شام ماهی است.
-panel: chat | neko jump 3 right | やった！ | Yay! | آخ جان!
-panel: chat | hai oops 4 left | 野菜[やさい]も/食[た]べますか。 | Will you eat vegetables too? | سبزیجات هم می‌خورید؟
-last: chat neko:oops *apple | 魚[さかな]は/食[た]べますが、/野菜[やさい]{は}/食[た]べません。 | I eat fish, but I don't eat vegetables. | ماهی می‌خورم، ولی سبزیجات نمی‌خورم.
+# G-N5-022
 pair: 肉[にく]を/食[た]べません | I don't eat meat | گوشت نمی‌خورم | 肉[にく]{は}/食[た]べません | Meat, I don't eat (but other things, yes) | گوشت نمی‌خورم (ولی چیزهای دیگر چرا)
 pair: テレビを/見[み]ません | I don't watch TV | تلویزیون نمی‌بینم | テレビ{は}/見[み]ません | TV, I don't watch (but films, yes) | تلویزیون نمی‌بینم (ولی فیلم چرا)
 pair: お茶[ちゃ]を/飲[の]みます | I drink tea | چای می‌نوشم | お茶[ちゃ]{は}/飲[の]みます | Tea, I do drink (but not coffee) | چای می‌نوشم (ولی قهوه نه)
@@ -494,18 +305,8 @@ rule-fa: は می‌تواند دو چیز را مقابل هم بگذارد: ا
 form: 魚[さかな]は食[た]べます | Fish, yes | ماهی، بله
 form: 野菜[やさい]は食[た]べません | Vegetables, no | سبزیجات، نه
 mistake: 野菜[やさい]をは | 野菜[やさい]は | は pushes を out. They never stand together. | با آمدن は، حرف を حذف می‌شود و کنار هم نمی‌آیند.
-build: 魚[さかな]は / 食[た]べますが / 野菜[やさい] / は / 食[た]べません
-extra: も | も means “too”. But the fish and the vegetables get different answers. | も یعنی «هم»، ولی جوابِ ماهی و سبزیجات یکی نیست.
-end-en: Is an apple a vegetable?
-end-fa: سیب هم جزو سبزیجات است؟
 
-# G-N5-023 | Strong in the rain | در برابر باران
-kind: old
-source: 宮沢賢治「雨ニモマケズ」 | Kenji Miyazawa, “Ame ni mo makezu” (1931). The last line is his, in today's spelling. | کنجی میازاوا، «آمه نی مو ماکه‌زو» (۱۹۳۱). جملهٔ آخر از خود اوست، با املای امروزی.
-panel: old | hai books 3 left | 宮沢[みやざわ]さんは/病気[びょうき]でした。 | Mr. Miyazawa was ill. | آقای میازاوا بیمار بود.
-panel: old | hai books 3 left | 小[ちい]さい/手帳[てちょう]が/ありました。 | He had a small notebook. | دفترچهٔ کوچکی داشت.
-panel: old | hai books 3 left | ベッド{でも}/書[か]きました。 | He wrote even in bed. | حتی در تختخواب هم می‌نوشت.
-last: rain neko:jump *umbrella | 雨[あめ]{にも}/負[ま]けず | Not beaten, even by the rain | حتی از باران هم شکست نمی‌خورم
+# G-N5-023
 pair: 日本[にほん]に | in Japan | در ژاپن | 日本[にほん]{にも} | in Japan too | در ژاپن هم
 pair: 家[いえ]で | at home | در خانه | 家[いえ]{でも} | at home too | در خانه هم
 pair: 友[とも]だちに | to a friend | به دوستم | 友[とも]だち{にも} | to a friend too | به دوستم هم
@@ -518,16 +319,8 @@ form: 日本[にほん]にも | in Japan too | در ژاپن هم
 form: 日本[にほん]には | in Japan (at least) | در ژاپن (دست‌کم آنجا)
 form: 家[いえ]では | at home (but not elsewhere) | در خانه (ولی نه جای دیگر)
 mistake: 日本[にほん]もに | 日本[にほん]にも | に stays next to the noun. も comes last. | に به اسم می‌چسبد و も بعد از آن می‌آید.
-build: 雨[あめ] / に / も / 負[ま]けず
-extra: を | You lose “to” something: 雨に. を doesn't fit here. | «باختن به چیزی» با に می‌آید: 雨に. اینجا を درست نیست.
-end-en: Every child in Japan learns this line
-end-fa: این جمله را همهٔ بچه‌های ژاپن بلدند
 
-# G-N5-024 | The shopping list | فهرست خرید
-panel: shop | kuro wave 5 left | いらっしゃい！ | Welcome! | خوش آمدید!
-panel: dots | neko wave 5 left | おはよう/ございます！ | Good morning! | صبح بخیر!
-panel: shop | kuro oops 4 right | 今日[きょう]は/何[なに]を/買[か]いますか。 | What will you buy today? | امروز چه می‌خرید؟
-last: shop neko:jump *milk | 魚[さかな]{と}/牛乳[ぎゅうにゅう]を/買[か]います！ | I'll buy fish and milk! | ماهی و شیر می‌خرم!
+# G-N5-024
 pair: パン＋たまご | bread + egg | نان + تخم‌مرغ | パン{と}たまご | bread and eggs | نان و تخم‌مرغ
 pair: 犬[いぬ]＋ねこ | dog + cat | سگ + گربه | 犬[いぬ]{と}ねこ | a dog and a cat | سگ و گربه
 pair: 父[ちち]＋母[はは] | father + mother | پدر + مادر | 父[ちち]{と}母[はは] | my father and mother | پدر و مادرم
@@ -540,18 +333,8 @@ form: 魚[さかな]と牛乳[ぎゅうにゅう] | fish and milk (that's all) |
 form: 魚[さかな]や牛乳[ぎゅうにゅう] | fish, milk and so on | ماهی و شیر و چیزهای دیگر
 form: 魚[さかな]や牛乳[ぎゅうにゅう]など | the same, a little clearer | همان، کمی روشن‌تر
 mistake: 食[た]べますと飲[の]みます | 食[た]べて、飲[の]みます | と joins nouns only. Actions are joined with the て form. | と فقط اسم‌ها را وصل می‌کند. کارها با شکل て وصل می‌شوند.
-build: 魚[さかな] / と / 牛乳[ぎゅうにゅう] / を / 買[か]います
-also: 牛乳[ぎゅうにゅう] / と / 魚[さかな] / を / 買[か]います
-extra: で | で doesn't join things. For “and”, use と. | で دو چیز را به هم وصل نمی‌کند. برای «و»، と لازم است.
-end-en: The two things a cat needs
-end-fa: دو چیزی که هر گربه لازم دارد
 
-# G-N5-025 | Fish or ramen? | ماهی یا رامن؟
-kind: chat
-panel: chat | hai wave 5 left | 土曜日[どようび]{か}/日曜日[にちようび]に/会[あ]いませんか。 | Shall we meet on Saturday or Sunday? | شنبه یا یکشنبه همدیگر را ببینیم؟
-panel: chat | neko jump 3 right | 土曜日[どようび]が/いいです！ | Saturday is good! | شنبه خوب است!
-panel: chat | hai oops 4 left | 何[なに]を/食[た]べましょうか。 | What shall we eat? | چه بخوریم؟
-last: chat neko:lazy *fish | 魚[さかな]{か}/ラーメンが/いいです。 | Fish or ramen would be nice. | ماهی یا رامن خوب است.
+# G-N5-025
 pair: バス・電車[でんしゃ] | bus, train | اتوبوس، قطار | バス{か}電車[でんしゃ] | bus or train | اتوبوس یا قطار
 pair: 今日[きょう]・あした | today, tomorrow | امروز، فردا | 今日[きょう]{か}あした | today or tomorrow | امروز یا فردا
 pair: お茶[ちゃ]・水[みず] | tea, water | چای، آب | お茶[ちゃ]{か}水[みず] | tea or water | چای یا آب
@@ -563,17 +346,8 @@ rule-fa: か را بین دو انتخاب بگذارید. در آخر جمله 
 form: 魚[さかな]かラーメン | fish or ramen | ماهی یا رامن
 form: 行[い]くか行[い]かないか | go or not go | رفتن یا نرفتن
 mistake: 魚[さかな]またラーメン | 魚[さかな]かラーメン | また means “again”. For “or”, use か. | また یعنی «دوباره». برای «یا»، か بگویید.
-build: 魚[さかな] / か / ラーメン / が / いいです
-also: ラーメン / か / 魚[さかな] / が / いいです
-extra: と | と means both together. You want one or the other. | と یعنی هر دو با هم. شما یکی از این دو را می‌خواهید.
-end-en: Sora sends the fish
-end-fa: سورا ماهی را فرستاد
 
-# G-N5-026 | Not spicy at all | اصلاً تند نیست
-panel: noren curry | kuro wave 5 left | カレーです。/どうぞ！ | Here's your curry! | بفرمایید، این هم کاری!
-panel: dots | neko jump 3 left | いただきます！ | Let's eat! | با اجازه، شروع می‌کنم!
-panel: noren curry | kuro oops 4 right | 辛[から]いですか。 | Is it spicy? | تند است؟
-last: rays neko:oops | ぜんぜん/辛[から]{くない}です！ | It's not spicy at all! | اصلاً تند نیست!
+# G-N5-026
 pair: 高[たか]いです | It's expensive | گران است | 高[たか]{くない}です | It isn't expensive | گران نیست
 pair: 寒[さむ]いです | It's cold | سرد است | 寒[さむ]{くない}です | It isn't cold | سرد نیست
 pair: 大[おお]きいです | It's big | بزرگ است | 大[おお]き{くない}です | It isn't big | بزرگ نیست
@@ -587,17 +361,8 @@ form: 辛[から]くないです | isn't spicy | تند نیست
 form: 辛[から]かったです | was spicy | تند بود
 form: 辛[から]くなかったです | wasn't spicy | تند نبود
 mistake: 辛[から]いじゃありません | 辛[から]くないです | じゃありません is for nouns. い-words take くない. | じゃありません برای اسم‌هاست. صفت‌های い با くない می‌آیند.
-build: ぜんぜん / 辛[から] / くない / です
-extra: い | い goes away before くない. | قبل از くない، حرف い حذف می‌شود.
-end-en: That's not a tear. Really.
-end-fa: این اشک نیست. باور کنید
 
-# G-N5-027 | The quiet village | روستای آرام
-kind: news
-panel: temple | hai oops 4 left | 山[やま]に/小[ちい]さい村[むら]が/あります。 | There is a small village in the mountains. | در کوه روستای کوچکی هست.
-panel: text | hai oops 4 left | 車[くるま]は/ありません。 | There are no cars. | ماشینی نیست.
-panel: text | hai oops 4 left | {元気[げんき]な}/ねこが/百匹[ひゃっぴき]います。 | A hundred lively cats live there. | صد گربهٔ پرانرژی آنجاست.
-last: temple neko:sleep hai:sleep | でも、/静[しず]か{な}/村[むら]です。 | But it's a quiet village. | ولی روستای آرامی است.
+# G-N5-027
 pair: 静[しず]か＋町[まち] | quiet + town | آرام + شهر | 静[しず]か{な}町[まち] | a quiet town | شهرِ آرام
 pair: きれい＋花[はな] | pretty + flower | قشنگ + گل | きれい{な}花[はな] | a pretty flower | گلِ قشنگ
 pair: 元気[げんき]＋ねこ | lively + cat | پرانرژی + گربه | 元気[げんき]{な}ねこ | a lively cat | گربهٔ پرانرژی
@@ -610,17 +375,8 @@ form: 静[しず]かな村[むら] | a quiet village | روستای آرام
 form: 小[ちい]さい村[むら] | a small village | روستای کوچک
 form: 村[むら]は静[しず]かです | The village is quiet (no な) | روستا آرام است (بدون な)
 mistake: 小[ちい]さいな村[むら] | 小[ちい]さい村[むら] | い-words never take な. | صفت‌های い هیچ وقت な نمی‌گیرند.
-build: でも / 静[しず]か / な / 村[むら] / です
-extra: い | 静か isn't an い-word. It takes な before a noun. | 静か صفت い نیست و قبل از اسم な می‌گیرد.
-end-en: All hundred of them are asleep
-end-fa: هر صد تا خواب‌اند
 
-# G-N5-028 | Shh! | هیس!
-kind: sign
-panel: library | hai books 3 left | ここは/図書館[としょかん]です。 | This is the library. | اینجا کتابخانه است.
-panel: dots | neko jump 3 left | わあ！/本[ほん]！本[ほん]！ | Wow! Books! Books! | وای! کتاب! کتاب!
-panel: library | hai oops 4 right | あの…/これを/見[み]て。 | Um… look at this. | ببخشید… این را ببینید.
-last: sign neko:books | 静[しず]か{に}/読[よ]んで/ください | Please read quietly | لطفاً آرام بخوانید
+# G-N5-028
 pair: 静[しず]か | quiet | آرام | 静[しず]か{に}/話[はな]します | speak quietly | آرام حرف می‌زنم
 pair: きれい | neat | تمیز | きれい{に}/書[か]きます | write neatly | تمیز می‌نویسم
 pair: 上手[じょうず] | good at it | ماهر | 上手[じょうず]{に}/話[はな]します | speak well | خوب حرف می‌زنم
@@ -633,16 +389,8 @@ form: 静[しず]かに読[よ]みます | read quietly | آرام می‌خوا
 form: 早[はや]く起[お]きます | get up early | زود بیدار می‌شوم
 form: よく食[た]べます | eat well, a lot (いい → よく) | خوب غذا می‌خورم (いい می‌شود よく)
 mistake: 早[はや]いに起[お]きます | 早[はや]く起[お]きます | い-words don't take に. い turns into く. | صفت‌های い حرف に نمی‌گیرند؛ い می‌شود く.
-build: 静[しず]か / に / 読[よ]んで / ください
-extra: な | な is for a noun: 静かな村. For an action, use に. | な برای اسم است: 静かな村. برای فعل، に لازم است.
-end-en: Nobody is quieter than a sleeping cat
-end-fa: هیچ‌کس آرام‌تر از گربهٔ خوابیده نیست
 
-# G-N5-029 | The right umbrella | چتر مناسب
-panel: shop *umbrella | kuro wave 5 left | 雨[あめ]ですね。/かさを/どうぞ。 | It's raining. Have an umbrella. | باران می‌آید. بفرمایید چتر.
-panel: dots | neko search 6 left | たくさん/ありますね。 | You have so many. | چقدر چتر دارید!
-panel: shop *umbrella | kuro oops 4 left | どの/かさが/いいですか。 | Which umbrella would you like? | کدام چتر را می‌خواهید؟
-last: rain neko:jump *umbrella | 小[ちい]さい{の}を/ください！ | The small one, please! | لطفاً کوچکه را بدهید!
+# G-N5-029
 pair: 赤[あか]いかさ | a red umbrella | چترِ قرمز | 赤[あか]い{の} | the red one | قرمزه
 pair: 大[おお]きい魚[さかな] | a big fish | ماهیِ بزرگ | 大[おお]きい{の} | the big one | بزرگه
 pair: 安[やす]い本[ほん] | a cheap book | کتابِ ارزان | 安[やす]い{の} | the cheap one | ارزانه
@@ -655,39 +403,22 @@ form: 小[ちい]さいの | the small one | کوچکه
 form: きれいなの | the pretty one (な stays) | قشنگه (な می‌ماند)
 form: わたしの | mine | مالِ من
 mistake: 小[ちい]さいのかさ | 小[ちい]さいかさ | の replaces the noun. Don't use both. | の جای اسم را می‌گیرد. هر دو را با هم نیاورید.
-build: 小[ちい]さい / の / を / ください
-extra: な | 小さい is an い-word, so の comes right after it. | 小さい صفت い است و の مستقیم بعد از آن می‌آید.
-end-en: Maybe a little too small
-end-fa: شاید کمی زیادی کوچک است
 
-# G-N5-030 | The best cook | بهترین آشپز
-kind: chat
-panel: chat | hai wave 5 left | クロさんは/どんな人[ひと]ですか。 | What is Kuro like? | کورو چطور کسی است؟
-panel: chat | neko jump 3 right | やさしい人[ひと]です！ | A kind person! | آدم مهربانی است!
-panel: chat | hai oops 4 left | 何[なに]{が}/上手[じょうず]ですか。 | What is he good at? | در چه کاری ماهر است؟
-last: chat neko:jump *ramen | クロさんは/料理[りょうり]{が}/上手[じょうず]です。 | Kuro is good at cooking. | کورو آشپزی‌اش خوب است.
+# G-N5-030
 pair: わたし＋/魚[さかな]＋/好[す]き | I + fish + like | من + ماهی + دوست داشتن | わたし{は}/魚[さかな]{が}/好[す]きです | I like fish | من ماهی دوست دارم
 pair: 象[ぞう]＋/鼻[はな]＋/長[なが]い | elephant + nose + long | فیل + خرطوم + دراز | 象[ぞう]{は}/鼻[はな]{が}/長[なが]いです | Elephants have long trunks | فیل خرطومش دراز است
-pair: トラさん＋/歌[うた]＋/下手[へた] | Tora + singing + bad at | تورا + آواز + ناشی | トラさん{は}/歌[うた]{が}/下手[へた]です | Tora is bad at singing | تورا آوازش خوب نیست
+pair: 田中[たなか]さん＋/歌[うた]＋/下手[へた] | Tanaka + singing + bad at | تاناکا + آواز + ناشی | 田中[たなか]さん{は}/歌[うた]{が}/下手[へた]です | Tanaka is bad at singing | تاناکا آوازش خوب نیست
 guess-en: As for A, its B is … | A and B are both … | A is more … than B
 guess-fa: A این‌طور است: B آن … است | A و B هر دو … هستند | A از B …تر است
-rule: クロさん・料理[りょうり] > クロさん{は}料理[りょうり]{が}上手[じょうず]です
+rule: 佐藤[さとう]さん・料理[りょうり] > 佐藤[さとう]さん{は}料理[りょうり]{が}上手[じょうず]です
 rule-en: は names who we talk about, が the part we describe. Likes and skills work this way too.
 rule-fa: は می‌گوید دربارهٔ چه کسی حرف می‌زنیم و が بخشی را که توصیف می‌کنیم. علاقه و مهارت هم همین‌طور است.
 form: 魚[さかな]が好[す]きです | I like fish | ماهی دوست دارم
 form: 歌[うた]が上手[じょうず]です | (someone) sings well | خوب آواز می‌خواند
 form: 日本語[にほんご]がわかります | I understand Japanese | ژاپنی می‌فهمم
 mistake: 魚[さかな]を好[す]きです | 魚[さかな]が好[す]きです | 好き describes, it isn't an action. So が, not を. | 好き صفت است، نه فعل؛ پس が می‌آید، نه を.
-build: クロさん / は / 料理[りょうり] / が / 上手[じょうず]です
-extra: を | 上手 isn't an action, so the skill takes が, not を. | 上手 فعل نیست، پس مهارت با が می‌آید، نه を.
-end-en: And here is the proof
-end-fa: این هم مدرکش
 
-# G-N5-031 | A birthday wish | آرزوی تولد
-panel: street | hai wave 5 left | もうすぐ/お誕生日[たんじょうび]ですね。 | It's almost your birthday, isn't it? | تولدتان نزدیک است، نه؟
-panel: dots | neko jump 3 left | はい、/あしたです！ | Yes, it's tomorrow! | بله، فرداست!
-panel: park | hai oops 4 right | 何[なに]が/{ほしい}ですか。 | What do you want? | چه می‌خواهید؟
-last: rays neko:jump *fish | 大[おお]きい/魚[さかな]が/{ほしい}です！ | I want a big fish! | یک ماهی بزرگ می‌خواهم!
+# G-N5-031
 pair: 水[みず] | water | آب | 水[みず]{がほしい}です | I want water | آب می‌خواهم
 pair: 時間[じかん] | time | وقت | 時間[じかん]{がほしい}です | I want time | وقت می‌خواهم
 pair: 車[くるま] | car | ماشین | 車[くるま]{がほしい}です | I want a car | ماشین می‌خواهم
@@ -700,16 +431,8 @@ form: 魚[さかな]がほしいです | I want a fish | ماهی می‌خوا�
 form: 魚[さかな]がほしくないです | I don't want a fish | ماهی نمی‌خواهم
 form: 魚[さかな]がほしかったです | I wanted a fish | ماهی می‌خواستم
 mistake: 食[た]べるがほしいです | 食[た]べたいです | ほしい is for things. To want to do something, use たい. | ほしい برای چیزهاست. برای «خواستنِ انجام کاری»، たい بگویید.
-build: 大[おお]きい / 魚[さかな] / が / ほしい / です
-extra: を | With ほしい, the thing takes が, not を. | با ほしい، بعد از چیزی که می‌خواهید が می‌آید، نه を.
-end-en: What a birthday present!
-end-fa: عجب هدیهٔ تولدی!
 
-# G-N5-032 | The hungry cat | گربهٔ گرسنه
-panel: street | neko lazy 2 left | おなかが/すきました… | I'm hungry… | گرسنه‌ام…
-panel: stall | neko oops 4 left | いい/においです！ | It smells good! | چه بوی خوبی!
-panel: noren | kuro wave 5 right | 何[なに]が/食[た]べ{たい}/ですか。 | What do you want to eat? | می‌خواهید چه بخورید؟
-last: rays neko:jump *ramen | ラーメンが/食[た]べ{たい}です！ | I want to eat ramen! | می‌خواهم رامن بخورم!
+# G-N5-032
 pair: 食[た]べます | eat | می‌خورم | 食[た]べ{たい}です | I want to eat | می‌خواهم بخورم
 pair: 行[い]きます | go | می‌روم | 行[い]き{たい}です | I want to go | می‌خواهم بروم
 pair: 飲[の]みます | drink | می‌نوشم | 飲[の]み{たい}です | I want to drink | می‌خواهم بنوشم
@@ -723,16 +446,8 @@ form: 食[た]べたくないです | I don't want to eat | نمی‌خواهم 
 form: 食[た]べたかったです | I wanted to eat | می‌خواستم بخورم
 form: 食[た]べたい！ | I want to eat! (to friends) | می‌خوام بخورم! (خودمانی)
 mistake: 食[た]べたいますか | 食[た]べたいですか | たい works like an い-word: it takes です, not ます. | たい مثل صفت い است و با です می‌آید، نه ます.
-build: ラーメン / が / 食[た]べ / たい / です
-extra: ます | ます goes away before たい. | قبل از たい، ます حذف می‌شود.
-end-en: The cat got its ramen!
-end-fa: گربه به رامنش رسید!
 
-# G-N5-033 | Fireworks for two | آتش‌بازی دونفره
-panel: bridge | hai wave 5 left | 今夜[こんや]、/花火[はなび]が/ありますよ。 | There are fireworks tonight. | امشب آتش‌بازی هست.
-panel: dots | neko jump 3 left | 花火[はなび]！/いいですね！ | Fireworks! How nice! | آتش‌بازی! چه خوب!
-panel: park | hai oops 2 right | でも、/ひとりです… | But I'm alone… | ولی من تنها هستم…
-last: fireworks neko:wave hai:jump | いっしょに/花火[はなび]を/見[み]{ませんか}。 | Would you like to watch the fireworks together? | دوست دارید با هم آتش‌بازی را تماشا کنیم؟
+# G-N5-033
 pair: 見[み]ます | watch | می‌بینم | 見[み]{ませんか} | Would you like to watch? | دوست دارید ببینیم؟
 pair: 行[い]きます | go | می‌روم | 行[い]き{ませんか} | Would you like to go? | دوست دارید برویم؟
 pair: 食[た]べます | eat | می‌خورم | 食[た]べ{ませんか} | Would you like to eat? | دوست دارید بخوریم؟
@@ -746,17 +461,8 @@ form: 行[い]かない？ | Wanna go? (to friends) | بریم؟ (خودمانی
 form: ええ、いいですね | Yes, sounds good (your answer) | بله، چه خوب (جواب شما)
 form: すみません、ちょっと… | Sorry, it's a bit… (a kind no) | ببخشید، راستش… («نه» گفتنِ مؤدبانه)
 mistake: 行[い]きますか | 行[い]きませんか | 行きますか only asks about a plan. To invite, use ませんか. | با 行きますか فقط برنامه‌اش را می‌پرسید. برای دعوت، ませんか بگویید.
-build: いっしょに / 花火[はなび] / を / 見[み] / ませんか
-also: 花火[はなび] / を / いっしょに / 見[み] / ませんか
-extra: ません | ません alone means “I don't”. To invite someone, end with ませんか. | ません به‌تنهایی یعنی «نمی‌…». برای دعوت کردن، ませんか لازم است.
-end-en: Nobody is alone now
-end-fa: حالا دیگر کسی تنها نیست
 
-# G-N5-034 | The last train | آخرین قطار
-panel: gate | hai wave 5 left | 花火[はなび]、/きれいでしたね。 | The fireworks were beautiful. | آتش‌بازی خیلی قشنگ بود.
-panel: dots | neko oops 2 left | もう/十時[じゅうじ]ですよ！ | It's already ten o'clock! | ساعت ده شده است!
-panel: station | hai oops 4 right | 電車[でんしゃ]は/十時十分[じゅうじじゅっぷん]です！ | The train is at 10:10! | قطار ساعت ده و ده دقیقه است!
-last: rays neko:jump hai:jump | 駅[えき]まで/走[はし]り{ましょう}！ | Let's run to the station! | بیایید تا ایستگاه بدویم!
+# G-N5-034
 pair: 行[い]きます | go | می‌روم | 行[い]き{ましょう} | Let's go | بیایید برویم
 pair: 食[た]べます | eat | می‌خورم | 食[た]べ{ましょう} | Let's eat | بیایید بخوریم
 pair: 休[やす]みます | rest | استراحت می‌کنم | 休[やす]み{ましょう} | Let's rest | بیایید استراحت کنیم
@@ -770,16 +476,8 @@ form: 行[い]きましょうか | Shall we go? | برویم؟
 form: 持[も]ちましょうか | Shall I carry it? (offering help) | من برایتان ببرم؟ (پیشنهاد کمک)
 form: 行[い]こう！ | Let's go! (to friends) | بزن بریم! (خودمانی)
 mistake: 行[い]くましょう | 行[い]きましょう | ましょう comes from the ます form: 行きます. | ましょう از شکل ます ساخته می‌شود: 行きます.
-build: 駅[えき] / まで / 走[はし]り / ましょう
-extra: ます | ます only says what you do. ましょう says “let's”. | با ます فقط می‌گویید چه کاری می‌کنید. برای «بیایید …»، ましょう لازم است.
-end-en: Run, cats, run!
-end-fa: بدوید گربه‌ها، بدوید!
 
-# G-N5-035 | Two warm teas | دو چای داغ
-panel: station | neko oops 2 left | あ、電車[でんしゃ]が/行[い]きました… | Oh, the train has left… | ای وای، قطار رفت…
-panel: dots | hai oops 2 left | 寒[さむ]いですね… | It's cold, isn't it… | هوا سرد است، نه؟
-panel: noren tea | kuro wave 5 right | いらっしゃい！ | Welcome! | خوش آمدید!
-last: tea neko:tea hai:tea | お茶[ちゃ]{を/二[ふた]つ/ください}。 | Two teas, please. | لطفاً دو تا چای بدهید.
+# G-N5-035
 pair: 水[みず] | water | آب | 水[みず]{をください} | Water, please | لطفاً آب بدهید
 pair: パン | bread | نان | パン{をください} | Bread, please | لطفاً نان بدهید
 pair: これ | this | این | これ{をください} | This one, please | لطفاً این را بدهید
@@ -792,16 +490,8 @@ form: これをください | This one, please | لطفاً این را بدهی
 form: 三[みっ]つください | Three, please | لطفاً سه تا بدهید
 form: お水[みず]をお願[ねが]いします | Water, please (even more polite) | لطفاً آب بیاورید (مؤدبانه‌تر)
 mistake: 二[ふた]つをお茶[ちゃ]ください | お茶[ちゃ]を二[ふた]つください | First the thing with を, then the number. | اول چیزی که می‌خواهید با を می‌آید، بعد تعداد.
-build: お茶[ちゃ] / を / 二[ふた]つ / ください
-extra: が | With ください, the thing takes を, not が. | با ください، بعد از چیزی که می‌خواهید を می‌آید، نه が.
-end-en: Warm at last
-end-fa: بالاخره گرم شدند
 
-# G-N5-036 | A perfect morning | یک صبح عالی
-panel: room | neko stretch 5 left | おはよう！ | Good morning! | صبح بخیر!
-panel: dots | hai wave 5 left | いい朝[あさ]ですね。 | What a nice morning. | چه صبح خوبی.
-panel: room | hai oops 4 right | 今日[きょう]は/何[なに]を/しますか。 | What will you do today? | امروز چه کار می‌کنید؟
-last: room neko:sleep hai:oops | 朝[あさ]ごはんを/食[た]べ{て}、/寝[ね]ます！ | I'll have breakfast and go to sleep! | صبحانه می‌خورم و می‌خوابم!
+# G-N5-036
 pair: 起[お]きます | get up | بیدار می‌شوم | 起[お]き{て}、/食[た]べます | get up and eat | بیدار می‌شوم و غذا می‌خورم
 pair: 帰[かえ]ります | go home | به خانه برمی‌گردم | 帰[かえ]っ{て}、/寝[ね]ます | go home and sleep | به خانه برمی‌گردم و می‌خوابم
 pair: 本[ほん]を/読[よ]みます | read a book | کتاب می‌خوانم | 本[ほん]を/読[よ]ん{で}、/寝[ね]ます | read a book and sleep | کتاب می‌خوانم و می‌خوابم
@@ -816,18 +506,8 @@ form: 買[か]います → 買[か]って・/帰[かえ]ります → 帰[か�
 form: 飲[の]みます → 飲[の]んで・/読[よ]みます → 読[よ]んで | drink, read | نوشیدن، خواندن
 form: 書[か]きます → 書[か]いて・/行[い]きます → 行[い]って | write, go (special) | نوشتن، رفتن (استثنا)
 mistake: 食[た]べますて | 食[た]べて | ます goes away first. | اول ます حذف می‌شود.
-build: 朝[あさ]ごはん / を / 食[た]べ / て / 寝[ね]ます
-extra: た | 食べた stops the story there. To go on, use て. | با 食べた جمله همان‌جا تمام می‌شود. برای ادامه، て لازم است.
-end-en: Good night! At nine in the morning
-end-fa: شب بخیر! آن هم ساعت نُه صبح
 
-# G-N5-037 | The restaurant of many orders | رستورانی با سفارش‌های زیاد
-kind: old
-source: 宮沢賢治「注文の多い料理店」 | Kenji Miyazawa, “The Restaurant of Many Orders” (1924). The last line is his. | کنجی میازاوا، «رستورانی با سفارش‌های زیاد» (۱۹۲۴). جملهٔ آخر از خود اوست.
-panel: old | kuro sit 0 left | 二人[ふたり]の/男[おとこ]の人[ひと]が/山[やま]へ/行[い]きました。 | Two men went to the mountains. | دو مرد به کوه رفتند.
-panel: old | kuro sit 0 left | レストランが/ありました。/名前[なまえ]は/「山猫軒[やまねこけん]」です。 | There was a restaurant. Its name was “Wildcat House”. | رستورانی بود به نام «خانهٔ گربهٔ وحشی».
-panel: old | kuro sit 0 left | ドアに/紙[かみ]が/ありました。 | There was a note on the door. | روی در یک یادداشت بود.
-last: night kuro:jump | 鉄砲[てっぽう]と/弾丸[たま]を/ここへ/置[お]い{て/ください}。 | Please leave your guns and bullets here. | لطفاً تفنگ و فشنگتان را اینجا بگذارید.
+# G-N5-037
 pair: 食[た]べます | eat | می‌خورم | 食[た]べ{て/ください} | please eat | لطفاً بخورید
 pair: 見[み]ます | look | نگاه می‌کنم | 見[み]{て/ください} | please look | لطفاً نگاه کنید
 pair: 待[ま]ちます | wait | صبر می‌کنم | 待[ま]っ{て/ください} | please wait | لطفاً صبر کنید
@@ -840,18 +520,8 @@ form: 待[ま]ってください | Please wait | لطفاً صبر کنید
 form: 待[ま]って！ | Wait! (to friends) | صبر کن! (خودمانی)
 form: 待[ま]ってくださいませんか | Could you please wait? (more polite) | ممکن است صبر کنید؟ (مؤدبانه‌تر)
 mistake: 待[ま]ちてください | 待[ま]ってください | ち, り and い become っ before て. | قبل از て، حرف‌های ち، り و い می‌شوند っ.
-build: 鉄砲[てっぽう]と弾丸[たま] / を / ここへ / 置[お]いて / ください
-also: ここへ / 鉄砲[てっぽう]と弾丸[たま] / を / 置[お]いて / ください
-extra: 置[お]く | ください follows the て form: 置いて. | قبل از ください شکل て می‌آید: 置いて.
-end-en: So who is on the menu tonight?
-end-fa: پس غذای امشب… چه کسی است؟
 
-# G-N5-038 | The flower garden | باغ گل
-kind: sign
-panel: park | hai wave 5 left | 花[はな]が/きれいですね。 | The flowers are beautiful. | گل‌ها چه قشنگ‌اند.
-panel: dots | neko lazy 2 left | あたたかい…/いいところ… | So warm… what a nice spot… | چه گرم… چه جای خوبی…
-panel: park | hai oops 4 right | トラさん！/だめですよ！ | Tora! You can't! | تورا! اینجا نه!
-last: sign neko:sleep | ここで/寝[ね]{ないで/ください} | Please don't sleep here | لطفاً اینجا نخوابید
+# G-N5-038
 pair: 食[た]べます | eat | می‌خورم | 食[た]べ{ないで/ください} | please don't eat | لطفاً نخورید
 pair: 行[い]きます | go | می‌روم | 行[い]か{ないで/ください} | please don't go | لطفاً نروید
 pair: 飲[の]みます | drink | می‌نوشم | 飲[の]ま{ないで/ください} | please don't drink | لطفاً ننوشید
@@ -865,17 +535,8 @@ form: 行[い]きます → 行[い]かない | go | رفتن
 form: します → しない・/来[き]ます → 来[こ]ない | do, come | انجام دادن، آمدن
 form: 言[い]います → 言[い]わない | say (い → わ) | گفتن (い می‌شود わ)
 mistake: 食[た]べなくてください | 食[た]べないでください | It is ないで, not なくて. | درستش ないで است، نه なくて.
-build: ここ / で / 寝[ね] / ないで / ください
-extra: て | 寝てください means “please sleep here”. He would love that. | 寝てください یعنی «لطفاً اینجا بخوابید». از خدایش هم هست!
-end-en: He can't read, he says
-end-fa: می‌گوید سواد ندارد
 
-# G-N5-039 | Hard at work | سخت مشغول کار
-kind: news
-panel: noren | neko wave 5 left | トラさんは/店[みせ]の人[ひと]です。 | Tora works in a shop. | تورا فروشندهٔ مغازه است.
-panel: text | neko wave 5 left | 今日[きょう]は/とても/忙[いそが]しいです。 | It is very busy today. | امروز خیلی شلوغ است.
-panel: text | neko wave 5 left | 今[いま]、/何[なに]を/し{て/います}か。 | What is he doing now? | الان دارد چه کار می‌کند؟
-last: noren neko:sleep | トラさんは/今[いま]、/働[はたら]い{て/います}！ | Tora is working right now! | تورا همین الان دارد کار می‌کند!
+# G-N5-039
 pair: 食[た]べます | eat | می‌خورم | 食[た]べ{て/います} | am eating | دارم می‌خورم
 pair: 寝[ね]ます | sleep | می‌خوابم | 寝[ね]{て/います} | am sleeping | خوابم
 pair: 雨[あめ]が/降[ふ]ります | it rains | باران می‌آید | 雨[あめ]が/降[ふ]っ{て/います} | it's raining | دارد باران می‌آید
@@ -889,17 +550,8 @@ form: 食[た]べていません | am not eating | الان نمی‌خورم
 form: 食[た]べていました | was eating | داشتم می‌خوردم
 form: 食[た]べてる | am eating (spoken, to friends) | دارم می‌خورم (گفتاری و خودمانی)
 mistake: 食[た]べています人[ひと] | 食[た]べている人[ひと] | Before a noun, use the plain form いる. | قبل از اسم، شکل ساده یعنی いる می‌آید.
-build: トラさん / は / 今[いま] / 働[はたら]いて / います
-also: 今[いま] / トラさん / は / 働[はたら]いて / います
-extra: あります | An action going on takes います, never あります. | کار در جریان همیشه با います می‌آید، نه あります.
-end-en: Our photographer isn't so sure
-end-fa: عکاس ما چندان مطمئن نیست
 
-# G-N5-040 | A warm place to sit | یک جای گرم
-panel: room | hai desk 4 left | 勉強[べんきょう]し{て/います}。 | I'm studying. | دارم درس می‌خوانم.
-panel: dots | neko wave 5 left | ソラさん、/ソラさん。 | Sora, Sora. | سورا، سورا.
-panel: room | hai oops 4 right | はい、/何[なん]ですか。 | Yes, what is it? | بله، چه شده؟
-last: room neko:nap hai:oops | ここに/座[すわ]っ{ても/いいですか}。 | May I sit here? | می‌توانم اینجا بنشینم؟
+# G-N5-040
 pair: 食[た]べます | eat | می‌خورم | 食[た]べ{ても/いいですか} | May I eat? | می‌توانم بخورم؟
 pair: 帰[かえ]ります | go home | برمی‌گردم | 帰[かえ]っ{ても/いいですか} | May I go home? | می‌توانم برگردم؟
 pair: 見[み]ます | look | نگاه می‌کنم | 見[み]{ても/いいですか} | May I look? | می‌توانم نگاه کنم؟
@@ -912,17 +564,8 @@ form: 食[た]べてもいいですか | May I eat? | می‌توانم بخور
 form: 食[た]べてもいいです | You may eat | می‌توانید بخورید
 form: 食[た]べてもいい？ | Can I eat? (to friends) | بخورم؟ (خودمانی)
 mistake: 座[すわ]るもいいですか | 座[すわ]ってもいいですか | もいい follows the て form, not the dictionary form. | もいい بعد از شکل て می‌آید، نه شکل ساده.
-build: ここ / に / 座[すわ]って / も / いいですか
-extra: は | ては goes with いけません: “you must not”. Permission is ても. | ては با いけません می‌آید: «نباید». برای اجازه، ても درست است.
-end-en: Cats never wait for the answer
-end-fa: گربه‌ها هیچ وقت منتظر جواب نمی‌مانند
 
-# G-N5-041 | The fish pond | حوض ماهی
-kind: sign
-panel: pond | neko jump 3 left | わあ、/池[いけ]です！ | Wow, a pond! | وای، یک حوض!
-panel: dots | neko search 6 left | 魚[さかな]が/たくさん/います… | So many fish… | چقدر ماهی…
-panel: pond | hai oops 4 right | トラさん、/これを/見[み]て！ | Tora, look at this! | تورا، این را ببینید!
-last: sign neko:oops *fish | 魚[さかな]を/食[た]べ{ては/いけません} | You must not eat the fish | خوردن ماهی‌ها ممنوع
+# G-N5-041
 pair: 入[はい]ります | go in | وارد می‌شوم | 入[はい]っ{ては/いけません} | must not go in | نباید وارد شوید
 pair: 飲[の]みます | drink | می‌نوشم | 飲[の]ん{では/いけません} | must not drink | نباید بنوشید
 pair: 話[はな]します | talk | حرف می‌زنم | 話[はな]し{ては/いけません} | must not talk | نباید حرف بزنید
@@ -935,16 +578,8 @@ form: 食[た]べてはいけません | You must not eat (a rule) | نباید 
 form: 食[た]べちゃだめ | Don't eat it! (to friends, children) | نخور! (خودمانی، به بچه‌ها)
 form: 食[た]べないでください | Please don't eat (softer) | لطفاً نخورید (نرم‌تر)
 mistake: 食[た]べてもいけません | 食[た]べてはいけません | ても goes with いい, ては with いけません. | ても با いい می‌آید و ては با いけません.
-build: 魚[さかな] / を / 食[た]べて / は / いけません
-extra: も | も goes with いい: “you may”. A ban takes は. | も با いい می‌آید: «می‌توانید». برای ممنوعیت، は لازم است.
-end-en: Looking is still allowed
-end-fa: نگاه کردن هنوز آزاد است
 
-# G-N5-042 | Clean paws | پنجه‌های تمیز
-panel: room *onigiri | neko jump 3 left | おにぎり！ | Rice balls! | اونیگیری!
-panel: dots | hai oops 4 left | あ、手[て]が/きたないですよ。 | Oh, your hands are dirty. | اِ، دست‌هایتان کثیف است.
-panel: room *onigiri | hai oops 4 left | もう/食[た]べますか。 | Are you eating already? | همین حالا می‌خورید؟
-last: rays neko:jump *onigiri | 手[て]を/洗[あら]っ{てから}、/食[た]べます！ | I'll wash my hands, then eat! | اول دست‌هایم را می‌شویم، بعد می‌خورم!
+# G-N5-042
 pair: 食[た]べて | eat and … | می‌خورم و … | 食[た]べ{てから}、/行[い]きます | I'll go after I eat | بعد از خوردن می‌روم
 pair: 見[み]て | look and … | نگاه می‌کنم و … | 見[み]{てから}、/買[か]います | I'll buy it after I look | بعد از دیدن می‌خرم
 pair: 勉強[べんきょう]して | study and … | درس می‌خوانم و … | 勉強[べんきょう]し{てから}、/遊[あそ]びます | I'll play after I study | بعد از درس بازی می‌کنم
@@ -956,17 +591,8 @@ rule-fa: て خودش یعنی «و بعد». با から محکم می‌شود
 form: 洗[あら]って、食[た]べます | wash and eat | می‌شویم و می‌خورم
 form: 洗[あら]ってから、食[た]べます | wash first, then eat | اول می‌شویم، بعد می‌خورم
 mistake: 洗[あら]ったから、食[た]べます | 洗[あら]ってから、食[た]べます | たから means “because I washed”. The order of actions is てから. | たから یعنی «چون شستم». برای ترتیب، てから درست است.
-build: 手[て] / を / 洗[あら]って / から / 食[た]べます
-extra: まで | まで means “until”. For “after”, use から. | まで یعنی «تا». برای «بعد از»، から لازم است.
-end-en: Every single paw
-end-fa: هر چهار پنجه، تمیز
 
-# G-N5-043 | After the nap | بعد از چُرت
-kind: chat
-panel: chat | hai wave 5 left | 映画[えいが]を/見[み]に/行[い]きませんか。 | Shall we go to see a film? | برویم فیلم ببینیم؟
-panel: chat | neko jump 3 right | いいですね！/行[い]きます！ | Great! I'm coming! | چه خوب! می‌آیم!
-panel: chat | hai oops 4 left | じゃあ、/いつ/行[い]きますか。 | So when shall we go? | خب، کی برویم؟
-last: chat neko:sleep *moon | 昼寝[ひるね]を/し{た/あとで}/行[い]きます。 | I'll go after my nap. | بعد از چُرت زدن می‌آیم.
+# G-N5-043
 pair: 食[た]べます | eat | می‌خورم | 食[た]べ{た/あとで} | after eating | بعد از خوردن
 pair: 仕事[しごと] | work | کار | 仕事[しごと]{の/あとで} | after work | بعد از کار
 pair: 見[み]ます | watch | می‌بینم | 見[み]{た/あとで} | after watching | بعد از دیدن
@@ -979,16 +605,8 @@ form: 食[た]べたあとで | after eating | بعد از خوردن
 form: 食事[しょくじ]のあとで | after the meal | بعد از غذا
 form: またあとで | see you later | فعلاً، بعداً می‌بینمتان
 mistake: 食[た]べるあとで | 食[た]べたあとで | “After” means it is finished, so the た form. | «بعد از» یعنی کار تمام شده، پس شکل た می‌آید.
-build: 昼寝[ひるね] / を / した / あとで / 行[い]きます
-extra: する | Before あとで, always the た form: した. | قبل از あとで همیشه شکل た می‌آید: した.
-end-en: It was a very long nap
-end-fa: چُرتِ خیلی طولانی‌ای بود
 
-# G-N5-044 | One last thing | یک کار آخر
-panel: room *moon | neko lazy 2 left | もう/夜[よる]ですね。 | It's night already. | دیگر شب شده.
-panel: dots | hai wave 5 left | 歯[は]を/みがきましたか。 | Did you brush your teeth? | دندان‌هایتان را مسواک زدید؟
-panel: room *moon | hai oops 4 left | じゃあ、/寝[ね]ますか。 | So, are you going to bed? | خب، می‌خوابید؟
-last: night neko:jump *fish | 寝[ね]る{まえに}、/魚[さかな]を/食[た]べます！ | Before bed, I'll eat a fish! | قبل از خواب یک ماهی می‌خورم!
+# G-N5-044
 pair: 食[た]べる | eat | خوردن | 食[た]べる{まえに} | before eating | قبل از خوردن
 pair: 出[で]かける | go out | بیرون رفتن | 出[で]かける{まえに} | before going out | قبل از بیرون رفتن
 pair: 仕事[しごと] | work | کار | 仕事[しごと]{の/まえに} | before work | قبل از کار
@@ -1001,18 +619,8 @@ form: 寝[ね]るまえに | before going to bed | قبل از خواب
 form: 食事[しょくじ]のまえに | before the meal | قبل از غذا
 form: 一年[いちねん]まえに | a year ago (time, no の) | یک سال پیش (زمان، بدون の)
 mistake: 寝[ね]たまえに | 寝[ね]るまえに | “Before” means it hasn't happened yet, so the dictionary form. | «قبل از» یعنی هنوز اتفاق نیفتاده، پس شکل ساده می‌آید.
-build: 寝[ね]る / まえに / 魚[さかな] / を / 食[た]べます
-also: 魚[さかな] / を / 寝[ね]る / まえに / 食[た]べます
-extra: あとで | あとで means “after”, and it needs the た form. | あとで یعنی «بعد از» و با شکل た می‌آید.
-end-en: And then brush again, Tora
-end-fa: بعدش دوباره مسواک، تورا
 
-# G-N5-045 | A top student | شاگرد اول
-kind: news
-panel: library | neko desk 4 left | トラさんは/学生[がくせい]です。 | Tora is a student. | تورا دانشجو است.
-panel: text | neko desk 4 left | 毎晩[まいばん]、/勉強[べんきょう]します。 | He studies every night. | هر شب درس می‌خواند.
-panel: text | neko desk 4 left | どうやって/勉強[べんきょう]しますか。 | How does he study? | چطور درس می‌خواند؟
-last: library neko:books | 寝[ね]{ながら}/勉強[べんきょう]します！ | He studies while he sleeps! | در حال خواب درس می‌خواند!
+# G-N5-045
 pair: 食[た]べます | eat | می‌خورم | 食[た]べ{ながら}/話[はな]します | talk while eating | در حال غذا خوردن حرف می‌زنم
 pair: 歩[ある]きます | walk | راه می‌روم | 歩[ある]き{ながら}/聞[き]きます | listen while walking | در حال راه رفتن گوش می‌دهم
 pair: 見[み]ます | look | نگاه می‌کنم | 見[み]{ながら}/書[か]きます | write while looking | در حال نگاه کردن می‌نویسم
@@ -1024,16 +632,8 @@ rule-fa: ます را بردارید و ながら بگذارید. کار اصلی
 form: 飲[の]みながら話[はな]します | I talk while drinking | در حال نوشیدن حرف می‌زنم
 form: 飲[の]みながら話[はな]しました | I talked while drinking (only the end changes) | در حال نوشیدن حرف زدم (فقط آخر جمله عوض می‌شود)
 mistake: 飲[の]んでながら | 飲[の]みながら | ながら follows the ます form, not the て form. | ながら بعد از شکل ます (بدون ます) می‌آید، نه بعد از て.
-build: 寝[ね] / ながら / 勉強[べんきょう] / します
-extra: て | 寝て means “sleeps and then…”. At the same time is ながら. | 寝て یعنی «می‌خوابد و بعد…». برای هم‌زمان بودن، ながら لازم است.
-end-en: We don't recommend this method
-end-fa: این روش را توصیه نمی‌کنیم
 
-# G-N5-046 | A day off | روز تعطیل
-panel: street | kuro wave 5 left | あしたは/休[やす]みです。 | Tomorrow is a day off. | فردا تعطیل است.
-panel: dots | neko dance 3 left | やった！ | Yay! | آخ جان!
-panel: stall | kuro oops 4 right | 休[やす]みの日[ひ]は/何[なに]を/しますか。 | What do you do on days off? | روزهای تعطیل چه کار می‌کنید؟
-last: rays neko:lazy *ramen | 食[た]べ{たり}、/寝[ね]{たり/します}！ | I eat, sleep and so on! | می‌خورم، می‌خوابم و از این کارها!
+# G-N5-046
 pair: 食[た]べます・/飲[の]みます | eat, drink | می‌خورم، می‌نوشم | 食[た]べ{たり}/飲[の]ん{だり/します} | eat, drink and so on | می‌خورم، می‌نوشم و از این کارها
 pair: 読[よ]みます・/書[か]きます | read, write | می‌خوانم، می‌نویسم | 読[よ]ん{だり}/書[か]い{たり/します} | read, write and so on | می‌خوانم، می‌نویسم و از این کارها
 pair: 歌[うた]います・/走[はし]ります | sing, run | آواز می‌خوانم، می‌دوم | 歌[うた]っ{たり}/走[はし]っ{たり/します} | sing, run and so on | آواز می‌خوانم، می‌دوم و از این کارها
@@ -1045,18 +645,8 @@ rule-fa: هر فعل را به شکل た ببرید، り بگذارید و آ�
 form: 食[た]べたり寝[ね]たりします | eat, sleep and so on | می‌خورم، می‌خوابم و از این کارها
 form: 食[た]べたり寝[ね]たりしました | ate, slept and so on (only the end changes) | خوردم، خوابیدم و از این کارها (فقط آخر جمله عوض می‌شود)
 mistake: 食[た]べたり寝[ね]たり。 | 食[た]べたり寝[ね]たりします。 | Don't forget します at the end. | します آخر جمله را فراموش نکنید.
-build: 食[た]べ / たり / 寝[ね]たり / します
-also: 寝[ね]たり / 食[た]べ / たり / します
-extra: て | て puts actions in order. For examples in any order, use たり. | て کارها را به ترتیب می‌گوید. برای چند نمونهٔ بدون ترتیب، たり لازم است.
-end-en: The perfect plan
-end-fa: برنامه‌ای بی‌نقص
 
-# G-N5-047 | A good reason | یک دلیل خوب
-kind: chat
-panel: chat | hai wave 5 left | 海[うみ]へ/行[い]きませんか。 | Shall we go to the sea? | برویم دریا؟
-panel: chat | neko oops 4 right | 今日[きょう]は/ちょっと… | Today is a bit difficult… | امروز نه، ببخشید…
-panel: chat | hai oops 4 left | どうしてですか。 | Why? | چرا؟
-last: chat neko:nap *snowman | 寒[さむ]いです{から}、/家[いえ]に/います。 | It's cold, so I'm staying home. | هوا سرد است، برای همین خانه می‌مانم.
+# G-N5-047
 pair: 暑[あつ]いです | it's hot | گرم است | 暑[あつ]いです{から}、/泳[およ]ぎます | It's hot, so I'll swim | گرم است، برای همین شنا می‌کنم
 pair: 休[やす]みです | it's a day off | تعطیل است | 休[やす]みです{から}、/寝[ね]ます | It's a day off, so I'll sleep | تعطیل است، برای همین می‌خوابم
 pair: 好[す]きです | I like it | دوستش دارم | 好[す]きです{から}、/買[か]います | I like it, so I'll buy it | دوستش دارم، برای همین می‌خرم
@@ -1069,16 +659,8 @@ form: 寒[さむ]いですから | because it's cold (polite) | چون سرد ا
 form: 寒[さむ]いから | because it's cold (to friends) | چون سرده (خودمانی)
 form: 休[やす]みだから | because it's a day off (だ after a noun) | چون تعطیل است (だ بعد از اسم)
 mistake: から寒[さむ]いです | 寒[さむ]いですから | から comes after the reason, not before it. | から بعد از دلیل می‌آید، نه قبل از آن.
-build: 寒[さむ]い / です / から / 家[いえ]に / います
-extra: まで | まで means “until”. A reason takes から. | まで یعنی «تا». دلیل با から می‌آید.
-end-en: Sora is already outside
-end-fa: سورا همین حالا هم بیرون است
 
-# G-N5-048 | The price of happiness | قیمت خوشبختی
-panel: shop *fish | neko jump 3 left | いい/魚[さかな]ですね！ | What a nice fish! | چه ماهی خوبی!
-panel: dots | kuro wave 5 left | 一万円[いちまんえん]です。 | It's 10,000 yen. | ده هزار ین می‌شود.
-panel: shop *fish | hai oops 4 left | え！/高[たか]いですよ！ | What! That's expensive! | چی! خیلی گران است!
-last: rays neko:jump *fish | 高[たか]いです{が}、/とても/おいしいです！ | It's expensive, but very tasty! | گران است، ولی خیلی خوشمزه است!
+# G-N5-048
 pair: 小[ちい]さいです | it's small | کوچک است | 小[ちい]さいです{が}、/いいです | It's small, but good | کوچک است، ولی خوب است
 pair: 難[むずか]しいです | it's difficult | سخت است | 難[むずか]しいです{が}、/好[す]きです | It's difficult, but I like it | سخت است، ولی دوستش دارم
 pair: 寒[さむ]いです | it's cold | سرد است | 寒[さむ]いです{が}、/行[い]きます | It's cold, but I'll go | سرد است، ولی می‌روم
@@ -1092,17 +674,8 @@ form: 高[たか]いけど、… | expensive, but … (to friends) | گرونه�
 form: でも、… | But … (starts a new sentence) | ولی … (شروع جملهٔ تازه)
 form: すみませんが、… | Excuse me, but … (before a request) | ببخشید، … (قبل از خواهش)
 mistake: 高[たか]いです。が、おいしいです | 高[たか]いですが、おいしいです | が belongs to the first sentence. To start a new one, use でも. | が به جملهٔ اول می‌چسبد. برای شروع جملهٔ تازه でも بگویید.
-build: 高[たか]いです / が / とても / おいしいです
-extra: から | から would say it's tasty because it's expensive. | با から معنی‌اش می‌شود «چون گران است، خوشمزه است».
-end-en: No money left, but a happy cat
-end-fa: جیبش خالی است، ولی خوشحال است
 
-# G-N5-049 | A very good sign | یک تابلوی خوب
-kind: sign
-panel: street | hai oops 4 left | おなかが/すきましたね。 | I'm hungry, aren't you? | گرسنه شدیم، نه؟
-panel: dots | neko oops 2 left | お金[かね]が/ありません… | I have no money… | پول ندارم…
-panel: stall | hai jump 3 right | あの店[みせ]を/見[み]て！ | Look at that shop! | آن مغازه را ببینید!
-last: sign neko:jump *ramen | 安[やす]{くて}/おいしいです | Cheap and tasty | ارزان و خوشمزه
+# G-N5-049
 pair: 大[おお]きい＋赤[あか]い | big + red | بزرگ + قرمز | 大[おお]き{くて}/赤[あか]いです | It's big and red | بزرگ و قرمز است
 pair: 明[あか]るい＋広[ひろ]い | bright + roomy | روشن + جادار | 明[あか]る{くて}/広[ひろ]いです | It's bright and roomy | روشن و جادار است
 pair: 静[しず]か＋きれい | quiet + pretty | آرام + قشنگ | 静[しず]か{で}/きれいです | It's quiet and pretty | آرام و قشنگ است
@@ -1116,16 +689,8 @@ form: いい → よくて | good and … (special) | خوب و … (استثن�
 form: 静[しず]か → 静[しず]かで | quiet and … | آرام و …
 form: 学生[がくせい] → 学生[がくせい]で | a student and … | دانشجو و …
 mistake: 安[やす]いと、おいしいです | 安[やす]くて、おいしいです | と joins nouns only. Descriptions take くて or で. | と فقط اسم‌ها را وصل می‌کند. توصیف‌ها くて یا で می‌گیرند.
-build: 安[やす] / くて / おいしい / です
-extra: で | で is for な-words and nouns. 安い is an い-word, so くて. | で برای صفت‌های な و اسم‌هاست. 安い صفت い است، پس くて.
-end-en: Dinner is saved
-end-fa: شام جور شد
 
-# G-N5-050 | The empty plate | بشقاب خالی
-panel: room *cake | kuro wave 5 left | ケーキを/作[つく]りました！ | I made a cake! | کیک پختم!
-panel: dots | hai jump 3 left | わあ！/食[た]べたいです！ | Wow! I want to eat it! | وای! دلم می‌خواهد!
-panel: room | kuro oops 4 right | あれ？/ケーキは？ | Huh? Where's the cake? | اِ؟ پس کیک کو؟
-last: rays neko:lazy | ケーキは/{もう}/食[た]べました… | I already ate the cake… | کیک را خورده‌ام…
+# G-N5-050
 pair: 行[い]きました | went | رفت | {もう}/行[い]きました | has already gone | دیگر رفته است
 pair: 見[み]ました | saw | دیدم | {もう}/見[み]ました | have already seen it | قبلاً دیده‌ام
 pair: 寝[ね]ました | slept | خوابید | {もう}/寝[ね]ました | has already gone to bed | دیگر خوابیده است
@@ -1138,19 +703,8 @@ form: もう食[た]べました | already ate it | خورده‌ام
 form: もうありません | there is no more | دیگر نیست
 form: もう一[ひと]つ | one more | یکی دیگر
 mistake: もう食[た]べますか | もう食[た]べましたか | “Have you eaten yet?” is もう plus the past. | برای پرسیدنِ «خورده‌اید؟»، もう با فعل گذشته می‌آید.
-build: ケーキ / は / もう / 食[た]べました
-also: もう / ケーキ / は / 食[た]べました
-extra: まだ | まだ means “still” or “not yet”. The cake is gone: もう. | まだ یعنی «هنوز». کیک دیگر تمام شده: もう.
-end-en: No regrets
-end-fa: پشیمان هم نیست
 
-# G-N5-051 | The cat with no name | گربهٔ بی‌نام
-kind: old
-source: 夏目漱石「吾輩は猫である」 | Natsume Soseki, “I Am a Cat” (1905). The last line is his. | ناتسومه سوسه‌کی، «من گربه هستم» (۱۹۰۵). جملهٔ آخر از خود اوست.
-panel: old | neko sit 0 left | わたしは/ねこです。 | I am a cat. | من گربه هستم.
-panel: old | neko sit 0 left | 先生[せんせい]の/家[いえ]に/います。 | I live in a teacher's house. | در خانهٔ یک معلم زندگی می‌کنم.
-panel: old | neko sit 0 left | 名前[なまえ]は/何[なん]ですか。 | What is my name? | اسمم چیست؟
-last: room neko:sit *book | 名前[なまえ]は/{まだ}/無[な]い。 | I have no name yet. | هنوز اسم ندارم.
+# G-N5-051
 pair: 寝[ね]ています | is asleep | خواب است | {まだ}/寝[ね]ています | is still asleep | هنوز خواب است
 pair: 雨[あめ]です | it's raining | باران می‌آید | {まだ}/雨[あめ]です | it's still raining | هنوز باران می‌آید
 pair: 来[き]ていません | isn't here | نیامده | {まだ}/来[き]ていません | hasn't come yet | هنوز نیامده
@@ -1163,17 +717,8 @@ form: まだ寝[ね]ています | still asleep | هنوز خواب است
 form: まだ食[た]べていません | haven't eaten yet | هنوز نخورده‌ام
 form: いいえ、まだです | No, not yet | نه، هنوز
 mistake: まだ食[た]べませんでした | まだ食[た]べていません | “Not yet” takes ていません. ませんでした closes the matter: “didn't eat”. | «هنوز نه» با ていません می‌آید. ませんでした یعنی کار تمام شده: «نخوردم».
-build: 名前[なまえ] / は / まだ / 無[な]い
-extra: もう | もう無い means “no longer there”. This cat never had a name. | もう無い یعنی «دیگر ندارم». این گربه هیچ وقت اسم نداشته.
-end-en: The most famous cat in Japanese books
-end-fa: معروف‌ترین گربهٔ ادبیات ژاپن
 
-# G-N5-052 | Tomorrow's weather | هوای فردا
-kind: news
-panel: street | hai wave 5 left | 天気[てんき]の/ニュースです。 | Here is the weather. | و حالا اخبار هواشناسی.
-panel: text | hai wave 5 left | 今日[きょう]は/寒[さむ]いです。 | It is cold today. | امروز هوا سرد است.
-panel: text | hai wave 5 left | あしたは/どうですか。 | And tomorrow? | فردا چطور؟
-last: street hai:jump neko:nap *snowman | あしたは/雪[ゆき]{でしょう}。 | It will probably snow tomorrow. | فردا احتمالاً برف می‌بارد.
+# G-N5-052
 pair: 雨[あめ]です | it's raining | باران می‌آید | 雨[あめ]{でしょう} | it will probably rain | احتمالاً باران می‌آید
 pair: 寒[さむ]いです | it's cold | سرد است | 寒[さむ]い{でしょう} | it will probably be cold | احتمالاً سرد است
 pair: 来[き]ます | will come | می‌آید | 来[く]る{でしょう} | will probably come | احتمالاً می‌آید
@@ -1186,16 +731,8 @@ form: 雪[ゆき]でしょう | it will probably snow | احتمالاً برف 
 form: たぶん来[こ]ないでしょう | probably won't come | احتمالاً نمی‌آید
 form: きれいでしょう？ | It's pretty, right? (voice goes up) | قشنگ است، نه؟ (با لحن پرسشی)
 mistake: 雨[あめ]が降[ふ]りますでしょう | 雨[あめ]が降[ふ]るでしょう | でしょう is already polite, so the verb stays plain. | خود でしょう مؤدبانه است، پس فعل ساده می‌ماند.
-build: あした / は / 雪[ゆき] / でしょう
-extra: ましょう | ましょう means “let's”. Nobody can “let's” the weather. | ましょう یعنی «بیایید …». به هوا که نمی‌شود گفت «بیایید برویم»!
-end-en: Not everybody is happy about it
-end-fa: همه از این خبر خوشحال نشدند
 
-# G-N5-053 | Almost there? | رسیدیم؟
-panel: street | hai wave 5 left | 山[やま]まで/歩[ある]きましょう。 | Let's walk to the mountain. | بیایید تا کوه پیاده برویم.
-panel: dots | neko jump 3 left | はい！/行[い]きましょう！ | Yes! Let's go! | بله! برویم!
-panel: park | neko oops 2 left | あと/何分[なんぷん]ですか。 | How many more minutes? | چند دقیقه مانده؟
-last: park hai:wave neko:lazy | あと/三時間[さんじかん]{ぐらい}です。 | About three more hours. | حدود سه ساعت دیگر.
+# G-N5-053
 pair: 十分[じゅっぷん] | ten minutes | ده دقیقه | 十分[じゅっぷん]{ぐらい} | about ten minutes | حدود ده دقیقه
 pair: 二時間[にじかん] | two hours | دو ساعت | 二時間[にじかん]{ぐらい} | about two hours | حدود دو ساعت
 pair: 百人[ひゃくにん] | a hundred people | صد نفر | 百人[ひゃくにん]{ぐらい} | about a hundred people | حدود صد نفر
@@ -1208,17 +745,8 @@ form: 三時間[さんじかん]ぐらい | for about three hours | حدود س�
 form: どのぐらい | how long? how much? | چقدر؟
 form: 三時間[さんじかん]くらい | the same word, くらい | همان کلمه به شکل くらい
 mistake: 三時間[さんじかん]ごろ | 三時間[さんじかん]ぐらい | ごろ is for a point in time, not for how long. | ごろ برای یک لحظه است، نه برای مدت.
-build: あと / 三時間[さんじかん] / ぐらい / です
-extra: ごろ | ごろ is for a clock time, like 三時ごろ. For how long, use ぐらい. | ごろ برای ساعت مشخص است، مثل 三時ごろ. برای مدت، ぐらい درست است.
-end-en: One cat has stopped walking
-end-fa: یکی از گربه‌ها دیگر راه نمی‌رود
 
-# G-N5-054 | On my way | توی راهم
-kind: chat
-panel: chat | hai wave 5 left | 今[いま]、/どこですか。 | Where are you now? | الان کجایید؟
-panel: chat | neko oops 4 right | まだ/家[いえ]です。 | I'm still at home. | هنوز خانه‌ام.
-panel: chat | hai oops 4 left | 何時[なんじ]に/来[き]ますか。 | What time are you coming? | ساعت چند می‌آیید؟
-last: chat neko:sleep *moon | 三時[さんじ]{ごろ}/行[い]きます。 | I'll come around three. | حدود ساعت سه می‌آیم.
+# G-N5-054
 pair: 七時[しちじ]に | at seven | ساعت هفت | 七時[しちじ]{ごろ} | around seven | حدود ساعت هفت
 pair: 四月[しがつ]に | in April | در آوریل | 四月[しがつ]{ごろ} | around April | حدود آوریل
 pair: お昼[ひる]に | at noon | ظهر | お昼[ひる]{ごろ} | around noon | حدود ظهر
@@ -1230,16 +758,8 @@ rule-fa: ごろ را بعد از ساعت، روز یا ماه بگذارید. �
 form: 三時[さんじ]ごろ | around three o'clock | حدود ساعت سه
 form: いつごろ | about when? | حدوداً کِی؟
 mistake: 三時[さんじ]ごろ来[き]ます | 三時[さんじ]ごろ行[い]きます | Going to the other person's place? In Japanese you “go”: 行きます. | پیش طرف مقابل می‌روید؟ در ژاپنی نمی‌گویید «می‌آیم»؛ می‌گویید «می‌روم»: 行きます.
-build: 三時[さんじ] / ごろ / 行[い]き / ます
-extra: から | から means “from three on”. For “around”, use ごろ. | から یعنی «از ساعت سه». برای «حدودِ»، ごろ لازم است.
-end-en: He never said which three
-end-fa: نگفته بود کدام ساعتِ سه
 
-# G-N5-055 | Just one | فقط یکی
-panel: room *cake | hai wave 5 left | ケーキを/どうぞ。 | Have some cake. | بفرمایید کیک.
-panel: dots | neko wave 5 left | ありがとう/ございます！ | Thank you very much! | خیلی ممنون!
-panel: room *cake | hai oops 4 left | いくつ/食[た]べますか。 | How many will you have? | چند تا می‌خورید؟
-last: rays neko:lazy *cake | 一[ひと]つ{だけ}/食[た]べます。 | I'll have just one. | فقط یکی می‌خورم.
+# G-N5-055
 pair: 水[みず] | water | آب | 水[みず]{だけ}/飲[の]みます | I drink only water | فقط آب می‌نوشم
 pair: 日曜日[にちようび] | Sunday | یکشنبه | 日曜日[にちようび]{だけ}/休[やす]みです | Only Sunday is a day off | فقط یکشنبه تعطیل است
 pair: 少[すこ]し | a little | کمی | 少[すこ]し{だけ}/わかります | I understand just a little | فقط کمی می‌فهمم
@@ -1252,17 +772,8 @@ form: 一[ひと]つだけ | just one | فقط یکی
 form: ねこだけ | only the cat | فقط گربه
 form: それだけですか | Is that all? | فقط همین؟
 mistake: だけ一[ひと]つ | 一[ひと]つだけ | “Only” comes first in English, but だけ comes after. | «فقط» اول می‌آید، ولی だけ بعد از کلمه.
-build: 一[ひと]つ / だけ / 食[た]べ / ます
-extra: まで | まで means “up to”. “Just one” is 一つだけ. | まで یعنی «تا». «فقط یکی» می‌شود 一つだけ.
-end-en: One cake, that is. The whole cake
-end-fa: یعنی یک کیک. یک کیکِ کامل
 
-# G-N5-056 | Tora and sport | تورا و ورزش
-kind: news
-panel: park | neko jump 3 left | トラさんは/元気[げんき]な/ねこです。 | Tora is a lively cat. | تورا گربهٔ پرانرژی‌ای است.
-panel: text | neko jump 3 left | よく/食[た]べます。/よく/寝[ね]ます。 | He eats a lot. He sleeps a lot. | زیاد می‌خورد و زیاد می‌خوابد.
-panel: text | neko jump 3 left | スポーツも/しますか。 | Does he do sport too? | ورزش هم می‌کند؟
-last: park neko:lazy | でも、/{あまり}/走[はし]り{ません}。 | But he doesn't run much. | ولی زیاد نمی‌دود.
+# G-N5-056
 pair: 食[た]べます | eat | می‌خورم | {あまり}/食[た]べ{ません} | don't eat much | زیاد نمی‌خورم
 pair: 高[たか]いです | is expensive | گران است | {あまり}/高[たか]{くない}です | isn't very expensive | خیلی گران نیست
 pair: 好[す]きです | like it | دوستش دارم | {あまり}/好[す]き{じゃ/ありません} | don't like it much | خیلی دوستش ندارم
@@ -1276,16 +787,8 @@ form: ときどき走[はし]ります | runs sometimes | گاهی می‌دود
 form: あまり走[はし]りません | doesn't run much | زیاد نمی‌دود
 form: ぜんぜん走[はし]りません | doesn't run at all | اصلاً نمی‌دود
 mistake: あまり走[はし]ります | あまり走[はし]りません | あまり with a positive verb sounds broken. | あまり با فعل مثبت درست نیست.
-build: でも / あまり / 走[はし]り / ません
-extra: ます | あまり needs a negative ending: ません. | あまり پایان منفی می‌خواهد: ません.
-end-en: This is his running pose
-end-fa: این هم حالت دویدنش
 
-# G-N5-057 | Mountain or sea? | کوه یا دریا؟
-panel: street | hai wave 5 left | 夏休[なつやす]みですね！ | Summer holidays! | تعطیلات تابستان رسید!
-panel: dots | neko lazy 2 left | 暑[あつ]いですね… | It's so hot… | چقدر گرم است…
-panel: park | hai oops 4 right | 山[やま]と海[うみ]と、/どちらが/いいですか。 | Which is better, the mountains or the sea? | کوه بهتر است یا دریا؟
-last: sea neko:jump *fish | 山[やま]{より}/海[うみ]の{ほうが}/いいです！ | The sea is better than the mountains! | دریا از کوه بهتر است!
+# G-N5-057
 pair: 電車[でんしゃ]は/速[はや]いです | trains are fast | قطار سریع است | 電車[でんしゃ]は/バス{より}/速[はや]いです | trains are faster than buses | قطار از اتوبوس سریع‌تر است
 pair: 今日[きょう]は/寒[さむ]いです | today is cold | امروز سرد است | 今日[きょう]は/昨日[きのう]{より}/寒[さむ]いです | today is colder than yesterday | امروز از دیروز سردتر است
 pair: 魚[さかな]は/高[たか]いです | fish is expensive | ماهی گران است | 魚[さかな]は/肉[にく]{より}/高[たか]いです | fish is more expensive than meat | ماهی از گوشت گران‌تر است
@@ -1298,18 +801,8 @@ form: 海[うみ]は山[やま]よりいいです | The sea is better than the m
 form: 海[うみ]のほうがいいです | The sea is better | دریا بهتر است
 form: どちらがいいですか | Which (of two) is better? | کدام (از این دو) بهتر است؟
 mistake: 海[うみ]より山[やま]がいいです | 山[やま]より海[うみ]がいいです | The one before より loses. The first line says the mountains win. | آن که قبل از より می‌آید بازنده است. جملهٔ اول می‌گوید کوه بهتر است.
-build: 山[やま] / より / 海[うみ]の / ほうが / いいです
-also: 海[うみ]の / ほうが / 山[やま] / より / いいです
-extra: いちばん | いちばん is for the best of three or more. Between two, use より and ほうが. | いちばん برای بهترین بین سه چیز یا بیشتر است. بین دو چیز، より و ほうが می‌آید.
-end-en: No mountain has this many fish
-end-fa: هیچ کوهی این‌همه ماهی ندارد
 
-# G-N5-058 | The number one | شمارهٔ یک
-kind: sign
-panel: street *fuji | hai wave 5 left | 高[たか]い/山[やま]ですね！ | What a high mountain! | چه کوه بلندی!
-panel: dots | neko search 6 left | 名前[なまえ]は/何[なん]ですか。 | What's its name? | اسمش چیست؟
-panel: street *fuji | hai jump 3 left | 富士山[ふじさん]です！ | It's Mt. Fuji! | کوه فوجی است!
-last: sign neko:jump *fuji | 日本[にほん]で/{いちばん}/高[たか]い/山[やま]です | The highest mountain in Japan | بلندترین کوه ژاپن
+# G-N5-058
 pair: 高[たか]いです | it's high | بلند است | {いちばん}/高[たか]いです | it's the highest | از همه بلندتر است
 pair: 好[す]きです | I like it | دوستش دارم | {いちばん}/好[す]きです | I like it best | از همه بیشتر دوستش دارم
 pair: おいしいです | it's tasty | خوشمزه است | {いちばん}/おいしいです | it's the tastiest | از همه خوشمزه‌تر است
@@ -1322,16 +815,8 @@ form: 日本[にほん]でいちばん | the most in Japan | از همه …تر
 form: 果物[くだもの]の中[なか]でいちばん | the most among fruits | از همه …تر بین میوه‌ها
 form: 何[なに]がいちばん好[す]きですか | What do you like best? | چه چیزی را از همه بیشتر دوست دارید؟
 mistake: 日本[にほん]にいちばん高[たか]い山[やま] | 日本[にほん]でいちばん高[たか]い山[やま] | The group you choose from takes で, not に. | گروهی که از آن انتخاب می‌کنید で می‌گیرد، نه に.
-build: 日本[にほん]で / いちばん / 高[たか]い / 山[やま] / です
-extra: より | より compares two. The best of all is いちばん. | より برای مقایسهٔ دو چیز است. «از همه …تر» می‌شود いちばん.
-end-en: And the smallest visitor
-end-fa: و کوچک‌ترین بازدیدکننده‌اش
 
-# G-N5-059 | A book by a cat | کتابی از یک گربه
-panel: room *book | hai desk 4 left | この本[ほん]は/おもしろいです。 | This book is interesting. | این کتاب جالب است.
-panel: dots | neko jump 3 left | ありがとう/ございます！ | Thank you very much! | خیلی ممنون!
-panel: room *book | hai oops 4 left | え？/だれの/本[ほん]ですか。 | Huh? Whose book is it? | چی؟ کتابِ چه کسی است؟
-last: rays neko:dance *book | {わたしが/書[か]いた}/本[ほん]です！ | It's a book I wrote! | کتابی است که من نوشتم!
+# G-N5-059
 pair: 魚[さかな]を/買[か]いました | I bought a fish | ماهی خریدم | {買[か]った}/魚[さかな] | the fish I bought | ماهی‌ای که خریدم
 pair: 母[はは]が/作[つく]りました | my mother made it | مادرم پخت | {母[はは]が/作[つく]った}/ケーキ | the cake my mother made | کیکی که مادرم پخت
 pair: めがねを/かけています | wears glasses | عینک زده | {めがねを/かけている}/人[ひと] | the person who wears glasses | کسی که عینک زده
@@ -1345,17 +830,8 @@ form: 書[か]いた本[ほん] | a book (someone) wrote | کتابی که (کس
 form: 読[よ]まない本[ほん] | a book (I) don't read | کتابی که نمی‌خوانم
 form: 今[いま]読[よ]んでいる本[ほん] | the book I'm reading now | کتابی که الان دارم می‌خوانم
 mistake: わたしは書[か]いた本[ほん] | わたしが書[か]いた本[ほん] | Inside the description, the doer takes が, never は. | داخل توصیف، انجام‌دهندهٔ کار が می‌گیرد، نه は.
-build: わたし / が / 書[か]いた / 本[ほん] / です
-extra: 書[か]きました | Before a noun, the verb is plain: 書いた. | قبل از اسم، فعل ساده می‌آید: 書いた.
-end-en: The writer signs copies all day
-end-fa: نویسنده تمام روز کتاب امضا می‌کند
 
-# G-N5-060 | The fridge | یخچال
-kind: chat
-panel: chat | hai wave 5 left | {どこか}へ/行[い]きましたか。 | Did you go somewhere? | جایی رفتید؟
-panel: chat | neko lazy 2 right | いいえ。/家[いえ]に/いました。 | No. I was at home. | نه. خانه بودم.
-panel: chat | hai oops 4 left | 冷蔵庫[れいぞうこ]に/{何[なに]か}/ありますか。 | Is there something in the fridge? | چیزی در یخچال هست؟
-last: chat neko:lazy *milk | いいえ、/{何[なに]も}/ありません。 | No, there's nothing. | نه، هیچ چیز نیست.
+# G-N5-060
 pair: 何[なに]か/食[た]べます | eat something | چیزی می‌خورم | {何[なに]も}/食[た]べません | eat nothing | هیچ چیز نمی‌خورم
 pair: だれか/います | someone is there | کسی هست | {だれも}/いません | no one is there | هیچ‌کس نیست
 pair: どこかへ/行[い]きます | go somewhere | جایی می‌روم | {どこへも}/行[い]きません | go nowhere | هیچ جا نمی‌روم
@@ -1368,16 +844,8 @@ form: 何[なに]か・何[なに]も | something, nothing | چیزی، هیچ �
 form: だれか・だれも | someone, no one | کسی، هیچ‌کس
 form: どこか・どこも | somewhere, nowhere | جایی، هیچ جا
 mistake: 何[なに]もあります | 何[なに]もありません | 何も always ends in a negative. | آخر جمله با 何も همیشه منفی است.
-build: いいえ / 何[なに] / も / ありません
-extra: か | か makes “something”. With ません, use も: “nothing”. | か یعنی «چیزی». با ません، حرف も می‌آید: «هیچ چیز».
-end-en: This morning it was full
-end-fa: امروز صبح پر بود
 
-# G-N5-061 | A little light | کمی روشنایی
-panel: room *moon | hai books 3 left | もう/夜[よる]ですね。 | It's already night, isn't it? | دیگر شب شد، نه؟
-panel: dots | neko oops 2 left | 部屋[へや]が/暗[くら]いです。 | The room is dark. | اتاق تاریک است.
-panel: room *moon | hai oops 4 left | 本[ほん]が/読[よ]みたいです… | I want to read a book… | دلم می‌خواهد کتاب بخوانم…
-last: room neko:lantern hai:jump | 部屋[へや]を/明[あか]る{くします}！ | I'll make the room bright! | اتاق را روشن می‌کنم!
+# G-N5-061
 pair: 大[おお]きい | big | بزرگ | 大[おお]き{くします} | make it bigger | بزرگش می‌کنم
 pair: 短[みじか]い | short | کوتاه | 短[みじか]{くします} | make it shorter | کوتاهش می‌کنم
 pair: きれい | clean | تمیز | きれい{にします} | make it clean | تمیزش می‌کنم
@@ -1390,7 +858,3 @@ form: 明[あか]るくします | I make it bright | روشنش می‌کنم
 form: 明[あか]るくなります | it becomes bright (by itself) | روشن می‌شود (خودش)
 form: ラーメンにします | I'll have the ramen (choosing) | من رامن می‌خورم (انتخاب)
 mistake: 明[あか]るいにします | 明[あか]るくします | い-words take く, not に. | صفت‌های い حرف く می‌گیرند، نه に.
-build: 部屋[へや] / を / 明[あか]る / く / します
-extra: に | に is for な-words. 明るい is an い-word, so く. | に برای صفت‌های な است. 明るい صفت い است، پس く.
-end-en: You finished N5 grammar. Bright idea!
-end-fa: دستور زبان N5 تمام شد. آفرین!

@@ -1,8 +1,8 @@
 """The grammar course: short lessons of a few points each, level by level.
 
 Content comes from backend/data/grammar.sqlite, built from data/grammar/ (see tools/build_grammar.py);
-nothing here is written to it. A lesson whose points all have a manga scene (data/grammar/scenes.txt)
-is played: story, guess the rule, build the line. A learner's place is kept in `counters`:
+nothing here is written to it. A lesson whose points all have practice (data/grammar/practice.txt)
+is played: guess the rule, see it in real sentences, use it. A learner's place is kept in `counters`:
   grammar:l:<lesson>  best score in % of that lesson's questions (the row means the lesson is done)
   grammar_day         the last day a grammar lesson was finished (ordinal)
 Finishing a lesson puts its points in the one review deck (deck.py), first seen again tomorrow.
@@ -17,8 +17,8 @@ from userdb import conn
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(HERE, "data", "grammar.sqlite")
-with open(os.path.join(HERE, "data", "grammar_scenes.json"), encoding="utf-8") as _f:
-    SCENES = json.load(_f)                   # {point: its manga scene} (tools/build_scenes.py)
+with open(os.path.join(HERE, "data", "grammar_practice.json"), encoding="utf-8") as _f:
+    PRACTICE = json.load(_f)                   # {point: guess, rule, forms …} (tools/build_practice.py)
 PAW = 5                                      # paw points for a lesson, once
 
 
@@ -86,7 +86,7 @@ def _full(p: dict, state: dict) -> dict:
 
 
 def _played(L: dict) -> bool:
-    return all(i in SCENES for i in L["points"])
+    return all(i in PRACTICE for i in L["points"])
 
 
 def _next(best: dict, open_: list) -> Optional[dict]:
@@ -105,7 +105,7 @@ def overview(uid: int) -> dict:
         "next": nxt["id"] if nxt else None,
         "levels": [{
             "level": lv, "open": lv in open_,
-            "lessons": [{"id": L["id"], "title_en": L["title_en"], "title_fa": L["title_fa"], "best": best.get(L["id"]), "played": _played(L),
+            "lessons": [{"id": L["id"], "title_en": L["title_en"], "title_fa": L["title_fa"], "best": best.get(L["id"]),
                          "points": [{**_brief(BY_ID[i]), "state": states[i]["state"]} for i in L["points"]]}
                         for L in LESSONS if L["level"] == lv],
         } for lv in LEVELS]}
@@ -118,7 +118,7 @@ def lesson(uid: int, lesson_id: str) -> dict:
         raise PermissionError(L["level"])
     states = userdb.item_states(uid, L["points"])
     return {**L, "played": _played(L),
-            "points": [{**_full(BY_ID[i], states[i]), "scene": SCENES.get(i)} for i in L["points"]]}
+            "points": [{**_full(BY_ID[i], states[i]), "practice": PRACTICE.get(i)} for i in L["points"]]}
 
 
 def point(uid: int, point_id: str) -> dict:
@@ -173,7 +173,7 @@ def today_step(uid: int, levels: Optional[dict] = None) -> dict:
         row = c.execute("SELECT value FROM counters WHERE user_id=? AND key='grammar_day'", (uid,)).fetchone()
     nxt = _next(best, open_levels(uid, levels))
     return {"started": bool(best), "today": bool(row) and row[0] == day,
-            "next": {**{k: nxt[k] for k in ("id", "level", "title_en", "title_fa")}, "played": _played(nxt)} if nxt else None}
+            "next": {k: nxt[k] for k in ("id", "level", "title_en", "title_fa")} if nxt else None}
 
 
 def level_count(uid: int, level: str) -> dict:

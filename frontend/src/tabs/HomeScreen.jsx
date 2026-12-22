@@ -181,7 +181,6 @@ function GrammarCard({ g, onOpen }) {
         <b>{s.title}</b>
         <small>{g.next ? titleOf(g.next, lang) : s.allDone}</small>
       </span>
-      {g.next?.played && <span className="story-tag">{s.story}</span>}
       <Icon name="chev" size={18} className="step-chev" />
     </button>
   )

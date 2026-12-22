@@ -1,6 +1,6 @@
 // The grammar course (backend/grammar.py): lessons of a few points each. A lesson shows every point,
-// then asks one question about each; a missed one comes back at the end. A lesson with manga scenes is
-// played instead (grammar/Play.jsx). Finished points join the reviews.
+// then asks one question about each; a missed one comes back at the end. A lesson with practice is
+// worked out instead (grammar/Play.jsx). Finished points join the reviews.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { api } from '../api'
 import { useT } from '../i18n'
@@ -90,7 +90,7 @@ function Course({ o, go }) {
               <button aria-expanded={unfolded} onClick={() => setOpen(unfolded ? null : L.id)}>
                 <span className="a-node-dot" aria-hidden="true">{state === 'done' ? '✓' : num(i + 1)}</span>
                 <span className="a-node-text">
-                  <b>{titleOf(L, lang)}{L.played && <span className="story-tag">{s.story}</span>}</b>
+                  <b>{titleOf(L, lang)}</b>
                   <small>{s.points(num(L.points.length))}{L.best != null ? ` · ${s.best(num(L.best))}` : ''}</small>
                 </span>
                 <Icon name={state === 'locked' ? 'lock' : 'chev'} size={18} className={`step-chev g-chev ${unfolded ? 'is-open' : ''}`} />

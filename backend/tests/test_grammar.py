@@ -110,7 +110,7 @@ def test_what_a_lesson_refuses(client, user):
 def test_the_first_level_is_open_to_all_and_the_rest_wait(client, locked_user):
     uid, h = locked_user
     assert client.get("/me", headers=h).json()["grammar"] == {"started": False, "today": False, "next": {
-        **{k: FIRST[k] for k in ("id", "level", "title_en", "title_fa")}, "played": grammar._played(FIRST)}}
+        k: FIRST[k] for k in ("id", "level", "title_en", "title_fa")}}
     late = next(L for L in grammar.LESSONS if L["level"] != FIRST["level"])
     assert client.get(f"/grammar/lessons/{late['id']}", headers=h).status_code == 403
     assert _finish(client, h, late).status_code == 403
@@ -153,42 +153,23 @@ def test_a_word_page_shows_grammar_that_uses_it(client, user):
     assert got and all(any(w["kanji"] in x["jp"] for x in grammar.BY_ID[g["id"]]["examples"]) for g in got)
 
 
-# ── Played lessons (manga scenes) ─────────────────────────────────────────────
-def test_the_scenes_match_their_source():
-    """If this fails: python3 tools/build_scenes.py"""
-    import build_scenes
-    with open(build_scenes.SRC, encoding="utf-8") as f:
-        scenes = build_scenes.parse(f.read())
-    assert build_scenes.problems(scenes) == [] and scenes == grammar.SCENES
-    assert set(scenes) <= set(grammar.BY_ID)
-    text = json.dumps(scenes, ensure_ascii=False)
+# ── Lessons you work out ──────────────────────────────────────────────────────
+def test_the_practice_matches_its_source():
+    """If this fails: python3 tools/build_practice.py"""
+    import build_practice
+    with open(build_practice.SRC, encoding="utf-8") as f:
+        points = build_practice.parse(f.read())
+    assert build_practice.problems(points) == [] and points == grammar.PRACTICE
+    assert set(points) <= set(grammar.BY_ID)
+    text = json.dumps(points, ensure_ascii=False)
     assert not any(bad in text for bad in ("شفاخانه", "جاپان", "افغانستان", "ي", "ك"))
 
 
-def test_every_picture_a_scene_names_is_drawn():
-    src = os.path.join(ROOT, "frontend", "src")
-    with open(os.path.join(src, "grammar", "art.jsx"), encoding="utf-8") as f:
-        art = f.read()
-    drawn = lambda name: re.search(rf"^  (DRAWN\.)?{name}: <|^DRAWN\.{name} = | DRAWN\.{name} = ", art, re.M)
-    for pid, s in grammar.SCENES.items():
-        panels = [(x["bg"].split(), [x["sprite"]]) for x in s["panels"]]
-        for (place, *more), sprites in [*panels, (s["last"]["bg"].split(), [x for _, x in s["last"]["cats"]])]:
-            assert place in ("dots", "text", "old", "noren", "tea", "sign") or drawn(place) \
-                or os.path.exists(os.path.join(src, "assets", "manga", f"{place}.webp")), (pid, place)
-            assert all(drawn(x[1:]) for x in more if x[0] == "*"), pid
-            assert all(os.path.exists(os.path.join(src, "assets", "sprites", f"{x}.webp")) for x in sprites), pid
-        assert not s["last"]["prop"] or drawn(s["last"]["prop"]), pid
-
-
-def test_a_lesson_is_played_when_all_its_points_have_a_scene(client, user):
+def test_a_lesson_is_worked_out_when_all_its_points_have_practice(client, user):
     _, h = user
     get = lambda i: client.get(f"/grammar/lessons/{i}", headers=h).json()
     L = get("N5-07")
-    assert L["played"] and all(p["scene"]["tiles"] for p in L["points"])
-    listed = {x["id"]: x["played"] for lv in client.get("/grammar", headers=h).json()["levels"] for x in lv["lessons"]}
-    assert all(on for i, on in listed.items() if i.startswith("N5"))         # all of N5 is told in scenes
-    read = next(L for L in grammar.LESSONS if not grammar._played(L))
-    assert listed[read["id"]] is False
-    plain = get(read["id"])
-    assert plain["played"] is False and plain["points"][0]["scene"] is None
+    assert L["played"] and all(p["practice"]["forms"] for p in L["points"])
+    plain = get(next(L for L in grammar.LESSONS if not grammar._played(L))["id"])
+    assert plain["played"] is False and plain["points"][0]["practice"] is None
     assert _finish(client, h, grammar.LESSON["N5-07"], missed=1).json()["added"] == len(L["points"])
