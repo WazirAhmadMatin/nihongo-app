@@ -448,6 +448,7 @@ const SERVER_FA = {
   'Word not found.': 'این واژه پیدا نشد.',
   'Kanji not found.': 'این کانجی پیدا نشد.',
   'Lesson not found.': 'این درس پیدا نشد.',
+  'Grammar point not found.': 'این نکتهٔ دستوری پیدا نشد.',
   "Couldn't send the picture. Try again in a minute.": 'تصویر فرستاده نشد. یک دقیقهٔ دیگر دوباره امتحان کنید.',
   'Something went wrong on our side. Please try again in a minute.': 'مشکلی از سمت ما پیش آمد. لطفاً یک دقیقهٔ دیگر دوباره امتحان کنید.',
   'Request failed': 'درخواست انجام نشد. دوباره امتحان کنید.',

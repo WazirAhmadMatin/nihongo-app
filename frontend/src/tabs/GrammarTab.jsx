@@ -10,7 +10,8 @@ import { visit } from '../visit'
 import Icon from '../Icon'
 import Loading from '../Loading'
 import CatSprite from '../CatSprite'
-import { Confetti } from '../quiz/Reveal'
+import BigWin, { warmFireworks } from '../fx/BigWin'
+import LoadError from '../LoadError'
 import QuizQuestionButton from '../quiz/QuizQuestionButton'
 import Jp from '../grammar/Jp'
 import Point, { ExtraDot, PointRow } from '../grammar/Point'
@@ -46,7 +47,7 @@ export default function GrammarTab({ onHome }) {
   let body
   if (lesson) body = <Lesson key={lesson} id={lesson} onNext={go} onLeave={leave} onSaved={() => reload?.()}
     leaveLabel={fromPath.current ? s.backToday : s.backHome} />
-  else if (err) body = <div className="empty"><CatSprite name="cable" size={120} />{err}</div>
+  else if (err) body = <LoadError message={err} onRetry={() => { setErr(null); load() }} />
   else if (!o) body = <Loading className="loading jp" text={s.loading} />
   else body = <Course o={o} go={go} />
   return <div className="screen grammar-screen">{body}</div>
@@ -126,7 +127,9 @@ function Lesson({ id, onNext, onLeave, onSaved, leaveLabel }) {
   const [score, setScore] = useState(null)
   const [result, setResult] = useState(null)
   const [played, setPlayed] = useState(false)              // a played lesson is under way
-  useEffect(() => { api.grammarLesson(id).then(setL).catch(e => setErr(e.message)) }, [id])
+  const load = () => { setErr(null); api.grammarLesson(id).then(setL).catch(e => setErr(e.message)) }
+  useEffect(load, [id])  // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(warmFireworks, [])
   useEffect(() => { window.scrollTo(0, 0) }, [i, deck, phase])
   useFocus(phase === 'learn' || phase === 'quiz')
   useLeaveGuard((phase === 'learn' && (i > 0 || deck || played)) || phase === 'quiz', played ? s.leavePlayed : s.leave)
@@ -137,13 +140,13 @@ function Lesson({ id, onNext, onLeave, onSaved, leaveLabel }) {
       .then(r => { forgetPlace(id); setResult(r); setPhase('done'); haptic('success'); onSaved() })
       .catch(() => setPhase('failed'))
   }
-  if (err) return <div className="empty"><CatSprite name="cable" size={120} />{err}<button className="btn" onClick={onLeave}>{leaveLabel}</button></div>
+  if (err) return <><LoadError message={err} onRetry={load} /><p className="k-center"><button className="btn-text" onClick={onLeave}>{leaveLabel}</button></p></>
   if (!L || phase === 'saving') return <Loading className="loading jp" text={s.loading} />
   if (phase === 'failed') return <div className="empty"><CatSprite name="cable" size={120} />{s.saveFailed}
     <button className="btn" onClick={() => save(score)}>{s.retry}</button></div>
   if (phase === 'done') return (
     <div className="k-done">
-      <Confetti />
+      <BigWin />
       <CatSprite name="dance" size={140} />
       <h2 className="it-title">{s.done}</h2>
       <p className="g-score">{s.score(num(result.correct), num(result.total))}</p>
