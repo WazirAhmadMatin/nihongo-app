@@ -105,6 +105,7 @@ TUNE = TUNES["calm"]
 
 
 def say(text, role, speed=1.0):
+    text = text.replace("Wi-Fi", "ワイファイ")      # the voices spell Latin letters out
     m, t = MODELS[ROLES[role]], TUNE
     want = STYLE if role == "main" else args.woman2_style if role == "woman2" else "Neutral"
     style = want if want in m.style2id else ("Neutral" if "Neutral" in m.style2id else next(iter(m.style2id)))

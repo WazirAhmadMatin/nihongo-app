@@ -1,0 +1,74 @@
+# The Expressions section: "# chapter: glyph | English | Persian", then one set per line:
+# set id | English title | Persian title | expression ids (P-xxxx without the P-)
+# Set ids are stored with people's progress: never reuse or rename one. New sets and ids can be added anywhere.
+
+chapter greet | 挨 | Greetings and visits | سلام و دیدار
+hello | Meeting and parting | دیدار و خداحافظی | 0204 0186 0174 0182 0164 0172 0007
+home | Home and table | خانه و سفره | 0157 0191 0161 0156 0176 0173 0201
+visit | Visiting someone | مهمانی رفتن | 0178 0165 0192 0163 0200 0190 0180
+people | Getting to know someone | آشنا شدن | 0490 0491 0492 0493 0494 0495 0496
+
+chapter thanks | 礼 | Thanks and sorry | تشکر و عذرخواهی
+thanks1 | Saying thank you | تشکر کردن | 0196 0004 0051 0181 0205 0189 0197
+thanks2 | When someone thanks you | جواب تشکر | 0194 0142 0020 0052 0122 0061 0162
+sorry1 | Saying sorry | عذرخواهی | 0188 0183 0199 0177 0008 0079 0112
+sorry2 | Making it okay | دلجویی | 0016 0117 0070 0168 0077 0128 0126
+
+chapter ask | 聞 | Asking and helping | پرسیدن و کمک کردن
+learner | When Japanese is hard | وقتی ژاپنی سخت می‌شود | 0497 0498 0499 0500 0155 0040 0046
+ask1 | Starting a question | شروع یک سؤال | 0012 0185 0044 0047 0048 0045 0503
+request | Asking for something | خواهش کردن | 0102 0105 0101 0106 0107 0104 0108
+offer | Offering and inviting | تعارف و دعوت | 0195 0501 0141 0139 0127 0160 0111
+join | Yes, gladly | با کمال میل | 0129 0202 0043 0193 0103 0080 0115
+
+chapter out | 街 | Out and about | بیرون از خانه
+weather | Talking about the weather | حرف زدن از هوا | 0441 0447 0442 0443 0445 0446 0444
+way | Finding your way | پیدا کردن راه | 0448 0450 0451 0452 0453 0454 0449
+shop | Shopping | خرید | 0455 0456 0458 0459 0460 0457 0461
+eat | Eating out and hotels | رستوران و هتل | 0462 0463 0464 0465 0466 0468 0467 0159
+health | Health | سلامتی | 0470 0471 0474 0469 0472 0473 0475 0167
+plans | Making plans | قرار گذاشتن | 0476 0477 0478 0479 0480 0481 0482
+phone | On the phone | پای تلفن | 0483 0484 0486 0485 0487 0488 0489
+
+chapter react | 感 | Reactions and feelings | واکنش‌ها و احساس‌ها
+surprise | Surprise | تعجب | 0031 0085 0001 0034 0144 0145 0039
+listen | Being a good listener | شنوندهٔ خوب بودن | 0153 0017 0149 0147 0151 0146 0154
+happy | Good news | خبر خوب | 0140 0169 0006 0002 0097 0074 0131
+trouble | In trouble | توی دردسر | 0036 0057 0003 0072 0064 0060 0049 0502
+sympathy | Sad news and sympathy | خبر بد و همدردی | 0059 0062 0005 0058 0033 0054 0069 0170
+body | How you feel | حال‌وروز شما | 0065 0053 0055 0063 0066 0067 0037
+close | Close calls and puzzles | به خیر گذشت! | 0050 0056 0032 0041 0010 0075
+cheer | Cheering someone up | دلگرمی دادن | 0135 0136 0138 0134 0133 0137 0132
+
+chapter opinion | 思 | Opinions, yes and no | نظر، بله و نه
+agree | Agreeing | موافقت | 0087 0150 0094 0089 0088 0081 0125
+okay | Okay! | باشد! | 0099 0098 0096 0119 0148 0143
+soso | Not so great | نه چندان خوب | 0093 0009 0011 0100 0071 0086 0035
+choose | Choosing | انتخاب کردن | 0042 0121 0090 0082 0120 0118
+softno | A soft no | «نه» با مهربانی | 0068 0109 0013 0130 0113 0116 0198
+no | A clear no | «نه» روشن | 0095 0123 0091 0114 0124
+life | That's how it is | زندگی است دیگر | 0083 0084 0073 0078 0076 0014 0015 0092 0152
+
+chapter work | 仕 | At work | سر کار
+work1 | With coworkers | با همکارها | 0019 0018 0184 0166 0187 0175
+work2 | Very polite Japanese | ژاپنی خیلی مؤدبانه | 0158 0171 0110 0179 0203
+
+chapter casual | 友 | Casual talk with friends | حرف‌های خودمانی
+strong | Really, really | خیلی خیلی | 0026 0321 0030 0334 0322 0323 0350
+friends | Agreeing with friends | موافقت خودمانی | 0324 0417 0325 0421 0424 0423 0426
+quick | Quick replies | جواب‌های کوتاه | 0440 0362 0363 0364 0427 0361 0332
+laugh | Funny and unbelievable | خنده‌دار و باورنکردنی | 0038 0027 0422 0333 0336 0425 0359
+fun | Feeling great | حال خوب | 0337 0408 0407 0431 0406 0419 0381
+down | Feeling down | حال بد | 0338 0329 0377 0409 0410 0380 0420
+annoyed | Annoyed | کلافه | 0327 0330 0328 0403 0404 0402 0331
+stop | Being blunt | رک و بی‌تعارف | 0028 0399 0400 0401 0398 0397 0373
+sport | Sports | ورزش | 0029 0384 0385 0386 0387
+food | Food | غذا | 0351 0352 0353 0354 0371 0372 0335
+night | Going out | بیرون رفتن با دوستان | 0365 0366 0367 0369 0370 0341 0342
+school | School and jobs | درس و کار | 0388 0368 0389 0390 0392 0393 0391
+rush | In a panic | هول‌هولکی | 0375 0376 0394 0395 0378 0379 0360
+fans | Fans | طرفدارها | 0345 0346 0347 0348 0349 0344 0430
+online | Phones and the internet | گوشی و اینترنت | 0357 0358 0356 0396 0437 0436 0326
+types | Kinds of people | آدم‌ها | 0432 0433 0434 0435 0343 0339 0340
+daily | Everyday life | زندگی روزمره | 0374 0438 0439 0355 0428 0429
+kansai | Osaka style | به سبک اوساکا | 0411 0412 0413 0414 0415 0416
