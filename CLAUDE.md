@@ -21,7 +21,7 @@ kana course, kanji section, IT Japanese). Users must join the channel @NihongoLa
 - Frontend build: `cd frontend && npm ci && npm run build`
 - Content checks: `python tools/check_phrases.py`, `python tools/check_it.py`
 - Content sources and their build scripts: `data/kana/kana.txt` → `tools/build_kana.py`;
-  `data/grammar/` (books, one file per level, readings) → `tools/build_grammar.py` (needs fugashi, unidic-lite);
+  `data/grammar/` (books, one file per level, readings) → `tools/build_grammar.py` (needs fugashi, unidic-lite); `data/grammar/scenes.txt` (played lessons: manga, guess, build) → `tools/build_scenes.py`;
   `data/kanji/content.tsv` → `tools/build_kanji_learn.py`; `data/persian*/` → `tools/load_persian.py`;
   `backend/data/phrases.json` (channel phrases and the Expressions section) + `data/expressions/` (sets, Persian,
   Kansai notes) → `tools/build_expressions.py`.

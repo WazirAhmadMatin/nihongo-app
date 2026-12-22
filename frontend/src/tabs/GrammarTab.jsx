@@ -1,5 +1,6 @@
 // The grammar course (backend/grammar.py): lessons of a few points each. A lesson shows every point,
-// then asks one question about each; a missed one comes back at the end. Finished points join the reviews.
+// then asks one question about each; a missed one comes back at the end. A lesson with manga scenes is
+// played instead (grammar/Play.jsx). Finished points join the reviews.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { api } from '../api'
 import { useT } from '../i18n'
@@ -14,6 +15,7 @@ import { Confetti } from '../quiz/Reveal'
 import QuizQuestionButton from '../quiz/QuizQuestionButton'
 import Jp from '../grammar/Jp'
 import Point, { PointRow } from '../grammar/Point'
+import Play from '../grammar/Play'
 import { GS, titleOf } from '../grammar/strings'
 import { shuffle } from '../kana/quiz'
 import '../kanji/kanji.css'
@@ -115,10 +117,11 @@ function Lesson({ id, onNext, onLeave, onSaved, leaveLabel }) {
   const [phase, setPhase] = useState('learn')              // learn | quiz | saving | failed | done
   const [score, setScore] = useState(null)
   const [result, setResult] = useState(null)
+  const [played, setPlayed] = useState(false)              // a played lesson is under way
   useEffect(() => { api.grammarLesson(id).then(setL).catch(e => setErr(e.message)) }, [id])
   useEffect(() => { window.scrollTo(0, 0) }, [i, phase])
   useFocus(phase === 'learn' || phase === 'quiz')
-  useLeaveGuard((phase === 'learn' && i > 0) || phase === 'quiz', s.leave)
+  useLeaveGuard((phase === 'learn' && (i > 0 || played)) || phase === 'quiz', s.leave)
 
   function save(sc) {
     setScore(sc); setPhase('saving')
@@ -143,6 +146,7 @@ function Lesson({ id, onNext, onLeave, onSaved, leaveLabel }) {
       <button className={result.next ? 'btn-text' : 'btn'} onClick={onLeave}>{leaveLabel}</button>
     </div>
   )
+  if (L.played) return <Play points={L.points} onStarted={() => setPlayed(true)} onEnd={save} />
   if (phase === 'quiz') return <Check points={L.points} onEnd={save} />
 
   const n = L.points.length
