@@ -5,13 +5,12 @@ Every item has one id, and the id alone says what kind it is:
   IT-V-0001      it      (IT Japanese, only for those who have the course)
   K:日           kanji
   A:あ           kana
-  P-0001         expression (a phrase people say: greetings, asking the way, slang)
   G-N4-012       grammar (a grammar point)
 
 Cards and the answer log use these ids, so all kinds share one memory schedule (userdb.schedule)
 and one review deck (deck.py). Nothing here touches the database.
 """
-PREFIXES = {"K:": "kanji", "A:": "kana", "G-": "grammar", "P-": "expression", "IT-": "it"}
+PREFIXES = {"K:": "kanji", "A:": "kana", "G-": "grammar", "IT-": "it"}
 VOCAB_KINDS = ("word", "it")                    # kinds that count as words (known words, new words a day)
 
 
