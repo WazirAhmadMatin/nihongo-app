@@ -1,18 +1,21 @@
 // A grammar lesson in three calm screens per point: the rule with one sentence, the examples from easy to hard one
 // at a time (they are read aloud and move on by themselves), then one question on what a new sentence means.
-// Each screen has one thing to look at and one big button. A right answer goes on by itself.
+// Each screen has one thing to look at and one big button, and answers to the finger: the grammar is dropped into
+// the sentence, a tapped word shows its meaning, example cards are swiped. A right answer goes on by itself.
 // Content: "map" and "ask" lines in data/grammar/practice.txt. onEnd({ right, missed }) as in Play.jsx.
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { m as motion } from 'motion/react'
 import { useT } from '../i18n'
 import { useBack } from '../hooks/useTelegram'
 import Icon from '../Icon'
 import QuizQuestionButton from '../quiz/QuizQuestionButton'
 import { shuffle } from '../kana/quiz'
-import { Source } from './Examples'
+import Cards from './Cards'
 import Jp from './Jp'
+import { Pattern } from './Point'
 import { keepPlace, savedPlace } from './Play'
 import { Mixed, Phrases, haptic, own } from './Teach'
-import { GS, meaning, patternOf } from './strings'
+import { GS, meaning } from './strings'
 import { useVoice } from './voice'
 import './page.css'
 
@@ -63,65 +66,73 @@ export default function Page({ id: lesson, points, onEnd, onStarted }) {
   )
 }
 
+const SPRING = { type: 'spring', stiffness: 460, damping: 24 }
+
 function Rule({ p, voice, onDone }) {
   const { lang } = useT()
   const s = GS[lang] || GS.en
-  const x = p.practice, m = x.map, l = lang === 'fa' ? 'fa' : 'en'
-  const word = Object.fromEntries([...m[`said_${l}`], ...(m[`tags_${l}`] || [])])
-  const said = m[`said_${l}`].map(([, t], j) => (j > 0 && !/^[’?؟]/.test(t) ? ' ' : '') + t).join('')
+  const dir = dirOf(lang)
+  const x = p.practice, map = x.map, l = lang === 'fa' ? 'fa' : 'en'
+  const said = map[`said_${l}`]
+  const word = Object.fromEntries([...said, ...(map[`tags_${l}`] || [])])
+  const isGrammar = segs => segs.some(y => y[2] === 1)
+  const grammar = map.pieces.filter(isGrammar)
+  const [placed, setPlaced] = useState(false)               // the grammar is in the sentence
+  const [open, setOpen] = useState(null)                    // the word that was tapped
+  function place() {
+    if (placed) return
+    haptic('success'); setPlaced(true)
+    if (voice.can) voice.play([map], 0)
+  }
   return <>
     <header className="g-head">
-      <h1 className="jp" lang="ja" dir="ltr">{patternOf(p, lang)}</h1>
-      <p dir={dirOf(lang)}>{meaning(p, lang)}</p>
+      <Pattern p={p} />
+      <p dir={dir}>{meaning(p, lang)}</p>
     </header>
     <div className="pg-main">
-      <p className="pg-rule" dir={dirOf(lang)}><Mixed text={own({ en: x.rule_en, fa: x.rule_fa }, lang)} /></p>
-      <section className="pg-card">
+      <p className="pg-rule" dir={dir}><Mixed text={own({ en: x.rule_en, fa: x.rule_fa }, lang)} /></p>
+      <section className={`pg-card pg-build ${placed ? 'is-placed' : ''}`}>
         <div className="pg-pieces" dir="ltr">
-          {m.pieces.map((segs, j) => <span key={j}><Jp segs={segs} /><small dir={dirOf(lang)}>{word[j + 1].replace(/[.。]$/, '')}</small></span>)}
+          {map.pieces.map((segs, j) => (isGrammar(segs) && !placed
+            ? <span key={j} className="pg-gap" aria-hidden="true"><Jp segs={segs} /></span>
+            : <motion.button key={j} type="button" className="pg-word" aria-pressed={open === j} whileTap={{ scale: .92 }}
+              initial={isGrammar(segs) ? { y: 56, scale: .8, opacity: 0 } : false} animate={{ y: 0, scale: 1, opacity: 1 }} transition={SPRING}
+              onClick={() => { haptic('tap'); setOpen(open === j ? null : j) }}>
+              <Jp segs={segs} />{open === j && <small dir={dir}>{word[j + 1].replace(/[.。]$/, '')}</small>}
+            </motion.button>))}
         </div>
-        <p className="pg-said" dir={dirOf(lang)}>{said}</p>
-        {voice.can && <button type="button" className={`pg-hear ${voice.now === 0 ? 'is-on' : ''}`} onClick={() => { haptic('tap'); voice.play([m], 0) }}>
-          <Icon name="sound" size={18} />{s.hear}</button>}
+        <div className="pg-under">
+          {placed ? <>
+            <div className="pg-told-line">
+              <p className="pg-said" dir={dir}>{said.map(([k, text], j) => <span key={j}>{j > 0 && !/^[’?؟]/.test(text) ? ' ' : ''}
+                <span className={open === k - 1 ? 'is-on' : ''}>{text}</span></span>)}</p>
+              {voice.can && <button type="button" className={`icon-btn small pg-hear ${voice.now === 0 ? 'is-on' : ''}`} aria-label={s.hear}
+                onClick={() => { haptic('tap'); voice.play([map], 0) }}><Icon name="sound" size={18} /></button>}
+            </div>
+            <p className="pg-hint">{s.tapWords}</p>
+          </> : <>
+            <motion.button type="button" className="pg-tile" dir="ltr" onClick={place} whileTap={{ scale: .95 }} whileDrag={{ scale: 1.08 }}
+              drag dragSnapToOrigin dragElastic={1} dragConstraints={{ top: 0, bottom: 0, left: 0, right: 0 }}
+              onDragEnd={(e, d) => { if (d.offset.y < -30) place() }}>
+              {grammar.map((segs, j) => <span key={j}>{j > 0 && ' … '}<Jp segs={segs.map(([a, b]) => [a, b, 0])} /></span>)}
+            </motion.button>
+            <p className="pg-hint">{s.putItIn}</p>
+          </>}
+        </div>
       </section>
     </div>
-    <div className="k-actionbar"><button className="btn" onClick={onDone}>{s.seeExamples}</button></div>
+    <div className="k-actionbar"><button className={placed ? 'btn' : 'btn-plain'} onClick={onDone}>{s.seeExamples}</button></div>
   </>
 }
 
-// One sentence at a time. While the voice reads, the card follows it to the end; the arrows work without it too.
 function Sentences({ items, voice, onDone }) {
-  const { lang, ratio } = useT()
+  const { lang } = useT()
   const s = GS[lang] || GS.en
-  const [k, setK] = useState(0)
-  const { now, can, play, stop } = voice
-  useEffect(() => { if (now != null) setK(now) }, [now])
-  const read = from => play(items, from, items.length - 1, lang === 'fa' ? 'fa' : 'en')
-  function move(to) {
-    haptic('tap'); setK(to)
-    if (now != null) read(to)
-  }
-  const last = k === items.length - 1
-  const e = items[k]
+  const [seen, setSeen] = useState(false)                   // the last one was reached
   return <>
     <h2 className="pg-title">{s.examples}</h2>
-    <div className="pg-main">
-      <section className="pg-card pg-one" aria-live="polite">
-        <div key={k} className="pg-line">
-          <Jp segs={e.segs} />
-          <p className="pg-said" dir={dirOf(lang)}>{own(e, lang)}</p>
-        </div>
-        <Source x={e.source} />
-      </section>
-      <div className="pg-player">
-        <button type="button" className="icon-btn" onClick={() => move(k - 1)} disabled={k === 0} aria-label={s.prevSentence}><Icon name="chev" size={20} className="k-prev-ic" /></button>
-        {can && <button type="button" className="pg-play" onClick={() => { haptic('tap'); if (now != null) stop(); else read(last ? 0 : k) }}
-          aria-label={now != null ? s.pause : s.hearAll}><Icon name={now != null ? 'pause' : 'play'} size={26} /></button>}
-        <button type="button" className="icon-btn" onClick={() => move(k + 1)} disabled={last} aria-label={s.nextSentence}><Icon name="chev" size={20} className="pg-next-ic" /></button>
-      </div>
-      <p className="pg-count">{ratio(k + 1, items.length)}</p>
-    </div>
-    <div className="k-actionbar"><button className={last ? 'btn' : 'btn-plain'} onClick={onDone}>{s.check}</button></div>
+    <div className="pg-main"><Cards items={items} voice={voice} onLast={() => setSeen(true)} /></div>
+    <div className="k-actionbar"><button className={seen ? 'btn' : 'btn-plain'} onClick={onDone}>{s.check}</button></div>
   </>
 }
 
@@ -146,7 +157,8 @@ function Ask({ p, last, onPicked, onNext }) {
   return <>
     <h2 className="pg-title">{s.whatSays}</h2>
     <div className="pg-main">
-      <section className="pg-card pg-ask"><p dir="ltr"><Phrases line={x.ask.line} /></p></section>
+      <motion.section className={`pg-card pg-ask ${right ? 'is-right' : ''}`} transition={{ duration: .4 }}
+        animate={!answered ? {} : right ? { scale: [1, 1.05, 1] } : { x: [0, -9, 9, -5, 5, 0] }}><p dir="ltr"><Phrases line={x.ask.line} /></p></motion.section>
       <div className="choices">
         {options.map((o, j) => <QuizQuestionButton key={j} disabled={answered} text={o.text}
           state={!answered ? 'idle' : o.ok ? (j === picked ? 'correct' : 'reveal') : j === picked ? 'wrong' : 'idle'} onClick={() => pick(j)} />)}

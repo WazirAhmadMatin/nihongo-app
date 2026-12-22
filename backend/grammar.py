@@ -160,7 +160,8 @@ def point(uid: int, point_id: str) -> dict:
     """One grammar page (any level: looking something up is always allowed)"""
     p = BY_ID[point_id]
     L = LESSON[p["lesson_id"]]
-    return {**_full(p, userdb.item_states(uid, [point_id])[point_id]),
+    full = _full(p, userdb.item_states(uid, [point_id])[point_id])
+    return {**full, "examples": [{**x, "snd": clip_id(x["jp"])} for x in full["examples"]],
             "lesson": {k: L[k] for k in ("id", "title_en", "title_fa")}, "open": p["level"] in open_levels(uid)}
 
 

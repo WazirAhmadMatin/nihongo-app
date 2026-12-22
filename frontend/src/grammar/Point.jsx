@@ -8,8 +8,9 @@ import { lookUp } from '../lookup'
 import { LevelTag } from '../levels'
 import Icon from '../Icon'
 import Loading from '../Loading'
-import Examples from './Examples'
+import Cards from './Cards'
 import { GS, meaning, patternOf, titleOf } from './strings'
+import { useVoice } from './voice'
 import '../word.css'
 import './grammar.css'
 
@@ -33,24 +34,31 @@ export function PointRow({ p }) {
   )
 }
 
+// The name of a point. One with several forms gets a line break only between them, never inside one.
+const parts = (text, at) => text.split(at).map((x, i) => <span key={i}>{x}</span>)
+export function Pattern({ p }) {
+  const { lang } = useT()
+  return <h1 className="jp g-pattern" lang="ja" dir="ltr">{parts(patternOf(p, lang), / \/ /)}</h1>
+}
+
 // examples: false in a lesson that shows them one by one after this
 export default function Point({ p, examples = true }) {
   const { lang } = useT()
   const s = GS[lang] || GS.en
   const dir = lang === 'fa' ? 'rtl' : 'ltr'
+  const voice = useVoice()
   return (
     <div className="g-point">
       <header className="g-head">
         {p.extra && <span className="g-extra"><i className="g-dot" aria-hidden="true" />{s.extra}</span>}
-        <h1 className="jp" lang="ja" dir="ltr">{patternOf(p, lang)}</h1>
+        <Pattern p={p} />
         <p dir={dir}>{meaning(p, lang)}</p>
       </header>
-      <section className="g-form"><h3>{s.form}</h3><p className="jp" lang="ja" dir="ltr">{lang === 'fa' ? p.form_fa : p.form}</p></section>
-      {examples && <section className="g-block"><h3>{s.examples}</h3>
-        <Examples items={p.examples} />
-      </section>}
-      <section className="g-note"><h3>{s.note}</h3><p dir={dir}>{lang === 'fa' ? p.note_fa : p.note_en}</p></section>
-      {p.links.length > 0 && <section className="g-block"><h3>{s.compare}</h3>
+      <section className="g-form"><h3>{s.form}</h3>
+        <p className="jp" lang="ja" dir="ltr">{parts(lang === 'fa' ? p.form_fa : p.form, / · |・(?=V|N|〜|\u2068)/)}</p></section>
+      {examples && <Cards items={p.examples} voice={voice} />}
+      <p className="g-note" dir={dir}>{lang === 'fa' ? p.note_fa : p.note_en}</p>
+      {p.links.length > 0 && <section><h3>{s.compare}</h3>
         <div className="g-rows">{p.links.map(x => <PointRow key={x.id} p={x} />)}</div></section>}
     </div>
   )
@@ -75,7 +83,7 @@ export function PointSheet({ id, onClose, prev }) {
           {p && <>
             <div className="g-sheet-top"><LevelTag level={p.level} /><span className={`g-state is-${p.me.state}`}>{s.state[p.me.state]}</span></div>
             <Point p={p} />
-            <p className="g-from">{s.from(titleOf(p.lesson, lang))}</p>
+            <p className="g-from">{s.from(titleOf(p.lesson, lang))}<br />{s.realFrom}</p>
           </>}
         </div>
       </div>
