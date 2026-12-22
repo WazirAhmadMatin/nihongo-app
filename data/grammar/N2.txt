@@ -1,0 +1,1180 @@
+== N2-01 | Reasons with weight | دلیل‌های پرتأکید
+# G-N2-001 | 〜ばかりに
+books: pd-n2, mo-n2
+form: V-た / い-adj / な-adj な + ばかりに
+en: just because (with a bad result)
+fa: فقط به این خاطر که … (نتیجهٔ بد)
+note-en: One small cause led to trouble, and the speaker regrets it. With たいばかりに it means "just because I wanted so much to".
+note-fa: یک علت کوچک دردسر درست کرده و گوینده پشیمان است. به شکل たいばかりに یعنی «فقط چون خیلی دلم می‌خواست».
+ex: かぎを忘れた{ばかりに}、二時間も外で待つことになった。 | Just because I forgot my key, I ended up waiting outside for two hours. | فقط چون کلید را جا گذاشته بودم، مجبور شدم دو ساعت بیرون منتظر بمانم.
+ex: 日本語ができない{ばかりに}、いい仕事を逃した。 | I missed out on a good job just because I couldn't speak Japanese. | فقط به این خاطر که ژاپنی بلد نبودم، کار خوبی را از دست دادم.
+q: 一言よけいなことを言った{ばかりに / うえは / とおりに / ついでに}、彼を怒らせてしまった。 | Just because I said one word too many, I made him angry. | فقط به خاطر یک حرف اضافه، او را عصبانی کردم.
+# G-N2-002 | 〜からには / 〜以上(は) / 〜上は
+books: pd-n2, mo-n2
+form: plain form + からには / 以上（は） / V-dictionary・V-た + 上は
+en: now that; since (one must)
+fa: حالا که؛ وقتی قرار شده …
+note-en: The first part is settled, so duty, will or advice naturally follows. 上は is the most formal.
+note-fa: بخش اول قطعی است، پس وظیفه، تصمیم یا توصیه‌ای طبیعی به دنبالش می‌آید. 上は رسمی‌ترین است.
+ex: 約束した{からには}、必ず守ります。 | Since I promised, I will certainly keep my word. | حالا که قول داده‌ام، حتماً به آن عمل می‌کنم.
+ex: 学生である{以上}、勉強を第一に考えるべきだ。 | As long as you're a student, you should put your studies first. | وقتی دانشجو هستید، باید درس را در اولویت بگذارید.
+q: 試合に出る{からには / からといって / ばかりか / どころか}、勝ちたい。 | Now that I'm playing in the match, I want to win. | حالا که در مسابقه شرکت می‌کنم، می‌خواهم ببرم.
+see: G-N3-041
+# G-N2-003 | 〜ことから
+books: pd-n2
+form: plain form / な-adj な / N である + ことから
+en: from the fact that
+fa: از آنجا که؛ به این دلیل که
+note-en: Gives the grounds for a judgement or the origin of a name.
+note-fa: مبنای یک نتیجه‌گیری یا منشأ یک نام را می‌گوید.
+ex: 形が星に似ている{ことから}、この名前がついた。 | It got this name because its shape resembles a star. | چون شکلش شبیه ستاره است، این نام را گرفته.
+ex: 指紋が同じだった{ことから}、犯人がわかった。 | The culprit was identified because the fingerprints matched. | از یکی بودن اثر انگشت‌ها، مجرم شناسایی شد.
+q: 富士山がよく見える{ことから / ことに / ことなく / ものなら}、ここは「富士見町」と呼ばれている。 | This place is called "Fujimi-cho" because Mt. Fuji can be seen well from here. | چون کوه فوجی از اینجا خوب دیده می‌شود، اینجا را «فوجیمی‌چو» می‌نامند.
+see: G-N2-004
+# G-N2-004 | 〜ことだから
+books: pd-n2, mo-n2
+form: Nの + ことだから
+en: knowing (someone), being who they are
+fa: از … جز این انتظار نمی‌رود؛ با شناختی که از … داریم
+note-en: A guess based on what everyone knows about a person's character or habits.
+note-fa: حدسی بر پایهٔ اخلاق یا عادت شناخته‌شدهٔ یک نفر است.
+ex: 時間に正確な彼の{ことだから}、もうすぐ来るでしょう。 | He's so punctual that he'll surely be here soon. | با شناختی که از وقت‌شناسی او داریم، حتماً همین الان‌ها می‌رسد.
+ex: 優しい母の{ことだから}、きっと許してくれる。 | Knowing how kind my mother is, she'll surely forgive me. | مادر مهربانی که من می‌شناسم، حتماً مرا می‌بخشد.
+q: まじめな山田さんの{ことだから / ことなく / ものだから / ばかりに}、宿題を忘れるはずがない。 | Knowing how serious Yamada is, there's no way they'd forget the homework. | با شناختی که از یامادای درس‌خوان داریم، محال است تکلیفش را فراموش کند.
+see: G-N2-003, G-N3-040
+# G-N2-005 | 〜につき
+books: pd-n2, mo-n2
+form: N + につき
+en: due to (in notices); per
+fa: به علتِ (در اطلاعیه)؛ برای هر
+note-en: A short, stiff reason for signs and letters. After a number it means "per".
+note-fa: دلیلی کوتاه و خشک برای تابلو و نامه است. بعد از عدد یعنی «به ازای هر».
+ex: 工事中{につき}、足元にご注意ください。 | Construction in progress: please watch your step. | به علت عملیات عمرانی، مراقب زیر پایتان باشید.
+ex: 駐車料金は、一時間{につき}三百円です。 | Parking is 300 yen per hour. | هزینهٔ پارکینگ ساعتی ۳۰۰ ین است.
+q: 本日は祝日{につき / につけ / にして / にしろ}、休業いたします。 | We are closed today due to the national holiday. | امروز به علت تعطیلی رسمی بسته هستیم.
+# G-N2-006 | 〜だけあって / 〜だけに
+books: pd-n2, mo-n2
+form: plain form / な-adj な / N + だけあって / だけに
+en: as one would expect from; precisely because
+fa: الحق که؛ درست چون
+note-en: だけあって praises: the result matches the reputation. だけに is wider: because of that, the effect is all the stronger, good or bad.
+note-fa: だけあって تحسین است: نتیجه در حد شهرت است. だけに گسترده‌تر است: درست به همین دلیل اثرش بیشتر است، خوب یا بد.
+ex: 一流ホテル{だけあって}、サービスがすばらしい。 | As you'd expect of a top hotel, the service is superb. | الحق که هتل درجه‌یکی است؛ خدماتش عالی است.
+ex: 期待していた{だけに}、負けたときはがっかりした。 | Precisely because I had high hopes, I was crushed when we lost. | درست چون امید زیادی داشتم، وقتی باختیم خیلی دلسرد شدم.
+q: 彼は十年も住んでいる{だけあって / ばかりに / くせに / からといって}、この町に詳しい。 | Having lived here ten years, he naturally knows this town well. | ده سال است اینجا زندگی می‌کند و الحق این شهر را خوب می‌شناسد.
+see: G-N2-071
+# G-N2-007 | あまりの〜に
+books: mo-n2
+form: あまりの + N (degree) + に
+en: so (extreme) that
+fa: از شدتِ …
+note-en: The degree was beyond normal, so something happened. The noun often ends in さ.
+note-fa: شدت چیزی از حد عادی گذشته و باعث اتفاقی شده است. اسم اغلب به さ ختم می‌شود.
+ex: {あまりの暑さに}、頭が痛くなった。 | It was so hot that I got a headache. | از شدت گرما سردرد گرفتم.
+ex: {あまりのおいしさに}、二杯も食べてしまった。 | It was so delicious that I had two bowls. | آن‌قدر خوشمزه بود که دو کاسه خوردم.
+q: {あまりの痛さに / 痛いあまりの / あまりに痛さの / 痛さほどに}、声も出なかった。 | It hurt so much that I couldn't even cry out. | از شدت درد حتی صدایم درنمی‌آمد.
+see: G-N3-042
+
+== N2-02 | True, but … | درست است، ولی …
+# G-N2-008 | 〜ものの
+books: pd-n2
+form: plain form / な-adj な + ものの
+en: although (but in reality)
+fa: هرچند که
+note-en: Admits a fact, then says things did not go as that fact would suggest. More written than けれど.
+note-fa: واقعیتی را می‌پذیرد و بعد می‌گوید کار آن‌طور که انتظار می‌رفت پیش نرفت. نوشتاری‌تر از けれど است.
+ex: 本を買った{ものの}、まだ一ページも読んでいない。 | I bought the book, but I haven't read a single page yet. | کتاب را خریدم، ولی هنوز یک صفحه هم نخوانده‌ام.
+ex: 頭ではわかっている{ものの}、なかなか実行できない。 | I understand it in my head, but I can't quite put it into practice. | خودم می‌دانم چه باید بکنم، اما عمل کردن به آن سخت است.
+q: 免許は取った{ものの / ものなら / ものか / ものだから}、一度も運転したことがない。 | I got my license, but I've never once driven. | گواهینامه گرفته‌ام، ولی حتی یک بار هم رانندگی نکرده‌ام.
+see: G-N2-009
+# G-N2-009 | 〜とはいうものの / 〜とはいえ
+books: mo-n2
+form: plain form / N + とはいうものの / とはいえ
+en: that said; although it is true that
+fa: با این حال؛ هرچند …
+note-en: Accepts what was said, then limits it. Both also open a new sentence.
+note-fa: گفتهٔ پیشین را می‌پذیرد و بعد محدودش می‌کند. هر دو می‌توانند جملهٔ تازه را هم آغاز کنند.
+ex: 春{とはいえ}、朝はまだ寒い。 | It may be spring, but the mornings are still cold. | هرچند بهار است، صبح‌ها هنوز سرد است.
+ex: 自由な仕事だ{とはいうものの}、責任は重い。 | It's a flexible job, but the responsibility is heavy. | کار آزادی است، با این حال مسئولیتش سنگین است.
+q: 退院した{とはいえ / とあれば / といえば / としたら}、まだ無理はできない。 | Although I'm out of the hospital, I still can't overdo it. | هرچند از بیمارستان مرخص شده‌ام، هنوز نباید به خودم فشار بیاورم.
+see: G-N2-008
+# G-N2-010 | 〜からといって
+books: pd-n2, mo-n2
+form: plain form + からといって
+en: just because … (doesn't mean)
+fa: صرف اینکه … دلیل نمی‌شود
+note-en: The reason is not enough for the conclusion. It is followed by わけではない, とは限らない or a warning.
+note-fa: آن دلیل برای چنین نتیجه‌ای کافی نیست. بعدش わけではない، とは限らない یا هشدار می‌آید.
+ex: 安い{からといって}、買いすぎてはいけない。 | You shouldn't buy too much just because it's cheap. | فقط چون ارزان است، نباید زیادی خرید کنید.
+ex: 日本に住んだ{からといって}、日本語が話せるようになるわけではない。 | Living in Japan doesn't in itself mean you'll be able to speak Japanese. | صرف زندگی در ژاپن باعث نمی‌شود ژاپنی حرف زدن یاد بگیرید.
+q: お金がある{からといって / からこそ / からには / ことから}、幸せだとは限らない。 | Just because you have money doesn't mean you're happy. | صرف پول داشتن، خوشبختی نمی‌آورد.
+see: G-N3-073, G-N2-105
+# G-N2-011 | 〜つつ(も)
+books: pd-n2, mo-n2
+form: V-stem + つつ（も）
+en: while; even though (one feels)
+fa: در حالی که؛ با اینکه
+note-en: A literary ながら. With も, or with verbs like 思う and 知る, it admits a contradiction in oneself.
+note-fa: شکل ادبیِ ながら است. همراه も یا با فعل‌هایی مثل 思う و 知る، تناقضی را در خود گوینده بیان می‌کند.
+ex: 悪いと知り{つつ}、うそをついてしまった。 | I told a lie even though I knew it was wrong. | با اینکه می‌دانستم کار بدی است، دروغ گفتم.
+ex: 将来のことを考え{つつ}、大学を選んだ。 | I chose my university while thinking about the future. | با فکر کردن به آینده، دانشگاهم را انتخاب کردم.
+q: 早く寝ようと思い{つつも / っぱなしで / かけに / きって}、つい動画を見てしまう。 | I mean to go to bed early, and yet I end up watching videos. | با اینکه می‌خواهم زود بخوابم، باز سرگرم دیدن ویدئو می‌شوم.
+see: G-N2-012, G-N2-036
+# G-N2-012 | 〜ながら(も)
+books: mo-n2
+form: V-stem / V-ない / い-adj / N・な-adj + ながら（も）
+en: although, while (contrast)
+fa: با وجود اینکه
+note-en: Not "at the same time" but "in spite of": 狭いながらも, 残念ながら.
+note-fa: اینجا معنی «هم‌زمان» ندارد، بلکه یعنی «با وجود»: 狭いながらも، 残念ながら.
+ex: 狭い{ながらも}、楽しいわが家だ。 | Small as it is, it's a happy home. | با اینکه کوچک است، خانهٔ شادی داریم.
+ex: 彼は本当のことを知り{ながら}、何も言わなかった。 | He knew the truth and yet said nothing. | با اینکه حقیقت را می‌دانست، چیزی نگفت.
+q: 残念{ながら / つつ / ものの / くせに}、明日の会には出席できません。 | Unfortunately, I can't attend tomorrow's gathering. | متأسفانه نمی‌توانم در مراسم فردا شرکت کنم.
+see: G-N2-011, G-N5-045
+# G-N2-013 | 〜にしても / 〜にしろ / 〜にせよ
+books: pd-n2, mo-n2
+form: plain form / N + にしても / にしろ / にせよ
+en: even if; whether … or …
+fa: حتی اگر؛ چه … چه …
+note-en: Grants a case and still makes the point. Repeated, it means "whether A or B". にせよ is the most formal.
+note-fa: موردی را می‌پذیرد و باز حرف خود را می‌زند. وقتی تکرار شود یعنی «چه این، چه آن». にせよ رسمی‌ترین است.
+ex: 断る{にしても}、言い方に気をつけたほうがいい。 | Even if you're going to refuse, you should watch how you say it. | حتی اگر قرار است رد کنید، بهتر است مراقب لحنتان باشید.
+ex: 行く{にせよ}行かないにせよ、早く連絡してください。 | Whether you're going or not, please let me know soon. | چه می‌روید چه نمی‌روید، زودتر خبر بدهید.
+q: 冗談{にしても / において / につき / にとって}、言っていいことと悪いことがある。 | Even as a joke, there are things you can say and things you can't. | حتی به شوخی هم، هر حرفی را نمی‌شود زد.
+see: G-N3-048
+
+== N2-03 | Before, after and right then | پیش، پس و همان لحظه
+# G-N2-014 | 〜か〜ないかのうちに
+books: pd-n2, mo-n2
+form: V-dictionary・V-た + か + V-ない + かのうちに
+en: no sooner … than
+fa: هنوز … نشده بود که
+note-en: The next thing starts almost before the first is over. The same verb is repeated.
+note-fa: هنوز اولی درست تمام نشده، بعدی شروع می‌شود. همان فعل تکرار می‌شود.
+ex: 布団に入るか{入らないかのうちに}、眠ってしまった。 | I was asleep almost before I got into bed. | هنوز درست زیر پتو نرفته بودم که خوابم برد.
+ex: 食べ終わるか{終わらないかのうちに}、弟は遊びに出かけた。 | My little brother was off to play almost before he'd finished eating. | برادر کوچکم هنوز غذایش تمام نشده بود که برای بازی بیرون رفت.
+q: ベルが鳴るか{鳴らないかのうちに / 鳴らないうちにも / 鳴ったかのように / 鳴るまいか}、学生たちは席を立った。 | The bell had hardly rung when the students left their seats. | هنوز زنگ درست نخورده بود که دانش‌آموزها بلند شدند.
+see: G-N2-015, G-N3-050
+# G-N2-015 | 〜(か)と思うと / 〜(か)と思ったら
+books: pd-n2
+form: V-た + (か)と思うと / (か)と思ったら
+en: just when … (something else)
+fa: تا … ، یک‌دفعه …
+note-en: A quick, surprising change that the speaker observes. Not used about oneself.
+note-fa: تغییر سریع و غافلگیرکننده‌ای است که گوینده می‌بیند. دربارهٔ خود گوینده به کار نمی‌رود.
+ex: 泣いた{かと思うと}、赤ちゃんはもう笑っている。 | One moment the baby was crying, and now it's already laughing. | نوزاد تا همین الان گریه می‌کرد، حالا دارد می‌خندد.
+ex: 空が暗くなった{と思ったら}、大雨が降り出した。 | The sky went dark, and the next moment it was pouring. | تا آسمان تیره شد، یک‌دفعه باران تندی گرفت.
+q: 帰ってきた{かと思うと / かのように / からには / うえは}、息子はすぐまた出て行った。 | My son had hardly come home when he went straight out again. | پسرم تا از راه رسید، دوباره زد بیرون.
+see: G-N2-014
+# G-N2-016 | 〜て以来
+books: pd-n2, mo-n2
+form: V-て + 以来 / N + 以来
+en: ever since
+fa: از وقتی که؛ از زمانِ … تا حالا
+note-en: A state has continued from that point until now.
+note-fa: حالتی از آن زمان تا امروز ادامه داشته است.
+ex: 卒業して{以来}、先生に会っていない。 | I haven't seen my teacher since graduation. | از وقتی فارغ‌التحصیل شدم، معلمم را ندیده‌ام.
+ex: 日本に来て{以来}、毎日日記をつけている。 | I've kept a diary every day since I came to Japan. | از وقتی به ژاپن آمده‌ام، هر روز خاطرات می‌نویسم.
+q: 引っ越して{以来 / 次第 / 以上 / 途中}、一度も前の町に行っていない。 | I haven't been back to my old town once since I moved. | از وقتی اسباب‌کشی کرده‌ام، یک بار هم به شهر قبلی نرفته‌ام.
+# G-N2-017 | 〜に際して / 〜にあたって
+books: pd-n2, mo-n2
+form: V-dictionary / N + に際して / にあたって
+en: on the occasion of, when (formal)
+fa: به هنگامِ؛ در آستانهٔ
+note-en: Used at an important, one-time moment such as a wedding, an opening or a contract. にあたって looks ahead with preparation.
+note-fa: برای لحظه‌ای مهم و خاص مثل عروسی، افتتاح یا قرارداد به کار می‌رود. にあたって نگاهی به آینده و آماده شدن دارد.
+ex: 契約{に際して}、いくつか確認したいことがあります。 | Before we sign the contract, there are a few things I'd like to confirm. | به هنگام عقد قرارداد، چند نکته هست که می‌خواهم مطمئن شوم.
+ex: 新しい年を迎える{にあたって}、目標を立てた。 | I set myself a goal for the new year. | در آستانهٔ سال نو برای خودم هدف تعیین کردم.
+q: 留学する{にあたって / につれて / にすぎず / にしては}、先輩から助言をもらった。 | Ahead of studying abroad, I got advice from a senior student. | در آستانهٔ رفتن به خارج برای تحصیل، از سال‌بالایی‌ام راهنمایی گرفتم.
+see: G-N3-053, G-N2-018
+# G-N2-018 | 〜に先立って / 〜に先立ち
+books: pd-n2, mo-n2
+form: V-dictionary / N + に先立って / に先立ち
+en: prior to
+fa: پیش از (به‌عنوان مقدمه)
+note-en: Something is done first as preparation for a bigger event.
+note-fa: کاری را پیش از رویدادی بزرگ‌تر و برای آماده‌سازی انجام می‌دهند.
+ex: 開会{に先立ちまして}、皆様にお知らせがあります。 | Before we open the meeting, we have an announcement for you all. | پیش از آغاز مراسم، اطلاعیه‌ای برای حضار داریم.
+ex: 映画の公開{に先立って}、主演の俳優が来日した。 | The lead actor came to Japan ahead of the film's release. | پیش از اکران فیلم، بازیگر نقش اول به ژاپن آمد.
+q: 工事を始める{に先立って / に限って / に反して / にわたって}、住民への説明会が開かれた。 | Prior to starting construction, a briefing was held for residents. | پیش از شروع ساخت‌وساز، جلسهٔ توضیحی برای اهالی برگزار شد.
+see: G-N2-017
+# G-N2-019 | 〜折(に)
+books: pd-n1, mo-n2
+form: V-dictionary / V-た / Nの + 折（に）
+en: when, on the occasion (polite)
+fa: وقتی که؛ در فرصتی که (مؤدبانه)
+note-en: A graceful とき for letters and greetings, about a good opportunity.
+note-fa: شکل مؤدبانه و لطیفِ とき برای نامه و احوالپرسی است و به فرصتی خوب اشاره دارد.
+ex: お近くにお越しの{折には}、ぜひお立ち寄りください。 | When you're in the area, please do drop by. | هر وقت گذرتان به این طرف‌ها افتاد، حتماً سری بزنید.
+ex: 先日お目にかかった{折に}、お話ししたとおりです。 | It's as I told you when we met the other day. | همان‌طور است که چند روز پیش هنگام دیدار عرض کردم.
+q: 次に帰国する{折に / 末に / 際で / 途端に}、ゆっくりお会いしましょう。 | Let's take our time and meet when I'm next back home. | دفعهٔ بعد که به کشور برگشتم، سر فرصت همدیگر را ببینیم.
+see: G-N3-053
+# G-N2-020 | 〜てからでないと / 〜てからでなければ
+books: pd-n2
+form: V-て + からでないと / からでなければ
+en: not until after
+fa: تا وقتی … نکنیم، نمی‌شود
+note-en: The first step is required. The second half is negative or says there is a problem.
+note-fa: قدم اول لازم است. نیمهٔ دوم منفی است یا از مشکلی خبر می‌دهد.
+ex: 宿題をし{てからでないと}、遊びに行けないよ。 | You can't go out and play until you've done your homework. | تا تکلیفت را انجام ندهی، نمی‌توانی بروی بازی.
+ex: 実物を見{てからでなければ}、買うかどうか決められません。 | I can't decide whether to buy it until I've seen the real thing. | تا از نزدیک نبینم، نمی‌توانم تصمیم بگیرم بخرم یا نه.
+q: 上司に相談し{てからでないと / て以来 / たとたんに / たついでに}、お返事できません。 | I can't give you an answer until I've consulted my boss. | تا با رئیسم مشورت نکنم، نمی‌توانم جواب بدهم.
+see: G-N3-056, G-N2-074
+
+== N2-04 | Only, not only | فقط و نه فقط
+# G-N2-021 | 〜に限り / 〜に限って
+books: pd-n2, mo-n2
+form: N + に限り / に限って
+en: only for; (of all times) just when
+fa: فقط برای؛ درست همان موقع که
+note-en: に限り sets an exception in notices. に限って complains about bad timing, or shows trust: うちの子に限って.
+note-fa: に限り در اطلاعیه‌ها استثنا می‌گذارد. に限って از بدموقع بودن گله می‌کند یا اعتماد را می‌رساند: うちの子に限って.
+ex: 本日{に限り}、全品半額です。 | Today only, everything is half price. | فقط امروز همهٔ اجناس نصف قیمت است.
+ex: 急いでいる日{に限って}、電車が遅れる。 | The train is late on just the days when I'm in a hurry. | درست همان روزهایی که عجله دارم، قطار دیر می‌کند.
+q: 傘を持っていない日{に限って / につき / にわたって / にかけて}、雨が降る。 | It always rains on just the days I don't have an umbrella. | درست همان روزهایی که چتر ندارم، باران می‌آید.
+see: G-N2-022
+# G-N2-022 | 〜に限らず
+books: pd-n2
+form: N + に限らず
+en: not limited to, not only
+fa: نه فقط
+note-en: The same is true of a wider group. も usually follows.
+note-fa: موضوع دربارهٔ گروه بزرگ‌تری هم درست است. معمولاً بعدش も می‌آید.
+ex: 子ども{に限らず}、大人もこのゲームに夢中だ。 | Not only children but adults too are hooked on this game. | نه فقط بچه‌ها، بزرگ‌ترها هم شیفتهٔ این بازی شده‌اند.
+ex: この店は、週末{に限らず}いつも混んでいる。 | This shop is always crowded, not just on weekends. | این مغازه نه فقط آخر هفته، بلکه همیشه شلوغ است.
+q: 日本{に限らず / に限り / につけ / に先立ち}、世界中で物価が上がっている。 | Prices are rising all over the world, not just in Japan. | نه فقط در ژاپن، در سراسر دنیا قیمت‌ها بالا می‌رود.
+see: G-N2-021, G-N2-024
+# G-N2-023 | 〜限り(は) / 〜ない限り
+books: pd-n2, mo-n2
+form: V-dictionary / V-た / V-ない + 限り（は） / Nの + 限り
+en: as long as; unless; as far as
+fa: تا وقتی که؛ مگر اینکه؛ تا جایی که
+note-en: The limit within which something holds. With 知る, 見る and 聞く it means "as far as I know, see, hear".
+note-fa: محدوده‌ای است که چیزی در آن صادق است. با 知る، 見る و 聞く یعنی «تا جایی که می‌دانم، می‌بینم، شنیده‌ام».
+ex: 体が動く{限り}、仕事を続けたい。 | I want to keep working as long as my body lets me. | تا وقتی بدنم یاری کند، می‌خواهم کار کنم.
+ex: 謝らない{限り}、彼を許さない。 | I won't forgive him unless he apologizes. | تا وقتی عذرخواهی نکند، او را نمی‌بخشم.
+q: 私の知る{限り / ばかり / 次第 / くらい}、彼は一度も休んだことがない。 | As far as I know, he has never once taken a day off. | تا جایی که من می‌دانم، او حتی یک روز هم غیبت نکرده است.
+see: G-N2-074
+# G-N2-024 | 〜のみならず
+books: pd-n2
+form: plain form / N (である) + のみならず
+en: not only … but also (formal)
+fa: نه‌تنها … بلکه
+note-en: The written form of だけでなく.
+note-fa: شکل نوشتاریِ だけでなく است.
+ex: 彼は作家である{のみならず}、医者でもある。 | He is not only a writer but also a doctor. | او نه‌تنها نویسنده، بلکه پزشک هم هست.
+ex: この歌は、国内{のみならず}海外でも人気がある。 | This song is popular not only at home but abroad too. | این ترانه نه‌تنها در داخل، بلکه در خارج هم محبوب است.
+q: この薬は、効果がない{のみならず / にすぎず / に限り / ものの}、体に害もある。 | This medicine is not only ineffective but also harmful to the body. | این دارو نه‌تنها اثری ندارد، بلکه برای بدن ضرر هم دارد.
+see: G-N3-033, G-N2-022
+# G-N2-025 | 〜はもとより
+books: pd-n2, mo-n2
+form: N + はもとより
+en: not to mention, let alone
+fa: … که جای خود دارد، … هم
+note-en: A formal はもちろん.
+note-fa: شکل رسمیِ はもちろん است.
+ex: 入院中は、家族{はもとより}、友人にも助けられた。 | While I was in the hospital, my friends helped me too, not to mention my family. | در دوران بستری، خانواده که جای خود دارد، دوستانم هم کمکم کردند.
+ex: この町は、休日{はもとより}、平日も観光客が多い。 | This town has many tourists on weekdays too, to say nothing of holidays. | این شهر روزهای تعطیل که هیچ، روزهای عادی هم پر از گردشگر است.
+q: 彼は漢字{はもとより / をもとに / のもとで / どころで}、ひらがなも読めない。 | He can't even read hiragana, let alone kanji. | او کانجی که هیچ، هیراگانا هم نمی‌تواند بخواند.
+see: G-N3-032, G-N2-026
+# G-N2-026 | 〜どころか
+books: pd-n2, mo-n2
+form: plain form / な-adj (な) / N + どころか
+en: far from; let alone
+fa: … که هیچ، حتی …
+note-en: Reality is the opposite of what you might think, or goes much further.
+note-fa: واقعیت برعکس تصور شماست یا خیلی از آن فراتر می‌رود.
+ex: 休む{どころか}、昼ご飯を食べる時間もなかった。 | Far from resting, I didn't even have time to eat lunch. | استراحت که هیچ، حتی وقت ناهار خوردن هم نداشتم.
+ex: 薬を飲んだのに、治る{どころか}悪くなった。 | I took the medicine, but far from getting better, I got worse. | دارو خوردم، ولی خوب که نشدم هیچ، بدتر هم شدم.
+q: 貯金{どころか / につき / をもとに / にそって}、今月の家賃さえ払えない。 | Far from having savings, I can't even pay this month's rent. | پس‌انداز که هیچ، حتی اجارهٔ این ماه را هم نمی‌توانم بدهم.
+see: G-N2-025, G-N2-043
+# G-N2-027 | 〜すら
+books: mo-n2, pd-n1
+form: N (+ particle) + すら
+en: even (literary)
+fa: حتی (نوشتاری)
+note-en: A stiffer さえ, mostly in negative sentences.
+note-fa: شکل رسمی‌تر さえ است و بیشتر در جمله‌های منفی می‌آید.
+ex: 忙しすぎて、寝る時間{すら}ない。 | I'm so busy that I don't even have time to sleep. | آن‌قدر سرم شلوغ است که حتی وقت خواب هم ندارم.
+ex: 彼の名前{すら}思い出せなかった。 | I couldn't even remember his name. | حتی نامش را هم به یاد نیاوردم.
+q: そんなことは、子どもで{すら / こそ / のみ / ほど}知っている。 | Even a child knows that. | این را حتی بچه هم می‌داند.
+see: G-N3-036
+
+== N2-05 | Whatever the case | در هر حال
+# G-N2-028 | 〜をめぐって
+books: pd-n2, mo-n2
+form: N + をめぐって / をめぐる N
+en: over, concerning (a dispute)
+fa: بر سرِ
+note-en: People argue, compete or spread rumors around one issue.
+note-fa: مردم بر سر موضوعی بحث یا رقابت می‌کنند یا شایعه می‌سازند.
+ex: 新しい空港の建設{をめぐって}、意見が分かれている。 | Opinions are divided over the construction of the new airport. | بر سر ساخت فرودگاه جدید اختلاف نظر هست.
+ex: 遺産{をめぐる}争いが続いている。 | The fight over the inheritance goes on. | دعوا بر سر ارث همچنان ادامه دارد.
+q: ごみ処理場の場所{をめぐって / を兼ねて / をこめて / を頼りに}、住民と市が対立している。 | Residents and the city are in conflict over the location of the waste plant. | اهالی و شهرداری بر سر محل تأسیسات زباله با هم اختلاف دارند.
+see: G-N3-002
+# G-N2-029 | 〜にかかわらず
+books: pd-n2
+form: N / V-dictionary V-ない + にかかわらず
+en: regardless of
+fa: صرف‌نظر از
+note-en: The result is the same in any case. Often with pairs: 降る降らないにかかわらず. Don't mix it up with にもかかわらず (despite).
+note-fa: نتیجه در هر حال یکی است. اغلب با جفت‌ها می‌آید: 降る降らないにかかわらず. با にもかかわらず (با وجودِ) اشتباه نگیرید.
+ex: 天気{にかかわらず}、大会は行われます。 | The tournament will be held whatever the weather. | مسابقات صرف‌نظر از وضع هوا برگزار می‌شود.
+ex: 参加するしない{にかかわらず}、返事をください。 | Please reply whether or not you will take part. | چه شرکت می‌کنید چه نه، لطفاً جواب بدهید.
+q: 金額の大小{にかかわらず / にもまして / につれて / をめぐって}、寄付は歓迎します。 | Donations are welcome regardless of the amount. | کمک‌ها صرف‌نظر از مبلغ پذیرفته می‌شود.
+see: G-N3-097, G-N3-100
+# G-N2-030 | 〜もかまわず
+books: pd-n2
+form: N / V-dictionary の + もかまわず
+en: without caring about
+fa: بی‌اعتنا به
+note-en: Someone acts without minding what would normally bother people: eyes, rain, dirt.
+note-fa: کسی بی‌اعتنا به چیزی که معمولاً دیگران را آزار می‌دهد رفتار می‌کند: نگاه مردم، باران، کثیفی.
+ex: 人目{もかまわず}、彼は大声で泣いた。 | He cried out loud, not caring who saw. | بی‌اعتنا به نگاه مردم، بلندبلند گریه کرد.
+ex: 雨にぬれるの{もかまわず}、子どもたちは遊んでいる。 | The children are playing, not caring that they're getting wet. | بچه‌ها بی‌اعتنا به خیس شدن زیر باران بازی می‌کنند.
+q: 服が汚れるの{もかまわず / も限らず / もめぐって / も先立って}、彼は川に飛び込んだ。 | He jumped into the river without caring that his clothes would get dirty. | بی‌اعتنا به کثیف شدن لباسش، پرید توی رودخانه.
+# G-N2-031 | 〜はともかく / 〜はさておき
+books: pd-n2
+form: N + はともかく（として） / はさておき
+en: setting … aside
+fa: … به کنار؛ حالا … بماند
+note-en: Puts one matter aside to stress a more important one.
+note-fa: موضوعی را کنار می‌گذارد تا بر موضوع مهم‌تری تأکید کند.
+ex: 味{はともかく}、見た目はきれいにできた。 | Never mind the taste, at least it looks nice. | مزه‌اش به کنار، دست‌کم ظاهرش قشنگ شده.
+ex: 冗談{はさておき}、本題に入りましょう。 | Joking aside, let's get down to business. | شوخی به کنار، برویم سر اصل مطلب.
+q: 結果{はともかく / はおろか / に限り / をこめて}、一生懸命やったことが大切だ。 | The result aside, what matters is that you did your best. | نتیجه به کنار، مهم این است که تمام تلاشتان را کردید.
+# G-N2-032 | 〜につけ(て)
+books: pd-n2, mo-n2
+form: V-dictionary + につけ（て） / 何かにつけ
+en: whenever (a feeling comes)
+fa: هر بار که … (حسی دست می‌دهد)
+note-en: Seeing or hearing something always brings the same feeling. In pairs: いいにつけ悪いにつけ.
+note-fa: دیدن یا شنیدن چیزی هر بار همان احساس را زنده می‌کند. به شکل جفت: いいにつけ悪いにつけ.
+ex: この歌を聞く{につけ}、学生時代を思い出す。 | Whenever I hear this song, I think of my student days. | هر بار این آهنگ را می‌شنوم، یاد دوران دانشجویی می‌افتم.
+ex: 父は何か{につけて}、昔の話をする。 | My father brings up the old days at every turn. | پدرم به هر بهانه‌ای حرف قدیم‌ها را پیش می‌کشد.
+q: 戦争のニュースを見る{につけ / につき / にせよ / に際し}、心が痛む。 | It pains me whenever I see news of war. | هر بار که اخبار جنگ را می‌بینم، دلم به درد می‌آید.
+see: G-N3-052
+# G-N2-033 | 〜にかけては
+books: -
+form: N + にかけては
+en: when it comes to (a skill)
+fa: در زمینهٔ … (کسی به پایش نمی‌رسد)
+note-en: Praises an ability that is better than anyone else's.
+note-fa: از مهارتی تعریف می‌کند که از همه بهتر است.
+ex: 計算の速さ{にかけては}、彼にかなう者はいない。 | When it comes to quick arithmetic, no one can match him. | در سرعت حساب کردن، هیچ‌کس به پای او نمی‌رسد.
+ex: 料理{にかけては}、母が一番だ。 | When it comes to cooking, my mother is number one. | در آشپزی، مادرم از همه بهتر است.
+q: 魚の知識{にかけては / に際しては / につけては / に先立っては}、彼は専門家にも負けない。 | When it comes to knowledge of fish, he's a match for the experts. | در شناخت ماهی‌ها، او از متخصص‌ها هم کم ندارد.
+# G-N2-034 | 〜となると / 〜となれば
+books: mo-n2, pd-n1
+form: plain form / N + となると / となれば
+en: when it comes to; if it turns out that
+fa: وقتی پای … در میان باشد؛ اگر قرار باشد
+note-en: In that new or special situation, things naturally change.
+note-fa: در آن موقعیت تازه یا خاص، اوضاع طبیعتاً فرق می‌کند.
+ex: 彼が来ない{となると}、人数が足りない。 | If he isn't coming, we won't have enough people. | اگر قرار باشد او نیاید، تعدادمان کم می‌آید.
+ex: 車を買う{となれば}、駐車場も必要だ。 | If you're going to buy a car, you'll need a parking space too. | اگر پای خرید ماشین در میان باشد، پارکینگ هم لازم است.
+q: 結婚する{となると / ともなく / とばかりに / といった}、いろいろ準備が必要だ。 | When it comes to getting married, all kinds of preparations are needed. | وقتی پای ازدواج در میان باشد، کلی تدارک لازم است.
+see: G-N3-047
+
+== N2-06 | How it ended | سرانجامِ کار
+# G-N2-035 | 〜あげく / 〜末に
+books: pd-n2
+form: V-た / Nの + あげく（に） / 末（に）
+en: after (much) …, in the end
+fa: پس از کلی …، آخرش
+note-en: あげく ends badly after a lot of trouble. 末に is neutral: a result reached after a long process.
+note-fa: あげく پس از زحمت زیاد به نتیجه‌ای بد می‌رسد. 末に خنثی است: نتیجه‌ای پس از روندی طولانی.
+ex: さんざん迷った{あげく}、何も買わなかった。 | After agonizing over it, I ended up buying nothing. | پس از کلی دودلی، آخرش چیزی نخریدم.
+ex: 長い話し合いの{末に}、結論が出た。 | After long discussions, a conclusion was reached. | پس از گفت‌وگوهای طولانی، سرانجام به نتیجه رسیدند.
+q: 二時間も待たされた{あげく / とたん / うえは / 以来}、今日は休みだと言われた。 | After being kept waiting two hours, I was told they were closed today. | پس از دو ساعت معطلی، آخرش گفتند امروز تعطیل است.
+# G-N2-036 | 〜つつある
+books: pd-n2
+form: V-stem + つつある
+en: be in the process of
+fa: در حالِ … بودن (تغییر)
+note-en: A change is under way and moving toward completion. Written style.
+note-fa: تغییری در جریان است و رو به کامل شدن می‌رود. سبک نوشتاری دارد.
+ex: 町の景色は変わり{つつある}。 | The look of the town is changing. | چهرهٔ شهر در حال تغییر است.
+ex: 失われ{つつある}文化を守りたい。 | I want to protect a culture that is being lost. | می‌خواهم از فرهنگی که دارد از بین می‌رود محافظت کنم.
+q: 景気は少しずつ回復し{つつある / がちだ / ざるを得ない / っこない}。 | The economy is gradually recovering. | اقتصاد کم‌کم در حال بهبود است.
+see: G-N2-011
+# G-N2-037 | 〜きり
+books: pd-n2, mo-n1
+form: V-た + きり / N + きり
+en: since … (and nothing more); just
+fa: از وقتی … دیگر نه؛ فقط همین
+note-en: That was the last time, and what should follow never came. In speech it is often っきり.
+note-fa: آن بار آخر بود و چیزی که باید پس از آن می‌آمد، نیامد. در گفتار اغلب っきり است.
+ex: 彼とは去年会った{きり}だ。 | I haven't seen him since last year. | او را پارسال دیدم و دیگر ندیدم.
+ex: 朝、パンを一つ食べた{きり}で、何も食べていない。 | I had one piece of bread this morning and nothing since. | صبح فقط یک تکه نان خوردم و دیگر هیچ.
+q: 弟は朝出かけた{きり / ばかりに / 末に / 次第}、まだ帰ってこない。 | My little brother went out this morning and hasn't come back since. | برادر کوچکم صبح بیرون رفت و هنوز برنگشته.
+see: G-N2-016
+# G-N2-038 | 〜ずじまい
+books: mo-n2, pd-n1
+form: V-ない stem + ずじまい（だ） (する → せずじまい)
+en: end up not doing
+fa: آخرش … نشد که نشد
+note-en: You meant to do it, but the chance is gone.
+note-fa: قصد انجامش را داشتید، ولی فرصت از دست رفت.
+ex: 夏休みは、どこへも行か{ずじまいだった}。 | I ended up not going anywhere over the summer vacation. | تابستان آخرش هیچ جا نرفتیم.
+ex: 本当のことを言え{ずじまいで}、別れてしまった。 | We parted without my ever managing to tell the truth. | آخرش نتوانستم حقیقت را بگویم و از هم جدا شدیم.
+q: 借りた本は、結局読ま{ずじまい / ずにすみ / ないまい / ぬきり}で返した。 | In the end I returned the borrowed book without ever reading it. | کتابی را که قرض گرفته بودم، آخرش نخوانده پس دادم.
+# G-N2-039 | 〜抜く
+books: mo-n2
+form: V-stem + 抜く
+en: do to the very end
+fa: تا آخرِ کار پای … ایستادن
+note-en: You go through hardship and do not give up until it is done.
+note-fa: سختی را تحمل می‌کنیم و تا پایان دست نمی‌کشیم.
+ex: 最後まで走り{抜いた}選手に、大きな拍手が送られた。 | The runner who ran to the very end received loud applause. | دونده‌ای که تا خط پایان دوید، حسابی تشویق شد.
+ex: よく考え{抜いた}結果、会社を辞めることにした。 | After thinking it through thoroughly, I decided to quit the company. | پس از فکر کردنِ حسابی، تصمیم گرفتم از شرکت بروم.
+q: どんなに苦しくても、最後までやり{抜く / 残す / かける / 過ぎる}つもりだ。 | However hard it gets, I intend to see it through to the end. | هر چقدر هم سخت باشد، قصد دارم تا آخرش بروم.
+see: G-N3-058
+# G-N2-040 | 〜ずにすむ / 〜ないですむ
+books: pd-n2
+form: V-ない stem + ずにすむ / V-ない + ですむ
+en: get by without; not have to
+fa: دیگر لازم نشدن؛ کار به … نکشیدن
+note-en: Something troublesome turned out to be unnecessary.
+note-fa: کاری دردسرساز، دیگر لازم نشد.
+ex: 友だちが貸してくれたので、買わ{ずにすんだ}。 | My friend lent me one, so I didn't have to buy it. | دوستم قرض داد و دیگر لازم نشد بخرم.
+ex: 早く気がついたので、大きな事故になら{ずにすんだ}。 | It was noticed early, so it didn't turn into a major accident. | زود متوجه شدیم و کار به حادثهٔ بزرگی نکشید.
+q: 薬を飲んだおかげで、入院{せずにすんだ / せざるを得なかった / しかねない / したきりだ}。 | Thanks to the medicine, I didn't have to be hospitalized. | به لطف دارو، کارم به بستری شدن نکشید.
+see: G-N2-038
+
+== N2-07 | Possible or not | شدنی و نشدنی
+# G-N2-041 | 〜がたい
+books: pd-n2, mo-n1
+form: V-stem + がたい
+en: hard to (believe, accept)
+fa: به‌سختی می‌شود …
+note-en: The heart resists it. A few set verbs: 信じる, 許す, 理解する, 忘れる. For practical difficulty use にくい.
+note-fa: دل زیر بارش نمی‌رود. با چند فعل خاص می‌آید: 信じる، 許す، 理解する، 忘れる. برای سختیِ عملی にくい بیاورید.
+ex: あの正直な彼がうそをついたとは、信じ{がたい}。 | It's hard to believe that someone as honest as him told a lie. | باورش سخت است که آدم راستگویی مثل او دروغ گفته باشد.
+ex: 弱い者をいじめるのは、許し{がたい}行為だ。 | Bullying the weak is an unforgivable act. | آزار ضعیف‌ترها کاری نابخشودنی است.
+q: 子どもと過ごした時間は、忘れ{がたい / がちに / かねて / きって}思い出だ。 | The time I spent with the children is an unforgettable memory. | زمانی که با بچه‌ها گذراندم، خاطره‌ای فراموش‌نشدنی است.
+see: G-N4-052
+# G-N2-042 | 〜かねる / 〜かねない
+books: pd-n2, mo-n1
+form: V-stem + かねる / かねない
+en: cannot (politely); might well (something bad)
+fa: از … معذور بودن؛ بعید نیست که (اتفاق بد)
+note-en: かねる is a polite refusal. かねない looks negative but means "it could happen", always something bad.
+note-fa: かねる رد کردنِ مؤدبانه است. かねない ظاهراً منفی است، ولی یعنی «ممکن است پیش بیاید»، آن هم همیشه چیزی بد.
+ex: 申し訳ありませんが、そのご質問にはお答えし{かねます}。 | I'm sorry, but I'm unable to answer that question. | با عرض پوزش، از پاسخ دادن به این پرسش معذوریم.
+ex: そんな運転をしていたら、事故を起こし{かねない}。 | If you drive like that, you could well cause an accident. | با این طرز رانندگی، بعید نیست تصادف کنی.
+q: 毎日三時間しか寝ないと、病気になり{かねない / かねる / がたい / ようがない}。 | If you sleep only three hours a day, you may well fall ill. | اگر روزی فقط سه ساعت بخوابید، بعید نیست مریض شوید.
+see: G-N3-079
+# G-N2-043 | 〜どころではない
+books: pd-n2, mo-n1
+form: V-dictionary / N + どころではない
+en: no time for; anything but
+fa: وقتِ … نیست؛ جای … نیست
+note-en: The situation is too serious or busy for such a thing.
+note-fa: اوضاع آن‌قدر جدی یا شلوغ است که جای چنین کاری نیست.
+ex: 仕事が多すぎて、旅行{どころではない}。 | I have far too much work to even think of travel. | آن‌قدر کار دارم که فکر سفر را هم نمی‌توانم بکنم.
+ex: 隣がうるさくて、勉強する{どころではなかった}。 | The neighbors were so noisy that studying was out of the question. | همسایه آن‌قدر سروصدا داشت که درس خواندن ممکن نبود.
+q: 明日が試験なので、映画を見る{どころではない / にほかならない / に越したことはない / までもない}。 | The exam is tomorrow, so this is no time to watch a movie. | فردا امتحان است؛ الان وقت فیلم دیدن نیست.
+see: G-N2-026
+# G-N2-044 | 〜得る / 〜得ない
+books: pd-n2, mo-n1
+form: V-stem + 得る（うる・える） / 得ない（えない）
+en: can (happen); cannot possibly
+fa: امکان داشتن؛ ناممکن بودن
+note-en: About possibility, not personal skill. ありえない is the everyday example.
+note-fa: دربارهٔ احتمال است، نه توانایی شخصی. نمونهٔ روزمره‌اش ありえない است.
+ex: こういう事故は、どこでも起こり{得る}。 | This kind of accident can happen anywhere. | چنین حادثه‌ای هر جا ممکن است پیش بیاید.
+ex: 彼が犯人だなんて、あり{えない}。 | There's no way he's the culprit. | محال است او مجرم باشد.
+q: 地震はいつでも起こり{得る / かねる / 抜く / がたい}から、準備が必要だ。 | An earthquake can strike at any time, so we need to be prepared. | زلزله هر لحظه ممکن است رخ بدهد، پس باید آماده بود.
+# G-N2-045 | 〜ようがない
+books: pd-n2, mo-n1
+form: V-stem + ようがない / ようもない
+en: there is no way to
+fa: راهی برای … نیست
+note-en: You want to, but there is no means.
+note-fa: می‌خواهید، ولی هیچ راهی ندارد.
+ex: 電話番号がわからないので、連絡し{ようがない}。 | I don't know the phone number, so I have no way to get in touch. | شماره را نمی‌دانم و راهی برای تماس ندارم.
+ex: ここまで壊れていては、直し{ようがない}。 | It's so badly broken that there's no way to fix it. | این‌قدر که خراب شده، دیگر راهی برای تعمیرش نیست.
+q: 材料が何もないのでは、料理の作り{ようがない / がたい / かねない / つつある}。 | With no ingredients at all, there's no way to cook anything. | وقتی هیچ مواد اولیه‌ای نیست، راهی برای غذا پختن نیست.
+see: G-N2-046
+
+== N2-08 | Can't help it, need not | ناگزیر یا بی‌نیاز
+# G-N2-046 | 〜ざるを得ない
+books: pd-n2, mo-n1
+form: V-ない stem + ざるを得ない (する → せざるを得ない)
+en: have no choice but to
+fa: ناچار بودن به
+note-en: You don't want to, but circumstances leave no other way.
+note-fa: دلتان نمی‌خواهد، ولی شرایط راه دیگری باقی نمی‌گذارد.
+ex: 台風が来たので、大会は中止せ{ざるを得ない}。 | With the typhoon here, we have no choice but to cancel the tournament. | به خاطر طوفان ناچاریم مسابقات را لغو کنیم.
+ex: 上司に頼まれたら、引き受け{ざるを得ない}。 | If my boss asks me, I can't but accept. | اگر رئیسم بخواهد، ناچارم قبول کنم.
+q: 給料が下がったので、旅行はあきらめ{ざるを得ない / ずにすむ / っこない / かねない}。 | My pay was cut, so I have no choice but to give up on the trip. | حقوقم کم شده و ناچارم قید سفر را بزنم.
+see: G-N2-047, G-N3-075
+# G-N2-047 | 〜よりほかない / 〜ほかない
+books: mo-n2
+form: V-dictionary + （より）ほかない
+en: there is nothing for it but to
+fa: راهی جز … نیست
+note-en: A formal しかない.
+note-fa: شکل رسمیِ しかない است.
+ex: 電車が止まったのだから、待つ{よりほかない}。 | The trains have stopped, so there's nothing to do but wait. | قطارها ایستاده‌اند و راهی جز صبر کردن نیست.
+ex: 自分でやる{ほかない}と、覚悟を決めた。 | I made up my mind that I'd simply have to do it myself. | پذیرفتم که راهی جز این نیست که خودم انجامش بدهم.
+q: だれにも頼めないなら、一人でがんばる{よりほかない / どころではない / にすぎない / までもない}。 | If there's no one I can ask, I'll just have to do my best alone. | اگر از کسی نمی‌شود کمک خواست، راهی نیست جز اینکه تنهایی تلاش کنم.
+see: G-N3-075, G-N2-046
+# G-N2-048 | 〜ずにはいられない / 〜ないではいられない
+books: pd-n2, mo-n1
+form: V-ない stem + ずにはいられない / V-ない + ではいられない
+en: can't help doing
+fa: نمی‌توانم … نکنم؛ بی‌اختیار …
+note-en: The feeling is too strong to hold back.
+note-fa: احساس آن‌قدر قوی است که نمی‌شود جلویش را گرفت.
+ex: この映画を見ると、泣か{ずにはいられない}。 | I can't help crying when I watch this movie. | این فیلم را که می‌بینم، بی‌اختیار گریه‌ام می‌گیرد.
+ex: 困っている人を見ると、助け{ないではいられない}。 | When I see someone in trouble, I can't help but help them. | وقتی کسی را در دردسر می‌بینم، نمی‌توانم کمکش نکنم.
+q: 彼の話がおかしくて、笑わ{ずにはいられなかった / ずにすんだ / ざるを得た / ずじまいだった}。 | His story was so funny that I couldn't help laughing. | حرفش آن‌قدر بامزه بود که نمی‌توانستم نخندم.
+# G-N2-049 | 〜までもない
+books: pd-n2, mo-n1
+form: V-dictionary + までもない
+en: no need to (it's obvious or easy)
+fa: نیازی به … نیست (معلوم است)
+note-en: The matter is too small or too clear for that. 言うまでもない means "needless to say".
+note-fa: موضوع آن‌قدر کوچک یا روشن است که نیازی به آن کار نیست. 言うまでもない یعنی «ناگفته پیداست».
+ex: 健康が大切なのは、言う{までもない}。 | It goes without saying that health is important. | ناگفته پیداست که سلامتی مهم است.
+ex: この程度のけがなら、病院へ行く{までもない}。 | With an injury this minor, there's no need to go to the hospital. | برای زخمی به این کوچکی نیازی به بیمارستان رفتن نیست.
+q: 簡単なことなので、わざわざ会って話す{までもない / どころではない / よりほかない / にすぎない}。 | It's a simple matter, so there's no need to meet up to discuss it. | موضوع ساده‌ای است؛ نیازی نیست برایش قرار حضوری بگذاریم.
+see: G-N3-080
+# G-N2-050 | 〜ことなく
+books: pd-n2
+form: V-dictionary + ことなく
+en: without (ever) doing
+fa: بی‌آنکه
+note-en: A written ずに: something that might happen does not.
+note-fa: شکل نوشتاریِ ずに است: چیزی که ممکن بود رخ بدهد، رخ نمی‌دهد.
+ex: 彼は一日も休む{ことなく}、働き続けた。 | He kept on working without taking a single day off. | بی‌آنکه حتی یک روز تعطیل کند، به کار ادامه داد.
+ex: 失敗を恐れる{ことなく}、挑戦してほしい。 | I want you to take on challenges without fearing failure. | می‌خواهم بی‌آنکه از شکست بترسید، دست به کار شوید.
+q: 二人は、二度と会う{ことなく / ものなく / ことから / ことだから}この世を去った。 | The two left this world without ever meeting again. | آن دو بی‌آنکه بار دیگر همدیگر را ببینند، از دنیا رفتند.
+see: G-N3-103
+
+== N2-09 | When feelings overflow | وقتی احساس سرریز می‌شود
+# G-N2-051 | 〜てたまらない / 〜てしょうがない
+books: pd-n2, mo-n1
+form: V-て / い-adj くて / な-adj で + たまらない / しょうがない
+en: unbearably, so … I can't stand it
+fa: از شدتِ … طاقت نداشتن؛ خیلی زیاد
+note-en: A bodily or emotional state the speaker can hardly bear. For others add ようだ or らしい.
+note-fa: حالتی جسمی یا احساسی است که گوینده تاب آن را ندارد. برای دیگران ようだ یا らしい اضافه کنید.
+ex: 足がかゆく{てたまらない}。 | My foot is unbearably itchy. | پایم آن‌قدر می‌خارد که کلافه شده‌ام.
+ex: 試験の結果が気になっ{てしょうがない}。 | I'm dying to know the exam results. | مدام فکرم پیش نتیجهٔ امتحان است.
+q: 朝から何も食べていないので、おなかがすい{てたまらない / つつある / たものではない / てはじめてだ}。 | I haven't eaten since morning, so I'm unbearably hungry. | از صبح چیزی نخورده‌ام و از گرسنگی طاقتم طاق شده.
+see: G-N2-052
+# G-N2-052 | 〜てならない
+books: pd-n2, mo-n1
+form: V-て / い-adj くて / な-adj で + ならない
+en: can't help feeling
+fa: بی‌اختیار احساسِ … داشتن
+note-en: A feeling that rises by itself; more written than てたまらない. It goes well with 思える, 気がする, 残念だ.
+note-fa: احساسی است که خودبه‌خود بالا می‌آید و از てたまらない نوشتاری‌تر است. با 思える، 気がする و 残念だ خوب می‌نشیند.
+ex: 国に残した両親のことが、心配で{ならない}。 | I can't help worrying about my parents back home. | مدام نگران پدر و مادرم هستم که در وطن مانده‌اند.
+ex: もう二度と会えないような気がして{ならない}。 | I can't shake the feeling that we'll never meet again. | نمی‌توانم این حس را از خودم دور کنم که دیگر همدیگر را نمی‌بینیم.
+q: あと一点で負けたことが、悔しくて{ならない / いけない / すまない / 得ない}。 | I can't get over the frustration of losing by just one point. | از اینکه فقط با یک امتیاز باختم، خیلی حرص می‌خورم.
+see: G-N2-051
+# G-N2-053 | 〜ことに
+books: pd-n2
+form: V-た / い-adj / な-adj な + ことに
+en: to my (surprise, joy)
+fa: مایهٔ … اینکه
+note-en: Announces your feeling before the news itself: 驚いたことに, 残念なことに.
+note-fa: پیش از خود خبر، احساس شما را اعلام می‌کند: 驚いたことに، 残念なことに.
+ex: 驚いた{ことに}、二人は兄弟だった。 | To my surprise, the two were brothers. | در کمال تعجب، آن دو برادر بودند.
+ex: うれしい{ことに}、全員が合格した。 | I'm happy to say that everyone passed. | خوشبختانه همه قبول شدند.
+q: 不思議な{ことに / ものに / わりに / だけに}、朝起きたら痛みが消えていた。 | Strangely enough, the pain was gone when I woke up in the morning. | عجیب اینکه صبح که بیدار شدم، دردم رفته بود.
+# G-N2-054 | 〜ものだ (emotion)
+books: pd-n2, mo-n1
+form: plain form / い-adj + ものだ
+en: how …! (deep feeling)
+fa: چه … !؛ واقعاً چقدر …
+note-en: You look at something and feel wonder or emotion about it. よく〜ものだ shows admiration or amazement.
+note-fa: به چیزی نگاه می‌کنیم و شگفت‌زده یا متأثر می‌شویم. よく〜ものだ تحسین یا حیرت را می‌رساند.
+ex: 時がたつのは早い{ものだ}。 | How quickly time passes! | زمان چه زود می‌گذرد!
+ex: こんな小さな字を、よく書けた{ものだ}。 | It's amazing that anyone could write such tiny letters! | واقعاً چطور توانسته حروفی به این ریزی بنویسد!
+q: 十年前に比べると、この町もずいぶん変わった{ものだ / べきだ / までだ / ばかりか}。 | How much this town has changed compared with ten years ago! | این شهر در مقایسه با ده سال پیش چقدر عوض شده!
+see: G-N3-071, G-N2-055
+# G-N2-055 | 〜たいものだ / 〜てほしいものだ
+books: mo-n2
+form: V-stem + たいものだ / V-て + ほしいものだ
+en: how I would like to …
+fa: چقدر دلم می‌خواهد که
+note-en: A wish held for a long time, said with feeling.
+note-fa: آرزویی است دیرینه که با احساس بیان می‌شود.
+ex: いつか、宇宙から地球を見{たいものだ}。 | How I would love to see the Earth from space someday. | چقدر دلم می‌خواهد روزی زمین را از فضا ببینم.
+ex: 若い人には、もっと本を読ん{でほしいものだ}。 | I really wish young people would read more. | واقعاً دلم می‌خواهد جوان‌ها بیشتر کتاب بخوانند.
+q: 戦争のない世界に、早くなって{ほしいものだ / ならないものだ / たまらないものだ / かねないものだ}。 | How I wish the world would soon be free of war. | چقدر دلم می‌خواهد دنیا زودتر بی‌جنگ شود.
+see: G-N2-054, G-N2-056
+# G-N2-056 | 〜ないもの(だろう)か
+books: mo-n2
+form: V-ない (potential) + もの（だろう）か
+en: isn't there some way to …?
+fa: نمی‌شود یک جوری … ؟
+note-en: A strong wish for something that seems difficult. なんとか often comes first.
+note-fa: آرزویی قوی برای کاری است که سخت به نظر می‌رسد. اغلب اولش なんとか می‌آید.
+ex: なんとか、この問題を解決でき{ないものか}。 | Isn't there some way we can solve this problem? | نمی‌شود این مشکل را یک جوری حل کرد؟
+ex: もう少し、家賃が安くなら{ないものだろうか}。 | Couldn't the rent somehow be a little lower? | نمی‌شود اجاره یک کم پایین‌تر بیاید؟
+q: なんとか早く病気が治ら{ないものか / ないものだ / ずにすむか / ないことか}と、毎日祈っている。 | I pray every day that this illness might somehow be cured soon. | هر روز دعا می‌کنم که این بیماری یک جوری زودتر خوب شود.
+see: G-N2-055
+
+== N2-10 | Firm judgements | داوری قاطع
+# G-N2-057 | 〜に相違ない
+books: pd-n2, mo-n1
+form: plain form / N / な-adj + に相違ない
+en: there is no doubt that (formal)
+fa: بی‌تردید (رسمی)
+note-en: A stiffer に違いない, for reports and formal writing.
+note-fa: شکل رسمی‌ترِ に違いない است و در گزارش و نوشتهٔ رسمی می‌آید.
+ex: この絵は、彼の作品{に相違ない}。 | This picture is without doubt his work. | این تابلو بی‌تردید اثر اوست.
+ex: 犯人は、この窓から入った{に相違ない}。 | The culprit undoubtedly got in through this window. | مجرم بی‌تردید از همین پنجره وارد شده است.
+q: 足跡が残っている。だれかがここを通った{に相違ない / に越したことはない / までもない / に限る}。 | There are footprints. Someone has undoubtedly passed through here. | رد پا مانده است. بی‌تردید کسی از اینجا گذشته.
+see: G-N3-076
+# G-N2-058 | 〜にほかならない
+books: pd-n2
+form: N / plain form から + にほかならない
+en: is nothing but, is precisely
+fa: چیزی جز … نیست؛ دقیقاً به این دلیل است که
+note-en: Declares that this, and nothing else, is the essence or the reason.
+note-fa: با قاطعیت می‌گوید اصل مطلب یا دلیل، همین است و بس.
+ex: この成功は、皆さんの努力の結果{にほかならない}。 | This success is nothing other than the result of your efforts. | این موفقیت چیزی جز حاصل تلاش شما نیست.
+ex: 親が叱るのは、子どもを愛しているから{にほかならない}。 | Parents scold precisely because they love their children. | سرزنش پدر و مادر دقیقاً از سر عشق به فرزند است.
+q: 彼が勝てたのは、毎日練習を続けたから{にほかならない / までもない / にかかわらない / に越したことはない}。 | He was able to win precisely because he kept practicing every day. | برد او دقیقاً به این دلیل است که هر روز تمرین کرد.
+see: G-N2-059
+# G-N2-059 | 〜にすぎない
+books: pd-n2
+form: plain form / N（である） + にすぎない
+en: only, no more than
+fa: فقط؛ چیزی بیش از … نیست
+note-en: Says that something is small or not important.
+note-fa: می‌گوید چیزی کوچک یا کم‌اهمیت است.
+ex: それは、ただのうわさ{にすぎない}。 | That's nothing more than a rumor. | آن فقط یک شایعه است.
+ex: 私は、当然のことをした{にすぎません}。 | I only did what anyone should. | من فقط وظیفه‌ام را انجام دادم.
+q: 賛成した人は、全体の二割{にすぎない / に越したことはない / までもない / に限らない}。まだ少ない。 | Those in favor were only 20 percent of the total. That's still few. | موافقان فقط بیست درصد کل بودند. هنوز کم است.
+see: G-N2-058
+# G-N2-060 | 〜に越したことはない
+books: pd-n2, mo-n1
+form: V-dictionary / V-ない / い-adj / N（である） + に越したことはない
+en: it is best to, nothing beats
+fa: چه بهتر که؛ بهتر از این نمی‌شود که
+note-en: Common sense says this is best, even if it isn't strictly necessary.
+note-fa: عقل سلیم می‌گوید این بهتر است، حتی اگر واجب نباشد.
+ex: お金はある{に越したことはない}。 | It's always better to have money. | آدم پول داشته باشد که چه بهتر.
+ex: 何が起こるかわからないから、用心する{に越したことはない}。 | You never know what will happen, so it's best to be careful. | معلوم نیست چه پیش می‌آید، پس احتیاط بهتر است.
+q: 駅から近くて安い{に越したことはない / にすぎない / までもない / ざるを得ない}が、そんな部屋は少ない。 | Close to the station and cheap would be ideal, but few apartments are like that. | نزدیک ایستگاه و ارزان باشد که چه بهتر، ولی چنین خانه‌ای کم است.
+# G-N2-061 | 〜というものだ
+books: -
+form: plain form / N + というものだ
+en: that is what (we call) …
+fa: این را می‌گویند …؛ واقعاً … است
+note-en: States an opinion as something everyone would agree on.
+note-fa: نظری را طوری بیان می‌کند که انگار همه با آن موافق‌اند.
+ex: 困ったときに助け合うのが、友だち{というものだ}。 | Helping each other in hard times: that's what friends are. | در سختی به هم کمک کردن، این را می‌گویند دوستی.
+ex: 一日で全部やれとは、無理{というものだ}。 | Telling me to do it all in one day is simply unreasonable. | اینکه بگویند همه را یک‌روزه انجام بده، واقعاً زورگویی است.
+q: 人の物を黙って使うのは、失礼{というものだ / わけがない / ようがない / どころか}。 | Using other people's things without asking is just plain rude. | بی‌اجازه از وسایل دیگران استفاده کردن، واقعاً بی‌ادبی است.
+see: G-N2-062
+# G-N2-062 | 〜というものではない / 〜というものでもない
+books: mo-n1
+form: plain form + というものではない / というものでもない
+en: it isn't simply a matter of
+fa: این‌طور نیست که همین‌که … کافی باشد
+note-en: Rejects an idea that is too simple. ば or からといって often comes first.
+note-fa: فکری بیش از حد ساده را رد می‌کند. اغلب پیش از آن ば یا からといって می‌آید.
+ex: 薬を飲めば必ず治る{というものではない}。 | It isn't as though taking medicine always cures you. | این‌طور نیست که آدم دارو بخورد و حتماً خوب شود.
+ex: 会議は、長ければよい結果が出る{というものでもない}。 | A longer meeting doesn't simply bring better results. | این‌طور نیست که جلسه هر چه طولانی‌تر باشد، نتیجه‌اش بهتر شود.
+q: 練習時間が長ければ上手になる{というものではない / ざるを得ない / かねない / ようがない}。やり方も大切だ。 | Long practice hours don't by themselves make you good. How you do it matters too. | این‌طور نیست که با تمرین طولانی‌تر حتماً ماهر شویم. روش هم مهم است.
+see: G-N2-061, G-N3-073
+# G-N2-063 | 〜ないとも限らない
+books: mo-n2, mo-n1
+form: V-ない + とも限らない
+en: it is not impossible that
+fa: بعید هم نیست که
+note-en: A small chance remains, so be ready for it.
+note-fa: احتمال کمی باقی است، پس بهتر است آماده باشیم.
+ex: 道が混んでい{ないとも限らない}から、早めに出よう。 | The roads might just be crowded, so let's leave early. | بعید هم نیست راه شلوغ باشد، زودتر راه بیفتیم.
+ex: 絶対に安全だと言っても、事故が起き{ないとも限らない}。 | They may say it's perfectly safe, but an accident is not out of the question. | هر چقدر هم بگویند کاملاً امن است، باز بعید نیست حادثه‌ای رخ بدهد.
+q: 忘れ{ないとも限らない / るまでもない / ずじまいだ / っこない}ので、紙に書いておこう。 | I might forget, so let me write it down. | بعید نیست یادم برود، بگذار روی کاغذ بنویسم.
+see: G-N3-078
+
+== N2-11 | Judging by what we see | قضاوت از روی نشانه‌ها
+# G-N2-064 | 〜からして
+books: pd-n2, mo-n2
+form: N + からして
+en: starting with; judging even from
+fa: از همان … گرفته؛ از … ش پیداست
+note-en: Even this first, basic thing shows it, so the rest is clear.
+note-fa: همین مورد اول و ابتدایی نشانش می‌دهد، پس بقیه هم معلوم است.
+ex: この店は、入り口{からして}高そうだ。 | This place looks expensive starting from the entrance. | این مغازه از همان ورودی‌اش پیداست که گران است.
+ex: 彼は、話し方{からして}先生らしい。 | Even the way he talks is just like a teacher. | از همان طرز حرف زدنش پیداست که معلم است.
+q: この映画は、題名{からして / にして / までして / をして}おもしろそうだ。 | This movie sounds interesting from the title alone. | این فیلم از همان اسمش پیداست که جالب است.
+see: G-N3-117
+# G-N2-065 | 〜ところをみると
+books: mo-n2
+form: plain form + ところをみると
+en: judging from the fact that
+fa: از اینکه … پیداست که
+note-en: You see a clue and make a guess, so らしい, ようだ or に違いない follows.
+note-fa: نشانه‌ای می‌بینید و حدس می‌زنید؛ برای همین بعدش らしい، ようだ یا に違いない می‌آید.
+ex: 電気が消えている{ところをみると}、もう寝たらしい。 | Judging from the lights being off, they seem to have gone to bed. | از خاموش بودن چراغ‌ها پیداست که خوابیده‌اند.
+ex: にこにこしている{ところをみると}、うまくいったようだ。 | He's all smiles, so it seems to have gone well. | از لبخندش پیداست که کار خوب پیش رفته.
+q: だれも答えない{ところをみると / ところで / ところだった / どころか}、質問が難しすぎたようだ。 | Judging from no one answering, the question seems to have been too hard. | از اینکه کسی جواب نمی‌دهد پیداست که سؤال خیلی سخت بوده.
+see: G-N2-066
+# G-N2-066 | 〜とみえる / 〜とみえて
+books: pd-n2
+form: plain form + とみえる / とみえて
+en: it seems that (from evidence)
+fa: گویا؛ معلوم است که
+note-en: A guess based on something visible. とみえて comes mid-sentence, before or after the evidence.
+note-fa: حدسی است بر پایهٔ چیزی دیدنی. とみえて وسط جمله می‌آید.
+ex: 雨が降った{とみえて}、道がぬれている。 | It seems to have rained; the road is wet. | گویا باران آمده، چون زمین خیس است.
+ex: 彼はよほど疲れている{とみえる}。もう寝てしまった。 | He must be really tired. He's already fallen asleep. | معلوم است خیلی خسته بوده. به این زودی خوابش برده.
+q: 父は機嫌がいい{とみえて / までして / としたら / とはいえ}、歌を歌っている。 | My father seems to be in a good mood; he's singing. | پدرم گویا سرحال است، دارد آواز می‌خواند.
+see: G-N2-065
+# G-N2-067 | 〜かのように / 〜かのようだ
+books: pd-n2, mo-n1
+form: plain form / N（である） + かのように / かのようだ
+en: as if (though it isn't so)
+fa: انگار که (ولی این‌طور نیست)
+note-en: Compares with something that is not true. まるで often comes first.
+note-fa: با چیزی مقایسه می‌کند که واقعیت ندارد. اغلب اولش まるで می‌آید.
+ex: 彼は、何も知らない{かのように}ふるまった。 | He acted as if he knew nothing. | طوری رفتار کرد که انگار هیچ نمی‌داند.
+ex: 三月なのに、冬に戻った{かのようだ}。 | It's March, and yet it's as if winter had come back. | با اینکه ماه مارس است، انگار زمستان برگشته.
+q: まるで自分が見た{かのように / かと思うと / ところに / とみえて}、彼女は事故の話をした。 | She talked about the accident as if she had seen it herself. | طوری از تصادف حرف زد که انگار خودش آن را دیده.
+see: G-N4-047
+# G-N2-068 | 〜としては / 〜にしたら / 〜にすれば
+books: pd-n2
+form: N (person) + としては / にしたら / にすれば
+en: from (someone's) position
+fa: از موضعِ؛ اگر جای … باشیم
+note-en: としては gives a person's own stance. にしたら and にすれば imagine someone else's feelings.
+note-fa: としては موضع خود شخص را می‌گوید. にしたら و にすれば احساس کس دیگری را تصور می‌کند.
+ex: 私{としては}、この案に賛成です。 | For my part, I'm in favor of this plan. | من به سهم خودم با این طرح موافقم.
+ex: 子ども{にしたら}、三時間のドライブは長いだろう。 | For a child, a three-hour drive must feel long. | برای یک بچه، سه ساعت در ماشین بودن لابد طولانی است.
+q: 冗談のつもりでも、言われた人{にしたら / にしろ / にしては / にして}笑えないかもしれない。 | You may mean it as a joke, but the person on the receiving end may not find it funny. | حتی اگر قصد شوخی داشته باشید، شاید برای طرف مقابل خنده‌دار نباشد.
+see: G-N3-004
+# G-N2-069 | 〜からの / 〜からある
+books: pd-n1, mo-n1
+form: N (number) + からの / からある / からする N
+en: as many as, no less than
+fa: بیش از؛ دست‌کم … تا
+note-en: Stresses that a number is big. からある is for size and weight, からする for price.
+note-fa: بر بزرگی عدد تأکید می‌کند. からある برای اندازه و وزن است و からする برای قیمت.
+ex: 五千人{からの}人が、広場に集まった。 | No fewer than 5,000 people gathered in the square. | بیش از پنج هزار نفر در میدان جمع شدند.
+ex: 百キロ{からある}荷物を、一人で運んだ。 | He carried a load of over a hundred kilos on his own. | باری را که بیش از صد کیلو وزن داشت، تنهایی جابه‌جا کرد.
+q: 彼は一億円{からする / からなる / からいう / からして}家を買ったそうだ。 | I hear he bought a house costing no less than 100 million yen. | می‌گویند خانه‌ای خریده که بیش از صد میلیون ین قیمت دارد.
+see: G-N4-067
+# G-N2-070 | 〜まみれ
+books: pd-n2
+form: N + まみれ
+en: covered in (something sticky or dirty)
+fa: آغشته به؛ غرق در
+note-en: The whole surface is covered: blood, sweat, mud, oil. だらけ is wider and also works for mistakes or holes.
+note-fa: تمام سطح پوشیده شده است: خون، عرق، گِل، روغن. だらけ گسترده‌تر است و برای غلط یا سوراخ هم به کار می‌رود.
+ex: 彼は汗{まみれ}になって働いている。 | He is working, drenched in sweat. | غرق در عرق کار می‌کند.
+ex: 転んで、泥{まみれ}になってしまった。 | I fell and got covered in mud. | زمین خوردم و سرتاپا گلی شدم.
+q: 車を直していたので、手が油{まみれ / ぎみ / がち / 向き}だ。 | I was fixing the car, so my hands are covered in oil. | داشتم ماشین تعمیر می‌کردم، دست‌هایم روغنی شده.
+see: G-N3-063
+# G-N2-071 | 〜だけのことはある
+books: mo-n2
+form: plain form / な-adj な / N + だけのことはある
+en: no wonder; it was worth it
+fa: بی‌خود نیست که؛ الحق که می‌ارزد
+note-en: The good result fits the effort, price or reputation. さすが often comes first.
+note-fa: نتیجهٔ خوب با زحمت، قیمت یا شهرت جور است. اغلب اولش さすが می‌آید.
+ex: 高かった{だけのことはあって}、このくつは丈夫だ。 | These shoes are sturdy; no wonder they were expensive. | این کفش محکم است؛ بی‌خود نبود که گران بود.
+ex: おいしいね。さすが、一時間並んだ{だけのことはある}。 | It's delicious. It was well worth queuing for an hour. | چه خوشمزه است. الحق که می‌ارزید یک ساعت در صف بایستیم.
+q: きれいな発音だ。アナウンサーをしていた{だけのことはある / わけにはいかない / どころではない / までもない}。 | Such clear pronunciation. You can tell she used to be an announcer. | چه تلفظ روشنی! بی‌خود نیست که گوینده بوده.
+see: G-N2-006
+
+== N2-12 | If and only if | شرط و شروط
+# G-N2-072 | 〜ものなら
+books: pd-n2
+form: V-dictionary (potential) + ものなら
+en: if (only) one could
+fa: اگر می‌شد؛ اگر می‌توانی
+note-en: A wish for something nearly impossible, or a challenge: やれるものならやってみろ.
+note-fa: آرزوی کاری تقریباً ناممکن، یا مبارزه‌طلبی: やれるものならやってみろ.
+ex: 帰れる{ものなら}、今すぐ国へ帰りたい。 | If only I could, I'd go home to my country right now. | اگر می‌شد، همین الان به وطن برمی‌گشتم.
+ex: できる{ものなら}、やってみなさい。 | Go ahead and try it, if you think you can. | اگر می‌توانی، بفرما انجامش بده.
+q: もう一度やり直せる{ものなら / ものの / ものだから / ものか}、学生時代に戻りたい。 | If I could start over, I'd like to go back to my student days. | اگر می‌شد از نو شروع کرد، دوست داشتم به دوران دانشجویی برگردم.
+see: G-N2-073
+# G-N2-073 | 〜ようものなら
+books: mo-n2, pd-n1
+form: V-volitional + ものなら
+en: if you so much as …
+fa: کافی است … تا (قیامت شود)
+note-en: If that happens even once, something terrible will follow. Exaggerated on purpose.
+note-fa: اگر حتی یک بار پیش بیاید، اوضاع بد می‌شود. عمداً اغراق دارد.
+ex: 一分でも遅れ{ようものなら}、先生にひどく叱られる。 | If you're even a minute late, the teacher gives you a terrible scolding. | کافی است یک دقیقه دیر کنی تا معلم حسابی دعوایت کند.
+ex: 母に話そ{うものなら}、すぐ父に伝わってしまう。 | If I so much as mention it to my mother, my father hears of it at once. | کافی است به مادرم بگویم تا فوری به گوش پدرم برسد.
+q: 彼の悪口を言お{うものなら / うにも / うとして / うとも}、彼女は本気で怒る。 | Say one bad word about him and she gets seriously angry. | کافی است یک کلمه از آن مرد بد بگویی تا او جداً عصبانی شود.
+see: G-N2-072
+# G-N2-074 | 〜ないことには
+books: pd-n2, mo-n1
+form: V-ない / い-adj くない / N でない + ことには
+en: unless (first)
+fa: تا وقتی … نشود
+note-en: Without this first step nothing can move. The second half is negative.
+note-fa: بدون این قدم اول هیچ چیز پیش نمی‌رود. نیمهٔ دوم منفی است.
+ex: 実際に会ってみ{ないことには}、どんな人かわからない。 | Unless you actually meet him, you can't tell what he's like. | تا از نزدیک نبینیدش، معلوم نمی‌شود چه جور آدمی است.
+ex: お金が{ないことには}、何も始められない。 | Without money, we can't start anything. | تا پول نباشد، هیچ کاری نمی‌شود شروع کرد.
+q: 部長が来{ないことには / ないものなら / ないばかりか / ないまでも}、会議が始められない。 | We can't start the meeting unless the manager comes. | تا رئیس بخش نیاید، نمی‌شود جلسه را شروع کرد.
+see: G-N2-020, G-N2-023
+# G-N2-075 | 〜てこそ
+books: pd-n2
+form: V-て + こそ
+en: only by doing … (does it have value)
+fa: تنها با … است که
+note-en: The good result comes only after this action.
+note-fa: نتیجهٔ خوب فقط پس از این کار به دست می‌آید.
+ex: 話し合っ{てこそ}、相手の気持ちがわかる。 | Only by talking things through can you understand the other person's feelings. | تنها با گفت‌وگوست که احساس طرف مقابل را می‌فهمیم.
+ex: 努力し{てこそ}、成功の喜びがある。 | It is effort that gives success its joy. | تنها با تلاش است که موفقیت شیرین می‌شود.
+q: 自分でやっ{てこそ / てまで / たきり / たところで}、本当の力がつくのだ。 | It's only by doing it yourself that you gain real ability. | تنها وقتی خودتان انجامش بدهید، واقعاً مهارت پیدا می‌کنید.
+see: G-N3-055, G-N3-044
+# G-N2-076 | 〜をきっかけに / 〜を契機に
+books: pd-n2, mo-n2
+form: N / V-た の + をきっかけに / を契機に（して）
+en: taking … as a starting point
+fa: با … شروع شد؛ در پیِ
+note-en: One event set something new in motion. を契機に is formal and for bigger turning points.
+note-fa: یک رویداد آغازگر چیز تازه‌ای شد. を契機に رسمی است و برای نقطه‌عطف‌های بزرگ‌تر.
+ex: 旅行{をきっかけに}、写真を始めた。 | A trip got me started in photography. | یک سفر باعث شد عکاسی را شروع کنم.
+ex: この事故{を契機に}、規則が見直された。 | This accident led to the rules being reviewed. | این حادثه سبب بازنگری در مقررات شد.
+q: 病気{をきっかけに / をめぐって / を頼りに / をこめて}、食生活を変えた。 | My illness led me to change my eating habits. | بیماری باعث شد شیوهٔ غذا خوردنم را عوض کنم.
+# G-N2-077 | 〜次第で / 〜次第だ
+books: pd-n2, mo-n2
+form: N + 次第で / 次第だ
+en: depending on; it is up to
+fa: بسته به؛ دستِ … است
+note-en: N decides the result. Different from V-stem + 次第 (as soon as).
+note-fa: نتیجه را N تعیین می‌کند. با «ریشهٔ ます + 次第» (به محض اینکه) فرق دارد.
+ex: やるかやらないかは、あなた{次第です}。 | Whether you do it or not is up to you. | اینکه انجامش بدهید یا نه، دست خودتان است.
+ex: 考え方{次第で}、人生は楽しくなる。 | Depending on how you look at it, life becomes fun. | بسته به طرز فکر، زندگی می‌تواند شیرین شود.
+q: 明日の天気{次第で / 以来で / 限りで / 末で}、行き先を決めます。 | We'll decide where to go depending on tomorrow's weather. | بسته به هوای فردا تصمیم می‌گیریم کجا برویم.
+see: G-N3-054, G-N3-005
+# G-N2-078 | 〜を抜きにしては
+books: mo-n2
+form: N + を抜きにしては / 抜きには
+en: without … (it can't be done)
+fa: بدونِ … (نمی‌شود)
+note-en: N is so important that nothing is possible without it.
+note-fa: N آن‌قدر مهم است که بدونش هیچ کاری نمی‌شود کرد.
+ex: 彼{を抜きにしては}、このチームは勝てない。 | Without him, this team can't win. | این تیم بدون او نمی‌تواند ببرد.
+ex: 水の問題{を抜きにしては}、この町の歴史は語れない。 | You can't tell this town's history without the issue of water. | بدون پرداختن به مسئلهٔ آب، نمی‌شود از تاریخ این شهر گفت.
+q: 皆様の協力{を抜きにしては / をきっかけには / をめぐっては / をはじめては}、成功はありませんでした。 | Without everyone's cooperation, there would have been no success. | بدون همکاری شما موفقیتی در کار نبود.
+see: G-N3-105
+
+== N2-13 | With heart, with help | با دل و با کمک
+# G-N2-079 | 〜をこめて
+books: -
+form: N + をこめて
+en: with (feeling) put into it
+fa: با تمامِ (عشق، سپاس و …)
+note-en: You put your feelings into an act. It goes with 愛, 心, 感謝, 願い.
+note-fa: احساس خود را در کاری می‌ریزیم. با 愛، 心، 感謝 و 願い می‌آید.
+ex: 感謝{をこめて}、手紙を書きました。 | I wrote a letter filled with gratitude. | با یک دنیا سپاس نامه‌ای نوشتم.
+ex: 母が心{をこめて}作ってくれた料理だ。 | It's a meal my mother made with all her heart. | غذایی است که مادرم با جان و دل پخته.
+q: 平和への願い{をこめて / をめぐって / を問わず / を契機に}、鐘を鳴らした。 | They rang the bell with a prayer for peace. | با آرزوی صلح ناقوس را به صدا درآوردند.
+# G-N2-080 | 〜を頼りに
+books: pd-n2, mo-n1
+form: N + を頼りに（して）
+en: relying on, with the help of
+fa: به کمکِ؛ با تکیه بر
+note-en: N is the one thing that guides or supports you.
+note-fa: N تنها چیزی است که راهنما یا پشتیبان شماست.
+ex: 地図{を頼りに}、友人の家を探した。 | I looked for my friend's house with only a map to guide me. | با کمک نقشه دنبال خانهٔ دوستم گشتم.
+ex: 月の光{を頼りに}、山道を歩いた。 | We walked the mountain path by the light of the moon. | زیر نور ماه راه کوهستان را پیمودیم.
+q: かすかな記憶{を頼りに / を問わず / をこめて / もかまわず}、昔住んでいた家へ行ってみた。 | With only a faint memory to go on, I went to see the house I used to live in. | با تکیه بر خاطره‌ای محو، به دیدن خانهٔ قدیمی‌مان رفتم.
+# G-N2-081 | 〜を兼ねて
+books: pd-n2, pd-n1
+form: N + を兼ねて
+en: partly for, doubling as
+fa: هم برای … و هم
+note-en: One action serves two purposes.
+note-fa: یک کار دو هدف را برآورده می‌کند.
+ex: 運動{を兼ねて}、自転車で通っている。 | I commute by bike, which doubles as exercise. | با دوچرخه رفت‌وآمد می‌کنم که ورزش هم باشد.
+ex: あいさつ{を兼ねて}、新しい隣の人にお菓子を持って行った。 | I took some sweets to my new neighbor, partly as a way to introduce myself. | برای همسایهٔ جدید شیرینی بردم که سلام و آشنایی هم باشد.
+q: 勉強{を兼ねて / をめぐって / を問わず / を契機と}、日本のドラマを見ています。 | I watch Japanese dramas, partly as a way to study. | سریال ژاپنی می‌بینم که درس هم باشد.
+see: G-N3-104
+# G-N2-082 | 〜かいがあって / 〜かいもなく
+books: pd-n2
+form: V-た / Nの + かい（が）あって / かいもなく
+en: it paid off; in vain
+fa: زحمتِ … نتیجه داد؛ با وجودِ … بی‌فایده بود
+note-en: Says whether an effort was rewarded. With a verb stem it is がい: 生きがい, やりがい.
+note-fa: می‌گوید تلاشی به ثمر رسید یا نه. به ریشهٔ فعل که بچسبد がい می‌شود: 生きがい، やりがい.
+ex: 毎日練習した{かいがあって}、優勝できた。 | Practicing every day paid off, and we won the championship. | تمرین هرروزه نتیجه داد و قهرمان شدیم.
+ex: 手術の{かいもなく}、祖父は亡くなった。 | The surgery was in vain, and my grandfather passed away. | با وجود عمل جراحی، پدربزرگم درگذشت.
+q: 早起きした{かいがあって / くせがあって / きりがなくて / ものがあって}、美しい朝日が見られた。 | Getting up early paid off: we saw a beautiful sunrise. | زود بیدار شدنمان نتیجه داد و طلوع زیبایی دیدیم.
+# G-N2-083 | 〜向き / 〜向け
+books: mo-n2
+form: N + 向き / 向け
+en: suited to; made for
+fa: مناسبِ؛ ویژهٔ
+note-en: 向き says it happens to suit someone. 向け says it was made for them on purpose.
+note-fa: 向き یعنی به دردِ کسی می‌خورد. 向け یعنی از اول برای او ساخته شده است.
+ex: この山は坂が緩くて、初心者{向き}だ。 | This mountain has gentle slopes and suits beginners. | شیب این کوه ملایم است و مناسب تازه‌کارهاست.
+ex: 外国人{向けの}雑誌を作っている。 | We make a magazine for foreigners. | مجله‌ای ویژهٔ خارجی‌ها منتشر می‌کنیم.
+q: 子ども{向けに / まみれに / 次第に / ぎみに}、やさしく書かれた新聞です。 | It's a newspaper written in simple language for children. | روزنامه‌ای است که ویژهٔ کودکان با زبانی ساده نوشته شده.
+# G-N2-084 | 〜上(で) / 〜上(じょう)
+books: pd-n2, mo-n2
+form: V-dictionary / Nの + 上で / N + 上（じょう）
+en: in doing; from the viewpoint of
+fa: در انجامِ؛ از نظرِ
+note-en: 上で after a dictionary form means "for the purpose of, in the process of". Attached to a noun it is read じょう: 法律上, 健康上.
+note-fa: 上で پس از شکل فرهنگ‌لغت یعنی «در راهِ، در جریانِ». وقتی به اسم بچسبد じょう خوانده می‌شود: 法律上، 健康上.
+ex: 外国で暮らす{上で}、言葉は大切だ。 | Language is important when living abroad. | برای زندگی در خارج، زبان مهم است.
+ex: 健康{上の}理由で、仕事を辞めた。 | I quit my job for health reasons. | به دلیل وضع سلامتی از کار کناره گرفتم.
+q: 仕事をする{上で / 際で / 末で / 反面で}、一番大切なことは何ですか。 | What is the most important thing in doing a job? | در کار کردن مهم‌ترین چیز چیست؟
+see: G-N3-056
+
+== N2-14 | One after another | یکی پس از دیگری
+# G-N2-085 | 〜やら〜やら
+books: pd-n2
+form: N / V-dictionary / い-adj + やら (twice)
+en: what with … and …
+fa: از … گرفته تا …؛ هم … هم …
+note-en: Gives a few examples out of a messy many. The tone is "it was quite something".
+note-fa: از میان چیزهای درهم‌برهم چند نمونه می‌آورد. حال‌وهوایش این است که «وضع حسابی قاطی بود».
+ex: 泣くやら{笑うやら}、大騒ぎだった。 | What with people crying and laughing, it was quite a commotion. | یکی گریه می‌کرد، یکی می‌خندید؛ غوغایی بود.
+ex: かばんの中は、本やら{お菓子やら}でいっぱいだ。 | The bag is stuffed with books, sweets and whatnot. | کیفش از کتاب گرفته تا خوراکی پر است.
+q: 引っ越しやら{試験やら / 試験でも / 試験ほど / 試験まで}で、先月は忙しかった。 | What with moving and exams, I was busy last month. | ماه پیش از اسباب‌کشی گرفته تا امتحان، حسابی سرم شلوغ بود.
+see: G-N4-029
+# G-N2-086 | 〜も〜ば〜も
+books: pd-n2
+form: N も + V-ば・い-adj ければ・な-adj なら + N も
+en: both … and …; not only … but
+fa: هم … هم …
+note-en: Piles up two points of the same kind. 〜し〜し is the spoken way.
+note-fa: دو نکتهٔ هم‌جنس را روی هم می‌گذارد. شکل گفتاری‌اش 〜し〜し است.
+ex: 彼は歌も{歌えば}、ギターも弾く。 | He sings, and he plays the guitar too. | او هم آواز می‌خواند، هم گیتار می‌زند.
+ex: この仕事は、いい日も{あれば}悪い日もある。 | With this job there are good days and there are bad days. | این کار هم روز خوب دارد، هم روز بد.
+q: この店は、値段も{安ければ / 安いばかり / 安いなら / 安くても}味もいい。 | This place is not only cheap, the food is good too. | این رستوران هم ارزان است، هم غذایش خوب است.
+see: G-N4-029
+# G-N2-087 | 〜ならまだしも / 〜ならともかく
+books: pd-n2
+form: plain form / N + ならまだしも / ならともかく
+en: it would be one thing if …, but
+fa: … باز یک چیزی، ولی …
+note-en: The first case could be accepted. The real case cannot.
+note-fa: حالت اول را می‌شد پذیرفت، ولی آنچه پیش آمده را نه.
+ex: 子ども{ならまだしも}、大人がそんなことをするなんて。 | It would be one thing for a child, but for an adult to do that! | بچه باز یک چیزی، ولی آدم بزرگ چنین کاری بکند!
+ex: 五分{ならともかく}、一時間も待てない。 | Five minutes would be fine, but I can't wait an hour. | پنج دقیقه باز یک چیزی، ولی یک ساعت را نمی‌توانم صبر کنم.
+q: 一度{ならまだしも / にすぎず / をこめて / をはじめ}、三度も同じ間違いをするのは問題だ。 | Once would be one thing, but making the same mistake three times is a problem. | یک بار باز یک چیزی، ولی سه بار تکرار یک اشتباه مسئله است.
+see: G-N2-031
+# G-N2-088 | 〜てまで / 〜までして
+books: pd-n2
+form: V-て + まで / N + までして
+en: going so far as to
+fa: به قیمتِ اینکه
+note-en: Doubts whether the goal is worth such an extreme step.
+note-fa: تردید دارد که هدف به چنین کار افراطی‌ای می‌ارزد یا نه.
+ex: 借金をし{てまで}、旅行に行きたくない。 | I don't want to travel if it means going into debt. | نمی‌خواهم به قیمت قرض گرفتن به سفر بروم.
+ex: 徹夜{までして}書いたレポートが、消えてしまった。 | The report I even stayed up all night to write has vanished. | گزارشی که برایش حتی شب را هم نخوابیدم، پاک شد.
+q: 体を壊し{てまで / てこそ / て以来 / たきり}、働くことはない。 | There's no need to work to the point of ruining your health. | لازم نیست به قیمت سلامتی‌تان کار کنید.
+see: G-N3-037
+# G-N2-089 | 〜というより
+books: -
+form: plain form / N + というより
+en: rather than … (it's more)
+fa: بیشتر از اینکه … باشد، … است
+note-en: The second description fits better than the first.
+note-fa: توصیف دوم از اولی بهتر می‌نشیند.
+ex: 彼は先生{というより}、友だちのような人だ。 | He's more like a friend than a teacher. | او بیشتر از اینکه معلم باشد، مثل دوست است.
+ex: 今日は、涼しい{というより}寒いくらいだ。 | It's not so much cool today as cold. | امروز بیشتر از اینکه خنک باشد، سرد است.
+q: この部屋は狭い。部屋{というより / といっては / をはじめ / に限って}、箱みたいだ。 | This room is tiny. It's more like a box than a room. | این اتاق خیلی کوچک است. بیشتر از اینکه اتاق باشد، به جعبه می‌ماند.
+
+== N2-15 | Will, refusal and advice | اراده، پرهیز و توصیه
+# G-N2-090 | 〜まい
+books: pd-n2
+form: V-dictionary + まい (する → するまい / すまい)
+en: will never; probably not
+fa: دیگر هرگز …؛ گمان نکنم
+note-en: For yourself, a strong decision not to do it. For other things, a guess: ないだろう.
+note-fa: دربارهٔ خود گوینده، تصمیمی قاطع به انجام ندادن کاری است. دربارهٔ چیزهای دیگر، حدس است: ないだろう.
+ex: 二度と、同じ失敗はする{まい}。 | I will never make the same mistake again. | دیگر هرگز آن اشتباه را تکرار نمی‌کنم.
+ex: この雪では、だれも来る{まい}。 | In this snow, no one is likely to come. | با این برف گمان نکنم کسی بیاید.
+q: あんな高い店には、もう行く{まい / べし / ことか / かぎり}と思った。 | I thought to myself that I would never go to such an expensive place again. | با خودم گفتم دیگر پایم را در مغازه‌ای به آن گرانی نمی‌گذارم.
+see: G-N2-092
+# G-N2-091 | 〜(の)ではあるまいか / 〜(の)ではないか
+books: pd-n2
+form: plain form + のではあるまいか / のではないか / N + ではないか
+en: isn't it perhaps …?
+fa: آیا این‌طور نیست که …؟
+note-en: Puts an opinion softly, as a question. ではあるまいか is the literary version.
+note-fa: نظری را نرم و به شکل پرسش بیان می‌کند. ではあるまいか شکل ادبی آن است.
+ex: この計画には無理がある{のではないか}。 | Isn't there something unrealistic about this plan? | آیا این برنامه کمی غیرواقع‌بینانه نیست؟
+ex: 彼女は、もう気づいている{のではあるまいか}。 | Might she not have noticed already? | نکند او تا حالا متوجه شده باشد؟
+q: もう手遅れな{のではないか / どころか / までもないか / ようがないか}と心配だ。 | I'm worried that it may already be too late. | نگرانم که نکند دیگر دیر شده باشد.
+see: G-N2-090
+# G-N2-092 | 〜ようか〜まいか
+books: mo-n2, pd-n1
+form: V-volitional + か + V-dictionary + まいか
+en: whether or not to
+fa: اینکه … بکنم یا نکنم
+note-en: You are torn between doing and not doing. 迷う, 考える or 悩む follows.
+note-fa: بین انجام دادن و ندادن مانده‌اید. بعدش 迷う، 考える یا 悩む می‌آید.
+ex: 留学しようか{するまいか}、まだ迷っている。 | I'm still torn over whether or not to study abroad. | هنوز مرددم که برای تحصیل به خارج بروم یا نه.
+ex: 本当のことを言おうか{言うまいか}、一晩考えた。 | I spent the night thinking about whether or not to tell the truth. | یک شب تمام فکر کردم که حقیقت را بگویم یا نگویم.
+q: パーティーに行こうか{行くまいか / 行くものか / 行かないで / 行くべきで}、悩んでいる。 | I can't decide whether or not to go to the party. | مانده‌ام که به مهمانی بروم یا نروم.
+see: G-N2-090
+# G-N2-093 | 〜ようではないか / 〜ようじゃないか
+books: pd-n2
+form: V-volitional + ではないか / じゃないか
+en: let us … (call to action)
+fa: بیایید … !
+note-en: A speaker calls on a group to act. For speeches, not for quiet invitations.
+note-fa: گوینده جمعی را به کاری فرامی‌خواند. برای سخنرانی است، نه دعوت معمولی.
+ex: みんなで力を合わせ{ようではないか}。 | Let us all join forces! | بیایید همه دست به دست هم بدهیم!
+ex: もう一度、話し合ってみ{ようじゃないか}。 | Come on, let's try talking it over once more. | بیایید یک بار دیگر گفت‌وگو کنیم!
+q: この美しい海を、みんなで守ろ{うではないか / うものなら / うにも / うとして}。 | Let us all protect this beautiful sea! | بیایید همه با هم از این دریای زیبا محافظت کنیم!
+see: G-N4-012
+# G-N2-094 | 〜てみせる
+books: mo-n2
+form: V-て + みせる
+en: I'll show you I can; do as a demonstration
+fa: نشان می‌دهم که … می‌کنم؛ برای نمونه نشان دادن
+note-en: Shows strong determination, or does something in front of others so they can learn.
+note-fa: عزم محکم را نشان می‌دهد، یا کاری را جلوی دیگران انجام می‌دهد تا یاد بگیرند.
+ex: 来年は、必ず合格し{てみせる}。 | Next year I will pass, just you wait. | سال بعد حتماً قبول می‌شوم؛ حالا می‌بینید!
+ex: 先生は、まず自分で踊っ{てみせた}。 | The teacher first danced it herself to show us. | معلم اول خودش رقصید تا به ما نشان بدهد.
+q: 今度こそ、絶対に勝っ{てみせる / てみえる / てならない / てしかたない}。 | This time I'll win, you'll see. | این بار حتماً می‌برم؛ حالا می‌بینید!
+see: G-N4-006
+# G-N2-095 | 〜ものではない
+books: pd-n2
+form: V-dictionary + ものではない
+en: one should not
+fa: آدم نباید …
+note-en: Advice from common sense or good manners. For what is proper use ものだ.
+note-fa: توصیه‌ای بر پایهٔ عرف و ادب است. برای کار شایسته ものだ می‌آید.
+ex: 人の悪口を言う{ものではない}。 | One shouldn't speak ill of others. | آدم نباید از دیگران بد بگوید.
+ex: 食べ物を残す{ものではありません}。 | You shouldn't leave food on your plate. | نباید غذا را نیم‌خورده رها کرد.
+q: 初めて会った人に、そんな失礼なことを聞く{ものではない / ようがない / どころではない / にすぎない}。 | You shouldn't ask such a rude thing of someone you've just met. | آدم نباید از کسی که تازه دیده، چنین چیز بی‌ادبانه‌ای بپرسد.
+see: G-N3-071, G-N3-069
+
+== N2-16 | Not necessarily, not at all | نه لزوماً، نه ابداً
+# G-N2-096 | 必ずしも〜ない
+books: mo-n2
+form: 必ずしも + V-ない / とは限らない / わけではない
+en: not necessarily
+fa: لزوماً … نه
+note-en: Denies "always". Pairs well with とは限らない.
+note-fa: «همیشه» را نفی می‌کند و با とは限らない خوب می‌نشیند.
+ex: 有名な大学が、{必ずしも}いいとは限らない。 | A famous university is not necessarily a good one. | دانشگاه معروف لزوماً خوب نیست.
+ex: 早く話せる人が、{必ずしも}上手なわけではない。 | People who can speak fast aren't necessarily good speakers. | کسی که تند حرف می‌زند، لزوماً خوب حرف نمی‌زند.
+q: お金持ちが、{必ずしも / たとえ / さっぱり / 二度と}幸せだとは言えない。 | You can't say that rich people are necessarily happy. | نمی‌شود گفت پولدارها لزوماً خوشبخت‌اند.
+see: G-N3-078
+# G-N2-097 | 一切〜ない
+books: mo-n2
+form: 一切 + V-ない / N は一切ない
+en: absolutely no, not … at all
+fa: به هیچ وجه؛ مطلقاً
+note-en: A complete zero, in firm or official language.
+note-fa: صفر مطلق است، با لحنی محکم یا رسمی.
+ex: この件については、{一切}お答えできません。 | We can't answer any questions at all on this matter. | در این مورد مطلقاً نمی‌توانیم پاسخی بدهیم.
+ex: 彼は、お酒を{一切}飲みません。 | He doesn't touch alcohol at all. | او مطلقاً لب به مشروب نمی‌زند.
+q: 作品には、{一切 / 必ずしも / なかなか / めったに}手を触れないでください。 | Please do not touch the works at all. | لطفاً به هیچ وجه به آثار دست نزنید.
+see: G-N3-119
+# G-N2-098 | さっぱり〜ない
+books: mo-n2
+form: さっぱり + V-ない (potential)
+en: not … in the least
+fa: اصلاً (سر در نیاوردن)
+note-en: Casual. It goes with わからない, 思い出せない or 売れない: things don't go as you hoped.
+note-fa: خودمانی است و با わからない، 思い出せない یا 売れない می‌آید: کار آن‌طور که می‌خواستید پیش نمی‌رود.
+ex: 彼の説明は、{さっぱり}わからなかった。 | I couldn't make head or tail of his explanation. | از توضیحش اصلاً سر درنیاوردم.
+ex: 新しい商品が、{さっぱり}売れない。 | The new product isn't selling at all. | محصول جدید اصلاً فروش نمی‌رود.
+q: なぜ彼女が怒ったのか、{さっぱり / 必ずしも / めったに / 必ず}わからない。 | I haven't the faintest idea why she got angry. | اصلاً نمی‌فهمم چرا عصبانی شد.
+see: G-N3-119
+# G-N2-099 | とうてい〜ない
+books: mo-n1
+form: とうてい + V-ない (potential) / 無理だ
+en: cannot possibly
+fa: به هیچ وجه (شدنی نیست)
+note-en: However you try, it is impossible.
+note-fa: هر کاری هم بکنید، ناممکن است.
+ex: 一人では、{とうてい}運べない重さだ。 | It's far too heavy for one person to carry. | این وزن را یک نفر به هیچ وجه نمی‌تواند جابه‌جا کند.
+ex: 今から出ても、{とうてい}間に合わない。 | Even if we leave now, we can't possibly make it. | حالا هم راه بیفتیم، محال است برسیم.
+q: こんな難しい問題は、私には{とうてい / たいして / せっかく / 必ずしも}解けない。 | I couldn't possibly solve such a difficult problem. | چنین مسئلهٔ سختی را من به هیچ وجه نمی‌توانم حل کنم.
+see: G-N3-058
+# G-N2-100 | 大して〜ない / それほど〜ない
+books: mo-n1
+form: 大して / それほど / さほど + V-ない / adj くない
+en: not very, not particularly
+fa: چندان … نه
+note-en: Less than expected. さほど is the most formal.
+note-fa: کمتر از حد انتظار است. さほど رسمی‌ترین است.
+ex: この問題は、{大して}難しくなかった。 | This problem wasn't particularly hard. | این مسئله چندان سخت نبود.
+ex: 有名な店だが、{それほど}高くない。 | It's a famous restaurant, but it isn't that expensive. | رستوران معروفی است، ولی چندان گران نیست.
+q: 熱はあるが、{大して / とうてい / 一向 / 二度と}高くないので、心配はいらない。 | I do have a fever, but it's not very high, so there's no need to worry. | تب دارم، ولی چندان بالا نیست و جای نگرانی نیست.
+see: G-N3-121
+
+== N2-17 | Linking words for discussion | کلمه‌های ربط برای بحث
+# G-N2-101 | だからといって
+books: mo-n2
+form: sentence。 だからといって、 sentence
+en: but that doesn't mean
+fa: ولی این دلیل نمی‌شود که
+note-en: Accepts the fact, but rejects the easy conclusion.
+note-fa: واقعیت را می‌پذیرد، ولی نتیجه‌گیری ساده را رد می‌کند.
+ex: 仕事は大変だ。{だからといって}、すぐに辞めるわけにはいかない。 | The job is tough. But that doesn't mean I can just quit. | کار سختی است. ولی این دلیل نمی‌شود که فوراً رهایش کنم.
+ex: 彼は子どもだ。{だからといって}、何をしてもいいわけではない。 | He's a child. But that doesn't mean he can do whatever he likes. | او بچه است. ولی این دلیل نمی‌شود هر کاری دلش خواست بکند.
+q: この薬はよく効く。{だからといって / なぜなら / もしくは / それでこそ}、たくさん飲んではいけない。 | This medicine works well. But that doesn't mean you may take a lot of it. | این دارو خوب اثر می‌کند. ولی این دلیل نمی‌شود که زیاد بخورید.
+see: G-N2-010
+# G-N2-102 | というのも / というのは
+books: mo-n2
+form: sentence。 というのも、 plain form + からだ
+en: the reason being
+fa: آخر؛ علتش این است که
+note-en: Adds the reason afterwards, a little softer than なぜなら.
+note-fa: دلیل را بعد از جمله می‌آورد و کمی نرم‌تر از なぜなら است.
+ex: 今日は早く帰ります。{というのも}、娘の誕生日なんです。 | I'm going home early today. You see, it's my daughter's birthday. | امروز زود می‌روم خانه. آخر تولد دخترم است.
+ex: 引っ越すことにした。{というのは}、会社が遠すぎるからだ。 | I've decided to move, the reason being that my office is too far away. | تصمیم گرفته‌ام اسباب‌کشی کنم. علتش این است که شرکت خیلی دور است.
+q: 彼は最近元気がない。{というのも / だからといって / もしくは / いわば}、飼っていた犬が死んだからだ。 | He's been down lately. It's because the dog he had died. | او این روزها دمغ است. آخر سگش مرده.
+see: G-N3-127
+# G-N2-103 | もしくは
+books: mo-n2
+form: N もしくは N / V-dictionary か、もしくは V-dictionary
+en: or, or alternatively (formal)
+fa: یا (رسمی)
+note-en: A formal または for rules, forms and announcements.
+note-fa: شکل رسمیِ または برای مقررات، فرم و اطلاعیه است.
+ex: 黒{もしくは}青のペンで書いてください。 | Please write in black or blue pen. | لطفاً با خودکار مشکی یا آبی بنویسید.
+ex: 電話{もしくは}窓口でお申し込みください。 | Please apply by phone or at the counter. | لطفاً تلفنی یا حضوری در باجه ثبت‌نام کنید.
+q: 本人{もしくは / したがって / すると / いわゆる}家族の方が来てください。 | Please have the person in question or a family member come. | لطفاً خود شخص یا یکی از اعضای خانواده‌اش مراجعه کند.
+see: G-N3-131
+# G-N2-104 | いわば / いわゆる
+books: mo-n2
+form: いわば + N のようなもの / いわゆる + N
+en: so to speak; what is called
+fa: می‌شود گفت؛ به‌اصطلاح، آنچه … می‌نامند
+note-en: いわば offers a comparison of your own. いわゆる introduces a term that people already use.
+note-fa: いわば تشبیه خود گوینده را معرفی می‌کند. いわゆる برای اصطلاحی است که مردم از قبل به کار می‌برند.
+ex: この犬は、{いわば}家族の一員だ。 | This dog is, so to speak, a member of the family. | می‌شود گفت این سگ عضوی از خانواده است.
+ex: これが、{いわゆる}「おふくろの味」です。 | This is what people call "Mom's cooking". | این همان است که به آن «دست‌پخت مادر» می‌گویند.
+q: 彼は、{いわゆる / もしくは / ただし / すると}「仕事人間」で、休みの日も働いている。 | He's what you'd call a workaholic; he works even on his days off. | او به‌اصطلاح «معتاد به کار» است و روزهای تعطیل هم کار می‌کند.
+see: G-N3-126
+# G-N2-105 | それにしても
+books: -
+form: sentence。 それにしても、 sentence
+en: even so, still
+fa: با این همه؛ حتی با این حساب
+note-en: You accept the reason, but the degree still surprises you.
+note-fa: دلیل را می‌پذیرید، ولی شدت ماجرا باز غافلگیرتان می‌کند.
+ex: 夏は暑いものだ。{それにしても}、今年は暑すぎる。 | Summers are hot. Even so, this year is too hot. | تابستان گرم است، قبول. ولی با این همه، امسال دیگر زیادی گرم است.
+ex: 道が混んでいるのだろう。{それにしても}、遅いね。 | The roads must be crowded. Still, they're awfully late. | لابد راه شلوغ است. با این همه، خیلی دیر کرده‌اند.
+q: 連休だから混むと思っていた。{それにしても / もしくは / すなわち / そのため}、すごい人だ。 | It's a long weekend, so I expected crowds. Even so, what a lot of people! | تعطیلات است و انتظار شلوغی داشتم. با این همه، عجب جمعیتی!
+see: G-N2-101
+# G-N2-106 | 確かに〜が / 確かに〜。しかし
+books: mo-n2
+form: 確かに + sentence + が / けれど
+en: it is true that …, but
+fa: درست است که …، ولی
+note-en: Grants the other side's point before giving your own. Useful in essays.
+note-fa: اول حرف طرف مقابل را می‌پذیرد و بعد نظر خود را می‌گوید. در انشا به کار می‌آید.
+ex: {確かに}便利だが、値段が高すぎる。 | It's true that it's handy, but it's too expensive. | درست است که کارراه‌انداز است، ولی خیلی گران است.
+ex: {確かに}彼の言うことは正しい。しかし、言い方がよくない。 | What he says is certainly right. But the way he says it isn't good. | درست است که حرفش حق است، ولی طرز گفتنش خوب نیست.
+q: {確かに / まさか / 必ずしも / もしくは}都会は便利だが、空気が悪い。 | It's true that cities are convenient, but the air is bad. | درست است که شهر امکانات دارد، ولی هوایش آلوده است.

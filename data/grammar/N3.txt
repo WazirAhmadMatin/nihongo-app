@@ -1324,7 +1324,7 @@ ex: 彼が言っていることが、{全く}わからない。 | I don't unders
 q: いくら練習しても、{ちっとも / かなり / ずいぶん / 必ず}上手にならない。 | No matter how much I practice, I don't get any better. | هر چقدر تمرین می‌کنم، اصلاً بهتر نمی‌شوم.
 see: G-N3-122
 # G-N3-120 | めったに〜ない
-books: mo-n3
+books: mo-n3, mo-n2
 form: めったに + V-ない
 en: hardly ever, rarely
 fa: به‌ندرت
@@ -1345,7 +1345,7 @@ ex: 駅から{そんなに}遠くないので、歩きましょう。 | It's not
 q: まだ時間があるから、{そんなに / とても / ちゃんと / ずいぶん}急がなくても大丈夫だ。 | We still have time, so it's OK not to hurry so much. | هنوز وقت داریم، لازم نیست آن‌قدر عجله کنیم.
 see: G-N5-056
 # G-N3-122 | 決して〜ない
-books: -
+books: mo-n2
 form: 決して + V-ない / adj くない
 en: never, by no means
 fa: هرگز؛ به هیچ وجه
