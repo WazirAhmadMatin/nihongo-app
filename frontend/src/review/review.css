@@ -5,6 +5,10 @@
 .rv-kana-word b { font-size: 22px; font-weight: 500; margin-inline: 4px; }
 .rv-hook { margin: 14px 0 0; padding: 10px 12px; border-radius: var(--r-md); background: var(--sun-soft); font-size: 14px; line-height: 1.55; }
 
+.rv-sentence { margin: 18px 0 6px; font-size: 24px; line-height: 2; text-align: center; }
+.rv-tr { text-align: center; }
+.rv-gloss { margin: 4px 0 10px; text-align: center; color: var(--hint); font-size: 16px; }
+
 .rv-links { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--edge-soft); text-align: center; width: 100%; }
 .rv-links > small { display: block; color: var(--hint); font-size: 12.5px; margin-bottom: 8px; }
 .rv-links > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }

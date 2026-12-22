@@ -1,8 +1,8 @@
 // Open a word (or a kanji) page over any screen, from anywhere:
 //   lookUp({ kind: 'word', id: 'N5-0230', label: '明日' })    lookUp({ kind: 'kanji', ch: '日' })
+//   lookUp({ kind: 'grammar', id: 'G-N4-012', label: '〜つもりだ' })
 // App keeps them in one stack (LookUp.jsx), so a word opens its kanji and a kanji opens its words,
-// and Telegram's back button steps back through them. A new kind (grammar points) adds one case
-// in LookUp.jsx and calls lookUp({ kind: 'grammar', id }) the same way.
+// and Telegram's back button steps back through them. A new kind adds one case in LookUp.jsx.
 export function lookUp(item) {
   window.dispatchEvent(new CustomEvent('lookup', { detail: item }))
 }

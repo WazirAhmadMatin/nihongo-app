@@ -14,6 +14,7 @@ import Press from '../motion/Press'
 import Town from '../home/Town'
 import Tutor from '../home/Tutor'
 import { HS } from '../home/strings'
+import { GS, titleOf } from '../grammar/strings'
 import { lookUp } from '../lookup'
 import { RS } from '../review/strings'
 import '../home/home.css'
@@ -66,9 +67,9 @@ function StreakKept({ streak, s, num }) {
 }
 
 // Today's path: the parts of the app as one line of stops, each using what the last one taught:
-// the word of the day with the cat tutor → the review deck (words, kanji and letters together) → the
-// day's kanji lesson (once the kanji course is started) → a quiz on the words met today. A grammar stop can go between kanji
-// and the quiz the same way. Bonus stops (anime, the first kanji) don't count toward the day.
+// the word of the day with the cat tutor → the review deck (words, kanji, letters and grammar together)
+// → the day's kanji lesson and grammar lesson (each once its course is started) → a quiz on the words
+// met today. Bonus stops (anime, the first kanji or grammar lesson) don't count toward the day.
 // What to do next is never a guess; the quiz opens once the cards are done.
 export function planSteps(me, todo) {
   const today = me?.today, home = me?.home, k = me?.kanji
@@ -82,15 +83,18 @@ export function planSteps(me, todo) {
     // kanji still due are in the deck: the lesson opens after them
     steps.push({ id: 'kanji', done: !k.due && !lesson, locked: k.due > 0, next: lesson ? k.next : '' })
   }
+  const g = me?.grammar
+  if (g?.started && (g.next || g.today)) steps.push({ id: 'grammar', done: g.today, lesson: g.next })
   steps.push({ id: 'quiz', done: today.quizzes > 0, locked: todo > 0 && today.quizzes === 0 })
   return steps
 }
 
-// The extra stops after the day's steps: hear the word of the day in anime; the first kanji lesson
+// The extra stops after the day's steps: hear the word of the day in anime; the first kanji and grammar lessons
 function bonusSteps(me, steps) {
   const word = me?.home?.word
   const out = []
   if (steps.length && steps.every(x => x.done) && me?.kanji && !me.kanji.started) out.push({ id: 'firstKanji', bonus: true, next: me.kanji.next })
+  if (steps.length && steps.every(x => x.done) && me?.grammar?.next && !me.grammar.started) out.push({ id: 'firstGrammar', bonus: true, lesson: me.grammar.next })
   if (word?.done && /[\u3040-\u30ff\u4e00-\u9fff]/.test(word.kanji || '')) out.push({ id: 'anime', bonus: true })
   return out
 }
@@ -99,12 +103,14 @@ function bonusSteps(me, steps) {
 export const TODAY_QUIZ = { mode: 'meaning', level: null, topic: null, missed: false, count: 10, retry: false, timeLimit: 0, today: true }
 
 // One stop of the path: its title and the line under it
-function stopText(x, s, me, num) {
+function stopText(x, s, me, num, lang) {
   const word = me?.home?.word
   switch (x.id) {
     case 'word': return [s.stWord(word?.kanji), s.stWordSub]
     case 'cards': return [s.stCards(x.n ? num(x.n) : 0), x.done ? s.stCardsDone : s.stCardsSub]
     case 'kanji': return x.done ? [s.stKanjiDone, s.stKanjiSub] : [s.stKanjiLesson, x.locked ? s.stQuizLocked : null]
+    case 'grammar': return x.done ? [s.stGrammarDone, s.stGrammarDoneSub] : [s.stGrammarNew, titleOf(x.lesson, lang)]
+    case 'firstGrammar': return [s.stFirstGrammar, titleOf(x.lesson, lang)]
     case 'quiz': return [s.stQuiz, x.locked ? s.stQuizLocked : s.stQuizSub]
     case 'anime': return [s.stAnime(word?.kanji), s.stAnimeSub]
     case 'firstKanji': return [s.stFirstKanji, null]
@@ -113,8 +119,8 @@ function stopText(x, s, me, num) {
 }
 
 // Today's card (the look of Matin's chosen board, Dec 18): "Today's path · 2/4" with a bar, the stops
-// as cards on one line (done ✓, the current one lit with the cat peeking, bonus stops, grammar to
-// come), the one Continue button that stays above the tab bar, then the first week's promise
+// as cards on one line (done ✓, the current one lit with the cat peeking, bonus stops),
+// the one Continue button that stays above the tab bar, then the first week's promise
 // (or, after that week, what you know). Each stop opens its step too.
 function TodayCard({ me, steps, bonus, onStep, onStart, startLabel, startSub, startCount, extra }) {
   const { lang, num, ratio } = useT()
@@ -123,7 +129,7 @@ function TodayCard({ me, steps, bonus, onStep, onStart, startLabel, startSub, st
   const next = steps.find(x => !x.done && !x.locked)?.id
   const done = steps.filter(x => x.done).length
   const p = home.promise
-  const stops = [...steps, ...bonus, { id: 'grammar', soon: true }]
+  const stops = [...steps, ...bonus]
   return (
     <section className="today-card" aria-label={s.planTitle}>
       <div className="path-head">
@@ -132,20 +138,19 @@ function TodayCard({ me, steps, bonus, onStep, onStart, startLabel, startSub, st
       </div>
       <ol className="path">
         {stops.map((x, i) => {
-          const [title, sub] = x.soon ? [s.stGrammar, null] : stopText(x, s, me, num)
+          const [title, sub] = stopText(x, s, me, num, lang)
           const chars = x.next && (x.id === 'kanji' || x.id === 'firstKanji') ? x.next : ''
           const now = x.id === next
-          const cls = [x.done && 'is-done', now && 'is-next', x.locked && 'is-locked', x.bonus && 'is-bonus', x.soon && 'is-soon'].filter(Boolean).join(' ')
+          const cls = [x.done && 'is-done', now && 'is-next', x.locked && 'is-locked', x.bonus && 'is-bonus'].filter(Boolean).join(' ')
           return (
             <li key={x.id} className={cls}>
               <span className="ps-dot" aria-hidden="true">{x.done ? '✓' : x.bonus ? '+' : num(i + 1)}</span>
-              <button className="path-stop" disabled={x.locked || x.soon} onClick={() => onStep(x)} aria-current={now ? 'step' : undefined}>
+              <button className="path-stop" disabled={x.locked} onClick={() => onStep(x)} aria-current={now ? 'step' : undefined}>
                 <span className="ps-text">
                   <b dir="auto">{title}</b>
                   {(sub || chars) && <small dir="auto">{chars ? <span className="jp" lang="ja">{[...chars].join(' ')}</span> : sub}</small>}
                 </span>
                 {x.done && <Icon name="check" size={20} className="ps-check" />}
-                {x.soon && <Icon name="lock" size={18} className="ps-check" />}
                 {now && <CatSprite name="wave" size={60} once className="ps-cat" />}
               </button>
             </li>
@@ -229,7 +234,7 @@ function Tile({ glyph, title, sub, onClick, cls = '', hot = false }) {
 function bubbleFor(next, s, todo, num, steps) {
   const done = steps.filter(x => x.done).length
   const say = !next ? s.planGo : next.id === 'word' ? s.nextWord : next.id === 'cards' ? s.nextCards(todo ? num(todo) : 0)
-    : next.id === 'kanji' ? s.nextKanji : s.nextQuiz
+    : next.id === 'kanji' ? s.nextKanji : next.id === 'grammar' ? s.nextGrammar : s.nextQuiz
   return done ? `${s.doneOf(num(done), num(steps.length))} ${say}` : say
 }
 
@@ -289,6 +294,7 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
     else if (x.id === 'quiz') onOpen('quiz', { ...TODAY_QUIZ, n: Date.now() })
     else if (x.id === 'anime') lookUp({ kind: 'word', id: home.word.id, label: home.word.kanji })
     else if (x.id === 'firstKanji') onOpen('kanji')
+    else if (x.id === 'grammar' || x.id === 'firstGrammar') onOpen('grammar', null, x.done ? null : { grammarStart: x.lesson.id })
   }
 
   let summary = t('loadingDay')
@@ -360,7 +366,7 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
       ) : steps.length > 0 && (
         <TodayCard me={me} steps={steps} bonus={bonus} onStep={step}
           onStart={() => (next ? step(next) : firstKanji ? step(firstKanji) : onOpen('quiz'))}
-          startLabel={next ? { word: s.goWord, cards: s.goCards, quiz: s.goQuiz, kanji: s.goKanjiLesson }[next.id]
+          startLabel={next ? { word: s.goWord, cards: s.goCards, quiz: s.goQuiz, grammar: s.goGrammar, kanji: s.goKanjiLesson }[next.id]
             : firstKanji ? s.goFirstKanji : s.quizAgain}
           startSub={next?.id === 'word' && word ? `${word.kanji} · ${meaningOf(word, lang).split(/[,،;]/)[0]}` : null}
           startCount={next?.id === 'cards' ? todo : 0}
@@ -381,6 +387,8 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
           sub={kana?.finished ? AS[lang].entryDone : AS[lang].entrySub} onClick={() => onOpen('kana')} />}
         <Tile glyph={<span className="jp" lang="ja">漢</span>} cls="kanji-tile" title={t('kanjiEntry')}
           sub={t('kanjiSub')} onClick={() => onOpen('kanji')} />
+        {me?.grammar && !kana?.first && <Tile glyph={<span className="jp" lang="ja">文</span>} cls="grammar-tile" title={GS[lang].title}
+          sub={me.grammar.next ? titleOf(me.grammar.next, lang) : GS[lang].allDone} onClick={() => onOpen('grammar')} />}
         {/* medals wait until the first week is over, unless the goal is above the open levels */}
         {(!home?.promise || (/^N[1-4]$/.test(home?.goal || '') && !me?.levels?.unlocked?.includes(home.goal))) && <LevelStep me={me} onOpen={onOpen} />}
         {me?.features?.it && <Tile glyph="IT" cls="it-tile" title={<span className="jp" lang="ja">しごとの日本語</span>} sub={t('itSub')} onClick={() => onOpen('it')} />}
