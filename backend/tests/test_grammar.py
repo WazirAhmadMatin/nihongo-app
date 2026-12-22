@@ -5,8 +5,6 @@ import re
 import sys
 from datetime import timedelta
 
-import pytest
-
 import grammar
 import userdb
 
@@ -104,15 +102,14 @@ def test_what_a_lesson_refuses(client, user):
     assert client.get("/grammar/points/G-N4-999", headers=h).status_code == 404
 
 
-def test_the_first_level_is_open_to_all_and_the_rest_wait(client, locked_user, monkeypatch):
+def test_the_first_level_is_open_to_all_and_the_rest_wait(client, locked_user):
     uid, h = locked_user
     assert client.get("/me", headers=h).json()["grammar"] == {"started": False, "today": False, "next": {
         k: FIRST[k] for k in ("id", "level", "title_en", "title_fa")}}
-    monkeypatch.setattr(grammar, "LEVELS", ["N4", "N3"])
-    late = {**FIRST, "id": "N3-01", "level": "N3"}
-    monkeypatch.setitem(grammar.LESSON, "N3-01", late)
-    assert client.get("/grammar/lessons/N3-01", headers=h).status_code == 403
+    late = next(L for L in grammar.LESSONS if L["level"] != FIRST["level"])
+    assert client.get(f"/grammar/lessons/{late['id']}", headers=h).status_code == 403
     assert _finish(client, h, late).status_code == 403
+    assert client.get(f"/grammar/points/{late['points'][0]}", headers=h).json()["open"] is False
     assert client.get(f"/grammar/lessons/{FIRST['id']}", headers=h).status_code == 200
 
 

@@ -15,7 +15,7 @@ ever: learners' review cards point at them, so never reuse or renumber one.
 Format of a level file (N4.txt):
     == N4-01 | lesson title EN | lesson title FA
     # G-N4-001 | 〜ている
-    books: sm-n4               form: how it connects
+    books: sm-n4               form: how it connects          (books: - when none of ours lists it)
     en: / fa: meaning          note-en: / note-fa: explanation
     ex: 日本語の{文}。 | English | Persian          {…} is the grammar, hidden on review cards
     q: 日本語の{right / wrong / wrong / wrong}。 | English | Persian
@@ -86,6 +86,10 @@ def parse(text: str, name: str = "") -> list:
     return lessons
 
 
+def books_of(p: dict) -> list:
+    return [b for b in re.split(r",\s*", p.get("books", "")) if b != "-"]
+
+
 def problems(lessons: list, books: set) -> list:
     out, ids = [], [p["id"] for L in lessons for p in L["points"]]
     out += [f"id used twice: {i}" for i in {i for i in ids if ids.count(i) > 1}]
@@ -97,7 +101,7 @@ def problems(lessons: list, books: set) -> list:
             for k in ONE[:-1]:
                 if not p.get(k):
                     bad(f"missing {k}")
-            for b in re.split(r",\s*", p.get("books", "")):
+            for b in books_of(p):
                 if b not in books:
                     bad(f"unknown book {b}")
             for s in filter(None, re.split(r",\s*", p.get("see", ""))):
@@ -149,7 +153,7 @@ def main():
         for j, p in enumerate(L["points"]):
             db.execute("INSERT INTO points VALUES (?,?,?,?,?,?,?,?,?,?)",
                        (p["id"], L["id"], L["level"], j, p["pattern"], p["form"], p["en"], p["fa"], p["note-en"], p["note-fa"]))
-            db.executemany("INSERT INTO point_books VALUES (?,?)", [(p["id"], b) for b in re.split(r",\s*", p["books"])])
+            db.executemany("INSERT INTO point_books VALUES (?,?)", [(p["id"], b) for b in books_of(p)])
             for k, x in enumerate(p["ex"]):
                 db.execute("INSERT INTO examples VALUES (?,?,?,?,?,?)", (p["id"], k, x["before"] + x["in"][0] + x["after"],
                            segs(x["before"], x["in"][0], x["after"]), x["en"], x["fa"]))

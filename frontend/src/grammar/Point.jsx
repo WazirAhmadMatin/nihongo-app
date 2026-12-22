@@ -69,7 +69,7 @@ export function PointSheet({ id, onClose, prev }) {
           {p && <>
             <div className="g-sheet-top"><LevelTag level={p.level} /><span className={`g-state is-${p.me.state}`}>{s.state[p.me.state]}</span></div>
             <Point p={p} />
-            <p className="g-from">{s.from} «{titleOf(p.lesson, lang)}»</p>
+            <p className="g-from">{s.from(titleOf(p.lesson, lang))}</p>
           </>}
         </div>
       </div>

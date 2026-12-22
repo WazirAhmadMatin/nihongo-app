@@ -6,8 +6,6 @@
 .is-locked > button > .g-chev { transform: none; }
 .g-unfold { display: grid; gap: 10px; padding: 8px 0 6px; padding-inline-start: 44px; }
 .g-unfold .btn { margin: 0; }
-.a-node .g-unfold .g-row { padding: 9px 12px; }
-.g-unfold .btn { justify-content: center; background: var(--accent); color: var(--accent-text); border: none; font: 700 16px var(--display); }
 
 .g-rows { display: grid; gap: 8px; width: 100%; }
 .g-row { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; align-items: center; width: 100%; padding: 10px 12px; text-align: start;
