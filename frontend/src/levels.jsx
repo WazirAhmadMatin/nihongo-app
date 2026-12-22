@@ -59,7 +59,7 @@ export function Row({ title, sub, value, onClick, children, chevron = !!onClick 
       </div>
       {value != null && <div className="row-value">{value}</div>}
       {children}
-      {chevron && <span className="chev" aria-hidden>{document.documentElement.dir === 'rtl' ? '‹' : '›'}</span>}
+      {chevron && <span className="chev" aria-hidden>›</span>}
     </Tag>
   )
 }

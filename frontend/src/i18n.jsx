@@ -238,10 +238,10 @@ const STR = {
     noConnection: 'اتصال برقرار نیست. اینترنت را بررسی کنید و دوباره امتحان کنید.',
 
     greet: ['こんばんは', 'おはよう', 'こんにちは'],
-    loadingDay: 'در حال آماده کردن برنامه امروز…',
+    loadingDay: 'در حال آماده کردن برنامهٔ امروز…',
     openFromTelegram: 'برای دیدن واژه‌هایتان، این برنامه را از ربات در تلگرام باز کنید.',
     loadFailed: e => `واژه‌ها بارگذاری نشدند: ${e}`,
-    todayTodo: (due, nw) => [due && `${due} مرور`, nw && `${nw} واژه تازه`].filter(Boolean).join(' و ') + ' برای امروز.',
+    todayTodo: (due, nw) => [due && `${due} مرور`, nw && `${nw} واژهٔ تازه`].filter(Boolean).join(' و ') + ' برای امروز.',
     doneToday: n => `کار امروز تمام شد: ${n} پاسخ. واژه‌های تازه فردا می‌آیند.`,
     nothingToReview: 'فعلاً چیزی برای مرور نیست.',
     streakLine: (n, today) => `${n} روز پشت سر هم${today ? '' : '؛ امروز هم بخوانید تا قطع نشود'}`,
@@ -250,11 +250,11 @@ const STR = {
     startReviewing: 'شروع مرور', allCaughtUp: 'همه را مرور کرده‌اید',
     practice: 'تمرین', you: 'شما',
     quizSub: 'معنی، خوانش و جای خالی',
-    wordsSub: 'همه ۹٬۲۰۵ واژه، بر اساس سطح و موضوع',
+    wordsSub: 'همهٔ ۹٬۲۰۵ واژه، بر اساس سطح و موضوع',
     statsSub: 'روزهای پیاپی، تقویم و رتبه‌بندی این هفته',
-    settingsSub: 'زبان، سطح، واژه تازه در روز، واژه‌های من',
+    settingsSub: 'زبان، سطح، واژهٔ تازه در روز، واژه‌های من',
     language: 'زبان',
-    buddyGo: 'بیا درس بخوانیم!', buddyDone: 'امروز عالی بودی!', buddyRest: 'خبری نیست. وقت چرت است…', buddyOops: 'هوم…',
+    buddyGo: 'بیایید درس بخوانیم!', buddyDone: 'امروز عالی بودید!', buddyRest: 'خبری نیست. وقت چرت است…', buddyOops: 'هوم…',
     streakChip: n => `${n} روز پیاپی`, streakStart: 'زنجیره را از امروز شروع کنید',
     takeQuiz: 'آزمونک بدهید', switchLang: 'English',
     musicOn: 'روشن کردن موسیقی', musicOff: 'خاموش کردن موسیقی',
@@ -262,16 +262,16 @@ const STR = {
     nextHeartIn: w => `قلب بعدی تا ${w} دیگر`,
     outOfHearts: 'قلب تمام شد', outOfHeartsEnded: 'قلب تمام شد: برای آزمونک بعدی یک قلب بگیرید',
     reviewForHearts: 'با مرور کارت‌ها قلب بگیرید', refillFor: n => `پر کردن همه با ${n} 🐾`, youHavePaw: n => `(شما ${n} دارید)`,
-    heartsHow: 'هر پاسخ نادرست در آزمونک یک قلب کم می‌کند، ولی آزمونک همیشه تا آخر ادامه دارد. برای شروع آزمونک یک قلب لازم است. هر ۴ ساعت یکی برمی‌گردد، هر روز تازه هر ۱۰ قلب برمی‌گردند، و هر ۱۰ مرور یک قلب می‌دهد. مرور همیشه رایگان است.',
+    heartsHow: 'هر پاسخ نادرست در آزمونک یک قلب کم می‌کند، ولی آزمونک همیشه تا آخر ادامه دارد. برای شروع آزمونک یک قلب لازم است. هر ۴ ساعت یک قلب برمی‌گردد، با شروع هر روز هر ۱۰ قلب پر می‌شود، و هر ۱۰ مرور یک قلب می‌دهد. مرور همیشه رایگان است.',
     heartsNeedOne: 'قلبی نمانده. برای شروع آزمونک کارت مرور کنید، صبر کنید، یا با امتیاز پنجه پر کنید.',
     pawNone: p => `با نمرهٔ ${p}٪ یا بیشتر امتیاز پنجه می‌گیرید`, pawStopped: 'آزمونک را تمام کنید تا امتیاز پنجه بگیرید',
     pawNoneSub: 'آزمونک بلندتر و زمان کوتاه‌تر امتیاز بیشتری می‌دهد.', pawScore: p => `نمرهٔ ${p}٪`,
     pawHave: (n, c) => `${n} امتیاز پنجه دارید. پر کردن همهٔ قلب‌ها ${c} امتیاز است.`,
     joinTitle: 'عضو کانال ما شوید', joinBody: c => `برای استفاده از برنامه، لطفاً اول عضو ${c} شوید. رایگان است و واژه‌ها و خبرهای تازه آن‌جاست.`,
     joinBtn: 'عضویت در کانال', joinedBtn: 'عضو شدم', joinStill: 'هنوز عضو کانال نیستید. عضو شوید و دوباره «عضو شدم» را بزنید.',
-    listen: 'گوش بده', listenSentence: 'شنیدن جمله', moreTitle: 'یادگیری بیشتر', itSub: 'از آگهی کار تا دموی مشتری',
-    animeBtn: 'در انیمه ببین', animeTitle: 'این واژه در انیمه', animeLoading: 'در حال پیدا کردن صحنه‌ها…',
-    animeNone: 'فعلاً صحنه‌ای برای این واژه پیدا نشد. در سایت Nadeshiko بیشتر ببینید.', animeLater: 'الان صحنه‌ها بارگیری نمی‌شوند. لطفاً بعداً دوباره امتحان کنید یا آن‌ها را در سایت Nadeshiko ببینید.', animeLimit: 'سهم امروز شما از صحنه‌های تازه تمام شد. واژه‌هایی که قبلاً باز کرده‌اید هنوز در دسترس‌اند و فردا صحنه‌های بیشتری خواهید داشت.', animeOnSite: 'صحنه‌های انیمه با این واژه را در سایت Nadeshiko ببینید.',
+    listen: 'شنیدن واژه', listenSentence: 'شنیدن جمله', moreTitle: 'یادگیری بیشتر', itSub: 'از آگهی کار تا دموی مشتری',
+    animeBtn: 'دیدن در انیمه', animeTitle: 'این واژه در انیمه', animeLoading: 'در حال پیدا کردن صحنه‌ها…',
+    animeNone: 'فعلاً صحنه‌ای برای این واژه پیدا نشد. در سایت Nadeshiko بیشتر ببینید.', animeLater: 'الان صحنه‌ها بارگذاری نمی‌شوند. لطفاً بعداً دوباره امتحان کنید یا آن‌ها را در سایت Nadeshiko ببینید.', animeLimit: 'سهم امروز شما از صحنه‌های تازه تمام شد. واژه‌هایی که قبلاً باز کرده‌اید هنوز در دسترس‌اند و فردا صحنه‌های بیشتری خواهید داشت.', animeOnSite: 'صحنه‌های انیمه با این واژه را در سایت Nadeshiko ببینید.',
     animeEp: n => `قسمت ${n}`, animePlay: 'پخش صدای صحنه', animeOpenSite: 'باز کردن Nadeshiko', animeCredit: 'صحنه‌ها از Nadeshiko 🌸',
     animeAgain: 'دوباره', animePrev: 'قبلی', animeNext: 'بعدی', animeSlow: 'آهسته', animeShowEn: 'نمایش ترجمه',
     kanjiEntry: 'کانجی', kanjiSub: '۵ کانجی در هر درس', kanjiDue: n => `${n} کانجی برای مرور`,
@@ -285,14 +285,14 @@ const STR = {
     guide_paw: ['امتیاز پنجه بگیرید', 'با نمرهٔ ۷۵٪ یا بیشتر در آزمونک امتیاز پنجه می‌گیرید. آزمونک بلندتر و زمان کوتاه‌تر امتیاز بیشتری دارد. با آن قلب‌ها را پر کنید یا روزهای پیاپی را نجات دهید.'],
     guide_levels: ['سطح بعدی را باز کنید', 'هر سطح، از N5 تا N1، ۴ مدال دارد. با ۳ مدال سطح بعدی باز می‌شود، یا می‌توانید با قبولی در آزمون تعیین سطح جلو بروید. مدال‌هایتان در «پیشرفت» است.'],
     heartEarned: 'مرورهایتان یک قلب آورد',
-    pv_overview: 'خلاصه', pv_badges: 'مدال‌ها', pv_words: 'واژه‌ها',
+    pv_overview: 'خلاصه', pv_badges: 'نشان‌ها', pv_words: 'واژه‌ها',
     journey: 'مسیر سطح‌های شما',
     roadTitle: lv => `مسیر رسیدن به ${lv}`, roadAll: 'همهٔ سطح‌ها باز است', roadKana: 'کانا', roadWords: lv => `واژه‌های ${lv}`, roadKanji: lv => `کانجی‌های ${lv}`,
-    roadGrammar: 'دستور زبان (به‌زودی)', roadDone: 'کامل شد', roadKnown: 'بلدید', roadLearned: 'یاد گرفته‌اید', roadLessons: 'درس',
+    roadGrammar: 'دستور زبان (به‌زودی)', roadDone: 'کامل شد', roadKnown: 'را بلدید', roadLearned: 'را یاد گرفته‌اید', roadLessons: 'درس',
     roadNote: 'واژه وقتی «بلدید» حساب می‌شود که آخرین جواب شما به آن درست بوده باشد. کانجی وقتی حساب می‌شود که آن را در درس یاد بگیرید.',
     medalsTitle: 'مدال‌ها', wordSearch: 'جست‌وجوی واژه…', yourWords: 'واژه‌های شما', noWordsYet: 'واژه‌هایی که با آن‌ها روبه‌رو می‌شوید، اینجا نشان داده می‌شوند.',
     wsKnown: 'بلدید', wsLearning: 'در حال یادگیری', wsNew: 'تازه', noResults: 'واژه‌ای پیدا نشد.',
-    noMissedYet: 'هنوز واژه اشتباهی ندارید. آفرین!',
+    noMissedYet: 'هنوز واژهٔ اشتباهی ندارید. آفرین!',
     shareScore: 'اشتراک‌گذاری امتیازم',
     shareText: (c, n, p) => `در آزمونک ژاپنی ${c} از ${n} را درست جواب دادم (${p}٪) 🐱 تو می‌توانی بهتر بزنی؟`,
     leaveQuiz: 'از این آزمونک خارج می‌شوید؟ پاسخ‌هایتان ذخیره شده‌اند، ولی آزمونک تمام می‌شود.',
@@ -309,21 +309,21 @@ const STR = {
     pathGot: 'گرفتید ✓',
     lockedLevel: 'قفل',
     levelsOpenKicker: 'سطح تازه!', levelsOpen: lv => `${lv} باز شد`, levelsOpenSub: 'مدال‌ها را گرفتید. سطح تازه را در آزمونک یا تنظیمات انتخاب کنید.',
-    romajiSetting: 'روماجی برای واژه‌های N5', romajiSettingSub: 'حروف لاتین را زیر واژه‌ها، گزینه‌ها و جمله‌های N5 نشان بده.',
+    romajiSetting: 'روماجی برای واژه‌های N5', romajiSettingSub: 'نمایش حروف لاتین زیر واژه‌ها، گزینه‌ها و جمله‌های N5.',
     answerFailed: 'پاسخ شما ذخیره نشد. اتصال اینترنت را بررسی کنید و آزمونک را دوباره شروع کنید.',
 
-    all: 'همه', mine: 'مال من', myWord: 'واژه من',
+    all: 'همه', mine: 'مال من', myWord: 'واژهٔ من',
 
     modes: {
       meaning: ['معنی', 'واژه را ببینید، معنی فارسی را انتخاب کنید'],
-      reverse: ['برعکس', 'معنی فارسی را ببینید، واژه ژاپنی را انتخاب کنید'],
+      reverse: ['برعکس', 'معنی فارسی را ببینید، واژهٔ ژاپنی را انتخاب کنید'],
       reading: ['خوانش', 'کانجی را ببینید، هیراگانا را انتخاب کنید، مثل JLPT'],
-      cloze:   ['جای خالی', 'واژه جاافتاده در جمله را انتخاب کنید'],
+      cloze:   ['جای خالی', 'واژهٔ جاافتاده در جمله را انتخاب کنید'],
     },
     type: 'نوع', level: 'سطح', words: 'واژه‌ها',
-    topic: 'موضوع', anyTopic: 'همه موضوع‌ها',
+    topic: 'موضوع', anyTopic: 'همهٔ موضوع‌ها',
     questions: 'تعداد سؤال', qUnit: 'سؤال', fewer: 'کمتر', more: 'بیشتر', done: 'تأیید', timePerQ: 'زمان هر سؤال', noLimit: 'نامحدود', secs: n => `${n} ثانیه`,
-    whenWrong: 'وقتی اشتباه جواب می‌دهم', showAnswer: 'جواب را نشانم بده', tryAgain: 'بگذار دوباره امتحان کنم',
+    whenWrong: 'بعد از پاسخ نادرست', showAnswer: 'نمایش جواب', tryAgain: 'تلاش دوباره',
     starting: 'در حال شروع…', startQuiz: 'شروع آزمونک',
 
     badgesTitle: 'نشان‌ها', badgesCount: (n, total) => `${n} از ${total}`,
@@ -333,80 +333,80 @@ const STR = {
     nice: 'عالی!', nextBadge: n => `بعدی (${n} تای دیگر)`,
     earnedOn: d => `گرفته‌شده در ${d}`, progressOf: (v, g) => `${v} از ${g}`, needsFirst: names => `اول این را بگیرید: ${names}.`,
     napEarnedKicker: 'روز چرت گرفتید!', napEarned: 'روز چرت', napEarnedSub: 'اگر روزی نخوانید، این روزهای پیاپی‌تان را نگه می‌دارد. حداکثر ۲ تا می‌توانید داشته باشید.',
-    napUsedKicker: 'روزهای پیاپی امن است', napUsed: 'روز چرت استفاده شد', napUsedSub: 'دیروز نخواندید، پس یک روز چرت روزهای پیاپی‌تان را نگه داشت.',
-    rescuedKicker: 'نجات پیدا کرد!', rescued: 'خوش برگشتید', rescuedSub: 'دیروز دوباره حساب می‌شود. امروز هم ادامه دهید!',
+    napUsedKicker: 'روزهای پیاپی حفظ شد', napUsed: 'روز چرت استفاده شد', napUsedSub: 'دیروز نخواندید، پس یک روز چرت روزهای پیاپی‌تان را نگه داشت.',
+    rescuedKicker: 'نجات پیدا کرد!', rescued: 'خوشحالیم که برگشتید', rescuedSub: 'دیروز دوباره حساب می‌شود. امروز هم ادامه دهید!',
     pawChipLabel: n => `${n} امتیاز پنجه`,
-    petHint: 'گربه را لمس کنید تا نوازشش کنید، یا سکه را تا بچرخد.', watchAgain: '▶ دوباره گربه را ببین', yourBadge: 'نشان شما',
+    petHint: 'گربه را لمس کنید تا نوازشش کنید، یا سکه را تا بچرخد.', watchAgain: '▶ دیدن دوبارهٔ گربه', yourBadge: 'نشان شما',
     secretFound: 'یک نشان مخفی پیدا کردید!', secretMore: 'نشان‌های مخفی دیگری هم در برنامه پنهان‌اند…',
-    almostThere: 'نزدیک به گرفتن', collections: 'مجموعه‌ها', walletHow: 'امتیاز پنجه و روز چرت چطور کار می‌کنند؟',
+    almostThere: 'چیزی نمانده', collections: 'مجموعه‌ها', walletHow: 'امتیاز پنجه و روز چرت چطور کار می‌کنند؟',
     legendReady: (n, g) => `${n} از ${g} نشان برای آزمون نهایی آماده است`,
-    rankLabel: 'رتبهٔ شما', rankNext: (name, n) => `${n} نشان دیگر تا ${name}`, rankTop: 'بالاترین رتبه.',
-    secretCount: n => `${n} پیدا شده`, secretHelp: 'این‌ها را غافلگیرانه پیدا کردید. باز هم پنهان هست؛ بگردید.',
+    rankLabel: 'رتبهٔ شما', rankNext: (name, n) => `${n} نشان دیگر تا ${name}`, rankTop: 'این بالاترین رتبه است.',
+    secretCount: n => `${n} پیدا شده`, secretHelp: 'این‌ها را اتفاقی پیدا کردید. نشان‌های پنهان دیگری هم هست؛ بگردید.',
     trialTitle: 'آزمون نهایی', trialRules: '۱۰۰ سؤال N1 در حالت برق (هر کدام ۵ ثانیه). با ۹۵٪ یا بیشتر، افسانهٔ مانکی می‌شوید.',
     trialStart: 'شروع آزمون نهایی', trialLocked: 'وقتی همهٔ نشان‌های بالا را داشته باشید باز می‌شود.', trialTried: 'این ماه امتحان کرده‌اید. اول ماه بعد دوباره باز می‌شود.',
     trialWon: 'شما افسانهٔ مانکی هستید.', trialConfirm: 'ماهی یک بار. آماده‌اید برای ۱۰۰ سؤال N1، هر کدام ۵ ثانیه؟',
     streakRisk: n => `امروز بخوانید تا ${n} روز پیاپی‌تان قطع نشود!`,
-    napReady: n => `${n} روز چرت آماده است، اگر روزی نخوانید.`,
+    napReady: n => `اگر روزی نخوانید، ${n} روز چرت آماده دارید.`,
     rescueTitle: n => `${n} روز پیاپی‌تان را نجات دهید`,
-    rescueMissed: 'دیروز نخواندید. امروز می‌توانید برش گردانید:',
+    rescueMissed: 'دیروز نخواندید. امروز می‌توانید جبرانش کنید:',
     rescueQuizzes: (need, mode, q, pct) => `${need} آزمونک در ${mode}، هر کدام ${q} سؤال، ${pct}٪ یا بیشتر.`,
     rescueModes: 'هر کدام از یک نوع متفاوت.', rescueReviews: 'بعد مرورهای امروز را تمام کنید.',
     rescueProgress: (d, n) => `${d} از ${n} انجام شد`, rescueReviewsLeft: n => `حالا مرورهای امروز را تمام کنید (${n} مانده).`,
     startChallenge: 'شروع آزمونک چالش', nextChallenge: 'آزمونک چالش بعدی', finishReviews: 'تمام کردن مرورها',
     payPoints: n => `پرداخت ${n}`, payConfirm: n => `${n} امتیاز پنجه بدهید تا روزهای پیاپی نجات پیدا کند؟`,
     youHave: n => `${n} امتیاز پنجه دارید.`, notEnough: (have, cost) => `${have} امتیاز پنجه دارید؛ برای پرداخت ${cost} لازم است.`,
-    stepOf: (a, b) => `مرحله ${a} از ${b}`, next: 'بعدی', back: 'قبلی',
-    qmAgain: 'دوباره بازی کنید', qmGo: 'شروع', qmPick: 'یک آزمونک انتخاب کنید', qmQuick: 'ده‌تایی سریع', qmQuickSub: l => `واژه‌های ${l} در سطح شما`,
+    stepOf: (a, b) => `مرحلهٔ ${a} از ${b}`, next: 'بعدی', back: 'قبلی',
+    qmAgain: 'همان آزمونک قبلی', qmGo: 'شروع', qmPick: 'یک آزمونک انتخاب کنید', qmQuick: 'ده‌تایی سریع', qmQuickSub: l => `از سطح شما: ${l}`,
     qmFix: 'رفع اشتباه‌ها', qmFixSub: 'فقط واژه‌هایی که اشتباه جواب داده‌اید', qmFixNone: 'هنوز اشتباهی ندارید', qmSpeed: 'مسابقهٔ سرعت', qmSpeedSub: '۱۰ ثانیه برای هر سؤال، امتیاز پنجهٔ بیشتر',
     qmReading: 'تمرین خوانش', qmReadingSub: 'کانجی ← هیراگانا', qmOwn: 'ساختن آزمونک دلخواه',
     qLevel: 'کدام سطح؟',
     nQuestions: n => `${n} سؤال`,
-    levelDesc: { all: 'همه سطح‌ها با هم', N5: 'مبتدی', N4: 'پایه', N3: 'متوسط', N2: 'بالاتر از متوسط', N1: 'پیشرفته' },
+    levelDesc: { all: 'همهٔ سطح‌ها با هم', N5: 'مبتدی', N4: 'پایه', N3: 'متوسط', N2: 'بالاتر از متوسط', N1: 'پیشرفته' },
 
     of: (a, b) => `${a} از ${b}`, endQuiz: 'پایان آزمونک', endQuizConfirm: 'آزمونک را همین حالا تمام می‌کنید؟ نتیجهٔ سؤال‌هایی را که جواب داده‌اید می‌بینید.',
     ask: { meaning: 'معنی آن چیست؟', reverse: 'کدام واژه است؟', reading: 'چطور خوانده می‌شود؟', cloze: 'کدام واژه جای خالی را پر می‌کند؟' },
     notThat: 'این نیست.', again: 'دوباره امتحان کنید.',
     timesUp: 'وقت تمام شد.', continue: 'ادامه', answerIs: 'جواب:', right: 'درست است.',
-    gotItOnTry: n => `در بار ${n} درست زدید.`, stillMiss: 'باز هم اشتباه حساب می‌شود.',
+    gotItOnTry: n => `با ${n} بار تلاش درست جواب دادید.`, stillMiss: 'باز هم اشتباه حساب می‌شود.',
     firstTimeFree: 'بار اول بود که این واژه را می‌دیدید، پس قلبی کم نشد.',
     secondsLeft: n => `${n} ثانیه مانده`,
-    whyBtn: '🐾 چرا؟ از گربه بپرس', whyThinking: 'گربه دارد فکر می‌کند…',
+    whyBtn: '🐾 چرا؟ از گربه بپرسید', whyThinking: 'گربه دارد فکر می‌کند…',
     whyNone: 'توضیح‌های امروز گربه تمام شد. یادداشت بالا دلیلش را می‌گوید.',
 
     ofRight: (c, t, p) => `از ${t} درست (${p}٪)`,
     cat_proud: 'عالی بود! گربه راضی است.', cat_unsure: 'هوم… نزدیک بود.', cat_cry: 'سؤال‌های سختی بودند! هر اشتباه یعنی حالا آن واژه را بهتر می‌شناسید.',
     showAnalysis: 'نمایش تحلیل نتیجه', hideAnalysis: 'بستن تحلیل نتیجه', wordsMet: 'واژه‌های دیده‌شده در این سطح',
-    cat_new: 'کلی واژهٔ تازه! حالا با آن‌ها آشنا شده‌اید.',
+    cat_new: 'کلی واژهٔ تازه دیدید!',
     toRemember: 'واژه‌هایی که باید به خاطر بسپارید', addAllCards: n => `افزودن ${n} واژه به فلش‌کارت‌هایم`, addedCards: 'اضافه شد. آن‌ها را در فلش‌کارت‌های فردا می‌بینید.',
     planDoneNote: 'این آخرین قدم امروز بود. برنامهٔ امروزتان تمام شد!',
-    avgPace: s => `به‌طور میانگین ${s} ثانیه برای هر سؤال`, ranOut: n => `${n} سؤال وقتش تمام شد`,
-    metEvery: n => `همه واژه‌های این مجموعه را دیده‌اید (${n}).`,
+    avgPace: s => `به‌طور میانگین ${s} ثانیه برای هر سؤال`, ranOut: n => `وقت ${n} سؤال تمام شد`,
+    metEvery: n => `همهٔ واژه‌های این مجموعه را دیده‌اید (${n}).`,
     metOf: (a, b, c) => `${a} از ${b} واژه دیده شده. ${c} واژه مانده.`,
     timeChart: 'زمان هر سؤال', tapBar: 'روی یک ستون بزنید تا آن سؤال را پایین ببینید.',
     sameAgain: 'همین آزمونک دوباره', otherQuizzes: 'آزمونک‌های دیگر',
     review: 'مرور پاسخ‌ها', mistakes: n => `اشتباه‌ها (${n})`, allN: n => `همه (${n})`,
-    noMistakes: 'بدون اشتباه. همه جواب‌ها درست بود.',
+    noMistakes: 'بدون اشتباه. همهٔ جواب‌ها درست بود.',
     missedComeBack: 'واژه‌هایی که اشتباه زدید در آزمونک‌های بعدی بیشتر می‌آیند.',
     rightL: 'درست', wrongL: 'غلط', outOfTime: 'وقت تمام شد',
     correctAnswer: 'جواب درست', yourAnswer: 'جواب شما', correctYours: 'جواب درست، جواب شما',
-    limitS: n => `حد ${n} ثانیه`,
+    limitS: n => `مهلت: ${n} ثانیه`,
     avgTime: 'میانگین زمان', sUnit: ' ث', wordsMetShort: 'واژه‌های دیده‌شده',
     youPicked: 'انتخاب شما', noAnswer: 'بی‌جواب',
 
     grades: ['دوباره', 'سخت', 'خوب', 'آسان'],
-    swipeHint: 'نکته: برای «خوب» کارت را به راست بکشید و برای «دوباره» به چپ.',
+    swipeHint: 'کارت را بکشید: راست «خوب»، چپ «دوباره»',
     nextToday: 'امروز', nextTomorrow: 'فردا', nextDays: n => `${n} روز`, nextMonths: n => `${n} ماه`, nextYears: n => `${n} سال`,
     loadingCards: 'در حال بارگذاری کارت‌ها…', cardsFailed: e => `کارت‌ها بارگذاری نشدند: ${e}`, retry: 'دوباره امتحان کنید',
     allDone: (n, a) => `کار امروز تمام شد: ${n} پاسخ${a ? `، ${a} واژه برای نگاه دوباره` : ''}.`,
     nothingDue: 'فعلاً چیزی برای مرور نیست.',
-    moreToday: 'واژه‌های تازه فردا می‌آیند. اگر امروز بیشتر می‌خواهید، «واژه تازه در روز» را در تنظیمات بیشتر کنید یا آزمونک بدهید.',
-    backHome: 'برگشت به خانه', newWord: 'واژه تازه', reviewL: 'مرور',
+    moreToday: 'واژه‌های تازه فردا می‌آیند. اگر امروز بیشتر می‌خواهید، «واژهٔ تازه در روز» را در تنظیمات بیشتر کنید یا آزمونک بدهید.',
+    backHome: 'برگشت به خانه', newWord: 'واژهٔ تازه', reviewL: 'مرور',
     wordBtn: 'واژه', sentenceBtn: 'جمله', moreBtn: 'بیشتر', moreLabel: 'باز کردن صفحهٔ واژه',
     sayIt: 'خوانش و معنی را بگویید، بعد روی کارت بزنید.', showAnswerBtn: 'نشان دادن جواب',
     gotIt: 'یاد گرفتم', quickCheck: 'بررسی سریع',
     teachNote: 'واژهٔ تازه: گوش کنید، جمله را بخوانید و بعد «یاد گرفتم» را بزنید. کمی بعد دوباره می‌پرسیم.',
 
-    searchPh: '財布، さいふ، saifu یا کیف پول', searchLabel: 'جستجوی واژه',
+    searchPh: '財布، さいふ، saifu یا کیف پول', searchLabel: 'جست‌وجوی واژه',
     wordCount: n => `${n} واژه. برای دیدن مثال روی یکی بزنید.`,
     wordsFailed: e => `واژه‌ها بارگذاری نشدند: ${e}`,
     noMyWords: 'هنوز واژه‌ای از خودتان ندارید. در تنظیمات اضافه کنید یا به ربات /add بفرستید.',
@@ -416,41 +416,46 @@ const STR = {
 
     dayStreak: 'روز پیاپی', bestStreak: 'بهترین رکورد', answers: 'پاسخ', correct: 'درست',
     examIsToday: 'آزمون JLPT شما امروز است. 頑張って!', examIsIn: (n, d) => `${n} روز تا آزمون JLPT شما (${d}).`,
-    lastWeeks: n => `${n} هفته گذشته`, calNote: 'هر مربع یک روز است. پررنگ‌تر یعنی پاسخ بیشتر.',
-    byLevel: 'واژه‌ها بر اساس سطح', knownOf: (k, l, t) => `${k} بلدم، ${l} در حال یادگیری، از ${t}`,
-    knownNote: 'یک واژه وقتی «بلدم» حساب می‌شود که آخرین جواب شما به آن، در مرور یا آزمونک، درست بوده باشد. در همه‌جای برنامه همین قاعده به کار می‌رود.',
-    missMost: 'واژه‌هایی که بیشتر اشتباه می‌زنید', quizMe: 'از همین‌ها آزمونک بگیر',
+    lastWeeks: n => `${n} هفتهٔ گذشته`, calNote: 'هر مربع یک روز است. پررنگ‌تر یعنی پاسخ بیشتر.',
+    byLevel: 'واژه‌ها بر اساس سطح', knownOf: (k, l, t) => `از ${t} واژه: ${k} بلدید، ${l} در حال یادگیری`,
+    knownNote: 'یک واژه وقتی «بلدید» حساب می‌شود که آخرین جواب شما به آن، در مرور یا آزمونک، درست بوده باشد. در همه‌جای برنامه همین قاعده به کار می‌رود.',
+    missMost: 'واژه‌هایی که بیشتر اشتباه می‌زنید', quizMe: 'آزمونک از همین واژه‌ها',
     thisWeek: 'این هفته', youMark: ' (شما)', nAnswers: n => `${n} پاسخ`,
     nobody: 'هنوز کسی در رتبه‌بندی نیست.',
     hiddenRank: 'شما در رتبه‌بندی پنهان هستید. برای شرکت، در تنظیمات یک نام نمایشی بگذارید.',
-    joinRankAs: n => `پیوستن به رتبه‌بندی با نام ${n}`, wordsKnownL: 'واژه که بلدید',
-    resetBtn: 'پاک کردن پیشرفت من', resetConfirm: 'همه پیشرفت شما (مرورها، روزهای پیاپی و آمار) پاک شود؟ این کار برگشت‌پذیر نیست.',
+    joinRankAs: n => `پیوستن به رتبه‌بندی با نام ${n}`, wordsKnownL: 'واژه بلدید',
+    resetBtn: 'پاک کردن پیشرفت من', resetConfirm: 'همهٔ پیشرفت شما (مرورها، روزهای پیاپی و آمار) پاک شود؟ این کار برگشت‌پذیر نیست.',
     statsFailed: e => `پیشرفت شما بارگذاری نشد: ${e}`,
 
     myLevel: 'سطح من', myLevelSub: 'واژه‌های تازه از این سطح می‌آیند',
     perDay: 'واژهٔ تازه در روز', aDay: 'در روز', examDate: 'تاریخ آزمون JLPT',
     displayName: 'نام نمایشی', hidden: 'پنهان',
-    rankingNote: 'اگر خالی بگذارید، در رتبه‌بندی نمی‌آیید.',
+    rankingNote: 'اگر خالی بماند، در رتبه‌بندی دیده نمی‌شوید.',
     saved: 'ذخیره شد',
     myWords: 'واژه‌های من', word: 'واژه', reading: 'خوانش', meaning: 'معنی',
-    meaningPh: 'غذای داغ نمی‌تواند بخورد', addWord: 'افزودن واژه',
+    meaningPh: 'حساس به غذای داغ', addWord: 'افزودن واژه',
     myWordsNote: 'واژه‌هایی از کلاس، کار یا انیمه. مستقیم به مرورهای شما اضافه می‌شوند.',
     del: 'حذف', delConfirm: w => `${w} حذف شود؟`,
     settingsFailed: e => `تنظیمات بارگذاری نشد: ${e}`,
-    langNote: 'معنی‌ها، جمله‌ها و همه منوها به این زبان می‌شوند. ربات هم همین‌طور.',
+    langNote: 'معنی‌ها، جمله‌ها و همهٔ منوها به این زبان می‌شوند. ربات هم همین‌طور.',
   },
 }
 
 // Server messages, for the Persian interface
 const SERVER_FA = {
-  'No missed words yet. Nice!': 'هنوز واژه اشتباهی ندارید. آفرین!',
+  'No missed words yet. Nice!': 'هنوز واژهٔ اشتباهی ندارید. آفرین!',
   'This level is locked. Earn 3 medals of the level before it, or pass its jump-ahead test, to open it.': 'این سطح قفل است. ۳ مدال سطح قبلی را بگیرید، یا در آزمون تعیین سطح آن قبول شوید، تا باز شود.',
   'You tried this test today. Come back tomorrow.': 'امروز این آزمون را داده‌اید. فردا برگردید.',
   'That level is already open.': 'این سطح قبلاً باز شده است.',
   'No hearts left. Review your cards to earn one, wait for the next heart, or refill with paw points.': 'قلبی نمانده. با مرور کارت‌ها قلب بگیرید، منتظر قلب بعدی بمانید یا با امتیاز پنجه پرش کنید.',
   'No words found for this selection.': 'برای این انتخاب واژه‌ای پیدا نشد.',
-  'No fill-in-the-blank sentences for this selection yet.': 'برای این انتخاب هنوز جمله جای خالی نیست.',
-  'No active quiz. Start a new one.': 'آزمونک فعالی نیست. یکی تازه شروع کنید.',
+  'No fill-in-the-blank sentences for this selection yet.': 'برای این انتخاب هنوز جمله‌ای با جای خالی نداریم.',
+  'No active quiz. Start a new one.': 'آزمونک فعالی نیست. یک آزمونک تازه شروع کنید.',
+  "That's all the new kanji for today. Come back tomorrow!": 'کانجی‌های تازهٔ امروز تمام شد. فردا برگردید!',
+  'Word not found.': 'این واژه پیدا نشد.',
+  'Kanji not found.': 'این کانجی پیدا نشد.',
+  'Lesson not found.': 'این درس پیدا نشد.',
+  "Couldn't send the picture. Try again in a minute.": 'تصویر فرستاده نشد. یک دقیقهٔ دیگر دوباره امتحان کنید.',
   'Open this app from Telegram.': 'این برنامه را از تلگرام باز کنید.',
   'No connection. Check your internet and try again.': STR.fa.noConnection,
 }
@@ -462,18 +467,33 @@ export function useT() {
   const S = STR[lang] || STR.en
   const fmt = lang === 'fa' ? new Intl.NumberFormat('fa-IR') : new Intl.NumberFormat('en-US')
   const num = n => (typeof n === 'number' ? fmt.format(n) : n)
+  // "2/4" and "40%". Persian gets "۲ از ۴": the slash is its decimal point, so "۲/۴" reads as 2.4
+  const ratio = (a, b) => (lang === 'fa' ? `${num(a)} از ${num(b)}` : `${num(a)}/${num(b)}`)
+  const pct = n => `${num(n)}${lang === 'fa' ? '٪' : '%'}`
   // t('key', …args): numbers in args are formatted for the language
   const t = (key, ...args) => {
     const v = key.split('.').reduce((o, k) => o?.[k], S)
     return typeof v === 'function' ? v(...args.map(num)) : v ?? key
   }
   const serverMsg = m => (lang === 'fa' && SERVER_FA[m]) || m
-  return { t, lang, setLang, num, serverMsg, fa: lang === 'fa' }
+  return { t, lang, setLang, num, ratio, pct, serverMsg, fa: lang === 'fa' }
 }
 
 // Meaning and example translation of a word in the chosen language
 export function meaningOf(w, lang) { return lang === 'fa' ? (w.persian || w.english) : w.english }
 export function exampleOf(w, lang) { return lang === 'fa' ? (w.example_fa || w.example_en) : w.example_en }
+
+// A word topic's name; custom words and older saved quizzes may have no Persian one
+export function topicOf(x, lang) { return lang === 'fa' ? (x.topic_fa || x.topic_ja) : x.topic_en }
+
+// A day (2027-07-04) as the reader writes dates: the Persian calendar in Persian
+export function localDay(iso, lang) {
+  return lang === 'fa' ? new Date(iso + 'T00:00:00').toLocaleDateString('fa-IR', { day: 'numeric', month: 'long', year: 'numeric' }) : iso
+}
+
+// For inputs: dir="auto" reads an empty box as left-to-right, which sends a Persian placeholder to
+// the wrong side. Empty: follow the page.
+export const inputDir = value => (value ? 'auto' : undefined)
 
 // Puts the page in the language's direction and font
 export function useDocumentLang(lang) {

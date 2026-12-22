@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { api } from '../api'
 import { LEVELS, useOpenLevels } from '../levels'
 import LevelPath from '../badges/LevelPath'
-import { useT, LANGS } from '../i18n'
+import { useT, LANGS, inputDir, localDay } from '../i18n'
 import Icon from '../Icon'
 import { Art } from '../art'
 import { Switch, LevelChips, CountDial } from '../quiz/controls'
@@ -101,12 +101,14 @@ export default function SettingsTab({ onSaved }) {
           <input type="checkbox" className="switch" checked={!!u.romaji} onChange={e => set('romaji', e.target.checked)} />
         </label>
         <label className="row">
-          <div className="row-main"><div className="row-title">{t('examDate')}</div></div>
+          <div className="row-main"><div className="row-title">{t('examDate')}</div>
+            {/* the phone's date box is Gregorian: say the same day in the Persian calendar */}
+            {lang === 'fa' && u.exam_date && <div className="row-sub">{localDay(u.exam_date, lang)}</div>}</div>
           <input type="date" value={u.exam_date || ''} onChange={e => set('exam_date', e.target.value)} />
         </label>
         <label className="row">
           <div className="row-main"><div className="row-title">{t('displayName')}</div><div className="row-sub">{t('rankingNote')}</div></div>
-          <input type="text" maxLength={24} placeholder={t('hidden')} dir="auto" value={u.public_name || ''}
+          <input type="text" maxLength={24} placeholder={t('hidden')} dir={inputDir(u.public_name)} value={u.public_name || ''}
             onChange={e => setU(p => ({ ...p, public_name: e.target.value }))} onBlur={saveName}
             onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur() }} enterKeyHint="done" />
         </label>
@@ -132,7 +134,7 @@ export default function SettingsTab({ onSaved }) {
           <input type="text" placeholder="ねこじた" value={form.reading} className="jp"
             onChange={e => setForm(f => ({ ...f, reading: e.target.value }))} /></label>
         <label className="row"><div className="row-main"><div className="row-title">{t('meaning')}</div></div>
-          <input type="text" placeholder={t('meaningPh')} dir="auto" value={form.meaning} required
+          <input type="text" placeholder={t('meaningPh')} dir={inputDir(form.meaning)} value={form.meaning} required
             onChange={e => setForm(f => ({ ...f, meaning: e.target.value }))} /></label>
         <button className="row" type="submit"><Icon name="plus" style={{ color: 'var(--link)' }} /><div className="row-main"><div className="row-title" style={{ color: 'var(--link)', fontWeight: 600 }}>{t('addWord')}</div></div></button>
       </form>

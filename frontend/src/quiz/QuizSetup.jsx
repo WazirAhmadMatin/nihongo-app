@@ -10,7 +10,7 @@ import { Art } from '../art'
 import { useCountdown, fmtWait } from './Hearts'
 import { levelLabel, useOpenLevels, LEVELS } from '../levels'
 import LevelPath from '../badges/LevelPath'
-import { useT } from '../i18n'
+import { useT, topicOf } from '../i18n'
 import Icon from '../Icon'
 import { Glyph } from '../badges/BadgeArt'
 import { TIMER_MODES, timerMode } from '../badges/badges'
@@ -49,10 +49,10 @@ function HeartsPill({ h }) {
 
 // "+8–48 🐾" on a Start button
 function PawBadge({ count, secs }) {
-  const { num } = useT()
+  const { num, fa } = useT()
   const lo = quizPaw(PAW_FROM, count, secs || 0)?.points, hi = quizPaw(100, count, secs || 0)?.points
   if (!hi) return null
-  return <span className="qm-paw" dir="ltr">+{num(lo)}–{num(hi)} <Art id="icon_paw" size={16} /></span>
+  return <span className="qm-paw">{fa ? `${num(lo)} تا ${num(hi)}` : `+${num(lo)}–${num(hi)}`} <Art id="icon_paw" size={16} /></span>
 }
 
 function Card({ tone, art, title, sub, badge, disabled, onClick }) {
@@ -160,7 +160,7 @@ export default function QuizSetup({ settings, onChange, onStart, loading, hearts
                 <WheelSheetRow title={t('topic')} done={t('done')}
                   values={[null, ...topics.map(tp => tp.topic_no)]} value={topic ?? null}
                   onChange={v => choose({ topic: v })}
-                  label={v => { if (v == null) return t('anyTopic'); const tp = topics.find(x => x.topic_no === v); return tp ? (fa ? tp.topic_ja : `${tp.topic_ja}（${tp.topic_en}）`) : '' }} />
+                  label={v => { if (v == null) return t('anyTopic'); const tp = topics.find(x => x.topic_no === v); return tp ? (fa ? topicOf(tp, lang) : `${tp.topic_ja}（${tp.topic_en}）`) : '' }} />
               )}
             </section>
 

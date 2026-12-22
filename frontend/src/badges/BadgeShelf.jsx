@@ -140,7 +140,7 @@ function RankHero({ data, earned, total }) {
         </ol>
       )}
       <div className="room-stats">
-        <div><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M8 2h5l2 8h-5zM20 2h-5l-2 8h5z" fill="#2dd4bf" stroke="#1d2a33" strokeWidth="1.4" strokeLinejoin="round" /><circle cx="14" cy="18" r="8" fill="#f5c84c" stroke="#1d2a33" strokeWidth="1.6" /><path d="M14 13.5l1.3 2.7 3 .4-2.2 2 .6 3-2.7-1.5-2.7 1.5.6-3-2.2-2 3-.4z" fill="#fff6d6" /></svg><b>{num(earned)}<small>/{num(total)}</small></b><span>{t('badgesTitle')}</span></div>
+        <div><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M8 2h5l2 8h-5zM20 2h-5l-2 8h5z" fill="#2dd4bf" stroke="#1d2a33" strokeWidth="1.4" strokeLinejoin="round" /><circle cx="14" cy="18" r="8" fill="#f5c84c" stroke="#1d2a33" strokeWidth="1.6" /><path d="M14 13.5l1.3 2.7 3 .4-2.2 2 .6 3-2.7-1.5-2.7 1.5.6-3-2.2-2 3-.4z" fill="#fff6d6" /></svg><b>{num(earned)}<small>{lang === 'fa' ? ' از ' : '/'}{num(total)}</small></b><span>{t('badgesTitle')}</span></div>
         <div><Glyph id="paw_points" size={28} /><b>{num(data.paw)}</b><span>{t('pawPoints')}</span></div>
         <div><Glyph id="nap_icon" size={28} /><b>{num(data.naps)}</b><span>{t('napDays')}</span></div>
       </div>
@@ -260,7 +260,7 @@ function PathGroups({ data, onOpen }) {
 }
 
 export default function BadgeShelf({ data, onStartQuiz }) {
-  const { t, lang, num } = useT()
+  const { t, lang, num, ratio } = useT()
   const [open, setOpen] = useState(null)
   const ids = Object.keys(data.catalog)
   const fams = FAMILIES.filter(f => f !== 'legend' && ids.some(id => data.catalog[id].family === f))
@@ -302,7 +302,7 @@ export default function BadgeShelf({ data, onStartQuiz }) {
             <button key={f} id={`tab-${f}`} role="tab" aria-selected={f === tab} aria-controls="room-panel" tabIndex={f === tab ? 0 : -1}
               className="room-tab" style={{ '--fam': (FAMILY_RIBBON[f] || ['#12a594'])[0] }} onClick={() => pick(f)}>
               <span className="tab-dot" aria-hidden="true" />{FAMILY_NAMES[lang][f]}
-              <span className="tab-count">{f === 'secret' ? num(n) : `${num(n)}/${num(fl.length)}`}</span>
+              <span className="tab-count">{f === 'secret' ? num(n) : ratio(n, fl.length)}</span>
             </button>
           )
         })}

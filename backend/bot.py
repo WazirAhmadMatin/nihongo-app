@@ -79,7 +79,7 @@ def word_card(w: dict, user=None, title: str = "") -> str:
         meaning += f"  <i>({E(w['hint'])})</i>"
     lines.append(f"→ {meaning}")
     meta = " · ".join(x for x in (w["level"], None if fa else w.get("pos"),
-                                  w.get("topic_ja") if fa else w.get("topic_en")) if x)
+                                  (w.get("topic_fa") or w.get("topic_ja")) if fa else w.get("topic_en")) if x)
     if meta:
         lines.append(f"<code>{E(meta)}</code>")
     if w.get("example_jp"):

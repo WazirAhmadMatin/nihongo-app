@@ -29,7 +29,7 @@ const medalsOf = lv => [`${lv}_words`, `${lv}_ace`, `${lv}_allround`, `grad_${lv
 // variant="row" (Progress, Matin's chosen board): the four medals side by side, then the test
 export default function LevelPath({ compact = false, level = null, variant = 'list' }) {
   const { me } = useMe()
-  const { t, lang, num } = useT()
+  const { t, lang, num, ratio } = useT()
   const [prog, setProg] = useState(cache)
   useEffect(() => {
     let live = true
@@ -46,7 +46,7 @@ export default function LevelPath({ compact = false, level = null, variant = 'li
   if (variant === 'row') return (
     <div className="lock-card medal-row-card">
       <p className="lock-sub">{far ? t('pathFar', L.next, target) : t('pathSub', L.need, from, L.next)}
-        <b className="path-count" aria-label={t('pathCount', have, L.need)}>{num(have)}/{num(L.need)}</b></p>
+        <b className="path-count" aria-label={t('pathCount', have, L.need)}>{ratio(have, L.need)}</b></p>
       <ul className="medal-row">
         {medalsOf(from.toLowerCase()).map(id => {
           const got = owned.has(id), tx = badgeText(id, lang), p = prog?.[id]
@@ -70,7 +70,7 @@ export default function LevelPath({ compact = false, level = null, variant = 'li
           <div className="lock-title">{t('pathTitle', target)}</div>
           <div className="lock-sub">{far ? t('pathFar', L.next, target) : t('pathSub', L.need, from, L.next)}</div>
         </div>
-        <span className="path-count" aria-label={t('pathCount', have, L.need)}>{num(have)}/{num(L.need)}</span>
+        <span className="path-count" aria-label={t('pathCount', have, L.need)}>{ratio(have, L.need)}</span>
       </div>
       <LevelTest level={target} L={L} />
       {!compact && (

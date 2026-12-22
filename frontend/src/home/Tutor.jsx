@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { m, AnimatePresence } from 'motion/react'
-import { useT, meaningOf, exampleOf } from '../i18n'
+import { useT, meaningOf, exampleOf, inputDir } from '../i18n'
 import { Example } from '../levels'
 import { api } from '../api'
 import { Art } from '../art'
@@ -217,7 +217,7 @@ export default function Tutor({ word, onClose: close, onReview: review, onDone, 
           <form className="tutor-ask" onSubmit={send}>
             <p className="tutor-ask-note">{s.privacy}{ai?.left ? ` · ${s.left(ai.left)}` : ''}</p>
             <div className="tutor-ask-row">
-              <input className={`tutor-input ${compose === 'check' ? 'jp' : ''}`} value={draft} autoFocus dir="auto"
+              <input className={`tutor-input ${compose === 'check' ? 'jp' : ''}`} value={draft} autoFocus dir={inputDir(draft)}
                 maxLength={300} enterKeyHint="send" aria-label={compose === 'check' ? s.checkSentence : s.askAnything}
                 placeholder={compose === 'check' ? s.placeholderCheck : s.placeholder}
                 onChange={e => setDraft(e.target.value)} />

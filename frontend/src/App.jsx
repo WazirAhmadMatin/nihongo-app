@@ -231,7 +231,7 @@ export default function App() {
         <header className="topbar">
           {/* Inside Telegram, its native back button is used instead */}
           {inTelegram || (path !== 'settings' && !depth) ? <span />
-            : <button className="back" onClick={back}>{depth ? (lang === 'fa' ? '› بازگشت' : '‹ Back') : (lang === 'fa' ? '› خانه' : '‹ Home')}</button>}
+            : <button className="back" onClick={back}>{/* ‹ mirrors itself in Persian */}‹ {depth ? (lang === 'fa' ? 'بازگشت' : 'Back') : TAB_LABELS[lang].home}</button>}
           <div className="topbar-title">{TITLES[lang][path]}</div>
           <div className="topbar-end"><SoundToggle className="icon-btn small" /></div>
         </header>

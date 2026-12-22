@@ -1,6 +1,7 @@
 // Stroke order (KanjiVG, CC BY-SA 3.0): an animation that draws the kanji stroke by stroke,
 // and a pad where the learner draws it with a finger, checked stroke by stroke.
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { useT } from '../i18n'
 
 const cache = new Map()
 export function useStrokes(hex) {
@@ -38,6 +39,7 @@ function useGeometry(paths) {
 }
 
 export function StrokeAnimator({ hex, size = 200, autoPlay = true, speed = 1, labels }) {
+  const { ratio } = useT()
   const L = { replay: 'Replay', step: 'Stroke', nums: 'Numbers', ...labels }
   const data = useStrokes(hex)
   const geo = useGeometry(data?.s)
@@ -77,7 +79,7 @@ export function StrokeAnimator({ hex, size = 200, autoPlay = true, speed = 1, la
       </svg>
       <div className="k-anim-ctrl">
         <button type="button" className="chip" onClick={play}>↻ {L.replay}</button>
-        <button type="button" className="chip" onClick={step}>{L.step} {shown == null ? n : shown}/{n} ›</button>
+        <button type="button" className="chip" onClick={step}>{L.step} {ratio(shown == null ? n : shown, n)} ›</button>
         <button type="button" className={`chip ${nums ? 'is-on' : ''}`} aria-pressed={nums} onClick={() => setNums(v => !v)}>{L.nums}</button>
       </div>
     </div>
@@ -108,6 +110,7 @@ function matches(drawn, g) {
  * onDone({ mistakes, strokes, passed }) once every stroke is drawn.
  */
 export function TracePad({ hex, size = 260, mode = 'outline', onDone, labels }) {
+  const { num, ratio } = useT()
   const data = useStrokes(hex)
   const geo = useGeometry(data?.s)
   const [done, setDone] = useState(0)                 // strokes drawn correctly
@@ -170,8 +173,8 @@ export function TracePad({ hex, size = 260, mode = 'outline', onDone, labels }) 
         {line && <polyline points={line.map(p => p.join(',')).join(' ')} className="k-user" />}
       </svg>
       <div className="k-anim-ctrl">
-        <span className="k-count">{done} / {n}</span>
-        {miss > 0 && <span className="k-miss">✗ {miss}</span>}
+        <span className="k-count">{ratio(done, n)}</span>
+        {miss > 0 && <span className="k-miss">✗ {num(miss)}</span>}
         <button type="button" className="chip" onClick={reset}>{labels?.again || 'Again'}</button>
         {mode === 'memory' && done < n && <button type="button" className="chip k-giveup"
           onClick={() => onDone?.({ mistakes: miss, strokes: n, passed: false, gaveUp: true })}>{labels?.giveUp || "I don't remember"}</button>}

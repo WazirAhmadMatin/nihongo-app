@@ -1,7 +1,7 @@
 import CatSprite from '../CatSprite'
 import { useState, useEffect, useRef } from 'react'
 import { Example, LevelTag, wordSize, useRomaji } from '../levels'
-import { useT, meaningOf, exampleOf } from '../i18n'
+import { useT, meaningOf, exampleOf, topicOf } from '../i18n'
 import QuizQuestionButton from './QuizQuestionButton'
 import { music } from '../music'
 import { api } from '../api'
@@ -233,7 +233,7 @@ export default function QuizQuestion({ question, onAnswer, onNext, retry }) {
   return (
     <>
       <div className="tango">
-        <div className="tango-meta"><span className="muted" style={{ fontSize: 12 }}>{fa ? question.topic_ja : question.topic_en}</span><LevelTag level={question.level} /></div>
+        <div className="tango-meta"><span className="muted" style={{ fontSize: 12 }}>{topicOf(question, lang)}</span><LevelTag level={question.level} /></div>
         <Prompt q={question} w={solved ? result.word : null} />
       </div>
       {limit > 0 && <Timer limit={limit} running={!result} onTimeout={timeUp} />}
