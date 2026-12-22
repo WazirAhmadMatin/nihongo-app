@@ -1,7 +1,8 @@
 """Build the grammar lessons' practice: data/grammar/practice.txt → backend/data/grammar_practice.json.
 
-A point with practice is worked out, not read: three pairs to guess the rule from, the rule with its forms and
-a common mistake, sentences from outside sources, a question, then the learner builds a sentence from tiles.
+A point with practice is taught first: three pairs that show what it does, the rule with its forms, a common
+mistake and examples (data/grammar/examples). Then it is asked: its meaning (guess-en / guess-fa), a question,
+and a sentence to build from tiles.
 A lesson is practised when all its points are here; the others keep the reading lesson.
 
 Format, one block per point (ids from the level files):
@@ -11,7 +12,6 @@ Format, one block per point (ids from the level files):
     rule: before > after      rule-en: / rule-fa: one or two sentences
     form: one form of the grammar | English | Persian        (two to five of them)
     mistake: wrong | right | why, EN | why, FA
-    real: sentence | English | Persian | source              (from outside the app, copied word for word)
     build: a real sentence as tiles, split with " / " | English | Persian | source
     also: another right order (optional)
     extra: a tile that doesn't belong | why, EN | why, FA    (with a build line, at least one)
@@ -88,7 +88,7 @@ def parse(text: str) -> dict:
             pid = raw[2:].strip()
             if pid in out:
                 raise ValueError(f"line {n}: {pid} is there twice")
-            s = out[pid] = {"pairs": [], "forms": [], "real": []}
+            s = out[pid] = {"pairs": [], "forms": []}
             continue
         key, _, val = raw.partition(": ")
         v = [x.strip() for x in val.split(" | ")]
@@ -108,9 +108,6 @@ def parse(text: str) -> dict:
                 s["rule"] = [line(x.strip()) for x in val.split(" > ")]
             elif key in ("rule-en", "rule-fa"):
                 s[key.replace("-", "_")] = val
-            elif key == "real":
-                jp, en, fa, *src = v
-                s["real"].append({"line": line(jp), "en": en, "fa": fa, "source": source(*src)})
             elif key == "build":
                 jp, en, fa, *src = v
                 s["build"] = {"tiles": tiles(jp), "extra": [], "en": en, "fa": fa, "source": source(*src)}
@@ -137,11 +134,9 @@ def problems(points: dict) -> list:
             continue
         if len(s["pairs"]) != 3 or len(s["rule"]) != 2 or not 2 <= len(s["forms"]) <= 5:
             bad("needs 3 pairs, a rule with > and 2 to 5 forms")
-        shown = [q[k]["line"] for q in s["pairs"] for k in ("from", "to")] + [x["line"] for x in s["real"]]
+        shown = [q[k]["line"] for q in s["pairs"] for k in ("from", "to")]
         if any(sum(m == 1 and (i == 0 or p[i - 1][2] != 1) for i, (_, _, m) in enumerate(p)) > 1 for x in shown for p in x):
             bad("a phrase can mark only one piece of grammar: break it with /")
-        if any(not any(m == 1 for p in x["line"] for _, _, m in p) for x in s["real"]):
-            bad("a real sentence must mark the grammar")
         for k in ("guess_en", "guess_fa"):
             if len(s[k]) != 3 or len(set(s[k])) != 3:
                 bad(f"{k} needs 3 different answers")

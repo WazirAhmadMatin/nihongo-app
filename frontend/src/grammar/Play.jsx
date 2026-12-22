@@ -1,6 +1,7 @@
-// A grammar lesson you work out: for each point three pairs to guess the rule from, the rule with its forms, a
-// common mistake and sentences from outside sources, one question, and a real sentence to build from tiles
-// where there is one. Content: data/grammar/practice.txt.
+// A grammar lesson that teaches first and asks after: for each point its meaning, three words with and without it,
+// the rule with its forms and a common mistake, then sentences from easy to hard. Only then the questions: what
+// it means, which form fits, and a real sentence to build from tiles where there is one.
+// Content: data/grammar/practice.txt.
 // onEnd({ right, missed }): whether the last step of each point was right at the first try. The place in the
 // lesson is kept on this phone, so a long lesson can be left and taken up again at the same point.
 import { useMemo, useRef, useState, useEffect } from 'react'
@@ -8,9 +9,10 @@ import { useT } from '../i18n'
 import Icon from '../Icon'
 import QuizQuestionButton from '../quiz/QuizQuestionButton'
 import { shuffle } from '../kana/quiz'
+import Examples, { Source } from './Examples'
 import Jp from './Jp'
 import { openPoint } from './Point'
-import { GS } from './strings'
+import { GS, meaning, patternOf } from './strings'
 import './play.css'
 
 const say = (x, key, lang) => x[`${key}_${lang === 'fa' ? 'fa' : 'en'}`]
@@ -59,11 +61,13 @@ export default function Play({ id: lesson, points, onEnd, onStarted }) {
     onChecked={checked} />
 }
 
+const STEPS = ['rule', 'examples', 'meaning', 'try', 'build']
+
 function Work({ p, i, n, step, go, onNext, onChecked }) {
   const { lang, ratio } = useT()
   const s = GS[lang] || GS.en
   const build = p.practice.build
-  const at = ['guess', 'rule', 'try', 'build'][step]
+  const at = STEPS[step]
   const next = i < n - 1 ? s.nextPoint : s.finishLesson
   return (
     <div className="k-lesson p-work">
@@ -71,33 +75,22 @@ function Work({ p, i, n, step, go, onNext, onChecked }) {
         <button className="icon-btn small k-back" onClick={() => go(step - 1)} disabled={step === 0} aria-label={s.back}>
           <Icon name="chev" size={18} className="k-prev-ic" /></button>
         <div className="k-segs">{Array.from({ length: n }, (_, j) =>
-          <i key={j} className={j < i ? 'on' : j === i ? 'half' : ''} style={{ '--p': `${10 + step * (build ? 25 : 35)}%` }} />)}</div>
+          <i key={j} className={j < i ? 'on' : j === i ? 'half' : ''} style={{ '--p': `${10 + step * (build ? 20 : 25)}%` }} />)}</div>
         <span className="k-lesson-of">{ratio(i + 1, n)}</span>
       </div>
       <div key={at} className="k-stage p-stage">
-        {at === 'guess' && <Guess p={p} onDone={() => go(1)} />}
-        {at === 'rule' && <Rule p={p} onDone={() => go(2)} />}
-        {at === 'try' && <Try p={p} onPicked={build ? null : onChecked} onDone={build ? () => go(3) : onNext} next={build ? s.buildIt : next} />}
+        {at === 'rule' && <Rule p={p} onDone={() => go(1)} />}
+        {at === 'examples' && <Sentences p={p} onDone={() => go(2)} />}
+        {at === 'meaning' && <Meaning p={p} onDone={() => go(3)} />}
+        {at === 'try' && <Try p={p} onPicked={build ? null : onChecked} onDone={build ? () => go(4) : onNext} next={build ? s.buildIt : next} />}
         {at === 'build' && <Build x={build} onChecked={onChecked} onDone={onNext} next={next} />}
       </div>
     </div>
   )
 }
 
-// Where a sentence is from: Tatoeba (with its author, who must be named) or an old book
-function Source({ x }) {
-  const { lang } = useT()
-  if (x.site === 'aozora') return <cite className="p-source"><bdi className="jp" lang="ja">{x.jp}</bdi> · <bdi>{own(x, lang)}</bdi></cite>
-  const url = `https://tatoeba.org/en/sentences/show/${x.id}`
-  function open(e) {
-    const tg = window.Telegram?.WebApp
-    if (tg?.initData && tg.openLink) { e.preventDefault(); tg.openLink(url) }
-  }
-  return <a className="p-source" href={url} target="_blank" rel="noreferrer" onClick={open}><bdi>Tatoeba · {x.author}</bdi></a>
-}
-
-// word → the word with the grammar; what it means stays hidden while guessing
-function Pairs({ pairs, hidden }) {
+// word → the word with the grammar
+function Pairs({ pairs }) {
   const { lang } = useT()
   const dir = lang === 'fa' ? 'rtl' : 'ltr'
   return (
@@ -106,7 +99,7 @@ function Pairs({ pairs, hidden }) {
         <div key={i} className="p-pair" dir="ltr">
           <div><Phrases line={q.from.line} /><small dir={dir}>{own(q.from, lang)}</small></div>
           <span className="p-arrow" aria-hidden="true">→</span>
-          <div><Phrases line={q.to.line} /><small dir={dir}>{hidden ? (lang === 'fa' ? '؟' : '?') : own(q.to, lang)}</small></div>
+          <div><Phrases line={q.to.line} /><small dir={dir}>{own(q.to, lang)}</small></div>
         </div>
       ))}
     </div>
@@ -123,7 +116,8 @@ function label(segs) {
   return out.length > 1 ? out.replace(/〜$/, '') : out
 }
 
-function Guess({ p, onDone }) {
+// What does it mean? A wrong pick can be tried again; it doesn't count in the score.
+function Meaning({ p, onDone }) {
   const { lang } = useT()
   const s = GS[lang] || GS.en
   const x = p.practice
@@ -134,19 +128,14 @@ function Guess({ p, onDone }) {
     if (found || tried.includes(o)) return
     setTried([...tried, o]); haptic(o === 0 ? 'success' : 'error')
   }
-  const mark = label(x.rule[1].flat())
   return <>
-    <h1 className="p-title">{s.lookWhatChanges}</h1>
-    <p className="p-sub">{s.noExplanation}</p>
-    <Pairs pairs={x.pairs} hidden={!found} />
-    <div className="p-ask">
-      <p role="status">{found ? s.youGotIt : tried.length ? s.lookAgain : <Mixed text={s.whatDoesItMean(mark)} />}</p>
-    </div>
+    <h1 className="p-title"><Mixed text={s.whatDoesItMean(label(x.rule[1].flat()))} /></h1>
     <div className="choices">
       {options.map(o => <QuizQuestionButton key={o} text={x[lang === 'fa' ? 'guess_fa' : 'guess_en'][o]} disabled={found || tried.includes(o)}
         state={!tried.includes(o) ? 'idle' : o === 0 ? 'correct' : 'tried'} onClick={() => pick(o)} />)}
     </div>
-    {found && <div className="k-actionbar"><button className="btn" onClick={onDone}>{s.seeRule}</button></div>}
+    {tried.length > 0 && <p className="p-tried" role="status"><b className={found ? 'ok' : 'no'}>{found ? s.right : s.lookAgain}</b></p>}
+    {found && <div className="k-actionbar"><button className="btn" onClick={onDone}>{s.nextQuestion}</button></div>}
   </>
 }
 
@@ -159,9 +148,14 @@ function Rule({ p, onDone }) {
   const x = p.practice
   const dir = lang === 'fa' ? 'rtl' : 'ltr'
   return <>
-    <h1 className="p-title">{s.theRule}</h1>
+    <header className="g-head">
+      <h1 className="jp" lang="ja" dir="ltr">{patternOf(p, lang)}</h1>
+      <p dir={dir}>{meaning(p, lang)}</p>
+    </header>
+    <section className="p-block"><h2>{s.whatItDoes}</h2><Pairs pairs={x.pairs} /></section>
+    <section className="p-block"><h2>{s.theRule}</h2>
     <p className="p-rule jp" lang="ja" dir="ltr"><RulePart line={x.rule[0]} /> <span className="p-arrow" aria-hidden="true">→</span> <RulePart line={x.rule[1]} /></p>
-    <p className="p-rule-text"><Mixed text={say(x, 'rule', lang)} /></p>
+    <p className="p-rule-text"><Mixed text={say(x, 'rule', lang)} /></p></section>
     <section className="p-block"><h2>{s.allForms}</h2>
       <ul className="p-forms">{x.forms.map((f, i) => <li key={i}><Phrases line={f.line} /><small dir={dir}>{own(f, lang)}</small></li>)}</ul></section>
     <section className="p-block"><h2>{s.commonMistake}</h2>
@@ -170,14 +164,18 @@ function Rule({ p, onDone }) {
         <p className="is-ok"><Icon name="check" size={18} /><Phrases line={x.mistake.right} /></p>
         <p dir={dir}><Mixed text={own(x.mistake, lang)} /></p>
       </div></section>
-    {x.real.length > 0
-      ? <section className="p-block"><h2>{s.realOnes}</h2>
-        <ul className="p-forms">{x.real.map(e => <li key={textOf(e.line.flat())}><Phrases line={e.line} /><small dir={dir}>{own(e, lang)}</small><Source x={e.source} /></li>)}</ul>
-        <p className="p-from">{s.realFrom}</p></section>
-      : <section className="p-block"><h2>{s.examples}</h2>
-        <ul className="p-forms">{p.examples.map(e => <li key={e.jp}><Jp segs={e.segs} /><small dir={dir}>{own(e, lang)}</small></li>)}</ul></section>}
     <button type="button" className="btn-text p-more" onClick={() => openPoint(p, lang)}>{s.moreAbout}</button>
-    <div className="k-actionbar"><button className="btn" onClick={onDone}>{s.tryIt}</button></div>
+    <div className="k-actionbar"><button className="btn" onClick={onDone}>{s.seeExamples}</button></div>
+  </>
+}
+
+function Sentences({ p, onDone }) {
+  const { lang } = useT()
+  const s = GS[lang] || GS.en
+  return <>
+    <h1 className="p-title">{s.easyToHard}</h1>
+    <Examples items={p.examples} />
+    <div className="k-actionbar"><button className="btn" onClick={onDone}>{s.checkYourself}</button></div>
   </>
 }
 
