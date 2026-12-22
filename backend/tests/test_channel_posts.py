@@ -82,12 +82,30 @@ class FakeBot:
         self.sent.append(("poll", chat, q, kw))
 
 
+def test_the_button_opens_the_app_on_the_posts_word_or_kanji():
+    bot = FakeBot()
+    bot.get_me = lambda: _me(has_main_web_app=True)
+    link = lambda s: s[3]["reply_markup"].inline_keyboard[0][0].url
+    word = asyncio.run(cp.post(bot, "word"))
+    assert link(bot.sent[0]) == f"https://t.me/nihongo_test_bot?startapp=w_{word}"
+    bot.sent.clear()
+    ch = asyncio.run(cp.post(bot, "kanji"))
+    assert link(bot.sent[0]) == f"https://t.me/nihongo_test_bot?startapp=k_{ord(ch):x}"
+    bot.sent.clear()
+    asyncio.run(cp.post(bot, "quiz"))                                   # a quiz must not lead to its answer
+    assert link(bot.sent[0]) == "https://t.me/nihongo_test_bot?startapp=channel"
+
+
+async def _me(**kw):
+    return type("User", (), kw)()
+
+
 def test_one_post_per_slot(client, monkeypatch):
     monkeypatch.setenv("REQUIRED_CHANNEL", "@NihongoLandRN5")
     bot = FakeBot()
     r = asyncio.run(cp.run(bot, at(11, 5)))
     assert r and r["slot"] == "2026-12-10@11" and bot.sent[0][0] == "photo" and bot.sent[0][1] == "@NihongoLandRN5"
-    assert "start=channel" in str(bot.sent[0][3]["reply_markup"])
+    assert "start=channel" in str(bot.sent[0][3]["reply_markup"])      # no main Mini App: through the bot's chat
     before = len(bot.sent)
     assert asyncio.run(cp.run(bot, at(11, 35))) is None and len(bot.sent) == before     # same slot: nothing
     asyncio.run(cp.run(bot, at(23, 5)))

@@ -10,7 +10,7 @@ Persian version is, in the same PR as the English one.
 - Iranian Persian (فارسی ایران), never Dari. Natural phrasing, not a word-for-word copy of the English.
 - Polite شما everywhere: app, bot, courses, AI tutor. Only share captions, written to the user's friend, use تو.
 - Ezafe after ه is «هٔ» (واژهٔ روز), never «ه‌ی». Half-spaces in می‌ and ها‌. Persian ی and ک.
-- One term per thing: آزمونک quiz, خوانش reading quiz, نشان badge, مدال level medal, آزمون میانی checkpoint,
+- One term per thing: آزمونک quiz, خوانش reading quiz, مدال medal (badges are called medals too), آزمون میانی checkpoint,
   تسلط کامل mastered kanji, نام نمایشی display name, واژهٔ روز word of the day, گربهٔ معلم cat tutor.
 - No English or Japanese left where Persian is expected: new server errors go in `SERVER_FA` (`i18n.jsx`),
   new word topics in `backend/topics_fa.py`.

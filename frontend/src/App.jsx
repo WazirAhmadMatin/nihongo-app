@@ -17,6 +17,7 @@ import { reloadOnce } from './update'
 import { stopAllSounds } from './sounds'
 import Loading from './Loading'
 import LookUp from './LookUp'
+import { lookUp } from './lookup'
 
 startTracking()
 
@@ -26,7 +27,9 @@ const page = load => lazy(() => load().catch(reloadOnce))
 
 const QuizTab     = page(() => import('./tabs/QuizTab'))
 const ReviewTab   = page(() => import('./tabs/ReviewTab'))
-const StatsTab    = page(() => import('./tabs/StatsTab'))
+const LearnTab    = page(() => import('./tabs/LearnTab'))
+const WordsTab    = page(() => import('./tabs/WordsTab'))
+const MeTab       = page(() => import('./tabs/MeTab'))
 const SettingsTab = page(() => import('./tabs/SettingsTab'))
 const ITTab       = page(() => import('./tabs/ITTab'))
 const AdminTab    = page(() => import('./tabs/AdminTab'))
@@ -35,22 +38,26 @@ const KanaTab     = page(() => import('./tabs/KanaTab'))
 const GrammarTab  = page(() => import('./tabs/GrammarTab'))
 const Onboard     = page(() => import('./home/Onboard'))
 
-const PATHS = ['review', 'quiz', 'stats', 'settings', 'it', 'kanji', 'kana', 'grammar', 'admin']
+const PATHS = ['learn', 'quiz', 'words', 'me', 'review', 'settings', 'it', 'kanji', 'kana', 'grammar', 'admin']
+const OLD_PATHS = { stats: 'me' }              // buttons in bot messages sent before the five tabs
 // While a new learner does the alphabet first, these wait behind a gentle gate
 const AFTER_KANA = ['review', 'quiz', 'kanji', 'grammar']
-// Bottom tab bar (settings opens from the gear on Home)
-const TABS = [[null, 'home'], ['review', 'cards'], ['kanji', 'kanji'], ['quiz', 'quiz'], ['stats', 'chart']]
-// Screens slide in from the side of the tab they come from (the rest come in from the end)
-const ORDER = { home: 0, review: 1, kanji: 2, quiz: 3, stats: 4, settings: 5, kana: 5, grammar: 5, it: 5, admin: 5 }
+// Bottom tab bar: Today, Learn, Quiz, Words, Me
+const TABS = [[null, 'home'], ['learn', 'book'], ['quiz', 'quiz'], ['words', 'search'], ['me', 'me']]
+const isTab = p => TABS.some(([x]) => x === p)
+// The tab each other screen belongs to: lit in the bar while that screen is open
+const TAB_OF = { grammar: 'learn', kanji: 'learn', kana: 'learn', it: 'learn', review: 'words', settings: 'me', admin: 'me' }
+// Screens slide in from the side of the tab they come from (a tab's inner screens come in from the end)
+const ORDER = { home: 0, learn: 1, quiz: 2, words: 3, me: 4, grammar: 5, kanji: 5, kana: 5, it: 5, review: 5, settings: 5, admin: 5 }
 const SLIDE = { type: 'spring', stiffness: 380, damping: 34, mass: 0.8 }
 const PILL = { type: 'spring', stiffness: 500, damping: 38 }
 const TAB_LABELS = {
-  en: { home: 'Home', review: 'Review', kanji: 'Kanji', quiz: 'Quiz', words: 'Words', stats: 'Progress' },
-  fa: { home: 'خانه', review: 'مرور', kanji: 'کانجی', quiz: 'آزمونک', words: 'واژه‌ها', stats: 'پیشرفت' },
+  en: { home: 'Today', learn: 'Learn', quiz: 'Quiz', words: 'Words', me: 'Me' },
+  fa: { home: 'امروز', learn: 'یادگیری', quiz: 'آزمونک', words: 'واژه‌ها', me: 'من' },
 }
 const TITLES = {
-  en: { review: 'Review', quiz: 'Quiz', words: 'Word list', stats: 'Progress', settings: 'Settings', it: 'IT Japanese', kanji: 'Kanji', kana: 'Alphabet', grammar: 'Grammar', admin: 'Dashboard' },
-  fa: { review: 'مرور', quiz: 'آزمونک', words: 'فهرست واژه‌ها', stats: 'پیشرفت', settings: 'تنظیمات', it: 'ژاپنی IT', kanji: 'کانجی', kana: 'الفبا', grammar: 'دستور زبان', admin: 'Dashboard' },
+  en: { review: 'Review', quiz: 'Quiz', learn: 'Learn', words: 'Words', me: 'Me', settings: 'Settings', it: 'IT Japanese', kanji: 'Kanji', kana: 'Alphabet', grammar: 'Grammar', admin: 'Dashboard' },
+  fa: { review: 'مرور', quiz: 'آزمونک', learn: 'یادگیری', words: 'واژه‌ها', me: 'من', settings: 'تنظیمات', it: 'ژاپنی IT', kanji: 'کانجی', kana: 'الفبا', grammar: 'دستور زبان', admin: 'Dashboard' },
 }
 
 // Language before the server answers: last choice on this device, else Telegram's language
@@ -59,13 +66,20 @@ function initialLang() {
   return window.Telegram?.WebApp?.initDataUnsafe?.user?.language_code === 'fa' ? 'fa' : 'en'
 }
 
-// Bot buttons open the app at #review / #stats; Telegram can also pass start_param
-function initialPath() {
-  const p = (window.location.hash || '').slice(1) || window.Telegram?.WebApp?.initDataUnsafe?.start_param || ''
-  return PATHS.includes(p) ? p : null
+// Bot buttons open the app at #review / #me; Telegram can also pass start_param
+const toPath = p => (PATHS.includes(p) ? p : OLD_PATHS[p] || null)
+const startParam = () => window.Telegram?.WebApp?.initDataUnsafe?.start_param || ''
+const initialPath = () => toPath((window.location.hash || '').slice(1) || startParam())
+
+// A channel post's "Open in the app": the page of its word (w_N5-0001) or kanji (k_65e5) opens over Today
+function startItem() {
+  const [, kind, id] = /^([wk])_([\w-]{1,40})$/.exec(startParam()) || []
+  if (kind === 'w') return { kind: 'word', id }
+  const ch = kind === 'k' && /^[0-9a-f]{4,5}$/.test(id) ? String.fromCodePoint(parseInt(id, 16)) : ''
+  return /^\p{Script=Han}$/u.test(ch) ? { kind: 'kanji', ch } : null
 }
 
-// "Quiz me on these" (Progress): straight into a quiz of the words missed most, any level
+// "Quiz me on these" (Words): straight into a quiz of the words missed most, any level
 const MISSED_QUIZ = { mode: 'meaning', level: null, topic: null, missed: true, count: 10, retry: false, timeLimit: 0 }
 
 export default function App() {
@@ -154,7 +168,7 @@ export default function App() {
     const later = window.requestIdleCallback || (f => setTimeout(f, 1200))
     // A failure here only means a newer version is out: opening the tab reloads then
     const quiet = () => {}
-    const id = later(() => { import('./tabs/ReviewTab').catch(quiet); import('./tabs/QuizTab').catch(quiet); import('./tabs/StatsTab').catch(quiet) })
+    const id = later(() => { for (const load of [() => import('./tabs/LearnTab'), () => import('./tabs/ReviewTab'), () => import('./tabs/QuizTab'), () => import('./tabs/WordsTab'), () => import('./tabs/MeTab')]) load().catch(quiet) })
     return () => (window.cancelIdleCallback || clearTimeout)(id)
   }, [])
 
@@ -168,7 +182,28 @@ export default function App() {
     if (signedIn && document.documentElement.getAttribute('data-theme') === 'dark') api.event('dark')
   }, [signedIn])
 
+  // Someone who came straight from a channel link never pressed Start in the bot, so it can't remind
+  // them: ask once whether it may write (after the first run, when they know what the app is)
+  const settled = signedIn && !join && (!me.home?.onboard || onboarded)
+  const linkDone = useRef(false)
+  useEffect(() => {
+    if (!settled || linkDone.current) return
+    linkDone.current = true
+    const item = startItem()
+    if (item) lookUp(item)
+    const w = window.Telegram?.WebApp
+    if (!w?.initData || !startParam() || w.initDataUnsafe?.user?.allows_write_to_pm) return
+    try {
+      if (localStorage.getItem('askedWrite')) return
+      localStorage.setItem('askedWrite', '1')
+      w.requestWriteAccess?.(ok => { if (ok) api.event('can_write') })
+    } catch { /* older Telegram, or storage off */ }
+  }, [settled])
+
+  // The tab an inner screen was opened from: back returns there (null = Today)
+  const root = useRef(null)
   const goHome = useCallback(() => confirmLeave(() => {
+    root.current = null
     resetVisit()
     setPath(null); setMissed(false); setPreset(null)
     loadMe()
@@ -176,11 +211,13 @@ export default function App() {
     window.scrollTo(0, 0)
   }), [loadMe])
 
-  // intent: what the new screen should show first, e.g. { statsView: 'badges' }
+  // intent: what the new screen should show first, e.g. { meView: 'medals' }
   const open = (p, quizPreset = null, intent = null) => {
     if (p === null) return goHome()
     if (p === path && !quizPreset && !intent) { goBack(); return }       // its own tab again: back to the section's front page
     confirmLeave(() => {
+      if (isTab(p)) root.current = null
+      else if (isTab(path)) root.current = path
       resetVisit(intent)                                      // a new screen starts on its front page, options folded
       if (p === path) setVisitNo(n => n + 1)                  // same screen with a new intent: start it again
       setPreset(quizPreset)
@@ -200,15 +237,15 @@ export default function App() {
 
   // #review, #quiz … in the address also switch screens after start (links, the browser's back)
   useEffect(() => {
-    const onHash = () => { const p = window.location.hash.slice(1); openRef.current(PATHS.includes(p) ? p : null) }
+    const onHash = () => { const p = window.location.hash.slice(1); openRef.current(toPath(p)) }
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
 
   // Telegram's own back button: one step back inside the screen first (a lesson back to its
-  // section, a sheet closed, the step before in onboarding), Home from a section's front page.
+  // section, a sheet closed, the step before in onboarding), then the tab it was opened from.
   const depth = useBackDepth()
-  const back = useCallback(() => { if (!goBack()) goHome() }, [goHome])
+  const back = useCallback(() => { if (!goBack()) root.current ? openRef.current(root.current) : goHome() }, [goHome])
   useEffect(() => {
     const bb = tg?.BackButton
     if (!bb) return
@@ -232,10 +269,10 @@ export default function App() {
     ) : (
     <div className="app">
       {path && (
-        <header className="topbar">
+        <header className={`topbar ${isTab(path) && !depth ? 'is-tab' : ''}`}>   {/* a tab has its own big title; this bar shows inside a quiz */}
           {/* Inside Telegram, its native back button is used instead */}
-          {inTelegram || (path !== 'settings' && !depth) ? <span />
-            : <button className="back" onClick={back}>{/* ‹ mirrors itself in Persian */}‹ {depth ? (lang === 'fa' ? 'بازگشت' : 'Back') : TAB_LABELS[lang].home}</button>}
+          {inTelegram || (isTab(path) && !depth) ? <span />
+            : <button className="back" onClick={back}>{/* ‹ mirrors itself in Persian */}‹ {depth ? (lang === 'fa' ? 'بازگشت' : 'Back') : TAB_LABELS[lang][root.current || 'home']}</button>}
           <div className="topbar-title">{TITLES[lang][path]}</div>
           <div className="topbar-end"><SoundToggle className="icon-btn small" /></div>
         </header>
@@ -250,8 +287,9 @@ export default function App() {
         {path === 'review'   && <ReviewTab onDone={goHome} onQuiz={letters ? null : () => open('quiz')} kinds={letters ? 'kana' : null} />}
         {path === 'quiz'     && <QuizTab key={missed ? 'missed' : preset ? `rescue-${preset.n}` : 'all'} defaultLevel={me?.user?.level || 'N4'}
                                   presetMissed={missed} preset={preset} onHome={goHome} />}
-        {path === 'stats'    && <StatsTab onQuizMissed={() => open('quiz', { ...MISSED_QUIZ, n: Date.now() })}
-                                  onStartQuiz={p => open('quiz', { ...p, n: Date.now() })} />}
+        {path === 'learn'    && <LearnTab onOpen={open} />}
+        {path === 'words'    && <WordsTab onOpen={open} onQuizMissed={() => open('quiz', { ...MISSED_QUIZ, n: Date.now() })} />}
+        {path === 'me'       && <MeTab onOpen={open} onStartQuiz={p => open('quiz', { ...p, n: Date.now() })} />}
         {path === 'settings' && <SettingsTab onSaved={loadMe} />}
         {path === 'kanji'    && <KanjiTab />}
         {path === 'kana'     && <KanaTab onFinished={goHome} />}
@@ -263,7 +301,7 @@ export default function App() {
 
       <nav className="tabbar" aria-label={lang === 'fa' ? 'بخش‌ها' : 'Sections'}>
         {TABS.map(([p, icon]) => {
-          const here = path === p || (p === null && path === 'settings')
+          const here = path === p || (!!path && TAB_OF[path] === p)
           return (
           <button key={icon} className="tab" aria-current={here ? 'page' : undefined}
             onClick={() => { window.Telegram?.WebApp?.HapticFeedback?.selectionChanged?.(); open(p) }}>

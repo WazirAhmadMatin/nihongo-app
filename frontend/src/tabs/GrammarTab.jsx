@@ -7,7 +7,6 @@ import { useT } from '../i18n'
 import { useMe } from '../levels'
 import { useBack, useFocus, useLeaveGuard, confirmLeave } from '../hooks/useTelegram'
 import { visit } from '../visit'
-import { Art } from '../art'
 import Icon from '../Icon'
 import Loading from '../Loading'
 import CatSprite from '../CatSprite'
@@ -32,10 +31,10 @@ function haptic(kind) {
 export default function GrammarTab({ onHome }) {
   const [s] = useS()
   const { reload } = useMe()
-  const fromPath = useRef(visit.grammarStart)              // opened from today's path: straight into the lesson
+  const fromPath = useRef(visit.from !== 'learn' && visit.grammarStart)   // opened from today's path: back leads there
   const [o, setO] = useState(null)
   const [err, setErr] = useState(null)
-  const [lesson, setLesson] = useState(fromPath.current || null)
+  const [lesson, setLesson] = useState(visit.grammarStart || null)
   const load = () => api.grammar().then(d => { setO(d); setErr(null) }).catch(e => setErr(e.message))
   useEffect(() => { load() }, [])
   const go = id => { setLesson(id); window.scrollTo(0, 0) }
@@ -145,7 +144,6 @@ function Lesson({ id, onNext, onLeave, onSaved, leaveLabel }) {
       <h2 className="it-title">{s.done}</h2>
       <p className="g-score">{s.score(num(result.correct), num(result.total))}</p>
       {result.added > 0 && <p>{s.toDeck}</p>}
-      {result.paw_earned > 0 && <p className="paw-earned"><Art id="icon_paw" size={20} /> {s.paw(num(result.paw_earned))}</p>}
       <div className="g-rows">{L.points.map(p => <PointRow key={p.id} p={p} />)}</div>
       {result.next && <button className="btn" onClick={() => onNext(result.next.id)}>{s.nextLesson}: {titleOf(result.next, lang)}</button>}
       <button className={result.next ? 'btn-text' : 'btn'} onClick={onLeave}>{leaveLabel}</button>

@@ -251,7 +251,7 @@ def get_topics(level: str):
 
 
 LOCKED_MSG = "This level is locked. Earn 3 medals of the level before it, or pass its jump-ahead test, to open it."
-NO_HEARTS = "No hearts left. Review your cards to earn one, wait for the next heart, or refill with paw points."
+NO_HEARTS = "No hearts left. Review your cards to earn one, wait for the next heart, or come back tomorrow for all of them."
 
 
 def open_levels(uid: int) -> list[str]:
@@ -270,14 +270,16 @@ def in_open(uid: int, words: list[dict]) -> list[dict]:
 
 @app.get("/words")
 def get_words(level: Optional[str] = None, topic: Optional[int] = None,
-              search: Optional[str] = None, limit: int = 100, offset: int = 0, mine: bool = False,
+              search: Optional[str] = None, limit: int = 100, offset: int = 0, mine: bool = False, fix: bool = False,
               uid: int = Depends(me)):
     if level and level.upper() != "MY":
         check_level(uid, level)
     if search and search.strip() and offset == 0:
         rewards.on_search(uid)               # Detective: searched the word list 50 times
-    if mine:                                 # Progress's word list: the words you have met, newest first
-        words = [w for wid in userdb.met_words(uid) if (w := userdb.get_word(uid, wid))]
+    if mine or fix:                          # the Words tab: the words you have met, newest first (fix: only the ones to fix)
+        met = userdb.met_words(uid)
+        wrong = userdb.latest_wrong(uid, met) if fix else met
+        words = [w for wid in met if wid in wrong and (w := userdb.get_word(uid, wid))]
     elif level and level.upper() == "MY":
         words = userdb.my_words(uid)
         if search:
@@ -289,7 +291,7 @@ def get_words(level: Optional[str] = None, topic: Optional[int] = None,
             words = [w for w in words if w["topic_no"] == topic]
     else:
         words = filter_words(level, topic)
-    if not level and not mine:
+    if not level and not mine and not fix:
         words = in_open(uid, words)
     limit = max(1, min(limit, 500))
     page = words[offset:offset + limit]
@@ -1197,19 +1199,28 @@ def refresh_cats(request: Request, key: Optional[str] = None):
 # ── Stats ──────────────────────────────────────────────────────────────────────
 @app.get("/stats")
 def get_stats(uid: int = Depends(me)):
-    out = userdb.stats(uid)
-    # Progress's road to the next level: the alphabet, the level's words, kanji and grammar, one rule
-    # each (words: known = latest answer right; kanji: learned in a lesson; grammar: lessons done).
+    return {**userdb.stats(uid), "road": road(uid), "week": userdb.week(uid)}
+
+
+@app.get("/learn")
+def get_learn(uid: int = Depends(me)):
+    """The Learn tab: how far each course is (what comes next in each is in /me)"""
+    return road(uid)
+
+
+def road(uid: int) -> dict:
+    """The road to the next level (the Learn and Me tabs): the alphabet, the level's words, kanji and grammar,
+    one rule each (words: known = latest answer right; kanji: learned in a lesson; grammar: lessons done)."""
     lv = userdb.levels(uid)
     cur = lv["current"] or "N5"
-    words = next((x for x in out["levels"] if x["level"] == cur), {"known": 0, "total": 0})
+    with userdb.conn() as c:
+        known = userdb.known_per_level(c, uid).get(cur, 0)
     k = kana.status(uid)
-    out["road"] = {"level": cur, "next": lv["next"],
-                   "kana": {"done": k["done"], "total": k["total"],
-                            "finished": k["finished"] or k["choice"] == "no"},   # "no" = can read kana already
-                   "words": {"known": words["known"], "total": words["total"]},
-                   "kanji": kanji.level_count(uid, cur), "grammar": grammar.level_count(uid, cur)}
-    return out
+    return {"level": cur, "next": lv["next"],
+            "kana": {"done": k["done"], "total": k["total"],
+                     "finished": k["finished"] or k["choice"] == "no"},   # "no" = can read kana already
+            "words": {"known": known, "total": len(filter_words(cur))},
+            "kanji": kanji.level_count(uid, cur), "grammar": grammar.level_count(uid, cur)}
 
 
 @app.get("/badges")
@@ -1220,6 +1231,9 @@ def get_badges(uid: int = Depends(me)):
 @app.post("/events")
 def post_event(req: EventRequest, uid: int = Depends(me)):
     """Small things only the app sees (cat GIFs, music tracks, taps…) for the fun badges."""
+    if req.name == "can_write":              # came straight from a channel link and let the bot write to them
+        userdb.ensure_user(uid, chat_id=uid)    # (a private chat's id is the person's own id)
+        return {"new_badges": []}
     return rewards.on_event(uid, req.name[:30], req.value, req.tier)
 
 

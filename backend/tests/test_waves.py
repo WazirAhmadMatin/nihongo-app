@@ -385,9 +385,9 @@ def test_app_events(client, user, clock):
     for _ in range(5):
         r = event(client, h, "cat_tap", "10")
     assert {"pet_the_cat", "annoyed_cat"} <= set(ids(r["new_badges"])) | set(owned(client, h))
-    for s in ("home", "review", "quiz", "words", "stats"):
+    for s in ("home", "learn", "quiz", "words", "settings"):
         event(client, h, "screen", s)
-    assert "explorer" in ids(event(client, h, "screen", "settings")["new_badges"])
+    assert "explorer" in ids(event(client, h, "screen", "me")["new_badges"])
     assert event(client, h, "nonsense")["new_badges"] == []
 
 

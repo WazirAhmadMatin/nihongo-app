@@ -1,17 +1,18 @@
-// The top of the quiz results: a shareable ticket with a medal, the score, hearts and paw
-// points, a "Share result to Telegram" button, and this week's real rank (GET /leaderboard).
+// The top of the quiz results: a shareable ticket with a medal, the score, hearts and the
+// streak, a "Share result to Telegram" button, and this week's real rank (GET /leaderboard).
 import { useEffect, useState } from 'react'
 import { useT } from '../i18n'
 import { api } from '../api'
+import { useMe } from '../levels'
 
 const RS = {
   en: {
-    done: 'Quiz complete!', score: 'Right', hearts: 'Hearts left', paw: 'Paw points',
+    done: 'Quiz complete!', score: 'Right', hearts: 'Hearts left', streak: 'Days in a row',
     share: 'Share result to Telegram', rank: (r, n) => `Weekly rank: #${r} · ${n} answers`, you: 'You', pc: '%',
     hidden: 'Pick a public name in Settings to appear on the weekly board.',
   },
   fa: {
-    done: 'آزمونک تمام شد!', score: 'پاسخ درست', hearts: 'قلب‌های باقی‌مانده', paw: 'امتیاز پنجه',
+    done: 'آزمونک تمام شد!', score: 'پاسخ درست', hearts: 'قلب‌های باقی‌مانده', streak: 'روز پیاپی',
     share: 'فرستادن نتیجه به تلگرام', rank: (r, n) => `رتبهٔ ${r} این هفته · ${n} پاسخ`, you: 'شما', pc: '٪',
     hidden: 'برای دیده شدن در رتبه‌بندی این هفته، در تنظیمات یک نام نمایشی انتخاب کنید.',
   },
@@ -37,9 +38,10 @@ export function Medal({ label = '★', size = 128 }) {
   )
 }
 
-export default function ResultTicket({ s, hearts, paw, level, onShare }) {
+export default function ResultTicket({ s, hearts, level, onShare }) {
   const { lang, num, ratio } = useT()
   const r = RS[lang]
+  const { me: user } = useMe()
   const [board, setBoard] = useState(null)
   useEffect(() => { api.leaderboard().then(setBoard).catch(() => {}) }, [])
   const win = s.pct >= 60
@@ -57,7 +59,7 @@ export default function ResultTicket({ s, hearts, paw, level, onShare }) {
           {/* the big number is the percent; here the plain count, and hearts with a heart so they never read as a score */}
           <div><b>{ratio(s.correct, s.total)}</b><small>{r.score}</small></div>
           {hearts && <div><b>❤️ {num(hearts.hearts)}</b><small>{r.hearts}</small></div>}
-          <div><b>{paw?.points ? `+${num(paw.points)}` : num(0)}</b><small>{r.paw}</small></div>
+          {user?.streak && <div><b>🔥 {num(Math.max(1, user.streak.current))}</b><small>{r.streak}</small></div>}
         </div>
         {win && <button className="btn-plain ticket-share" onClick={onShare}>
           <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 20.5 4l-3 16-5.5-4-3 3v-4.5l8-7.5-10 6z" fill="currentColor" /></svg>{r.share}
@@ -69,7 +71,7 @@ export default function ResultTicket({ s, hearts, paw, level, onShare }) {
           <div className="wk-faces">
             {faces.map(x => <span key={x.rank} className="wk-face" title={x.name}>{(x.name || '?').slice(0, 1).toUpperCase()}</span>)}
             <span className="wk-face is-me">{r.you.slice(0, 1)}</span>
-            <span className="wk-you">{r.you}{paw?.points ? ` (+${num(paw.points)})` : ''}</span>
+            <span className="wk-you">{r.you}</span>
           </div>
           {!me.public && <small className="wk-hint">{r.hidden}</small>}
         </section>

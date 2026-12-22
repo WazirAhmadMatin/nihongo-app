@@ -2,7 +2,7 @@
 export const HS = {
   en: {
     today: 'Today',
-    days: n => `${n} ${String(n) === '1' ? 'day' : 'days'}`, pts: n => `${n} pts`,
+    days: n => `${n} ${String(n) === '1' ? 'day' : 'days'}`,
     knowLine: (w, k) => `You know ${w} ${String(w) === '1' ? 'word' : 'words'} and can read ${k} kanji`,
     knowWords: w => `You know ${w} Japanese ${String(w) === '1' ? 'word' : 'words'}`,
     nextTitle: 'Your next step',
@@ -72,7 +72,7 @@ export const HS = {
   },
   fa: {
     today: 'امروز',
-    days: n => `${n} روز`, pts: n => `${n} امتیاز`,
+    days: n => `${n} روز`,
     knowLine: (w, k) => `${w} واژه بلدید و ${k} کانجی را می‌توانید بخوانید`,
     knowWords: w => `${w} واژهٔ ژاپنی بلدید`,
     nextTitle: 'قدم بعدی شما',
@@ -123,7 +123,7 @@ export const HS = {
     seenToday: w => `${w} را امروز با هم دیده‌ایم. می‌خواهید دوباره مرورش کنیم؟`,
     again: 'دوباره مرور کنیم',
     startReview: 'شروع مرور امروز', startReviewJp: '今日を始める',
-    backToday: 'برگشت به امروز',
+    backToday: 'برگشت به صفحهٔ امروز',
     askAnything: 'پرسیدن سؤال', checkSentence: 'بررسی جملهٔ من',
     helpWith: x => `توضیح دربارهٔ \u2068${x}\u2069`, helpAsk: x => `\u2068${x}\u2069 را با دو مثال کوتاه، ساده برایم توضیح دهید.`,
     askPrompt: 'دربارهٔ ژاپنی بپرسید: یک واژه، دستور زبان، کانجی، مؤدبانه حرف زدن… به فارسی جواب می‌دهم.',
@@ -208,5 +208,23 @@ export const JS = {
     ago: m => m < 60 ? `${Math.max(1, m)} دقیقه پیش` : m < 1440 ? `${Math.round(m / 60)} ساعت پیش` : `${Math.round(m / 1440)} روز پیش`,
     joined: 'عضو شدم', still: 'هنوز عضو کانال نشده‌اید. عضو شوید و بعد دوباره «عضو شدم» را بزنید.',
     free: 'رایگان. روزی ۵ پست کوتاه: واژه، کانجی، عبارت و آزمونک.',
+  },
+}
+
+// The Learn tab: every course and the lesson that comes next
+export const LS = {
+  en: {
+    title: 'Learn', next: 'Next for you', go: 'Start the lesson', all: 'All courses',
+    grammar: 'Grammar', kanji: 'Kanji', kana: 'Hiragana and katakana', words: 'Words with flashcards', kanjiNext: '5 new kanji',
+    lessons: (lv, a, b) => `${lv} · ${a} of ${b} lessons`, lessonsOf: (a, b) => `${a} of ${b} lessons`, finished: 'Finished',
+    kanjiOf: (lv, a, b) => `${lv} · ${a} of ${b} kanji`, wordsOf: (lv, a, b) => `${lv} · you know ${a} of ${b}`,
+    itSub: 'From job ad to client demo',
+  },
+  fa: {
+    title: 'یادگیری', next: 'درس بعدی شما', go: 'شروع درس', all: 'همهٔ دوره‌ها',
+    grammar: 'دستور زبان', kanji: 'کانجی', kana: 'هیراگانا و کاتاکانا', words: 'واژه‌ها با فلش‌کارت', kanjiNext: '۵ کانجی تازه',
+    lessons: (lv, a, b) => `\u2068${lv}\u2069 · ${a} از ${b} درس`, lessonsOf: (a, b) => `${a} از ${b} درس`, finished: 'تمام شد',
+    kanjiOf: (lv, a, b) => `\u2068${lv}\u2069 · ${a} از ${b} کانجی`, wordsOf: (lv, a, b) => `\u2068${lv}\u2069 · ${a} از ${b} واژه را بلدید`,
+    itSub: 'از آگهی کار تا دموی مشتری',
   },
 }

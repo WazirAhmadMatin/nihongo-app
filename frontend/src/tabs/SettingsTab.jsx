@@ -3,7 +3,6 @@ import { api } from '../api'
 import { LEVELS, useOpenLevels } from '../levels'
 import LevelPath from '../badges/LevelPath'
 import { useT, LANGS, inputDir, localDay } from '../i18n'
-import Icon from '../Icon'
 import { Art } from '../art'
 import { Switch, LevelChips, CountDial } from '../quiz/controls'
 import Loading from '../Loading'
@@ -16,8 +15,6 @@ export default function SettingsTab({ onSaved }) {
   const [u,      setU]      = useState(null)
   const [saved,  setSaved]  = useState(0)             // goes up after each save: the "Saved" note shows
   const [lockedTap, setLockedTap] = useState(null)    // a locked level tapped: how to open it
-  const [words,  setWords]  = useState([])
-  const [form,   setForm]   = useState({ word: '', reading: '', meaning: '' })
   const [err,    setErr]    = useState(null)
   const { t, num, lang, setLang, serverMsg } = useT()
   const open = useOpenLevels()
@@ -25,7 +22,6 @@ export default function SettingsTab({ onSaved }) {
 
   useEffect(() => {
     api.me().then(d => { setU(d.user); lastName.current = d.user.public_name || '' }).catch(e => setErr(serverMsg(e.message)))
-    api.myWords().then(d => setWords(d.words)).catch(() => {})
   }, [])
   useEffect(() => {                                   // the note fades after a moment
     if (!saved) return
@@ -48,26 +44,6 @@ export default function SettingsTab({ onSaved }) {
     if ((u.public_name || '') === lastName.current) return
     lastName.current = u.public_name || ''
     save(u)
-  }
-
-  async function addWord(e) {
-    e.preventDefault()
-    try {
-      const w = await api.addMyWord(form.word, form.reading, form.meaning)
-      setWords(ws => [...ws, w])
-      setForm({ word: '', reading: '', meaning: '' })
-    } catch (e) { alert(serverMsg(e.message)) }
-  }
-
-  function delWord(w) {
-    if (!confirm(t('delConfirm', w.kanji))) return
-    // remove it from the list now; put it back where it was if the delete fails
-    const before = words
-    setWords(ws => ws.filter(x => x.id !== w.id))
-    api.delMyWord(w.id).catch(e => {
-      setWords(ws => before.filter(x => x.id === w.id || ws.some(y => y.id === x.id)))
-      alert(serverMsg(e.message))
-    })
   }
 
   if (err) return <div className="empty">{t('settingsFailed', err)}</div>
@@ -114,31 +90,6 @@ export default function SettingsTab({ onSaved }) {
         </label>
       </div>
 
-      <h2 className="group-title" style={{ marginTop: 28 }}>{t('myWords')}</h2>
-      {words.length > 0 && (
-        <div className="group" style={{ marginBottom: 12 }}>
-          {words.map(w => (
-            <div className="row" key={w.id}>
-              <bdi className="jp" style={{ fontSize: 19, fontWeight: 600 }}>{w.kanji}</bdi>
-              <div className="row-main"><div className="row-sub" style={{ marginTop: 0 }}>{w.reading && <bdi className="jp">{w.reading}</bdi>}{w.reading ? ': ' : ''}<bdi>{w.english}</bdi></div></div>
-              <button className="btn-text btn-danger" onClick={() => delWord(w)}>{t('del')}</button>
-            </div>
-          ))}
-        </div>
-      )}
-      <form onSubmit={addWord} className="group">
-        <label className="row"><div className="row-main"><div className="row-title">{t('word')}</div></div>
-          <input type="text" placeholder="猫舌" value={form.word} required className="jp"
-            onChange={e => setForm(f => ({ ...f, word: e.target.value }))} /></label>
-        <label className="row"><div className="row-main"><div className="row-title">{t('reading')}</div></div>
-          <input type="text" placeholder="ねこじた" value={form.reading} className="jp"
-            onChange={e => setForm(f => ({ ...f, reading: e.target.value }))} /></label>
-        <label className="row"><div className="row-main"><div className="row-title">{t('meaning')}</div></div>
-          <input type="text" placeholder={t('meaningPh')} dir={inputDir(form.meaning)} value={form.meaning} required
-            onChange={e => setForm(f => ({ ...f, meaning: e.target.value }))} /></label>
-        <button className="row" type="submit"><Icon name="plus" style={{ color: 'var(--link)' }} /><div className="row-main"><div className="row-title" style={{ color: 'var(--link)', fontWeight: 600 }}>{t('addWord')}</div></div></button>
-      </form>
-      <p className="note">{t('myWordsNote')}</p>
     </div>
   )
 }

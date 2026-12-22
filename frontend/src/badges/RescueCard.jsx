@@ -1,7 +1,5 @@
 // Home screen: the streak rescue card (missed yesterday), or a gentle "at risk"
 // note when today isn't done yet.
-import { useState } from 'react'
-import { api } from '../api'
 import { useT } from '../i18n'
 import BadgeArt, { Glyph } from './BadgeArt'
 import { RESCUE_NAMES, timerMode } from './badges'
@@ -22,11 +20,9 @@ export function rescueTask(r, t, lang) {
   return parts.join(' ')
 }
 
-export default function RescueCard({ me, onStart, onChanged }) {
-  const { t, lang, num } = useT()
-  const [paying, setPaying] = useState(false)
+export default function RescueCard({ me, onStart }) {
+  const { t, lang } = useT()
   const r = me?.rewards?.rescue
-  const paw = me?.rewards?.paw ?? 0
   const streak = me?.streak
 
   if (!r) {
@@ -44,14 +40,6 @@ export default function RescueCard({ me, onStart, onChanged }) {
   }
 
   const name = RESCUE_NAMES[r.tier]
-  async function pay() {
-    if (!confirm(t('payConfirm', r.cost))) return
-    setPaying(true)
-    try { await api.payRescue(); onChanged?.() }
-    catch (e) { alert(e.message) }
-    finally { setPaying(false) }
-  }
-
   return (
     <section className={`rescue tier-${r.tier}`} aria-labelledby="rescue-title">
       <div className="rescue-top">
@@ -71,11 +59,7 @@ export default function RescueCard({ me, onStart, onChanged }) {
         {r.done < r.need
           ? <button className="btn" onClick={() => onStart(rescuePreset(r, me.user.level))}>{t('startChallenge')}</button>
           : <button className="btn" onClick={() => onStart(null, 'review')}>{t('finishReviews')}</button>}
-        <button className="btn-plain" onClick={pay} disabled={paying || paw < r.cost}>
-          <Glyph id="paw_points" size={22} />{t('payPoints', num(r.cost))}
-        </button>
       </div>
-      <p className="note">{paw < r.cost ? t('notEnough', num(paw), num(r.cost)) : t('youHave', num(paw))}</p>
     </section>
   )
 }

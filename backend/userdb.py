@@ -856,6 +856,31 @@ def stats(user_id: int) -> dict:
     }
 
 
+def week(user_id: int) -> dict:
+    """The Me tab's recap: the last 7 days with today. Days studied, new words, answers and how many were
+    right, and the two or three things missed most (words and grammar points, with their ids to open)."""
+    import grammar                                   # here: grammar imports this module
+    user = get_user(user_id) or ensure_user(user_id)
+    since = (today(user) - timedelta(days=6)).isoformat()
+    with conn() as c:
+        n, answers, right, new = c.execute(
+            "SELECT COUNT(*), COALESCE(SUM(reviews),0), COALESCE(SUM(correct),0), COALESCE(SUM(new_words),0) "
+            "FROM activity WHERE user_id=? AND day>=? AND reviews>0", (user_id, since)).fetchone()
+        missed = c.execute("SELECT word_id, COUNT(*) n FROM reviews WHERE user_id=? AND day>=? AND correct=0 "
+                           "GROUP BY word_id ORDER BY n DESC, MAX(ts) DESC", (user_id, since)).fetchall()
+    hard = []
+    for r in missed:
+        kind = items.kind_of(r["word_id"])
+        if kind == "grammar" and (p := grammar.BY_ID.get(r["word_id"])):
+            hard.append({"id": p["id"], "kind": "grammar", "kanji": p["pattern"]})
+        elif kind in items.VOCAB_KINDS and (w := get_word(user_id, r["word_id"])):
+            hard.append({"id": w["id"], "kind": "word", "kanji": w["kanji"]})
+        if len(hard) == 3:
+            break
+    return {"days": int(n), "answers": int(answers), "pct": round(100 * right / answers) if answers else None,
+            "new_words": int(new), "hard": hard}
+
+
 def leaderboard(user_id: int, limit: int = 20) -> dict:
     since = (date.today() - timedelta(days=6)).isoformat()
     with conn() as c:
@@ -865,10 +890,10 @@ def leaderboard(user_id: int, limit: int = 20) -> dict:
                             GROUP BY u.user_id, u.public_name ORDER BY wk DESC""", (since, user_id)).fetchall()
     # only the people shown need a streak: the top `limit` public names, and you
     shown, n_public = [], 0
-    for i, r in enumerate(rows, 1):
+    for r in rows:
         public = r["public_name"] is not None
         if (public and n_public < limit) or r["user_id"] == user_id:
-            shown.append((i, r))
+            shown.append((n_public + 1, r))          # a place among the public names, so someone hidden leaves no gap
         n_public += public
     # their study days and time zones in two queries, not two per person
     ids = [r["user_id"] for _, r in shown]

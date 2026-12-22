@@ -13,6 +13,10 @@ kana course, kanji section, IT Japanese). Users must join the channel @NihongoLa
 - The day: `backend/daily.py` works out today's path for Home and the bot's `/today`, and what the cat tutor knows
   about the learner. A wrong quiz or poll answer goes through `userdb.comes_back` (in the deck by tomorrow).
   Grammar questions in the quizzes: `backend/grammar_quiz.py`.
+- The app has five tabs (`frontend/src/App.jsx`): Today, Learn (courses, `GET /learn`), Quiz, Words, Me; other screens
+  belong to a tab (`TAB_OF`). Learners see only streak, hearts and medals (badges are called medals), plus the weekly
+  ranking in Me. Paw points and cat ranks are still counted on the server but shown nowhere.
+- Channel posts open the app on their word or kanji (`?startapp=w_<id>` / `k_<hex>`) once the bot has a main Mini App.
 - Vocabulary: `backend/data/jlpt_vocab.sqlite` (read-only, shipped with the backend).
 - Voices: Style-Bert-VITS2 in GitHub Actions ("Voices (natural)" workflow, `voices-sbv2.yml`).
   Cast: 小春音アミ よふかし (narrator), ささやきB (second woman), JVNV M1 (man), tune=calm.

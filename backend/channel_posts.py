@@ -336,22 +336,36 @@ def week_caption(words: list[dict]) -> str:
     return "\n".join(lines + ["", "How many do you remember? 🐾", _tags("WeeklyReview")])
 
 
+async def opens_app(bot) -> bool:
+    """Whether t.me/<bot>?startapp= links work: Telegram says if the bot has a main Mini App"""
+    try:
+        return bool(getattr(await bot.get_me(), "has_main_web_app", False))
+    except Exception:
+        return False
+
+
 async def post(bot, kind: str = "word", look: str = "day") -> str:
     """Post one picture now; returns what was posted (word ids)."""
     from telegram import InlineKeyboardButton, InlineKeyboardMarkup
     from telegram.constants import ParseMode
     import postcard
     me = bot.username or (await bot.get_me()).username
-    learn = InlineKeyboardMarkup([[InlineKeyboardButton("🐱 Learn with the cat",
-                                                        url=f"https://t.me/{me}?start=channel")]])
+    direct = await opens_app(bot)
 
-    async def photo(make, text, fallback, speak=None, phrase=None):
+    def learn(item: str = "channel"):
+        """Straight into the app, on the page of the word or kanji in the post; through the bot's chat
+        while the bot has no main Mini App (@BotFather, Bot Settings, Configure Mini App)."""
+        url = f"https://t.me/{me}?startapp={item}" if direct else f"https://t.me/{me}?start=channel"
+        return InlineKeyboardMarkup([[InlineKeyboardButton("🐱 Open in the app", url=url)]])
+
+    async def photo(make, text, fallback, speak=None, phrase=None, item="channel"):
         try:
-            msg = await bot.send_photo(target(), make(), caption=text, parse_mode=ParseMode.HTML, reply_markup=learn)
+            msg = await bot.send_photo(target(), make(), caption=text, parse_mode=ParseMode.HTML,
+                                       reply_markup=learn(item))
         except Exception as e:                       # the picture failed: the text still goes out
             if "rights" in str(e).lower() or "chat not found" in str(e).lower():
                 raise
-            msg = await bot.send_message(target(), fallback, parse_mode=ParseMode.HTML, reply_markup=learn)
+            msg = await bot.send_message(target(), fallback, parse_mode=ParseMode.HTML, reply_markup=learn(item))
         sound = clip_bytes(speak["id"]) if speak else clip_bytes(phrase["id"], PHRASE_AUDIO, PHRASE_AUDIO_URL) if phrase else None
         speak = speak or (phrase and {"id": phrase["id"], "kanji": phrase["phrase"], "reading": phrase["reading"]})
         if sound:                                    # listen: the word, then the example
@@ -389,7 +403,8 @@ async def post(bot, kind: str = "word", look: str = "day") -> str:
         k = kanji_day_info(ch)
         strokes = kanji_strokes(k["hex"])
         cap = kanji_day_caption(k, n)
-        await photo(lambda: postcard.render_kanji_day(k, strokes, me, theme=look, number=n), cap, cap)
+        await photo(lambda: postcard.render_kanji_day(k, strokes, me, theme=look, number=n), cap, cap,
+                    item=f"k_{ord(ch):x}")
         return ch
     if kind == "blank":
         w = pick_word(pred=lambda x: bool(x.get("example_target")) and x["example_target"] in x["example_jp"]
@@ -414,12 +429,13 @@ async def post(bot, kind: str = "word", look: str = "day") -> str:
         w = pick_word()
         q = quiz_post(w)
         await bot.send_poll(target(), q["question"], q["options"], type="quiz", correct_option_ids=[q["correct"]],
-                            is_anonymous=True, explanation=q["explanation"], reply_markup=learn)
+                            is_anonymous=True, explanation=q["explanation"], reply_markup=learn())
         return w["id"]
     if kind != "word_given":
         w = pick_word()
     n = next_number()
-    await photo(lambda: postcard.render(w, me, theme=look, number=n), caption(w), word_post(w), speak=w)
+    await photo(lambda: postcard.render(w, me, theme=look, number=n), caption(w), word_post(w), speak=w,
+                item=f"w_{w['id']}")
     return w["id"]
 
 

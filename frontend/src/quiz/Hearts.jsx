@@ -1,9 +1,7 @@
 // Hearts: 10 a day; a wrong quiz answer costs one (see backend userdb.hearts).
 import CatSprite from '../CatSprite'
 import { useEffect, useState } from 'react'
-import { api } from '../api'
 import { useT } from '../i18n'
-import { useMe } from '../levels'
 import { artUrl } from '../art'
 import { navigate } from '../hooks/useTelegram'
 
@@ -44,21 +42,10 @@ export function fmtWait(s, t) {
   return h ? t('hm', h, m === 60 ? 59 : m) : t('mins', Math.max(1, m))
 }
 
-// No hearts left: wait, review to earn one, or refill with paw points.
-export function OutOfHearts({ hearts, onRefilled, onBack, ended = false }) {
-  const { t, num } = useT()
-  const { me, reload } = useMe()
+// No hearts left: review cards to earn one, or wait.
+export function OutOfHearts({ hearts, onBack, ended = false }) {
+  const { t } = useT()
   const left = useCountdown(hearts?.next_in ?? null)
-  const [busy, setBusy] = useState(false)
-  const [err, setErr] = useState(null)
-  const cost = hearts?.refill_cost ?? 100
-  const paw = me?.rewards?.paw ?? 0
-  async function refill() {
-    setBusy(true); setErr(null)
-    try { const d = await api.refillHearts(); reload?.(); onRefilled?.(d.hearts) }
-    catch (e) { setErr(e.message) }
-    finally { setBusy(false) }
-  }
   return (
     <div className="no-hearts" role="status">
       <CatSprite name="nap" size={ended ? 104 : 150} />
@@ -67,12 +54,8 @@ export function OutOfHearts({ hearts, onRefilled, onBack, ended = false }) {
       <p className="no-hearts-sub">{left != null ? t('nextHeartIn', fmtWait(left, t)) : ''}</p>
       <div className="no-hearts-ways">
         <button className="btn" onClick={() => navigate('review')}>{t('reviewForHearts')}</button>
-        <button className="btn-plain" onClick={refill} disabled={busy || paw < cost}>
-          {t('refillFor', num(cost))} <small>{t('youHavePaw', num(paw))}</small>
-        </button>
         {onBack && <button className="btn-text" onClick={onBack}>{t('back')}</button>}
       </div>
-      {err && <p className="note" style={{ color: 'var(--danger)' }}>{err}</p>}
       <p className="note">{t('heartsHow')}</p>
     </div>
   )

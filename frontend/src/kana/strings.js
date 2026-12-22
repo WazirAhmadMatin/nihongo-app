@@ -50,7 +50,6 @@ export const AS = {
     done: 'Lesson done!', checkDone: 'Checkpoint passed!', testDone: 'Test passed!', notYet: 'Almost there',
     notYetSub: p => `You need ${p}% to pass. Have another look at the ones you missed and try again.`,
     score: (a, b) => `${a} of ${b} right`,
-    paw: n => `+${n} paw points`,
     tryAgain: 'Try again', nextLesson: 'Next lesson', learnedNow: 'You can now read',
     // practice
     practice: 'Practice', practiceSub: 'No hearts, no pressure. Pick the kana you have learned.',
@@ -112,7 +111,6 @@ export const AS = {
     done: 'درس تمام شد!', checkDone: 'از آزمون میانی گذشتید!', testDone: 'در آزمون قبول شدید!', notYet: 'چیزی نمانده',
     notYetSub: p => `برای قبولی ${p}٪ لازم است. یک بار دیگر اشتباه‌ها را ببینید و دوباره امتحان کنید.`,
     score: (a, b) => `${a} از ${b} درست`,
-    paw: n => `+${n} امتیاز پنجه`,
     tryAgain: 'دوباره امتحان کنید', nextLesson: 'درس بعدی', learnedNow: 'حالا این‌ها را می‌توانید بخوانید',
     practice: 'تمرین', practiceSub: 'بدون قلب و بدون فشار. کاناهایی را که یاد گرفته‌اید انتخاب کنید.',
     prac: {

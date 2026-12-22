@@ -5,7 +5,6 @@ import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { api } from '../api'
 import { useT } from '../i18n'
-import { Art } from '../art'
 import AnimeButton from '../AnimeLines'
 import Icon from '../Icon'
 import { trackScreen } from '../track'
@@ -26,7 +25,7 @@ const S = {
     check: 'Check yourself', checkAgain: 'Try the check again', back: 'Back',
     leaveCheck: 'Leave this check? Your answers so far are not saved.',
     score: (a, b) => `${a} of ${b} right`, passed: 'Step done!', notYet: 'Almost: 2 of 3 right passes the step.',
-    paw: n => `+${n} paw points`, best: p => `Best ${p}%`,
+    best: p => `Best ${p}%`,
     add: 'Add to reviews', added: 'In your reviews', friends: 'Friends', polite: 'Polite', veryPolite: 'Very polite',
     subject: 'Subject', copy: 'Copy', copied: 'Copied', when: 'When',
     loading: 'Loading…', furigana: 'Furigana', english: 'English', listen: 'Listen', close: 'Close',
@@ -43,7 +42,7 @@ const S = {
     check: 'خودتان را بسنجید', checkAgain: 'دوباره امتحان کنید', back: 'قبلی',
     leaveCheck: 'از این آزمون خارج می‌شوید؟ پاسخ‌هایی که تا اینجا دادید ذخیره نمی‌شوند.',
     score: (a, b) => `${a} از ${b} درست`, passed: 'این گام انجام شد!', notYet: 'نزدیک بود: ۲ از ۳ درست کافی است.',
-    paw: n => `+${n} امتیاز پنجه`, best: p => `بهترین ${p}٪`,
+    best: p => `بهترین ${p}٪`,
     add: 'افزودن به مرور', added: 'در مرورهای شما', friends: 'دوستانه', polite: 'مؤدبانه', veryPolite: 'خیلی مؤدبانه',
     subject: 'موضوع', copy: 'کپی', copied: 'کپی شد', when: 'چه وقت',
     loading: 'در حال بارگذاری…', furigana: 'فوریگانا', english: 'انگلیسی', listen: 'گوش بدهید', close: 'بستن',
@@ -226,7 +225,6 @@ function Check({ task, questions }) {
       <div className={`feedback ${res.passed ? 'is-ok' : 'is-no'}`}>
         <b className={res.passed ? 'ok' : 'no'}>{s.score(res.correct, res.total)}</b>{' '}
         {res.passed ? s.passed : s.notYet}
-        {res.paw_earned > 0 && <span className="it-paw"><Art id="icon_paw" size={18} />{s.paw(res.paw_earned)}</span>}
       </div>
       <ol className="it-review">
         {questions.map((q, k) => (

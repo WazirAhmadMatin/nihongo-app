@@ -1,4 +1,4 @@
-// Home: the study-buddy cat with today's plan, streak and exam chips, and the sections.
+// Home: the study-buddy cat with today's plan, streak and hearts. Courses are in Learn.
 import { useT, meaningOf } from '../i18n'
 import { Art, sceneFor } from '../art'
 import CatSprite from '../CatSprite'
@@ -14,7 +14,7 @@ import Press from '../motion/Press'
 import Town from '../home/Town'
 import Tutor from '../home/Tutor'
 import { HS } from '../home/strings'
-import { GS, titleOf } from '../grammar/strings'
+import { titleOf } from '../grammar/strings'
 import { lookUp } from '../lookup'
 import { RS } from '../review/strings'
 import '../home/home.css'
@@ -154,37 +154,6 @@ function TodayCard({ me, steps, bonus, onStep, onStart, startLabel, startSub, st
   )
 }
 
-// The grammar course, right under today's path: the lesson that comes next, and whether it is a story
-function GrammarCard({ g, onOpen }) {
-  const { lang } = useT()
-  const s = GS[lang] || GS.en
-  return (
-    <button type="button" className="grammar-card" onClick={onOpen}>
-      <CatSprite name="books" size={68} />
-      <span className="grammar-card-text">
-        <b>{s.title}</b>
-        <small>{g.next ? titleOf(g.next, lang) : s.allDone}</small>
-      </span>
-      <Icon name="chev" size={18} className="step-chev" />
-    </button>
-  )
-}
-
-// Level medals: the old third step, now under "More to learn"
-function LevelStep({ me, onOpen }) {
-  const { t } = useT()
-  const lv = me?.levels
-  if (!lv) return null
-  const owned = lv.next ? (lv.path?.[lv.current] || []).length : 0
-  function go() {
-    onOpen('stats', null, { statsView: 'overview' })
-  }
-  return (
-    <Tile glyph={<Icon name="trophy" size={22} />} cls="lv-tile" title={lv.next ? t('stepLevel', lv.next) : t('stepAllOpen')}
-      sub={lv.next ? t('stepMedals', owned, lv.need) : ''} onClick={go} />
-  )
-}
-
 // Picked N4 or higher at the start, but only lower levels are open: offer the jump-ahead test
 function JumpCard({ me, onOpen }) {
   const { t } = useT()
@@ -216,17 +185,6 @@ function PromiseLine({ p }) {
       <span className="promise-bar" aria-hidden="true"><i style={{ width: `${Math.min(100, (100 * p.have) / p.need)}%` }} /></span>
       <b>{ratio(p.have, p.need)}</b>
     </div>
-  )
-}
-
-// One tile of "More to learn"
-function Tile({ glyph, title, sub, onClick, cls = '', hot = false }) {
-  return (
-    <button className={`more-tile ${cls} ${hot ? 'is-next' : ''}`} onClick={onClick}>
-      <span className="more-glyph" aria-hidden="true">{glyph}</span>
-      <b>{title}</b>
-      {sub && <span>{sub}</span>}
-    </button>
   )
 }
 
@@ -316,9 +274,6 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
         <div className="head-actions">
           <button className="icon-btn help-btn" onClick={() => setGuide(true)} aria-label={t('guideHelp')} title={t('guideHelp')}>?</button>
           <SoundToggle />
-          <button className="icon-btn" onClick={() => onOpen('settings')} aria-label={t('titles.settings')}>
-            <Icon name="gear" />
-          </button>
         </div>
       </header>
 
@@ -330,11 +285,8 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
               <Art id="icon_flame" size={18} />{s.days(num(streak.current || 0))}
             </span>
           )}
-          {me?.rewards?.paw > 0 && (
-            <button className="pill pill-paw" onClick={() => onOpen('stats', null, { statsView: 'badges' })}
-              aria-label={t('pawChipLabel', me.rewards.paw)}>
-              <Art id="icon_paw" size={18} />{s.pts(num(me.rewards.paw))}
-            </button>
+          {me?.hearts && (
+            <span className="pill pill-heart" title={t('heartsLeft', me.hearts.hearts, me.hearts.max)}><Art id="icon_heart" size={18} />{num(me.hearts.hearts)}</span>
           )}
         </div>
       </div>
@@ -351,7 +303,7 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
       </Town>
 
       {!me?.rewards?.rescue && <StreakKept key={streak?.studied_today ? 'lit' : 'off'} streak={streak} s={s} num={num} />}
-      <RescueCard me={me} onStart={onRescue} onChanged={onReload} />
+      <RescueCard me={me} onStart={onRescue} />
 
       {kana?.ask && !asked && <AlphabetAsk onYes={() => choose('yes')} onNo={() => choose('no')} />}
       {guide && me && !(kana?.ask && !asked) && <Guide onClose={() => setGuide(false)} />}
@@ -373,7 +325,6 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
           extra={allDone || (home?.promise && home.promise.have >= home.promise.need) ? <ShareButton /> : null} />
       )}
       {kana?.first && home?.promise && <section className="today-card"><PromiseLine p={home.promise} /></section>}
-      {me?.grammar && !kana?.first && <GrammarCard g={me.grammar} onOpen={() => onOpen('grammar')} />}
       {!kana?.first && <JumpCard me={me} onOpen={onOpen} />}
 
       {exam != null && (
@@ -381,18 +332,6 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
           <span className="chip c-sakura"><Icon name="flag" size={20} />{exam === 0 ? t('examToday') : t('examIn', exam)}</span>
         </div>
       )}
-
-      <h2 className="group-title">{t('moreTitle')}</h2>
-      <div className="more-grid">
-        {!kana?.first && <Tile glyph={<span className="jp" lang="ja">あ</span>} cls="kana-tile" title={AS[lang].entry}
-          sub={kana?.finished ? AS[lang].entryDone : AS[lang].entrySub} onClick={() => onOpen('kana')} />}
-        <Tile glyph={<span className="jp" lang="ja">漢</span>} cls="kanji-tile" title={t('kanjiEntry')}
-          sub={t('kanjiSub')} onClick={() => onOpen('kanji')} />
-        {/* medals wait until the first week is over, unless the goal is above the open levels */}
-        {(!home?.promise || (/^N[1-4]$/.test(home?.goal || '') && !me?.levels?.unlocked?.includes(home.goal))) && <LevelStep me={me} onOpen={onOpen} />}
-        {me?.features?.it && <Tile glyph="IT" cls="it-tile" title={<span className="jp" lang="ja">しごとの日本語</span>} sub={t('itSub')} onClick={() => onOpen('it')} />}
-        {me?.features?.admin && <Tile glyph={<Icon name="chart" size={20} />} cls="admin-tile" title="Dashboard" sub="Owner only" onClick={() => onOpen('admin')} />}
-      </div>
 
       {tutor && word && <Tutor word={word} onClose={() => setTutor(false)} onDone={onReload}
         nextLabel={todo > 0 ? s.tutorNextCards : s.tutorNextQuiz}
