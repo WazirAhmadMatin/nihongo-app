@@ -37,7 +37,8 @@ def _entry(i: str) -> dict:
             "en": {"meaning": p["meaning"], "when": p["when"], "warning": p["warning"]},
             "fa": {k: x["fa"][k] for k in ("meaning", "when", "warning")},
             "dialogue": [{"who": ln["who"], "ruby": r, "en": ln["en"], "fa": fa}
-                         for ln, r, fa in zip(p["dialogue"], x["lines_ruby"], x["fa"]["lines"])]}
+                         for ln, r, fa in zip(p["dialogue"], x["lines_ruby"], x["fa"]["lines"])],
+            "kansai": x.get("kansai")}
 
 
 BY_ID = {i: _entry(i) for i in DATA["items"]}

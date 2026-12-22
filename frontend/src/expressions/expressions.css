@@ -47,3 +47,8 @@
 .x-back { transform: scaleX(-1); }
 [dir="rtl"] .x-back { transform: none; }
 .x-card { position: relative; }
+.x-kansai { margin-top: 12px; padding: 10px 12px; border-radius: var(--r-md); border: 1px dashed var(--sakura); text-align: start; display: grid; gap: 2px; }
+.x-card .x-kansai { margin: 0; }
+.x-kansai small { font: 600 12px var(--display); color: var(--sakura); }
+.x-kansai b { font-size: 19px; font-weight: 600; line-height: 1.7; }
+.x-kansai p { margin: 0; font-size: 13.5px; line-height: 1.7; color: var(--hint); }

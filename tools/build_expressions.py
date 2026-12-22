@@ -5,6 +5,7 @@ channel and the app). This adds what only the app needs:
   data/expressions/sets.txt      chapters and their short sets, in learning order
   data/expressions/persian.tsv   Persian: meaning, when to say it, the dialogue
   data/expressions/warnings.tsv  Persian of the warnings
+  data/expressions/kansai.tsv    how people in Kansai (Osaka, Kyoto, Kobe) say it, with a note
   data/expressions/alike.txt     which expressions could replace each other (never two choices of one question)
 and furigana for the phrase and its dialogue. Phrases with source "grammar" are patterns (〜ながら):
 they belong to the grammar section and are not allowed here.
@@ -75,6 +76,8 @@ def main():
     phrases = {p["id"]: p for p in json.load(open(os.path.join(ROOT, "backend", "data", "phrases.json"), encoding="utf-8"))}
     persian = {c[0]: c[1:] for c in (ln.split("\t") for ln in rows("persian.tsv"))}
     warnings = dict(ln.split("\t") for ln in rows("warnings.tsv"))
+    kansai = {c[0]: c[1:] for c in (ln.split("\t") for ln in rows("kansai.tsv"))}
+    assert set(kansai) <= set(persian), f"unknown id in kansai.tsv: {sorted(set(kansai) - set(persian))}"
     alike = {}
     for ln in rows("alike.txt"):
         group = {f"P-{n}" for n in ln.split()}
@@ -103,6 +106,9 @@ def main():
                         "gap": gap(p), "alike": sorted(alike.get(i, ())),
                         "fa": {"meaning": meaning, "when": when, "lines": lines,
                                "warning": warnings[p["warning"]] if p["warning"] else None}}
+            if i in kansai:
+                said, en_note, fa_note = kansai[i]
+                items[i]["kansai"] = {"ruby": line_ruby(said), "en": en_note, "fa": fa_note}
         chapters[-1]["sets"].append({"id": first, "title": {"en": en, "fa": fa}, "ids": ids})
     with open(OUT, "w", encoding="utf-8") as f:
         f.write('{"chapters":' + json.dumps(chapters, ensure_ascii=False, separators=(",", ":")) + ',\n"items":{\n')

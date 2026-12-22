@@ -12,7 +12,7 @@ import CatSprite from '../CatSprite'
 import WordVoice, { CAN, play, stopVoice } from '../WordVoice'
 import QuizQuestionButton from '../quiz/QuizQuestionButton'
 import { Confetti } from '../quiz/Reveal'
-import { Dialogue, Jp, Warning, phraseSize } from '../expressions/parts'
+import { Dialogue, Jp, Kansai, Warning, phraseSize } from '../expressions/parts'
 import { XS } from '../expressions/strings'
 import '../kanji/kanji.css'
 import '../kana/kana.css'
@@ -179,6 +179,7 @@ function Card({ x }) {
       {forms.length > 0 && <dl className="x-forms">
         {forms.map(k => <div key={k}><dt>{s.forms[k]}</dt><dd className="jp" lang="ja" dir="ltr">{x.forms[k]}</dd></div>)}
       </dl>}
+      <Kansai x={x} />
       <Warning x={x} />
     </section>
   )

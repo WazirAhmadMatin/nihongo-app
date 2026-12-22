@@ -13,7 +13,7 @@ import Question from '../kanji/Question'
 import { KS } from '../kanji/strings'
 import { play, preload } from '../kana/audio'
 import { RS } from './strings'
-import { Dialogue, Jp, Warning, phraseSize } from '../expressions/parts'
+import { Dialogue, Jp, Kansai, Warning, phraseSize } from '../expressions/parts'
 import { XS } from '../expressions/strings'
 import '../kanji/kanji.css'
 import './review.css'
@@ -144,6 +144,7 @@ function ExpressionBack({ item }) {
         <WordVoice word={x} part="sentence" label={s.hearDialogue} text={s.hearDialogue} />
       </div>
       <Dialogue x={x} />
+      <Kansai x={x} />
       <Warning x={x} />
     </>
   )

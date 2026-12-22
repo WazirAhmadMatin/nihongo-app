@@ -44,6 +44,16 @@ def test_the_built_file_has_the_latest_persian():
         assert not re.search(r"[۰-۹]/[۰-۹]", text), i
 
 
+def test_kansai_extras():
+    rows = [ln.rstrip("\n").split("\t") for ln in open(os.path.join(SRC, "kansai.tsv"), encoding="utf-8") if ln.startswith("P-")]
+    assert len(rows) == len({r[0] for r in rows}) == sum(1 for x in ex.BY_ID.values() if x["kansai"])
+    for i, said, en, fa in rows:
+        x = ex.BY_ID[i]
+        assert _text(x["kansai"]["ruby"]) == said != x["phrase"] and (x["kansai"]["en"], x["kansai"]["fa"]) == (en, fa), i
+        assert all(not re.search(r"[㐀-鿿々]", s) or r for s, r in x["kansai"]["ruby"]), i
+        assert re.match(r"[؀-ۿ]", fa) and not re.search(r"[يك]|ه‌ی\b", fa), i
+
+
 def test_questions_have_one_right_answer():
     rng = random.Random(4)
     for sid in ex.SETS:
