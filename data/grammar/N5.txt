@@ -2,7 +2,7 @@
 # G-N5-001 | 〜は〜です
 books: js-n5
 form: N1 は N2 です
-en: N1 is N2
+en: A is B
 fa: … … است
 note-en: は marks what the sentence is about. It is written は but read "wa". です closes the sentence politely.
 note-fa: は موضوع جمله را نشان می‌دهد؛ «は» نوشته می‌شود ولی «وا» خوانده می‌شود. です جمله را مؤدبانه تمام می‌کند.
@@ -305,7 +305,7 @@ q: 「どのシャツがいいですか。」「その{青いの / 青いな / �
 # G-N5-030 | 〜は〜が…
 books: mo-n5
 form: N1 は N2 が + adj
-en: as for N1, N2 is …
+en: as for A, B is …
 fa: N1، N2اش … است
 note-en: は gives the topic and が the part you describe. Also with 好き, 嫌い, 上手, 下手 and わかる.
 note-fa: は موضوع را می‌گوید و が بخشی را که توصیف می‌کنید. با 好き، 嫌い، 上手، 下手 و わかる هم همین‌طور است.

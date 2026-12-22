@@ -16,6 +16,7 @@ import QuizQuestionButton from '../quiz/QuizQuestionButton'
 import Jp from '../grammar/Jp'
 import Point, { ExtraDot, PointRow } from '../grammar/Point'
 import Play, { forgetPlace } from '../grammar/Play'
+import { Deck } from '../grammar/Teach'
 import { GS, titleOf } from '../grammar/strings'
 import { shuffle } from '../kana/quiz'
 import '../kanji/kanji.css'
@@ -117,14 +118,15 @@ function Lesson({ id, onNext, onLeave, onSaved, leaveLabel }) {
   const [L, setL] = useState(null)
   const [err, setErr] = useState(null)
   const [i, setI] = useState(0)
+  const [deck, setDeck] = useState(false)                  // the point's sentences, after its rule
   const [phase, setPhase] = useState('learn')              // learn | quiz | saving | failed | done
   const [score, setScore] = useState(null)
   const [result, setResult] = useState(null)
   const [played, setPlayed] = useState(false)              // a played lesson is under way
   useEffect(() => { api.grammarLesson(id).then(setL).catch(e => setErr(e.message)) }, [id])
-  useEffect(() => { window.scrollTo(0, 0) }, [i, phase])
+  useEffect(() => { window.scrollTo(0, 0) }, [i, deck, phase])
   useFocus(phase === 'learn' || phase === 'quiz')
-  useLeaveGuard((phase === 'learn' && (i > 0 || played)) || phase === 'quiz', played ? s.leavePlayed : s.leave)
+  useLeaveGuard((phase === 'learn' && (i > 0 || deck || played)) || phase === 'quiz', played ? s.leavePlayed : s.leave)
 
   function save(sc) {
     setScore(sc); setPhase('saving')
@@ -152,20 +154,23 @@ function Lesson({ id, onNext, onLeave, onSaved, leaveLabel }) {
   if (L.played) return <Play id={id} points={L.points} onStarted={() => setPlayed(true)} onEnd={save} />
   if (phase === 'quiz') return <Check points={L.points} onEnd={save} />
 
-  const n = L.points.length
+  const n = L.points.length, p = L.points[i]
+  const graded = !!p.examples[0].source                    // they come one by one, from easy to hard
+  const next = () => { setDeck(false); if (i < n - 1) setI(i + 1); else setPhase('quiz') }
+  const nextLabel = i < n - 1 ? s.nextPoint : s.toQuiz
   return (
     <div className="k-lesson">
       <div className="k-lesson-top">
-        <button className="icon-btn small k-back" onClick={() => setI(i - 1)} disabled={i === 0} aria-label={s.back}>
+        <button className="icon-btn small k-back" onClick={() => (deck ? setDeck(false) : setI(i - 1))} disabled={i === 0 && !deck} aria-label={s.back}>
           <Icon name="chev" size={18} className="k-prev-ic" /></button>
-        <div className="k-segs">{L.points.map((p, j) => <i key={p.id} className={j <= i ? 'on' : ''} />)}</div>
+        <div className="k-segs">{L.points.map((x, j) => <i key={x.id} className={j <= i ? 'on' : ''} />)}</div>
         <span className="k-lesson-of">{ratio(i + 1, n)}</span>
       </div>
-      {i === 0 && <p className="k-eyebrow">{titleOf(L, lang)}</p>}
-      <div key={i} className="k-stage"><Point p={L.points[i]} /></div>
-      <div className="k-actionbar">
-        <button className="btn" onClick={() => (i < n - 1 ? setI(i + 1) : setPhase('quiz'))}>{i < n - 1 ? s.next : s.toQuiz}</button>
-      </div>
+      {i === 0 && !deck && <p className="k-eyebrow">{titleOf(L, lang)}</p>}
+      <div key={`${i}${deck}`} className="k-stage">{deck ? <Deck items={p.examples} onDone={next} next={nextLabel} /> : <Point p={p} examples={!graded} />}</div>
+      {!deck && <div className="k-actionbar">
+        <button className="btn" onClick={() => (graded ? setDeck(true) : next())}>{graded ? s.seeExamples : nextLabel}</button>
+      </div>}
     </div>
   )
 }

@@ -33,7 +33,8 @@ export function PointRow({ p }) {
   )
 }
 
-export default function Point({ p }) {
+// examples: false in a lesson that shows them one by one after this
+export default function Point({ p, examples = true }) {
   const { lang } = useT()
   const s = GS[lang] || GS.en
   const dir = lang === 'fa' ? 'rtl' : 'ltr'
@@ -45,9 +46,9 @@ export default function Point({ p }) {
         <p dir={dir}>{meaning(p, lang)}</p>
       </header>
       <section className="g-form"><h3>{s.form}</h3><p className="jp" lang="ja" dir="ltr">{lang === 'fa' ? p.form_fa : p.form}</p></section>
-      <section className="g-block"><h3>{s.examples}</h3>
+      {examples && <section className="g-block"><h3>{s.examples}</h3>
         <Examples items={p.examples} />
-      </section>
+      </section>}
       <section className="g-note"><h3>{s.note}</h3><p dir={dir}>{lang === 'fa' ? p.note_fa : p.note_en}</p></section>
       {p.links.length > 0 && <section className="g-block"><h3>{s.compare}</h3>
         <div className="g-rows">{p.links.map(x => <PointRow key={x.id} p={x} />)}</div></section>}
