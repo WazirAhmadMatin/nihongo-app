@@ -2,17 +2,23 @@
 // blank: the grammar is left out (a question or a review card before the answer).
 const Ruby = ({ parts }) => parts.map(([t, r], i) => (r ? <ruby key={i}>{t}<rt>{r}</rt></ruby> : <span key={i}>{t}</span>))
 
+// Neighbours that are all grammar, or all not: 朝{から}晩{まで} is four runs
+function runs(segs) {
+  const out = []
+  for (const x of segs) {
+    const last = out[out.length - 1]
+    if (last && Boolean(last.mark) === Boolean(x[2])) last.parts.push(x)
+    else out.push({ mark: x[2], parts: [x] })
+  }
+  return out
+}
+
 export default function Jp({ segs, blank = false, className = '' }) {
-  const at = segs.findIndex(x => x[2])
-  const mark = segs.filter(x => x[2])
-  const show = <Ruby parts={segs.slice(0, at)} />
   return (
     <span className={`jp g-jp ${className}`} lang="ja" dir="ltr">
-      {at < 0 ? <Ruby parts={segs} /> : <>
-        {show}
-        {blank ? <span className="g-blank" role="img" aria-label="＿＿" /> : <mark><Ruby parts={mark} /></mark>}
-        <Ruby parts={segs.slice(at + mark.length)} />
-      </>}
+      {runs(segs).map(({ mark, parts }, i) => (!mark ? <Ruby key={i} parts={parts} />
+        : blank ? <span key={i} className="g-blank" role="img" aria-label="＿＿" />
+          : <mark key={i}><Ruby parts={parts} /></mark>))}
     </span>
   )
 }

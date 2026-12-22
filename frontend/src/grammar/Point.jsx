@@ -8,7 +8,7 @@ import { lookUp } from '../lookup'
 import { LevelTag } from '../levels'
 import Icon from '../Icon'
 import Loading from '../Loading'
-import Jp from './Jp'
+import Examples from './Examples'
 import { GS, meaning, patternOf, titleOf } from './strings'
 import '../word.css'
 import './grammar.css'
@@ -46,9 +46,7 @@ export default function Point({ p }) {
       </header>
       <section className="g-form"><h3>{s.form}</h3><p className="jp" lang="ja" dir="ltr">{lang === 'fa' ? p.form_fa : p.form}</p></section>
       <section className="g-block"><h3>{s.examples}</h3>
-        <ul className="g-examples">
-          {p.examples.map(x => <li key={x.jp}><Jp segs={x.segs} /><small dir={dir}>{lang === 'fa' ? x.fa : x.en}</small></li>)}
-        </ul>
+        <Examples items={p.examples} />
       </section>
       <section className="g-note"><h3>{s.note}</h3><p dir={dir}>{lang === 'fa' ? p.note_fa : p.note_en}</p></section>
       {p.links.length > 0 && <section className="g-block"><h3>{s.compare}</h3>

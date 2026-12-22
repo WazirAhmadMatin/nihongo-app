@@ -22,7 +22,8 @@ kana course, kanji section, IT Japanese). Users must join the channel @NihongoLa
 - Content checks: `python tools/check_phrases.py`, `python tools/check_it.py`
 - Content sources and their build scripts: `data/kana/kana.txt` → `tools/build_kana.py`;
   `data/grammar/` (books, one file per level, readings) → `tools/build_grammar.py` (needs fugashi, unidic-lite);
-  `data/grammar/practice.txt` (lessons you work out: guess, rule, forms, real sentences with their source) → `tools/build_practice.py`;
+  `data/grammar/practice.txt` (per point: pairs, rule, forms, mistake, questions; lessons teach first and ask after) → `tools/build_practice.py`;
+  `data/grammar/examples/` (at least 8 per point, easy to hard, real sentences with their source) → `tools/build_examples.py`, after build_grammar;
   `data/kanji/content.tsv` → `tools/build_kanji_learn.py`; `data/persian*/` → `tools/load_persian.py`.
 
 ## Workflow (standing rules from the owner)

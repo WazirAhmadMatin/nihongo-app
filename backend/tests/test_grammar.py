@@ -37,11 +37,11 @@ def test_sources_are_complete():
 
 def test_the_database_matches_the_sources():
     """If this fails: python3 tools/build_grammar.py"""
-    src = _sources()
+    src, built = _sources(), grammar._read()[1]
     assert [(L["id"], L["title_en"], L["title_fa"], [p["id"] for p in L["points"]]) for L in src] == \
         [(L["id"], L["title_en"], L["title_fa"], L["points"]) for L in grammar.LESSONS]
     for p in (p for L in src for p in L["points"]):
-        g = grammar.BY_ID[p["id"]]
+        g = built[p["id"]]
         assert [p[k] for k in ("pattern", "form", "en", "fa", "note-en", "note-fa")] == \
             [g[k] for k in ("pattern", "form", "meaning_en", "meaning_fa", "note_en", "note_fa")]
         assert [(x["before"] + x["in"][0] + x["after"], x["en"], x["fa"]) for x in p["ex"]] == \
@@ -163,7 +163,7 @@ def test_extra_grammar_is_marked_and_comes_after_the_core_lessons(client, user):
     assert sum(p["extra"] for p in grammar.BY_ID.values()) == 119
 
 
-# ── Lessons you work out ──────────────────────────────────────────────────────
+# ── Lessons with practice ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 def test_the_practice_matches_its_source():
     """If this fails: python3 tools/build_practice.py"""
     import build_practice
@@ -173,8 +173,26 @@ def test_the_practice_matches_its_source():
     assert set(points) <= set(grammar.BY_ID)
     text = json.dumps(points, ensure_ascii=False)
     assert not any(bad in text for bad in ("شفاخانه", "جاپان", "افغانستان", "ي", "ك"))
-    ids = [x["source"].get("id") for p in points.values() for x in (*p["real"], *([p["build"]] if "build" in p else []))]
-    assert len(set(ids) - {None}) == len([i for i in ids if i])              # no real sentence twice
+    built = [p["build"]["source"].get("id") for p in points.values() if "build" in p]
+    seen = [x["source"].get("id") for xs in grammar.EXAMPLES.values() for x in xs]
+    ids = [i for i in built + seen if i]
+    assert len(set(ids)) == len(ids)                                        # no real sentence twice
+
+
+def test_every_point_has_eight_examples_from_easy_to_hard():
+    """If this fails: python3 tools/build_grammar.py && python3 tools/build_examples.py"""
+    import build_examples
+    assert json.loads(json.dumps(build_examples.build())) == grammar.EXAMPLES
+    done = {pid[2:4] for pid in grammar.EXAMPLES}
+    for pid, p in grammar.BY_ID.items():
+        if p["level"] not in done:
+            continue
+        xs = p["examples"]
+        assert len(xs) >= 8 and {x["step"] for x in xs} == {0, 1, 2}, pid
+        assert [x["step"] for x in xs] == sorted(x["step"] for x in xs), pid
+        assert all(x["source"]["site"] in ("tatoeba", "aozora", "own") for x in xs), pid
+    text = json.dumps(grammar.EXAMPLES, ensure_ascii=False)
+    assert not any(bad in text for bad in ("شفاخانه", "جاپان", "افغانستان", "ي", "ك"))
 
 
 def test_a_lesson_is_worked_out_when_all_its_points_have_practice(client, user):

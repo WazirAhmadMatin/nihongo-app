@@ -2,7 +2,7 @@
 
 Content comes from backend/data/grammar.sqlite, built from data/grammar/ (see tools/build_grammar.py);
 nothing here is written to it. A lesson whose points all have practice (data/grammar/practice.txt)
-is played: guess the rule, see it in real sentences, use it. A learner's place is kept in `counters`:
+teaches each one (rule, forms, sentences from easy to hard) and only then asks. A learner's place is kept in `counters`:
   grammar:l:<lesson>  best score in % of that lesson's questions (the row means the lesson is done)
   grammar_day         the last day a grammar lesson was finished (ordinal)
 Finishing a lesson puts its points in the one review deck (deck.py), first seen again tomorrow.
@@ -19,6 +19,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(HERE, "data", "grammar.sqlite")
 with open(os.path.join(HERE, "data", "grammar_practice.json"), encoding="utf-8") as _f:
     PRACTICE = json.load(_f)                   # {point: guess, rule, forms …} (tools/build_practice.py)
+with open(os.path.join(HERE, "data", "grammar_examples.json"), encoding="utf-8") as _f:
+    EXAMPLES = json.load(_f)                   # {point: sentences from easy to hard, step 0–2} (tools/build_examples.py)
 PAW = 5                                      # paw points for a lesson, once
 
 
@@ -46,6 +48,8 @@ def _read() -> tuple[list, dict]:
 
 
 LESSONS, BY_ID = _read()
+for _id, _xs in EXAMPLES.items():
+    BY_ID[_id]["examples"] = _xs
 LESSON = {L["id"]: L for L in LESSONS}
 LEVELS = [lv for lv in userdb.LADDER if any(L["level"] == lv for L in LESSONS)]     # levels with grammar so far
 
