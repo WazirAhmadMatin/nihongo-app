@@ -1,7 +1,7 @@
 // The grammar course (backend/grammar.py): lessons of a few points each. A lesson shows every point,
 // then asks one question about each; a missed one comes back at the end. A lesson with practice is
 // worked out instead (grammar/Play.jsx). Finished points join the reviews.
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { api } from '../api'
 import { useT } from '../i18n'
 import { useMe } from '../levels'
@@ -14,7 +14,7 @@ import CatSprite from '../CatSprite'
 import { Confetti } from '../quiz/Reveal'
 import QuizQuestionButton from '../quiz/QuizQuestionButton'
 import Jp from '../grammar/Jp'
-import Point, { PointRow } from '../grammar/Point'
+import Point, { ExtraDot, PointRow } from '../grammar/Point'
 import Play, { forgetPlace } from '../grammar/Play'
 import { GS, titleOf } from '../grammar/strings'
 import { shuffle } from '../kana/quiz'
@@ -86,11 +86,13 @@ function Course({ o, go }) {
           const state = L.best != null ? 'done' : !cur.open ? 'locked' : L.id === o.next ? 'here' : 'open'
           const unfolded = open === L.id
           return (
-            <li key={L.id} className={`a-node is-${state}`}>
+            <Fragment key={L.id}>
+            {L.extra && !cur.lessons[i - 1]?.extra && <li className="g-extra"><i className="g-dot" aria-hidden="true" />{s.extra}</li>}
+            <li className={`a-node is-${state}`}>
               <button aria-expanded={unfolded} onClick={() => setOpen(unfolded ? null : L.id)}>
                 <span className="a-node-dot" aria-hidden="true">{state === 'done' ? '✓' : num(i + 1)}</span>
                 <span className="a-node-text">
-                  <b>{titleOf(L, lang)}</b>
+                  <b>{titleOf(L, lang)}{L.extra && <ExtraDot />}</b>
                   <small>{s.points(num(L.points.length))}{L.best != null ? ` · ${s.best(num(L.best))}` : ''}</small>
                 </span>
                 <Icon name={state === 'locked' ? 'lock' : 'chev'} size={18} className={`step-chev g-chev ${unfolded ? 'is-open' : ''}`} />
@@ -100,6 +102,7 @@ function Course({ o, go }) {
                 {cur.open && <button className="btn" onClick={() => go(L.id)}>{s.startLesson}</button>}
               </div>}
             </li>
+            </Fragment>
           )
         })}
       </ol>

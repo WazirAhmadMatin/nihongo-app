@@ -26,11 +26,11 @@ def _read() -> tuple[list, dict]:
     db = sqlite3.connect(f"file:{DB}?mode=ro&immutable=1", uri=True)
     db.row_factory = sqlite3.Row
     rows = lambda sql: [dict(r) for r in db.execute(sql)]
-    lessons = [{**L, "points": []} for L in rows("SELECT id, level, title_en, title_fa FROM lessons ORDER BY ord")]
+    lessons = [{**L, "extra": bool(L["extra"]), "points": []} for L in rows("SELECT id, level, title_en, title_fa, extra FROM lessons ORDER BY ord")]
     by_lesson = {L["id"]: L for L in lessons}
     points = {}
     for p in rows("SELECT * FROM points ORDER BY lesson_id, ord"):
-        p.update(examples=[], questions=[], links=[])
+        p.update(examples=[], questions=[], links=[], extra=by_lesson[p["lesson_id"]]["extra"])
         del p["ord"]
         points[p["id"]] = p
         by_lesson[p["lesson_id"]]["points"].append(p["id"])
@@ -78,7 +78,7 @@ def _best(c, uid: int) -> dict:
 
 
 def _brief(p: dict) -> dict:
-    return {k: p[k] for k in ("id", "level", "pattern", "pattern_fa", "meaning_en", "meaning_fa")}
+    return {k: p[k] for k in ("id", "level", "pattern", "pattern_fa", "meaning_en", "meaning_fa", "extra")}
 
 
 def _full(p: dict, state: dict) -> dict:
@@ -105,7 +105,7 @@ def overview(uid: int) -> dict:
         "next": nxt["id"] if nxt else None,
         "levels": [{
             "level": lv, "open": lv in open_,
-            "lessons": [{"id": L["id"], "title_en": L["title_en"], "title_fa": L["title_fa"], "best": best.get(L["id"]),
+            "lessons": [{"id": L["id"], "title_en": L["title_en"], "title_fa": L["title_fa"], "extra": L["extra"], "best": best.get(L["id"]),
                          "points": [{**_brief(BY_ID[i]), "state": states[i]["state"]} for i in L["points"]]}
                         for L in LESSONS if L["level"] == lv],
         } for lv in LEVELS]}

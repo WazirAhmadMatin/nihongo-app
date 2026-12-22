@@ -1,6 +1,6 @@
 == N5-01 | Your first sentences | اولین جمله‌ها
 # G-N5-001 | 〜は〜です
-books: -
+books: js-n5
 form: N1 は N2 です
 en: N1 is N2
 fa: … … است
@@ -11,7 +11,7 @@ ex: 明日{は}休みです。 | Tomorrow is a day off. | فردا تعطیل ا
 q: 兄{は / を / で / へ}医者です。 | My older brother is a doctor. | برادر بزرگم پزشک است.
 see: G-N5-022
 # G-N5-002 | 〜じゃありません / 〜ではありません
-books: -
+books: js-n5
 form: N・な-adj + じゃありません
 en: is not
 fa: … نیست
@@ -22,7 +22,7 @@ ex: 今日は日曜日{ではありません}。 | Today isn't Sunday. | امر�
 q: 私は学生{じゃありません / くないです / ないです / ません}。会社員です。 | I'm not a student. I work at a company. | من دانشجو نیستم. کارمند شرکتم.
 see: G-N5-001
 # G-N5-003 | 〜か (question)
-books: -
+books: js-n5
 form: sentence + か
 en: makes a question
 fa: جمله را پرسشی می‌کند
@@ -32,7 +32,7 @@ ex: あの人は先生です{か}。 | Is that person a teacher? | آن شخص �
 ex: 日本の歌を聞きます{か}。 | Do you listen to Japanese songs? | آهنگ ژاپنی گوش می‌دهید؟
 q: 「これは水です{か / を / は / に}。」「はい、水です。」 | "Is this water?" "Yes, it is." | «این آب است؟» «بله، آب است.»
 # G-N5-004 | 〜も
-books: mo-n5
+books: mo-n5, js-n5
 form: N + も
 en: also, too
 fa: هم
@@ -42,7 +42,7 @@ ex: 妹{も}ピアノをひきます。 | My little sister plays the piano too. 
 ex: パンを買いました。牛乳{も}買いました。 | I bought bread. I bought milk too. | نان خریدم. شیر هم خریدم.
 q: リナさんはイラン人です。私{も / は / を / か}イラン人です。 | Rina is Iranian. I'm Iranian too. | رینا ایرانی است. من هم ایرانی‌ام.
 # G-N5-005 | 〜の
-books: -
+books: js-n5
 form: N1 の N2
 en: 's; of
 fa: نشانهٔ اضافه: …ِ …
@@ -96,7 +96,7 @@ ex: このシャツは{いくら}ですか。 | How much is this shirt? | این
 q: 「誕生日は{いつ / どこ / だれ / いくら}ですか。」「五月です。」 | "When is your birthday?" "In May." | «تولدتان کی است؟» «در ماه مه.»
 == N5-03 | Doing things | کارهای روزانه
 # G-N5-010 | 〜ます / 〜ません / 〜ました
-books: -
+books: js-n5
 form: V-ます・V-ません・V-ました・V-ませんでした
 en: do / don't / did / didn't (polite)
 fa: می‌کنم / نمی‌کنم / کردم / نکردم (مؤدبانه)
@@ -106,7 +106,7 @@ ex: 毎朝六時に{起きます}。 | I get up at six every morning. | هر ر�
 ex: 昨日は何も{食べませんでした}。 | I didn't eat anything yesterday. | دیروز هیچ چیز نخوردم.
 q: 昨日、友だちに電話を{しました / します / しません / しましょう}。 | I called a friend yesterday. | دیروز به دوستم زنگ زدم.
 # G-N5-011 | 〜を (object)
-books: -
+books: js-n5
 form: N + を + V
 en: marks what the action is done to
 fa: «را»؛ مفعول را نشان می‌دهد
@@ -116,7 +116,7 @@ ex: 朝、新聞{を}読みます。 | I read the newspaper in the morning. | ص
 ex: 昨日、くつ{を}買いました。 | I bought shoes yesterday. | دیروز کفش خریدم.
 q: 毎晩、テレビ{を / に / が / へ}見ます。 | I watch TV every evening. | هر شب تلویزیون تماشا می‌کنم.
 # G-N5-012 | 〜に (time)
-books: -
+books: js-n5
 form: time + に
 en: at, on, in (a time)
 fa: در (زمان)
@@ -126,7 +126,7 @@ ex: 七時{に}家を出ます。 | I leave home at seven. | ساعت هفت ا�
 ex: 日曜日{に}サッカーをします。 | I play soccer on Sunday. | یکشنبه فوتبال بازی می‌کنم.
 q: 授業は九時{に / で / を / へ}始まります。 | Class starts at nine. | کلاس ساعت نه شروع می‌شود.
 # G-N5-013 | 〜から〜まで
-books: mo-n5
+books: mo-n5, js-n5
 form: N から N まで
 en: from … to …
 fa: از … تا …
@@ -136,7 +136,7 @@ ex: 銀行は九時{から}三時までです。 | The bank is open from nine to
 ex: 家から駅{まで}歩きます。 | I walk from home to the station. | از خانه تا ایستگاه پیاده می‌روم.
 q: 月曜日から金曜日{まで / から / に / で}働きます。 | I work from Monday to Friday. | از دوشنبه تا جمعه کار می‌کنم.
 # G-N5-014 | 〜へ / 〜に (destination)
-books: mo-n5
+books: mo-n5, js-n5
 form: place + へ・に + 行く・来る・帰る
 en: to (a place)
 fa: به (یک جا)
@@ -157,7 +157,7 @@ ex: 昼ご飯を{食べに行きました}。 | I went out to eat lunch. | رف�
 q: 図書館へ本を{借りに / 借りて / 借りる / 借りを}行きます。 | I'm going to the library to borrow books. | برای امانت گرفتن کتاب به کتابخانه می‌روم.
 == N5-04 | Places and people | جاها و آدم‌ها
 # G-N5-016 | 〜に〜がある / いる
-books: mo-n5
+books: mo-n5, js-n5
 form: place に thing が ある / person・animal が いる
 en: there is … in/at …
 fa: در … … هست
@@ -167,7 +167,7 @@ ex: 机の上に本が{あります}。 | There is a book on the desk. | روی 
 ex: 庭にねこが{います}。 | There is a cat in the garden. | در حیاط یک گربه هست.
 q: 教室に学生が三人{います / あります / します / です}。 | There are three students in the classroom. | در کلاس سه دانشجو هستند.
 # G-N5-017 | 〜で (place of action)
-books: mo-n5
+books: mo-n5, js-n5
 form: place + で + V
 en: at, in (where something is done)
 fa: در (جایی که کاری انجام می‌شود)
@@ -178,7 +178,7 @@ ex: 駅の前{で}会いましょう。 | Let's meet in front of the station. | 
 q: 子どもたちは公園{で / に / を / へ}遊んでいます。 | The children are playing in the park. | بچه‌ها در پارک بازی می‌کنند.
 see: G-N5-016
 # G-N5-018 | 〜で (means)
-books: mo-n5
+books: mo-n5, js-n5
 form: N + で
 en: by, with, using
 fa: با (وسیله)
@@ -188,7 +188,7 @@ ex: 父は船{で}島へ行きました。 | My father went to the island by shi
 ex: 名前を日本語{で}書いてください。 | Please write your name in Japanese. | لطفاً اسمتان را به ژاپنی بنویسید.
 q: はし{で / を / に / が}ご飯を食べます。 | I eat with chopsticks. | با چوب غذاخوری غذا می‌خورم.
 # G-N5-019 | 〜と (with)
-books: mo-n5
+books: mo-n5, js-n5
 form: person + と
 en: with, together with
 fa: با (همراه کسی)
@@ -209,7 +209,7 @@ ex: 八時に家{を}出ました。 | I left home at eight. | ساعت هشت �
 q: 次の角{を / が / と / へ}右に曲がってください。 | Turn right at the next corner. | سر پیچ بعدی به راست بپیچید.
 == N5-05 | More about particles | حرف‌های اضافه، کمی بیشتر
 # G-N5-021 | 〜が (subject)
-books: mo-n5
+books: mo-n5, js-n5
 form: N + が
 en: marks who or what (new or important information)
 fa: فاعل را نشان می‌دهد (اطلاع تازه یا مهم)
@@ -240,7 +240,7 @@ ex: この町{には}駅が二つあります。 | This town has two stations. |
 ex: 日本{でも}サッカーは人気があります。 | Soccer is popular in Japan too. | فوتبال در ژاپن هم محبوب است.
 q: この公園{には / をは / では / がは}池があります。 | There is a pond in this park. | این پارک یک برکه دارد.
 # G-N5-024 | 〜と〜 / 〜や〜
-books: -
+books: js-n5
 form: N1 と N2 / N1 や N2 (など)
 en: … and … / … and … (among others)
 fa: … و … / … و … (و چیزهای دیگر)
@@ -250,7 +250,7 @@ ex: パン{と}卵を買いました。 | I bought bread and eggs. | نان و �
 ex: かばんの中に本{や}ペンなどがあります。 | There are books, pens and other things in the bag. | در کیف کتاب و خودکار و چیزهای دیگر هست.
 q: 机の上に本{や / も / を / が}ノートなどがあります。 | There are books, notebooks and so on on the desk. | روی میز کتاب و دفتر و مانند آن‌ها هست.
 # G-N5-025 | 〜か〜 (or)
-books: mo-n5
+books: mo-n5, js-n5
 form: N1 か N2
 en: … or …
 fa: … یا …
@@ -261,7 +261,7 @@ ex: バス{か}電車で行きます。 | I'll go by bus or train. | با اتو
 q: 昼ご飯はカレー{か / が / を / は}ラーメンにします。 | I'll have curry or ramen for lunch. | برای ناهار کاری یا رامن می‌خورم.
 == N5-06 | Describing things | توصیف کردن
 # G-N5-026 | い-adjective: 〜くない / 〜かった
-books: -
+books: js-n5
 form: 高い → 高くない・高かった・高くなかった
 en: is not … / was … / was not …
 fa: … نیست / … بود / … نبود
@@ -272,7 +272,7 @@ ex: 昨日の映画は{おもしろかった}です。 | Yesterday's movie was i
 q: 先週はとても{寒かった / 寒いでした / 寒いだった / 寒くて}です。 | It was very cold last week. | هفتهٔ پیش خیلی سرد بود.
 see: G-N5-027
 # G-N5-027 | な-adjective: 〜な + N
-books: mo-n5
+books: mo-n5, js-n5
 form: い-adj + N / な-adj + な + N
 en: adjective before a noun
 fa: صفت پیش از اسم
@@ -314,7 +314,7 @@ ex: 弟は歌{が}上手です。 | My little brother is good at singing. | بر
 q: 私はねこ{が / を / に / で}好きです。 | I like cats. | من گربه دوست دارم.
 == N5-07 | Wanting and inviting | خواستن و دعوت کردن
 # G-N5-031 | 〜がほしい
-books: mo-n5
+books: mo-n5, js-n5
 form: N + が + ほしい(です)
 en: want (a thing)
 fa: چیزی را خواستن
@@ -325,7 +325,7 @@ ex: 今、何{がほしいですか}。 | What do you want now? | الان چه 
 q: もっと時間{がほしいです / がほしいます / をしたいです / がします}。 | I want more time. | وقت بیشتری می‌خواهم.
 see: G-N5-032
 # G-N5-032 | 〜たい
-books: mo-n5
+books: mo-n5, js-n5
 form: V-ます (ます dropped) + たい
 en: want to do
 fa: خواستنِ انجام کاری
@@ -336,7 +336,7 @@ ex: 今日はどこへも{行きたくない}です。 | I don't want to go anyw
 q: のどがかわきました。何か{飲みたい / 飲むたい / 飲んだい / 飲みほしい}です。 | I'm thirsty. I want to drink something. | تشنه‌ام. می‌خواهم چیزی بنوشم.
 see: G-N5-031
 # G-N5-033 | 〜ませんか
-books: mo-n5
+books: mo-n5, js-n5
 form: V-ません + か
 en: won't you …? would you like to …?
 fa: نمی‌خواهید …؟ (دعوت)
@@ -347,7 +347,7 @@ ex: 少し{休みませんか}。 | Shall we take a little rest? | کمی است
 q: 「日曜日、うちへ{来ませんか / 来ましたか / 来ません / 来ています}。」「ええ、ありがとうございます。」 | "Would you like to come to my place on Sunday?" "Yes, thank you." | «یکشنبه به خانهٔ ما نمی‌آیید؟» «چرا، ممنون.»
 see: G-N5-034
 # G-N5-034 | 〜ましょう
-books: mo-n5
+books: mo-n5, js-n5
 form: V-ます (ます dropped) + ましょう(か)
 en: let's … / shall we …?
 fa: بیایید …
@@ -358,7 +358,7 @@ ex: 十二時です。昼ご飯を{食べましょう}。 | It's twelve. Let's h
 q: 時間がありません。タクシーで{行きましょう / 行きました / 行きたくない / 行って}。 | We have no time. Let's go by taxi. | وقت نداریم. با تاکسی برویم.
 see: G-N5-033
 # G-N5-035 | 〜をください
-books: mo-n5
+books: mo-n5, js-n5
 form: N + を(number)ください
 en: please give me …
 fa: لطفاً … بدهید
@@ -380,7 +380,7 @@ ex: スーパーへ{行って}、野菜を買いました。 | I went to the sup
 q: 家に{帰って / 帰る / 帰った / 帰ります}、シャワーを浴びました。 | I went home and took a shower. | به خانه برگشتم و دوش گرفتم.
 see: G-N5-042
 # G-N5-037 | 〜てください
-books: mo-n5
+books: mo-n5, js-n5
 form: V-て + ください
 en: please do …
 fa: لطفاً … کنید
@@ -391,7 +391,7 @@ ex: もう一度{言ってください}。 | Please say it once more. | لطفا
 q: 窓を{閉めて / 閉める / 閉め / 閉めた}ください。 | Please close the window. | لطفاً پنجره را ببندید.
 see: G-N5-038
 # G-N5-038 | 〜ないでください
-books: mo-n5
+books: mo-n5, js-n5
 form: V-ない + でください
 en: please don't …
 fa: لطفاً … نکنید
@@ -402,7 +402,7 @@ ex: {心配しないでください}。 | Please don't worry. | لطفاً نگ�
 q: 危ないですから、{入らないで / 入らなくて / 入らない / 入って}ください。 | It's dangerous, so please don't go in. | خطرناک است، لطفاً وارد نشوید.
 see: G-N5-037
 # G-N5-039 | 〜ています (right now)
-books: mo-n5
+books: mo-n5, js-n5
 form: V-て + います
 en: be doing now
 fa: در حال انجام کاری بودن
@@ -412,7 +412,7 @@ ex: 今、雨が{降っています}。 | It's raining now. | الان بارا�
 ex: 母は台所で料理を{しています}。 | My mother is cooking in the kitchen. | مادرم در آشپزخانه دارد غذا می‌پزد.
 q: 「何をしていますか。」「手紙を{書いています / 書きました / 書きません / 書いてください}。」 | "What are you doing?" "I'm writing a letter." | «چه کار می‌کنید؟» «دارم نامه می‌نویسم.»
 # G-N5-040 | 〜てもいいです
-books: -
+books: js-n5, js-n4
 form: V-て + もいいです(か)
 en: may, it's all right to
 fa: اجازه داشتن؛ اشکالی ندارد
@@ -423,7 +423,7 @@ ex: このパンを{食べてもいいです}よ。 | You can eat this bread. | 
 q: 「このペンを{使っても / 使い / 使いに / 使うの}いいですか。」「ええ、どうぞ。」 | "May I use this pen?" "Sure, go ahead." | «می‌توانم از این خودکار استفاده کنم؟» «بله، بفرمایید.»
 see: G-N5-041
 # G-N5-041 | 〜てはいけません
-books: -
+books: js-n5
 form: V-て + はいけません
 en: must not, not allowed
 fa: نباید؛ اجازه نیست
@@ -435,7 +435,7 @@ q: 病院で大きい声で{話しては / 話しに / 話すと / 話したら}
 see: G-N5-040
 == N5-09 | What comes first | ترتیب کارها
 # G-N5-042 | 〜てから
-books: mo-n5
+books: mo-n5, js-n5
 form: V-て + から
 en: after doing
 fa: بعد از انجام کاری
@@ -457,7 +457,7 @@ ex: 授業{のあとで}、先生に質問しました。 | I asked the teacher 
 q: 映画を{見た / 見る / 見て / 見ます}あとで、お茶を飲みました。 | After watching the movie, we had tea. | بعد از دیدن فیلم چای نوشیدیم.
 see: G-N5-042, G-N5-044
 # G-N5-044 | 〜まえに
-books: mo-n5
+books: mo-n5, js-n5
 form: V-dict・N の + まえに
 en: before
 fa: پیش از
@@ -468,7 +468,7 @@ ex: 食事{のまえに}、薬を飲みます。 | I take my medicine before mea
 q: 日本へ{来る / 来た / 来て / 来ます}まえに、ひらがなを覚えました。 | I learned hiragana before I came to Japan. | پیش از آمدن به ژاپن هیراگانا را یاد گرفتم.
 see: G-N5-043
 # G-N5-045 | 〜ながら
-books: mo-n5
+books: mo-n5, js-n4
 form: V-ます (ます dropped) + ながら
 en: while doing
 fa: هنگام انجام یک کار، کار دیگری هم کردن
@@ -478,7 +478,7 @@ ex: 音楽を{聞きながら}、走ります。 | I run while listening to musi
 ex: コーヒーを{飲みながら}、友だちと話しました。 | I talked with a friend over coffee. | در حال قهوه خوردن با دوستم حرف زدم.
 q: 辞書を{見ながら / 見るながら / 見てながら / 見たながら}、日本語の本を読みます。 | I read Japanese books while looking things up in a dictionary. | با نگاه کردن به فرهنگ لغت، کتاب ژاپنی می‌خوانم.
 # G-N5-046 | 〜たり〜たりする
-books: mo-n5
+books: mo-n5, js-n5
 form: V-た + り、V-た + り + する
 en: do things like … and …
 fa: کارهایی مثل … و … کردن
@@ -489,7 +489,7 @@ ex: 昨日は掃除をしたり、買い物を{したりしました}。 | Yeste
 q: 週末は友だちに会ったり、公園を{散歩したり / 散歩して / 散歩する / 散歩しながら}します。 | At weekends I do things like meeting friends and walking in the park. | آخر هفته‌ها دوستانم را می‌بینم، در پارک قدم می‌زنم و از این کارها.
 == N5-10 | Joining ideas | وصل کردن جمله‌ها
 # G-N5-047 | 〜から (because)
-books: mo-n5
+books: mo-n5, js-n5
 form: sentence + から、…
 en: because, so
 fa: چون؛ برای همین
@@ -499,7 +499,7 @@ ex: 時間がない{から}、急ぎましょう。 | We don't have time, so let
 ex: 明日は休みです{から}、家にいます。 | Tomorrow is a day off, so I'll be at home. | فردا تعطیل است، برای همین خانه‌ام.
 q: 寒いです{から / まで / より / でも}、窓を閉めてください。 | It's cold, so please close the window. | سرد است، لطفاً پنجره را ببندید.
 # G-N5-048 | 〜が、〜 (but)
-books: mo-n5
+books: mo-n5, js-n5, js-n4
 form: sentence + が、…
 en: but
 fa: ولی
@@ -520,7 +520,7 @@ ex: 兄は{元気で}、おもしろい人です。 | My older brother is lively
 q: 駅から{近くて / 近いで / 近くで / 近いと}、便利です。 | It's close to the station and convenient. | نزدیک ایستگاه و راحت است.
 see: G-N5-048
 # G-N5-050 | もう〜 / もう〜ない
-books: mo-n5
+books: mo-n5, js-n5
 form: もう + V-ました / もう + negative
 en: already / not … any more
 fa: دیگر، قبلاً (انجام شده) / دیگر … نه
@@ -531,7 +531,7 @@ ex: 牛乳は{もう}ありません。 | There's no milk left. | دیگر شی�
 q: 「宿題をしましたか。」「はい、{もう / まだ / あまり / とても}しました。」 | "Did you do your homework?" "Yes, I already did." | «تکلیفتان را انجام دادید؟» «بله، انجام داده‌ام.»
 see: G-N5-051
 # G-N5-051 | まだ〜 / まだ〜ていません
-books: mo-n5
+books: mo-n5, js-n5
 form: まだ + affirmative / まだ + V-ていません
 en: still / not yet
 fa: هنوز / هنوز … نه
@@ -542,7 +542,7 @@ ex: バスは{まだ}来ていません。 | The bus hasn't come yet. | اتوب
 q: 「もう食べましたか。」「いいえ、{まだ / もう / すぐ / よく}です。」 | "Have you eaten yet?" "No, not yet." | «غذا خورده‌اید؟» «نه، هنوز.»
 see: G-N5-050
 # G-N5-052 | 〜でしょう
-books: mo-n5
+books: mo-n5, js-n5
 form: plain form・N + でしょう
 en: probably, I expect
 fa: احتمالاً
@@ -575,7 +575,7 @@ ex: 四月{ごろ}、さくらが咲きます。 | The cherry blossoms bloom aro
 q: 明日の三時{ごろ / だけ / ずつ / など}行きます。 | I'll come around three tomorrow. | فردا حدود ساعت سه می‌آیم.
 see: G-N5-053
 # G-N5-055 | 〜だけ
-books: mo-n5
+books: mo-n5, js-n5
 form: N・number + だけ
 en: only, just
 fa: فقط
@@ -585,7 +585,7 @@ ex: 一つ{だけ}質問があります。 | I have just one question. | فقط 
 ex: 日曜日{だけ}休みです。 | Only Sunday is a day off. | فقط یکشنبه تعطیل است.
 q: 少し{だけ / まで / から / ごろ}日本語がわかります。 | I understand just a little Japanese. | فقط کمی ژاپنی می‌فهمم.
 # G-N5-056 | あまり〜ない
-books: mo-n5
+books: mo-n5, js-n4
 form: あまり + negative
 en: not very, not much
 fa: خیلی … نه؛ زیاد … نه
@@ -595,7 +595,7 @@ ex: テレビは{あまり}見ません。 | I don't watch much TV. | زیاد �
 ex: このカレーは{あまり}辛くないです。 | This curry isn't very spicy. | این کاری خیلی تند نیست.
 q: お酒は{あまり / とても / たくさん / もっと}飲みません。 | I don't drink much alcohol. | زیاد مشروب نمی‌نوشم.
 # G-N5-057 | 〜より / 〜のほうが
-books: -
+books: js-n5, js-n4
 form: N1 は N2 より… / N1 のほうが(N2 より)…
 en: more … than
 fa: …تر از
@@ -606,7 +606,7 @@ ex: 夏より冬{のほうが}好きです。 | I like winter more than summer. 
 q: 今日は昨日{より / ほど / だけ / まで}暖かいです。 | Today is warmer than yesterday. | امروز از دیروز گرم‌تر است.
 see: G-N5-058
 # G-N5-058 | 〜がいちばん〜
-books: -
+books: js-n5, js-n4
 form: (group) で N が いちばん + adj
 en: the most, the best
 fa: …ترین؛ از همه بیشتر
@@ -638,7 +638,7 @@ ex: {何か}食べませんか。 | Shall we eat something? | چیزی بخور�
 ex: 部屋には{だれも}いません。 | There's no one in the room. | هیچ‌کس در اتاق نیست.
 q: 夏休みに{どこか / どこを / どこが / どこも}へ行きましたか。 | Did you go somewhere in the summer vacation? | تعطیلات تابستان جایی رفتید؟
 # G-N5-061 | 〜くする / 〜にする
-books: mo-n5
+books: mo-n5, js-n5
 form: い-adj: い → く + する / な-adj・N + に + する
 en: make … (something) / decide on
 fa: چیزی را … کردن / انتخاب کردن
@@ -648,3 +648,124 @@ ex: 音を少し{小さくして}ください。 | Please turn the sound down a 
 ex: 台所を{きれいにしました}。 | I cleaned up the kitchen. | آشپزخانه را تمیز کردم.
 q: 暗いですね。電気をつけて、部屋を{明るく / 明るい / 明るいに / 明るくて}しましょう。 | It's dark, isn't it? Let's turn on the light and make the room bright. | تاریک است. چراغ را روشن کنیم تا اتاق روشن شود.
 see: G-N4-058
+== N5-13 | Likes, experience, advice | علاقه، تجربه، پیشنهاد | extra
+# G-N5-062 | 〜のが好き / 〜のが上手
+books: js-n5
+form: V-dictionary + のが + 好き・きらい・上手・下手です
+en: like doing, be good at doing
+fa: … را دوست داشتن؛ در … ماهر بودن
+note-en: の turns the verb into a noun, so it can be liked or done well. For your own skill, 得意 sounds more modest than 上手.
+note-fa: の فعل را به اسم تبدیل می‌کند تا بشود آن را دوست داشت یا در آن ماهر بود. برای مهارت خودتان 得意 فروتنانه‌تر از 上手 است.
+ex: 山を歩く{のが好き}です。 | I like walking in the mountains. | پیاده‌روی در کوه را دوست دارم.
+ex: 妹は絵をかく{のが上手}です。 | My little sister is good at drawing. | خواهر کوچکم خوب نقاشی می‌کشد.
+q: 父は人の話を聞く{のが / のを / のに / のへ}上手です。 | My father is good at listening to people. | پدرم شنوندهٔ خوبی است.
+see: G-N5-030
+# G-N5-063 | 〜方
+books: js-n5
+form: V-stem + 方
+en: how to, the way of
+fa: طرزِ؛ روشِ
+note-en: The object takes の, not を: 漢字の書き方. It is read かた.
+note-fa: مفعول با の می‌آید، نه を: 漢字の書き方. تلفظش かた است.
+ex: 祖母にケーキの焼き{方}を習いました。 | I learned how to bake cakes from my grandmother. | طرز پختن کیک را از مادربزرگم یاد گرفتم.
+ex: 駅までの行き{方}がわかりません。 | I don't know how to get to the station. | نمی‌دانم چطور باید به ایستگاه بروم.
+q: カレーの{作り方 / 作る方 / 作って方 / 作った方}は簡単です。 | It's easy to make curry. | طرز تهیهٔ کاری ساده است.
+# G-N5-064 | 〜たことがある
+books: js-n5
+form: V-た + ことがあります / ことがありません
+en: have done (before)
+fa: تا حالا … کرده‌ام
+note-en: Life experience, not a recent event: don't use it with 昨日. The negative means "have never".
+note-fa: تجربهٔ زندگی است، نه رویدادی تازه؛ با 昨日 نمی‌آید. منفی‌اش یعنی «تا حالا نکرده‌ام».
+ex: 富士山に登った{ことがあります}。 | I have climbed Mt. Fuji. | من از کوه فوجی بالا رفته‌ام.
+ex: まだ雪を見た{ことがありません}。 | I've never seen snow. | تا حالا برف ندیده‌ام.
+q: 日本の映画を{見た / 見る / 見て / 見}ことがありますか。一度もありませんか。 | Have you ever seen a Japanese movie? Not even once? | تا حالا فیلم ژاپنی دیده‌اید؟ حتی یک بار هم ندیده‌اید؟
+see: G-N5-051
+# G-N5-065 | 〜ほうがいい
+books: js-n5
+form: V-た / V-ない + ほうがいいです
+en: had better, should
+fa: بهتر است …
+note-en: Advice for a real situation. Use the た form for "do" and the ない form for "don't". It can sound strong to someone above you.
+note-fa: توصیه‌ای برای موقعیتی واقعی است. برای «بکنید» شکل た و برای «نکنید» شکل ない می‌آید. خطاب به بزرگ‌ترها ممکن است تند به نظر برسد.
+ex: 熱がありますね。早く帰った{ほうがいいです}よ。 | You have a fever. You should go home early. | تب دارید. بهتر است زود به خانه بروید.
+ex: この水は飲まない{ほうがいいです}。 | You'd better not drink this water. | بهتر است این آب را نخورید.
+q: 雨が降りそうですよ。かさを{持って行った / 持って行って / 持って行き / 持って行きました}ほうがいいです。 | It looks like rain. You'd better take an umbrella. | انگار می‌خواهد باران بیاید. بهتر است چتر ببرید.
+see: G-N4-040
+# G-N5-066 | 〜はどうですか
+books: js-n5
+form: N + はどうですか / N + はいかがですか
+en: how about; how is
+fa: … چطور است؟
+note-en: Suggests something or asks for an opinion. いかがですか is the polite form you hear in shops.
+note-fa: چیزی پیشنهاد می‌کند یا نظر می‌پرسد. いかがですか شکل مؤدبانه است که در فروشگاه‌ها می‌شنوید.
+ex: 日曜日{はどうですか}。 | How about Sunday? | یکشنبه چطور است؟
+ex: お茶{はいかがですか}。 | Would you like some tea? | چای میل دارید؟
+q: 「新しい仕事は{どう / どこ / どれ / いくつ}ですか。」「とても楽しいです。」 | "How is your new job?" "It's a lot of fun." | «کار جدیدتان چطور است؟» «خیلی خوب است.»
+see: G-N5-033
+# G-N5-067 | 〜ましょうか
+books: js-n5
+form: V-stem + ましょうか
+en: shall I …?, shall we …?
+fa: می‌خواهید …؟؛ …یم؟
+note-en: Offers help, or asks the other person to decide together with you.
+note-fa: برای پیشنهاد کمک است یا وقتی می‌خواهید با طرف مقابل تصمیم بگیرید.
+ex: 重そうですね。持ち{ましょうか}。 | That looks heavy. Shall I carry it? | سنگین به نظر می‌رسد. می‌خواهید من بیاورمش؟
+ex: あのベンチで少し休み{ましょうか}。 | Shall we rest a little on that bench? | روی آن نیمکت کمی استراحت کنیم؟
+q: 「暑いですね。窓を開け{ましょうか / ませんでした / ましたか / たいですか}。」「はい、お願いします。」 | "It's hot, isn't it? Shall I open the window?" "Yes, please." | «هوا گرم است. می‌خواهید پنجره را باز کنم؟» «بله، لطفاً.»
+see: G-N5-034
+== N5-14 | Reasons and feelings | دلیل و احساس | extra
+# G-N5-068 | 〜ので
+books: js-n5
+form: plain form + ので / な-adj・N + な + ので
+en: because, so (soft)
+fa: چون (ملایم)
+note-en: Softer than から, so it suits excuses and requests. Nouns and な-adjectives need な.
+note-fa: از から ملایم‌تر است و برای عذرخواهی و درخواست مناسب است. با اسم و صفت な به な نیاز دارد.
+ex: 頭が痛い{ので}、今日は休みます。 | I have a headache, so I'll take today off. | چون سرم درد می‌کند، امروز استراحت می‌کنم.
+ex: 明日は休みな{ので}、海へ行きます。 | Tomorrow is a day off, so I'm going to the sea. | چون فردا تعطیل است، به دریا می‌روم.
+q: ここは静か{なので / ので / だので / のので}、よく勉強できます。 | It's quiet here, so I can study well. | چون اینجا ساکت است، خوب می‌توانم درس بخوانم.
+see: G-N5-047
+# G-N5-069 | 〜んです
+books: js-n5
+form: plain form + んです / な-adj・N + な + んです
+en: the thing is …; is it that …?
+fa: آخر …؛ راستش …
+note-en: Gives or asks for the reason behind what you see. のです is the written form. Too many of them sound pushy.
+note-fa: دلیلِ چیزی را که می‌بینید می‌گوید یا می‌پرسد. のです شکل نوشتاری است. زیاده‌روی در آن آمرانه به نظر می‌رسد.
+ex: 「どうして食べないんですか。」「おなかが痛い{んです}。」 | "Why aren't you eating?" "My stomach hurts." | «چرا نمی‌خورید؟» «آخر دلم درد می‌کند.»
+ex: すみません、道がわからない{んです}。 | Excuse me, the thing is, I don't know the way. | ببخشید، راستش راه را بلد نیستم.
+q: 「うれしそうですね。」「ええ、今日は誕生日{なんです / んです / だんです / のんです}。」 | "You look happy." "Yes, it's my birthday today." | «خوشحال به نظر می‌رسید.» «بله، آخر امروز تولدم است.»
+see: G-N5-068
+# G-N5-070 | 〜ね / 〜よ
+books: js-n5
+form: sentence + ね / よ
+en: isn't it?; you know
+fa: مگر نه؟؛ ها!
+note-en: ね shares a feeling and looks for a yes. よ tells the listener something new. なあ is talking to yourself: いいなあ.
+note-fa: ね احساسی مشترک را می‌گوید و منتظر تأیید است. よ خبر تازه‌ای به شنونده می‌دهد. なあ حرف زدن با خود است: いいなあ.
+ex: 今日は寒いです{ね}。 | It's cold today, isn't it? | امروز هوا سرد است، نه؟
+ex: あ、さいふが落ちました{よ}。 | Oh, you dropped your wallet! | کیف پولتان افتاد ها!
+q: 「きれいな花です{ね / を / に / で}。」「ええ、本当に。」 | "Pretty flowers, aren't they?" "Yes, really." | «گل‌های قشنگی است، نه؟» «بله، واقعاً.»
+# G-N5-071 | でも / しかし / 〜けど
+books: js-n5
+form: sentence。でも、sentence / plain form・です・ます + けど
+en: but, however
+fa: اما، ولی
+note-en: でも starts a sentence in speech, しかし in writing. けど joins two halves; けれども is its polite long form.
+note-fa: でも در گفتار و しかし در نوشتار اول جمله می‌آید. けど دو نیمهٔ جمله را وصل می‌کند و けれども شکل بلند و مؤدبانهٔ آن است.
+ex: この店は高いです。{でも}、とてもおいしいです。 | This place is expensive. But it's very good. | اینجا گران است. اما غذایش خیلی خوشمزه است.
+ex: 行きたいです{けど}、時間がありません。 | I want to go, but I don't have time. | دلم می‌خواهد بیایم، ولی وقت ندارم.
+q: 何度も電話しました。{でも / だから / それから / では}、だれも出ませんでした。 | I called many times. But no one answered. | بارها زنگ زدم. اما کسی جواب نداد.
+see: G-N5-048
+# G-N5-072 | どうして / どうやって / どんな
+books: js-n5
+form: どうして・どうやって + sentence + か / どんな + N
+en: why; how; what kind of
+fa: چرا؛ چطور؛ چه جور
+note-en: どうして asks for a reason, どうやって for a method, どんな for a type.
+note-fa: どうして دلیل را می‌پرسد، どうやって روش را و どんな نوع را.
+ex: {どうして}昨日来なかったんですか。 | Why didn't you come yesterday? | چرا دیروز نیامدید؟
+ex: {どんな}音楽が好きですか。 | What kind of music do you like? | چه جور موسیقی‌ای دوست دارید؟
+q: 「空港まで{どうやって / どんな / どちら / いくつ}行きますか。」「電車で行きます。」 | "How will you get to the airport?" "By train." | «چطور به فرودگاه می‌روید؟» «با قطار.»
+see: G-N5-009
