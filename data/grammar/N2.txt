@@ -53,7 +53,7 @@ ex: 工事中{につき}、足元にご注意ください。 | Construction in p
 ex: 駐車料金は、一時間{につき}三百円です。 | Parking is 300 yen per hour. | هزینهٔ پارکینگ ساعتی ۳۰۰ ین است.
 q: 本日は祝日{につき / につけ / にして / にしろ}、休業いたします。 | We are closed today due to the national holiday. | امروز به علت تعطیلی رسمی بسته هستیم.
 # G-N2-006 | 〜だけあって / 〜だけに
-books: pd-n2, mo-n2
+books: pd-n2, mo-n2, mo-n1
 form: plain form / な-adj な / N + だけあって / だけに
 en: as one would expect from; precisely because
 fa: الحق که؛ درست چون
@@ -121,7 +121,7 @@ ex: 将来のことを考え{つつ}、大学を選んだ。 | I chose my univer
 q: 早く寝ようと思い{つつも / っぱなしで / かけに / きって}、つい動画を見てしまう。 | I mean to go to bed early, and yet I end up watching videos. | با اینکه می‌خواهم زود بخوابم، باز سرگرم دیدن ویدئو می‌شوم.
 see: G-N2-012, G-N2-036
 # G-N2-012 | 〜ながら(も)
-books: mo-n2
+books: mo-n2, mo-n1
 form: V-stem / V-ない / い-adj / N・な-adj + ながら（も）
 en: although, while (contrast)
 fa: با وجود اینکه
@@ -245,7 +245,7 @@ ex: この店は、週末{に限らず}いつも混んでいる。 | This shop i
 q: 日本{に限らず / に限り / につけ / に先立ち}、世界中で物価が上がっている。 | Prices are rising all over the world, not just in Japan. | نه فقط در ژاپن، در سراسر دنیا قیمت‌ها بالا می‌رود.
 see: G-N2-021, G-N2-024
 # G-N2-023 | 〜限り(は) / 〜ない限り
-books: pd-n2, mo-n2
+books: pd-n2, mo-n2, mo-n1
 form: V-dictionary / V-た / V-ない + 限り（は） / Nの + 限り
 en: as long as; unless; as far as
 fa: تا وقتی که؛ مگر اینکه؛ تا جایی که
@@ -680,7 +680,7 @@ see: G-N2-062
 books: mo-n1
 form: plain form + というものではない / というものでもない
 en: it isn't simply a matter of
-fa: این‌طور نیست که همین‌که … کافی باشد
+fa: این‌طور نیست که صرفِ … کافی باشد
 note-en: Rejects an idea that is too simple. ば or からといって often comes first.
 note-fa: فکری بیش از حد ساده را رد می‌کند. اغلب پیش از آن ば یا からといって می‌آید.
 ex: 薬を飲めば必ず治る{というものではない}。 | It isn't as though taking medicine always cures you. | این‌طور نیست که آدم دارو بخورد و حتماً خوب شود.
@@ -1001,7 +1001,7 @@ q: あんな高い店には、もう行く{まい / べし / ことか / かぎ�
 see: G-N2-092
 # G-N2-091 | 〜(の)ではあるまいか / 〜(の)ではないか
 books: pd-n2
-form: plain form + のではあるまいか / のではないか / N + ではないか
+form: plain form / N な / な-adj な + のではあるまいか / のではないか / N + ではあるまいか / ではないか
 en: isn't it perhaps …?
 fa: آیا این‌طور نیست که …؟
 note-en: Puts an opinion softly, as a question. ではあるまいか is the literary version.
