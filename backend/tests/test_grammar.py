@@ -203,3 +203,14 @@ def test_a_lesson_is_worked_out_when_all_its_points_have_practice(client, user):
     plain = get(next(L for L in grammar.LESSONS if not grammar._played(L))["id"])
     assert plain["played"] is False and plain["points"][0]["practice"] is None
     assert _finish(client, h, grammar.LESSON["N5-07"], missed=1).json()["added"] == len(L["points"])
+
+
+def test_a_page_lesson_lays_a_sentence_over_both_languages_and_can_be_heard(client, user):
+    _, h = user
+    L = client.get("/grammar/lessons/N5-01", headers=h).json()
+    assert L["paged"] and not client.get("/grammar/lessons/N5-07", headers=h).json()["paged"]
+    folder = os.path.join(os.path.dirname(grammar.HERE), "frontend", "public", "grammar_audio")
+    clips = set(json.load(open(os.path.join(folder, "clips.json"), encoding="utf-8")))
+    assert clips == set(grammar.spoken()) == {f[:-4] for f in os.listdir(folder) if f.endswith(".m4a")}
+    for p in L["points"]:
+        assert len(p["examples"]) >= 8 and {x["snd"] for x in [p["practice"]["map"], *p["examples"]]} <= clips

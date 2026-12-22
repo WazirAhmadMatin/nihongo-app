@@ -1,0 +1,49 @@
+/* A grammar lesson to read and hear, one page per point (Page.jsx) */
+.pg { display: grid; gap: 18px; }
+.pg > * { min-width: 0; margin: 0; }
+.pg h2 { margin: 0; font: 700 16px/1.5 var(--display); }
+[lang="fa"] .pg h2 { font-family: var(--fa); }
+
+/* The sentence laid over the learner's language */
+.pg-map { position: relative; padding: 18px 12px 14px; border-radius: 20px; background: var(--surface); border: 1px solid var(--edge-soft); text-align: center; }
+.pg-map.is-now { border-color: var(--accent); }
+.pg-pieces { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 8px 5px; padding: 0 34px; }
+.pg-piece { display: grid; gap: 2px; align-content: end; justify-items: center; }
+.pg-piece .g-jp { width: 100%; padding: 4px 8px; border-radius: 10px; font-size: clamp(21px, 6.4vw, 27px); font-weight: 600; line-height: 1.9; white-space: nowrap; }
+.pg-piece small { max-width: 110px; color: var(--text); font: 600 13.5px/1.45 var(--ui); }
+[lang="fa"] .pg-piece small { font-family: var(--fa); font-size: 14.5px; }
+.pg-piece small.is-tag { color: var(--hint); font-weight: 500; }
+.pg-said { margin: 14px 0 0; font: 600 19px/2 var(--ui); }
+[lang="fa"] .pg-said { font-family: var(--fa); }
+.pg-said b { padding: 3px 7px; border-radius: 8px; font-weight: 600; }
+.is-g > .g-jp, .pg-said .is-g { background: var(--sun-soft); box-shadow: inset 0 -3px var(--sun); }
+.is-c0 > .g-jp, .pg-said .is-c0 { background: var(--mint-soft); }
+.is-c1 > .g-jp, .pg-said .is-c1 { background: var(--sakura-soft); }
+.is-c2 > .g-jp, .pg-said .is-c2 { background: color-mix(in srgb, #5b9bff 26%, var(--surface)); }
+.is-c3 > .g-jp, .pg-said .is-c3 { background: var(--sunken); }
+.pg-order { margin: 10px 0 0; color: var(--hint); font-size: 15px; line-height: 1.7; }
+.pg-hear { position: absolute; top: 10px; inset-inline-end: 10px; }
+.pg-rule { font-size: 17px; line-height: 1.75; }
+
+/* Sentences from easy to hard */
+.pg-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.pg-all { display: inline-flex; align-items: center; gap: 7px; min-height: 46px; padding: 6px 16px; border: 0; border-radius: 99px; background: var(--accent); color: var(--on-accent, #fff); font: 700 15px/1.5 var(--ui); }
+[lang="fa"] .pg-all { font-family: var(--fa); }
+.pg-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.pg-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 10px; border-bottom: 1px solid var(--edge-soft); border-radius: 12px; transition: background .2s; }
+.pg-list li.is-now { background: var(--accent-soft); }
+.pg-list li > div { min-width: 0; flex: 1; }
+.pg-list mark { word-break: keep-all; overflow-wrap: anywhere; }
+.pg-list .g-jp { display: block; font-size: 20px; line-height: 2; text-align: left; }
+.pg-list small { display: block; color: var(--text); font-size: 15.5px; line-height: 1.6; }
+.pg-list .icon-btn { flex: none; }
+
+.pg-care { padding: 14px; border-radius: var(--r-md); background: var(--sunken); }
+.pg-care p { display: flex; align-items: center; gap: 8px; margin: 4px 0 0; font-size: 19px; line-height: 1.9; }
+.pg-care .icon { flex: none; }
+.pg-care .is-no { color: var(--danger); text-decoration: line-through; } .pg-care .is-ok { color: var(--ok); }
+.pg-care small { display: block; margin-top: 4px; font-size: 15px; line-height: 1.7; }
+
+.pg-ask { display: grid; gap: 12px; padding-top: 6px; }
+.pg-ask .choices.is-short { grid-template-columns: 1fr 1fr; }
+.pg-ask .feedback { margin: 0; } .pg-ask .feedback p { margin: 4px 0 0; line-height: 1.7; }

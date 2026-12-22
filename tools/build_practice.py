@@ -4,6 +4,7 @@ A point with practice is taught first: three pairs that show what it does, the r
 mistake and examples (data/grammar/examples). Then it is asked: its meaning (guess-en / guess-fa), a question,
 and a sentence to build from tiles.
 A lesson is practised when all its points are here; the others keep the reading lesson.
+When all its points also have a map, the lesson is one page per point to read and hear, then one question.
 
 Format, one block per point (ids from the level files):
     # G-N5-032
@@ -15,6 +16,10 @@ Format, one block per point (ids from the level files):
     build: a real sentence as tiles, split with " / " | English | Persian | source
     also: another right order (optional)
     extra: a tile that doesn't belong | why, EN | why, FA    (with a build line, at least one)
+    map: a sentence in pieces, split with " | "              (optional: the sentence laid over the learner's language)
+    map-en: / map-fa: its translation in order, each part with the number of its piece: 1 My father | 4 is | 3 a teacher.
+    tag-en: / tag-fa: number and a word or two for each piece the translation has no word for
+    order-en: / order-fa: what to notice about the order, for a reader of that language
 
 A source is "tatoeba 1234 author" (CC BY 2.0 FR: the author must be named) or "aozora 作者「作品」 | EN | FA" (out
 of copyright). The English of a Tatoeba sentence is its own translation there; the Persian is ours.
@@ -117,6 +122,14 @@ def parse(text: str) -> dict:
             elif key == "extra":
                 tile, en, fa = v
                 s["build"]["extra"].append({"tile": line(tile)[0], "en": en, "fa": fa})
+            elif key == "map":
+                s["map"] = {"pieces": tiles(val.replace(" | ", " / "))}
+            elif key in ("map-en", "map-fa", "tag-en", "tag-fa"):
+                what, lang = key.split("-")
+                parts = [x.split(" ", 1) for x in v]
+                s["map"][{"map": "said", "tag": "tags"}[what] + "_" + lang] = [[int(k), text] for k, text in parts]
+            elif key in ("order-en", "order-fa"):
+                s["map"][key.replace("-", "_")] = val
             else:
                 raise ValueError("unknown line")
         except ValueError as e:
@@ -140,6 +153,11 @@ def problems(points: dict) -> list:
         for k in ("guess_en", "guess_fa"):
             if len(s[k]) != 3 or len(set(s[k])) != 3:
                 bad(f"{k} needs 3 different answers")
+        for lang in ("en", "fa") if "map" in s else ():
+            m = s["map"]
+            nums = [k for x in ("said", "tags") for k, _ in m.get(f"{x}_{lang}", [])]
+            if sorted(nums) != list(range(1, len(m["pieces"]) + 1)) or not m.get(f"order_{lang}"):
+                bad(f"map: every piece needs its {lang} word or tag, once, and an order-{lang} line")
         if "build" in s:
             words = [plain([t]) for t in s["build"]["tiles"]]
             extra = {plain([x["tile"]]) for x in s["build"]["extra"]}

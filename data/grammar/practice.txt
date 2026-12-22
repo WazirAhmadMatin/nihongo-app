@@ -13,6 +13,13 @@ form: ねこでした | It was a cat | گربه بود
 mistake: わたしわ学生[がくせい]です | わたしは学生[がくせい]です | You hear “wa”, but you write は. | «وا» می‌شنوید، ولی は می‌نویسید.
 build: この川[かわ] / の / 水[みず] / は / きれいです | The water in this river is clean. | آب این رودخانه تمیز است. | tatoeba 10901786 small_snow, CK
 extra: を | を marks the thing an action is done to. The thing you talk about takes は. | を چیزی را نشان می‌دهد که کاری روی آن انجام می‌شود. موضوع جمله は می‌گیرد.
+map: 父[ちち] | {は} | 先生[せんせい] | {です}
+map-en: 1 My father | 4 is | 3 a teacher.
+map-fa: 1 پدرم | 3 معلم | 4 است.
+tag-en: 2 topic
+tag-fa: 2 موضوع
+order-en: English puts “is” in the middle. Japanese keeps it for the end.
+order-fa: ترتیب مثل فارسی است: «است» آخر می‌آید.
 
 # G-N5-002
 pair: ねこです | It's a cat | گربه است | ねこ{じゃ/ありません} | It isn't a cat | گربه نیست
@@ -29,6 +36,13 @@ form: 犬[いぬ]じゃない | not a dog (to friends) | سگ نیست (خودم
 mistake: 犬[いぬ]ありません | 犬[いぬ]じゃありません | Without じゃ it sounds like “there is no dog”. | بدون じゃ معنی‌اش می‌شود «سگی وجود ندارد».
 build: この本[ほん] / は / 私[わたし]の / もの / では / ありません | This book isn't mine. | این کتاب مال من نیست. | tatoeba 764123 arihato, CK
 extra: です | です says “is”. For “is not” you need ではありません. | です یعنی «است». برای «نیست» ではありません لازم است.
+map: 私[わたし] | は | 学生[がくせい] | {じゃありません}
+map-en: 1 I | 4 am not | 3 a student.
+map-fa: 1 من | 3 دانشجو | 4 نیستم.
+tag-en: 2 topic
+tag-fa: 2 موضوع
+order-en: “am” and “not” are one piece in Japanese, and it comes last.
+order-fa: در ژاپنی هم شکل منفی، مثل «نیستم» در فارسی، یک تکه است و آخر جمله می‌آید.
 
 # G-N5-003
 pair: 水[みず]です | It's water | آب است | 水[みず]です{か} | Is it water? | آب است؟
@@ -45,6 +59,13 @@ form: 魚[さかな]？ | Fish? (to friends, voice goes up) | ماهی؟ (خود
 mistake: か魚[さかな]です | 魚[さかな]ですか | か never starts the sentence. It is always the last sound. | か هیچ وقت اول جمله نمی‌آید؛ همیشه آخرِ آن است.
 build: これ / は / あなたの / 本[ほん] / です / か | Is this your book? | این کتاب شماست؟ | tatoeba 218661 bunbuku, CK
 extra: を | There is no action here, so を has no place. | اینجا کاری روی چیزی انجام نمی‌شود، پس を لازم نیست.
+map: あの人[ひと] | は | 先生[せんせい] | です | {か}
+map-en: 4 Is | 1 that person | 3 a teacher | 5 ?
+map-fa: 1 آن شخص | 3 معلم | 4 است | 5 ؟
+tag-en: 2 topic
+tag-fa: 2 موضوع
+order-en: English moves “is” to the front. Japanese moves nothing: か is a question mark you can hear.
+order-fa: مثل فارسی، جای هیچ کلمه‌ای عوض نمی‌شود. か علامت سؤالی است که شنیده می‌شود.
 
 # G-N5-004
 pair: わたしは | I (as for me) | من | わたし{も} | me too | من هم
@@ -60,6 +81,11 @@ form: 魚[さかな]も水[みず]も | both fish and water | هم ماهی، ه
 mistake: わたしはも | わたしも | は and も never stand together. も pushes は out. | は و も کنار هم نمی‌آیند. با آمدن も، حرف は حذف می‌شود.
 build: 私[わたし] / も / 学生[がくせい] / です | I'm a student, too. | من هم دانشجو هستم. | tatoeba 9530179 small_snow, CK
 extra: は | も takes the place of は. They don't stand together. | も جای は را می‌گیرد و این دو کنار هم نمی‌آیند.
+map: 私[わたし] | {も} | 先生[せんせい] | です
+map-en: 1 I | 4 am | 3 a teacher | 2 too.
+map-fa: 1 من | 2 هم | 3 معلم | 4 هستم.
+order-en: “too” can wait until the end in English. も comes right after the word it is about.
+order-fa: も درست مثل «هم» بلافاصله بعد از کلمه می‌آید.
 
 # G-N5-005
 pair: わたし＋本[ほん] | I + book | من + کتاب | わたし{の}本[ほん] | my book | کتابِ من
@@ -76,6 +102,13 @@ form: わたしのです | It's mine | مال من است
 mistake: 魚[さかな]のねこ | ねこの魚[さかな] | The order matters: 魚のねこ is “the fish's cat”. | ترتیب مهم است: 魚のねこ یعنی «گربهٔ ماهی».
 build: これ / は / 私[わたし] / の / ノート / です | This is my notebook. | این دفتر من است. | tatoeba 10901827 small_snow, saeb
 extra: を | Two nouns are joined with の, not with を. | دو اسم با の به هم وصل می‌شوند، نه با を.
+map: これ | は | 友[とも]だち | {の} | 車[くるま] | です
+map-en: 1 This | 6 is | 3 my friend | 4 ’s | 5 car.
+map-fa: 1 این | 5 ماشینِ | 3 دوستم | 6 است.
+tag-en: 2 topic
+tag-fa: 2 موضوع | 4 کسرهٔ اضافه
+order-en: Just like “friend’s car”: the owner first, then の, then the thing.
+order-fa: ترتیب این دو اسم برعکس فارسی است: اول «دوستم»، بعد «ماشین».
 
 # G-N5-006
 pair: わたし | near me | نزدیک من | {これ} | this | این

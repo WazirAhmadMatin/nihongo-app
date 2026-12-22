@@ -18,13 +18,16 @@ import './play.css'
 const textOf = segs => segs.map(x => x[0]).join('')
 
 const placeKey = id => `grammarPlay:${id}`
-function savedPlace(id, points) {
+export function savedPlace(id, points) {
   try {
     const x = JSON.parse(localStorage.getItem(placeKey(id)))
     const ids = [...x.right, ...x.missed]
     const fits = x.i > 0 && x.i < points.length && ids.length === x.i && points.slice(0, x.i).every(p => ids.includes(p.id))
     return fits ? x : null
   } catch { return null }
+}
+export function keepPlace(id, i, score) {
+  try { localStorage.setItem(placeKey(id), JSON.stringify({ i, ...score })) } catch { /* storage off */ }
 }
 export function forgetPlace(id) { try { localStorage.removeItem(placeKey(id)) } catch { /* storage off */ } }
 
@@ -37,7 +40,7 @@ export default function Play({ id: lesson, points, onEnd, onStarted }) {
   const go = n => { onStarted(); setStep(n) }
   function next() {
     if (i === points.length - 1) return onEnd(score.current)
-    try { localStorage.setItem(placeKey(lesson), JSON.stringify({ i: i + 1, ...score.current })) } catch { /* storage off */ }
+    keepPlace(lesson, i + 1, score.current)
     setI(i + 1); setStep(0)
   }
   // only the first try counts, even when the learner goes back to the rule and answers again

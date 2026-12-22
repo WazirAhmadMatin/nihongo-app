@@ -25,6 +25,8 @@ export const GS = {
     perfect: 'Perfect!', buildIt: 'Build the sentence', steps: ['Easy', 'Medium', 'Hard'], seeExamples: 'See examples', ours: 'Our own sentence',
     realFrom: 'Most sentences are by Japanese speakers on Tatoeba (CC BY 2.0 FR). Tap a name to open its source.', nextPoint: 'Next point', finishLesson: 'Finish the lesson',
     leavePlayed: 'Leave the lesson? You can go on from this point next time.',
+    // Lessons to read and hear (Page.jsx)
+    hear: 'Listen', hearAll: n => `Listen to all ${n}`, stop: 'Stop', fromEasy: 'From easy to hard', yourTurn: 'Your turn: which one fits?',
     state: { new: 'New', learning: 'In your reviews', known: 'You know it' },
   },
   fa: {
@@ -52,6 +54,8 @@ export const GS = {
     perfect: 'عالی بود!', buildIt: 'جمله را بسازید', steps: ['آسان', 'متوسط', 'سخت'], seeExamples: 'مثال‌ها را ببینید', ours: 'جملهٔ خودمان',
     realFrom: 'بیشتر این جمله‌ها را ژاپنی‌زبان‌ها در سایت \u2068Tatoeba\u2069 نوشته‌اند (\u2068CC BY 2.0 FR\u2069). ترجمهٔ فارسی از ماست. برای دیدن هر منبع، روی نامش بزنید.', nextPoint: 'نکتهٔ بعدی', finishLesson: 'پایان درس',
     leavePlayed: 'از درس خارج می‌شوید؟ دفعهٔ بعد از همین نکته ادامه می‌دهید.',
+    // Lessons to read and hear (Page.jsx)
+    hear: 'گوش کنید', hearAll: n => `هر ${n} جمله را بشنوید`, stop: 'توقف', fromEasy: 'از آسان به سخت', yourTurn: 'نوبت شما: کدام گزینه مناسب است؟',
     state: { new: 'تازه', learning: 'در مرورهای شما', known: 'بلدید' },
   },
 }

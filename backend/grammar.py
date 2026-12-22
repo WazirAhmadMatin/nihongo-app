@@ -2,11 +2,14 @@
 
 Content comes from backend/data/grammar.sqlite, built from data/grammar/ (see tools/build_grammar.py);
 nothing here is written to it. A lesson whose points all have practice (data/grammar/practice.txt)
-teaches each one (rule, forms, sentences from easy to hard) and only then asks. A learner's place is kept in `counters`:
+teaches each one (rule, forms, sentences from easy to hard) and only then asks. When every point also has a
+"map" (a sentence laid over the learner's language), the lesson is one page per point, read and heard, with one
+question at its foot. A learner's place is kept in `counters`:
   grammar:l:<lesson>  best score in % of that lesson's questions (the row means the lesson is done)
   grammar_day         the last day a grammar lesson was finished (ordinal)
 Finishing a lesson puts its points in the one review deck (deck.py), first seen again tomorrow.
 """
+import hashlib
 import json
 import os
 import sqlite3
@@ -93,6 +96,33 @@ def _played(L: dict) -> bool:
     return all(i in PRACTICE for i in L["points"])
 
 
+def _paged(L: dict) -> bool:
+    return all("map" in PRACTICE.get(i, {}) for i in L["points"])
+
+
+def clip_id(jp: str) -> str:
+    """The clip of a sentence (frontend/public/grammar_audio). A sentence that is changed gets a new clip."""
+    return "g" + hashlib.sha1(jp.encode()).hexdigest()[:10]
+
+
+def map_text(m: dict) -> str:
+    return "".join(t for piece in m["pieces"] for t, _, _ in piece) + "。"
+
+
+def spoken() -> dict:
+    """{clip: sentence} of every sentence a page lesson can play (tools/build_voices_sbv2.py --levels grammar)"""
+    ids = [i for L in LESSONS if _paged(L) for i in L["points"]]
+    texts = [t for i in ids for t in [map_text(PRACTICE[i]["map"]), *(x["jp"] for x in BY_ID[i]["examples"])]]
+    return {clip_id(t): t for t in texts}
+
+
+def _voiced(p: dict) -> dict:
+    """A point of a page lesson, its sentences with their clips"""
+    m = p["practice"]["map"]
+    return {**p, "examples": [{**x, "snd": clip_id(x["jp"])} for x in p["examples"]],
+            "practice": {**p["practice"], "map": {**m, "jp": map_text(m), "snd": clip_id(map_text(m))}}}
+
+
 def _next(best: dict, open_: list) -> Optional[dict]:
     return next((L for L in LESSONS if L["level"] in open_ and L["id"] not in best), None)
 
@@ -121,8 +151,9 @@ def lesson(uid: int, lesson_id: str) -> dict:
     if L["level"] not in open_levels(uid):
         raise PermissionError(L["level"])
     states = userdb.item_states(uid, L["points"])
-    return {**L, "played": _played(L),
-            "points": [{**_full(BY_ID[i], states[i]), "practice": PRACTICE.get(i)} for i in L["points"]]}
+    points = [{**_full(BY_ID[i], states[i]), "practice": PRACTICE.get(i)} for i in L["points"]]
+    paged = _paged(L)
+    return {**L, "played": _played(L), "paged": paged, "points": [_voiced(p) for p in points] if paged else points}
 
 
 def point(uid: int, point_id: str) -> dict:
