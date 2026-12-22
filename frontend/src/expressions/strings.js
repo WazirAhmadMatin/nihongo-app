@@ -1,7 +1,7 @@
 // Words of the Expressions section
 export const XS = {
   en: {
-    title: 'Expressions', lede: 'Short things people say every day. Seven at a time.',
+    title: 'Expressions', lede: 'Short things people say every day, a few at a time.',
     start: 'Start', next: 'Next', again: 'Do it again', loading: 'Loading…',
     progress: r => `${r} sets done`, learned: (n, all) => `You have met ${n} of ${all} expressions.`,
     allDone: 'You have done every set!', allDoneSub: 'They keep coming back in your reviews.',
@@ -22,14 +22,14 @@ export const XS = {
     progress: r => `${r} دسته انجام شده`, learned: (n, all) => `تا اینجا با ${n} اصطلاح از ${all} تا آشنا شده‌اید.`,
     allDone: 'همهٔ دسته‌ها را تمام کردید!', allDoneSub: 'این اصطلاح‌ها در مرورهایتان برمی‌گردند.',
     chapters: 'همهٔ موضوع‌ها', setsDone: r => `${r} دسته`, count: n => `${n} اصطلاح`,
-    when: 'کی گفته می‌شود', hear: 'اصطلاح', hearDialogue: 'گفت‌وگو', previous: 'قبلی',
+    when: 'چه وقت گفته می‌شود', hear: 'اصطلاح', hearDialogue: 'گفت‌وگو', previous: 'قبلی',
     forms: { casual: 'به دوستان', polite: 'مؤدبانه', very_polite: 'خیلی مؤدبانه' },
     casual: 'خودمانی', kansai: 'در کانسای (اوساکا، کیوتو، کوبه)', check: 'خودتان را بسنجید', toCheck: 'رفتن به پرسش‌ها',
     q: { gap: 'چه می‌گویند؟', when: 'شما چه می‌گویید؟', meaning: 'یعنی چه؟' },
     right: 'درست است!', wrong: 'نه، این نیست.',
     leave: 'از این دسته خارج می‌شوید؟ هنوز تمام نشده است.',
     done: 'این دسته تمام شد!', score: (a, b) => `${a} پاسخ درست از ${b}`, toReview: 'این اصطلاح‌ها در مرورهایتان برمی‌گردند.',
-    missedToo: 'آن‌هایی که اشتباه شد فردا برمی‌گردند.', nextSet: 'دستهٔ بعدی', back: 'همهٔ موضوع‌ها', paw: n => `+${n} امتیاز پنجه`,
+    missedToo: 'آن‌هایی را که اشتباه جواب دادید، فردا دوباره می‌بینید.', nextSet: 'دستهٔ بعدی', back: 'همهٔ موضوع‌ها', paw: n => `+${n} امتیاز پنجه`,
     notSaved: 'ذخیره نشد. اینترنت را بررسی کنید و دوباره امتحان کنید.', retry: 'دوباره',
   },
 }

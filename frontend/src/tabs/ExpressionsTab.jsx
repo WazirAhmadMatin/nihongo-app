@@ -51,7 +51,7 @@ function Chapters({ o, go }) {
   const [open, setOpen] = useState(nextChapter?.id || null)
   return (
     <div className="a-home">
-      <section className="a-hero x-hero">
+      <section className="a-hero">
         <div className="a-hero-glyphs jp" lang="ja" aria-hidden="true"><span>話</span></div>
         <div className="a-hero-text">
           <p className="a-eyebrow">{next ? nextChapter.title[lang] : s.title}</p>
@@ -119,7 +119,7 @@ function SetRun({ id, onDone, onOpen }) {
   if (phase === 'check') {
     const q = d.questions[i]
     return (
-      <div>
+      <div className="x-check">
         <Steps n={d.questions.length} i={i} title={s.check} />
         <Question key={i} q={q} x={d.items.find(x => x.id === q.id)} onAnswer={ok => { if (!ok) missed.current.push(q.id) }}
           onNext={() => { stopVoice(); if (i < d.questions.length - 1) setI(i + 1); else save() }} />

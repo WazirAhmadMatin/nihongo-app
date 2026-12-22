@@ -9,7 +9,7 @@ export function Jp({ segs }) {
 }
 
 // Long expressions get smaller letters, so they stay on one or two lines
-export const phraseSize = p => (p.length <= 6 ? 40 : p.length <= 10 ? 32 : p.length <= 15 ? 26 : 22)
+export const phraseSize = p => (p.length <= 6 ? 40 : p.length <= 8 ? 32 : p.length <= 11 ? 26 : 22)
 
 // The short dialogue: the narrator on one side, the others on the other. gap: { line, before, after } hides the expression.
 export function Dialogue({ x, gap = null, filled = null, translate = true }) {
@@ -18,7 +18,7 @@ export function Dialogue({ x, gap = null, filled = null, translate = true }) {
     <div className="x-dialogue">
       {x.dialogue.map((ln, i) => (
         <div key={i} className={`x-line ${ln.who === 'main' ? 'is-me' : ''}`}>
-          <p>{gap?.line === i
+          <p dir="ltr">{gap?.line === i
             ? <>{gap.before.length > 0 && <Jp segs={gap.before} />}<span className={`x-gap jp ${filled ? 'is-filled' : ''}`} lang="ja">{filled || '？'}</span><Jp segs={gap.after} /></>
             : <Jp segs={ln.ruby} />}</p>
           {translate && <small dir="auto">{ln[lang] || ln.en}</small>}
