@@ -47,3 +47,4 @@
 .g-from { margin: 14px 0 0; text-align: center; color: var(--hint); font-size: 13px; }
 .g-score { margin: 0; font: 700 18px var(--display); }
 .k-feedback .g-rows { margin-top: 8px; }
+.g-levels button { display: inline-flex; align-items: center; justify-content: center; gap: 4px; }

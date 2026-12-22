@@ -1,6 +1,6 @@
 // What a card of the review deck looks like, one entry per kind of item (backend/deck.py sends the kinds).
 // FACES: cards you flip and grade yourself. Front and Back get { item, open }.
-// Kanji cards ask their own questions instead (KanjiCard). Grammar: add its Front and Back here.
+// Kanji cards ask their own questions instead (KanjiCard).
 import { useEffect, useState } from 'react'
 import { Example, LevelTag, wordSize } from '../levels'
 import { useT, meaningOf, exampleOf } from '../i18n'
@@ -12,6 +12,9 @@ import Press from '../motion/Press'
 import Question from '../kanji/Question'
 import { KS } from '../kanji/strings'
 import { play, preload } from '../kana/audio'
+import Jp from '../grammar/Jp'
+import { openPoint } from '../grammar/Point'
+import { meaning } from '../grammar/strings'
 import { RS } from './strings'
 import '../kanji/kanji.css'
 import './review.css'
@@ -25,7 +28,7 @@ export function Links({ item }) {
   const { lang } = useT()
   const s = useRS()
   if (!item.links?.length) return null
-  const open = ln => lookUp(ln.kind === 'kanji' ? { kind: 'kanji', ch: ln.label } : { kind: 'word', id: ln.id, label: ln.label })
+  const open = ln => lookUp(ln.kind === 'kanji' ? { kind: 'kanji', ch: ln.label } : { kind: ln.kind === 'grammar' ? 'grammar' : 'word', id: ln.id, label: ln.label })
   return (
     <div className="rv-links">
       <small>{s.links[item.kind]}</small>
@@ -34,7 +37,7 @@ export function Links({ item }) {
           <button key={ln.id} type="button" className={`rv-link ${ln.in_cards ? 'is-mine' : ''}`}
             onPointerDown={e => e.stopPropagation()} onClick={e => { e.stopPropagation(); open(ln) }}
             aria-label={`${ln.label} · ${gloss(ln, lang)}${ln.in_cards ? ` · ${s.inCards}` : ''}`}>
-            <b className="jp" lang="ja">{ln.label}</b><span dir="auto">{gloss(ln, lang).split(/[,،;؛]/)[0]}</span>
+            <b className="jp" lang="ja" dir="ltr">{ln.label}</b><span dir="auto">{gloss(ln, lang).split(/[,،;؛]/)[0]}</span>
           </button>
         ))}
       </div>
@@ -117,10 +120,42 @@ function KanaBack({ item }) {
   )
 }
 
+// ── Grammar: a sentence with the grammar left out, then filled in ──────────────
+function GrammarFront({ item, open }) {
+  const { lang } = useT()
+  const { level, example } = item.grammar
+  return (
+    <>
+      <div className="tango-meta"><LevelTag level={level} /></div>
+      <div className="rv-sentence"><Jp segs={example.segs} blank={!open} /></div>
+      <p className="example-en rv-tr" dir={lang === 'fa' ? 'rtl' : 'ltr'}>{lang === 'fa' ? example.fa : example.en}</p>
+    </>
+  )
+}
+
+function GrammarBack({ item }) {
+  const { t, lang } = useT()
+  const p = item.grammar
+  return (
+    <>
+      <div className="tango-meaning jp" lang="ja" dir="ltr">{p.pattern}</div>
+      <p className="rv-gloss" dir={lang === 'fa' ? 'rtl' : 'ltr'}>{meaning(p, lang)}</p>
+      <div className="tango-sounds">
+        <button type="button" className="word-voice is-pill" onPointerDown={e => e.stopPropagation()}
+          onClick={e => { e.stopPropagation(); openPoint(p) }}>
+          <Icon name="book" size={18} /><span>{t('moreBtn')}</span>
+        </button>
+      </div>
+      <Links item={item} />
+    </>
+  )
+}
+
 export const FACES = {
   word: { Front: WordFront, Back: WordBack },
   it: { Front: WordFront, Back: WordBack },
   kana: { Front: KanaFront, Back: KanaBack, prompt: s => s.sayKana },
+  grammar: { Front: GrammarFront, Back: GrammarBack, prompt: s => s.sayGrammar },
 }
 export const canShow = item => item.kind === 'kanji' || !!FACES[item.kind]
 

@@ -653,7 +653,7 @@ note-en: てくる: the change came from the past up to now. ていく: it goes 
 note-fa: てくる: تغییر از گذشته تا الان ادامه داشته. ていく: از الان به سوی آینده ادامه دارد.
 ex: 日本で働く外国人が{増えてきました}。 | The number of foreigners working in Japan has been growing. | شمار خارجی‌هایی که در ژاپن کار می‌کنند رو به افزایش بوده است.
 ex: これからも日本語の勉強を{続けていきます}。 | I'll keep studying Japanese from now on too. | از این به بعد هم یادگیری ژاپنی را ادامه می‌دهم.
-q: 子どもの数は、これからもっと{減っていく / 減ってきた / 減ってある / 減っておく}だろう。 | The number of children will probably keep falling from now on. | احتمالاً شمار کودکان از این پس کمتر هم می‌شود.
+q: この村に住む人は、来年からも少しずつ{減っていく / 減ってきた / 減ってある / 減っておく}だろう。 | The number of people living in this village will probably keep falling little by little from next year too. | تعداد ساکنان این روستا از سال آینده هم احتمالاً کم‌کم کمتر می‌شود.
 # G-N4-061 | なかなか〜ない
 books: sm-n4
 form: なかなか + negative
@@ -682,7 +682,7 @@ en: make a point of; try to (as a habit)
 fa: سعی در انجام دادن یا ندادنِ همیشگیِ یک کار
 note-en: An effort you keep up. ことにする is the one-time decision; ようにしている is a habit you hold to.
 note-fa: تلاشی که ادامه دارد. ことにする تصمیمِ یک‌باره است و ようにしている عادتی است که به آن پایبندید.
-ex: 毎日、野菜を{食べるようにしています}。 | I try to eat vegetables every day. | سعی می‌کنم هر روز سبزی بخورم.
+ex: エレベーターに乗らないで、階段を{使うようにしています}。 | I try to take the stairs instead of the elevator. | سعی می‌کنم به جای آسانسور از پله‌ها استفاده کنم.
 ex: 明日は{遅れないようにして}ください。 | Please make sure you're not late tomorrow. | لطفاً فردا حواستان باشد دیر نکنید.
 q: 目のために、暗い所で本を{読まないように / 読まないことが / 読まなくて / 読まないほど}しています。 | For my eyes, I make a point of not reading in the dark. | به خاطر چشم‌هایم سعی می‌کنم در جای تاریک کتاب نخوانم.
 see: G-N4-014, G-N4-059

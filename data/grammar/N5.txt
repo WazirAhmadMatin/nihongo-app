@@ -184,7 +184,7 @@ en: by, with, using
 fa: با (وسیله)
 note-en: For transport, tools and languages. It can also give a total: 三つで五百円 (three for 500 yen).
 note-fa: برای وسیله‌ی رفت‌وآمد، ابزار و زبان است. جمع قیمت را هم می‌گوید: 三つで五百円 یعنی «سه تا روی هم ۵۰۰ ین».
-ex: 自転車{で}学校へ行きます。 | I go to school by bicycle. | با دوچرخه به مدرسه می‌روم.
+ex: 父は船{で}島へ行きました。 | My father went to the island by ship. | پدرم با کشتی به جزیره رفت.
 ex: 名前を日本語{で}書いてください。 | Please write your name in Japanese. | لطفاً اسمتان را به ژاپنی بنویسید.
 q: はし{で / を / に / が}ご飯を食べます。 | I eat with chopsticks. | با چوب غذاخوری غذا می‌خورم.
 # G-N5-019 | 〜と (with)
@@ -238,7 +238,7 @@ note-en: は and も can be added after に, で, から, へ and と. They repl
 note-fa: は و も بعد از に، で، から، へ و と می‌آیند. ولی با が و を جمع نمی‌شوند، بلکه جایشان را می‌گیرند.
 ex: この町{には}駅が二つあります。 | This town has two stations. | این شهر دو ایستگاه دارد.
 ex: 日本{でも}サッカーは人気があります。 | Soccer is popular in Japan too. | فوتبال در ژاپن هم محبوب است.
-q: 私の部屋{には / をは / では / がは}テレビがありません。 | There's no TV in my room. | در اتاق من تلویزیون نیست.
+q: この公園{には / をは / では / がは}池があります。 | There is a pond in this park. | این پارک یک برکه دارد.
 # G-N5-024 | 〜と〜 / 〜や〜
 books: -
 form: N1 と N2 / N1 や N2 (など)
@@ -342,7 +342,7 @@ en: won't you …? would you like to …?
 fa: نمی‌خواهید …؟ (دعوت)
 note-en: A polite invitation that leaves room to say no. To accept, say ええ, いいですね.
 note-fa: دعوتی مؤدبانه که راه «نه» گفتن را باز می‌گذارد. برای قبول کردن می‌گویند ええ، いいですね.
-ex: 明日、いっしょに映画を{見ませんか}。 | Would you like to see a movie with me tomorrow? | فردا با هم فیلم ببینیم؟
+ex: 今夜、いっしょに花火を{見ませんか}。 | Would you like to watch the fireworks with me tonight? | امشب با هم آتش‌بازی تماشا کنیم؟
 ex: 少し{休みませんか}。 | Shall we take a little rest? | کمی استراحت کنیم؟
 q: 「日曜日、うちへ{来ませんか / 来ましたか / 来ません / 来ています}。」「ええ、ありがとうございます。」 | "Would you like to come to my place on Sunday?" "Yes, thank you." | «یکشنبه به خانه‌ی ما نمی‌آیید؟» «چرا، ممنون.»
 see: G-N5-034
@@ -463,7 +463,7 @@ en: before
 fa: پیش از
 note-en: The verb before まえに is always in the dictionary form, even for the past.
 note-fa: فعل پیش از まえに همیشه به شکل ساده (فرهنگ لغت) است، حتی درباره‌ی گذشته.
-ex: {寝るまえに}、本を読みます。 | I read a book before going to bed. | پیش از خواب کتاب می‌خوانم.
+ex: {寝るまえに}、窓を閉めました。 | I closed the window before going to bed. | پیش از خواب پنجره را بستم.
 ex: 食事{のまえに}、薬を飲みます。 | I take my medicine before meals. | پیش از غذا دارو می‌خورم.
 q: 日本へ{来る / 来た / 来て / 来ます}まえに、ひらがなを覚えました。 | I learned hiragana before I came to Japan. | پیش از آمدن به ژاپن هیراگانا را یاد گرفتم.
 see: G-N5-043
@@ -505,7 +505,7 @@ en: but
 fa: ولی
 note-en: Softer than starting a new sentence with でも. It also opens a request: すみませんが、…
 note-fa: نرم‌تر از شروع جمله‌ی تازه با でも است. خواهش را هم با آن شروع می‌کنند: すみませんが、…
-ex: この店は高いです{が}、とてもおいしいです。 | This place is expensive, but very good. | اینجا گران است، ولی غذایش خیلی خوشمزه است.
+ex: 私のかばんは古いです{が}、じょうぶです。 | My bag is old, but it is strong. | کیفم کهنه است، ولی محکم است.
 ex: 勉強しました{が}、よくわかりません。 | I studied, but I don't really understand. | درس خواندم، ولی خوب نمی‌فهمم.
 q: 漢字は難しいです{が / から / と / に}、おもしろいです。 | Kanji are difficult, but interesting. | کانجی سخت است، ولی جالب است.
 # G-N5-049 | 〜くて / 〜で (joining descriptions)
@@ -645,6 +645,6 @@ fa: چیزی را … کردن / انتخاب کردن
 note-en: Someone changes a thing on purpose. When ordering or choosing, N にします means "I'll have N".
 note-fa: کسی عمداً چیزی را تغییر می‌دهد. هنگام سفارش یا انتخاب، N にします یعنی «من N را انتخاب می‌کنم».
 ex: 音を少し{小さくして}ください。 | Please turn the sound down a little. | لطفاً صدا را کمی کم کنید.
-ex: 部屋を{きれいにしました}。 | I cleaned up my room. | اتاقم را تمیز کردم.
+ex: 台所を{きれいにしました}。 | I cleaned up the kitchen. | آشپزخانه را تمیز کردم.
 q: 暗いですね。電気をつけて、部屋を{明るく / 明るい / 明るいに / 明るくて}しましょう。 | It's dark, isn't it? Let's turn on the light and make the room bright. | تاریک است. چراغ را روشن کنیم تا اتاق روشن شود.
 see: G-N4-058
