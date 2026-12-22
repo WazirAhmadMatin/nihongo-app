@@ -1,6 +1,6 @@
-// A grammar lesson that teaches first and asks after: for each point its meaning, three words with and without it,
-// the rule with its forms and a common mistake, then sentences from easy to hard. Only then the questions: what
-// it means, which form fits, and a real sentence to build from tiles where there is one.
+// A grammar lesson that teaches first and asks after. The teaching half is in Teach.jsx: words to change, the rule,
+// its forms, a common mistake, sentences from easy to hard. Only then the questions: what it means, which form
+// fits, and a real sentence to build from tiles where there is one.
 // Content: data/grammar/practice.txt.
 // onEnd({ right, missed }): whether the last step of each point was right at the first try. The place in the
 // lesson is kept on this phone, so a long lesson can be left and taken up again at the same point.
@@ -9,25 +9,13 @@ import { useT } from '../i18n'
 import Icon from '../Icon'
 import QuizQuestionButton from '../quiz/QuizQuestionButton'
 import { shuffle } from '../kana/quiz'
-import Examples, { Source } from './Examples'
+import { Source } from './Examples'
 import Jp from './Jp'
-import { openPoint } from './Point'
-import { GS, meaning, patternOf } from './strings'
+import { See, Forms, Careful, Deck, Mixed, haptic, label, own } from './Teach'
+import { GS } from './strings'
 import './play.css'
 
-const say = (x, key, lang) => x[`${key}_${lang === 'fa' ? 'fa' : 'en'}`]
-const own = (x, lang) => (lang === 'fa' ? x.fa : x.en)
-// The phrases of a line; a line may break between them, never inside one
-const Phrases = ({ line }) => line.map((segs, i) => <span key={i} className="p-phrase"><Jp segs={segs} /></span>)
 const textOf = segs => segs.map(x => x[0]).join('')
-
-function haptic(kind) {
-  try { window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred?.(kind) } catch { /* outside Telegram */ }
-}
-
-// Text with Japanese inside it: each Japanese part keeps its face and its place in a Persian line
-const Mixed = ({ text }) => text.split(/([〜\u3040-\u30ff\u4e00-\u9fff]+)/)
-  .map((t, i) => (i % 2 ? <bdi key={i} className="jp" lang="ja">{t}</bdi> : t))
 
 const placeKey = id => `grammarPlay:${id}`
 function savedPlace(id, points) {
@@ -61,13 +49,14 @@ export default function Play({ id: lesson, points, onEnd, onStarted }) {
     onChecked={checked} />
 }
 
-const STEPS = ['rule', 'examples', 'meaning', 'try', 'build']
+const STEPS = ['see', 'forms', 'careful', 'examples', 'meaning', 'try', 'build']
 
 function Work({ p, i, n, step, go, onNext, onChecked }) {
   const { lang, ratio } = useT()
   const s = GS[lang] || GS.en
   const build = p.practice.build
   const at = STEPS[step]
+  const on = () => go(step + 1)
   const next = i < n - 1 ? s.nextPoint : s.finishLesson
   return (
     <div className="k-lesson p-work">
@@ -75,45 +64,20 @@ function Work({ p, i, n, step, go, onNext, onChecked }) {
         <button className="icon-btn small k-back" onClick={() => go(step - 1)} disabled={step === 0} aria-label={s.back}>
           <Icon name="chev" size={18} className="k-prev-ic" /></button>
         <div className="k-segs">{Array.from({ length: n }, (_, j) =>
-          <i key={j} className={j < i ? 'on' : j === i ? 'half' : ''} style={{ '--p': `${10 + step * (build ? 20 : 25)}%` }} />)}</div>
+          <i key={j} className={j < i ? 'on' : j === i ? 'half' : ''} style={{ '--p': `${10 + (90 * step) / (STEPS.length - (build ? 0 : 1))}%` }} />)}</div>
         <span className="k-lesson-of">{ratio(i + 1, n)}</span>
       </div>
       <div key={at} className="k-stage p-stage">
-        {at === 'rule' && <Rule p={p} onDone={() => go(1)} />}
-        {at === 'examples' && <Sentences p={p} onDone={() => go(2)} />}
-        {at === 'meaning' && <Meaning p={p} onDone={() => go(3)} />}
-        {at === 'try' && <Try p={p} onPicked={build ? null : onChecked} onDone={build ? () => go(4) : onNext} next={build ? s.buildIt : next} />}
+        {at === 'see' && <See p={p} onDone={on} />}
+        {at === 'forms' && <Forms p={p} onDone={on} />}
+        {at === 'careful' && <Careful p={p} onDone={on} />}
+        {at === 'examples' && <Deck items={p.examples} onDone={on} next={s.checkYourself} />}
+        {at === 'meaning' && <Meaning p={p} onDone={on} />}
+        {at === 'try' && <Try p={p} onPicked={build ? null : onChecked} onDone={build ? on : onNext} next={build ? s.buildIt : next} />}
         {at === 'build' && <Build x={build} onChecked={onChecked} onDone={onNext} next={next} />}
       </div>
     </div>
   )
-}
-
-// word → the word with the grammar
-function Pairs({ pairs }) {
-  const { lang } = useT()
-  const dir = lang === 'fa' ? 'rtl' : 'ltr'
-  return (
-    <div className="p-pairs">
-      {pairs.map((q, i) => (
-        <div key={i} className="p-pair" dir="ltr">
-          <div><Phrases line={q.from.line} /><small dir={dir}>{own(q.from, lang)}</small></div>
-          <span className="p-arrow" aria-hidden="true">→</span>
-          <div><Phrases line={q.to.line} /><small dir={dir}>{own(q.to, lang)}</small></div>
-        </div>
-      ))}
-    </div>
-  )
-}
-
-// The grammar of a rule, with 〜 for what is around it: 〜たい, これ, 〜から〜まで
-function label(segs) {
-  let out = ''
-  for (const [t,, m] of segs) {
-    if (m === 1) out += t
-    else if (!out.endsWith('〜')) out += '〜'
-  }
-  return out.length > 1 ? out.replace(/〜$/, '') : out
 }
 
 // What does it mean? A wrong pick can be tried again; it doesn't count in the score.
@@ -136,46 +100,6 @@ function Meaning({ p, onDone }) {
     </div>
     {tried.length > 0 && <p className="p-tried" role="status"><b className={found ? 'ok' : 'no'}>{found ? s.right : s.lookAgain}</b></p>}
     {found && <div className="k-actionbar"><button className="btn" onClick={onDone}>{s.nextQuestion}</button></div>}
-  </>
-}
-
-const RulePart = ({ line }) => <span className="p-phrase">{line.flat().map(([t, r, m], i) => (
-  m === 2 ? <s key={i}>{t}</s> : <Jp key={i} segs={[[t, r, m]]} />))}</span>
-
-function Rule({ p, onDone }) {
-  const { lang } = useT()
-  const s = GS[lang] || GS.en
-  const x = p.practice
-  const dir = lang === 'fa' ? 'rtl' : 'ltr'
-  return <>
-    <header className="g-head">
-      <h1 className="jp" lang="ja" dir="ltr">{patternOf(p, lang)}</h1>
-      <p dir={dir}>{meaning(p, lang)}</p>
-    </header>
-    <section className="p-block"><h2>{s.whatItDoes}</h2><Pairs pairs={x.pairs} /></section>
-    <section className="p-block"><h2>{s.theRule}</h2>
-    <p className="p-rule jp" lang="ja" dir="ltr"><RulePart line={x.rule[0]} /> <span className="p-arrow" aria-hidden="true">→</span> <RulePart line={x.rule[1]} /></p>
-    <p className="p-rule-text"><Mixed text={say(x, 'rule', lang)} /></p></section>
-    <section className="p-block"><h2>{s.allForms}</h2>
-      <ul className="p-forms">{x.forms.map((f, i) => <li key={i}><Phrases line={f.line} /><small dir={dir}>{own(f, lang)}</small></li>)}</ul></section>
-    <section className="p-block"><h2>{s.commonMistake}</h2>
-      <div className="p-mistake">
-        <p className="is-no"><Icon name="x" size={18} /><Phrases line={x.mistake.wrong} /></p>
-        <p className="is-ok"><Icon name="check" size={18} /><Phrases line={x.mistake.right} /></p>
-        <p dir={dir}><Mixed text={own(x.mistake, lang)} /></p>
-      </div></section>
-    <button type="button" className="btn-text p-more" onClick={() => openPoint(p, lang)}>{s.moreAbout}</button>
-    <div className="k-actionbar"><button className="btn" onClick={onDone}>{s.seeExamples}</button></div>
-  </>
-}
-
-function Sentences({ p, onDone }) {
-  const { lang } = useT()
-  const s = GS[lang] || GS.en
-  return <>
-    <h1 className="p-title">{s.easyToHard}</h1>
-    <Examples items={p.examples} />
-    <div className="k-actionbar"><button className="btn" onClick={onDone}>{s.checkYourself}</button></div>
   </>
 }
 
