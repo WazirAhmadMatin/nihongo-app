@@ -7,7 +7,7 @@ kana course, kanji section, IT Japanese). Users must join the channel @NihongoLa
 - `backend/`: FastAPI + python-telegram-bot, deployed on Vercel (webhook). Entry `main.py`, bot `bot.py`.
 - `frontend/`: React + Vite Mini App, deployed on Vercel.
 - User progress: Neon Postgres in production (`DATABASE_URL`), SQLite locally and in tests.
-- Reviews: one deck for every kind of item (word, IT word, kanji, kana; grammar next). Ids say the kind
+- Reviews: one deck for every kind of item (word, IT word, kanji, kana, expression, grammar). Ids say the kind
   (`backend/items.py`), all share `userdb.schedule` and the `cards` table; a new kind is one entry in
   `backend/deck.py` and one card face in `frontend/src/review/faces.jsx`.
 - Vocabulary: `backend/data/jlpt_vocab.sqlite` (read-only, shipped with the backend).
@@ -22,7 +22,9 @@ kana course, kanji section, IT Japanese). Users must join the channel @NihongoLa
 - Content checks: `python tools/check_phrases.py`, `python tools/check_it.py`
 - Content sources and their build scripts: `data/kana/kana.txt` → `tools/build_kana.py`;
   `data/grammar/` (books, one file per level, readings) → `tools/build_grammar.py` (needs fugashi, unidic-lite);
-  `data/kanji/content.tsv` → `tools/build_kanji_learn.py`; `data/persian*/` → `tools/load_persian.py`.
+  `data/kanji/content.tsv` → `tools/build_kanji_learn.py`; `data/persian*/` → `tools/load_persian.py`;
+  `backend/data/phrases.json` (channel phrases and the Expressions section) + `data/expressions/` (sets, Persian,
+  Kansai notes) → `tools/build_expressions.py`.
 
 ## Workflow (standing rules from the owner)
 - Never commit to `main` and never force-push it. Branch from `main` → PR → wait for CI → squash-merge.

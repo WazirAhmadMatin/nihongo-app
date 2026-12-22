@@ -136,6 +136,11 @@ export const api = {
   itAnime:     (id, peek = false) => get(`/it/anime/${encodeURIComponent(id)}?v=4${peek ? '&peek=1' : ''}`),
   itAnimePlain: (id, scene, lang) => get(`/it/anime/${encodeURIComponent(id)}/plain/${encodeURIComponent(scene)}?lang=${lang}`),
 
+  // expressions: what people say, in short sets
+  expressions:      ()           => get('/expressions'),
+  expressionSet:    (id)         => get(`/expressions/${encodeURIComponent(id)}`),
+  expressionsFinish:(id, missed) => post(`/expressions/${encodeURIComponent(id)}/finish`, { missed }),
+
   // the alphabet course (hiragana and katakana)
   kana:        ()                        => get('/kana'),
   kanaChoice:  (choice)                  => post('/kana/choice', { choice }),

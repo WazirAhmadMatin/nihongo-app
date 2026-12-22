@@ -1,0 +1,56 @@
+/* Expressions: chapters, the learning card and its dialogue. Lesson and quiz chrome come from kanji.css and kana.css. */
+.x-learned { margin: 0 2px 4px; font-size: 13px; color: var(--hint); }
+.x-chapters { display: grid; gap: 10px; }
+.x-chapter { border: 1px solid var(--edge-soft); border-radius: var(--r-lg); background: var(--surface); }
+.x-chapter > button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 14px; text-align: start; background: none; border: none; color: var(--text); font: inherit; cursor: pointer; }
+.x-glyph { flex: none; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; font-size: 22px; background: var(--sakura-soft); color: var(--sakura); }
+.x-chapter-text { flex: 1; display: grid; gap: 2px; }
+.x-chapter-text b { font: 700 16px var(--display); }
+.x-chapter-text small { font-size: 13px; color: var(--hint); }
+.x-chapter > button .icon { color: var(--hint); transition: transform .2s; transform: rotate(90deg); }
+.x-chapter.is-open > button .icon { transform: rotate(-90deg); }
+.x-sets { list-style: none; margin: 0; padding: 0 10px 10px; display: grid; gap: 6px; }
+
+.x-jp ruby rt { font-size: .5em; color: var(--hint); font-weight: 400; user-select: none; }
+.x-card { display: grid; gap: 12px; padding: 18px 16px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--edge-soft); box-shadow: var(--shadow); text-align: center; }
+.x-phrase { margin: 0; text-wrap: balance; font-family: var(--jp); font-weight: 600; line-height: 1.6; }
+.x-meaning { margin: 0; text-wrap: balance; font: 700 20px/1.4 var(--display); }
+.x-tag { justify-self: center; padding: 2px 10px; border-radius: 99px; font: 600 12px var(--display); background: var(--sun-soft); }
+.x-when { margin: 6px 0 0; font-size: 14.5px; line-height: 1.6; color: var(--hint); text-align: center; }
+.x-card .x-when { margin: 0; }
+.x-sounds { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.x-dialogue { display: grid; gap: 8px; margin-top: 14px; text-align: start; }
+.x-line { justify-self: start; max-width: 88%; padding: 8px 12px; border-radius: 16px; border-start-start-radius: 4px; background: var(--sunken); }
+.x-line.is-me { justify-self: end; border-start-start-radius: 16px; border-start-end-radius: 4px; background: var(--accent-soft); }
+.x-line p { margin: 0; font-size: 17px; line-height: 1.85; }
+.x-line small { display: block; font-size: 13.5px; line-height: 1.5; color: var(--hint); }
+.x-line.is-me small { color: color-mix(in srgb, var(--text) 70%, transparent); }
+.x-gap { display: inline-block; min-width: 72px; padding: 0 10px; margin: 0 3px; border-radius: 8px; text-align: center; line-height: 1.6; border: 2px dashed var(--accent); color: var(--accent); }
+.x-gap.is-filled { border-style: solid; font-weight: 600; }
+.x-forms { display: grid; gap: 6px; margin: 0; padding: 10px 12px; border-radius: var(--r-md); background: var(--sunken); text-align: start; }
+.x-forms div { display: flex; gap: 10px; align-items: baseline; }
+.x-forms dt { flex: none; min-width: 78px; font-size: 13px; color: var(--hint); }
+.x-forms dd { margin: 0; font-size: 16px; }
+.x-warning { margin: 12px 0 0; padding: 10px 12px; border-radius: var(--r-md); background: var(--sun-soft); font-size: 13.5px; line-height: 1.6; text-align: start; }
+.x-card .x-warning, .x-card .x-dialogue { margin: 0; }
+.tango-word:has(.x-jp) { text-wrap: balance; }
+.x-situation { margin: 14px 0; padding: 18px 16px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--edge-soft); text-align: center; font-size: 17px; line-height: 1.6; }
+.x-choices { margin-top: 14px; }
+.x-choices .jp-choice .row-main { font: 500 19px/1.5 var(--jp); direction: ltr; }
+[dir="rtl"] .x-choices .jp-choice .row-main { text-align: right; }
+.x-recap { list-style: none; width: 100%; margin: 4px 0; padding: 0; display: grid; gap: 6px; text-align: start; }
+.x-recap li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 8px; padding: 8px 12px; border-radius: var(--r-md); background: var(--surface); border: 1px solid var(--edge-soft); }
+.x-recap b { justify-self: start; font-size: 17px; font-weight: 500; }
+.x-recap li > span { grid-row: 2; font-size: 13.5px; color: var(--hint); }
+.x-recap .word-voice { grid-row: 1 / 3; grid-column: 2; }
+.x-recap li.is-missed { border-color: var(--wrong); }
+.x-back { transform: scaleX(-1); }
+[dir="rtl"] .x-back { transform: none; }
+.x-card { position: relative; }
+.x-kansai { margin-top: 12px; padding: 10px 12px; border-radius: var(--r-md); border: 1px dashed var(--sakura); text-align: start; display: grid; gap: 2px; }
+.x-card .x-kansai { margin: 0; }
+.x-kansai small { font: 600 12px var(--display); color: var(--sakura); }
+.x-kansai b { font-size: 19px; font-weight: 600; line-height: 1.7; }
+.x-kansai bdi { white-space: nowrap; }
+.x-kansai p { margin: 0; font-size: 13.5px; line-height: 1.7; color: var(--hint); }
+.x-check .k-q-prompt { margin-top: 18px; }

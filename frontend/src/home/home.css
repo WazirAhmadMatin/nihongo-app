@@ -184,6 +184,7 @@ li.is-locked .path-stop { opacity: .55; cursor: default; }
 [data-theme="dark"] .more-glyph { color: var(--accent); }
 .more-glyph .jp { font: 500 24px var(--jp); }
 .kana-tile .more-glyph, .it-tile .more-glyph { background: var(--sky-soft); color: var(--sky); }
+.expr-tile .more-glyph, [data-theme="dark"] .expr-tile .more-glyph { background: var(--sakura-soft); color: var(--sakura); }
 .lv-tile .more-glyph, .grammar-tile .more-glyph { background: var(--sun-soft); color: #b07a00; }
 [data-theme="dark"] .lv-tile .more-glyph, .grammar-tile .more-glyph { color: var(--sun); }
 .more-tile.is-next { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 8px 22px -12px var(--glow); }

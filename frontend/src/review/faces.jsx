@@ -16,6 +16,8 @@ import Jp from '../grammar/Jp'
 import { openPoint } from '../grammar/Point'
 import { meaning, patternOf } from '../grammar/strings'
 import { RS } from './strings'
+import { Dialogue, Jp as Said, Kansai, Warning, phraseSize } from '../expressions/parts'
+import { XS } from '../expressions/strings'
 import '../kanji/kanji.css'
 import './review.css'
 
@@ -121,6 +123,37 @@ function KanaBack({ item }) {
   )
 }
 
+// ── Expressions ────────────────────────────────────────────────────────────────
+function ExpressionFront({ item, open }) {
+  const x = item.expression
+  return (
+    <>
+      <div className="tango-meta"><LevelTag level={x.level} /></div>
+      <div className="tango-word" style={{ fontSize: phraseSize(x.phrase) }}>{open ? <Said segs={x.ruby} /> : <span lang="ja">{x.phrase}</span>}</div>
+    </>
+  )
+}
+
+function ExpressionBack({ item }) {
+  const { lang } = useT()
+  const s = XS[lang] || XS.en
+  const x = item.expression
+  const mine = x[lang] || x.en
+  return (
+    <>
+      <div className="tango-meaning" dir="auto">{mine.meaning}</div>
+      <p className="x-when" dir="auto">{mine.when}</p>
+      <div className="tango-sounds">
+        <WordVoice word={x} label={s.hear} text={s.hear} />
+        <WordVoice word={x} part="sentence" label={s.hearDialogue} text={s.hearDialogue} />
+      </div>
+      <Dialogue x={x} />
+      <Kansai x={x} />
+      <Warning x={x} />
+    </>
+  )
+}
+
 // ── Grammar: a sentence with the grammar left out, then filled in ──────────────
 function GrammarFront({ item, open }) {
   const { lang } = useT()
@@ -153,6 +186,7 @@ function GrammarBack({ item }) {
 }
 
 export const FACES = {
+  expression: { Front: ExpressionFront, Back: ExpressionBack, prompt: s => s.sayExpression },
   word: { Front: WordFront, Back: WordBack },
   it: { Front: WordFront, Back: WordBack },
   kana: { Front: KanaFront, Back: KanaBack, prompt: s => s.sayKana },
