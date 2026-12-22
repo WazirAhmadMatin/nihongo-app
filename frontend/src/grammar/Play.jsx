@@ -170,9 +170,12 @@ function Rule({ p, onDone }) {
         <p className="is-ok"><Icon name="check" size={18} /><Phrases line={x.mistake.right} /></p>
         <p dir={dir}><Mixed text={own(x.mistake, lang)} /></p>
       </div></section>
-    <section className="p-block"><h2>{s.examples}</h2>
-      <ul className="p-forms">{x.real.map(e => <li key={textOf(e.line.flat())}><Phrases line={e.line} /><small dir={dir}>{own(e, lang)}</small><Source x={e.source} /></li>)}
-        {x.real.length < 2 && p.examples.map(e => <li key={e.jp}><Jp segs={e.segs} /><small dir={dir}>{own(e, lang)}</small></li>)}</ul></section>
+    {x.real.length > 0
+      ? <section className="p-block"><h2>{s.realOnes}</h2>
+        <ul className="p-forms">{x.real.map(e => <li key={textOf(e.line.flat())}><Phrases line={e.line} /><small dir={dir}>{own(e, lang)}</small><Source x={e.source} /></li>)}</ul>
+        <p className="p-from">{s.realFrom}</p></section>
+      : <section className="p-block"><h2>{s.examples}</h2>
+        <ul className="p-forms">{p.examples.map(e => <li key={e.jp}><Jp segs={e.segs} /><small dir={dir}>{own(e, lang)}</small></li>)}</ul></section>}
     <button type="button" className="btn-text p-more" onClick={() => openPoint(p, lang)}>{s.moreAbout}</button>
     <div className="k-actionbar"><button className="btn" onClick={onDone}>{s.tryIt}</button></div>
   </>

@@ -163,6 +163,8 @@ def test_the_practice_matches_its_source():
     assert set(points) <= set(grammar.BY_ID)
     text = json.dumps(points, ensure_ascii=False)
     assert not any(bad in text for bad in ("شفاخانه", "جاپان", "افغانستان", "ي", "ك"))
+    ids = [x["source"].get("id") for p in points.values() for x in (*p["real"], *([p["build"]] if "build" in p else []))]
+    assert len(set(ids) - {None}) == len([i for i in ids if i])              # no real sentence twice
 
 
 def test_a_lesson_is_worked_out_when_all_its_points_have_practice(client, user):
