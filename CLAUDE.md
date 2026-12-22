@@ -36,6 +36,8 @@ kana course, kanji section, IT Japanese). Users must join the channel @NihongoLa
 - Persian must be Iranian Persian (فارسی ایران), never Dari. No Dari alternatives next to a word
   (بیمارستان, not "بیمارستان، شفاخانه"; ژاپن, not جاپان). Examples mention Iran, not Afghanistan.
   Use the `persian-reviewer` subagent on new or changed Persian text.
+- Everything new must also work well in Persian: follow the `persian-ux` skill (`.claude/skills/persian-ux`)
+  whenever you add or change anything users see.
 - Copyrighted books are used only as a topic map. All wording (Japanese, English, Persian) must be
   our own; `tools/check_phrases.py` / `check_it.py --book` catch copied 12+ character runs.
 - Kanji rows get `reviewed=1` only after a native speaker checks them.
@@ -49,4 +51,5 @@ kana course, kanji section, IT Japanese). Users must join the channel @NihongoLa
 ## Claude Code setup in this repo
 - `.claude/hooks/guard.py` blocks edits to `.env*` files, lock files and `DEV_MODE=1` in deploy config.
 - `.claude/hooks/run_related_test.py` runs the matching backend test file after each backend edit.
+- `persian-ux` (`.claude/skills/persian-ux`) holds the Persian wording, number and right-to-left rules.
 - `/ship` (`.claude/skills/ship`) runs the release routine above.

@@ -20,6 +20,7 @@ Review only what changed (use `git diff main...` unless told which text to check
 3. **Unnatural or overly literal phrasing** an Iranian reader would notice; wrong register for a learning app.
 4. **Meaning errors**: the Persian doesn't match the Japanese word or sentence.
 5. **Typography**: use the zero-width non-joiner (نیم‌فاصله) in می‌, ها‌, ‌ای etc.; Persian ی and ک, not Arabic ي and ك.
+6. **App style** (`.claude/skills/persian-ux/SKILL.md`): polite شما, «هٔ» not «ه‌ی», «۲ از ۴» not «۲/۴», the agreed terms.
 
 Do not edit files. Report a short list: file, line or id, the current text, the suggested Iranian Persian, and why.
 If nothing needs changing, say so in one line.
