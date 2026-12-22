@@ -16,7 +16,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-import ai, alerts, anime, analytics, deck, gifs, grammar, home, it_japanese, kana, kanji, retention, rewards, romaji, userdb, vocab
+import ai, alerts, anime, analytics, daily, deck, gifs, grammar, grammar_quiz, home, it_japanese, items, kana, kanji, retention, rewards, romaji, userdb, vocab
 import logging
 log = logging.getLogger("api")
 from auth import current_user, DEV_MODE
@@ -172,6 +172,7 @@ class KanjiQuizRequest(BaseModel):
 
 class KanjiQuizAnswerRequest(BaseModel):
     correct: bool
+    kanji: Optional[str] = None       # the kanji asked about: a missed one comes back tomorrow
 
 
 class KanaChoiceRequest(BaseModel):
@@ -380,21 +381,25 @@ def get_me(uid: int = Depends(me)):
     r = rewards.on_open(uid, user)          # first: a Nap Day may keep yesterday in the streak
     levels = userdb.levels(uid, user)       # before the queue: a level that isn't open is put back
     q = deck.queue(uid, limit=0)
+    quizzes = rewards.quizzes_today(uid, user)
+    kanji_step, grammar_step = kanji.today_step(uid), grammar.today_step(uid, levels)
+    today_home = home.summary(uid, user)
     return {
         "user": {k: user[k] for k in ("user_id", "first_name", "level", "new_per_day",
                                       "tz", "public_name", "exam_date", "lang", "romaji")},
         "levels": levels,
         "hearts": userdb.hearts(uid, user),
         "today": {"due": q["due"], "new": q["new"], "kinds": q["kinds"], "done": q["done_today"],
-                  "quizzes": rewards.quizzes_today(uid, user)},
+                  "missed": q["missed"], "quizzes": quizzes},
+        "path": daily.steps(today_home["word"]["done"], q, quizzes, kanji_step, grammar_step),
         "streak": userdb.streak(uid, user),
         "rewards": {k: r.get(k) for k in ("paw", "naps", "rescue", "nap_used", "rank")},
         "new_badges": r["new_badges"],
         "features": {"it": it_japanese.allowed(uid), "admin": is_owner(uid)},
-        "kanji": kanji.today_step(uid),       # the kanji stop of today's path (due, next lesson)
+        "kanji": kanji_step,                  # the kanji stop of today's path (due, next lesson)
         "kana": kana.status(uid),
-        "grammar": grammar.today_step(uid, levels),
-        "home": home.summary(uid, user),
+        "grammar": grammar_step,
+        "home": today_home,
     }
 
 
@@ -433,7 +438,8 @@ class ExplainRequest(BaseModel):
 @app.get("/tutor/status")
 def tutor_status(uid: int = Depends(me)):
     """Can the cat answer free questions today? (No key or no budget left: the app stays scripted.)"""
-    return {"on": ai.enabled(), "left": ai.left_today(uid, "tutor"), "per_day": ai.TUTOR_PER_DAY}
+    return {"on": ai.enabled(), "left": ai.left_today(uid, "tutor"), "per_day": ai.TUTOR_PER_DAY,
+            "help_with": daily.help_with(uid, userdb.lang_of(userdb.get_user(uid)))}
 
 
 @app.post("/tutor/ask")
@@ -443,7 +449,7 @@ def tutor_ask(req: TutorAskRequest, uid: int = Depends(me)):
     user = userdb.get_user(uid)
     w = BY_ID.get(req.word_id) if req.word_id else None
     return ai.ask(uid, req.text, lang=userdb.lang_of(user), level=(user or {}).get("level"), mode=req.mode,
-                  history=[t.model_dump() for t in req.history[-4:]], word=w)
+                  history=[t.model_dump() for t in req.history[-4:]], word=w, learner=daily.learner(uid))
 
 
 _ANSWER_INDEX: dict = {}
@@ -469,10 +475,12 @@ def _word_by_answer(text: str, mode: str, lang: str, near: dict) -> Optional[dic
 @app.post("/quiz/explain")
 def quiz_explain(req: ExplainRequest, uid: int = Depends(me)):
     """"Why?" after a wrong answer: a short AI explanation, or {"text": null} (the app keeps its own)."""
+    lang = userdb.lang_of(userdb.get_user(uid))
+    if grammar_quiz.is_point(req.word_id) and req.mode in grammar_quiz.MODES:
+        return ai.explain_grammar(uid, grammar.BY_ID[req.word_id], req.mode, (req.picked or "")[:200], lang)
     w = BY_ID.get(req.word_id)
     if not w or req.mode not in QUIZ_MODES:
         raise HTTPException(404, "Unknown word.")
-    lang = userdb.lang_of(userdb.get_user(uid))
     picked = (req.picked or "")[:80]
     return ai.explain(uid, w, req.mode, picked, _word_by_answer(picked, req.mode, lang, w), lang)
 
@@ -751,6 +759,8 @@ def kanji_cards(scope: str = "learned", count: int = 20, uid: int = Depends(me))
 def kanji_quiz_answer(req: KanjiQuizAnswerRequest, uid: int = Depends(me)):
     """A kanji quiz answer: a wrong one costs a heart, like the word quizzes."""
     h = userdb.hearts(uid) if req.correct else userdb.change_hearts(uid, -1)
+    if not req.correct and req.kanji in kanji.K:
+        userdb.comes_back(uid, items.kanji_id(req.kanji), add=False)      # only kanji already learned
     return {"hearts": h}
 
 
@@ -853,16 +863,24 @@ def _make_card(uid: int, q: dict, index: int) -> dict:
     """Build question number index+1 of this quiz: {"payload": what the app shows, "current": the
     word and its options, kept to check the answer}."""
     order = q.get("order") or []
-    mode = quiz_mode(q, index)
     wid = order[index] if index < len(order) else random.choice(q["pool"])   # small pool: repeat
-    w = BY_ID[wid]
     lang = q.get("lang", "en")
+    base = {"card_number": index + 1, "quiz_total": q["total"], "time_limit": q["time_limit"],
+            "first_time": not userdb.has_met(uid, wid)}          # a wrong answer then costs no heart
+    if grammar_quiz.is_point(wid):
+        g = grammar_quiz.make(uid, wid, lang)
+        choices = g["choices"]
+        return {"payload": {**base, **g["card"], "choices": [c["text"] for c in choices],
+                            **({"choice_segs": [c["segs"] for c in choices]} if g["mode"] == "grammar" else {}),
+                            "reveal": {"answer": g["answer"], "why": [c["why"] for c in choices],
+                                       "word": grammar_quiz.brief(grammar.BY_ID[wid], lang)}},
+                "current": {"word_id": wid, "mode": g["mode"], "card": g["card"], "answer": g["answer"], "choices": choices}}
+    mode = quiz_mode(q, index)
+    w = BY_ID[wid]
     # Never the same layout twice in a row: the right answer moves, earlier wrong options are swapped
     choices = make_choice_details(w, mode, last=userdb.last_choices(uid, wid, mode), lang=lang)
     userdb.save_last_choices(uid, wid, mode, choices)
-    payload = {"card_number": index + 1, "quiz_total": q["total"], "time_limit": q["time_limit"],
-               "first_time": not userdb.has_met(uid, wid),       # a wrong answer then costs no heart
-               **card_payload(w, mode, lang), "choices": [c["text"] for c in choices],
+    payload = {**base, **card_payload(w, mode, lang), "choices": [c["text"] for c in choices],
                **({"roma": quiz_romaji(w, mode, choices)} if w["level"] == "N5" else {}),
                # what the app needs to mark the answer the moment it is tapped (the server still records
                # and checks it); a determined user could read this, which is fine for a study quiz
@@ -917,6 +935,7 @@ def next_card(uid: int, q: dict) -> dict:
     return card
 
 
+TODAY_GRAMMAR = 3      # grammar questions in the path's quiz, at most
 TODAY_MIN = 4          # fewer words met today: the path's quiz is the usual one at the user's level
 
 
@@ -941,8 +960,10 @@ def words_around(uid: int, word_id: str, n: int = 6) -> list[str]:
 
 @app.post("/quiz/start")
 def quiz_start(req: QuizStartRequest, uid: int = Depends(me)):
-    if req.mode not in QUIZ_MODES:
-        raise HTTPException(400, f"mode must be one of {', '.join(QUIZ_MODES)}")
+    if req.mode not in (*QUIZ_MODES, "grammar"):
+        raise HTTPException(400, f"mode must be one of {', '.join(QUIZ_MODES)}, grammar")
+    if req.mode == "grammar" and (req.trial or req.test or req.rescue):
+        raise HTTPException(400, "This quiz is about words.")
     if req.trial:                # the Final Trial has fixed rules, and one try a month
         try:
             t = rewards.start_trial(uid)
@@ -975,10 +996,24 @@ def quiz_start(req: QuizStartRequest, uid: int = Depends(me)):
         card = next_card(uid, q)
         userdb.save_quiz(uid, q)
         return card
+    points = []                               # grammar in this quiz: only points already studied
+    if req.mode == "grammar":
+        points = grammar_quiz.studied(uid)
+        if req.missed_only:
+            points = [i for i in points if i in wrong]
+        if not points:
+            raise HTTPException(404, "No grammar to ask yet. Finish a grammar lesson first.")
+    elif req.today:
+        points = grammar_quiz.met_today(uid)[:TODAY_GRAMMAR]
+    elif req.missed_only and req.mode == "meaning" and not req.level:
+        points = [i for i in grammar_quiz.studied(uid) if i in wrong]
     today_ids = userdb.met_today(uid) if req.today else words_around(uid, req.around) if req.around else []
-    if len(today_ids) >= TODAY_MIN:             # the daily path's quiz: today's words (else the usual quiz)
+    if req.mode == "grammar":
+        words = []
+        req = req.model_copy(update={"total": min(req.total, len(points)), "level": None, "topic": None})
+    elif len(today_ids) >= TODAY_MIN:             # the daily path's quiz: today's words (else the usual quiz)
         words = [BY_ID[wid] for wid in today_ids]
-        req = req.model_copy(update={"total": min(req.total, len(words)), "level": None, "topic": None,
+        req = req.model_copy(update={"total": min(req.total, len(words) + len(points)), "level": None, "topic": None,
                                      "missed_only": False})
     elif req.missed_only:
         words = [w for wid in wrong if (w := BY_ID.get(wid))]
@@ -987,8 +1022,8 @@ def quiz_start(req: QuizStartRequest, uid: int = Depends(me)):
     else:
         words = filter_words(req.level, req.topic)
     words = in_open(uid, words)               # "all levels" means the open ones
-    pool = mode_pool(words, req.mode)
-    if not pool:
+    pool = mode_pool(words, req.mode) if words else []
+    if not pool and not points:
         if req.mode == "cloze":
             raise HTTPException(404, "No fill-in-the-blank sentences for this selection yet.")
         if req.missed_only:
@@ -997,12 +1032,16 @@ def quiz_start(req: QuizStartRequest, uid: int = Depends(me)):
     total = max(1, min(req.total, 100))
     history = userdb.quiz_history(uid)
     ids = [w["id"] for w in pool]
+    if req.today and points and ids:          # words first, the grammar of the day at the end
+        order = quiz_order(ids, history, max(1, total - len(points)), False, wrong) + points
+        total = min(total, len(order))
+    else:
+        order = quiz_order(ids + points, history, total, req.missed_only, wrong)
+    ids += points
     q = {"mode": req.mode, "lang": userdb.lang_of(userdb.get_user(uid)), "pool": ids, "total": total,
-         "order": quiz_order(ids, history, total, req.missed_only, wrong),
-         "time_limit": max(0, min(req.time_limit or 0, 300)),
+         "order": order, "time_limit": max(0, min(req.time_limit or 0, 300)),
          "done": 0, "correct": 0, "streak": 0, "seen": [], "history": [],
-         "wrong": {k: v for k, v in wrong.items() if k in BY_ID}, "current": None}
-    order = q["order"]
+         "wrong": {k: v for k, v in wrong.items() if k in BY_ID or k in points}, "current": None}
     q["missed_before"] = {wid: 1 for wid in order if wid in wrong}     # for Comeback Cat
     q["level"] = req.level.upper() if req.level and not req.missed_only and req.topic is None else None
     q["path_level"] = req.level.upper() if req.level and not req.missed_only else None   # level medals
@@ -1027,8 +1066,12 @@ def quiz_progress(level: Optional[str] = None, topic: Optional[int] = None, mode
     wrong = [w for wid in userdb.wrong_counts(uid) if (w := BY_ID.get(wid))
              and (not level or w["level"] == level.upper())]
     to_fix = len(mode_pool(in_open(uid, wrong), mode))
+    points = grammar_quiz.studied(uid)
+    if mode == "meaning" and not level:
+        missed = userdb.wrong_counts(uid)
+        to_fix += sum(i in missed for i in points)
     return {"seen": seen, "total": len(ids), "missed": sum(1 for i in ids if i in history and not history[i][1]),
-            "to_fix": to_fix}
+            "to_fix": to_fix, "grammar": len(points)}
 
 
 @app.post("/quiz/answer")
@@ -1036,10 +1079,15 @@ def quiz_answer(req: AnswerRequest, uid: int = Depends(me)):
     q = userdb.load_quiz(uid)
     if not q or not q.get("current"):
         raise HTTPException(400, "No active quiz. Start a new one.")
-    w, mode = BY_ID[q["current"]["word_id"]], quiz_mode(q, q["done"])
-    choices = q["current"]["choices"]
-    lang = q.get("lang", "en")
-    answer = answer_of(w, mode, lang)
+    cur, lang = q["current"], q.get("lang", "en")
+    choices, point = cur["choices"], grammar.BY_ID.get(cur["word_id"])
+    if point:                                              # a grammar question (grammar_quiz.py)
+        w, mode, answer = grammar_quiz.brief(point, lang), cur["mode"], cur["answer"]
+        shown, brief, full = cur["card"], w, w
+    else:
+        w, mode = BY_ID[cur["word_id"]], quiz_mode(q, q["done"])
+        answer = answer_of(w, mode, lang)
+        shown, brief, full = card_payload(w, mode, lang), _brief(w), public(w)
     timed_out = bool(req.timed_out)
     ok = (not timed_out) and norm(req.answer or "") == norm(answer)
     first_time = not userdb.has_met(uid, w["id"])          # never met before: a wrong guess costs no heart
@@ -1052,6 +1100,8 @@ def quiz_answer(req: AnswerRequest, uid: int = Depends(me)):
     else:
         q["streak"] = 0
         q["wrong"][w["id"]] = q["wrong"].get(w["id"], 0) + 1
+    # a miss is in tomorrow's flashcards (a word of a level that isn't open yet waits for it)
+    back = not ok and userdb.comes_back(uid, w["id"], add=not point and w["level"] in open_levels(uid))
     # explanations for every option, for the answer feedback and the review
     detailed = []
     for c in choices:
@@ -1059,7 +1109,7 @@ def quiz_answer(req: AnswerRequest, uid: int = Depends(me)):
         detailed.append({"text": c["text"], "correct": c["correct"], "why": c["why"],
                          "word": _brief(cw) if cw and not c["correct"] else None})
     q["history"].append({
-        "n": q["done"], "card": card_payload(w, mode, lang), "word": _brief(w), "answer": answer,
+        "n": q["done"], "card": shown, "word": brief, "answer": answer, "back": back,
         "picked": None if timed_out else req.answer, "correct": ok, "timed_out": timed_out,
         "ms": max(0, min(int(req.ms or 0), 600000)), "choices": detailed, "first_time": first_time,
     })
@@ -1070,7 +1120,7 @@ def quiz_answer(req: AnswerRequest, uid: int = Depends(me)):
     finished = q["done"] >= q["total"]
     out_of_hearts = heart["hearts"] <= 0 and not q.get("free")      # can't start another quiz yet
     result = {
-        "correct": ok, "answer": answer, "word": public(w), "choices": detailed, "timed_out": timed_out,
+        "correct": ok, "answer": answer, "word": full, "choices": detailed, "timed_out": timed_out,
         "streak": q["streak"], "quiz_done": q["done"], "quiz_total": q["total"],
         "quiz_correct": q["correct"], "finished": finished,
         "hearts": heart, "out_of_hearts": out_of_hearts, "first_time": first_time,
@@ -1215,9 +1265,6 @@ def due_reminders(user: dict) -> list[tuple[str, dict]]:
             out.append(("nap_note", {"n": st["current"]}))
         if rescue and morning and rewards._once(c, uid, f"msg:rescue:{day}"):
             out.append(("rescue_open", {"n": rescue["streak"], "cost": rescue["cost"], "tier": rescue["tier"]}))
-        kdue = kanji.due_count(uid)
-        if kdue and now >= (user.get("reminder_time") or "20:00") and rewards._once(c, uid, f"msg:kanji:{day}"):
-            out.append(("kanji_due", {"n": kdue}))
         if not st["studied_today"] and st["current"] >= 1:
             if now >= LAST_CALL and rewards._once(c, uid, f"msg:last:{day}"):
                 rewards._once(c, uid, f"msg:risk:{day}")       # no evening message after the last call
@@ -1229,6 +1276,12 @@ def due_reminders(user: dict) -> list[tuple[str, dict]]:
             # the daily reminder set in the first run (no streak yet: the streak message covers the rest)
             w = home.word_of_day(uid, user)
             out.append(("daily", {"m": home.minutes_of(user.get("new_per_day")), "word": w["kanji"]}))
+        evening = now >= (user.get("reminder_time") or "20:00")
+        if evening and kanji.due_count(uid) and rewards._once(c, uid, f"msg:kanji:{day}"):
+            # kanji are waiting: say what the whole deck holds, but never as a second message
+            if not any(k in ("risk", "last_call", "daily") for k, _ in out):
+                q = deck.queue(uid, limit=0)
+                out.append(("deck_due", {"n": q["due"], "missed": q["missed"]}))
     return out
 
 
@@ -1258,9 +1311,9 @@ async def run_reminders(request: Request, key: Optional[str] = None):
                 if kind == "rescue_open":
                     text = tr(user, kind, n=v["n"], cost=v["cost"], task=tr(user, "rescue_" + v["tier"]))
                     button = bot.open_app_button(user, tr(user, "save_streak"))
-                elif kind == "kanji_due":
-                    text = tr(user, kind, n=v["n"])
-                    button = bot.open_app_button(user, tr(user, "kanji_btn"), "#kanji")
+                elif kind == "deck_due":
+                    text = tr(user, kind, n=v["n"]) + (tr(user, "deck_missed", n=v["missed"]) if v["missed"] else "")
+                    button = bot.open_app_button(user, tr(user, "start_reviews"), "#review")
                 elif kind == "daily":
                     text = tr(user, kind, m=v["m"], word=v["word"])
                     button = bot.open_app_button(user, tr(user, "daily_btn"))

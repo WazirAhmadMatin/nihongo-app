@@ -179,8 +179,8 @@ def test_kanji_reminder_once_a_day(client, user):
         c.execute("UPDATE users SET reminder_time='00:00' WHERE user_id=?", (uid,))
     u = userdb.get_user(uid)
     kinds = [k for k, _ in main.due_reminders(u)]
-    assert "kanji_due" in kinds
-    assert "kanji_due" not in [k for k, _ in main.due_reminders(u)]
+    assert "deck_due" in kinds
+    assert "deck_due" not in [k for k, _ in main.due_reminders(u)]
 
 
 def test_practice_questions_are_sound():

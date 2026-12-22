@@ -725,12 +725,50 @@ def record_quiz(user_id: int, word_id: str, correct: bool, kind: str = "quiz"):
         _log(c, user_id, word_id, today(user), kind, None, int(correct))
 
 
+MISS_KEEPS = 0.4             # of the card's interval: a right answer the next day brings it back to about where it was
+
+
+def comes_back(user_id: int, item_id: str, add: bool = True) -> bool:
+    """A wrong quiz answer: the item is in the review deck by tomorrow. True if it will be.
+    A card due later moves to tomorrow with a shorter interval (once: a second miss the same day changes
+    nothing). A word with no card yet gets one, up to the day's number of new words, so one hard quiz
+    can't bury the next day. add=False: only move a card that is there."""
+    user = get_user(user_id) or ensure_user(user_id)
+    day = today(user)
+    tomorrow = (day + timedelta(days=1)).isoformat()
+    with _lock, conn() as c:
+        card = _card(c, user_id, item_id)
+        if card:
+            if (card["due"] or "") > tomorrow:
+                c.execute("UPDATE cards SET due=?, ivl=? WHERE user_id=? AND word_id=?",
+                          (tomorrow, round(max(1.0, card["interval"] * MISS_KEEPS), 2), user_id, item_id))
+            return True
+        if not add:
+            return False
+        key = f"missed_new:{day.isoformat()}"
+        row = c.execute("SELECT value FROM counters WHERE user_id=? AND key=?", (user_id, key)).fetchone()
+        if (row[0] if row else 0) >= (user["new_per_day"] or 0):
+            return False
+        c.execute("""INSERT INTO counters(user_id, key, value) VALUES (?,?,1)
+                     ON CONFLICT(user_id, key) DO UPDATE SET value=counters.value+1""", (user_id, key))
+    return add_card(user_id, item_id, days=1)
+
+
+def latest_wrong(user_id: int, ids: list) -> set:
+    """Those of these items whose latest answer was wrong"""
+    with conn() as c:
+        return {i for i, ok in _latest(c, user_id, ids).items() if not ok}
+
+
 def new_words(user_id: int, user: dict) -> list[dict]:
     """The new words still to learn today, at the user's level (the review deck itself: deck.py)"""
     day = today(user).isoformat()
     with conn() as c:
         row = c.execute("SELECT new_words FROM activity WHERE user_id=? AND day=?", (user_id, day)).fetchone()
-        left = max(0, (user["new_per_day"] or 0) - ((row[0] if row else 0) or 0))
+        # words already waiting as cards but never studied (missed in a quiz, added by hand) are new words too
+        waiting = c.execute("SELECT COUNT(*) FROM cards WHERE user_id=? AND kind='word' AND due<=? AND reps=0 "
+                            "AND lapses=0 AND last_review IS NULL", (user_id, day)).fetchone()[0]
+        left = max(0, (user["new_per_day"] or 0) - ((row[0] if row else 0) or 0) - waiting)
         if not left:
             return []
         known = {r[0] for r in c.execute("SELECT word_id FROM cards WHERE user_id=?", (user_id,))}
@@ -738,7 +776,7 @@ def new_words(user_id: int, user: dict) -> list[dict]:
 
 
 # reviews rows about words (kanji and kana answers are in the same log)
-WORD_ANSWERS = "kind NOT IN ('srs:kanji', 'srs:kana', 'srs:grammar')"
+WORD_ANSWERS = "kind NOT IN ('srs:kanji', 'srs:kana', 'srs:grammar', 'quiz:grammar', 'quiz:grammar_meaning')"
 WORD_CARDS = "kind IN ('word', 'it')"
 
 

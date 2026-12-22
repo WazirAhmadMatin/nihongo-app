@@ -156,7 +156,7 @@ export default function ReviewTab({ onDone, onQuiz, kinds = null }) {
     setQueue(q => {
       const rest = q.slice(1)
       // "Again": see it once more a few cards later
-      if (g === 0) rest.splice(Math.min(rest.length, 4), 0, { ...item, is_new: false, interval: 0 })
+      if (g === 0) rest.splice(Math.min(rest.length, 4), 0, { ...item, is_new: false, missed: false, interval: 0 })
       return rest
     })
     // save in the background; if it fails, say so and put the card back
@@ -243,6 +243,8 @@ export default function ReviewTab({ onDone, onQuiz, kinds = null }) {
       </div>
 
       {heartToast > 0 && <div key={heartToast} className="heart-toast" role="status">+1 <span className="toast-heart">❤️</span> {t('heartEarned')}</div>}
+      {/* a mistake from last time (a quiz or a review), back to be put right */}
+      {item.missed && !teach && <p className="rv-missed">{rs.missed}</p>}
       {item.kind === 'kanji' ? (
         <KanjiCard key={`${item.id}-${session.done}`} item={item} onGrade={r => gradeChecks(item, r)} onNext={r => afterChecks(item, r)} />
       ) : <>

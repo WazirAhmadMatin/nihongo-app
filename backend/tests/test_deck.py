@@ -44,7 +44,7 @@ def test_one_deck_holds_every_kind(client, user):
     kinds = d["kinds"]
     assert kinds["kana"] == 5 and kinds["kanji"] == 1 and kinds["word"] >= 1 and d["due"] == sum(kinds.values()) == len(due)
     assert client.get("/me", headers=h).json()["today"] | {"done": 0, "quizzes": 0} == \
-        {"due": d["due"], "new": d["new"], "kinds": kinds, "done": 0, "quizzes": 0}
+        {"due": d["due"], "new": d["new"], "missed": 0, "kinds": kinds, "done": 0, "quizzes": 0}
     by = {x["id"]: x for x in d["items"]}
     # each card is tied to the others: the word to its kanji, the kanji to its words
     assert {"id": "K:日", "in_cards": True}.items() <= next(x for x in by[word["id"]]["links"] if x["label"] == "日").items()

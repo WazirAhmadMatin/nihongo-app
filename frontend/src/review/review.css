@@ -23,3 +23,6 @@
 .rv-checks { margin-top: 14px; }
 .k-graded.ok .rv-link b, .k-graded.no .rv-link b { color: var(--text); }
 .k-graded .rv-links + .btn { margin-top: 10px; }
+
+/* a card answered wrong last time, back again */
+.rv-missed { width: fit-content; margin: 0 auto 10px; padding: 4px 12px; border-radius: 99px; background: var(--coral-soft, var(--sunken)); color: var(--text); font-size: 13px; }

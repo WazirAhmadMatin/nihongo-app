@@ -19,6 +19,8 @@ import { wordLink } from '../lookup'
 import Icon from '../Icon'
 import ResultTicket from './ResultTicket'
 import { navigate } from '../hooks/useTelegram'
+import Jp from '../grammar/Jp'
+import '../grammar/grammar.css'
 
 // What the quiz paid in paw points: score, then the bonus (or cut) for its length and timer
 function PawEarned({ paw, total, secs, pct, have, refillCost, stopped }) {
@@ -52,7 +54,8 @@ const secs = ms => Math.max(1, Math.round(ms / 1000))        // whole seconds, n
 function Asked({ card }) {
   if (card.mode === 'reverse') return <span style={{ fontSize: 17, fontWeight: 600 }}>{card.meaning ?? card.english}</span>
   if (card.mode === 'cloze') return <span className="jp" dir="ltr" style={{ fontSize: 18 }}>{card.sentence}</span>
-  return <span className="jp">{card.kanji}</span>
+  if (card.mode === 'grammar') return <Jp segs={card.segs} blank />
+  return <span className="jp" lang="ja" dir="ltr">{card.kanji}</span>
 }
 
 // Column chart: seconds per question. Blue = right, orange = wrong, hatched = out of time.
@@ -139,7 +142,8 @@ function TimeChart({ history, limit, onPick }) {
 function AnswerRow({ h, refEl, open, onToggle }) {
   const { t, lang } = useT()
   const state = h.timed_out ? 'late' : h.correct ? 'right' : 'wrong'
-  const jpOpt = h.card.mode !== 'meaning'
+  const jpOpt = !['meaning', 'grammar_meaning'].includes(h.card.mode)
+  const isGrammar = h.word.kind === 'grammar'
   return (
     <div className={`ans ans-${state} ${open ? 'is-open' : ''}`} ref={refEl}>
       <button className="ans-head" aria-expanded={open} onClick={onToggle}>
@@ -150,7 +154,8 @@ function AnswerRow({ h, refEl, open, onToggle }) {
           <span className="ans-word"><Asked card={h.card} /></span>
           {/* the right answer, in full */}
           <span className="ans-sub">
-            {h.card.mode === 'reverse' ? (
+            {h.card.mode === 'grammar' ? <><bdi className="jp">{h.word.kanji}</bdi>{' · '}{meaningOf(h.word, lang)}</>
+              : h.card.mode === 'reverse' ? (
               <><bdi className="jp">{h.word.kanji}</bdi>{h.word.reading && h.word.reading !== h.word.kanji && <>{' · '}<bdi className="jp">{h.word.reading}</bdi></>}</>
             ) : (
               <>{h.word.reading && h.word.reading !== h.word.kanji && <><bdi className="jp">{h.word.reading}</bdi>{' · '}</>}{meaningOf(h.word, lang)}</>
@@ -167,7 +172,7 @@ function AnswerRow({ h, refEl, open, onToggle }) {
       </button>
       {open && (
         <div className="ans-more">
-          <div className="ans-voice"><WordVoice word={h.word} label={t('listen')} /><AnimeButton word={h.word} />
+          <div className="ans-voice">{!isGrammar && <><WordVoice word={h.word} label={t('listen')} /><AnimeButton word={h.word} /></>}
             <button type="button" className="word-voice is-pill" aria-label={t('moreLabel')} {...wordLink(h.word)}>
               <Icon name="book" size={18} /><span>{t('moreBtn')}</span></button></div>
           <ul className="ans-opts">
@@ -196,21 +201,25 @@ function AnswerRow({ h, refEl, open, onToggle }) {
   )
 }
 
-// The words missed, right on the results: see them once more, hear them, and keep them as flashcards
+// What was missed, right on the results: see it once more, hear it. Missed items are in tomorrow's
+// flashcards already (the server says which: `back`); the button adds the few that didn't fit.
 function ToRemember({ words }) {
   const { t, lang } = useT()
   const [added, setAdded] = useState(null)          // null | 'busy' | 'done'
   const seen = new Set()
-  const list = words.filter(h => !seen.has(h.word.id) && seen.add(h.word.id)).slice(0, 6)
+  const all = words.filter(h => !seen.has(h.word.id) && seen.add(h.word.id))
+  const list = all.slice(0, 6)
+  const back = all.filter(h => h.back).length
+  const left = list.filter(h => !h.back && h.word.kind !== 'grammar')
   async function addAll() {
     setAdded('busy')
-    await Promise.all(list.map(h => api.addReview(h.word.id, true).catch(() => null)))   // due tomorrow: today stays done
+    await Promise.all(left.map(h => api.addReview(h.word.id, true).catch(() => null)))   // due tomorrow: today stays done
     setAdded('done')
     api.event('quiz_add_cards')
   }
   return (
     <section className="remember rv" style={{ '--d': '.8s' }}>
-      <h3 className="remember-title">{t('toRemember')}</h3>
+      <h3 className="remember-title">{t(list.some(h => h.word.kind === 'grammar') ? 'toRememberAll' : 'toRemember')}</h3>
       <ul>
         {list.map(h => (
           <li key={h.word.id}>
@@ -219,12 +228,13 @@ function ToRemember({ words }) {
               {h.word.reading && h.word.reading !== h.word.kanji && <span className="remember-read jp" lang="ja" dir="ltr">{h.word.reading}</span>}
             </span>
             <span className="remember-mean" dir="auto">{meaningOf(h.word, lang)}</span>
-            <WordVoice word={h.word} label={t('listen')} />
+            {h.word.kind !== 'grammar' && <WordVoice word={h.word} label={t('listen')} />}
           </li>
         ))}
       </ul>
-      {added === 'done' ? <p className="remember-added" role="status">{t('addedCards')}</p>
-        : <button className="btn-plain remember-add" disabled={added === 'busy'} onClick={addAll}>{t('addAllCards', list.length)}</button>}
+      {back > 0 && <p className="remember-added">{t('missedTomorrow', back)}</p>}
+      {left.length === 0 ? null : added === 'done' ? <p className="remember-added" role="status">{t('addedCards')}</p>
+        : <button className="btn-plain remember-add" disabled={added === 'busy'} onClick={addAll}>{t('addAllCards', left.length)}</button>}
     </section>
   )
 }
@@ -264,7 +274,7 @@ export default function QuizEnd({ summary, rewards, paw, pawTotal, onAgain, onRe
   const newMisses = mistakes.filter(h => h.first_time).length
   const mostlyNew = mistakes.length > 0 && newMisses * 2 >= mistakes.length
   const mood = s.pct >= 80 ? 'proud' : s.pct >= 60 || mostlyNew ? 'unsure' : 'cry'
-  const caption = s.pct < 60 && mostlyNew ? 'cat_new' : `cat_${mood}`
+  const caption = s.pct < 60 && mostlyNew ? (s.mode === 'grammar' ? 'cat_unsure' : 'cat_new') : `cat_${mood}`
   const pace = []
   if (s.avg_ms) pace.push(t('avgPace', Number(secs(s.avg_ms))))
   if (s.timed_out) pace.push(t('ranOut', s.timed_out))

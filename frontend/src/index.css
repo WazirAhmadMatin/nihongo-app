@@ -1962,7 +1962,16 @@ main > .screen, main > .empty { animation: screen-in .22s ease-out both; }
 .qm-card.t-coral { background: color-mix(in srgb, var(--coral) 8%, var(--surface)); }
 .qm-card.t-sun   { background: color-mix(in srgb, var(--sun) 12%, var(--surface)); }
 .qm-card.t-sky   { background: color-mix(in srgb, var(--sky) 9%, var(--surface)); }
+.qm-card.t-mint  { background: color-mix(in srgb, var(--mint) 9%, var(--surface)); }
 .qm-card:disabled { opacity: .6; }
+.qm-text { display: flex; flex-direction: column; gap: 2px; }
+.qm-card.is-wide { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 14px; min-height: 0; }
+.qm-card.is-wide .qm-art { flex: none; margin: 0; }
+/* a grammar question in the quiz */
+.quiz-g-line { margin: 20px 0 6px; font-size: 22px; text-align: center; }
+.quiz-g-line .g-jp { line-height: 2; }
+.quiz-g-found { display: grid; justify-items: center; gap: 4px; margin-top: 12px; text-align: center; }
+.quiz-g-found .word-voice { margin-top: 6px; }
 .qm-art { margin-bottom: 6px; }
 .qm-art img { width: 56px; height: 56px; border-radius: 50%; display: block; }
 .qm-card b { font: 700 17px var(--display); line-height: 1.2; }
