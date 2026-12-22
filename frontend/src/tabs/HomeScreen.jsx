@@ -381,6 +381,8 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
           sub={kana?.finished ? AS[lang].entryDone : AS[lang].entrySub} onClick={() => onOpen('kana')} />}
         <Tile glyph={<span className="jp" lang="ja">漢</span>} cls="kanji-tile" title={t('kanjiEntry')}
           sub={t('kanjiSub')} onClick={() => onOpen('kanji')} />
+        {!kana?.first && <Tile glyph={<span className="jp" lang="ja">話</span>} cls="expr-tile" title={t('exprEntry')}
+          sub={t('exprSub')} onClick={() => onOpen('expressions')} />}
         {/* medals wait until the first week is over, unless the goal is above the open levels */}
         {(!home?.promise || (/^N[1-4]$/.test(home?.goal || '') && !me?.levels?.unlocked?.includes(home.goal))) && <LevelStep me={me} onOpen={onOpen} />}
         {me?.features?.it && <Tile glyph="IT" cls="it-tile" title={<span className="jp" lang="ja">しごとの日本語</span>} sub={t('itSub')} onClick={() => onOpen('it')} />}

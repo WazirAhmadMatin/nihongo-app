@@ -1,0 +1,34 @@
+// Pieces shared by the Expressions section and the review card of an expression
+import { useT } from '../i18n'
+import './expressions.css'
+
+// [[text, reading], …] with furigana over the kanji
+export function Jp({ segs }) {
+  return <span className="jp x-jp" lang="ja" dir="ltr">{segs.map(([s, r], i) => (r ? <ruby key={i}>{s}<rt>{r}</rt></ruby> : <span key={i}>{s}</span>))}</span>
+}
+
+// Long expressions get smaller letters, so they stay on one or two lines
+export const phraseSize = p => (p.length <= 6 ? 40 : p.length <= 10 ? 32 : p.length <= 15 ? 26 : 22)
+
+// The short dialogue: the narrator on one side, the others on the other. gap: { line, before, after } hides the expression.
+export function Dialogue({ x, gap = null, filled = null, translate = true }) {
+  const { lang } = useT()
+  return (
+    <div className="x-dialogue">
+      {x.dialogue.map((ln, i) => (
+        <div key={i} className={`x-line ${ln.who === 'main' ? 'is-me' : ''}`}>
+          <p>{gap?.line === i
+            ? <>{gap.before.length > 0 && <Jp segs={gap.before} />}<span className={`x-gap jp ${filled ? 'is-filled' : ''}`} lang="ja">{filled || '？'}</span><Jp segs={gap.after} /></>
+            : <Jp segs={ln.ruby} />}</p>
+          {translate && <small dir="auto">{ln[lang] || ln.en}</small>}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+export function Warning({ x }) {
+  const { lang } = useT()
+  const text = (x[lang] || x.en).warning
+  return text ? <p className="x-warning" dir="auto">⚠️ {text}</p> : null
+}

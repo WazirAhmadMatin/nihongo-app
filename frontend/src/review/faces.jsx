@@ -13,6 +13,8 @@ import Question from '../kanji/Question'
 import { KS } from '../kanji/strings'
 import { play, preload } from '../kana/audio'
 import { RS } from './strings'
+import { Dialogue, Jp, Warning, phraseSize } from '../expressions/parts'
+import { XS } from '../expressions/strings'
 import '../kanji/kanji.css'
 import './review.css'
 
@@ -117,7 +119,38 @@ function KanaBack({ item }) {
   )
 }
 
+// ── Expressions ────────────────────────────────────────────────────────────────
+function ExpressionFront({ item, open }) {
+  const x = item.expression
+  return (
+    <>
+      <div className="tango-meta"><LevelTag level={x.level} /></div>
+      <div className="tango-word" style={{ fontSize: phraseSize(x.phrase) }}>{open ? <Jp segs={x.ruby} /> : <span lang="ja">{x.phrase}</span>}</div>
+    </>
+  )
+}
+
+function ExpressionBack({ item }) {
+  const { lang } = useT()
+  const s = XS[lang] || XS.en
+  const x = item.expression
+  const mine = x[lang] || x.en
+  return (
+    <>
+      <div className="tango-meaning" dir="auto">{mine.meaning}</div>
+      <p className="x-when" dir="auto">{mine.when}</p>
+      <div className="tango-sounds">
+        <WordVoice word={x} label={s.hear} text={s.hear} />
+        <WordVoice word={x} part="sentence" label={s.hearDialogue} text={s.hearDialogue} />
+      </div>
+      <Dialogue x={x} />
+      <Warning x={x} />
+    </>
+  )
+}
+
 export const FACES = {
+  expression: { Front: ExpressionFront, Back: ExpressionBack, prompt: s => s.sayExpression },
   word: { Front: WordFront, Back: WordBack },
   it: { Front: WordFront, Back: WordBack },
   kana: { Front: KanaFront, Back: KanaBack, prompt: s => s.sayKana },

@@ -1,9 +1,10 @@
 // Words of the review deck's cards (the deck's own texts are in i18n.jsx, the kanji checks' in kanji/strings.js)
 export const RS = {
   en: {
-    kind: { word: 'Word', it: 'IT word', kanji: 'Kanji', kana: 'Letter' },
+    kind: { word: 'Word', it: 'IT word', kanji: 'Kanji', kana: 'Letter', expression: 'Expression' },
     script: { h: 'Hiragana', k: 'Katakana' },
     sayKana: 'Say its sound, then tap the card.',
+    sayExpression: 'What does it mean, and when do you say it? Then tap the card.',
     sound: 'Sound', exampleWord: 'Example word', hook: 'Remember it',
     links: { word: 'Kanji in this word', it: 'Kanji in this word', kanji: 'Words with this kanji', kana: 'In your word list' },
     inCards: 'in your cards',
@@ -12,9 +13,10 @@ export const RS = {
     saving: 'Saving…',
   },
   fa: {
-    kind: { word: 'واژه', it: 'واژهٔ IT', kanji: 'کانجی', kana: 'حرف' },
+    kind: { word: 'واژه', it: 'واژهٔ IT', kanji: 'کانجی', kana: 'حرف', expression: 'اصطلاح' },
     script: { h: 'هیراگانا', k: 'کاتاکانا' },
     sayKana: 'صدایش را بگویید، بعد روی کارت بزنید.',
+    sayExpression: 'معنایش چیست و کی گفته می‌شود؟ بعد روی کارت بزنید.',
     sound: 'صدا', exampleWord: 'واژهٔ نمونه', hook: 'ترفند به خاطر سپردن',
     links: { word: 'کانجی‌های این واژه', it: 'کانجی‌های این واژه', kanji: 'واژه‌هایی با این کانجی', kana: 'در فهرست واژه‌ها' },
     inCards: 'در کارت‌های شما',
