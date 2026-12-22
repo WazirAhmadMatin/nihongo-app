@@ -26,7 +26,7 @@ jobs:
         with: { python-version: "3.11" }
       - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg
       - run: |
-          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "torch<2.16" --index-url https://download.pytorch.org/whl/cpu     # 2.16 dropped torch.jit.script, which the voices need
           pip install -q style-bert-vits2 huggingface_hub -r backend/requirements.txt
           pip install -q "numpy<2"     # the Open JTalk wheel is built for numpy 1
           python -c "import pyopenjtalk, numpy; print('numpy', numpy.__version__)"

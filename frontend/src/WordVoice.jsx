@@ -2,29 +2,34 @@
 // Each clip is the word, a pause, then its example sentence. split.json (tools/split_voices.py)
 // says where the pause is, so the app can play just the word (part="word", the default) or
 // just the sentence (part="sentence").
+// Expressions (ids like P-0001) work the same way: the phrase, a pause, its dialogue.
 // The clips are Ogg Opus on GitHub; a phone that can't play Ogg simply gets no button.
 import { useEffect, useState } from 'react'
 import Icon from './Icon'
 import { track } from './track'
 import { onStopSounds } from './sounds'
 
-const URL = 'https://raw.githubusercontent.com/WazirAhmadMatin/nihongo-app/main/backend/data/audio/'
+const DATA = 'https://raw.githubusercontent.com/WazirAhmadMatin/nihongo-app/main/backend/data/'
+const isPhrase = id => id.startsWith('P-')
+const folder = id => `${DATA}${isPhrase(id) ? 'phrase_audio' : 'audio'}/`
+const CLIP = /^(N[1-5]|P)-\d+$/
 export const CAN = (() => { try { return !!new Audio().canPlayType('audio/ogg; codecs=opus') } catch { return false } })()
 let player = null
 let listeners = new Set()
 let playingKey = null
 let stopAt = null
-let splits = null
-let splitsLoad = null
+const splits = {}       // folder: { id: seconds }, once loaded
+const splitsLoad = {}
 let switching = 0      // pauses we made ourselves while moving to another clip
 const tell = () => listeners.forEach(f => f(playingKey))
 
-function loadSplits() {
-  if (!splitsLoad) {
-    splitsLoad = fetch(`${URL}split.json`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))
-      .then(s => { splits = s; listeners.forEach(f => f(playingKey)); return s })
+function loadSplits(id) {
+  const f = folder(id)
+  if (!splitsLoad[f]) {
+    splitsLoad[f] = fetch(`${f}split.json`).then(r => (r.ok ? r.json() : {})).catch(() => ({}))
+      .then(s => { splits[f] = s; tell(); return s })
   }
-  return splitsLoad
+  return splitsLoad[f]
 }
 
 function stopped() { playingKey = null; stopAt = null; tell() }
@@ -52,11 +57,11 @@ export async function play(id, part) {
   if (playingKey === key) { stopVoice(); return }
   if (waiting) { player.removeEventListener('loadedmetadata', waiting); waiting = null }
   if (playingKey && !player.paused) { switching++; player.pause() }
-  const s = await loadSplits()
+  const s = await loadSplits(id)
   if (me !== request) return                     // another tap, or the screen changed, while loading
   const at = s[id]
   if (part === 'sentence' && !at) return
-  const src = `${URL}${id}.ogg`
+  const src = `${folder(id)}${id}.ogg`
   playingKey = key; tell()
   if (player.src !== src) player.src = src
   const start = part === 'sentence' ? at : 0
@@ -82,13 +87,16 @@ export async function play(id, part) {
 /** part: "word" plays only the word; "sentence" plays only its example sentence. text: a pill with a label. */
 export default function WordVoice({ word, label = 'Listen', part = 'word', text = null }) {
   const [on, setOn] = useState(playingKey)
+  const [, setReady] = useState(false)
+  const id = word?.id || ''
   useEffect(() => {
     listeners.add(setOn)
-    if (part === 'sentence') loadSplits()
-    return () => { listeners.delete(setOn) }
-  }, [part])
-  if (!CAN || !word || word.custom || !/^N[1-5]-\d+$/.test(word.id || '')) return null
-  if (part === 'sentence' && (!splits || !splits[word.id])) return null
+    let live = true
+    if (part === 'sentence' && CLIP.test(id)) loadSplits(id).then(() => live && setReady(true))
+    return () => { live = false; listeners.delete(setOn) }
+  }, [part, id])
+  if (!CAN || !word || word.custom || !CLIP.test(id)) return null
+  if (part === 'sentence' && !splits[folder(id)]?.[id]) return null
   const key = `${word.id}:${part}`
   return (
     <button type="button" className={`word-voice ${part === 'sentence' ? 'is-sentence' : ''} ${text ? 'is-pill' : ''} ${on === key ? 'is-on' : ''}`}
