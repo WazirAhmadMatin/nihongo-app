@@ -15,12 +15,18 @@ import './grammar.css'
 
 export const openPoint = (p, lang) => lookUp({ kind: 'grammar', id: p.id, label: patternOf(p, lang) })
 
+// The dot on grammar beyond the core course
+export function ExtraDot() {
+  const { lang } = useT()
+  return <i className="g-dot" role="img" aria-label={(GS[lang] || GS.en).extra} />
+}
+
 // A short row that opens a point's page
 export function PointRow({ p }) {
   const { lang } = useT()
   return (
     <button type="button" className={`g-row ${p.state ? `is-${p.state}` : ''}`} onClick={() => openPoint(p, lang)}>
-      <b className="jp" lang="ja" dir="ltr">{patternOf(p, lang)}</b>
+      <b className="jp" lang="ja" dir="ltr">{patternOf(p, lang)}{p.extra && <ExtraDot />}</b>
       <small dir={lang === 'fa' ? 'rtl' : 'ltr'}>{meaning(p, lang)}</small>
       {p.state === 'known' ? <Icon name="check" size={16} className="g-row-end is-ok" /> : <Icon name="chev" size={16} className="g-row-end" />}
     </button>
@@ -34,6 +40,7 @@ export default function Point({ p }) {
   return (
     <div className="g-point">
       <header className="g-head">
+        {p.extra && <span className="g-extra"><i className="g-dot" aria-hidden="true" />{s.extra}</span>}
         <h1 className="jp" lang="ja" dir="ltr">{patternOf(p, lang)}</h1>
         <p dir={dir}>{meaning(p, lang)}</p>
       </header>

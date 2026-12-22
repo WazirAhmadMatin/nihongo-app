@@ -153,6 +153,16 @@ def test_a_word_page_shows_grammar_that_uses_it(client, user):
     assert got and all(any(w["kanji"] in x["jp"] for x in grammar.BY_ID[g["id"]]["examples"]) for g in got)
 
 
+def test_extra_grammar_is_marked_and_comes_after_the_core_lessons(client, user):
+    _, h = user
+    levels = client.get("/grammar", headers=h).json()["levels"]
+    for L in levels:
+        marks = [x["extra"] for x in L["lessons"]]
+        assert marks == sorted(marks)
+        assert all(p["extra"] == x["extra"] for x in L["lessons"] for p in x["points"])
+    assert sum(p["extra"] for p in grammar.BY_ID.values()) == 119
+
+
 # ── Lessons you work out ──────────────────────────────────────────────────────
 def test_the_practice_matches_its_source():
     """If this fails: python3 tools/build_practice.py"""

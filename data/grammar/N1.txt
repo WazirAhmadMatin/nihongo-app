@@ -543,7 +543,7 @@ ex: 家の前を、行きつ{戻りつ}している人がいる。 | There's som
 ex: 二人は、抜きつ{抜かれつ}の競走をした。 | The two ran neck and neck, now one ahead, now the other. | آن دو در مسابقه مدام از هم جلو می‌زدند.
 q: 近所同士は、持ちつ{持たれつ / 持たせつ / 持たずつ / 持つなり}の関係だ。 | Neighbors have a give-and-take relationship. | رابطهٔ همسایه‌ها دوطرفه است؛ هر کدام به دیگری تکیه دارد.
 # G-N1-050 | 〜ては〜ては / 〜ては〜、〜ては〜
-books: pd-n1, mo-n1
+books: pd-n1, mo-n1, js-n2
 form: V-て + は (repeated)
 en: doing … and … over and over
 fa: بارها … و …
@@ -970,7 +970,7 @@ ex: ここは、昔{ながらの}町並みが残っている。 | The old townsc
 q: 彼は、生まれ{ながらに / ばかりに / がてらに / がましく}音楽の才能を持っていた。 | He had a gift for music from birth. | او از بدو تولد استعداد موسیقی داشت.
 see: G-N2-012
 # G-N1-088 | 〜がまま(に)
-books: pd-n1
+books: pd-n1, js-n2
 form: V-dictionary / V-ない stem・れる + がまま（に）
 en: just as (is, is told)
 fa: همان‌طور که هست؛ بی‌چون‌وچرا
@@ -1193,7 +1193,7 @@ ex: 物価は、{依然として}高いままだ。 | Prices remain as high as e
 q: あれから十年たつが、{いまだに / とっくに / さっそく / 今にも}彼女のことが忘れられない。 | Ten years have passed, and I still can't forget her. | ده سال از آن زمان گذشته و هنوز هم نمی‌توانم فراموشش کنم.
 see: G-N5-051
 # G-N1-108 | 〜ないでもない / 〜なくもない
-books: mo-n1
+books: mo-n1, js-n2
 form: V-ない + でもない / V-なくもない / い-adj くなくもない
 en: not entirely un-; kind of
 fa: بگی‌نگی؛ … که نه، ولی
@@ -1260,7 +1260,7 @@ ex: 一度払ったお金は、返さない{ものとする}。 | Money once pai
 q: 契約の期間は、一年間とする。ただし、延長できる{ものとする / ものを / ものやら / ものかは}。 | The contract period shall be one year. However, it may be extended. | مدت قرارداد یک سال است؛ اما قابل تمدید خواهد بود.
 see: G-N3-107
 # G-N1-114 | 〜に限る
-books: pd-n1
+books: pd-n1, js-n2
 form: N / V-dictionary / V-ない + に限る
 en: nothing beats …
 fa: هیچ چیز مثلِ … نمی‌شود
@@ -1292,7 +1292,7 @@ ex: 彼は、泣いているとも{笑っているとも}つかない顔をし�
 ex: 賛成とも{反対とも}つかない返事だった。 | It was an answer that was neither for nor against. | جوابی بود که معلوم نبود موافق است یا مخالف.
 q: 青とも{緑とも / 緑だに / 緑めく / 緑なり}つかない、不思議な色だ。 | It's a strange color, neither quite blue nor quite green. | رنگ عجیبی است؛ نه معلوم است آبی است نه سبز.
 # G-N1-117 | 〜だけましだ
-books: mo-n1
+books: mo-n1, js-n2
 form: plain form / な-adj な + だけましだ
 en: at least …, it could be worse
 fa: باز جای شکرش باقی است که
@@ -1313,7 +1313,7 @@ ex: それが事実{か否か}は、わからない。 | It isn't known whether 
 q: 参加する{か否か / や否や / が否か / も否か}を、金曜日までにお知らせください。 | Please let us know by Friday whether or not you will take part. | لطفاً تا جمعه اطلاع دهید که آیا شرکت می‌کنید یا نه.
 see: G-N4-063
 # G-N1-119 | 〜のももっともだ / 〜のも無理はない
-books: mo-n1
+books: mo-n1, js-n2
 form: V-plain / な-adj な + のももっともだ / のも無理はない
 en: it's no wonder that
 fa: حق دارد که؛ طبیعی است که

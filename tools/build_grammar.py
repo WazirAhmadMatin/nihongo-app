@@ -13,7 +13,7 @@ write the missing points at the end of a lesson (or as a new lesson) in the leve
 ever: learners' review cards point at them, so never reuse or renumber one.
 
 Format of a level file (N4.txt):
-    == N4-01 | lesson title EN | lesson title FA
+    == N4-01 | lesson title EN | lesson title FA          (+ " | extra": beyond the core course, shown with a dot)
     # G-N4-001 | 〜ている
     books: sm-n4               form: how it connects          (books: - when none of ours lists it)
     en: / fa: meaning          note-en: / note-fa: explanation
@@ -41,7 +41,8 @@ LEVELS = ["N5", "N4", "N3", "N2", "N1"]
 ONE = ("books", "form", "en", "fa", "note-en", "note-fa", "see")
 SCHEMA = """
 CREATE TABLE books (id TEXT PRIMARY KEY, level TEXT NOT NULL, title TEXT NOT NULL);
-CREATE TABLE lessons (id TEXT PRIMARY KEY, level TEXT NOT NULL, ord INTEGER NOT NULL, title_en TEXT NOT NULL, title_fa TEXT NOT NULL);
+CREATE TABLE lessons (id TEXT PRIMARY KEY, level TEXT NOT NULL, ord INTEGER NOT NULL, title_en TEXT NOT NULL, title_fa TEXT NOT NULL,
+    extra INTEGER NOT NULL);
 CREATE TABLE points (id TEXT PRIMARY KEY, lesson_id TEXT NOT NULL REFERENCES lessons(id), level TEXT NOT NULL,
     ord INTEGER NOT NULL, pattern TEXT NOT NULL, pattern_fa TEXT NOT NULL,
     form TEXT NOT NULL, form_fa TEXT NOT NULL, meaning_en TEXT NOT NULL, meaning_fa TEXT NOT NULL,
@@ -67,8 +68,10 @@ def parse(text: str, name: str = "") -> list:
         if not line:
             continue
         if line.startswith("== "):
-            lid, en, fa = [x.strip() for x in line[3:].split(" | ")]
-            lessons.append({"id": lid, "level": lid.split("-")[0], "title_en": en, "title_fa": fa, "points": []})
+            lid, en, fa, *mark = [x.strip() for x in line[3:].split(" | ")]
+            if mark not in ([], ["extra"]):
+                raise ValueError(f"{where}: a lesson can only be marked 'extra'")
+            lessons.append({"id": lid, "level": lid.split("-")[0], "title_en": en, "title_fa": fa, "extra": bool(mark), "points": []})
         elif line.startswith("# "):
             pid, pattern = [x.strip() for x in line[2:].split(" | ", 1)]
             lessons[-1]["points"].append({"id": pid, "pattern": pattern, "ex": [], "q": [], "where": where})
@@ -168,7 +171,7 @@ def main():
     db.executescript(SCHEMA)
     db.executemany("INSERT INTO books VALUES (?,?,?)", [b[:3] for b in books])
     for i, L in enumerate(lessons):
-        db.execute("INSERT INTO lessons VALUES (?,?,?,?,?)", (L["id"], L["level"], i, L["title_en"], L["title_fa"]))
+        db.execute("INSERT INTO lessons VALUES (?,?,?,?,?,?)", (L["id"], L["level"], i, L["title_en"], L["title_fa"], int(L["extra"])))
         for j, p in enumerate(L["points"]):
             db.execute("INSERT INTO points VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
                        (p["id"], L["id"], L["level"], j, p["pattern"], fa(p["pattern"], p["id"]), p["form"], fa(p["form"], p["id"]), p["en"], p["fa"], p["note-en"], p["note-fa"]))
