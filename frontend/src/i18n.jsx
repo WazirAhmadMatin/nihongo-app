@@ -449,6 +449,10 @@ const SERVER_FA = {
   'Kanji not found.': 'این کانجی پیدا نشد.',
   'Lesson not found.': 'این درس پیدا نشد.',
   "Couldn't send the picture. Try again in a minute.": 'تصویر فرستاده نشد. یک دقیقهٔ دیگر دوباره امتحان کنید.',
+  'Something went wrong on our side. Please try again in a minute.': 'مشکلی از سمت ما پیش آمد. لطفاً یک دقیقهٔ دیگر دوباره امتحان کنید.',
+  'Request failed': 'درخواست انجام نشد. دوباره امتحان کنید.',
+  'Network error': 'ارتباط با سرور برقرار نشد. دوباره امتحان کنید.',
+  'Unit not found.': 'این بخش پیدا نشد.',
   'Open this app from Telegram.': 'این برنامه را از تلگرام باز کنید.',
   'No connection. Check your internet and try again.': STR.fa.noConnection,
 }

@@ -1,0 +1,41 @@
+// The celebration on a finished lesson or a very good quiz: fireworks on strong phones,
+// the paper confetti everywhere else (and whenever the fireworks can't start quickly).
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { Confetti } from '../quiz/Reveal'
+import { canFireworks, markSlow } from './capable'
+import './fx.css'
+
+const PATIENCE = 1800          // ms to wait for the download before confetti takes over
+const load = () => import('./fireworks')
+
+// Fetch the show ahead of time, so it starts at once when the last answer is in
+export function warmFireworks() { if (canFireworks()) load().catch(() => {}) }
+
+export default function BigWin({ count }) {
+  const [mode, setMode] = useState(() => (canFireworks() ? 'show' : 'paper'))
+  const host = useRef(null)
+  useEffect(() => {
+    if (mode !== 'show') return
+    let gone = false, started = false, stop
+    const paper = () => { if (!gone && !started) setMode('paper') }
+    const late = setTimeout(paper, PATIENCE)
+    load().then(async ({ playFireworks }) => {
+      if (gone) return
+      stop = await playFireworks(host.current, {
+        onEnd: () => { if (!gone && started) setMode('done') },
+        onSlow: () => { markSlow(); started = false; paper() },
+      })
+      if (gone) { stop(); return }
+      started = true
+      clearTimeout(late)
+      host.current?.classList.add('is-on')
+      window.addEventListener('pointerdown', stop, { once: true })     // any tap ends the show, and still does its job
+    }).catch(paper)
+    return () => { gone = true; clearTimeout(late); if (stop) { window.removeEventListener('pointerdown', stop); stop() } }
+  }, [mode])
+  if (mode === 'done') return null
+  if (mode === 'paper') return <Confetti count={count} />
+  // on the body, because blending only reaches what is painted in the same layer
+  return createPortal(<div className="fireworks" ref={host} aria-hidden="true" />, document.body)
+}

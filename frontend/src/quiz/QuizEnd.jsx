@@ -7,6 +7,7 @@ import { OutOfHearts } from './Hearts'
 import { useT, meaningOf, exampleOf } from '../i18n'
 import ResultCat from './ResultCat'
 import { Confetti, CountUp } from './Reveal'
+import BigWin from '../fx/BigWin'
 import { music } from '../music'
 import { api } from '../api'
 import CatSprite from '../CatSprite'
@@ -176,12 +177,13 @@ function AnswerRow({ h, refEl, open, onToggle }) {
 // flashcards already (the server says which: `back`); the button adds the few that didn't fit.
 function ToRemember({ words }) {
   const { t, lang } = useT()
+  const [more, setMore] = useState(false)
   const [added, setAdded] = useState(null)          // null | 'busy' | 'done'
   const seen = new Set()
   const all = words.filter(h => !seen.has(h.word.id) && seen.add(h.word.id))
-  const list = all.slice(0, 6)
+  const list = more ? all : all.slice(0, 6)
   const back = all.filter(h => h.back).length
-  const left = list.filter(h => !h.back && h.word.kind !== 'grammar')
+  const left = all.filter(h => !h.back && h.word.kind !== 'grammar')
   async function addAll() {
     setAdded('busy')
     await Promise.all(left.map(h => api.addReview(h.word.id, true).catch(() => null)))   // due tomorrow: today stays done
@@ -203,6 +205,7 @@ function ToRemember({ words }) {
           </li>
         ))}
       </ul>
+      {list.length < all.length && <button className="btn-text remember-more" onClick={() => setMore(true)}>{t('showMore', all.length - list.length)}</button>}
       {back > 0 && <p className="remember-added">{t('missedTomorrow', back)}</p>}
       {left.length === 0 ? null : added === 'done' ? <p className="remember-added" role="status">{t('addedCards')}</p>
         : <button className="btn-plain remember-add" disabled={added === 'busy'} onClick={addAll}>{t('addAllCards', left.length)}</button>}
@@ -259,7 +262,7 @@ export default function QuizEnd({ summary, rewards, onAgain, onReset, onRescueNe
 
   return (
     <div className={`screen reveal ${s.pct >= 60 ? 'is-win' : 'is-lose'}`}>
-      {s.pct >= 60 && <Confetti count={s.pct >= 80 ? 48 : 26} />}
+      {s.pct >= 60 && (s.pct >= 80 ? <BigWin count={48} /> : <Confetti count={26} />)}
       {s.total > 0 && <ResultTicket s={s} hearts={hearts} level={level} onShare={() => shareScore(s, t)} />}
       <div className="reveal-hero is-small">
         <ResultCat win={s.pct >= 60} mood={mood} />

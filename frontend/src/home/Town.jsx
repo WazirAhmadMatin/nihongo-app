@@ -7,7 +7,7 @@ import { wordLink } from '../lookup'
 
 // where signs hang (percent of the picture), nearest first
 const SLOTS = [
-  { x: 15, y: 31 }, { x: 85, y: 29 }, { x: 34, y: 47 }, { x: 66, y: 46 }, { x: 45, y: 37 }, { x: 55, y: 36 },
+  { x: 15, y: 31 }, { x: 85, y: 29 }, { x: 34, y: 47 }, { x: 66, y: 46 }, { x: 43.5, y: 37 }, { x: 56.5, y: 36 },
 ]
 
 // A two-storey house front: plaster, dark beams, tiled roof, lattice windows

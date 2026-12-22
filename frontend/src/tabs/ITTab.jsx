@@ -12,6 +12,7 @@ import { onStopSounds } from '../sounds'
 import { useBack, useLeaveGuard, confirmLeave } from '../hooks/useTelegram'
 import { visit } from '../visit'
 import Loading from '../Loading'
+import LoadError from '../LoadError'
 
 const S = {
   en: {
@@ -393,9 +394,10 @@ function Unit({ id, next, onBack, onNext }) {
   // Telegram's back: closes the word sheet, then back to the list of steps
   useBack(() => (word ? setWord(null) : confirmLeave(onBack)))
   useEffect(() => { trackScreen(`it/${id}`) }, [id])
-  useEffect(() => { setU(null); setTab('story'); api.itUnit(id).then(setU).catch(e => setErr(e.message)); window.scrollTo(0, 0) }, [id])
+  const load = () => { setErr(null); api.itUnit(id).then(setU).catch(e => setErr(e.message)) }
+  useEffect(() => { setU(null); setTab('story'); load(); window.scrollTo(0, 0) }, [id])
   useEffect(() => () => player.stop(), [id])                       // leaving a step stops the sound
-  if (err) return <div className="empty">{err}</div>
+  if (err) return <LoadError message={err} onRetry={load} />
   if (!u) return <Loading className="loading jp" size={100} text={s.loading} />
   const words = Object.fromEntries(u.vocab.map(v => [v.id, v]))
   const markAdded = vid => setU(x => ({ ...x, vocab: x.vocab.map(v => v.id === vid ? { ...v, added: true } : v) }))
@@ -431,7 +433,7 @@ export default function ITTab() {
   const [o, setO] = useState(null)
   const [err, setErr] = useState(null)
   const [unit, setUnit] = useState(() => visit.itUnit || null)
-  const load = () => api.it().then(setO).catch(e => setErr(e.message))
+  const load = () => { setErr(null); return api.it().then(setO).catch(e => setErr(e.message)) }
   useEffect(() => { load() }, [])
   const open = id => { setUnit(id); visit.itUnit = id }
   if (unit) {
@@ -439,7 +441,7 @@ export default function ITTab() {
     return <Unit id={unit} next={i >= 0 ? o.units[i + 1] : null}
       onBack={() => { open(null); load(); window.scrollTo(0, 0) }} onNext={() => open(o.units[i + 1].id)} />
   }
-  if (err) return <div className="empty">{err}</div>
+  if (err && !o) return <LoadError message={err} onRetry={load} />
   if (!o) return <Loading className="loading jp" size={100} text={s.loading} />
   const total = o.counts.missions
   const first = o.units.find(u => !(u.tasks && u.passed === u.tasks))

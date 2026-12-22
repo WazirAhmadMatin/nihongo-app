@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react'
 import { api } from '../api'
 import { useMe } from '../levels'
 import { useT } from '../i18n'
-import { useFocus } from '../hooks/useTelegram'
+import { useFocus, isCovered } from '../hooks/useTelegram'
 import Trail from '../Trail'
 import { stopAllSounds } from '../sounds'
 import { FACES, KanjiCard, canShow, useRS } from '../review/faces'
@@ -196,7 +196,7 @@ export default function ReviewTab({ onDone, onQuiz, kinds = null }) {
   // Keyboard: space shows the answer, 1–4 grade (handy in Telegram Desktop)
   useEffect(() => {
     function onKey(e) {
-      if (!face) return
+      if (!face || e.repeat || isCovered()) return      // a word page over the card: the keys are its own
       if (teach && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); learn() }
       else if (!shown && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); reveal() }
       else if (shown && ['1', '2', '3', '4'].includes(e.key)) grade(Number(e.key) - 1)
@@ -262,12 +262,12 @@ export default function ReviewTab({ onDone, onQuiz, kinds = null }) {
       </div>
 
       {teach ? (
-        <>
+        <div className="rv-bar">
           <Press className="btn" onClick={learn}>{t('gotIt')}</Press>
           {taught === 0 && <p className="note swipe-hint">{t('teachNote')}</p>}   {/* how it works: once, on the first new word */}
-        </>
+        </div>
       ) : shown ? (
-        <>
+        <div className="rv-bar">
         <m.div className="grades" variants={grades} initial="hidden" animate="shown">
           {GRADES.map(b => (
             <m.button key={b.g} className={`grade ${b.cls}`} onClick={() => grade(b.g)}
@@ -277,9 +277,9 @@ export default function ReviewTab({ onDone, onQuiz, kinds = null }) {
           ))}
         </m.div>
         {!swiped && <p className="note swipe-hint">{t('swipeHint')}</p>}
-        </>
+        </div>
       ) : (
-        <Press className="btn" onClick={reveal}>{t('showAnswerBtn')}</Press>
+        <div className="rv-bar"><Press className="btn" onClick={reveal}>{t('showAnswerBtn')}</Press></div>
       )}
       </>}
     </div>
