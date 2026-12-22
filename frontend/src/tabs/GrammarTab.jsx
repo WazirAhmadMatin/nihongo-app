@@ -107,7 +107,7 @@ function Course({ o, go }) {
 // ── One lesson: its points, the questions, the result ─────────────────────────
 function Lesson({ id, onNext, onLeave, onSaved, leaveLabel }) {
   const [s, lang] = useS()
-  const { num } = useT()
+  const { num, ratio } = useT()
   const [L, setL] = useState(null)
   const [err, setErr] = useState(null)
   const [i, setI] = useState(0)
@@ -149,9 +149,9 @@ function Lesson({ id, onNext, onLeave, onSaved, leaveLabel }) {
     <div className="k-lesson">
       <div className="k-lesson-top">
         <button className="icon-btn small k-back" onClick={() => setI(i - 1)} disabled={i === 0} aria-label={s.back}>
-          <Icon name="chev" size={18} style={{ transform: 'scaleX(-1)' }} /></button>
+          <Icon name="chev" size={18} className="k-prev-ic" /></button>
         <div className="k-segs">{L.points.map((p, j) => <i key={p.id} className={j <= i ? 'on' : ''} />)}</div>
-        <span className="k-lesson-of" dir="ltr">{num(i + 1)}/{num(n)}</span>
+        <span className="k-lesson-of">{ratio(i + 1, n)}</span>
       </div>
       {i === 0 && <p className="k-eyebrow">{titleOf(L, lang)}</p>}
       <div key={i} className="k-stage"><Point p={L.points[i]} /></div>
@@ -170,7 +170,7 @@ const ask = p => {
 // One question per point, in mixed order. onEnd({ right, missed }): how each went the first time
 function Check({ points, onEnd }) {
   const [s] = useS()
-  const { num } = useT()
+  const { ratio } = useT()
   const first = useMemo(() => shuffle(points).map(ask), [points])
   const [qs, setQs] = useState(first)
   const [i, setI] = useState(0)
@@ -186,7 +186,7 @@ function Check({ points, onEnd }) {
       <div className="k-qbar">
         <span>{again ? s.again : s.check}</span>
         <div className="progress"><div className="progress-fill" style={{ width: `${(100 * i) / qs.length}%` }} /></div>
-        <span dir="ltr">{num(i + 1)}/{num(qs.length)}</span>
+        <span>{ratio(i + 1, qs.length)}</span>
       </div>
       <Question key={i} {...qs[i]} again={again} onAnswer={answered} onNext={() => (i < qs.length - 1 ? setI(i + 1) : onEnd(score.current))} />
     </div>

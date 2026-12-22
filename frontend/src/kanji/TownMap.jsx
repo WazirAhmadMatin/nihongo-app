@@ -103,7 +103,7 @@ function Lantern() {
 }
 
 export default function TownMap({ o, s, onOpen, go, onPractice, onAll, tools }) {
-  const { num } = useT()
+  const { num, ratio } = useT()
   const [tray, setTray] = useState(false)
   const chars = useMemo(() => [...o.order], [o.order])
   const signAt = useMemo(() => new Map(levelStarts(o.lv)), [o.lv])
@@ -227,7 +227,7 @@ export default function TownMap({ o, s, onOpen, go, onPractice, onAll, tools }) 
         </button>
         <div className="kt-progress">
           <span aria-hidden="true"><i style={{ width: `${(100 * o.learned) / Math.max(1, chars.length)}%` }} /></span>
-          <small>{num(o.learned)} / {num(chars.length)}</small>
+          <small>{ratio(o.learned, chars.length)}</small>
         </div>
         {tray && <div className="kt-tray">{tools}</div>}
       </header>

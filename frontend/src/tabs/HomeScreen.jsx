@@ -123,7 +123,7 @@ function stopText(x, s, me, num, lang) {
 // the one Continue button that stays above the tab bar, then the first week's promise
 // (or, after that week, what you know). Each stop opens its step too.
 function TodayCard({ me, steps, bonus, onStep, onStart, startLabel, startSub, startCount, extra }) {
-  const { lang, num } = useT()
+  const { lang, num, ratio } = useT()
   const s = HS[lang]
   const home = me.home
   const next = steps.find(x => !x.done && !x.locked)?.id
@@ -133,7 +133,7 @@ function TodayCard({ me, steps, bonus, onStep, onStart, startLabel, startSub, st
   return (
     <section className="today-card" aria-label={s.planTitle}>
       <div className="path-head">
-        <b>{s.planTitle} · {num(done)}/{num(steps.length)}</b>
+        <b>{s.planTitle} · {ratio(done, steps.length)}</b>
         <span className="path-bar" aria-hidden="true"><i style={{ width: `${(100 * done) / steps.length}%` }} /></span>
       </div>
       <ol className="path">
@@ -207,14 +207,14 @@ function JumpCard({ me, onOpen }) {
 
 // The first week's promise as one line: day N of 7, a bar, and the count
 function PromiseLine({ p }) {
-  const { lang, num } = useT()
+  const { lang, num, ratio } = useT()
   const s = HS[lang]
   const kept = p.have >= p.need
   return (
     <div className={`today-promise ${kept ? 'is-kept' : ''}`}>
       <span>{kept ? s.promiseKept : s.promiseShort(num(p.day), num(p.days))}</span>
       <span className="promise-bar" aria-hidden="true"><i style={{ width: `${Math.min(100, (100 * p.have) / p.need)}%` }} /></span>
-      <b>{num(p.have)}/{num(p.need)}</b>
+      <b>{ratio(p.have, p.need)}</b>
     </div>
   )
 }

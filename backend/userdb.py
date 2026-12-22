@@ -579,7 +579,7 @@ def _custom_word(row) -> dict:
         "id": f"U{row['id']}", "level": "MY", "kanji": row["word"],
         "reading": row["reading"] or "", "romaji": "", "english": row["meaning"], "persian": "",
         "hint": "", "pos": "", "pos_list": [], "topic_no": None, "topic_ja": "",
-        "topic_en": "My words", "example_jp": "", "example_en": "", "example_target": "",
+        "topic_en": "My words", "topic_fa": "واژه‌های من", "example_jp": "", "example_en": "", "example_target": "",
         "also_in": [], "has_kanji": bool(vocab._KANJI_RE.search(row["word"])),
         "custom": True,
         "verb_group": None, "transitivity": "", "suru_verb": False,
