@@ -206,6 +206,29 @@ def test_phrase_posts(client, monkeypatch):
     assert bot.sent[0][0] == "photo" and bot.sent[1][0] == "voice" and "#Phrase" in bot.sent[0][2]
 
 
+def test_everyday_expressions_take_turns_with_the_rest(client):
+    with userdb.conn() as c:
+        c.execute("DELETE FROM counters WHERE user_id=-1 AND key LIKE ?", ("chanphrase:%",))
+    ready = cp.phrases()
+    everyday = sum(p["category"] == "everyday" for p in ready)
+    got = [cp.pick_phrase() for _ in range(2 * everyday + 4)]
+    assert len({p["id"] for p in got}) == len(got)
+    assert [p["category"] == "everyday" for p in got] == [True, False] * everyday + [False] * 4
+    with userdb.conn() as c:
+        c.execute("DELETE FROM counters WHERE user_id=-1 AND key LIKE ?", ("chanphrase:%",))
+
+
+def test_kansai_line_in_the_caption():
+    ready = cp.phrases()
+    assert sum("kansai" in p for p in ready) >= 60
+    for p in ready:
+        text = cp.phrase_caption(p)
+        assert len(text) <= 1024, p["id"]                            # Telegram's limit under a picture
+        assert ("In Kansai" in text) == ("kansai" in p), p["id"]
+        if "kansai" in p:
+            assert p["kansai"]["say"] != p["phrase"] and p["kansai"]["say"] in text and p["kansai"]["note"]
+
+
 def test_phrase_data_is_clean():
     import subprocess, sys, os
     r = subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), "..", "..", "tools", "check_phrases.py")],
