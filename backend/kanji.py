@@ -6,17 +6,20 @@ Data: data/kanji_learn.json (tools/build_kanji_learn.py) + data/kanji.json and
 data/kanji_readings.json (KANJIDIC, EDRDG, CC BY-SA 4.0). Stroke paths are static files
 in the frontend (KanjiVG, CC BY-SA 3.0).
 
-Progress lives in kanji_cards (one row per kanji a user has learned) and counters:
+Progress lives in the shared review cards (userdb `cards`, ids like K:日, see items.py) and counters:
   kanji_plan (600 or 700) · kanji_start (day the plan started, as an ordinal)
   kanji_lessons:<day> (lessons done that day) · kanji_test:<scope> (best level-test score in %)
 
-Reviews follow a fixed ladder: 1, 3, 7, 21 and 60 days, then every 120 days. A miss starts
-the ladder again. A kanji is *mastered* when it passes the 21-day review with all checks
-(meaning, reading in a word, a word, and writing it), and *locked in* after the 60-day one.
+Reviews are part of the one review deck (deck.py) and follow its schedule (userdb.schedule): all
+checks right counts as Good, a miss as Again. A kanji is *mastered* when a review with all checks
+(meaning, reading in a word, a word, and writing it) sends it 21 days away or more, and *locked in*
+when a later one sends it 60 days or more. A miss takes both back.
 """
 import json, os, random, re
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 
+import items
 import readings
 import userdb
 import vocab
@@ -42,9 +45,7 @@ PART_NAMES: dict = _D["part_names"]
 DIC = json.load(open(os.path.join(HERE, "data", "kanji.json"), encoding="utf-8"))
 
 LEVELS = ["N5", "N4", "N3", "N2", "N1", "Other"]
-STEPS = [1, 3, 7, 21, 60, 120]                      # days until the next review, by step
-MASTER_STEP, LOCK_STEP = 3, 4                       # passing the review at this step: mastered, locked in
-WRITE_STEPS = {0, MASTER_STEP, LOCK_STEP}           # reviews that also ask to write the kanji
+MASTER_DAYS, LOCK_DAYS = userdb.MASTERED_DAYS, 60   # a review that sends it this far: mastered, locked in
 LESSON_SIZE = 5
 BACKLOG = 50                                        # more reviews waiting than this: no new lesson
 PLANS = {600: {"lessons_week": 6, "minutes": 10}, 700: {"lessons_week": 7, "minutes": 15}}
@@ -73,7 +74,9 @@ def _set(c, uid, key, value):
 
 
 def _cards(c, uid) -> dict:
-    return {r["kanji"]: dict(r) for r in c.execute("SELECT * FROM kanji_cards WHERE user_id=?", (uid,))}
+    """{kanji: its review card} for every kanji learned"""
+    return {items.text_of(r["word_id"]): userdb._card_dict(r) for r in c.execute(
+        "SELECT * FROM cards WHERE user_id=? AND kind='kanji'", (uid,))}
 
 
 def _study(c, uid, day: date, n: int, correct: int):
@@ -150,7 +153,7 @@ def detail(uid: int, ch: str) -> dict:
         raise KeyError(ch)
     out = info(ch)
     with conn() as c:
-        card = c.execute("SELECT * FROM kanji_cards WHERE user_id=? AND kanji=?", (uid, ch)).fetchone()
+        card = userdb._card(c, uid, items.kanji_id(ch))
         ids = [w["id"] for w in out["words"]]
         states = userdb.word_states(c, uid, ids)          # the app's one "known" rule
         in_cards = set()
@@ -158,7 +161,7 @@ def detail(uid: int, ch: str) -> dict:
             q = ",".join("?" * len(ids))
             in_cards = {r[0] for r in c.execute(f"SELECT word_id FROM cards WHERE user_id=? AND word_id IN ({q})",
                                                 (uid, *ids))}
-    out["state"] = state_of(dict(card) if card else None)
+    out["state"] = state_of(card)
     out["due"] = card["due"] if card else None
     out["known_words"] = sum(1 for st in states.values() if st == "known")
     for w in out["words"]:
@@ -174,9 +177,7 @@ def in_word(uid: int, text: str) -> list[dict]:
     if not chars:
         return []
     with conn() as c:
-        q = ",".join("?" * len(chars))
-        cards = {r["kanji"]: dict(r) for r in c.execute(
-            f"SELECT * FROM kanji_cards WHERE user_id=? AND kanji IN ({q})", (uid, *chars))}
+        cards = _cards(c, uid)
     return [{"kanji": ch, "kw": K[ch]["kw"], "fa": K[ch]["fa"], "level": K[ch]["lv"],
              "state": state_of(cards.get(ch))} for ch in chars]
 
@@ -198,23 +199,24 @@ def _due_count(cards: dict, day: date) -> int:
     return sum(1 for x in cards.values() if x["due"] <= d)
 
 
-def _week(cards: dict, day: date) -> dict:
+def _week(cards: dict, day: date, tz: str) -> dict:
     """The last 7 days: kanji learned and kanji reviewed on each day (from the cards' dates)."""
     days = [(day - timedelta(days=k)).isoformat() for k in range(6, -1, -1)]
     learned = {d: 0 for d in days}
     reviewed = {d: 0 for d in days}
     for x in cards.values():
-        if (x.get("learned") or "")[:10] in learned:
-            learned[x["learned"][:10]] += 1
-        last = (x.get("last") or "")[:10]
-        if last in reviewed and last != (x.get("learned") or "")[:10]:
+        if x["added"] in learned:
+            learned[x["added"]] += 1
+        last = datetime.fromtimestamp(x["last_review"], ZoneInfo(tz)).date().isoformat() if x["last_review"] else None
+        if last in reviewed and last != x["added"]:
             reviewed[last] += 1
     return {"days": [{"day": d, "learned": learned[d], "reviewed": reviewed[d]} for d in days],
             "learned": sum(learned.values()), "reviewed": sum(reviewed.values())}
 
 
 def overview(uid: int) -> dict:
-    day = _today(uid)
+    user = userdb.get_user(uid) or userdb.ensure_user(uid)
+    day = userdb.today(user)
     with conn() as c:
         cards = _cards(c, uid)
         plan = _counter(c, uid, "kanji_plan")
@@ -250,7 +252,7 @@ def overview(uid: int) -> dict:
             "lv": "".join({"Other": "0"}.get(K[ch]["lv"], K[ch]["lv"][-1:]) for ch in ORDER), "total": len(ORDER),
             "milestone": milestone if milestone and tests.get(f"m{milestone}") is None else None,
             "milestones_passed": sorted(int(k[1:]) for k in tests if k.startswith("m") and tests[k] >= PASS_PCT),
-            "tests": tests, "units": UNITS, "week": _week(cards, day),
+            "tests": tests, "units": UNITS, "week": _week(cards, day, user.get("tz") or userdb.DEFAULT_TZ),
             # the sky chart's labels: meaning and strokes of every kanji met so far, and the next lesson's
             "sky": {ch: [K[ch]["kw"], K[ch]["fa"], K[ch].get("s") or 0] for ch in [*cards, *nxt] if ch in K}}
 
@@ -260,11 +262,8 @@ def lesson(uid: int) -> dict:
     o = overview(uid)
     if o["lesson_blocked"]:
         return {"blocked": o["lesson_blocked"], "due": o["due"], "kanji": []}
-    items = []
-    for x in o["next"]:
-        d = info(x["kanji"])
-        items.append({**d, "check": _q_meaning(x["kanji"], 3)})
-    return {"blocked": None, "kanji": items, "quiz": _lesson_quiz([x["kanji"] for x in o["next"]])}
+    new = [{**info(x["kanji"]), "check": _q_meaning(x["kanji"], 3)} for x in o["next"]]
+    return {"blocked": None, "kanji": new, "quiz": _lesson_quiz([x["kanji"] for x in o["next"]])}
 
 
 def finish_lesson(uid: int, chars: list[str]) -> dict:
@@ -277,11 +276,12 @@ def finish_lesson(uid: int, chars: list[str]) -> dict:
     with conn() as c:
         if _counter(c, uid, f"kanji_lessons:{day.isoformat()}") >= MAX_LESSONS_DAY:
             raise PermissionError("today")
+        have = _cards(c, uid)
         for ch in chars:
-            r = c.execute("""INSERT INTO kanji_cards(user_id, kanji, step, due, learned, lapses)
-                             VALUES (?,?,0,?,?,0) ON CONFLICT(user_id, kanji) DO NOTHING RETURNING kanji""",
-                          (uid, ch, (day + timedelta(days=STEPS[0])).isoformat(), day.isoformat())).fetchone()
-            added += r is not None
+            if ch not in have:                            # learned today: the first review is tomorrow
+                userdb.save_card(c, uid, items.kanji_id(ch), userdb.schedule(None, 2), day + timedelta(days=1), day,
+                                 reviewed=False)
+                added += 1
         if added:
             c.execute("""INSERT INTO counters(user_id, key, value) VALUES (?,?,1)
                          ON CONFLICT(user_id, key) DO UPDATE SET value=counters.value+1""",
@@ -303,59 +303,48 @@ def finish_lesson(uid: int, chars: list[str]) -> dict:
 
 
 # ── Reviews ───────────────────────────────────────────────────────────────────
-def review_queue(uid: int, limit: int = 20) -> dict:
-    day = _today(uid)
-    with conn() as c:
-        rows = c.execute("SELECT * FROM kanji_cards WHERE user_id=? AND due<=? ORDER BY due, step",
-                         (uid, day.isoformat())).fetchall()
-    items = []
-    for r in rows[:limit]:
-        ch = r["kanji"]
-        qs = [_q_meaning(ch)]
-        q = _q_reading_word(ch)
-        if q:
-            qs.append(q)
-        q = _q_word(ch)
-        if q:
-            qs.append(q)
-        if r["step"] in WRITE_STEPS and K[ch]["has_strokes"]:
-            qs.append({"type": "write", "kanji": ch, "hex": hex_of(ch), "kw": K[ch]["kw"], "fa": K[ch]["fa"]})
-        items.append({"kanji": ch, "hex": hex_of(ch), "step": r["step"], "questions": [_enrich(x) for x in qs],
-                      "info": info(ch, full=False)})
-    return {"due": len(rows), "items": items}
+def _asks_writing(ch: str, card: dict | None) -> bool:
+    """Does this review also ask to write the kanji? The first one after a lesson or a miss, and the
+    ones that would make it mastered or locked in."""
+    if not K[ch]["has_strokes"]:
+        return False
+    if not card or card["reps"] <= 1:
+        return True
+    ahead = userdb.schedule(card, 2)["interval"]
+    return (ahead >= MASTER_DAYS and not card["mastered"]) or (ahead >= LOCK_DAYS and not card["locked"])
+
+
+def review_item(ch: str, card: dict | None) -> dict:
+    """A kanji as a card of the review deck: its checks and what to show after them"""
+    qs = [q for q in (_q_meaning(ch), _q_reading_word(ch), _q_word(ch)) if q]
+    if _asks_writing(ch, card):
+        qs.append({"type": "write", "kanji": ch, "hex": hex_of(ch), "kw": K[ch]["kw"], "fa": K[ch]["fa"]})
+    return {"kanji": ch, "hex": hex_of(ch), "questions": [_enrich(x) for x in qs], "info": info(ch, full=False)}
 
 
 def grade(uid: int, ch: str, results: dict) -> dict:
     """results: {"meaning": bool, "reading": bool, "word": bool, "write": bool} for the checks asked."""
     if ch not in K:
         raise KeyError(ch)
-    day = _today(uid)
+    item_id = items.kanji_id(ch)
     with conn() as c:
-        r = c.execute("SELECT * FROM kanji_cards WHERE user_id=? AND kanji=?", (uid, ch)).fetchone()
-        if not r:
-            raise KeyError(ch)
-        card = dict(r)
-        ok = bool(results) and all(bool(v) for v in results.values())
-        wrote = bool(results.get("write"))
-        step = card["step"]
-        if step in WRITE_STEPS and K[ch]["has_strokes"] and "write" not in results:
-            ok = False                                    # this review needed the writing check
-        became = None
-        if ok:
-            if step == MASTER_STEP and wrote and not card["mastered"]:
-                card["mastered"], became = day.isoformat(), "mastered"
-            if step == LOCK_STEP and wrote and card["mastered"] and not card["locked"]:
-                card["locked"], became = day.isoformat(), "locked"
-            step = min(step + 1, len(STEPS) - 1)
-        else:
-            step, card["lapses"] = 0, card["lapses"] + 1
-            card["mastered"] = card["locked"] = None      # mastery has to be earned again
-        due = day + timedelta(days=STEPS[step] if ok else 1)
-        c.execute("""UPDATE kanji_cards SET step=?, due=?, last=?, lapses=?, mastered=?, locked=?
-                     WHERE user_id=? AND kanji=?""",
-                  (step, due.isoformat(), day.isoformat(), card["lapses"], card["mastered"], card["locked"], uid, ch))
-        _study(c, uid, day, 1, int(ok))
-    return {"kanji": ch, "passed": ok, "step": step, "due": due.isoformat(), "became": became}
+        card = userdb._card(c, uid, item_id)
+    if not card:
+        raise KeyError(ch)
+    ok = bool(results) and all(bool(v) for v in results.values())
+    wrote = bool(results.get("write"))
+    if "write" not in results and _asks_writing(ch, card):
+        ok = False                                        # this review needed the writing check
+    marks, became = {"mastered": None, "locked": None}, None      # a miss: mastery has to be earned again
+    if ok:
+        marks = {k: card[k] for k in marks}
+        ahead, today = userdb.schedule(card, 2)["interval"], _today(uid).isoformat()
+        if wrote and ahead >= MASTER_DAYS and not marks["mastered"]:
+            marks["mastered"], became = today, "mastered"
+        elif wrote and ahead >= LOCK_DAYS and not marks["locked"]:
+            marks["locked"], became = today, "locked"
+    res = userdb.grade(uid, item_id, 2 if ok else 0, marks)
+    return {**res, "kanji": ch, "passed": ok, "became": became}
 
 
 # ── Questions ─────────────────────────────────────────────────────────────────
@@ -631,13 +620,13 @@ def _pool(uid: int, scope: str) -> list[str]:
     """Kanji in a scope: "learned", "weak" (your most missed), a level (N5…N1), "k:<kanji>",
     or "m<N>" (the milestone test over your kanji N-99…N in lesson order)."""
     with conn() as c:
-        rows = [dict(r) for r in c.execute("SELECT kanji, lapses, step FROM kanji_cards WHERE user_id=?", (uid,))]
-    learned = [r["kanji"] for r in rows]
+        cards = _cards(c, uid)
+    learned = list(cards)
     if scope == "learned":
         return learned
     if scope == "weak":
-        weak = sorted((r for r in rows if r["lapses"] or r["step"] <= 1), key=lambda r: (-r["lapses"], r["step"]))
-        return [r["kanji"] for r in weak][:40]
+        weak = [ch for ch, x in cards.items() if x["lapses"] or x["interval"] < 4]
+        return sorted(weak, key=lambda ch: (-cards[ch]["lapses"], cards[ch]["interval"]))[:40]
     if scope in LEVELS:
         return [ch for ch in ORDER if K[ch]["lv"] == scope]
     if (scope or "").startswith("k:") and scope[2:] in K:
@@ -716,7 +705,7 @@ def level_count(uid: int, level: str) -> dict:
     """Progress's road: kanji of one JLPT level learned so far, of how many"""
     chars = [ch for ch in ORDER if K[ch]["lv"] == level]
     with conn() as c:
-        have = {r[0] for r in c.execute("SELECT kanji FROM kanji_cards WHERE user_id=?", (uid,))}
+        have = _cards(c, uid)
     return {"learned": sum(1 for ch in chars if ch in have), "total": len(chars)}
 
 
@@ -724,7 +713,7 @@ def today_step(uid: int) -> dict:
     """The kanji stop on Home's daily path: reviews due, whether today's lesson is done, the next 5"""
     day = _today(uid)
     with conn() as c:
-        have = {r[0]: r[1] for r in c.execute("SELECT kanji, due FROM kanji_cards WHERE user_id=?", (uid,))}
+        have = {ch: x["due"] for ch, x in _cards(c, uid).items()}
         plan = _counter(c, uid, "kanji_plan")
         lessons = _counter(c, uid, f"kanji_lessons:{day.isoformat()}")
     due = sum(1 for d in have.values() if d and d <= day.isoformat())
@@ -736,5 +725,5 @@ def today_step(uid: int) -> dict:
 def due_count(uid: int) -> int:
     day = _today(uid)
     with conn() as c:
-        return c.execute("SELECT COUNT(*) FROM kanji_cards WHERE user_id=? AND due<=?",
+        return c.execute("SELECT COUNT(*) FROM cards WHERE user_id=? AND kind='kanji' AND due<=?",
                          (uid, day.isoformat())).fetchone()[0]

@@ -62,11 +62,11 @@ function Kun({ r }) {
 export default function KanjiTab() {
   const [s] = useS()
   // Opened from elsewhere: "Practice this kanji" on a kanji page over a word page, or the kanji stop of
-  // Home's daily path (the reviews or the lesson; finishing it goes back to Home, the next stop)
+  // Home's daily path (the lesson; finishing it goes back to Home, the next stop)
   const fromPath = useRef(visit.kanjiStart)
   const [view, setView] = useState(() => visit.kanjiPractice
     ? { name: 'quiz', section: 'mixed', scope: `k:${visit.kanjiPractice}`, count: 8 }
-    : visit.kanjiStart === 'review' || visit.kanjiStart === 'lesson' ? { name: visit.kanjiStart } : { name: 'home' })
+    : visit.kanjiStart === 'lesson' ? { name: 'lesson' } : { name: 'home' })
   const [pages, setPages] = useState([])              // the kanji page over any view; a part or look-alike opened from it stacks
   const page = pages[pages.length - 1] || null
   const setPage = ch => setPages(ch ? [ch] : [])
@@ -79,7 +79,9 @@ export default function KanjiTab() {
     if (fromPath.current) { fromPath.current = null; navigate(null); return }
     setView({ name: 'home' }); load(); window.scrollTo(0, 0)
   }
-  // Back: closes the kanji page first, then leaves a lesson, review, quiz or cards for the
+  // kanji reviews are part of the one review deck (the Review tab)
+  const go = v => { if (v.name === 'review') { navigate('review'); return } setView(v); window.scrollTo(0, 0) }
+  // Back: closes the kanji page first, then leaves a lesson, quiz or cards for the
   // section's front page (asking first while one is unfinished)
   useBack(() => (page ? setPages(p => p.slice(0, -1)) : confirmLeave(home)), !!page || view.name !== 'home')
 
@@ -87,12 +89,11 @@ export default function KanjiTab() {
   if (err) body = <div className="empty"><CatSprite name="cable" size={120} />{err}</div>
   else if (!o) body = <Loading className="loading jp" text={s.loading} />
   else if (view.name === 'lesson') body = <Lesson onDone={home} onOpen={setPage} />
-  else if (view.name === 'review') body = <Review onDone={home} onOpen={setPage} />
   else if (view.name === 'quiz') body = <QuizRun key={view.round || 0} {...view} onDone={home} onOpen={setPage}
     onAgain={() => setView(v => ({ ...v, round: (v.round || 0) + 1 }))} />
   else if (view.name === 'cards') body = <Flashcards key={view.round || 0} scope={view.scope} onDone={home} onOpen={setPage}
     onAgain={() => setView(v => ({ ...v, round: (v.round || 0) + 1 }))} />
-  else body = <Home o={o} setO={setO} go={v => { setView(v); window.scrollTo(0, 0) }} onOpen={setPage} />
+  else body = <Home o={o} setO={setO} go={go} onOpen={setPage} />
 
   return (
     <div className="screen kanji-screen">
@@ -935,76 +936,6 @@ function Progress({ n, at, label, right }) {
       <div className="progress"><div className="progress-fill" style={{ width: `${100 * at / n}%` }} /></div>
       <span>{ratio(at + 1, n)}</span>
       {right}
-    </div>
-  )
-}
-
-// ── Reviews: every due kanji, its checks in a row, then graded ────────────────────
-const CHECK = { meaning: 'meaning', reading_word: 'reading', word: 'word', write: 'write' }
-
-function Review({ onDone, onOpen }) {
-  const [s, lang] = useS()
-  const { num } = useT()
-  const [data, setData] = useState(null)
-  const [i, setI] = useState(0)
-  const [qi, setQi] = useState(0)
-  const [res, setRes] = useState({})
-  const [graded, setGraded] = useState(null)
-  const [log, setLog] = useState([])
-  const [err, setErr] = useState(null)
-  const [queue, setQueue] = useState([])         // today's kanji, plus each missed one once more at the end
-  useEffect(() => { api.kanjiReview().then(d => { setData(d); setQueue(d.items) }).catch(e => setErr(e.message)) }, [])
-  useFocus(!!data && i < queue.length)
-  useLeaveGuard(!!data && i < queue.length && !err, s.leaveReview)
-
-  if (err) return <div className="empty">{err}</div>
-  if (!data) return <Loading className="loading jp" text={s.loading} />
-  const item = queue[i]
-  if (!item) return (
-    <div className="k-done">
-      {log.some(x => x.passed) && <Confetti count={28} />}
-      <CatSprite name="dance" size={140} />
-      <p className={`k-done-score ${log.filter(x => x.passed).length * 2 >= log.length ? '' : 'low'}`}>{s.reviewScore(num(log.filter(x => x.passed).length), num(log.length))}</p>
-      <h2 className="it-title">{s.reviewDone}</h2>
-      <ul className="k-review-log">{log.map(x => <li key={x.kanji} className={x.passed ? 'ok' : 'no'}>
-        <button className="jp" lang="ja" onClick={() => onOpen(x.kanji)}>{x.kanji}</button>
-        <span>{x.became === 'mastered' ? s.becameMastered : x.became === 'locked' ? s.becameLocked : x.passed ? s.passed : s.missed}</span></li>)}</ul>
-      <button className="btn" onClick={onDone}>{s.backHome}</button>
-    </div>
-  )
-  const q = item.questions[qi]
-  function answered(ok) { setRes(r => ({ ...r, [CHECK[q.type] || q.type]: ok })) }
-  function nextQ() {
-    if (qi < item.questions.length - 1) { setQi(qi + 1); return }
-    const all = { ...res }
-    if (item.retry) {                 // a second go at a missed kanji: practice only, not graded again
-      const ok = Object.values(all).every(Boolean)
-      haptic(ok ? 'success' : 'warning')
-      setGraded({ kanji: item.kanji, passed: ok, retry: true })
-      return
-    }
-    api.kanjiGrade(item.kanji, all).then(g => {
-      haptic(g.passed ? 'success' : 'warning')
-      setGraded(g); setLog(l => [...l, g])
-      if (!g.passed) setQueue(q2 => [...q2, { ...item, retry: true }])
-    }).catch(e => setErr(e.message))
-  }
-  function nextItem() { setGraded(null); setRes({}); setQi(0); setI(i + 1); window.scrollTo(0, 0) }
-
-  return (
-    <div>
-      <Progress n={queue.length} at={i} label={item.retry ? s.retryTitle : s.reviewTitle} />
-      {graded ? (
-        <div className={`k-graded ${graded.passed ? 'ok' : 'no'}`}>
-          <div className="k-big jp" lang="ja">{item.kanji}</div>
-          <b>{graded.retry ? (graded.passed ? s.retryOk : s.retryNo) : graded.became === 'mastered' ? s.becameMastered : graded.became === 'locked' ? s.becameLocked : graded.passed ? s.passed : s.missed}</b>
-          {!graded.passed && !graded.retry && <small className="k-graded-note">{s.comesBack}</small>}
-          <p dir="auto">{kw(item.info, lang)} · <span className="jp" lang="ja">{item.info.on.concat(item.info.kun).slice(0, 4).join('、')}</span></p>
-          <p className="k-story-line" dir="ltr">{item.info.story}</p>
-          <button className="btn" onClick={nextItem}>{s.next}</button>
-        </div>
-      ) : <Question key={`${i}-${qi}`} q={q} s={s} lang={lang} recall onAnswer={answered} onNext={nextQ} />}
-      <p className="k-note">{num(data.due)} · {s.reviewsFirst}</p>
     </div>
   )
 }

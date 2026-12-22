@@ -308,13 +308,14 @@ class Facts:
 
     @cached_property
     def known(self):
-        return self.c.execute("SELECT COUNT(*) FROM cards WHERE user_id=? AND ivl>=?",
+        return self.c.execute(f"SELECT COUNT(*) FROM cards WHERE user_id=? AND ivl>=? AND {userdb.WORD_CARDS}",
                               (self.uid, userdb.MASTERED_DAYS)).fetchone()[0]
 
     @cached_property
     def met_ids(self):
         """Every word you've answered, in a quiz or a review."""
-        return {r[0] for r in self.c.execute("SELECT DISTINCT word_id FROM reviews WHERE user_id=?", (self.uid,))}
+        return {r[0] for r in self.c.execute(
+            f"SELECT DISTINCT word_id FROM reviews WHERE user_id=? AND {userdb.WORD_ANSWERS}", (self.uid,))}
 
     @cached_property
     def level_known(self):
@@ -474,8 +475,8 @@ def rescue_status(f: Facts) -> dict | None:
 
 
 def _due_today(f: Facts) -> int:
-    return f.c.execute("SELECT COUNT(*) FROM cards WHERE user_id=? AND due<=?",
-                       (f.uid, f.today.isoformat())).fetchone()[0]
+    import deck                                  # it needs the sections, and they need this module
+    return deck.due_count(f.c, f.uid, f.today)
 
 
 def _finish_rescue(f: Facts, kind: str, new: list) -> bool:

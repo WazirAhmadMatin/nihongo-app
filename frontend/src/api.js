@@ -95,8 +95,10 @@ export const api = {
   quizExplain: (body)   => post('/quiz/explain', body),
 
   // spaced repetition
-  reviewQueue: (limit = 30)        => get(`/review/queue?limit=${limit}`),
-  grade:       (word_id, grade)    => post('/review/grade', { word_id, grade }),
+  // the one deck: words, IT words, kanji and kana (kinds: only these, e.g. 'kana')
+  deck:        (limit = 30, kinds = null) => get(`/deck?limit=${limit}${kinds ? `&kinds=${kinds}` : ''}`),
+  // grade 0-3 from the buttons, or a kanji's own checks as results
+  grade:       (word_id, grade, results = null) => post('/review/grade', { word_id, grade, results }),
   addReview:   (word_id, tomorrow = false) => post('/review/add', { word_id, tomorrow }),
 
   // personal words
@@ -145,8 +147,6 @@ export const api = {
   kanjiDetail:    (ch)               => get(`/kanji/k/${encodeURIComponent(ch)}`),
   kanjiLesson:    ()                 => get('/kanji/lesson'),
   kanjiLessonDone:(kanji)            => post('/kanji/lesson/done', { kanji }),
-  kanjiReview:    ()                 => get('/kanji/review'),
-  kanjiGrade:     (kanji, results)   => post('/kanji/review/grade', { kanji, results }),
   kanjiQuiz:      (section, scope, count = 10) => post('/kanji/quiz', { section, scope, count }),
   kanjiCards:     (scope, count = 20) => get(`/kanji/cards?scope=${encodeURIComponent(scope)}&count=${count}`),
   kanjiAnswer:    (correct)          => post('/kanji/quiz/answer', { correct }),

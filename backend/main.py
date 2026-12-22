@@ -16,7 +16,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-import ai, alerts, anime, analytics, gifs, home, it_japanese, kana, kanji, retention, rewards, romaji, userdb, vocab
+import ai, alerts, anime, analytics, deck, gifs, home, it_japanese, kana, kanji, retention, rewards, romaji, userdb, vocab
 import logging
 log = logging.getLogger("api")
 from auth import current_user, DEV_MODE
@@ -127,8 +127,9 @@ class AnswerRequest(BaseModel):
     ms: Optional[int] = None
 
 class GradeRequest(BaseModel):
-    word_id: str
-    grade: int
+    word_id: str                                # any item id (items.py): a word, K:日, A:あ
+    grade: Optional[int] = None                 # 0-3, from the buttons
+    results: Optional[dict[str, bool]] = None   # a kanji's own checks instead
 
 class WordIdRequest(BaseModel):
     word_id: str
@@ -373,13 +374,13 @@ def get_me(uid: int = Depends(me)):
     analytics.visit(uid)                    # for /admin: who opens the app each day
     r = rewards.on_open(uid, user)          # first: a Nap Day may keep yesterday in the streak
     levels = userdb.levels(uid, user)       # before the queue: a level that isn't open is put back
-    q = userdb.queue(uid, limit=0)
+    q = deck.queue(uid, limit=0)
     return {
         "user": {k: user[k] for k in ("user_id", "first_name", "level", "new_per_day",
                                       "tz", "public_name", "exam_date", "lang", "romaji")},
         "levels": levels,
         "hearts": userdb.hearts(uid, user),
-        "today": {"due": q["due"], "new": q["new"], "done": q["done_today"],
+        "today": {"due": q["due"], "new": q["new"], "kinds": q["kinds"], "done": q["done_today"],
                   "quizzes": rewards.quizzes_today(uid, user)},
         "streak": userdb.streak(uid, user),
         "rewards": {k: r.get(k) for k in ("paw", "naps", "rescue", "nap_used", "rank")},
@@ -482,26 +483,34 @@ def put_settings(req: SettingsRequest, uid: int = Depends(me)):
     return {"ok": True, "user": user}
 
 # ── Spaced repetition ──────────────────────────────────────────────────────────
+@app.get("/deck")
+def review_deck(limit: int = 30, kinds: Optional[str] = None, uid: int = Depends(me)):
+    """Today's review deck: words, IT words, kanji and kana that are due, then today's new words (deck.py).
+    kinds=kana: only the letters, for a learner still on the alphabet course."""
+    return deck.queue(uid, limit=max(1, min(limit, 100)), only=kinds.split(",") if kinds else None)
+
+
 @app.get("/review/queue")
 def review_queue(limit: int = 30, uid: int = Depends(me)):
-    q = userdb.queue(uid, limit=max(1, min(limit, 100)))
+    """The words of the deck alone: for copies of the app opened before the one deck"""
+    q = deck.queue(uid, limit=max(1, min(limit, 100)), only=["word", "it"])
     return {
         "due": q["due"], "new": q["new"], "done_today": q["done_today"],
-        "items": [{"word": public(i["word"]), "is_new": i["is_new"],
-                   "interval": (i["card"] or {}).get("interval", 0)} for i in q["items"]],
+        "items": [{"word": i["word"], "is_new": i["is_new"],
+                   "interval": i["interval"]} for i in q["items"]],
     }
 
 
 @app.post("/review/grade")
 def review_grade(req: GradeRequest, uid: int = Depends(me)):
-    if not userdb.get_word(uid, req.word_id):
-        raise HTTPException(404, "Word not found.")
     try:
-        res = userdb.grade(uid, req.word_id, req.grade)
+        res = deck.grade(uid, req.word_id, req.grade, req.results)
+    except KeyError:
+        raise HTTPException(404, "Word not found.")
     except ValueError as e:
         raise HTTPException(400, str(e))
     old = res.pop("_old")
-    res.update(rewards.on_grade(uid, userdb.get_user(uid), req.grade, old, res["interval"], req.word_id))
+    res.update(rewards.on_grade(uid, userdb.get_user(uid), 0 if res["again"] else 2, old, res["interval"], req.word_id))
     res["heart_earned"] = userdb.review_heart(uid)          # practice earns hearts back
     if res["heart_earned"]:
         res["hearts"] = userdb.hearts(uid)
@@ -663,15 +672,20 @@ def kanji_lesson_done(req: KanjiLessonRequest, uid: int = Depends(me)):
 
 @app.get("/kanji/review")
 def kanji_review(uid: int = Depends(me)):
-    return kanji.review_queue(uid)
+    """The kanji of the deck alone: for copies of the app opened before the one deck"""
+    q = deck.queue(uid, limit=20, only=["kanji"])
+    return {"due": q["due"], "items": q["items"]}
 
 
 @app.post("/kanji/review/grade")
 def kanji_review_grade(req: KanjiGradeRequest, uid: int = Depends(me)):
+    """For copies of the app opened before the one deck (now: /review/grade with results)"""
     try:
-        return kanji.grade(uid, req.kanji, req.results)
+        res = kanji.grade(uid, req.kanji, req.results)
     except KeyError:
         raise HTTPException(404, "Kanji not found in your reviews.")
+    res.pop("_old")
+    return res
 
 
 @app.post("/kanji/quiz")

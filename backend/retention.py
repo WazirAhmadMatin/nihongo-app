@@ -56,7 +56,7 @@ def _today() -> date:
 
 def _kind(k: str) -> str:
     k = k or ""
-    if k == "srs":
+    if k.startswith("srs"):                       # srs (words), srs:kanji, srs:kana, srs:it: one review deck
         return "review"
     if k.startswith("quiz"):
         return "quiz"
@@ -69,6 +69,7 @@ def _kind(k: str) -> str:
 def dataset(salt: str = None) -> dict:
     """One pseudonymous row per user plus per-word answer counts. Read-only."""
     from userdb import conn
+    from vocab import BY_ID
     salt = salt or secrets.token_hex(8)
     pid = lambda uid: hashlib.sha256(f"{salt}:{uid}".encode()).hexdigest()[:10]
     tz = _tz()
@@ -103,10 +104,10 @@ def dataset(salt: str = None) -> dict:
                 u["first"][_kind(r["kind"])] += r["n"]
             if off == 0:
                 u["first"]["day0"] += r["n"]
-        for r in c.execute("SELECT user_id, learned FROM kanji_cards WHERE learned IS NOT NULL"):
+        for r in c.execute("SELECT user_id, added FROM cards WHERE kind='kanji' AND added IS NOT NULL"):
             u = get(r["user_id"])
-            if u and r["learned"]:
-                d = date.fromisoformat(r["learned"][:10])
+            if u:
+                d = date.fromisoformat(r["added"][:10])
                 if 0 <= (d - u["join"]).days < FIRST_DAYS:
                     u["first"]["kanji"] += 1
         for r in c.execute("SELECT user_id, day FROM taps WHERE name='screen' AND detail='kana'"):
@@ -138,7 +139,7 @@ def dataset(salt: str = None) -> dict:
         })
     users.sort(key=lambda x: (x["join"], x["id"]))
     return {"today": _today().isoformat(), "redesign": REDESIGN_DAY, "tracking_since": first_visit,
-            "users": users, "words": [w for w in words if w[0] and not str(w[0]).startswith("U")]}
+            "users": users, "words": [w for w in words if w[0] in BY_ID]}
 
 
 # ── Statistics helpers (no numpy, so the backend stays light) ─────────────────

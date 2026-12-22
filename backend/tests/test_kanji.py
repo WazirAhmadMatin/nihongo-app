@@ -65,44 +65,45 @@ def test_plan_lesson_and_overview(client, user):
 def _age(uid, ch, days):
     """Move a card's due date back, as if days had passed."""
     with userdb.conn() as c:
-        c.execute("UPDATE kanji_cards SET due=? WHERE user_id=? AND kanji=?",
-                  ((kanji._today(uid) - timedelta(days=days)).isoformat(), uid, ch))
+        c.execute("UPDATE cards SET due=? WHERE user_id=? AND word_id=?",
+                  ((kanji._today(uid) - timedelta(days=days)).isoformat(), uid, f"K:{ch}"))
 
 
-def test_ladder_mastery_and_a_miss(client, user):
+def test_reviews_mastery_and_a_miss(client, user):
     uid, h = user
     ch = kanji.ORDER[0]
     client.post("/kanji/lesson/done", json={"kanji": [ch]}, headers=h)
     assert client.get("/kanji/review", headers=h).json()["due"] == 0
-    steps = []
+    steps, waits = [], []
     for i in range(5):
         _age(uid, ch, 0)
         q = client.get("/kanji/review", headers=h).json()
         item = q["items"][0]
         types = {x["type"] for x in item["questions"]}
         assert "meaning" in types
-        assert ("write" in types) == (item["step"] in kanji.WRITE_STEPS)
+        assert ("write" in types) == (i in (0, 3, 4))      # the first review, and the ones that can master or lock it
         results = {"meaning": True, "reading": True, "word": True}
         if "write" in types:
             results["write"] = True
         r = client.post("/kanji/review/grade", json={"kanji": ch, "results": results}, headers=h).json()
-        steps.append((r["step"], r["became"]))
-    assert steps == [(1, None), (2, None), (3, None), (4, "mastered"), (5, "locked")]
+        steps.append(r["became"]); waits.append(r["interval"])
+    assert steps == [None, None, None, "mastered", "locked"]
+    assert waits == sorted(waits) and waits[2] < kanji.MASTER_DAYS <= waits[3] < kanji.LOCK_DAYS <= waits[4]
     o = client.get("/kanji", headers=h).json()
     assert o["mastered"] == 1 and o["locked"] == 1
     # a miss: back to the start, mastery has to be earned again
     _age(uid, ch, 0)
     r = client.post("/kanji/review/grade", json={"kanji": ch, "results": {"meaning": False}}, headers=h).json()
-    assert not r["passed"] and r["step"] == 0
+    assert not r["passed"] and r["interval"] == 0
     assert client.get("/kanji", headers=h).json()["mastered"] == 0
 
 
-def test_writing_is_needed_at_the_21_day_review(client, user):
+def test_writing_is_needed_to_master(client, user):
     uid, h = user
     ch = kanji.ORDER[1]
     client.post("/kanji/lesson/done", json={"kanji": [ch]}, headers=h)
     with userdb.conn() as c:
-        c.execute("UPDATE kanji_cards SET step=? WHERE user_id=? AND kanji=?", (kanji.MASTER_STEP, uid, ch))
+        c.execute("UPDATE cards SET ivl=21, reps=4 WHERE user_id=? AND word_id=?", (uid, f"K:{ch}"))
     _age(uid, ch, 0)
     r = client.post("/kanji/review/grade", json={"kanji": ch, "results": {"meaning": True}}, headers=h).json()
     assert not r["passed"] and r["became"] is None
@@ -112,8 +113,8 @@ def test_backlog_pauses_new_lessons(client, user):
     uid, h = user
     with userdb.conn() as c:
         for ch in kanji.ORDER[:kanji.BACKLOG + 1]:
-            c.execute("INSERT INTO kanji_cards(user_id, kanji, step, due, learned) VALUES (?,?,0,?,?)",
-                      (uid, ch, "2000-01-01", "2000-01-01"))
+            c.execute("INSERT INTO cards(user_id, word_id, kind, reps, ivl, due, added) VALUES (?,?,'kanji',1,1,?,?)",
+                      (uid, f"K:{ch}", "2000-01-01", "2000-01-01"))
     assert client.get("/kanji/lesson", headers=h).json()["blocked"] == "backlog"
 
 
@@ -201,8 +202,8 @@ def test_weak_scope_and_flashcards(client, user):
     chars = [x["kanji"] for x in client.get("/kanji/lesson", headers=h).json()["kanji"]]
     client.post("/kanji/lesson/done", json={"kanji": chars}, headers=h)
     with userdb.conn() as c:
-        c.execute("UPDATE kanji_cards SET lapses=3, step=0 WHERE user_id=? AND kanji=?", (uid, chars[1]))
-        c.execute("UPDATE kanji_cards SET step=3 WHERE user_id=? AND kanji<>?", (uid, chars[1]))
+        c.execute("UPDATE cards SET lapses=3, ivl=1 WHERE user_id=? AND word_id=?", (uid, f"K:{chars[1]}"))
+        c.execute("UPDATE cards SET ivl=21 WHERE user_id=? AND word_id<>?", (uid, f"K:{chars[1]}"))
     assert kanji._pool(uid, "weak") == [chars[1]]
     cards = client.get("/kanji/cards?scope=learned&count=5", headers=h).json()["cards"]
     assert sorted(c["kanji"] for c in cards) == sorted(chars)

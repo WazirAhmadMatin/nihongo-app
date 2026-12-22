@@ -1,13 +1,15 @@
 """IT Japanese: the job-to-demo course (words, expressions, missions, emails, spec drills).
 
 The content is ours, in data/it_japanese.json. Progress lives in counters:
-  itdone:{IT-M-xx | IT-D-xx}  best score in %   ·   itword:{IT-V-xxxx}  the my-word id it became
+  itdone:{IT-M-xx | IT-D-xx}  best score in %
+Words added to the reviews are cards of the one review deck under their own id (IT-V-xxxx, see items.py).
 """
 import json
 import os
 
 import rewards
 import userdb
+import vocab
 from userdb import conn
 
 DATA = json.load(open(os.path.join(os.path.dirname(__file__), "data", "it_japanese.json"), encoding="utf-8"))
@@ -37,10 +39,9 @@ TASKS = {x["id"]: x for x in DATA["missions"] + DATA["drills"]}
 
 def _progress(uid) -> dict:
     with conn() as c:
-        rows = c.execute("SELECT key, value FROM counters WHERE user_id=? AND (key LIKE ? OR key LIKE ?)",
-                         (uid, "itdone:%", "itword:%")).fetchall()
-    done = {r["key"][7:]: r["value"] for r in rows if r["key"].startswith("itdone:")}
-    words = {r["key"][7:] for r in rows if r["key"].startswith("itword:")}
+        done = {r["key"][7:]: r["value"] for r in c.execute(
+            "SELECT key, value FROM counters WHERE user_id=? AND key LIKE ?", (uid, "itdone:%"))}
+        words = {r[0] for r in c.execute("SELECT word_id FROM cards WHERE user_id=? AND kind='it'", (uid,))}
     return {"done": done, "words": words}
 
 
@@ -96,20 +97,25 @@ def finish(uid: int, task_id: str, answers: list[int]) -> dict:
             "answers": right, "why": [q["why"] for q in qs], "paw_earned": paw, "paw": balance}
 
 
-def add_word(uid: int, vocab_id: str) -> dict:
-    """Put an IT word into the user's reviews (as one of their own words), once."""
+def word(vocab_id: str) -> dict | None:
+    """An IT word in the shape of the app's other words (the review card, the word page, the word list)"""
     v = VOCAB.get(vocab_id)
     if not v:
+        return None
+    example = v.get("example") or ""
+    return {"id": v["id"], "level": "IT", "src": "it", "kanji": v["term"], "reading": v.get("reading") or "", "romaji": "",
+            "english": v["meaning"], "persian": "", "hint": "", "pos": "", "pos_list": [], "topic_no": None,
+            "topic_ja": "", "topic_en": "IT Japanese", "example_jp": example, "example_en": v.get("example_en") or "",
+            "example_fa": "", "example_target": v["term"] if v["term"] in example else "", "also_in": [],
+            "has_kanji": bool(vocab._KANJI_RE.search(v["term"])), "verb_group": None, "transitivity": "", "suru_verb": False}
+
+
+def add_word(uid: int, vocab_id: str) -> dict:
+    """Put an IT word into the review deck, once."""
+    if vocab_id not in VOCAB:
         raise KeyError(vocab_id)
-    key = f"itword:{vocab_id}"
-    with conn() as c:
-        if c.execute("SELECT 1 FROM counters WHERE user_id=? AND key=?", (uid, key)).fetchone():
-            return {"added": False, "already": True}
-    w = userdb.add_my_word(uid, v["term"], v["reading"], v["meaning"])
-    with conn() as c:
-        c.execute("INSERT INTO counters(user_id, key, value) VALUES (?,?,?) ON CONFLICT(user_id, key) DO NOTHING",
-                  (uid, key, int(w["id"][1:])))
-    return {"added": True, "word_id": w["id"]}
+    added = userdb.add_card(uid, vocab_id)
+    return {"added": added, "already": not added, "word_id": vocab_id}
 
 
 def anime_word(item_id: str) -> dict | None:

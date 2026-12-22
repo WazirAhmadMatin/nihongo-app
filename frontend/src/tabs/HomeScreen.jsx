@@ -15,6 +15,7 @@ import Town from '../home/Town'
 import Tutor from '../home/Tutor'
 import { HS } from '../home/strings'
 import { lookUp } from '../lookup'
+import { RS } from '../review/strings'
 import '../home/home.css'
 import { testPreset, levelsBelow } from '../levels'
 
@@ -65,8 +66,8 @@ function StreakKept({ streak, s, num }) {
 }
 
 // Today's path: the parts of the app as one line of stops, each using what the last one taught:
-// the word of the day with the cat tutor → flashcards → kanji (reviews, then the day's lesson, once
-// the kanji course is started) → a quiz on the words met today. A grammar stop can go between kanji
+// the word of the day with the cat tutor → the review deck (words, kanji and letters together) → the
+// day's kanji lesson (once the kanji course is started) → a quiz on the words met today. A grammar stop can go between kanji
 // and the quiz the same way. Bonus stops (anime, the first kanji) don't count toward the day.
 // What to do next is never a guess; the quiz opens once the cards are done.
 export function planSteps(me, todo) {
@@ -78,7 +79,8 @@ export function planSteps(me, todo) {
   ]
   if (k?.started) {
     const lesson = k.lesson_open && !k.lessons_today
-    steps.push({ id: 'kanji', done: !k.due && !lesson, n: k.due, lesson: !k.due && lesson, next: lesson ? k.next : '' })
+    // kanji still due are in the deck: the lesson opens after them
+    steps.push({ id: 'kanji', done: !k.due && !lesson, locked: k.due > 0, next: lesson ? k.next : '' })
   }
   steps.push({ id: 'quiz', done: today.quizzes > 0, locked: todo > 0 && today.quizzes === 0 })
   return steps
@@ -102,8 +104,7 @@ function stopText(x, s, me, num) {
   switch (x.id) {
     case 'word': return [s.stWord(word?.kanji), s.stWordSub]
     case 'cards': return [s.stCards(x.n ? num(x.n) : 0), x.done ? s.stCardsDone : s.stCardsSub]
-    case 'kanji': return x.done ? [s.stKanjiDone, s.stKanjiSub] : x.n ? [s.stKanjiReview(num(x.n)), null]
-      : [s.stKanjiLesson, null]
+    case 'kanji': return x.done ? [s.stKanjiDone, s.stKanjiSub] : [s.stKanjiLesson, x.locked ? s.stQuizLocked : null]
     case 'quiz': return [s.stQuiz, x.locked ? s.stQuizLocked : s.stQuizSub]
     case 'anime': return [s.stAnime(word?.kanji), s.stAnimeSub]
     case 'firstKanji': return [s.stFirstKanji, null]
@@ -284,7 +285,7 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
   function step(x) {
     if (x.id === 'word') setTutor(true)
     else if (x.id === 'cards') onOpen('review')
-    else if (x.id === 'kanji') onOpen('kanji', null, { kanjiStart: x.n ? 'review' : 'lesson' })
+    else if (x.id === 'kanji') onOpen('kanji', null, { kanjiStart: 'lesson' })
     else if (x.id === 'quiz') onOpen('quiz', { ...TODAY_QUIZ, n: Date.now() })
     else if (x.id === 'anime') lookUp({ kind: 'word', id: home.word.id, label: home.word.kanji })
     else if (x.id === 'firstKanji') onOpen('kanji')
@@ -352,13 +353,14 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
       {kana?.first ? (
         <>
           <Press className="btn today-go is-top" onClick={() => onOpen('kana')}>{AS[lang].homeGo}</Press>
+          {today?.kinds?.kana > 0 && <button className="btn-plain" onClick={() => onOpen('review')}>{RS[lang].letters(num(today.kinds.kana))}</button>}
           <h2 className="group-title">{s.nextTitle}</h2>
           <AlphabetCard status={kana} onGo={() => onOpen('kana')} />
         </>
       ) : steps.length > 0 && (
         <TodayCard me={me} steps={steps} bonus={bonus} onStep={step}
           onStart={() => (next ? step(next) : firstKanji ? step(firstKanji) : onOpen('quiz'))}
-          startLabel={next ? { word: s.goWord, cards: s.goCards, quiz: s.goQuiz, kanji: next.n ? s.goKanjiReview : s.goKanjiLesson }[next.id]
+          startLabel={next ? { word: s.goWord, cards: s.goCards, quiz: s.goQuiz, kanji: s.goKanjiLesson }[next.id]
             : firstKanji ? s.goFirstKanji : s.quizAgain}
           startSub={next?.id === 'word' && word ? `${word.kanji} · ${meaningOf(word, lang).split(/[,،;]/)[0]}` : null}
           startCount={next?.id === 'cards' ? todo : 0}
@@ -377,8 +379,8 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
       <div className="more-grid">
         {!kana?.first && <Tile glyph={<span className="jp" lang="ja">あ</span>} cls="kana-tile" title={AS[lang].entry}
           sub={kana?.finished ? AS[lang].entryDone : AS[lang].entrySub} onClick={() => onOpen('kana')} />}
-        <Tile glyph={<span className="jp" lang="ja">漢</span>} cls="kanji-tile" title={t('kanjiEntry')} hot={!!me?.kanji?.due}
-          sub={me?.kanji?.due ? t('kanjiDue', me.kanji.due) : t('kanjiSub')} onClick={() => onOpen('kanji')} />
+        <Tile glyph={<span className="jp" lang="ja">漢</span>} cls="kanji-tile" title={t('kanjiEntry')}
+          sub={t('kanjiSub')} onClick={() => onOpen('kanji')} />
         {/* medals wait until the first week is over, unless the goal is above the open levels */}
         {(!home?.promise || (/^N[1-4]$/.test(home?.goal || '') && !me?.levels?.unlocked?.includes(home.goal))) && <LevelStep me={me} onOpen={onOpen} />}
         {me?.features?.it && <Tile glyph="IT" cls="it-tile" title={<span className="jp" lang="ja">しごとの日本語</span>} sub={t('itSub')} onClick={() => onOpen('it')} />}
