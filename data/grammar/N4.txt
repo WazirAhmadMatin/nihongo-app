@@ -17,7 +17,7 @@ fa: در حالتی بودن (پس از یک تغییر)
 note-en: With verbs of change (開く, 消える, 壊れる), ている shows the state left behind, not an action in progress. The thing takes が.
 note-fa: با فعل‌های تغییر (開く، 消える، 壊れる) حالتِ باقی‌مانده را نشان می‌دهد، نه کارِ در حال انجام. خودِ چیز با が می‌آید.
 ex: あ、教室の電気が{消えています}。 | Oh, the classroom lights are off. | اِ، چراغ‌های کلاس خاموش است.
-ex: このいすは足が{折れている}から、座らないでください。 | This chair has a broken leg, so please don't sit on it. | پایه‌ی این صندلی شکسته، لطفاً رویش ننشینید.
+ex: このいすは足が{折れている}から、座らないでください。 | This chair has a broken leg, so please don't sit on it. | پایهٔ این صندلی شکسته، لطفاً رویش ننشینید.
 q: 見て。さいふが道に{落ちている / 落としている / 落ちておく / 落としなさい}よ。 | Look, there's a wallet lying on the road. | ببین، یک کیف پول روی زمین افتاده.
 see: G-N4-003
 # G-N4-003 | 〜てある
@@ -27,7 +27,7 @@ en: has been done (and left that way)
 fa: انجام شده و همان‌طور مانده است
 note-en: Someone did it on purpose and the result is still there. Use a transitive verb. Compare 開いている (it is open) and 開けてある (someone opened it for a reason).
 note-fa: کسی عمداً آن کار را کرده و نتیجه‌اش باقی است. فعل باید متعدی باشد. مقایسه کنید: 開いている (باز است) و 開けてある (برای کاری بازش کرده‌اند).
-ex: 壁に大きい地図が{はってあります}。 | A big map is up on the wall. | نقشه‌ی بزرگی روی دیوار چسبانده شده است.
+ex: 壁に大きい地図が{はってあります}。 | A big map is up on the wall. | نقشهٔ بزرگی روی دیوار چسبانده شده است.
 ex: 飲み物はもう{買ってある}から、心配しないで。 | The drinks are already bought, so don't worry. | نوشیدنی‌ها را از قبل خریده‌ایم، نگران نباش.
 q: テーブルの上に、お皿が人数分{並べてあります / 並んであります / 並べています / 並べてみます}。 | Plates are set out on the table for everyone. | روی میز به تعداد نفرات بشقاب چیده شده است.
 see: G-N4-002, G-N4-004
@@ -38,7 +38,7 @@ en: do in advance; leave as it is
 fa: از قبل انجام دادن؛ به همان حال گذاشتن
 note-en: You do something now because it will help later, or you leave something the way it is. In speech ておく becomes とく.
 note-fa: کاری را الان انجام می‌دهیم چون بعداً به درد می‌خورد، یا چیزی را به همان حال رها می‌کنیم. در گفتار ておく به とく تبدیل می‌شود.
-ex: 旅行の前に、その町のことを{調べておきます}。 | I'll read up on the town before the trip. | قبل از سفر درباره‌ی آن شهر تحقیق می‌کنم.
+ex: 旅行の前に、その町のことを{調べておきます}。 | I'll read up on the town before the trip. | قبل از سفر دربارهٔ آن شهر تحقیق می‌کنم.
 ex: 窓はそのまま{開けておいて}ください。 | Please leave the window open. | لطفاً پنجره را همان‌طور باز بگذارید.
 q: 明日は朝が早いので、今夜のうちに荷物を{準備しておこう / 準備してある / 準備したがる / 準備しすぎよう}。 | We leave early tomorrow, so let's pack tonight. | فردا صبح زود راه می‌افتیم، پس بیا امشب وسایل را آماده کنیم.
 see: G-N4-003
@@ -48,7 +48,7 @@ form: V-て + しまう
 en: finish completely; do by accident (regret)
 fa: کاملاً تمام کردن؛ ناخواسته انجام دادن (با افسوس)
 note-en: Two uses: something is completely finished, or something happened that you regret. In speech てしまう becomes ちゃう, and でしまう becomes じゃう.
-note-fa: دو کاربرد دارد: کاری کاملاً تمام شده، یا اتفاقی افتاده که مایه‌ی افسوس است. در گفتار てしまう می‌شود ちゃう و でしまう می‌شود じゃう.
+note-fa: دو کاربرد دارد: کاری کاملاً تمام شده، یا اتفاقی افتاده که مایهٔ افسوس است. در گفتار てしまう می‌شود ちゃう و でしまう می‌شود じゃう.
 ex: バスに帽子を{忘れてしまいました}。 | I left my hat on the bus. | کلاهم را در اتوبوس جا گذاشتم.
 ex: この本はおもしろくて、一日で{読んでしまった}。 | This book was so good that I finished it in a day. | این کتاب آن‌قدر جالب بود که یک‌روزه تمامش کردم.
 q: 大切なコップを落として、{割ってしまった / 割っておいた / 割ってあった / 割ってみた}。 | I dropped my favorite cup and broke it. | لیوان عزیزم از دستم افتاد و شکست.
@@ -113,7 +113,7 @@ form: 行く→行け · 食べる→食べろ · する→しろ · 来る→�
 en: do it! (strong order)
 fa: دستور تند و مستقیم
 note-en: Very strong. You hear it in emergencies, cheering at sports, signs and anger. The negative is the dictionary form + な: 行くな (don't go).
-note-fa: بسیار تند است. در موقعیت اضطراری، تشویق ورزشی، تابلوها و عصبانیت شنیده می‌شود. منفی آن شکل ساده‌ی فعل + な است: 行くな (نرو).
+note-fa: بسیار تند است. در موقعیت اضطراری، تشویق ورزشی، تابلوها و عصبانیت شنیده می‌شود. منفی آن شکل سادهٔ فعل + な است: 行くな (نرو).
 ex: 危ない！{逃げろ}！ | Look out! Run! | خطر! فرار کن!
 ex: 「{止まれ}」と書いてあるから、車を止めてください。 | The sign says "Stop", so please stop the car. | نوشته «ایست»، لطفاً ماشین را نگه دارید.
 q: 試合が始まると、みんなが「{がんばれ / がんばる / がんばった / がんばれば}！負けるな！」と大声で叫んだ。 | When the match began, everyone shouted, "Go for it! Don't lose!" | بازی که شروع شد، همه فریاد زدند: «یالا! نباز!»
@@ -126,7 +126,7 @@ form: 行く→行こう · 食べる→食べよう · する→しよう · �
 en: let's; I'll; I'm thinking of
 fa: بیا …؛ در فکرِ … هستم
 note-en: The plain version of ましょう. With と思っている it tells your intention: 買おうと思っている (I'm thinking of buying).
-note-fa: شکل ساده‌ی ましょう است. با と思っている قصد را می‌رساند: 買おうと思っている (در فکر خریدنم).
+note-fa: شکل سادهٔ ましょう است. با と思っている قصد را می‌رساند: 買おうと思っている (در فکر خریدنم).
 ex: 疲れたね。ちょっと{休もう}。 | We're tired, aren't we? Let's take a short break. | خسته شدیم، نه؟ بیا کمی استراحت کنیم.
 ex: 夏休みに国へ{帰ろう}と思っています。 | I'm thinking of going back home for the summer. | در فکرم که تعطیلات تابستان به کشورم برگردم.
 q: 来年、車の免許を{取ろう / 取る / 取れ / 取った}と思っています。 | I'm planning to get my driver's license next year. | قصد دارم سال آینده گواهینامه بگیرم.
@@ -159,9 +159,9 @@ form: V-dict / V-ない + ことになる
 en: it has been decided that; turn out that
 fa: قرار شدن
 note-en: The decision came from outside: a company, a school, circumstances. It is also a modest way to announce your own news.
-note-fa: تصمیم از بیرون آمده است: شرکت، مدرسه یا شرایط. برای اعلام فروتنانه‌ی خبر خود هم به کار می‌رود.
+note-fa: تصمیم از بیرون آمده است: شرکت، مدرسه یا شرایط. برای اعلام فروتنانهٔ خبر خود هم به کار می‌رود.
 ex: 来月、大阪に{引っ越すことになりました}。 | It turns out I'll be moving to Osaka next month. | قرار شد ماه آینده به اوساکا نقل مکان کنم.
-ex: 雨で、運動会は来週{行うことになった}。 | Because of rain, sports day will now be held next week. | به‌خاطر باران قرار شد روز ورزش هفته‌ی بعد برگزار شود.
+ex: 雨で、運動会は来週{行うことになった}。 | Because of rain, sports day will now be held next week. | به‌خاطر باران قرار شد روز ورزش هفتهٔ بعد برگزار شود.
 q: 会社の決定で、私は四月から東京で{働くことになりました / 働くことができました / 働くためでした / 働いたことがあります}。 | By the company's decision, I'll be working in Tokyo from April. | به تصمیم شرکت، قرار شد از آوریل در توکیو کار کنم.
 see: G-N4-014
 # G-N4-016 | 〜ために (purpose)
@@ -214,10 +214,10 @@ form: N / plain form + なら
 en: if it's …; if you mean …
 fa: اگر منظور … است؛ اگر قرار است …
 note-en: Picks up what the other person said and gives advice or an opinion on it.
-note-fa: حرف طرف مقابل را می‌گیرد و درباره‌ی آن توصیه یا نظر می‌دهد.
+note-fa: حرف طرف مقابل را می‌گیرد و دربارهٔ آن توصیه یا نظر می‌دهد.
 ex: 京都へ{行くなら}、秋がいいですよ。 | If you're going to Kyoto, autumn is a good time. | اگر می‌خواهید به کیوتو بروید، پاییز خوب است.
 ex: 「駅はどこですか。」「{駅なら}、あの角の先です。」 | "Where's the station?" "The station? It's past that corner." | «ایستگاه کجاست؟» «ایستگاه؟ بعد از آن پیچ است.»
-q: 「カメラを買いたいんですが。」「カメラを{買うなら / 買えば / 買うと / 買ったら}、駅前の店が安いですよ。」 | "I want to buy a camera." "If you're buying a camera, the shop by the station is cheap." | «می‌خواهم دوربین بخرم.» «اگر دوربین می‌خواهید، مغازه‌ی جلوی ایستگاه ارزان است.»
+q: 「カメラを買いたいんですが。」「カメラを{買うなら / 買えば / 買うと / 買ったら}、駅前の店が安いですよ。」 | "I want to buy a camera." "If you're buying a camera, the shop by the station is cheap." | «می‌خواهم دوربین بخرم.» «اگر دوربین می‌خواهید، مغازهٔ جلوی ایستگاه ارزان است.»
 # G-N4-021 | 〜ても
 books: sm-n4
 form: V-て + も · A-くても · N でも
@@ -248,7 +248,7 @@ fa: در مدتی که؛ تا وقتی که
 note-en: 間 = the whole time, with a continuing action. 間に = at some point within that time, with a one-time event.
 note-fa: 間 یعنی در تمام آن مدت، با کاری ادامه‌دار. 間に یعنی در نقطه‌ای از آن مدت، با رخدادی یک‌باره.
 ex: 赤ちゃんが{寝ている間に}、洗濯をします。 | I do the laundry while the baby is asleep. | تا بچه خواب است، لباس‌ها را می‌شویم.
-ex: 夏休み{の間}、ずっと祖母の家にいました。 | I was at my grandmother's the whole summer vacation. | تمام تعطیلات تابستان خانه‌ی مادربزرگم بودم.
+ex: 夏休み{の間}、ずっと祖母の家にいました。 | I was at my grandmother's the whole summer vacation. | تمام تعطیلات تابستان خانهٔ مادربزرگم بودم.
 q: 私が出かけている{間に / 間 / までに / ところに}、荷物が届いた。 | A package arrived while I was out. | وقتی بیرون بودم، بسته‌ای رسید.
 see: G-N4-024
 # G-N4-024 | 〜うちに
@@ -271,7 +271,7 @@ note-en: The action happens once, at any point before the limit. まで means it
 note-fa: کار یک بار و پیش از مهلت انجام می‌شود. まで یعنی کار تا آن زمان ادامه دارد.
 ex: 金曜日{までに}お金を払ってください。 | Please pay by Friday. | لطفاً تا جمعه پول را پرداخت کنید.
 ex: 映画が{始まるまでに}、飲み物を買おう。 | Let's buy drinks before the movie starts. | تا فیلم شروع نشده، نوشیدنی بخریم.
-q: この本は、来週の月曜日{までに / まで / 間に / うちに}返さなければならない。 | This book must be returned by next Monday. | این کتاب باید تا دوشنبه‌ی آینده برگردانده شود.
+q: この本は、来週の月曜日{までに / まで / 間に / うちに}返さなければならない。 | This book must be returned by next Monday. | این کتاب باید تا دوشنبهٔ آینده برگردانده شود.
 # G-N4-026 | 〜ところだ
 books: sm-n4, mo-n4
 form: V-dict / V-ている / V-た + ところだ
@@ -303,7 +303,7 @@ note-en: The deadline is the end of that period. Read じゅう in 今日中, �
 note-fa: مهلت، پایان آن دوره است. در 今日中 و 今年中 «じゅう» و در 午前中 و 夏休み中 «ちゅう» خوانده می‌شود.
 ex: {今日中に}返事をください。 | Please reply by the end of today. | لطفاً تا آخر امروز جواب بدهید.
 ex: {午前中に}買い物をすませた。 | I got the shopping done during the morning. | خرید را پیش از ظهر تمام کردم.
-q: 夏休み{中に / 間 / まで / ばかり}、この本を全部読んでしまうつもりだ。 | I plan to finish this whole book during summer vacation. | قصد دارم در طول تعطیلات تابستان همه‌ی این کتاب را بخوانم.
+q: 夏休み{中に / 間 / まで / ばかり}、この本を全部読んでしまうつもりだ。 | I plan to finish this whole book during summer vacation. | قصد دارم در طول تعطیلات تابستان همهٔ این کتاب را بخوانم.
 
 == N4-06 | Reasons and contrast | دلیل و تضاد
 # G-N4-029 | 〜し
@@ -397,7 +397,7 @@ form: person に + V-て + もらう
 en: have someone do; get someone to do
 fa: از کسی کمک گرفتن تا کاری را انجام دهد
 note-en: The receiver is the subject and the helper takes に. いただく is the polite version.
-note-fa: گیرنده‌ی لطف فاعل است و کمک‌کننده با に می‌آید. شکل مؤدبانه‌اش いただく است.
+note-fa: گیرندهٔ لطف فاعل است و کمک‌کننده با に می‌آید. شکل مؤدبانه‌اش いただく است.
 ex: 先生に作文を{直してもらいました}。 | I had my teacher correct my essay. | انشایم را دادم معلم تصحیح کند.
 ex: 駅まで父に車で{送ってもらった}。 | I got my father to drive me to the station. | پدرم با ماشین مرا تا ایستگاه رساند.
 q: わからない漢字があったので、日本人の友だちに{読んでもらった / 読んでくれた / 読ませられた / 読んであった}。 | There was a kanji I didn't know, so I had a Japanese friend read it for me. | کانجی‌ای بود که نمی‌دانستم؛ دادم دوست ژاپنی‌ام برایم بخواند.
@@ -440,7 +440,7 @@ form: V-ます stem / A-い / Na + そうだ · いい→よさそう · ない�
 en: look like; be about to
 fa: به نظر رسیدن؛ نزدیک بودن که
 note-en: A guess from what you see now. The negative with verbs is そうもない or そうにない (it doesn't look like it will).
-note-fa: حدسی بر پایه‌ی آنچه الان می‌بینیم. منفی آن با فعل そうもない یا そうにない است (به نظر نمی‌رسد بشود).
+note-fa: حدسی بر پایهٔ آنچه الان می‌بینیم. منفی آن با فعل そうもない یا そうにない است (به نظر نمی‌رسد بشود).
 ex: わあ、このケーキ、{おいしそう}！ | Wow, this cake looks delicious! | وای، این کیک چه خوشمزه به نظر می‌رسد!
 ex: 仕事が多くて、今日は早く{帰れそうもない}。 | There's so much work that I don't think I can go home early today. | آن‌قدر کار هست که امروز بعید است زود برگردم.
 q: 空が暗い。今にも雨が{降りそうだ / 降るそうだ / 降ったそうだ / 降ってほしい}。 | The sky is dark. It looks like it's about to rain. | آسمان تیره است. انگار همین الان باران می‌گیرد.
@@ -454,7 +454,7 @@ note-en: Passes on information you heard or read. Note the form: 降るそうだ
 note-fa: نقل خبری که شنیده یا خوانده‌ایم. به شکل دقت کنید: 降るそうだ (شنیده‌ام می‌بارد) ولی 降りそうだ (به نظر می‌رسد ببارد).
 ex: 天気予報によると、明日は{雪だそうです}。 | According to the forecast, it will snow tomorrow. | طبق پیش‌بینی هوا، فردا برف می‌آید.
 ex: 田中さんは会社を{やめるそうだ}。 | I hear Tanaka is leaving the company. | شنیده‌ام تاناکا از شرکت می‌رود.
-q: ニュースによると、昨日大きい地震が{あったそうです / ありそうです / あるつもりです / あってほしいです}。 | According to the news, there was a big earthquake yesterday. | طبق خبرها دیروز زلزله‌ی بزرگی آمده است.
+q: ニュースによると、昨日大きい地震が{あったそうです / ありそうです / あるつもりです / あってほしいです}。 | According to the news, there was a big earthquake yesterday. | طبق خبرها دیروز زلزلهٔ بزرگی آمده است.
 see: G-N4-041
 # G-N4-043 | 〜らしい (it seems)
 books: sm-n4
@@ -462,7 +462,7 @@ form: plain form / N + らしい
 en: it seems; apparently
 fa: ظاهراً؛ گویا
 note-en: A guess based on what you heard or read, a little less sure than そうだ. You are not taking responsibility for it.
-note-fa: حدسی بر پایه‌ی شنیده‌ها یا خوانده‌ها؛ کمی نامطمئن‌تر از そうだ. گوینده مسئولیتش را بر عهده نمی‌گیرد.
+note-fa: حدسی بر پایهٔ شنیده‌ها یا خوانده‌ها؛ کمی نامطمئن‌تر از そうだ. گوینده مسئولیتش را بر عهده نمی‌گیرد.
 ex: あの二人は{兄弟らしい}よ。 | Apparently those two are brothers. | ظاهراً آن دو نفر برادرند.
 ex: 駅前に新しいデパートが{できるらしい}。 | It seems a new department store will open by the station. | گویا جلوی ایستگاه یک فروشگاه بزرگ جدید باز می‌شود.
 q: 友だちから聞いたんだけど、あの店は来月{閉まるらしい / 閉まりなさい / 閉めてほしい / 閉まってある}よ。 | I heard it from a friend: that shop is apparently closing next month. | از دوستم شنیدم؛ گویا آن مغازه ماه بعد بسته می‌شود.
@@ -484,7 +484,7 @@ form: plain form / N の / Na な + はずだ
 en: should be; I'm sure that
 fa: قاعدتاً باید
 note-en: You are fairly sure because you have a reason. It is about facts, not duty. はずがない means "it can't be".
-note-fa: چون دلیلی داریم تقریباً مطمئنیم. درباره‌ی واقعیت است نه وظیفه. はずがない یعنی «امکان ندارد».
+note-fa: چون دلیلی داریم تقریباً مطمئنیم. دربارهٔ واقعیت است نه وظیفه. はずがない یعنی «امکان ندارد».
 ex: 十時に出たから、もう{着いているはずです}。 | They left at ten, so they should be there by now. | ساعت ده راه افتادند، قاعدتاً باید تا الان رسیده باشند.
 ex: あの店は月曜日は{休みのはずだ}。 | That shop should be closed on Mondays. | آن مغازه قاعدتاً دوشنبه‌ها تعطیل است.
 q: 彼は五年も日本に住んでいるから、日本語が{上手なはずだ / 上手なつもりだ / 上手なところだ / 上手なままだ}。 | He has lived in Japan for five years, so his Japanese should be good. | پنج سال است در ژاپن زندگی می‌کند، قاعدتاً ژاپنی‌اش باید خوب باشد.
@@ -495,7 +495,7 @@ form: plain form + と言っていた
 en: (someone) said that
 fa: (کسی) می‌گفت که
 note-en: Passes on another person's words. と言った reports the moment of speaking; と言っていた passes the message on.
-note-fa: حرف کس دیگری را منتقل می‌کند. と言った فقط لحظه‌ی گفتن را گزارش می‌دهد؛ と言っていた پیام را می‌رساند.
+note-fa: حرف کس دیگری را منتقل می‌کند. と言った فقط لحظهٔ گفتن را گزارش می‌دهد؛ と言っていた پیام را می‌رساند.
 ex: 木村さんは、明日は{来られないと言っていました}。 | Kimura said they can't come tomorrow. | کیمورا می‌گفت فردا نمی‌تواند بیاید.
 ex: 医者は、すぐ{治ると言っていた}よ。 | The doctor said it would heal soon. | دکتر می‌گفت زود خوب می‌شود.
 q: 「林さんは？」「少し{遅れると言っていました / 遅れたいと思っていました / 遅れてもらいました / 遅れることにします}よ。」 | "Where's Hayashi?" "They said they'd be a little late." | «هایاشی کجاست؟» «می‌گفت کمی دیر می‌رسد.»
@@ -527,7 +527,7 @@ see: G-N4-043, G-N4-047
 books: sm-n4
 form: N / plain form + ほど + negative
 en: not as … as
-fa: به اندازه‌ی … نه
+fa: به اندازهٔ … نه
 note-en: Both have the quality, but the first has less of it.
 note-fa: هر دو آن ویژگی را دارند، ولی اولی کمتر.
 ex: 今年の夏は、去年{ほど暑くない}。 | This summer isn't as hot as last year. | تابستان امسال به گرمی پارسال نیست.
@@ -539,7 +539,7 @@ form: V-ます stem / A-い / Na + すぎる
 en: too much; over-
 fa: بیش از حد
 note-en: Goes past the right amount, usually with a bad result. As a noun: 食べすぎ (overeating).
-note-fa: از حد مناسب گذشتن، معمولاً با نتیجه‌ی بد. شکل اسمی: 食べすぎ (پرخوری).
+note-fa: از حد مناسب گذشتن، معمولاً با نتیجهٔ بد. شکل اسمی: 食べすぎ (پرخوری).
 ex: 昨日は歌を{歌いすぎて}、のどが痛い。 | I sang too much yesterday and my throat hurts. | دیروز زیاد آواز خواندم و گلویم درد می‌کند.
 ex: このズボンは私には{長すぎます}。 | These trousers are too long for me. | این شلوار برای من زیادی بلند است.
 q: ケーキを{食べすぎて / 食べにくくて / 食べやすくて / 食べないで}、おなかが痛くなった。 | I ate too much cake and got a stomachache. | زیادی کیک خوردم و دل‌درد گرفتم.
@@ -560,7 +560,7 @@ form: V-ます stem + にくい
 en: hard to; not likely to
 fa: سخت بودنِ
 note-en: The opposite of やすい. 割れにくい (doesn't break easily) is a good thing.
-note-fa: ضد やすい است. 割れにくい (به‌راحتی نمی‌شکند) نکته‌ی مثبتی است.
+note-fa: ضد やすい است. 割れにくい (به‌راحتی نمی‌شکند) نکتهٔ مثبتی است.
 ex: この魚は骨が多くて、{食べにくい}。 | This fish has a lot of bones and is hard to eat. | این ماهی پرتیغ است و سخت خورده می‌شود.
 ex: みんなの前では{言いにくい}ことです。 | It's something hard to say in front of everyone. | گفتنش جلوی همه سخت است.
 q: この道は暗いし、せまいし、{運転しにくい / 運転しやすい / 運転したい / 運転しすぎだ}。 | This road is dark and narrow, so it's hard to drive on. | این جاده هم تاریک است هم باریک و رانندگی در آن سخت است.
@@ -576,7 +576,7 @@ note-en: The person affected becomes the subject, and the doer takes に.
 note-fa: کسی که کار بر او اثر گذاشته فاعل می‌شود و انجام‌دهنده با に می‌آید.
 ex: 宿題を忘れて、先生に{しかられた}。 | I forgot my homework and was scolded by the teacher. | تکلیفم را یادم رفت و معلم دعوایم کرد.
 ex: 部長に会議の準備を{頼まれました}。 | I was asked by my manager to prepare the meeting. | رئیس بخش از من خواست جلسه را آماده کنم.
-q: テストで百点を取って、母に{ほめられた / ほめた / ほめさせた / ほめてあげた}。 | I got full marks on the test and was praised by my mother. | در امتحان نمره‌ی کامل گرفتم و مادرم تشویقم کرد.
+q: テストで百点を取って、母に{ほめられた / ほめた / ほめさせた / ほめてあげた}。 | I got full marks on the test and was praised by my mother. | در امتحان نمرهٔ کامل گرفتم و مادرم تشویقم کرد.
 see: G-N4-054, G-N4-055
 # G-N4-054 | passive of trouble (足をふまれる)
 books: sm-n4
@@ -595,7 +595,7 @@ form: thing + が / は + passive
 en: be made, held, read … (no doer named)
 fa: ساخته شدن، برگزار شدن، خوانده شدن …
 note-en: Used for facts about things when the doer isn't important. A creator takes によって: 〜によって書かれた.
-note-fa: برای واقعیت‌هایی درباره‌ی چیزها که انجام‌دهنده مهم نیست. سازنده با によって می‌آید: 〜によって書かれた.
+note-fa: برای واقعیت‌هایی دربارهٔ چیزها که انجام‌دهنده مهم نیست. سازنده با によって می‌آید: 〜によって書かれた.
 ex: この寺は四百年前に{建てられました}。 | This temple was built 400 years ago. | این معبد ۴۰۰ سال پیش ساخته شده است.
 ex: 英語は世界中で{話されています}。 | English is spoken all over the world. | انگلیسی در سراسر دنیا صحبت می‌شود.
 q: 次の大会は、来年の秋に{開かれる / 開けている / 開かせた / 開いてある}予定です。 | The next tournament will be held in the autumn of next year. | قرار است مسابقات بعدی پاییز سال آینده برگزار شود.
@@ -672,7 +672,7 @@ fa: فقط و فقط؛ مدام
 note-en: Too much of one thing, usually a complaint. だけ is neutral.
 note-fa: زیاده‌روی در یک چیز، معمولاً با لحن گله. だけ خنثی است.
 ex: 弟は{肉ばかり}食べて、野菜を食べない。 | My little brother eats nothing but meat and no vegetables. | برادر کوچکم فقط گوشت می‌خورد و لب به سبزی نمی‌زند.
-ex: うちの猫は{寝てばかりいる}。 | Our cat does nothing but sleep. | گربه‌ی ما مدام خواب است.
+ex: うちの猫は{寝てばかりいる}。 | Our cat does nothing but sleep. | گربهٔ ما مدام خواب است.
 q: 遊んで{ばかりいないで / だけいないで / しかいないで / までいないで}、少しは勉強しなさい。 | Stop just playing all the time and study a little. | این‌قدر فقط بازی نکن، کمی هم درس بخوان.
 
 # G-N4-071 | 〜ようにする
@@ -703,7 +703,7 @@ form: plain form / N / Na + かどうか
 en: whether or not
 fa: اینکه آیا … یا نه
 note-en: Puts a yes/no question inside a sentence. With a question word use just か: どこにいるか知らない.
-note-fa: سؤال بله/خیر را داخل جمله می‌برد. با کلمه‌ی پرسشی فقط か می‌آید: どこにいるか知らない.
+note-fa: سؤال بله/خیر را داخل جمله می‌برد. با کلمهٔ پرسشی فقط か می‌آید: どこにいるか知らない.
 ex: 店が{開いているかどうか}、電話で聞いてみます。 | I'll call and ask whether the shop is open. | زنگ می‌زنم ببینم مغازه باز است یا نه.
 ex: その話が{本当かどうか}わかりません。 | I don't know whether that story is true. | نمی‌دانم آن حرف راست است یا نه.
 q: パーティーに{行くかどうか / 行くか何か / 行くとどうか / 行くのどうか}、まだ決めていません。 | I haven't decided yet whether to go to the party. | هنوز تصمیم نگرفته‌ام به مهمانی بروم یا نه.
@@ -755,10 +755,10 @@ form: period + に + number of times
 en: (twice) a (week)
 fa: … بار در …
 note-en: The period comes first with に, then how many times.
-note-fa: اول بازه‌ی زمانی با に می‌آید و بعد تعداد دفعه‌ها.
+note-fa: اول بازهٔ زمانی با に می‌آید و بعد تعداد دفعه‌ها.
 ex: {一週間に二回}、ジムに通っています。 | I go to the gym twice a week. | هفته‌ای دو بار به باشگاه می‌روم.
 ex: この薬は{一日に三回}飲んでください。 | Please take this medicine three times a day. | این دارو را روزی سه بار بخورید.
-q: 私は一年{に / が / を / と}一度、健康診断を受けています。 | I have a health check once a year. | سالی یک بار برای معاینه‌ی پزشکی می‌روم.
+q: 私は一年{に / が / を / と}一度、健康診断を受けています。 | I have a health check once a year. | سالی یک بار برای معاینهٔ پزشکی می‌روم.
 # G-N4-069 | 〜たがる
 books: sm-n4
 form: V-ます stem + たがる · ほしい→ほしがる
@@ -777,7 +777,7 @@ fa: دانستن؛ شناختن / ندانستن؛ نشناختن
 note-en: The positive uses ている, but the negative is 知らない, not 知っていない.
 note-fa: شکل مثبت با ている می‌آید، ولی منفی آن 知らない است، نه 知っていない.
 ex: 「あの人を{知っていますか}。」「はい、同じクラスです。」 | "Do you know that person?" "Yes, we're in the same class." | «آن شخص را می‌شناسید؟» «بله، هم‌کلاس هستیم.»
-ex: 彼の電話番号は{知りません}。 | I don't know his phone number. | شماره‌ی تلفنش را نمی‌دانم.
+ex: 彼の電話番号は{知りません}。 | I don't know his phone number. | شمارهٔ تلفنش را نمی‌دانم.
 q: 「この言葉の意味を知っていますか。」「いいえ、{知りません / 知っていません / 知りています / 知るではありません}。」 | "Do you know what this word means?" "No, I don't." | «معنای این کلمه را می‌دانید؟» «نه، نمی‌دانم.»
 # G-N4-073 | だれでも / いつでも / どこにも
 books: mo-n4, sm-n4

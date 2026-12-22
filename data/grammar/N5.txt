@@ -45,7 +45,7 @@ q: リナさんはイラン人です。私{も / は / を / か}イラン人で
 books: -
 form: N1 の N2
 en: 's; of
-fa: نشانه‌ی اضافه: …ِ …
+fa: نشانهٔ اضافه: …ِ …
 note-en: The owner or the describing noun comes first, the main thing second: the reverse of Persian and of English "of".
 note-fa: ترتیب برعکس فارسی است: اول صاحب یا توضیح می‌آید و بعد خودِ چیز؛ 友だちの車 یعنی «ماشینِ دوستم».
 ex: これは友だち{の}車です。 | This is my friend's car. | این ماشین دوستم است.
@@ -90,7 +90,7 @@ form: だれ・何・いつ・どこ・どちら・いくら・どうして
 en: question words
 fa: کلمه‌های پرسشی
 note-en: The question word stays where the answer would be. どちら (casual どっち) asks "which of the two".
-note-fa: کلمه‌ی پرسشی همان جایی می‌آید که جوابش می‌آید. どちら (خودمانی: どっち) یعنی «کدام‌یک از این دو».
+note-fa: کلمهٔ پرسشی همان جایی می‌آید که جوابش می‌آید. どちら (خودمانی: どっち) یعنی «کدام‌یک از این دو».
 ex: コーヒーとお茶と、{どちら}がいいですか。 | Which would you like, coffee or tea? | قهوه میل دارید یا چای؟
 ex: このシャツは{いくら}ですか。 | How much is this shirt? | این پیراهن چند است؟
 q: 「誕生日は{いつ / どこ / だれ / いくら}ですか。」「五月です。」 | "When is your birthday?" "In May." | «تولدتان کی است؟» «در ماه مه.»
@@ -144,7 +144,7 @@ note-en: As a particle, へ is read "e". With 行く, 来る and 帰る you can 
 note-fa: へ وقتی حرف اضافه است «اِ» خوانده می‌شود. با 行く، 来る و 帰る هم へ درست است و هم に.
 ex: 来月、京都{へ}行きます。 | I'm going to Kyoto next month. | ماه آینده به کیوتو می‌روم.
 ex: 六時に家{に}帰ります。 | I go home at six. | ساعت شش به خانه برمی‌گردم.
-q: 明日、友だちが私の家{へ / を / で / が}来ます。 | A friend is coming to my house tomorrow. | فردا دوستم به خانه‌ی من می‌آید.
+q: 明日、友だちが私の家{へ / を / で / が}来ます。 | A friend is coming to my house tomorrow. | فردا دوستم به خانهٔ من می‌آید.
 # G-N5-015 | 〜に行く (purpose)
 books: mo-n5
 form: V-ます (ます dropped) + に行く・来る
@@ -183,7 +183,7 @@ form: N + で
 en: by, with, using
 fa: با (وسیله)
 note-en: For transport, tools and languages. It can also give a total: 三つで五百円 (three for 500 yen).
-note-fa: برای وسیله‌ی رفت‌وآمد، ابزار و زبان است. جمع قیمت را هم می‌گوید: 三つで五百円 یعنی «سه تا روی هم ۵۰۰ ین».
+note-fa: برای وسیلهٔ رفت‌وآمد، ابزار و زبان است. جمع قیمت را هم می‌گوید: 三つで五百円 یعنی «سه تا روی هم ۵۰۰ ین».
 ex: 父は船{で}島へ行きました。 | My father went to the island by ship. | پدرم با کشتی به جزیره رفت.
 ex: 名前を日本語{で}書いてください。 | Please write your name in Japanese. | لطفاً اسمتان را به ژاپنی بنویسید.
 q: はし{で / を / に / が}ご飯を食べます。 | I eat with chopsticks. | با چوب غذاخوری غذا می‌خورم.
@@ -225,7 +225,7 @@ form: N1 は…, N2 は…
 en: … does, but … doesn't
 fa: … بله، ولی … نه
 note-en: は can set two things against each other. In negative answers it often replaces が or を.
-note-fa: は می‌تواند دو چیز را در برابر هم بگذارد. در جمله‌ی منفی اغلب جای が یا を را می‌گیرد.
+note-fa: は می‌تواند دو چیز را در برابر هم بگذارد. در جملهٔ منفی اغلب جای が یا を را می‌گیرد.
 ex: 肉は食べますが、魚{は}食べません。 | I eat meat, but I don't eat fish. | گوشت می‌خورم، ولی ماهی نمی‌خورم.
 ex: 今日は暑いですが、昨日{は}涼しかったです。 | Today is hot, but yesterday was cool. | امروز گرم است، ولی دیروز خنک بود.
 q: ひらがなは読めますが、漢字{は / で / へ / と}読めません。 | I can read hiragana, but not kanji. | هیراگانا را می‌توانم بخوانم، ولی کانجی را نه.
@@ -269,7 +269,7 @@ note-en: い-adjectives change themselves, not です. いい is irregular: よ�
 note-fa: در صفت‌های い خودِ صفت عوض می‌شود، نه です. いい بی‌قاعده است: よくない و よかった.
 ex: この部屋はあまり{広くない}です。 | This room isn't very big. | این اتاق خیلی بزرگ نیست.
 ex: 昨日の映画は{おもしろかった}です。 | Yesterday's movie was interesting. | فیلم دیروز جالب بود.
-q: 先週はとても{寒かった / 寒いでした / 寒いだった / 寒くて}です。 | It was very cold last week. | هفته‌ی پیش خیلی سرد بود.
+q: 先週はとても{寒かった / 寒いでした / 寒いだった / 寒くて}です。 | It was very cold last week. | هفتهٔ پیش خیلی سرد بود.
 see: G-N5-027
 # G-N5-027 | な-adjective: 〜な + N
 books: mo-n5
@@ -319,7 +319,7 @@ form: N + が + ほしい(です)
 en: want (a thing)
 fa: چیزی را خواستن
 note-en: ほしい is an い-adjective, so "don't want" is ほしくない. Use it for your own wishes or in questions.
-note-fa: ほしい صفت い است، پس «نمی‌خواهم» می‌شود ほしくない. برای خواسته‌ی خودتان یا در پرسش به کار می‌رود.
+note-fa: ほしい صفت い است، پس «نمی‌خواهم» می‌شود ほしくない. برای خواستهٔ خودتان یا در پرسش به کار می‌رود.
 ex: 新しいパソコン{がほしいです}。 | I want a new computer. | یک کامپیوتر نو می‌خواهم.
 ex: 今、何{がほしいですか}。 | What do you want now? | الان چه می‌خواهید؟
 q: もっと時間{がほしいです / がほしいます / をしたいです / がします}。 | I want more time. | وقت بیشتری می‌خواهم.
@@ -344,7 +344,7 @@ note-en: A polite invitation that leaves room to say no. To accept, say ええ, 
 note-fa: دعوتی مؤدبانه که راه «نه» گفتن را باز می‌گذارد. برای قبول کردن می‌گویند ええ، いいですね.
 ex: 今夜、いっしょに花火を{見ませんか}。 | Would you like to watch the fireworks with me tonight? | امشب با هم آتش‌بازی تماشا کنیم؟
 ex: 少し{休みませんか}。 | Shall we take a little rest? | کمی استراحت کنیم؟
-q: 「日曜日、うちへ{来ませんか / 来ましたか / 来ません / 来ています}。」「ええ、ありがとうございます。」 | "Would you like to come to my place on Sunday?" "Yes, thank you." | «یکشنبه به خانه‌ی ما نمی‌آیید؟» «چرا، ممنون.»
+q: 「日曜日、うちへ{来ませんか / 来ましたか / 来ません / 来ています}。」「ええ、ありがとうございます。」 | "Would you like to come to my place on Sunday?" "Yes, thank you." | «یکشنبه به خانهٔ ما نمی‌آیید؟» «چرا، ممنون.»
 see: G-N5-034
 # G-N5-034 | 〜ましょう
 books: mo-n5
@@ -451,7 +451,7 @@ form: V-た・N の + あとで
 en: after
 fa: بعد از
 note-en: The verb before あとで is always in the た form, even for the future.
-note-fa: فعل پیش از あとで همیشه به شکل た است، حتی درباره‌ی آینده.
+note-fa: فعل پیش از あとで همیشه به شکل た است، حتی دربارهٔ آینده.
 ex: 仕事が{終わったあとで}、飲みに行きませんか。 | Would you like to go for a drink after work? | بعد از تمام شدن کار، برویم چیزی بنوشیم؟
 ex: 授業{のあとで}、先生に質問しました。 | I asked the teacher a question after class. | بعد از کلاس از معلم سؤال کردم.
 q: 映画を{見た / 見る / 見て / 見ます}あとで、お茶を飲みました。 | After watching the movie, we had tea. | بعد از دیدن فیلم چای نوشیدیم.
@@ -462,7 +462,7 @@ form: V-dict・N の + まえに
 en: before
 fa: پیش از
 note-en: The verb before まえに is always in the dictionary form, even for the past.
-note-fa: فعل پیش از まえに همیشه به شکل ساده (فرهنگ لغت) است، حتی درباره‌ی گذشته.
+note-fa: فعل پیش از まえに همیشه به شکل ساده (فرهنگ لغت) است، حتی دربارهٔ گذشته.
 ex: {寝るまえに}、窓を閉めました。 | I closed the window before going to bed. | پیش از خواب پنجره را بستم.
 ex: 食事{のまえに}、薬を飲みます。 | I take my medicine before meals. | پیش از غذا دارو می‌خورم.
 q: 日本へ{来る / 来た / 来て / 来ます}まえに、ひらがなを覚えました。 | I learned hiragana before I came to Japan. | پیش از آمدن به ژاپن هیراگانا را یاد گرفتم.
@@ -494,7 +494,7 @@ form: sentence + から、…
 en: because, so
 fa: چون؛ برای همین
 note-en: The reason comes first, then から. That is the opposite order to English "because".
-note-fa: اول دلیل می‌آید و بعد از آن から؛ یعنی から در آخرِ جمله‌ی دلیل است، نه در اولش.
+note-fa: اول دلیل می‌آید و بعد از آن から؛ یعنی から در آخرِ جملهٔ دلیل است، نه در اولش.
 ex: 時間がない{から}、急ぎましょう。 | We don't have time, so let's hurry. | وقت نداریم، پس عجله کنیم.
 ex: 明日は休みです{から}、家にいます。 | Tomorrow is a day off, so I'll be at home. | فردا تعطیل است، برای همین خانه‌ام.
 q: 寒いです{から / まで / より / でも}、窓を閉めてください。 | It's cold, so please close the window. | سرد است، لطفاً پنجره را ببندید.
@@ -504,7 +504,7 @@ form: sentence + が、…
 en: but
 fa: ولی
 note-en: Softer than starting a new sentence with でも. It also opens a request: すみませんが、…
-note-fa: نرم‌تر از شروع جمله‌ی تازه با でも است. خواهش را هم با آن شروع می‌کنند: すみませんが、…
+note-fa: نرم‌تر از شروع جملهٔ تازه با でも است. خواهش را هم با آن شروع می‌کنند: すみませんが、…
 ex: 私のかばんは古いです{が}、じょうぶです。 | My bag is old, but it is strong. | کیفم کهنه است، ولی محکم است.
 ex: 勉強しました{が}、よくわかりません。 | I studied, but I don't really understand. | درس خواندم، ولی خوب نمی‌فهمم.
 q: 漢字は難しいです{が / から / と / に}、おもしろいです。 | Kanji are difficult, but interesting. | کانجی سخت است، ولی جالب است.
