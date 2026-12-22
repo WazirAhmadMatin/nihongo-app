@@ -167,14 +167,17 @@ def test_the_scenes_match_their_source():
 
 def test_every_picture_a_scene_names_is_drawn():
     src = os.path.join(ROOT, "frontend", "src")
-    with open(os.path.join(src, "grammar", "Manga.jsx"), encoding="utf-8") as f:
-        manga = f.read()
+    with open(os.path.join(src, "grammar", "art.jsx"), encoding="utf-8") as f:
+        art = f.read()
+    drawn = lambda name: re.search(rf"^  (DRAWN\.)?{name}: <|^DRAWN\.{name} = | DRAWN\.{name} = ", art, re.M)
     for pid, s in grammar.SCENES.items():
-        assert re.search(rf"^  {s['last']['picture']}: ", manga, re.M), pid
-        for x in s["panels"]:
-            place = x["bg"].split()[0]
-            assert place in ("dots", "noren") or os.path.exists(os.path.join(src, "assets", "manga", f"{place}.webp")), pid
-            assert os.path.exists(os.path.join(src, "assets", "sprites", f"{x['sprite']}.webp")), pid
+        panels = [(x["bg"].split(), [x["sprite"]]) for x in s["panels"]]
+        for (place, *more), sprites in [*panels, (s["last"]["bg"].split(), [x for _, x in s["last"]["cats"]])]:
+            assert place in ("dots", "text", "old", "noren", "tea", "sign") or drawn(place) \
+                or os.path.exists(os.path.join(src, "assets", "manga", f"{place}.webp")), (pid, place)
+            assert all(drawn(x[1:]) for x in more if x[0] == "*"), pid
+            assert all(os.path.exists(os.path.join(src, "assets", "sprites", f"{x}.webp")) for x in sprites), pid
+        assert not s["last"]["prop"] or drawn(s["last"]["prop"]), pid
 
 
 def test_a_lesson_is_played_when_all_its_points_have_a_scene(client, user):
@@ -183,7 +186,9 @@ def test_a_lesson_is_played_when_all_its_points_have_a_scene(client, user):
     L = get("N5-07")
     assert L["played"] and all(p["scene"]["tiles"] for p in L["points"])
     listed = {x["id"]: x["played"] for lv in client.get("/grammar", headers=h).json()["levels"] for x in lv["lessons"]}
-    assert listed["N5-07"] is True and listed[FIRST["id"]] is False
-    plain = get(FIRST["id"])
+    assert all(on for i, on in listed.items() if i.startswith("N5"))         # all of N5 is told in scenes
+    read = next(L for L in grammar.LESSONS if not grammar._played(L))
+    assert listed[read["id"]] is False
+    plain = get(read["id"])
     assert plain["played"] is False and plain["points"][0]["scene"] is None
     assert _finish(client, h, grammar.LESSON["N5-07"], missed=1).json()["added"] == len(L["points"])

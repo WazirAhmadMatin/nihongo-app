@@ -15,7 +15,7 @@ import { Confetti } from '../quiz/Reveal'
 import QuizQuestionButton from '../quiz/QuizQuestionButton'
 import Jp from '../grammar/Jp'
 import Point, { PointRow } from '../grammar/Point'
-import Play from '../grammar/Play'
+import Play, { forgetPlace } from '../grammar/Play'
 import { GS, titleOf } from '../grammar/strings'
 import { shuffle } from '../kana/quiz'
 import '../kanji/kanji.css'
@@ -121,12 +121,12 @@ function Lesson({ id, onNext, onLeave, onSaved, leaveLabel }) {
   useEffect(() => { api.grammarLesson(id).then(setL).catch(e => setErr(e.message)) }, [id])
   useEffect(() => { window.scrollTo(0, 0) }, [i, phase])
   useFocus(phase === 'learn' || phase === 'quiz')
-  useLeaveGuard((phase === 'learn' && (i > 0 || played)) || phase === 'quiz', s.leave)
+  useLeaveGuard((phase === 'learn' && (i > 0 || played)) || phase === 'quiz', played ? s.leavePlayed : s.leave)
 
   function save(sc) {
     setScore(sc); setPhase('saving')
     api.grammarFinish(id, sc.right, sc.missed)
-      .then(r => { setResult(r); setPhase('done'); haptic('success'); onSaved() })
+      .then(r => { forgetPlace(id); setResult(r); setPhase('done'); haptic('success'); onSaved() })
       .catch(() => setPhase('failed'))
   }
   if (err) return <div className="empty"><CatSprite name="cable" size={120} />{err}<button className="btn" onClick={onLeave}>{leaveLabel}</button></div>
@@ -146,7 +146,7 @@ function Lesson({ id, onNext, onLeave, onSaved, leaveLabel }) {
       <button className={result.next ? 'btn-text' : 'btn'} onClick={onLeave}>{leaveLabel}</button>
     </div>
   )
-  if (L.played) return <Play points={L.points} onStarted={() => setPlayed(true)} onEnd={save} />
+  if (L.played) return <Play id={id} points={L.points} onStarted={() => setPlayed(true)} onEnd={save} />
   if (phase === 'quiz') return <Check points={L.points} onEnd={save} />
 
   const n = L.points.length

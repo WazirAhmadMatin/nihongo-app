@@ -295,7 +295,8 @@ def manga_backgrounds(w=720, q=60):
     out = os.path.join(ROOT, "frontend", "src", "assets", "manga")
     os.makedirs(out, exist_ok=True)
     places = {"street": (0, 2560, 1024, 3060), "stall": (650, 3230, 1024, 3720), "park": (0, 2330, 600, 2830),
-              "station": (300, 1700, 1024, 2220), "bridge": (200, 1290, 924, 1790), "gate": (180, 3640, 860, 4096)}
+              "station": (300, 1700, 1024, 2220), "bridge": (200, 1290, 924, 1790), "gate": (180, 3640, 860, 4096),
+              "temple": (380, 430, 1024, 1000)}
     for name, box in places.items():
         img = ImageOps.autocontrast(ImageOps.grayscale(town.crop(box)), cutoff=1)
         img = img.point([min(255, int((v / 255) ** 0.62 * 255)) for v in range(256)])

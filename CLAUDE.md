@@ -22,7 +22,7 @@ kana course, kanji section, IT Japanese). Users must join the channel @NihongoLa
 - Content checks: `python tools/check_phrases.py`, `python tools/check_it.py`
 - Content sources and their build scripts: `data/kana/kana.txt` → `tools/build_kana.py`;
   `data/grammar/` (books, one file per level, readings) → `tools/build_grammar.py` (needs fugashi, unidic-lite);
-  `data/grammar/scenes.txt` (played lessons: manga, guess, build) → `tools/build_scenes.py`;
+  `data/grammar/scenes.txt` (played lessons: manga, Cat News, chat, sign or old story; guess, rule, build) → `tools/build_scenes.py`;
   `data/kanji/content.tsv` → `tools/build_kanji_learn.py`; `data/persian*/` → `tools/load_persian.py`.
 
 ## Workflow (standing rules from the owner)
