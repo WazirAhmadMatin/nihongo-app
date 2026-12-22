@@ -1,4 +1,4 @@
-"""The one review deck: words, IT words, kanji and kana, each when its memory needs it.
+"""The one review deck: words, IT words, kanji, kana, expressions and grammar, each when its memory needs it.
 
 All kinds live in the same `cards` table and follow the same schedule (userdb.schedule). What differs
 is only how a card looks and how it is checked, and that is what a Kind says:
@@ -8,7 +8,7 @@ is only how a card looks and how it is checked, and that is what a Kind says:
   allowed who may see this kind (IT Japanese is only for those who have the course)
   check   grade from the answers to the card's own questions (kanji) instead of the four buttons
 
-A new kind (grammar points) needs an id prefix in items.py, one Kind here and one card face in
+A new kind needs an id prefix in items.py, one Kind here and one card face in
 frontend/src/review/faces.jsx. The queue, the schedule, the counts and the rewards then include it.
 """
 from collections import Counter
@@ -17,6 +17,7 @@ from datetime import date
 from typing import Callable, Optional
 
 import expressions
+import grammar
 import it_japanese
 import items
 import kana
@@ -76,6 +77,16 @@ def _kana_links(it: dict) -> list:
     return [_link(w["id"], w["kanji"], w["english"], w.get("persian"))] if w else []
 
 
+# ── Grammar: a sentence with the grammar left out ─────────────────────────────
+def _load_grammar(uid: int, ids: list) -> dict:
+    return {i: p for i in ids if (p := grammar.BY_ID.get(i))}
+
+
+def _grammar_links(p: dict) -> list:
+    """The points worth comparing it with"""
+    return [{**_link(i, q["pattern"], q["meaning_en"], q["meaning_fa"]), "label_fa": q["pattern_fa"]} for i in p["links"] for q in [grammar.BY_ID[i]]]
+
+
 KINDS: dict[str, Kind] = {
     "word": Kind(_load_words, lambda w, card: {"word": vocab.public(w)}, _word_links),
     "it": Kind(_load_it, lambda w, card: {"word": vocab.public(w)}, _word_links, allowed=it_japanese.allowed),
@@ -83,6 +94,7 @@ KINDS: dict[str, Kind] = {
     "expression": Kind(lambda uid, ids: {i: x for i in ids if (x := expressions.BY_ID.get(i))},
                        lambda x, card: {"expression": x}, lambda x: []),
     "kana": Kind(_load_kana, lambda it, card: {"kana": it}, _kana_links),
+    "grammar": Kind(_load_grammar, grammar.card, _grammar_links),
 }
 LINKS_SHOWN = 4
 

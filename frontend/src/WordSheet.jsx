@@ -1,7 +1,7 @@
 // The word page: one sheet for a word, the same wherever it is tapped (a review card, a quiz
 // result, the town on Home, a kanji page, Progress). It shows the word, your record with it (the
 // app's one rule: known = your latest answer was right), each kanji in it (tap: its kanji page),
-// the example sentence and "See it in anime". A grammar section can add its links here later.
+// the example sentence, "See it in anime" and grammar whose examples use the word.
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { api } from './api'
@@ -14,6 +14,7 @@ import Icon from './Icon'
 import Loading from './Loading'
 import CatSprite from './CatSprite'
 import { navigate } from './hooks/useTelegram'
+import { PointRow } from './grammar/Point'
 import './word.css'
 
 const WS = {
@@ -30,7 +31,7 @@ const WS = {
     record: (r, n) => `Answered right ${r} of ${n}`, missed: d => `Last missed ${d}`,
     kanji: 'Kanji in this word', kState: { new: 'Not learned yet', learning: 'Learned', mastered: 'Mastered', locked: 'Locked in' },
     example: 'Example sentence', listen: 'Listen', sentence: 'Sentence', word: 'Word',
-    grammarSoon: 'Grammar in this word (soon)', practice: 'Practice now',
+    grammar: 'Grammar with this word', practice: 'Practice now',
   },
   fa: {
     loading: 'در حال بارگذاری…', close: 'بستن', back: 'بازگشت',
@@ -45,7 +46,7 @@ const WS = {
     record: (r, n) => `${r} بار از ${n} بار درست جواب داده‌اید`, missed: d => `آخرین اشتباه: ${d}`,
     kanji: 'کانجی‌های این واژه', kState: { new: 'هنوز یاد نگرفته‌اید', learning: 'یاد گرفته‌اید', mastered: 'مسلط شده‌اید', locked: 'تثبیت‌شده' },
     example: 'جملهٔ نمونه', listen: 'شنیدن', sentence: 'جمله', word: 'واژه',
-    grammarSoon: 'دستور زبان این واژه (به‌زودی)', practice: 'تمرین کنید',
+    grammar: 'دستور زبان با این واژه', practice: 'تمرین کنید',
   },
 }
 
@@ -124,9 +125,10 @@ export default function WordSheet({ id, onClose, prev }) {
 
           <section className="ws-block"><AnimeButton word={w} variant="card" /></section>
 
-          <section className="ws-block ws-soon" aria-disabled="true">
-            <Icon name="lock" size={18} /><span>{s.grammarSoon}</span>
-          </section>
+          {w.grammar?.length > 0 && <section className="ws-block">
+            <h3 className="ws-label">{s.grammar}</h3>
+            <div className="g-rows">{w.grammar.map(p => <PointRow key={p.id} p={p} />)}</div>
+          </section>}
 
           <div className="ws-actions">
             {me.in_cards || adding === 'done' ? <span className="btn-plain ws-in">{s.added}</span>

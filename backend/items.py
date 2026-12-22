@@ -1,4 +1,4 @@
-"""One name for everything a learner can remember: words, IT words, kanji, kana, later grammar points.
+"""One name for everything a learner can remember: words, IT words, kanji, kana, grammar points.
 
 Every item has one id, and the id alone says what kind it is:
   N5-0001, U12   word (a word list's word, or one of the learner's own)
@@ -6,7 +6,7 @@ Every item has one id, and the id alone says what kind it is:
   K:日           kanji
   A:あ           kana
   P-0001         expression (a phrase people say: greetings, asking the way, slang)
-  G-N4-012       grammar (kept free for the grammar section)
+  G-N4-012       grammar (a grammar point)
 
 Cards and the answer log use these ids, so all kinds share one memory schedule (userdb.schedule)
 and one review deck (deck.py). Nothing here touches the database.

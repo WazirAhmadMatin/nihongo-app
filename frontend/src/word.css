@@ -1,6 +1,6 @@
 /* The word page (WordSheet.jsx): a sheet from the bottom, like the kanji page, over any screen.
    Look: Matin's chosen board (Dec 18): centred word, a status pill, kanji tiles, the example and the
-   anime scene as cards, grammar (soon), and two actions at the bottom; a cat peeks over the top. */
+   anime scene as cards, its grammar, and two actions at the bottom; a cat peeks over the top. */
 .ws-back { position: fixed; inset: 0; z-index: 62; background: rgba(8, 12, 16, .55); display: flex; align-items: flex-end; justify-content: center;
   animation: ws-fade .18s ease-out; }
 .ws-sheet { position: relative; width: 100%; max-width: 560px; background: var(--bg); border-radius: 26px 26px 0 0;
@@ -62,9 +62,6 @@
 .ws-anime-text small { color: var(--hint); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ws-anime-wave { display: flex; gap: 2px; align-items: center; height: 22px; flex: none; }
 .ws-anime-wave i { width: 2px; border-radius: 2px; background: var(--accent); opacity: .7; }
-
-.ws-soon { display: flex; gap: 8px; align-items: center; justify-content: center; padding: 14px; border-radius: var(--r-md);
-  border: 1.5px dashed var(--edge); color: var(--hint); font-size: 14px; }
 
 .ws-actions { position: sticky; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px -16px 0;
   padding: 12px 16px calc(14px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--edge-soft); }

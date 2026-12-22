@@ -1,0 +1,184 @@
+"""The grammar course: short lessons of a few points each, level by level.
+
+Content comes from backend/data/grammar.sqlite, built from data/grammar/ (see tools/build_grammar.py);
+nothing here is written to it. A learner's place is kept in `counters`:
+  grammar:l:<lesson>  best score in % of that lesson's questions (the row means the lesson is done)
+  grammar_day         the last day a grammar lesson was finished (ordinal)
+Finishing a lesson puts its points in the one review deck (deck.py), first seen again tomorrow.
+"""
+import json
+import os
+import sqlite3
+from typing import Optional
+
+import userdb
+from userdb import conn
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DB = os.path.join(HERE, "data", "grammar.sqlite")
+PAW = 5                                      # paw points for a lesson, once
+
+
+def _read() -> tuple[list, dict]:
+    db = sqlite3.connect(f"file:{DB}?mode=ro&immutable=1", uri=True)
+    db.row_factory = sqlite3.Row
+    rows = lambda sql: [dict(r) for r in db.execute(sql)]
+    lessons = [{**L, "points": []} for L in rows("SELECT id, level, title_en, title_fa FROM lessons ORDER BY ord")]
+    by_lesson = {L["id"]: L for L in lessons}
+    points = {}
+    for p in rows("SELECT * FROM points ORDER BY lesson_id, ord"):
+        p.update(examples=[], questions=[], links=[])
+        del p["ord"]
+        points[p["id"]] = p
+        by_lesson[p["lesson_id"]]["points"].append(p["id"])
+    for x in rows("SELECT * FROM examples ORDER BY point_id, ord"):
+        points[x["point_id"]]["examples"].append({"segs": json.loads(x["segs"]), "jp": x["jp"], "en": x["en"], "fa": x["fa"]})
+    for q in rows("SELECT * FROM questions ORDER BY point_id, ord"):      # options: the right one first
+        points[q["point_id"]]["questions"].append(
+            {"segs": json.loads(q["segs"]), "options": json.loads(q["options"]), "en": q["en"], "fa": q["fa"]})
+    for a, b in db.execute("SELECT point_id, other_id FROM links ORDER BY point_id, other_id"):
+        points[a]["links"].append(b)
+    db.close()
+    return lessons, points
+
+
+LESSONS, BY_ID = _read()
+LESSON = {L["id"]: L for L in LESSONS}
+LEVELS = [lv for lv in userdb.LADDER if any(L["level"] == lv for L in LESSONS)]     # levels with grammar so far
+
+
+def _points_by_kanji_word() -> dict:
+    out: dict[str, list] = {}
+    for p in BY_ID.values():
+        for x in p["examples"]:
+            for text, furi, _ in x["segs"]:
+                if furi and p["id"] not in out.setdefault(text, []):
+                    out[text].append(p["id"])
+    return out
+
+
+BY_WORD = _points_by_kanji_word()
+
+
+# ── What is open ──────────────────────────────────────────────────────────────
+def open_levels(uid: int, levels: Optional[dict] = None) -> list[str]:
+    """The course's first level is open to everyone (there is no easier grammar to do first);
+    the others open with the level itself."""
+    unlocked = (levels or userdb.levels(uid))["unlocked"]
+    return [lv for lv in LEVELS if lv in unlocked or lv == LEVELS[0]]
+
+
+def _best(c, uid: int) -> dict:
+    """{lesson: best %} of the lessons done"""
+    return {r[0][len("grammar:l:"):]: r[1] for r in c.execute(
+        "SELECT key, value FROM counters WHERE user_id=? AND key LIKE ?", (uid, "grammar:l:%"))}
+
+
+def _brief(p: dict) -> dict:
+    return {k: p[k] for k in ("id", "level", "pattern", "pattern_fa", "meaning_en", "meaning_fa")}
+
+
+def _full(p: dict, state: dict) -> dict:
+    return {**{k: v for k, v in p.items() if k != "links"}, "me": state, "links": [_brief(BY_ID[i]) for i in p["links"]]}
+
+
+def _next(best: dict, open_: list) -> Optional[dict]:
+    return next((L for L in LESSONS if L["level"] in open_ and L["id"] not in best), None)
+
+
+# ── Screens ───────────────────────────────────────────────────────────────────
+def overview(uid: int) -> dict:
+    """The course: each level with its lessons, the points in them and how well each is known"""
+    open_ = open_levels(uid)
+    states = userdb.item_states(uid, list(BY_ID))
+    with conn() as c:
+        best = _best(c, uid)
+    nxt = _next(best, open_)
+    return {
+        "next": nxt["id"] if nxt else None,
+        "levels": [{
+            "level": lv, "open": lv in open_,
+            "lessons": [{"id": L["id"], "title_en": L["title_en"], "title_fa": L["title_fa"], "best": best.get(L["id"]),
+                         "points": [{**_brief(BY_ID[i]), "state": states[i]["state"]} for i in L["points"]]}
+                        for L in LESSONS if L["level"] == lv],
+        } for lv in LEVELS]}
+
+
+def lesson(uid: int, lesson_id: str) -> dict:
+    """KeyError: no such lesson. PermissionError: its level is not open yet."""
+    L = LESSON[lesson_id]
+    if L["level"] not in open_levels(uid):
+        raise PermissionError(L["level"])
+    states = userdb.item_states(uid, L["points"])
+    return {**L, "points": [_full(BY_ID[i], states[i]) for i in L["points"]]}
+
+
+def point(uid: int, point_id: str) -> dict:
+    """One grammar page (any level: looking something up is always allowed)"""
+    p = BY_ID[point_id]
+    L = LESSON[p["lesson_id"]]
+    return {**_full(p, userdb.item_states(uid, [point_id])[point_id]),
+            "lesson": {k: L[k] for k in ("id", "title_en", "title_fa")}, "open": p["level"] in open_levels(uid)}
+
+
+def with_word(w: dict) -> list:
+    """Grammar whose example sentences use this word (written in kanji only, so the match is sure)"""
+    return [_brief(BY_ID[i]) for i in BY_WORD.get(w.get("kanji") or "", [])[:3]]
+
+
+def finish(uid: int, lesson_id: str, right: list, missed: list) -> dict:
+    """A lesson's questions are answered. right / missed: how each point went the first time."""
+    L = LESSON[lesson_id]
+    right, missed = set(right), set(missed)
+    if right & missed or right | missed != set(L["points"]):
+        raise ValueError("every point of the lesson, once")
+    user = userdb.get_user(uid) or userdb.ensure_user(uid)
+    if L["level"] not in open_levels(uid):
+        raise PermissionError(L["level"])
+    day, total = userdb.today(user), len(L["points"])
+    pct = round(100 * len(right) / total)
+    import rewards                                                # it reads the whole app: not at import time
+    with conn() as c:
+        c.execute("""INSERT INTO counters(user_id, key, value) VALUES (?,?,?)
+                     ON CONFLICT(user_id, key) DO UPDATE SET value=MAX(counters.value, excluded.value)"""
+                  .replace("MAX(", "GREATEST(" if userdb.IS_PG else "MAX("), (uid, f"grammar:l:{lesson_id}", pct))
+        c.execute("""INSERT INTO counters(user_id, key, value) VALUES (?,'grammar_day',?)
+                     ON CONFLICT(user_id, key) DO UPDATE SET value=excluded.value""", (uid, day.toordinal()))
+        # grammar work keeps the streak going, like word, kana and kanji work
+        c.execute("""INSERT INTO activity(user_id, day, reviews, correct, new_words) VALUES (?,?,?,?,0)
+                     ON CONFLICT(user_id, day) DO UPDATE SET reviews=activity.reviews+excluded.reviews,
+                     correct=activity.correct+excluded.correct""", (uid, day.isoformat(), total, len(right)))
+        paw = PAW if rewards._paw(c, uid, f"grammar:{lesson_id}", PAW) else 0
+        best = _best(c, uid)
+    added = sum(userdb.add_card(uid, i, days=1) for i in L["points"])
+    nxt = _next(best, open_levels(uid))
+    return {"pct": pct, "correct": len(right), "total": total, "added": added, "paw_earned": paw,
+            "next": {k: nxt[k] for k in ("id", "title_en", "title_fa")} if nxt else None}
+
+
+# ── Home and Progress ─────────────────────────────────────────────────────────
+def today_step(uid: int, levels: Optional[dict] = None) -> dict:
+    """The grammar stop on Home's daily path: whether the course is started, today's lesson, the next one"""
+    day = userdb.today(userdb.get_user(uid) or userdb.ensure_user(uid)).toordinal()
+    with conn() as c:
+        best = _best(c, uid)
+        row = c.execute("SELECT value FROM counters WHERE user_id=? AND key='grammar_day'", (uid,)).fetchone()
+    nxt = _next(best, open_levels(uid, levels))
+    return {"started": bool(best), "today": bool(row) and row[0] == day,
+            "next": {k: nxt[k] for k in ("id", "level", "title_en", "title_fa")} if nxt else None}
+
+
+def level_count(uid: int, level: str) -> dict:
+    """Progress's road: lessons done of this level (of the course's first level, below that)"""
+    level = level if level in LEVELS else LEVELS[0]
+    with conn() as c:
+        best = _best(c, uid)
+    ids = [L["id"] for L in LESSONS if L["level"] == level]
+    return {"level": level, "done": sum(i in best for i in ids), "total": len(ids)}
+
+
+# ── Review cards ──────────────────────────────────────────────────────────────
+def card(p: dict, card_: Optional[dict]) -> dict:
+    """The point with one example sentence, its grammar to be filled in; another sentence each time"""
+    n = (card_["reps"] + card_["lapses"]) if card_ else 0
+    return {"grammar": {**_brief(p), "example": p["examples"][n % len(p["examples"])]}}

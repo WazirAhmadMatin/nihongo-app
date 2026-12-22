@@ -39,17 +39,17 @@ def align(surface, reading):
     return [(p, g if KANJI.match(p) else "") for p, g in zip(parts, m.groups())]
 
 
-def ruby(text):
+def ruby(text, fix=FIX):
     out = []
     i = 0
     toks = list(TAGGER(text))
     while i < len(toks):
         # known compounds the dictionary reads wrongly when split
         hit = None
-        for n in (3, 2):
+        for n in (4, 3, 2, 1):
             s = "".join(t.surface for t in toks[i:i + n])
-            if len(toks[i:i + n]) == n and s in FIX:
-                hit = (s, FIX[s], n)
+            if len(toks[i:i + n]) == n and s in fix:
+                hit = (s, fix[s], n)
                 break
         if hit:
             out += align(hit[0], hit[1]); i += hit[2]; continue

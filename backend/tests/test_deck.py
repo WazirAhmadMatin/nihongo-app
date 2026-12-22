@@ -99,7 +99,7 @@ def test_bad_grades_are_refused(client, user):
     assert post(word_id="N5-0001") == 400 and post(word_id="N5-0001", grade=7) == 400
     assert post(word_id="K:x", results={"meaning": True}) == 404 and post(word_id="A:x", grade=2) == 404
     assert post(word_id="K:月", results={"meaning": True}) == 404     # not learned yet
-    assert post(word_id="G-N4-001", grade=2) == 404                  # no grammar section yet
+    assert post(word_id="G-N4-999", grade=2) == 404
 
 
 def test_kana_and_kanji_do_not_count_as_words(client, user):

@@ -1354,7 +1354,7 @@ mark { background: color-mix(in srgb, var(--sun) 45%, transparent); color: inher
 .test-note.is-pass { background: color-mix(in srgb, var(--ok) 14%, var(--surface)); border-color: var(--ok); }
 .jump-card { display: grid; gap: 8px; }
 .jump-card .jump-row { display: flex; gap: 8px; }
-.jump-card .jump-row .btn { flex: 1; }
+.jump-card .jump-row > button { flex: 1; }
 .medal-row-card .lock-sub { margin: 0; display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; }
 .medal-row { list-style: none; margin: 12px 0 6px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .medal-row li { display: grid; justify-items: center; gap: 4px; text-align: center; min-width: 0; }
@@ -1465,15 +1465,14 @@ input.switch:focus-visible { outline: 2px solid var(--accent); outline-offset: 2
 .road-row { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; border: 1.5px solid var(--edge-soft); --c: var(--accent); --soft: var(--accent-soft); }
 .road-row.is-words { --c: var(--sky); --soft: var(--sky-soft); }
 .road-row.is-kanji { --c: var(--sun); --soft: var(--sun-soft); }
+.road-row.is-grammar { --c: var(--coral); --soft: var(--coral-soft); }
 .road-row.is-done { border-color: color-mix(in srgb, var(--c) 60%, transparent); }
-.road-row.is-soon { border-style: dashed; color: var(--hint); }
 .road-glyph { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 17px; font-weight: 700;
   background: var(--soft); color: var(--c); }
 .road-row.is-done .road-glyph { background: var(--c); color: #fff; }
-.road-row.is-soon .road-glyph { background: var(--sunken); color: var(--hint); }
 .road-main { flex: 1; min-width: 0; display: grid; gap: 6px; }
 .road-line { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
-.road-line b, .road-row.is-soon b { font-size: 15px; font-weight: 650; }
+.road-line b { font-size: 15px; font-weight: 650; }
 .road-line small { color: var(--hint); font-size: 12.5px; white-space: nowrap; }
 .road-row.is-done .road-line small { color: var(--c); font-weight: 700; }
 .road-bar { height: 7px; border-radius: 99px; background: var(--sunken); overflow: hidden; }

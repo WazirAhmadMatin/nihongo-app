@@ -1,9 +1,10 @@
-// The word and kanji pages that open over any screen (see lookup.js). One stack for the whole app:
+// The word, kanji and grammar pages that open over any screen (see lookup.js). One stack for the whole app:
 // the newest page is on top; back (Telegram's button, ✕ or a tap outside) closes it.
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { useBack, navigate } from './hooks/useTelegram'
 import { reloadOnce } from './update'
 import WordSheet from './WordSheet'
+import { PointSheet } from './grammar/Point'
 
 const KanjiPage = lazy(() => import('./tabs/KanjiTab').then(m => ({ default: m.KanjiPage })).catch(reloadOnce))
 
@@ -26,6 +27,7 @@ export default function LookUp({ path }) {
   const below = stack[stack.length - 2]
   const prevLabel = below ? (below.kind === 'kanji' ? below.ch : below.label) : null
   if (top.kind === 'word') return <WordSheet key={top.id} id={top.id} onClose={pop} prev={prevLabel} />
+  if (top.kind === 'grammar') return <PointSheet key={top.id} id={top.id} onClose={pop} prev={prevLabel} />
   if (top.kind === 'kanji') return (
     <Suspense fallback={null}>
       <KanjiPage key={top.ch} ch={top.ch} onClose={pop} prev={prevLabel} onBack={pop}

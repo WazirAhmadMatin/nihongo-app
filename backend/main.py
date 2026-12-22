@@ -16,7 +16,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-import ai, alerts, anime, analytics, deck, expressions, gifs, home, it_japanese, kana, kanji, retention, rewards, romaji, userdb, vocab
+import ai, alerts, anime, analytics, deck, expressions, gifs, grammar, home, it_japanese, kana, kanji, retention, rewards, romaji, userdb, vocab
 import logging
 log = logging.getLogger("api")
 from auth import current_user, DEV_MODE
@@ -146,6 +146,10 @@ class ITFinishRequest(BaseModel):
 
 class ITWordRequest(BaseModel):
     id: str
+
+class GrammarFinishRequest(BaseModel):
+    right: list[str] = []
+    missed: list[str] = []
 
 class KanjiPlanRequest(BaseModel):
     plan: int
@@ -318,7 +322,8 @@ def get_word(word_id: str, uid: int = Depends(me)):
     lv = w.get("level")
     can_add = lv not in vocab.LEVELS or lv in open_levels(uid)
     return {**public(w), "me": {**userdb.word_record(uid, word_id), "can_add": can_add},
-            "kanji_in": kanji.in_word(uid, w.get("kanji", ""))}
+            "kanji_in": kanji.in_word(uid, w.get("kanji", "")),
+            "grammar": grammar.with_word(w)}
 
 @app.get("/anime/{word_id}")
 def anime_lines(word_id: str, peek: int = 0, uid: int = Depends(me)):
@@ -392,6 +397,7 @@ def get_me(uid: int = Depends(me)):
         "features": {"it": it_japanese.allowed(uid), "admin": is_owner(uid)},
         "kanji": kanji.today_step(uid),       # the kanji stop of today's path (due, next lesson)
         "kana": kana.status(uid),
+        "grammar": grammar.today_step(uid, levels),
         "home": home.summary(uid, user),
     }
 
@@ -489,7 +495,7 @@ def put_settings(req: SettingsRequest, uid: int = Depends(me)):
 # ── Spaced repetition ──────────────────────────────────────────────────────────
 @app.get("/deck")
 def review_deck(limit: int = 30, kinds: Optional[str] = None, uid: int = Depends(me)):
-    """Today's review deck: words, IT words, kanji and kana that are due, then today's new words (deck.py).
+    """Today's review deck: words, IT words, kanji, kana and grammar that are due, then today's new words (deck.py).
     kinds=kana: only the letters, for a learner still on the alphabet course."""
     return deck.queue(uid, limit=max(1, min(limit, 100)), only=kinds.split(",") if kinds else None)
 
@@ -657,6 +663,42 @@ def kana_finish(req: KanaFinishRequest, uid: int = Depends(me)):
         return kana.finish(uid, req.lesson, req.correct, req.total, req.missed, req.right)
     except ValueError:
         raise HTTPException(404, "Lesson not found.")
+
+
+# ── Grammar (lessons and pages: see grammar.py; its reviews are in the deck) ─────
+@app.get("/grammar")
+def grammar_overview(uid: int = Depends(me)):
+    return grammar.overview(uid)
+
+
+@app.get("/grammar/lessons/{lesson_id}")
+def grammar_lesson(lesson_id: str, uid: int = Depends(me)):
+    try:
+        return grammar.lesson(uid, lesson_id)
+    except KeyError:
+        raise HTTPException(404, "Lesson not found.")
+    except PermissionError:
+        raise HTTPException(403, LOCKED_MSG)
+
+
+@app.post("/grammar/lessons/{lesson_id}/finish")
+def grammar_finish(lesson_id: str, req: GrammarFinishRequest, uid: int = Depends(me)):
+    try:
+        return grammar.finish(uid, lesson_id, req.right, req.missed)
+    except KeyError:
+        raise HTTPException(404, "Lesson not found.")
+    except PermissionError:
+        raise HTTPException(403, LOCKED_MSG)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+
+@app.get("/grammar/points/{point_id}")
+def grammar_point(point_id: str, uid: int = Depends(me)):
+    try:
+        return grammar.point(uid, point_id)
+    except KeyError:
+        raise HTTPException(404, "Grammar point not found.")
 
 
 # ── Kanji (lessons, reviews, quizzes: see kanji.py) ─────────────────────────────
@@ -1132,8 +1174,8 @@ def refresh_cats(request: Request, key: Optional[str] = None):
 @app.get("/stats")
 def get_stats(uid: int = Depends(me)):
     out = userdb.stats(uid)
-    # Progress's road to the next level: the alphabet, the level's words and kanji, one rule each
-    # (words: known = latest answer right; kanji: learned in a lesson). Grammar joins here later.
+    # Progress's road to the next level: the alphabet, the level's words, kanji and grammar, one rule
+    # each (words: known = latest answer right; kanji: learned in a lesson; grammar: lessons done).
     lv = userdb.levels(uid)
     cur = lv["current"] or "N5"
     words = next((x for x in out["levels"] if x["level"] == cur), {"known": 0, "total": 0})
@@ -1142,7 +1184,7 @@ def get_stats(uid: int = Depends(me)):
                    "kana": {"done": k["done"], "total": k["total"],
                             "finished": k["finished"] or k["choice"] == "no"},   # "no" = can read kana already
                    "words": {"known": words["known"], "total": words["total"]},
-                   "kanji": kanji.level_count(uid, cur)}
+                   "kanji": kanji.level_count(uid, cur), "grammar": grammar.level_count(uid, cur)}
     return out
 
 
