@@ -5,6 +5,8 @@ Source: data/jlpt_vocab.sqlite (table `vocab`).
 import json, os, re, sqlite3
 from typing import Optional
 
+from topics_fa import TOPICS_FA
+
 _BASE     = os.path.dirname(os.path.abspath(__file__))
 DB_PATH   = os.environ.get("VOCAB_DB", os.path.join(_BASE, "data", "jlpt_vocab.sqlite"))
 LEVELS    = ["N5", "N4", "N3", "N2", "N1"]
@@ -55,6 +57,7 @@ def _load() -> list[dict]:
             "topic_no":       _int(d["topic_no"]),
             "topic_ja":       d["topic_ja"] or "",
             "topic_en":       d["topic_en"] or "",
+            "topic_fa":       TOPICS_FA.get(d["topic_ja"], ""),
             "example_jp":     d["example_ja"] or "",
             "example_en":     d["example_en"] or "",
             "example_fa":     d.get("example_fa") or "",

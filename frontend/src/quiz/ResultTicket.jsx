@@ -13,7 +13,7 @@ const RS = {
   fa: {
     done: 'آزمونک تمام شد!', score: 'پاسخ درست', hearts: 'قلب‌های باقی‌مانده', paw: 'امتیاز پنجه',
     share: 'فرستادن نتیجه به تلگرام', rank: (r, n) => `رتبهٔ ${r} این هفته · ${n} پاسخ`, you: 'شما', pc: '٪',
-    hidden: 'برای دیده شدن در رتبه‌بندی این هفته، در تنظیمات یک نام عمومی انتخاب کنید.',
+    hidden: 'برای دیده شدن در رتبه‌بندی این هفته، در تنظیمات یک نام نمایشی انتخاب کنید.',
   },
 }
 
@@ -38,7 +38,7 @@ export function Medal({ label = '★', size = 128 }) {
 }
 
 export default function ResultTicket({ s, hearts, paw, level, onShare }) {
-  const { lang, num } = useT()
+  const { lang, num, ratio } = useT()
   const r = RS[lang]
   const [board, setBoard] = useState(null)
   useEffect(() => { api.leaderboard().then(setBoard).catch(() => {}) }, [])
@@ -55,7 +55,7 @@ export default function ResultTicket({ s, hearts, paw, level, onShare }) {
         </div>
         <div className="ticket-stats">
           {/* the big number is the percent; here the plain count, and hearts with a heart so they never read as a score */}
-          <div><b>{num(s.correct)}/{num(s.total)}</b><small>{r.score}</small></div>
+          <div><b>{ratio(s.correct, s.total)}</b><small>{r.score}</small></div>
           {hearts && <div><b>❤️ {num(hearts.hearts)}</b><small>{r.hearts}</small></div>}
           <div><b>{paw?.points ? `+${num(paw.points)}` : num(0)}</b><small>{r.paw}</small></div>
         </div>

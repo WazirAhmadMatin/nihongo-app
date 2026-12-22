@@ -105,6 +105,12 @@ button { cursor: pointer; background: none; border: none; }
   --display: 'Vazirmatn Variable', 'Vazirmatn', Tahoma, sans-serif;
 }
 :root[lang=fa] body { line-height: 1.7; }
+/* Persian letters join, so spacing them out breaks words apart; tabular digits leave holes ("۱ ۰").
+   Small labels need a little more size than Latin ones to read as easily. */
+:root[lang=fa] :not(.jp) { letter-spacing: 0 !important; font-variant-numeric: normal !important; }
+@media (min-width: 360px) { :root[lang=fa] .tab { font-size: 12.5px; } }
+:root[lang=fa] :is(.k-eyebrow, .k-hero-eyebrow, .k-next-eyebrow, .a-eyebrow, .ws-label) { font-size: 13px; }
+:root[lang=fa] .feedback bdi.jp { display: inline-block; }   /* a Japanese answer stays on one line */
 .clip { overflow: hidden; text-overflow: ellipsis; }
 .tango-fa { display: block; text-align: center; font-size: 18px; margin-top: 4px; }
 .choice.fa-choice { font-family: var(--fa); font-size: 17px; }

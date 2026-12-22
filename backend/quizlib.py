@@ -390,7 +390,7 @@ def _pick_wrong(word: dict, mode: str, n: int, avoid: set, start: list | None = 
 
 def _alt_why(w: dict, ch: str, alt: str, used: str, lang: str) -> str:
     if lang == "fa":
-        return f"{ISO(ch)} را می‌شود {ISO(alt)} هم خواند، ولی در {ISO(w['kanji'])} خوانده می‌شود {ISO(used)}."
+        return f"{ISO(ch)} را می‌شود {ISO(alt)} هم خواند، ولی در {ISO(w['kanji'])}، {ISO(used)} خوانده می‌شود."
     return f"{ch} can be read {alt}, but in {w['kanji']} it's read {used}."
 
 

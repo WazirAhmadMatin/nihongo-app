@@ -3,6 +3,7 @@ import os
 import re
 from collections import Counter
 
+from topics_fa import TOPICS_FA
 from vocab import WORDS, LEVELS
 
 
@@ -197,3 +198,9 @@ def test_japanese_words_are_spelled_right():
         if target and w["id"] not in ok and not any(s and s in target for s in stems):
             bad.append((w["id"], word, target))
     assert not bad, bad[:10]
+
+
+def test_every_topic_has_a_persian_name():
+    missing = {w["topic_ja"] for w in WORDS if w["topic_ja"] and not w["topic_fa"]}
+    assert not missing, missing
+    assert set(TOPICS_FA) == {w["topic_ja"] for w in WORDS if w["topic_ja"]}

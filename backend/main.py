@@ -239,7 +239,7 @@ def get_topics(level: str):
         if t is None:
             continue
         e = topics.setdefault(t, {"topic_no": t, "topic_ja": w["topic_ja"],
-                                  "topic_en": w["topic_en"], "count": 0})
+                                  "topic_en": w["topic_en"], "topic_fa": w["topic_fa"], "count": 0})
         e["count"] += 1
     return JSONResponse({"level": level.upper(), "topics": [topics[k] for k in sorted(topics)]},
                         headers=STATIC)
@@ -747,7 +747,7 @@ def example_tr(w: dict, lang: str = "en") -> str:
 def card_payload(w: dict, mode: str, lang: str = "en") -> dict:
     """Only what the question needs; the rest arrives with the answer."""
     base = {"id": w["id"], "level": w["level"], "pos": w["pos"], "topic_en": w["topic_en"],
-            "topic_ja": w["topic_ja"], "mode": mode, "lang": lang}
+            "topic_ja": w["topic_ja"], "topic_fa": w.get("topic_fa", ""), "mode": mode, "lang": lang}
     if mode == "meaning":
         base.update(kanji=w["kanji"], reading=w["reading"], romaji=w["romaji"],
                     example_jp=w["example_jp"], example_target=w["example_target"])

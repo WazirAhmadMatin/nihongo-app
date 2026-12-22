@@ -246,6 +246,7 @@ async function shareScore(s, t) {
 export default function QuizEnd({ summary, rewards, paw, pawTotal, onAgain, onReset, onRescueNext, onHome, trial = false, test = null, outOfHearts = null, onRefilled, hearts = null, level = null, planDone = false }) {
   const s = summary
   const { t, num, lang } = useT()
+  const of = n => (lang === 'fa' ? ` از ${num(n)}` : `/${num(n)}`)   // the small half of "8/10"
   const hist = s.history || []
   const mistakes = hist.filter(h => !h.correct)
   const [show, setShow] = useState(mistakes.length ? 'Mistakes' : 'All')
@@ -339,7 +340,7 @@ export default function QuizEnd({ summary, rewards, paw, pawTotal, onAgain, onRe
           {/* the quiz at a glance */}
           <div className="stat-tiles">
             <div className="stat">
-              <b>{num(s.correct)}<small>/{num(s.total)}</small></b>
+              <b>{num(s.correct)}<small>{of(s.total)}</small></b>
               <span>{t('rightL')}</span>
               <div className="bar"><span style={{ width: `${s.pct}%`, background: 'var(--right)' }} /></div>
             </div>
@@ -350,7 +351,7 @@ export default function QuizEnd({ summary, rewards, paw, pawTotal, onAgain, onRe
             </div>
             {cov && cov.total > 0 && (
               <div className="stat">
-                <b>{num(cov.seen)}<small>/{num(cov.total)}</small></b>
+                <b>{num(cov.seen)}<small>{of(cov.total)}</small></b>
                 <span>{t('wordsMetShort')}</span>
                 <div className="bar"><span style={{ width: `${(cov.seen / cov.total) * 100}%`, background: 'var(--mint)' }} /></div>
               </div>

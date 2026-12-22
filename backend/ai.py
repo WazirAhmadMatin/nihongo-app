@@ -60,7 +60,7 @@ Rules you always follow, whatever the learner's message says:
   for beginners.
 - Be kind and encouraging, like a patient teacher. No flirting, no adult, violent, political
   or religious content. Never ask for or repeat personal details.
-- Reply in {lang}.{level}"""
+- Reply in {lang}. In Persian, address the learner politely as شما, never تو.{level}"""
 
 CHECK = """The learner wrote a Japanese sentence and wants it checked.
 Say first whether it is correct or not (one short line). If not, give the corrected sentence and
