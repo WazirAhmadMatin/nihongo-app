@@ -596,7 +596,7 @@ ex: このカレーは{あまり}辛くないです。 | This curry isn't very s
 q: お酒は{あまり / とても / たくさん / もっと}飲みません。 | I don't drink much alcohol. | زیاد مشروب نمی‌نوشم.
 # G-N5-057 | 〜より / 〜のほうが
 books: -
-form: A は B より… / A のほうが(B より)…
+form: N1 は N2 より… / N1 のほうが(N2 より)…
 en: more … than
 fa: …تر از
 note-en: より follows the thing that loses the comparison. The adjective itself doesn't change.

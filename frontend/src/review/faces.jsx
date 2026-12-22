@@ -14,7 +14,7 @@ import { KS } from '../kanji/strings'
 import { play, preload } from '../kana/audio'
 import Jp from '../grammar/Jp'
 import { openPoint } from '../grammar/Point'
-import { meaning } from '../grammar/strings'
+import { meaning, patternOf } from '../grammar/strings'
 import { RS } from './strings'
 import '../kanji/kanji.css'
 import './review.css'
@@ -28,7 +28,8 @@ export function Links({ item }) {
   const { lang } = useT()
   const s = useRS()
   if (!item.links?.length) return null
-  const open = ln => lookUp(ln.kind === 'kanji' ? { kind: 'kanji', ch: ln.label } : { kind: ln.kind === 'grammar' ? 'grammar' : 'word', id: ln.id, label: ln.label })
+  const label = ln => (lang === 'fa' && ln.label_fa) || ln.label
+  const open = ln => lookUp(ln.kind === 'kanji' ? { kind: 'kanji', ch: ln.label } : { kind: ln.kind === 'grammar' ? 'grammar' : 'word', id: ln.id, label: label(ln) })
   return (
     <div className="rv-links">
       <small>{s.links[item.kind]}</small>
@@ -36,8 +37,8 @@ export function Links({ item }) {
         {item.links.map(ln => (
           <button key={ln.id} type="button" className={`rv-link ${ln.in_cards ? 'is-mine' : ''}`}
             onPointerDown={e => e.stopPropagation()} onClick={e => { e.stopPropagation(); open(ln) }}
-            aria-label={`${ln.label} · ${gloss(ln, lang)}${ln.in_cards ? ` · ${s.inCards}` : ''}`}>
-            <b className="jp" lang="ja" dir="ltr">{ln.label}</b><span dir="auto">{gloss(ln, lang).split(/[,،;؛]/)[0]}</span>
+            aria-label={`${label(ln)} · ${gloss(ln, lang)}${ln.in_cards ? ` · ${s.inCards}` : ''}`}>
+            <b className="jp" lang="ja" dir="ltr">{label(ln)}</b><span dir="auto">{gloss(ln, lang).split(/[,،;؛]/)[0]}</span>
           </button>
         ))}
       </div>
@@ -138,11 +139,11 @@ function GrammarBack({ item }) {
   const p = item.grammar
   return (
     <>
-      <div className="tango-meaning jp" lang="ja" dir="ltr">{p.pattern}</div>
+      <div className="tango-meaning jp" lang="ja" dir="ltr">{patternOf(p, lang)}</div>
       <p className="rv-gloss" dir={lang === 'fa' ? 'rtl' : 'ltr'}>{meaning(p, lang)}</p>
       <div className="tango-sounds">
         <button type="button" className="word-voice is-pill" onPointerDown={e => e.stopPropagation()}
-          onClick={e => { e.stopPropagation(); openPoint(p) }}>
+          onClick={e => { e.stopPropagation(); openPoint(p, lang) }}>
           <Icon name="book" size={18} /><span>{t('moreBtn')}</span>
         </button>
       </div>

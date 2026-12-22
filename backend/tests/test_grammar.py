@@ -50,6 +50,11 @@ def test_the_database_matches_the_sources():
             [(["".join(s for s, _ in o) for o in q["options"]], q["en"], q["fa"]) for q in g["questions"]]
 
 
+def test_persian_readers_see_no_english_in_a_pattern():
+    for p in grammar.BY_ID.values():
+        assert not re.search("[A-Za-z]", p["pattern_fa"] + p["form_fa"]), p["id"]
+
+
 def test_sentences_have_furigana_and_marked_grammar():
     kanji = re.compile(r"[\u4e00-\u9fff々]")
     for p in grammar.BY_ID.values():

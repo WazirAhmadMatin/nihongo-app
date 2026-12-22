@@ -56,19 +56,20 @@ function Course({ o, go }) {
   const [level, setLevel] = useState((nextLevel || o.levels[0]).level)
   const [open, setOpen] = useState(null)                   // the lesson whose points are unfolded
   const cur = o.levels.find(L => L.level === level)
-  const done = cur.lessons.filter(x => x.best != null).length
+  const course = nextLevel || o.levels[o.levels.length - 1]  // the card on top is about the next lesson, whatever level is shown below
+  const done = course.lessons.filter(x => x.best != null).length
   const next = nextLevel?.lessons.find(x => x.id === o.next)
   return (
     <div className="a-home">
       <section className="a-hero g-hero">
         <div className="a-hero-glyphs jp" lang="ja" aria-hidden="true"><span>文</span><span>法</span></div>
         <div className="a-hero-text">
-          <p className="a-eyebrow">{s.title} · <span dir="ltr">{level}</span></p>
+          <p className="a-eyebrow">{s.title} · <span dir="ltr">{course.level}</span></p>
           <h1>{next ? titleOf(next, lang) : s.allDone}</h1>
           {(!next || !done) && <p>{next ? s.lede : s.allDoneSub}</p>}
         </div>
-        <div className="a-hero-bar"><div className="progress"><div className="progress-fill" style={{ width: `${(100 * done) / cur.lessons.length}%` }} /></div>
-          <span>{s.progress(num(done), num(cur.lessons.length))}</span></div>
+        <div className="a-hero-bar"><div className="progress"><div className="progress-fill" style={{ width: `${(100 * done) / course.lessons.length}%` }} /></div>
+          <span>{s.progress(num(done), num(course.lessons.length))}</span></div>
         {next && <button className="btn a-go" onClick={() => go(next.id)}>{o.levels.some(L => L.lessons.some(x => x.best != null)) ? s.go : s.start}</button>}
       </section>
 

@@ -21,6 +21,9 @@ Format of a level file (N4.txt):
     q: 日本語の{right / wrong / wrong / wrong}。 | English | Persian
     see: G-N4-002, G-N4-003    (optional)
 
+The English words inside a pattern or a form (V-dictionary, plain form, (purpose)…) are turned into
+Persian with terms.tsv; the build stops when one is missing there.
+
 Furigana needs: pip install fugashi unidic-lite. Run: python3 tools/build_grammar.py
 """
 import glob
@@ -33,13 +36,15 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "..", "data", "grammar")
 OUT = os.path.join(HERE, "..", "backend", "data", "grammar.sqlite")
+NBSP = "\u00a0"
 LEVELS = ["N5", "N4", "N3", "N2", "N1"]
 ONE = ("books", "form", "en", "fa", "note-en", "note-fa", "see")
 SCHEMA = """
 CREATE TABLE books (id TEXT PRIMARY KEY, level TEXT NOT NULL, title TEXT NOT NULL);
 CREATE TABLE lessons (id TEXT PRIMARY KEY, level TEXT NOT NULL, ord INTEGER NOT NULL, title_en TEXT NOT NULL, title_fa TEXT NOT NULL);
 CREATE TABLE points (id TEXT PRIMARY KEY, lesson_id TEXT NOT NULL REFERENCES lessons(id), level TEXT NOT NULL,
-    ord INTEGER NOT NULL, pattern TEXT NOT NULL, form TEXT NOT NULL, meaning_en TEXT NOT NULL, meaning_fa TEXT NOT NULL,
+    ord INTEGER NOT NULL, pattern TEXT NOT NULL, pattern_fa TEXT NOT NULL,
+    form TEXT NOT NULL, form_fa TEXT NOT NULL, meaning_en TEXT NOT NULL, meaning_fa TEXT NOT NULL,
     note_en TEXT NOT NULL, note_fa TEXT NOT NULL);
 CREATE TABLE point_books (point_id TEXT NOT NULL REFERENCES points(id), book_id TEXT NOT NULL REFERENCES books(id),
     PRIMARY KEY (point_id, book_id));
@@ -115,6 +120,19 @@ def problems(lessons: list, books: set) -> list:
     return out
 
 
+def persian(terms: dict):
+    """'V-dictionary + ことだ' → 'شکل فرهنگ‌لغت + ことだ'. Each Persian term is isolated and stays
+    on one line, so the pattern keeps its order."""
+    rx = re.compile("|".join(rf"(?<![A-Za-z]){re.escape(t)}(?![A-Za-z0-9])" for t in sorted(terms, key=len, reverse=True)))
+
+    def turn(text: str, where: str) -> str:
+        left = re.findall(r"[A-Za-z]+", rx.sub("", text))
+        if left:
+            sys.exit(f"{where}: no Persian in terms.tsv for {left} in {text!r}")
+        return rx.sub(lambda m: f"\u2068{terms[m[0]].replace(' ', NBSP)}\u2069", text)
+    return turn
+
+
 def main():
     sys.path.insert(0, HERE)
     from it_furigana import FIX, ruby
@@ -122,6 +140,7 @@ def main():
     books = [l.rstrip("\n").split("\t") for l in open(os.path.join(SRC, "books.tsv"), encoding="utf-8")][1:]
     # readings the dictionary gets wrong; may span words (何を なにを)
     fix = {**FIX, **dict(l.rstrip("\n").split("\t") for l in list(open(os.path.join(SRC, "readings.tsv"), encoding="utf-8"))[1:])}
+    fa = persian(dict(l.rstrip("\n").split("\t") for l in list(open(os.path.join(SRC, "terms.tsv"), encoding="utf-8"))[1:]))
     lessons = []
     for f in sorted(glob.glob(os.path.join(SRC, "N[1-5].txt")), key=lambda f: LEVELS.index(os.path.basename(f)[:2])):
         lessons += parse(open(f, encoding="utf-8").read(), os.path.basename(f))
@@ -151,8 +170,8 @@ def main():
     for i, L in enumerate(lessons):
         db.execute("INSERT INTO lessons VALUES (?,?,?,?,?)", (L["id"], L["level"], i, L["title_en"], L["title_fa"]))
         for j, p in enumerate(L["points"]):
-            db.execute("INSERT INTO points VALUES (?,?,?,?,?,?,?,?,?,?)",
-                       (p["id"], L["id"], L["level"], j, p["pattern"], p["form"], p["en"], p["fa"], p["note-en"], p["note-fa"]))
+            db.execute("INSERT INTO points VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+                       (p["id"], L["id"], L["level"], j, p["pattern"], fa(p["pattern"], p["id"]), p["form"], fa(p["form"], p["id"]), p["en"], p["fa"], p["note-en"], p["note-fa"]))
             db.executemany("INSERT INTO point_books VALUES (?,?)", [(p["id"], b) for b in books_of(p)])
             for k, x in enumerate(p["ex"]):
                 db.execute("INSERT INTO examples VALUES (?,?,?,?,?,?)", (p["id"], k, x["before"] + x["in"][0] + x["after"],

@@ -25,8 +25,7 @@
 [lang="fa"] .g-point h3 { font-family: var(--fa); letter-spacing: 0; }
 .g-form, .g-note { padding: 12px 14px; border-radius: var(--r-md); }
 .g-form { background: var(--accent-soft); }
-.g-form p { margin: 0; font-size: 18px; line-height: 1.5; }
-[dir="rtl"] .g-form p { text-align: right; }
+.g-form p { margin: 0; text-align: left; font-size: 18px; line-height: 1.5; }
 .g-note { background: var(--sun-soft); }
 .g-note p { margin: 0; font-size: 15px; line-height: 1.7; }
 .g-examples { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }

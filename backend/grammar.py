@@ -75,7 +75,7 @@ def _best(c, uid: int) -> dict:
 
 
 def _brief(p: dict) -> dict:
-    return {k: p[k] for k in ("id", "level", "pattern", "meaning_en", "meaning_fa")}
+    return {k: p[k] for k in ("id", "level", "pattern", "pattern_fa", "meaning_en", "meaning_fa")}
 
 
 def _full(p: dict, state: dict) -> dict:
@@ -181,4 +181,4 @@ def level_count(uid: int, level: str) -> dict:
 def card(p: dict, card_: Optional[dict]) -> dict:
     """The point with one example sentence, its grammar to be filled in; another sentence each time"""
     n = (card_["reps"] + card_["lapses"]) if card_ else 0
-    return {"grammar": {**_brief(p), "form": p["form"], "example": p["examples"][n % len(p["examples"])]}}
+    return {"grammar": {**_brief(p), "example": p["examples"][n % len(p["examples"])]}}

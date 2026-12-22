@@ -36,4 +36,5 @@ export const GS = {
 
 // A point's or lesson's text in the reader's language
 export const meaning = (p, lang) => (lang === 'fa' ? p.meaning_fa : p.meaning_en)
+export const patternOf = (p, lang) => (lang === 'fa' ? p.pattern_fa : p.pattern)
 export const titleOf = (L, lang) => (lang === 'fa' ? L.title_fa : L.title_en)

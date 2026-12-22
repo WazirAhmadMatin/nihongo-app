@@ -9,18 +9,18 @@ import { LevelTag } from '../levels'
 import Icon from '../Icon'
 import Loading from '../Loading'
 import Jp from './Jp'
-import { GS, meaning, titleOf } from './strings'
+import { GS, meaning, patternOf, titleOf } from './strings'
 import '../word.css'
 import './grammar.css'
 
-export const openPoint = p => lookUp({ kind: 'grammar', id: p.id, label: p.pattern })
+export const openPoint = (p, lang) => lookUp({ kind: 'grammar', id: p.id, label: patternOf(p, lang) })
 
 // A short row that opens a point's page
 export function PointRow({ p }) {
   const { lang } = useT()
   return (
-    <button type="button" className={`g-row ${p.state ? `is-${p.state}` : ''}`} onClick={() => openPoint(p)}>
-      <b className="jp" lang="ja" dir="ltr">{p.pattern}</b>
+    <button type="button" className={`g-row ${p.state ? `is-${p.state}` : ''}`} onClick={() => openPoint(p, lang)}>
+      <b className="jp" lang="ja" dir="ltr">{patternOf(p, lang)}</b>
       <small dir={lang === 'fa' ? 'rtl' : 'ltr'}>{meaning(p, lang)}</small>
       {p.state === 'known' ? <Icon name="check" size={16} className="g-row-end is-ok" /> : <Icon name="chev" size={16} className="g-row-end" />}
     </button>
@@ -34,10 +34,10 @@ export default function Point({ p }) {
   return (
     <div className="g-point">
       <header className="g-head">
-        <h1 className="jp" lang="ja" dir="ltr">{p.pattern}</h1>
+        <h1 className="jp" lang="ja" dir="ltr">{patternOf(p, lang)}</h1>
         <p dir={dir}>{meaning(p, lang)}</p>
       </header>
-      <section className="g-form"><h3>{s.form}</h3><p className="jp" lang="ja" dir="ltr">{p.form}</p></section>
+      <section className="g-form"><h3>{s.form}</h3><p className="jp" lang="ja" dir="ltr">{lang === 'fa' ? p.form_fa : p.form}</p></section>
       <section className="g-block"><h3>{s.examples}</h3>
         <ul className="g-examples">
           {p.examples.map(x => <li key={x.jp}><Jp segs={x.segs} /><small dir={dir}>{lang === 'fa' ? x.fa : x.en}</small></li>)}
@@ -58,7 +58,7 @@ export function PointSheet({ id, onClose, prev }) {
   useEffect(() => { api.grammarPoint(id).then(setP).catch(e => setErr(e.message)) }, [id])
   return createPortal(
     <div className="ws-back" onClick={onClose}>
-      <div className="ws-sheet" onClick={e => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={p?.pattern || s.title}>
+      <div className="ws-sheet" onClick={e => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={p ? patternOf(p, lang) : s.title}>
         <div className="ws-scroll g-sheet">
           <div className="ws-grip" aria-hidden="true" />
           {prev && <button className="chip ws-prev" onClick={onClose} aria-label={s.back}>

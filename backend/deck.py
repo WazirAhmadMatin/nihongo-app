@@ -83,7 +83,7 @@ def _load_grammar(uid: int, ids: list) -> dict:
 
 def _grammar_links(p: dict) -> list:
     """The points worth comparing it with"""
-    return [_link(i, q["pattern"], q["meaning_en"], q["meaning_fa"]) for i in p["links"] for q in [grammar.BY_ID[i]]]
+    return [{**_link(i, q["pattern"], q["meaning_en"], q["meaning_fa"]), "label_fa": q["pattern_fa"]} for i in p["links"] for q in [grammar.BY_ID[i]]]
 
 
 KINDS: dict[str, Kind] = {
