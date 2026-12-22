@@ -26,7 +26,7 @@
 .p-mistake p { margin: 0; }
 .p-mistake p:not(:last-child) { display: flex; flex-wrap: wrap; align-items: center; direction: ltr; font-size: 18px; } .p-mistake .icon { flex: none; margin-inline-end: 8px; }
 .p-mistake .is-no { color: var(--danger); } .p-mistake .is-ok { color: var(--ok); }
-a.p-tried { margin: 14px 0; font: 700 19px/1.5 var(--display); text-align: center; }
+.p-tried { margin: 14px 0; font: 700 19px/1.5 var(--display); text-align: center; }
 .p-tried .ok { color: var(--ok); } .p-tried .no { color: var(--danger); }
 .p-more { display: block; margin: 8px auto 0; }
 
