@@ -67,8 +67,9 @@ def test_hearts_come_back_with_time_and_a_new_day(client, user):
     assert userdb.hearts(uid)["hearts"] == 10                # a new day: all back
 
 
-def test_reviews_earn_hearts_and_paw_points_refill(client, user):
+def test_reviews_earn_hearts_and_paw_points_refill(client, user, monkeypatch):
     uid, h = user
+    monkeypatch.setattr(rewards, "_hour", lambda u: 12)      # late at night a badge's paw points would pay the refill
     client.get("/me", headers=h)
     userdb.change_hearts(uid, -10)
     q = client.get("/review/queue?limit=20", headers=h).json()["items"]

@@ -18,8 +18,9 @@ map-en: 1 My father | 4 is | 3 a teacher.
 map-fa: 1 پدرم | 3 معلم | 4 است.
 tag-en: 2 topic
 tag-fa: 2 موضوع
-order-en: English puts “is” in the middle. Japanese keeps it for the end.
-order-fa: ترتیب مثل فارسی است: «است» آخر می‌آید.
+ask: 兄[あに]{は}/医者[いしゃ]{です}
+ask-en: My older brother is a doctor | My older brother has a doctor | My older brother isn't a doctor
+ask-fa: برادر بزرگم پزشک است | برادر بزرگم پزشک دارد | برادر بزرگم پزشک نیست
 
 # G-N5-002
 pair: ねこです | It's a cat | گربه است | ねこ{じゃ/ありません} | It isn't a cat | گربه نیست
@@ -41,8 +42,9 @@ map-en: 1 I | 4 am not | 3 a student.
 map-fa: 1 من | 3 دانشجو | 4 نیستم.
 tag-en: 2 topic
 tag-fa: 2 موضوع
-order-en: “am” and “not” are one piece in Japanese, and it comes last.
-order-fa: در ژاپنی هم شکل منفی، مثل «نیستم» در فارسی، یک تکه است و آخر جمله می‌آید.
+ask: 今日[きょう]は/休[やす]み/{じゃありません}
+ask-en: Today isn't a day off | Today is a day off | Today is also a day off
+ask-fa: امروز تعطیل نیست | امروز تعطیل است | امروز هم تعطیل است
 
 # G-N5-003
 pair: 水[みず]です | It's water | آب است | 水[みず]です{か} | Is it water? | آب است؟
@@ -64,8 +66,9 @@ map-en: 4 Is | 1 that person | 3 a teacher | 5 ?
 map-fa: 1 آن شخص | 3 معلم | 4 است | 5 ؟
 tag-en: 2 topic
 tag-fa: 2 موضوع
-order-en: English moves “is” to the front. Japanese moves nothing: か is a question mark you can hear.
-order-fa: مثل فارسی، جای هیچ کلمه‌ای عوض نمی‌شود. か علامت سؤالی است که شنیده می‌شود.
+ask: これは/水[みず]です{か}
+ask-en: Is this water? | This is water | This isn't water
+ask-fa: این آب است؟ | این آب است | این آب نیست
 
 # G-N5-004
 pair: わたしは | I (as for me) | من | わたし{も} | me too | من هم
@@ -84,8 +87,9 @@ extra: は | も takes the place of は. They don't stand together. | も جای
 map: 私[わたし] | {も} | 先生[せんせい] | です
 map-en: 1 I | 4 am | 3 a teacher | 2 too.
 map-fa: 1 من | 2 هم | 3 معلم | 4 هستم.
-order-en: “too” can wait until the end in English. も comes right after the word it is about.
-order-fa: も درست مثل «هم» بلافاصله بعد از کلمه می‌آید.
+ask: 妹[いもうと]{も}/学生[がくせい]です
+ask-en: My younger sister is a student too | Only my younger sister is a student | My younger sister isn't a student
+ask-fa: خواهر کوچکم هم دانشجو است | فقط خواهر کوچکم دانشجو است | خواهر کوچکم دانشجو نیست
 
 # G-N5-005
 pair: わたし＋本[ほん] | I + book | من + کتاب | わたし{の}本[ほん] | my book | کتابِ من
@@ -107,8 +111,9 @@ map-en: 1 This | 6 is | 3 my friend | 4 ’s | 5 car.
 map-fa: 1 این | 5 ماشینِ | 3 دوستم | 6 است.
 tag-en: 2 topic
 tag-fa: 2 موضوع | 4 کسرهٔ اضافه
-order-en: Just like “friend’s car”: the owner first, then の, then the thing.
-order-fa: ترتیب این دو اسم برعکس فارسی است: اول «دوستم»، بعد «ماشین».
+ask: これは/兄[あに]{の}/車[くるま]です
+ask-en: This is my older brother's car | My older brother is in the car | My older brother likes this car
+ask-fa: این ماشینِ برادر بزرگم است | برادر بزرگم در ماشین است | برادر بزرگم این ماشین را دوست دارد
 
 # G-N5-006
 pair: わたし | near me | نزدیک من | {これ} | this | این

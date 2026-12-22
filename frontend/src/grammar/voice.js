@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { onStopSounds } from '../sounds'
 
-const PAUSE = 1300                                          // between two sentences: time to read the meaning
+const pause = text => Math.min(4500, 1500 + 45 * text.length)   // after a sentence: time to read its meaning
 let clips = null
 const loadClips = () => (clips = clips || fetch('/grammar_audio/clips.json').then(r => (r.ok ? r.json() : [])).catch(() => []).then(l => new Set(l)))
 const synth = () => window.speechSynthesis
@@ -25,7 +25,7 @@ export function useVoice() {
   }
   const stop = () => { hush(); setNow(null) }
 
-  async function play(items, from = 0, to = items.length - 1) {
+  async function play(items, from = 0, to = items.length - 1, read = '') {   // read: the language of the meanings
     hush()
     const me = run.current
     const p = player.current = player.current || new Audio()
@@ -39,7 +39,7 @@ export function useVoice() {
       const done = () => {
         if (over || me !== run.current) return
         over = true
-        if (k < to) timer.current = setTimeout(() => say(k + 1), PAUSE); else setNow(null)
+        if (k < to) timer.current = setTimeout(() => say(k + 1), pause(items[k][read] || '')); else setNow(null)
       }
       const speak = () => {
         if (!synth()) return done()
