@@ -53,3 +53,4 @@ a.p-source { text-decoration: underline; text-underline-offset: 3px; }
 .p-feedback { margin: 12px 0 0; padding: 10px 14px; text-align: start; }
 .p-feedback b { display: block; font-size: 17px; }
 .p-feedback span { line-height: 1.6; }
+.p-from { margin: 6px 2px 0; color: var(--hint); font-size: 12.5px; line-height: 1.6; }
