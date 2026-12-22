@@ -5,9 +5,10 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useT } from '../i18n'
 import Icon from '../Icon'
 import Jp from './Jp'
-import { Source } from './Examples'
+import { Pattern } from './Point'
+import Source from './Source'
 import { openPoint } from './Point'
-import { GS, meaning, patternOf } from './strings'
+import { GS, meaning } from './strings'
 import './play.css'
 
 export const own = (x, lang) => (lang === 'fa' ? x.fa : x.en)
@@ -61,7 +62,7 @@ export function See({ p, onDone }) {
   function tap() { haptic('tap'); setOn(!on); if (last) setRule(true) }
   return <>
     <header className="g-head">
-      <h1 className="jp" lang="ja" dir="ltr">{patternOf(p, lang)}</h1>
+      <Pattern p={p} />
       <p dir={dir}>{meaning(p, lang)}</p>
     </header>
     <Card id={`${k}${on}`} line={now.line} text={own(now, lang)} dir={dir} className={on ? 'is-on' : ''} />

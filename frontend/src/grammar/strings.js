@@ -26,7 +26,7 @@ export const GS = {
     realFrom: 'Most sentences are by Japanese speakers on Tatoeba (CC BY 2.0 FR). Tap a name to open its source.', nextPoint: 'Next point', finishLesson: 'Finish the lesson',
     leavePlayed: 'Leave the lesson? You can go on from this point next time.',
     // Rule, examples, quick check (Page.jsx)
-    hear: 'Listen', hearAll: 'Listen to the sentences', pause: 'Pause', whatSays: 'What does this mean?',
+    hear: 'Listen', hearAll: 'Listen to the sentences', pause: 'Pause', whatSays: 'What does this mean?', putItIn: 'Tap it, or drag it into the sentence', tapWords: 'Tap a word to see what it means',
     state: { new: 'New', learning: 'In your reviews', known: 'You know it' },
   },
   fa: {
@@ -55,7 +55,7 @@ export const GS = {
     realFrom: 'بیشتر این جمله‌ها را ژاپنی‌زبان‌ها در سایت \u2068Tatoeba\u2069 نوشته‌اند (\u2068CC BY 2.0 FR\u2069). ترجمهٔ فارسی از ماست. برای دیدن هر منبع، روی نامش بزنید.', nextPoint: 'نکتهٔ بعدی', finishLesson: 'پایان درس',
     leavePlayed: 'از درس خارج می‌شوید؟ دفعهٔ بعد از همین نکته ادامه می‌دهید.',
     // Rule, examples, quick check (Page.jsx)
-    hear: 'گوش کنید', hearAll: 'به جمله‌ها گوش کنید', pause: 'مکث', whatSays: 'این جمله یعنی چه؟',
+    hear: 'گوش کنید', hearAll: 'به جمله‌ها گوش کنید', pause: 'مکث', whatSays: 'این جمله یعنی چه؟', putItIn: 'روی آن بزنید یا آن را به داخل جمله بکشید', tapWords: 'روی هر کلمه بزنید تا معنی‌اش را ببینید',
     state: { new: 'تازه', learning: 'در مرورهای شما', known: 'بلدید' },
   },
 }

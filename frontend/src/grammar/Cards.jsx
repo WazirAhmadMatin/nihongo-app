@@ -1,0 +1,69 @@
+// Example sentences as cards, easy ones first (never labelled so: the owner's wish). Used in a lesson and on a
+// grammar page. Content: data/grammar/examples.
+import { useEffect, useRef, useState } from 'react'
+import { AnimatePresence, m as motion } from 'motion/react'
+import { useT } from '../i18n'
+import Icon from '../Icon'
+import Jp from './Jp'
+import Source from './Source'
+import { haptic, own } from './Teach'
+import { GS } from './strings'
+import './page.css'
+
+// One sentence at a time, on a card to swipe. While the voice reads, the cards follow it to the end; the arrows and
+// the finger work without it too. A tap on the card reads it once more.
+const CARD = {
+  from: side => ({ x: side * 260, rotate: side * 5, opacity: 0 }),
+  here: { x: 0, rotate: 0, opacity: 1 },
+  gone: side => ({ x: side * -260, rotate: side * -5, opacity: 0 }),
+}
+export default function Cards({ items, voice, onLast }) {
+  const { lang, ratio } = useT()
+  const s = GS[lang] || GS.en
+  const [[k, step], setAt] = useState([0, 1])               // the card, and which way it came: 1 forward, -1 back
+  const { now, can, play, stop } = voice
+  const dragged = useRef(false)
+  const go = to => setAt(([was]) => (to === was ? [was, 1] : [to, to > was ? 1 : -1]))
+  useEffect(() => { if (now != null) go(now) }, [now])
+  const read = (from, to = items.length - 1) => play(items, from, to, lang === 'fa' ? 'fa' : 'en')
+  function move(to) {
+    if (to < 0 || to >= items.length) return
+    haptic('tap'); go(to)
+    if (now != null) read(to)
+  }
+  const last = k === items.length - 1
+  useEffect(() => { if (last) onLast?.() }, [last])
+  const e = items[k]
+  const ahead = lang === 'fa' ? -1 : 1                      // the next card waits on the right; in Persian on the left
+  const side = step * ahead
+  function dropped(_, d) {
+    const pull = d.offset.x + d.velocity.x * .15
+    if (Math.abs(pull) > 80) move(k + (pull < 0 ? ahead : -ahead))
+  }
+  return (
+    <div className="pg-cards">
+      <div className="pg-stack">
+        <AnimatePresence initial={false} custom={side} mode="popLayout">
+          <motion.section key={k} className={`pg-card pg-one ${now === k ? 'is-now' : ''}`} aria-live="polite" custom={side} variants={CARD}
+            initial="from" animate="here" exit="gone" transition={{ type: 'spring', stiffness: 380, damping: 34 }}
+            drag="x" dragSnapToOrigin dragElastic={.8} dragConstraints={{ left: 0, right: 0 }}
+            onPointerDown={() => { dragged.current = false }} onDragStart={() => { dragged.current = true }} onDragEnd={dropped}
+            onClick={ev => { if (can && !dragged.current && !ev.target.closest('a')) { haptic('tap'); read(k, now != null ? items.length - 1 : k) } }}>
+            <div className="pg-line">
+              <Jp segs={e.segs} />
+              <p className="pg-said" dir={lang === 'fa' ? 'rtl' : 'ltr'}>{own(e, lang)}</p>
+            </div>
+            <Source x={e.source} />
+          </motion.section>
+        </AnimatePresence>
+      </div>
+      <div className="pg-player">
+        <button type="button" className="icon-btn" onClick={() => move(k - 1)} disabled={k === 0} aria-label={s.prevSentence}><Icon name="chev" size={20} className="k-prev-ic" /></button>
+        {can && <motion.button type="button" className="pg-play" whileTap={{ scale: .9 }} onClick={() => { haptic('tap'); if (now != null) stop(); else read(last ? 0 : k) }}
+          aria-label={now != null ? s.pause : s.hearAll}><Icon name={now != null ? 'pause' : 'play'} size={26} /></motion.button>}
+        <button type="button" className="icon-btn" onClick={() => move(k + 1)} disabled={last} aria-label={s.nextSentence}><Icon name="chev" size={20} className="pg-next-ic" /></button>
+      </div>
+      <p className="pg-count">{ratio(k + 1, items.length)}</p>
+    </div>
+  )
+}

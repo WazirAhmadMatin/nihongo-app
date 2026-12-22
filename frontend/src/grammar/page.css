@@ -1,6 +1,6 @@
 /* A grammar lesson in three calm screens (Page.jsx): one card in the middle, one button at the foot */
 .pg, .pg-screen { display: flex; flex-direction: column; }
-.pg { min-height: calc(100dvh - 104px); }
+.pg { min-height: calc(100dvh - 104px); overflow-x: clip; }
 .pg-screen { flex: 1; min-width: 0; }
 .pg p { margin: 0; }
 .pg .g-head { padding-top: 20px; }
@@ -11,31 +11,43 @@
 .pg-screen > .k-actionbar { margin-top: 0; }
 
 .pg-card { display: grid; justify-items: center; gap: 16px; padding: 26px 16px 20px; border-radius: 24px; background: var(--surface); border: 1px solid var(--edge-soft); text-align: center; }
-.pg-said { font: 600 18px/1.6 var(--ui); overflow-wrap: anywhere; }
+.pg-said { margin: 0; font: 600 18px/1.6 var(--ui); overflow-wrap: anywhere; }
 [lang="fa"] .pg-said { font-family: var(--fa); }
 
 /* The rule */
 .pg-rule { font-size: 18px; line-height: 1.75; text-align: center; text-wrap: balance; }
-.pg-pieces { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 8px; }
-.pg-pieces > span { display: grid; align-content: end; justify-items: center; gap: 4px; }
+.pg-pieces { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 4px; }
 .pg-pieces .g-jp { font-size: clamp(24px, 7.4vw, 31px); font-weight: 600; line-height: 1.8; white-space: nowrap; }
-.pg-pieces small { max-width: 110px; color: var(--hint); font: 500 13.5px/1.4 var(--ui); }
-[lang="fa"] .pg-pieces small { font-family: var(--fa); font-size: 14.5px; }
-.pg-hear { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 6px 18px; border: 0; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font: 700 15px/1.5 var(--ui); }
-[lang="fa"] .pg-hear { font-family: var(--fa); }
+.pg-word { position: relative; min-width: 40px; min-height: 48px; padding: 0 4px; border: 0; border-radius: 12px; background: none; color: inherit; }
+.pg-word[aria-pressed="true"] { background: var(--accent-soft); }
+.pg-word small { position: absolute; top: 100%; left: 50%; z-index: 1; transform: translateX(-50%); padding: 1px 8px; white-space: nowrap; color: var(--accent); font: 700 14px/1.6 var(--ui); }
+[lang="fa"] .pg-word small { font-family: var(--fa); font-size: 15px; }
+.pg-gap { border-radius: 12px; outline: 2px dashed var(--edge); outline-offset: -2px; } .pg-gap > * { visibility: hidden; }
+.pg-under { display: grid; justify-items: center; align-content: center; gap: 6px; min-height: 96px; padding-top: 14px; }
+.pg-said .is-on { color: var(--accent); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.pg-hint { color: var(--hint); font-size: 14.5px; line-height: 1.5; }
+.pg-tile { min-height: 54px; padding: 2px 22px; border: 0; border-radius: 16px; background: var(--sun-soft); color: var(--text); box-shadow: inset 0 0 0 2px var(--sun), 0 4px 0 var(--sun); font-size: 25px; font-weight: 700; touch-action: none; cursor: grab; }
+.pg-tile .g-jp { line-height: 1.7; }
+.pg-told-line { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.pg-hear { flex: none; color: var(--accent); }
 .pg-hear.is-on { background: var(--accent); color: var(--accent-text); }
 
 /* The examples: the card keeps its height, so nothing jumps from one sentence to the next */
-.pg-one { grid-template-rows: 1fr auto; min-height: 290px; }
-.pg-line { display: grid; align-content: center; gap: 14px; width: 100%; animation: pg-in .3s ease-out; }
+.pg-one { width: 100%; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; grid-template-rows: 1fr auto; min-height: 290px; }
+.pg-line { display: grid; align-content: center; gap: 14px; width: 100%; }
 .pg-line .g-jp { font-size: clamp(23px, 6.8vw, 29px); line-height: 2; text-wrap: balance; display: block; }
 .pg-line mark, .pg-ask mark { display: inline-block; }
-@keyframes pg-in { from { opacity: 0; } }
+.pg-one a { -webkit-user-drag: none; }
+.pg-one.is-now { border-color: var(--accent); }
+.pg-stack { position: relative; }
+.pg-cards { display: grid; gap: 22px; }
+.g-sheet { overflow-x: clip; }
+.g-sheet .pg-one { min-height: 236px; }
 .pg-player { display: flex; align-items: center; justify-content: center; gap: 26px; }
 .pg-play { display: grid; place-items: center; width: 64px; height: 64px; border: 0; border-radius: 50%; background: var(--accent); color: var(--accent-text); }
 [dir="rtl"] .pg-next-ic { transform: scaleX(-1); }
 .pg-player .icon-btn:disabled { opacity: .35; }
-.pg-count { margin-top: -10px !important; color: var(--hint); font-size: 14px; text-align: center; }
+.pg-cards .pg-count { margin: -10px 0 0; color: var(--hint); font-size: 14px; text-align: center; }
 
 /* The question */
 .pg-ask p { font-size: clamp(23px, 7vw, 30px); font-weight: 600; line-height: 1.9; }
@@ -44,13 +56,13 @@
 .pg-told b { font: 700 19px/1.5 var(--display); }
 [lang="fa"] .pg-told b { font-family: var(--fa); }
 .pg-told .ok { color: var(--ok); } .pg-told .no { color: var(--danger); }
-@media (prefers-reduced-motion: reduce) { .pg-line { animation: none; } }
+.pg-ask.is-right { border-color: var(--ok); background: var(--mint-soft); }
 /* Small phones: everything still fits without scrolling */
 @media (max-height: 660px) {
   .pg .g-head { padding-top: 6px; } .pg-title { margin-top: 8px; }
   .pg-main { gap: 12px; padding: 10px 0; }
   .pg-card { gap: 10px; padding: 14px 12px 12px; }
-  .pg-one { min-height: 226px; }
+  .pg-one { min-height: 226px; } .pg-under { min-height: 74px; padding-top: 8px; gap: 6px; } .pg-pieces { row-gap: 20px; }
   .pg-line .g-jp { font-size: 22px; line-height: 1.8; }
   .pg-play { width: 54px; height: 54px; }
   .pg-rule { font-size: 16px; line-height: 1.6; }
