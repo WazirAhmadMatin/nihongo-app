@@ -187,6 +187,18 @@ def kana_clips():
     return out
 
 
+def grammar_clips():
+    """--levels grammar: the sentences of the grammar lessons that are read and heard, two voices in turn.
+    Only the ones without a clip yet; clips of sentences that are gone are deleted."""
+    import grammar
+    want, folder = grammar.spoken(), os.path.join(HERE, "..", "frontend", "public", "grammar_audio")
+    os.makedirs(folder, exist_ok=True)
+    have = {f[:-4] for f in os.listdir(folder) if f.endswith(".m4a")}
+    for gone in have - set(want):
+        os.remove(os.path.join(folder, gone + ".m4a"))
+    return [(i, [(t, "man" if n % 2 else "main", 0.92)]) for n, (i, t) in enumerate(want.items()) if i not in have]
+
+
 def build_it(clip_id, lines):
     x = []
     for i, (text, role, speed) in enumerate(lines):
@@ -201,12 +213,13 @@ def build_it(clip_id, lines):
 
 
 KANA = args.levels == "kana"                        # --levels kana: the kana course clips (data/kana.json)
-IT = args.levels == "it" or KANA                    # --levels it: the IT course clips (data/it_japanese.json)
+GRAMMAR = args.levels == "grammar"                  # --levels grammar: sentences of the grammar lessons (data/grammar_examples.json)
+IT = args.levels == "it" or KANA or GRAMMAR         # --levels it: the IT course clips (data/it_japanese.json)
 PHRASES = args.levels == "phrases"                  # --levels phrases: the phrase clips (data/phrases.json)
 if IT:
-    words = [{"id": cid, "lines": lines} for cid, lines in (kana_clips() if KANA else it_clips())]
+    words = [{"id": cid, "lines": lines} for cid, lines in (kana_clips() if KANA else grammar_clips() if GRAMMAR else it_clips())]
     if args.out.endswith(os.path.join("data", "audio")):
-        args.out = os.path.join(HERE, "..", "frontend", "public", "kana_audio" if KANA else "it_audio")
+        args.out = os.path.join(HERE, "..", "frontend", "public", "kana_audio" if KANA else "grammar_audio" if GRAMMAR else "it_audio")
 elif PHRASES:
     words = [p for p in json.load(open(os.path.join(HERE, "..", "backend", "data", "phrases.json"), encoding="utf-8"))
              if p.get("status") == "ok"]
@@ -241,5 +254,7 @@ for main, tune, STYLE in runs:
             json.dump(used, open(path, "w", encoding="utf-8"), ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     json.dump(used, open(path, "w", encoding="utf-8"), ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     if IT:                                          # the app reads this list to know which lines can play
+        if GRAMMAR:
+            used = [f[:-4] for f in os.listdir(OUT) if f.endswith(".m4a")]
         json.dump(sorted(used), open(os.path.join(OUT, "clips.json"), "w", encoding="utf-8"), separators=(",", ":"))
     print("done", main, len(words), "clips", flush=True)
