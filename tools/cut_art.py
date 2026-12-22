@@ -5,6 +5,7 @@ Cut the app's Nano Banana art (art/ui/*.jpg) into pictures the app uses.
   • the app icon: the rounded square, as PNGs for the browser and Telegram
   • the loading cat: an 8-frame strip (already transparent) as one sprite for CSS steps()
   • the moment cats (wave, jump, oops, dance, …, the Home scenes, door, cable, search): 8-frame strips for CatSprite
+  • the manga backgrounds: black-and-white crops of the kanji town, for the grammar lessons
   • the kanji town (art/ui/kanji-town.jpg): the kanji map's background, cut into tiles
 Badge-like pictures go to frontend/src/badges/art/ (BadgeArt finds them by id); the rest to
 frontend/src/art/. Run after changing a sheet:  python tools/cut_art.py
@@ -287,6 +288,21 @@ def town_cats(px=200, pad=0.04):
         print(name, f"{os.path.getsize(out) // 1024}KB")
 
 
+def manga_backgrounds(w=720, q=60):
+    """Black-and-white places from the kanji town, for the grammar lessons' manga panels (Manga.jsx)"""
+    from PIL import ImageOps
+    town = Image.open(os.path.join(SRC, "kanji-town.jpg")).convert("RGB")
+    out = os.path.join(ROOT, "frontend", "src", "assets", "manga")
+    os.makedirs(out, exist_ok=True)
+    places = {"street": (0, 2560, 1024, 3060), "stall": (650, 3230, 1024, 3720), "park": (0, 2330, 600, 2830),
+              "station": (300, 1700, 1024, 2220), "bridge": (200, 1290, 924, 1790), "gate": (180, 3640, 860, 4096)}
+    for name, box in places.items():
+        img = ImageOps.autocontrast(ImageOps.grayscale(town.crop(box)), cutoff=1)
+        img = img.point([min(255, int((v / 255) ** 0.62 * 255)) for v in range(256)])
+        img.thumbnail((w, w))
+        img.save(os.path.join(out, f"{name}.webp"), quality=q, method=6)
+
+
 def main():
     if sys.argv[1:] == ["town"]:            # python tools/cut_art.py town: only the kanji town and its cat
         town_tiles()
@@ -303,6 +319,7 @@ def main():
     share_card()
     town_tiles()
     town_cats()
+    manga_backgrounds()
     print(sum(len(v[2]) for v in ROUND.values()) + sum(len(v[2]) for v in LOOSE.values()), "pictures + app icon")
 
 

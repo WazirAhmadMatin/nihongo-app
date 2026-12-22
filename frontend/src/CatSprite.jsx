@@ -11,6 +11,7 @@
 //   listen   headphones, swaying to the line (See it in anime): 16 frames, so it moves more smoothly
 //   sit      the lantern cat sitting, facing us, blinking (kanji town): 4 frames
 // once: plays one time and stops on the last frame (answers); otherwise it loops.
+// frame: one frame of the strip, standing still (the grammar lessons' manga).
 // "Reduce motion": one still frame, no animation. Decorative unless given alt.
 // <CatSprite name="dance" size={120} />
 const URLS = Object.fromEntries(Object.entries(
@@ -27,13 +28,14 @@ const FRAMES = { listen: 16, sit: 4 }
 
 export const hasSprite = name => !!URLS[name]
 
-export default function CatSprite({ name, size = 120, once = false, alt = '', className = '' }) {
+export default function CatSprite({ name, size = 120, once = false, frame = null, alt = '', className = '' }) {
   const url = URLS[name]
   if (!url) return null
   const style = {
     '--s': `${size}px`, '--img': `url(${url})`, '--t': `${RUN[name] || 1.2}s`,
     '--n': once ? 1 : 'infinite', '--still': -(STILL[name] ?? 0), '--f': FRAMES[name] || 8,
   }
+  if (frame != null) Object.assign(style, { animation: 'none', backgroundPositionX: `${-frame * size}px` })
   return <span className={`cat-sprite ${className}`} style={style}
     role={alt ? 'img' : undefined} aria-label={alt || undefined} aria-hidden={alt ? undefined : true} />
 }

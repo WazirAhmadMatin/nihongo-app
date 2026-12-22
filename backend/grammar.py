@@ -1,7 +1,8 @@
 """The grammar course: short lessons of a few points each, level by level.
 
 Content comes from backend/data/grammar.sqlite, built from data/grammar/ (see tools/build_grammar.py);
-nothing here is written to it. A learner's place is kept in `counters`:
+nothing here is written to it. A lesson whose points all have a manga scene (data/grammar/scenes.txt)
+is played: story, guess the rule, build the line. A learner's place is kept in `counters`:
   grammar:l:<lesson>  best score in % of that lesson's questions (the row means the lesson is done)
   grammar_day         the last day a grammar lesson was finished (ordinal)
 Finishing a lesson puts its points in the one review deck (deck.py), first seen again tomorrow.
@@ -16,6 +17,8 @@ from userdb import conn
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(HERE, "data", "grammar.sqlite")
+with open(os.path.join(HERE, "data", "grammar_scenes.json"), encoding="utf-8") as _f:
+    SCENES = json.load(_f)                   # {point: its manga scene} (tools/build_scenes.py)
 PAW = 5                                      # paw points for a lesson, once
 
 
@@ -110,7 +113,8 @@ def lesson(uid: int, lesson_id: str) -> dict:
     if L["level"] not in open_levels(uid):
         raise PermissionError(L["level"])
     states = userdb.item_states(uid, L["points"])
-    return {**L, "points": [_full(BY_ID[i], states[i]) for i in L["points"]]}
+    return {**L, "played": all(i in SCENES for i in L["points"]),
+            "points": [{**_full(BY_ID[i], states[i]), "scene": SCENES.get(i)} for i in L["points"]]}
 
 
 def point(uid: int, point_id: str) -> dict:

@@ -151,3 +151,37 @@ def test_a_word_page_shows_grammar_that_uses_it(client, user):
     w = next(w for w in WORDS if w["kanji"] in grammar.BY_WORD)
     got = client.get(f"/words/{w['id']}", headers=h).json()["grammar"]
     assert got and all(any(w["kanji"] in x["jp"] for x in grammar.BY_ID[g["id"]]["examples"]) for g in got)
+
+
+# ── Played lessons (manga scenes) ─────────────────────────────────────────────
+def test_the_scenes_match_their_source():
+    """If this fails: python3 tools/build_scenes.py"""
+    import build_scenes
+    with open(build_scenes.SRC, encoding="utf-8") as f:
+        scenes = build_scenes.parse(f.read())
+    assert build_scenes.problems(scenes) == [] and scenes == grammar.SCENES
+    assert set(scenes) <= set(grammar.BY_ID)
+    text = json.dumps(scenes, ensure_ascii=False)
+    assert not any(bad in text for bad in ("شفاخانه", "جاپان", "افغانستان", "ي", "ك"))
+
+
+def test_every_picture_a_scene_names_is_drawn():
+    src = os.path.join(ROOT, "frontend", "src")
+    with open(os.path.join(src, "grammar", "Manga.jsx"), encoding="utf-8") as f:
+        manga = f.read()
+    for pid, s in grammar.SCENES.items():
+        assert re.search(rf"^  {s['last']['picture']}: ", manga, re.M), pid
+        for x in s["panels"]:
+            place = x["bg"].split()[0]
+            assert place in ("dots", "noren") or os.path.exists(os.path.join(src, "assets", "manga", f"{place}.webp")), pid
+            assert os.path.exists(os.path.join(src, "assets", "sprites", f"{x['sprite']}.webp")), pid
+
+
+def test_a_lesson_is_played_when_all_its_points_have_a_scene(client, user):
+    _, h = user
+    get = lambda i: client.get(f"/grammar/lessons/{i}", headers=h).json()
+    L = get("N5-07")
+    assert L["played"] and all(p["scene"]["tiles"] for p in L["points"])
+    plain = get(FIRST["id"])
+    assert plain["played"] is False and plain["points"][0]["scene"] is None
+    assert _finish(client, h, grammar.LESSON["N5-07"], missed=1).json()["added"] == len(L["points"])
