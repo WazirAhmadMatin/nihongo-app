@@ -59,7 +59,12 @@ def test_add_word_to_reviews_once(client, user):
     r = client.post("/it/words", json={"id": vid}, headers=h).json()
     assert r["added"]
     assert client.post("/it/words", json={"id": vid}, headers=h).json()["already"]
-    assert client.get("/words?level=MY", headers=h).json()["total"] == 1
+    # in the review deck under its own id, not as a copy among the learner's own words
+    assert client.get("/words?level=MY", headers=h).json()["total"] == 0
+    d = client.get("/deck", headers=h).json()
+    card = next(x for x in d["items"] if x["kind"] == "it")
+    assert card["id"] == vid and card["word"]["kanji"] == it_japanese.VOCAB[vid]["term"]
+    assert client.get(f"/words/{vid}", headers=h).json()["me"]["in_cards"]
     u = client.get("/it/units/u12", headers=h).json()
     assert u["vocab"][0]["added"]
     assert client.post("/it/words", json={"id": "IT-V-9999"}, headers=h).status_code == 404
@@ -68,7 +73,16 @@ def test_add_word_to_reviews_once(client, user):
 def test_only_the_owner_sees_it(client, user, monkeypatch):
     uid, h = user
     assert client.get("/me", headers=h).json()["features"]["it"] is True
+    vid = it_japanese.BY_UNIT["vocab"]["u12"][0]["id"]
+    client.post("/it/words", json={"id": vid}, headers=h)
+    assert client.get("/me", headers=h).json()["today"]["due"] == 1
     monkeypatch.setenv("ADMIN_CHAT_ID", "1")
+    # an IT card left over is out of the deck, its count, the word page and grading
+    assert client.get("/me", headers=h).json()["today"]["due"] == 0
+    assert all(x["kind"] != "it" for x in client.get("/deck", headers=h).json()["items"])
+    assert client.get(f"/words/{vid}", headers=h).status_code == 404
+    assert client.post("/review/grade", json={"word_id": vid, "grade": 2}, headers=h).status_code == 404
+    assert client.post("/review/add", json={"word_id": vid}, headers=h).status_code == 404
     assert client.get("/me", headers=h).json()["features"]["it"] is False
     assert client.get("/it", headers=h).status_code == 404
     assert client.get("/it/units/u01", headers=h).status_code == 404

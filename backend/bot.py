@@ -25,7 +25,7 @@ from telegram.ext import (Application, ApplicationBuilder, ApplicationHandlerSto
                           CommandHandler, ContextTypes, MessageHandler, PollAnswerHandler, TypeHandler, filters)
 
 load_dotenv()
-import channel, kana, userdb, vocab                      # noqa: E402  (after load_dotenv)
+import channel, deck, kana, userdb, vocab                      # noqa: E402  (after load_dotenv)
 from quizlib import make_choice_details                  # noqa: E402
 
 logging.basicConfig(format="%(asctime)s [%(levelname)s] %(message)s", level=logging.INFO)
@@ -111,7 +111,7 @@ async def send_word(bot, chat_id: int, w: dict, title: str, user=None):
 
 
 def today_text(user: dict) -> str:
-    q = userdb.queue(user["user_id"], limit=0)
+    q = deck.queue(user["user_id"], limit=0)
     s = userdb.streak(user["user_id"], user)
     lines = [tr(user, "today", level=E(user["level"])),
              tr(user, "due", n=q["due"]),

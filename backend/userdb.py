@@ -14,6 +14,7 @@ from datetime import date, datetime, timedelta
 from typing import Optional
 from zoneinfo import ZoneInfo
 
+import items
 import vocab
 
 _BASE   = os.path.dirname(os.path.abspath(__file__))
@@ -65,6 +66,7 @@ CREATE TABLE IF NOT EXISTS users (
 CREATE TABLE IF NOT EXISTS cards (
     user_id     {BIGINT},
     word_id     TEXT,
+    kind        TEXT DEFAULT 'word',
     reps        INTEGER DEFAULT 0,
     ivl         {FLOAT} DEFAULT 0,
     ease        {FLOAT} DEFAULT 2.5,
@@ -72,6 +74,8 @@ CREATE TABLE IF NOT EXISTS cards (
     lapses      INTEGER DEFAULT 0,
     added       TEXT,
     last_review {FLOAT},
+    mastered    TEXT,
+    locked      TEXT,
     PRIMARY KEY (user_id, word_id)
 );
 CREATE INDEX IF NOT EXISTS ix_cards_due ON cards(user_id, due);
@@ -360,18 +364,18 @@ def init():
         for stmt in [x.strip() for x in ddl.split(";") if x.strip()]:
             c.execute(stmt)
         # columns added after the first release (CREATE TABLE IF NOT EXISTS skips old tables)
-        added = (("lang", "TEXT DEFAULT 'en'"), ("blocked_at", TYPES["FLOAT"]),
+        added = {"users": (("lang", "TEXT DEFAULT 'en'"), ("blocked_at", TYPES["FLOAT"]),
                  ("unlocked", "TEXT DEFAULT ''"), ("romaji", "INTEGER DEFAULT 0"),
                  ("hearts", "INTEGER"), ("hearts_at", TYPES["FLOAT"]), ("hearts_day", "TEXT"),
-                 ("member_at", TYPES["FLOAT"]))
-        if IS_PG:
-            for col, typ in added:
-                c.execute(f"ALTER TABLE users ADD COLUMN IF NOT EXISTS {col} {typ}")
-        else:
-            have = [r[1] for r in c.execute("PRAGMA table_info(users)")]
-            for col, typ in added:
-                if col not in have:
-                    c.execute(f"ALTER TABLE users ADD COLUMN {col} {typ}")
+                 ("member_at", TYPES["FLOAT"])),
+                 "cards": (("kind", "TEXT DEFAULT 'word'"), ("mastered", "TEXT"), ("locked", "TEXT"))}
+        for table, cols in added.items():
+            have = [] if IS_PG else [r[1] for r in c.execute(f"PRAGMA table_info({table})")]
+            for col, typ in cols:
+                if IS_PG:
+                    c.execute(f"ALTER TABLE {table} ADD COLUMN IF NOT EXISTS {col} {typ}")
+                elif col not in have:
+                    c.execute(f"ALTER TABLE {table} ADD COLUMN {col} {typ}")
         # Dec 2026: quizzes pay paw points and every price went ×4, so older balances go ×4 too (once)
         if c.execute("INSERT INTO counters(user_id, key, value) VALUES (-1, 'migrate:paw_x4', 1) "
                      "ON CONFLICT(user_id, key) DO NOTHING RETURNING key").fetchone():
@@ -383,6 +387,66 @@ def init():
         if c.execute("INSERT INTO counters(user_id, key, value) VALUES (-1, 'migrate:fa_iran', 1) "
                      "ON CONFLICT(user_id, key) DO NOTHING RETURNING key").fetchone():
             _migrate_fa_iran(c)
+        # Dec 2026: one review deck. Kanji cards move into `cards`; every start picks up any that are
+        # still missing (an older server may write one while a new version goes live). kanji_cards
+        # itself stays as it was, as a backup.
+        _kanji_into_cards(c)
+        if c.execute("INSERT INTO counters(user_id, key, value) VALUES (-1, 'migrate:one_deck', 1) "
+                     "ON CONFLICT(user_id, key) DO NOTHING RETURNING key").fetchone():
+            _it_words_into_cards(c)
+            _kana_into_cards(c)
+
+
+def _kanji_into_cards(c):
+    """The old kanji ladder (1, 3, 7, 21, 60, 120 days by step) as cards: same due day, same wait"""
+    noon = ("EXTRACT(EPOCH FROM k.last::date) + 43200" if IS_PG else "strftime('%s', k.last) + 43200")
+    c.execute(f"""INSERT INTO cards(user_id, word_id, kind, reps, ivl, ease, due, lapses, added, last_review, mastered, locked)
+                  SELECT k.user_id, 'K:' || k.kanji, 'kanji', k.step + 1,
+                         CASE k.step WHEN 0 THEN 1 WHEN 1 THEN 3 WHEN 2 THEN 7 WHEN 3 THEN 21 WHEN 4 THEN 60 ELSE 120 END,
+                         2.5, k.due, k.lapses, k.learned, CASE WHEN k.last IS NULL THEN NULL ELSE {noon} END, k.mastered, k.locked
+                  FROM kanji_cards k
+                  WHERE NOT EXISTS (SELECT 1 FROM cards x WHERE x.user_id = k.user_id AND x.word_id = 'K:' || k.kanji)
+                  ON CONFLICT(user_id, word_id) DO NOTHING""")
+
+
+def _it_words_into_cards(c):
+    """IT words were kept as copies among the learner's own words (U12); they get their own id (IT-V-…)"""
+    for r in c.execute("SELECT user_id, key, value FROM counters WHERE substr(key, 1, 7) = 'itword:'").fetchall():
+        uid, new, old = r[0], r[1][7:], f"U{r[2]}"
+        c.execute("UPDATE cards SET word_id=?, kind='it' WHERE user_id=? AND word_id=?", (new, uid, old))
+        c.execute("UPDATE reviews SET word_id=?, kind=CASE WHEN kind='srs' THEN 'srs:it' ELSE kind END "
+                  "WHERE user_id=? AND word_id=?", (new, uid, old))
+        c.execute("DELETE FROM my_words WHERE user_id=? AND id=?", (uid, r[2]))
+
+
+KANA_SPREAD = 21            # days over which letters learned before the deck come back
+
+
+def _kana_into_cards(c):
+    """Letters from finished kana lessons become cards. Missed ones come back tomorrow, the rest a
+    few a day over three weeks, so nobody opens the app to 200 letters at once. People who said they can
+    already read kana, and lessons skipped by passing the final test, get none."""
+    with open(os.path.join(_BASE, "data", "kana.json"), encoding="utf-8") as f:
+        lessons = json.load(f)["lessons"]
+    rows = {}
+    for r in c.execute("SELECT user_id, key, value FROM counters WHERE substr(key, 1, 5) = 'kana:'").fetchall():
+        rows.setdefault(r[0], {})[r[1]] = r[2]
+    users = {r["user_id"]: dict(r) for r in c.execute("SELECT * FROM users").fetchall()} if rows else {}
+    cards = []
+    for uid, have in rows.items():
+        if have.get("kana:choice") == 2:
+            continue
+        day = today(users.get(uid) or {})
+        known = [it["k"] for L in lessons if have.get(f"kana:l:{L['id']}", 0) >= 50 for it in L["items"]]
+        for i, k in enumerate(known):
+            weak = have.get(f"kana:m:{k}", 0) > 0
+            due = day + timedelta(days=1 if weak else 1 + i % KANA_SPREAD)
+            cards.append((uid, items.kana_id(k), "kana", 1 if weak else 3, 1 if weak else 10, 2.5, due.isoformat(), 0, day.isoformat()))
+    for i in range(0, len(cards), 100):
+        part = cards[i:i + 100]
+        c.execute("INSERT INTO cards(user_id, word_id, kind, reps, ivl, ease, due, lapses, added) VALUES "
+                  + ",".join(["(?,?,?,?,?,?,?,?,?)"] * len(part)) + " ON CONFLICT(user_id, word_id) DO NOTHING",
+                  [v for card in part for v in card])
 
 
 def _migrate_fa_iran(c):
@@ -561,6 +625,9 @@ def get_word(user_id: int, word_id: str) -> Optional[dict]:
             row = c.execute("SELECT * FROM my_words WHERE id=? AND user_id=?",
                             (int(word_id[1:]), user_id)).fetchone()
         return _custom_word(row) if row else None
+    if items.kind_of(word_id) == "it":
+        import it_japanese                       # it needs userdb itself
+        return it_japanese.word(word_id) if it_japanese.allowed(user_id) else None
     return None
 
 # ── Spaced repetition (SM-2 style, grades 0 Again · 1 Hard · 2 Good · 3 Easy) ─
@@ -581,8 +648,8 @@ def add_card(user_id: int, word_id: str, days: int = 0) -> bool:
     with _lock, conn() as c:
         if _card(c, user_id, word_id):
             return False
-        c.execute("INSERT INTO cards(user_id, word_id, due) VALUES (?,?,?)",
-                  (user_id, word_id, (today(user) + timedelta(days=max(0, days))).isoformat()))
+        c.execute("INSERT INTO cards(user_id, word_id, kind, due) VALUES (?,?,?,?)",
+                  (user_id, word_id, items.kind_of(word_id), (today(user) + timedelta(days=max(0, days))).isoformat()))
     return True
 
 
@@ -610,25 +677,37 @@ def schedule(card: Optional[dict], grade: int) -> dict:
     return c
 
 
-def grade(user_id: int, word_id: str, g: int) -> dict:
+def never_graded(card: Optional[dict]) -> bool:
+    return card is None or (card["reps"] == 0 and card["lapses"] == 0 and not card["last_review"])
+
+
+def save_card(c, user_id: int, item_id: str, card: dict, due: date, day: date, reviewed: bool = True):
+    """Write a card's new state (from schedule()); a card seen for the first time is added"""
+    c.execute("""INSERT INTO cards(user_id, word_id, kind, reps, ivl, ease, due, lapses, added, last_review, mastered, locked)
+                 VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
+                 ON CONFLICT(user_id, word_id) DO UPDATE SET
+                   reps=excluded.reps, ivl=excluded.ivl, ease=excluded.ease, due=excluded.due, lapses=excluded.lapses,
+                   last_review=COALESCE(excluded.last_review, cards.last_review),
+                   mastered=excluded.mastered, locked=excluded.locked,
+                   added=COALESCE(cards.added, excluded.added)""",
+              (user_id, item_id, items.kind_of(item_id), card["reps"], card["interval"], card["ease"], due.isoformat(),
+               card["lapses"], day.isoformat(), time.time() if reviewed else None, card.get("mastered"), card.get("locked")))
+
+
+def grade(user_id: int, word_id: str, g: int, marks: Optional[dict] = None) -> dict:
+    """Grade any item (see items.py). marks: {"mastered": day, "locked": day} for kanji."""
     if g not in (0, 1, 2, 3):
         raise ValueError("grade must be 0–3")
     user = get_user(user_id) or ensure_user(user_id)
     day = today(user)
+    kind = items.kind_of(word_id)
     with _lock, conn() as c:
         old = _card(c, user_id, word_id)
-        is_new = old is None or (old["reps"] == 0 and old["lapses"] == 0 and not old["last_review"])
-        new = schedule(old, g)
+        is_new = kind in items.VOCAB_KINDS and never_graded(old)       # counts toward the day's new words
+        new = {**schedule(old, g), **(marks or {})}
         due = day + timedelta(days=round(new["interval"]))
-        c.execute("""INSERT INTO cards(user_id, word_id, reps, ivl, ease, due, lapses, added, last_review)
-                     VALUES (?,?,?,?,?,?,?,?,?)
-                     ON CONFLICT(user_id, word_id) DO UPDATE SET
-                       reps=excluded.reps, ivl=excluded.ivl, ease=excluded.ease,
-                       due=excluded.due, lapses=excluded.lapses, last_review=excluded.last_review,
-                       added=COALESCE(cards.added, excluded.added)""",
-                  (user_id, word_id, new["reps"], new["interval"], new["ease"], due.isoformat(),
-                   new["lapses"], day.isoformat(), time.time()))
-        _log(c, user_id, word_id, day, "srs", g, int(g > 0), is_new)
+        save_card(c, user_id, word_id, new, due, day)
+        _log(c, user_id, word_id, day, "srs" if kind == "word" else f"srs:{kind}", g, int(g > 0), is_new)
     return {"word_id": word_id, "interval": new["interval"], "due": due.isoformat(),
             "again": g == 0, "is_new": is_new, "_old": old}
 
@@ -648,37 +727,22 @@ def record_quiz(user_id: int, word_id: str, correct: bool, kind: str = "quiz"):
         _log(c, user_id, word_id, today(user), kind, None, int(correct))
 
 
-def queue(user_id: int, limit: int = 50) -> dict:
-    """Today's review queue: due cards first, then new words up to the daily limit."""
-    user = get_user(user_id) or ensure_user(user_id)
+def new_words(user_id: int, user: dict) -> list[dict]:
+    """The new words still to learn today, at the user's level (the review deck itself: deck.py)"""
     day = today(user).isoformat()
     with conn() as c:
-        due_rows = c.execute("SELECT * FROM cards WHERE user_id=? AND due<=? ORDER BY due, last_review",
-                             (user_id, day)).fetchall()
-        known = {r["word_id"] for r in c.execute("SELECT word_id FROM cards WHERE user_id=?", (user_id,))}
-        new_today = c.execute("SELECT COALESCE(new_words,0) FROM activity WHERE user_id=? AND day=?",
-                              (user_id, day)).fetchone()
-        done_today = c.execute("SELECT COALESCE(reviews,0) FROM activity WHERE user_id=? AND day=?",
-                               (user_id, day)).fetchone()
-    new_left = max(0, (user["new_per_day"] or 0) - (new_today[0] if new_today else 0))
-    new_words = []
-    if new_left:
-        for w in vocab.filter_words(user["level"]):
-            if w["id"] not in known:
-                new_words.append(w)
-                if len(new_words) >= new_left:
-                    break
-    due = []
-    for r in due_rows:
-        w = get_word(user_id, r["word_id"])
-        if w:
-            due.append((w, _card_dict(r)))
-    items = [{"word": w, "card": card, "is_new": card["reps"] == 0 and not card["last_review"]}
-             for w, card in due[:limit]]
-    for w in new_words[:max(0, limit - len(items))]:
-        items.append({"word": w, "card": None, "is_new": True})
-    return {"due": len(due), "new": len(new_words), "done_today": done_today[0] if done_today else 0,
-            "items": items}
+        row = c.execute("SELECT new_words FROM activity WHERE user_id=? AND day=?", (user_id, day)).fetchone()
+        left = max(0, (user["new_per_day"] or 0) - ((row[0] if row else 0) or 0))
+        if not left:
+            return []
+        known = {r[0] for r in c.execute("SELECT word_id FROM cards WHERE user_id=?", (user_id,))}
+    return [w for w in vocab.filter_words(user["level"]) if w["id"] not in known][:left]
+
+
+# reviews rows about words (kanji and kana answers are in the same log)
+WORD_ANSWERS = "kind NOT IN ('srs:kanji', 'srs:kana', 'srs:grammar')"
+WORD_CARDS = "kind IN ('word', 'it')"
+
 
 # ── Stats ──────────────────────────────────────────────────────────────────────
 def study_days(c, user_id: int) -> tuple[list, set]:
@@ -726,7 +790,7 @@ def stats(user_id: int) -> dict:
         tot = c.execute("SELECT COALESCE(SUM(reviews),0), COALESCE(SUM(correct),0) FROM activity WHERE user_id=?",
                         (user_id,)).fetchone()
         missed = c.execute("""SELECT word_id, COUNT(*) n FROM reviews WHERE user_id=? AND correct=0
-                              GROUP BY word_id ORDER BY n DESC, MAX(ts) DESC LIMIT 10""", (user_id,)).fetchall()
+                              GROUP BY word_id ORDER BY n DESC, MAX(ts) DESC""", (user_id,)).fetchall()
         states = word_states(c, user_id)
     # known / learning: the app's one rule (word_states); mastered: a card three weeks or more away
     per = {lv: {"level": lv, "total": len(vocab.filter_words(lv)), "known": 0, "learning": 0, "mastered": 0}
@@ -750,8 +814,8 @@ def stats(user_id: int) -> dict:
         "exam_days_left": (date.fromisoformat(exam) - t).days if exam else None,
         "most_missed": [
             {**{k: w.get(k, "") for k in ("id", "kanji", "reading", "english", "persian", "level")}, "count": m["n"]}
-            for m in missed if (w := get_word(user_id, m["word_id"]))
-        ],
+            for m in missed if (w := get_word(user_id, m["word_id"]))      # words only: kanji have their own page
+        ][:10],
         "today": t.isoformat(),
     }
 
@@ -922,6 +986,22 @@ def known_per_level(c, user_id: int) -> dict:
         w = vocab.BY_ID.get(wid)
         if w and ok and w["level"] in out:
             out[w["level"]] += 1
+    return out
+
+
+def item_states(user_id: int, ids: list) -> dict:
+    """{id: {"state", "in_deck", "due", "interval", "reps"}} for many items of any kind (see items.py).
+    state follows the one rule above; an id never met is there too, as new."""
+    ids = list(dict.fromkeys(ids))
+    out = {i: {"state": "new", "in_deck": False, "due": None, "interval": 0, "reps": 0} for i in ids}
+    if not ids:
+        return out
+    with conn() as c:
+        for r in c.execute(f"SELECT word_id, due, ivl, reps FROM cards WHERE user_id=? AND word_id IN ({','.join('?' * len(ids))})",
+                           (user_id, *ids)):
+            out[r["word_id"]].update(in_deck=True, due=r["due"], interval=r["ivl"], reps=r["reps"])
+        for i, st in word_states(c, user_id, ids).items():
+            out[i]["state"] = st
     return out
 
 

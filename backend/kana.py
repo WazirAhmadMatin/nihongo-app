@@ -7,17 +7,21 @@ Progress lives in counters:
   kana:choice      1 yes · 2 no (I can read kana) · 3 later (asked, put off)
   kana:l:<lesson>  best score in % (a lesson is done at LEARN_PASS; checkpoints and tests at PASS)
   kana:m:<kana>    how often a kana was missed lately (weak kana for practice; goes down when right)
+A lesson's letters also become cards of the one review deck (ids like A:あ, see items.py and deck.py).
 """
 import json
 import os
+from datetime import timedelta
 
+import items
 import userdb
 from userdb import conn
 
 DATA = json.load(open(os.path.join(os.path.dirname(__file__), "data", "kana.json"), encoding="utf-8"))
 LESSONS = DATA["lessons"]
 BY_ID = {L["id"]: L for L in LESSONS}
-ITEMS = {it["k"] for L in LESSONS for it in L["items"]}
+BY_KANA = {it["k"]: {**it, "script": L["script"]} for L in LESSONS for it in L["items"]}
+ITEMS = set(BY_KANA)
 PASS = 80                                   # % for checkpoints and final tests
 LEARN_PASS = 50                             # % for a lesson's own quiz (missed kana come back in practice)
 CHOICES = {"yes": 1, "no": 2, "later": 3}
@@ -64,8 +68,7 @@ def _done(rows: dict) -> set:
 
 def _studied(c, uid) -> bool:
     """Has this user already studied (word or kanji reviews)? Then they are not new."""
-    return bool(c.execute("SELECT 1 FROM cards WHERE user_id=? LIMIT 1", (uid,)).fetchone()
-                or c.execute("SELECT 1 FROM kanji_cards WHERE user_id=? LIMIT 1", (uid,)).fetchone())
+    return bool(c.execute("SELECT 1 FROM cards WHERE user_id=? AND kind<>'kana' LIMIT 1", (uid,)).fetchone())
 
 
 def status(uid: int) -> dict:
@@ -74,11 +77,13 @@ def status(uid: int) -> dict:
         rows = _rows(c, uid)
         choice = rows.get("kana:choice")
         ask = choice is None and not _studied(c, uid)
+        cards = c.execute("SELECT COUNT(*) FROM cards WHERE user_id=? AND kind='kana'", (uid,)).fetchone()[0]
     done = _done(rows)
     nxt = next((L for L in LESSONS if L["id"] not in done), None)
     finished = "HT" in done and "KT" in done
     return {"ask": ask, "choice": {v: k for k, v in CHOICES.items()}.get(choice),
             "first": choice == 1 and not finished,                # the course comes before the rest
+            "cards": cards,                                       # letters in the review deck
             "done": len(done), "total": len(LESSONS), "finished": finished,
             "hira": "HT" in done, "next": nxt and {"id": nxt["id"], "title": nxt["title"], "script": nxt["script"],
                                                     "kind": nxt["kind"]}}
@@ -119,6 +124,40 @@ def overview(uid: int) -> dict:
             "best": best, "weak": weak[:20], "learned": learned, "pass": PASS, "learn_pass": LEARN_PASS, "status": status(uid)}
 
 
+def _weak(c, uid: int, k: str, missed: bool):
+    if missed:
+        c.execute("""INSERT INTO counters(user_id, key, value) VALUES (?,?,1)
+                     ON CONFLICT(user_id, key) DO UPDATE SET value=CASE WHEN counters.value>=5 THEN 5
+                     ELSE counters.value+1 END""", (uid, f"kana:m:{k}"))
+    else:
+        c.execute("UPDATE counters SET value=value-1 WHERE user_id=? AND key=? AND value>0", (uid, f"kana:m:{k}"))
+
+
+def _to_deck(c, uid: int, day, wrong: list, good: list, taught: set):
+    """What a lesson, test or practice round means for the review cards. Letters the lesson taught get a
+    card: back in 4 days, or tomorrow if missed. A test or practice adds only what was missed (someone
+    who reads kana already gets no cards for it). A right answer on a card that is due reviews it."""
+    if not wrong and not good:
+        return
+    have = {items.text_of(r["word_id"]): userdb._card_dict(r) for r in c.execute(
+        "SELECT * FROM cards WHERE user_id=? AND kind='kana'", (uid,))}
+    for k in wrong:
+        userdb.save_card(c, uid, items.kana_id(k), userdb.schedule(have.get(k), 0), day + timedelta(days=1), day,
+                         reviewed=k in have)
+    for k in good:
+        card = have.get(k)
+        if (card and card["due"] <= day.isoformat()) or (not card and k in taught):
+            new = userdb.schedule(card, 2 if card else 3)
+            userdb.save_card(c, uid, items.kana_id(k), new, day + timedelta(days=round(new["interval"])), day,
+                             reviewed=bool(card))
+
+
+def on_review(uid: int, k: str, right: bool):
+    """Graded in the review deck: the course's practice of weak letters follows"""
+    with conn() as c:
+        _weak(c, uid, k, not right)
+
+
 def finish(uid: int, lesson_id: str, correct: int, total: int, missed: list, right: list) -> dict:
     L = BY_ID.get(lesson_id)
     if L is None and lesson_id != "practice":
@@ -136,13 +175,14 @@ def finish(uid: int, lesson_id: str, correct: int, total: int, missed: list, rig
                          ON CONFLICT(user_id, key) DO UPDATE SET value=MAX(counters.value, excluded.value)"""
                       .replace("MAX(", "GREATEST(" if userdb.IS_PG else "MAX("), (uid, f"kana:l:{lesson_id}", pct))
         # weak kana: a miss counts up (to 5), a right answer counts down
-        for k in [k for k in dict.fromkeys(missed or []) if k in ITEMS][:30]:
-            c.execute("""INSERT INTO counters(user_id, key, value) VALUES (?,?,1)
-                         ON CONFLICT(user_id, key) DO UPDATE SET value=CASE WHEN counters.value>=5 THEN 5
-                         ELSE counters.value+1 END""", (uid, f"kana:m:{k}"))
+        wrong = [k for k in dict.fromkeys(missed or []) if k in ITEMS][:30]
         miss = set(missed or [])
-        for k in [k for k in dict.fromkeys(right or []) if k in ITEMS and k not in miss][:60]:
-            c.execute("UPDATE counters SET value=value-1 WHERE user_id=? AND key=? AND value>0", (uid, f"kana:m:{k}"))
+        good = [k for k in dict.fromkeys(right or []) if k in ITEMS and k not in miss][:60]
+        for k in wrong:
+            _weak(c, uid, k, True)
+        for k in good:
+            _weak(c, uid, k, False)
+        _to_deck(c, uid, day, wrong, good, taught={it["k"] for it in L["items"]} if L else set())
         # kana work keeps the streak going, like word and kanji reviews
         c.execute("""INSERT INTO activity(user_id, day, reviews, correct, new_words) VALUES (?,?,?,?,0)
                      ON CONFLICT(user_id, day) DO UPDATE SET reviews=activity.reviews+excluded.reviews,

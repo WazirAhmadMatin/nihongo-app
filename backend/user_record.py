@@ -1,6 +1,6 @@
 """One user's activity history, for the owner's /user command (ADMIN_CHAT_ID only).
 
-Read-only: it only reads what the app already stores (users, activity, reviews, cards, kanji_cards,
+Read-only: it only reads what the app already stores (users, activity, reviews, cards,
 counters, badges, paw_ledger, visits, taps). Days are the user's own study days; times are Tokyo time,
 like /admin. Taps are kept 60 days (analytics.KEEP_DAYS), so screens and taps cover that window only.
 """
@@ -62,11 +62,11 @@ def record(uid: int) -> dict | None:
             kinds[(k, "ok")] += r["ok"]
         last_answer = (one("SELECT MAX(ts) FROM reviews WHERE user_id=?", uid) or [None])[0]
         states = userdb.word_states(c, uid)
-        cards = (one("SELECT COUNT(*) FROM cards WHERE user_id=?", uid) or [0])[0]
-        mastered = (one("SELECT COUNT(*) FROM cards WHERE user_id=? AND ivl>=?", uid, userdb.MASTERED_DAYS) or [0])[0]
+        cards = (one(f"SELECT COUNT(*) FROM cards WHERE user_id=? AND {userdb.WORD_CARDS}", uid) or [0])[0]
+        mastered = (one(f"SELECT COUNT(*) FROM cards WHERE user_id=? AND ivl>=? AND {userdb.WORD_CARDS}", uid, userdb.MASTERED_DAYS) or [0])[0]
         kj = one("SELECT COUNT(*) n, COALESCE(SUM(CASE WHEN mastered IS NOT NULL THEN 1 ELSE 0 END),0) m, "
-                 "COALESCE(SUM(CASE WHEN locked IS NOT NULL THEN 1 ELSE 0 END),0) l, MAX(last) last "
-                 "FROM kanji_cards WHERE user_id=?", uid)
+                 "COALESCE(SUM(CASE WHEN locked IS NOT NULL THEN 1 ELSE 0 END),0) l, MAX(last_review) last "
+                 "FROM cards WHERE user_id=? AND kind='kanji'", uid)
         cnt = {r["key"]: r["value"] for r in c.execute("SELECT key, value FROM counters WHERE user_id=?", (uid,))}
         badges = (one("SELECT COUNT(*) FROM badges WHERE user_id=?", uid) or [0])[0]
         paws = (one("SELECT COALESCE(SUM(delta),0) FROM paw_ledger WHERE user_id=?", uid) or [0])[0]
@@ -106,7 +106,7 @@ def record(uid: int) -> dict | None:
         "answers": tot[0], "right": tot[1], "kinds": kinds, "last_answer": last_answer,
         "words": per_level, "cards": cards, "mastered": mastered, "my_words": my_words,
         "kanji": {"learned": kj["n"] if kj else 0, "mastered": kj["m"] if kj else 0, "locked": kj["l"] if kj else 0,
-                  "plan": cnt.get("kanji_plan"), "quizzes": cnt.get("kanji_quizzes", 0), "last": kj["last"] if kj else None},
+                  "plan": cnt.get("kanji_plan"), "quizzes": cnt.get("kanji_quizzes", 0), "last": _when(kj["last"]) if kj and kj["last"] else None},
         "kana": {"done": len(kana_done), "total": len(kana.LESSONS), "hira": "HT" in kana_done, "kata": "KT" in kana_done,
                  "choice": {v: k for k, v in kana.CHOICES.items()}.get(cnt.get("kana:choice"))},
         "level": user.get("level"), "unlocked": unlocked,
