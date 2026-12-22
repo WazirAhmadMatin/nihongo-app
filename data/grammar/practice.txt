@@ -1006,3 +1006,188 @@ form: ラーメンにします | I'll have the ramen (choosing) | من رامن 
 mistake: 明[あか]るいにします | 明[あか]るくします | い-words take く, not に. | صفت‌های い حرف く می‌گیرند، نه に.
 build: ちょっと / 静[しず]か / に / して / ください | Be quiet for a moment. | لطفاً یک لحظه ساکت باشید. | tatoeba 1171907 bunbuku, CK
 extra: な | 静か takes な before a noun, but に before する. | 静か قبل از اسم な می‌گیرد، ولی قبل از する، に می‌گیرد.
+
+# G-N5-062
+pair: 泳[およ]ぎます | I swim | شنا می‌کنم | 泳[およ]ぐ{のが/好[す]きです} | I like swimming | شنا کردن را دوست دارم
+pair: 歌[うた]います | sing | آواز می‌خواند | 歌[うた]う{のが/上手[じょうず]です} | good at singing | خوب آواز می‌خواند
+pair: 走[はし]ります | run | می‌دود | 走[はし]る{のが/下手[へた]です} | bad at running | خوب نمی‌دود
+guess-en: like doing, be good at doing | want to do | must do
+guess-fa: دوست داشتن یا خوب انجام دادنِ کاری | خواستنِ کاری | مجبور بودن به کاری
+rule: 泳[およ]ぎ~ます~ > 泳[およ]ぐ{のが}好[す]きです
+rule-en: Put の after the dictionary form. It turns the verb into a thing: “swimming”.
+rule-fa: بعد از شکل فرهنگ لغت の بگذارید. فعل را به اسم تبدیل می‌کند: «شنا کردن».
+form: 泳[およ]ぐのが好[す]きです | I like swimming | شنا کردن را دوست دارم
+form: 泳[およ]ぐのが上手[じょうず]です | (someone) is good at swimming | خوب شنا می‌کند
+form: 泳[およ]ぐのが下手[へた]です | (someone) is bad at swimming | خوب شنا نمی‌کند
+form: 泳[およ]ぐのがきらいです | I hate swimming | از شنا کردن بدم می‌آید
+mistake: 泳[およ]ぐが好[す]きです | 泳[およ]ぐのが好[す]きです | A verb can't stand before が by itself. It needs の. | فعل به‌تنهایی قبل از が نمی‌آید و の لازم دارد.
+build: ケン / は / 泳[およ]ぐ / の / が / 上手[じょうず]です | Ken is good at swimming. | کن خوب شنا می‌کند. | tatoeba 225154 bunbuku, CN
+extra: 泳[およ]ぎます | Before の the verb takes the dictionary form: 泳ぐ. | قبل از の فعل به شکل فرهنگ لغت می‌آید: 泳ぐ.
+
+# G-N5-063
+pair: 読[よ]みます | read | می‌خوانم | 読[よ]み{方[かた]} | how to read | طرز خواندن
+pair: 使[つか]います | use | استفاده می‌کنم | 使[つか]い{方[かた]} | how to use | طرز استفاده
+pair: 作[つく]ります | make | درست می‌کنم | 作[つく]り{方[かた]} | how to make | طرز درست کردن
+guess-en: how to do it | the person who does it | the place to do it
+guess-fa: طرز انجام کار | کسی که کار را انجام می‌دهد | جای انجام کار
+rule: 食[た]べ~ます~ > 食[た]べ{方[かた]}
+rule-en: Take off ます and add 方, read かた. The object takes の: ピザの食べ方.
+rule-fa: ます را بردارید و 方 بگذارید که かた خوانده می‌شود. مفعول の می‌گیرد: ピザの食べ方.
+form: 読[よ]み方[かた] | how to read | طرز خواندن
+form: 漢字[かんじ]の読[よ]み方[かた] | how to read a kanji | طرز خواندن کانجی
+form: 行[い]き方[かた]がわかりません | I don't know how to get there | راهش را بلد نیستم
+mistake: 漢字[かんじ]を読[よ]み方[かた] | 漢字[かんじ]の読[よ]み方[かた] | 読み方 is a noun, so を changes to の. | چون 読み方 اسم است، を به の تبدیل می‌شود.
+build: エンジン / の / かけ方[かた] / を / 教[おし]えて / ください | Please tell me how to start the engine. | لطفاً طرز روشن کردن موتور را به من یاد بدهید. | tatoeba 227865 small_snow, CK
+extra: かけます | “How to” is かけ方. ます goes away before 方. | «طرز روشن کردن» می‌شود かけ方. قبل از 方، قسمت ます حذف می‌شود.
+
+# G-N5-064
+pair: 行[い]きます | I go | می‌روم | 行[い]った{ことが/あります} | I have been there | قبلاً رفته‌ام
+pair: 食[た]べます | I eat | می‌خورم | 食[た]べた{ことが/あります} | I have eaten it | قبلاً خورده‌ام
+pair: 見[み]ます | I see | می‌بینم | 見[み]た{ことが/ありません} | I have never seen it | تا حالا ندیده‌ام
+guess-en: have done it before | will do it soon | am doing it now
+guess-fa: قبلاً این کار را کرده‌ام | به‌زودی این کار را می‌کنم | الان دارم این کار را می‌کنم
+rule: 行[い]き~ます~ > 行[い]った{ことがあります}
+rule-en: た form + ことがあります. It tells what you have done in your life, not when.
+rule-fa: شکل た و بعد ことがあります. می‌گوید در زندگی‌تان چه کرده‌اید، نه اینکه کِی.
+form: 行[い]ったことがあります | I have been | قبلاً رفته‌ام
+form: 行[い]ったことがありません | I have never been | تا حالا نرفته‌ام
+form: 行[い]ったことがありますか | Have you ever been? | تا حالا رفته‌اید؟
+form: 行[い]ったことがある | I have been (to friends) | قبلاً رفته‌ام (خودمانی)
+mistake: 昨日[きのう]食[た]べたことがあります | 昨日[きのう]食[た]べました | With a day like 昨日, just use the past. | با زمان مشخصی مثل 昨日 فقط گذشتهٔ ساده بگویید.
+build: 外国[がいこく] / へ / 行[い]った / こと / が / ありますか | Have you been abroad? | تا حالا به خارج از کشور رفته‌اید؟ | tatoeba 184801 small_snow, CK
+extra: 行[い]く | Experience needs the た form: 行った. | برای تجربه شکل た لازم است: 行った.
+
+# G-N5-065
+pair: 休[やす]みます | rest | استراحت می‌کنید | 休[やす]んだ{ほうが/いいです} | you should rest | بهتر است استراحت کنید
+pair: 帰[かえ]ります | go home | به خانه می‌روید | 帰[かえ]った{ほうが/いいです} | you should go home | بهتر است به خانه بروید
+pair: 飲[の]みません | don't drink | نمی‌نوشید | 飲[の]まない{ほうが/いいです} | you'd better not drink | بهتر است ننوشید
+guess-en: it's better to, you should | you may | I want to
+guess-fa: بهتر است … | اجازه دارید … | دلم می‌خواهد …
+rule: 休[やす]み~ます~ > 休[やす]んだ{ほうがいいです}
+rule-en: “Do it”: た form + ほうがいい. “Don't do it”: ない form + ほうがいい.
+rule-fa: برای «بهتر است بکنید» شکل た و برای «بهتر است نکنید» شکل ない را پیش از ほうがいい بگذارید.
+form: 行[い]ったほうがいいです | You should go | بهتر است بروید
+form: 行[い]かないほうがいいです | You'd better not go | بهتر است نروید
+form: 行[い]ったほうがいいよ | You should go (to friends) | بهتر است بروی (خودمانی)
+mistake: 行[い]かなかったほうがいいです | 行[い]かないほうがいいです | “Not” is always ない here, never なかった. | برای منفی همیشه ない می‌آید، نه なかった.
+build: すぐに / 行[い]った / 方[ほう] / が / いいですよ | You had better go at once. | بهتر است همین الان بروید. | tatoeba 214892 small_snow, CK
+extra: 行[い]って | Advice takes the た form: 行った. | در توصیه شکل た می‌آید: 行った.
+
+# G-N5-066
+pair: お茶[ちゃ] | tea | چای | お茶[ちゃ]{は/いかがですか} | Would you like some tea? | چای میل دارید؟
+pair: 日曜日[にちようび] | Sunday | یکشنبه | 日曜日[にちようび]{は/どうですか} | How about Sunday? | یکشنبه چطور است؟
+pair: 仕事[しごと] | work | کار | 仕事[しごと]{は/どうですか} | How is work? | کارتان چطور است؟
+guess-en: how about …?, how is …? | where is …? | whose is …?
+guess-fa: … چطور است؟ | … کجاست؟ | … مال کیست؟
+rule: お茶[ちゃ] > お茶[ちゃ]{はどうですか}
+rule-en: Thing + はどうですか. いかがですか says the same, more politely.
+rule-fa: اول موضوع را بگویید و بعد はどうですか. いかがですか همان معنی را مؤدبانه‌تر می‌رساند.
+form: 日曜日[にちようび]はどうですか | How about Sunday? | یکشنبه چطور است؟
+form: お茶[ちゃ]はいかがですか | Would you like some tea? (very polite) | چای میل دارید؟ (بسیار مؤدبانه)
+form: 日曜日[にちようび]はどう？ | How about Sunday? (to friends) | یکشنبه چطوره؟ (خودمانی)
+form: 旅行[りょこう]はどうでしたか | How was the trip? | سفر چطور بود؟
+mistake: 日曜日[にちようび]がどうですか | 日曜日[にちようび]はどうですか | What you ask about is the topic, so it takes は, not が. | چیزی که درباره‌اش می‌پرسید موضوع جمله است، پس は می‌گیرد، نه が.
+build: ニューヨーク / の / お天気[てんき] / は / どうですか | How's the weather in New York? | هوای نیویورک چطور است؟ | tatoeba 198724 small_snow, CN
+extra: を | You ask about the weather, so it takes は. | دربارهٔ هوا می‌پرسید، پس は می‌گیرد.
+
+# G-N5-067
+pair: 持[も]ちます | I carry it | می‌آورمش | 持[も]ち{ましょうか} | Shall I carry it? | می‌خواهید من بیاورمش؟
+pair: 手伝[てつだ]います | I help | کمک می‌کنم | 手伝[てつだ]い{ましょうか} | Shall I help you? | می‌خواهید کمکتان کنم؟
+pair: 休[やす]みます | we rest | استراحت می‌کنیم | 休[やす]み{ましょうか} | Shall we rest? | استراحت کنیم؟
+guess-en: Shall I …? Shall we …? | Did you …? | Please don't …
+guess-fa: می‌خواهید من … کنم؟ … کنیم؟ | … کردید؟ | لطفاً … نکنید
+rule: 持[も]ち~ます~ > 持[も]ち{ましょうか}
+rule-en: Change ます to ましょうか. You offer to do it, or ask “shall we?”.
+rule-fa: به جای ます بگذارید ましょうか. یا پیشنهاد می‌دهید خودتان انجام دهید، یا می‌پرسید «با هم … کنیم؟»
+form: 持[も]ちましょうか | Shall I carry it? | می‌خواهید من بیاورمش؟
+form: 行[い]きましょうか | Shall we go? | برویم؟
+form: 何時[なんじ]に会[あ]いましょうか | What time shall we meet? | ساعت چند همدیگر را ببینیم؟
+form: 持[も]とうか | Shall I carry it? (to friends) | می‌خواهی من بیاورمش؟ (خودمانی)
+mistake: 持[も]ちますましょうか | 持[も]ちましょうか | ましょうか takes the place of ます. | ましょうか جای ます را می‌گیرد.
+build: タクシー / を / 呼[よ]び / ましょうか | Can I call you a cab? | می‌خواهید برایتان تاکسی بگیرم؟ | tatoeba 5348141 pekerappo, CK
+extra: 呼[よ]んで | Before ましょうか comes 呼び, the part before ます. | قبل از ましょうか شکل 呼び می‌آید، یعنی قسمت پیش از ます.
+
+# G-N5-068
+pair: 頭[あたま]が/痛[いた]いです | My head hurts | سرم درد می‌کند | 頭[あたま]が/痛[いた]い{ので} | because my head hurts | چون سرم درد می‌کند
+pair: 熱[ねつ]が/あります | I have a fever | تب دارم | 熱[ねつ]が/ある{ので} | because I have a fever | چون تب دارم
+pair: 休[やす]みです | It's a day off | تعطیل است | 休[やす]み{なので} | because it's a day off | چون تعطیل است
+guess-en: because, so | but | if
+guess-fa: چون، برای همین | ولی | اگر
+rule: 痛[いた]い~です~ > 痛[いた]い{ので}
+rule-en: Reason + ので, then the result. After nouns and な-words say なので.
+rule-fa: اول دلیل و ので، بعد نتیجه. بعد از اسم و صفت‌های な بگویید なので.
+form: 痛[いた]いので | because it hurts | چون درد می‌کند
+form: 行[い]くので | because I'm going | چون می‌روم
+form: 休[やす]みなので | because it's a day off | چون تعطیل است
+form: 静[しず]かなので | because it's quiet | چون ساکت است
+mistake: 休[やす]みので | 休[やす]みなので | After a noun, な comes before ので. | بعد از اسم، قبل از ので حرف な می‌آید.
+build: 熱[ねつ] / が / ある / ので / 今日[きょう] / は / 休[やす]みます | I have a fever, so I'll take today off. | چون تب دارم، امروز مرخصی می‌گیرم. | tatoeba 10918592 small_snow, CK
+also: 今日[きょう] / は / 熱[ねつ] / が / ある / ので / 休[やす]みます
+extra: けど | けど means “but”. Here the fever is the reason. | けど یعنی «ولی». اینجا تب دلیل است.
+
+# G-N5-069
+pair: どこに/行[い]きますか | Where do you go? | کجا می‌روید؟ | どこに/行[い]く{んですか} | So where are you off to? | کجا دارید می‌روید؟
+pair: おなかが/痛[いた]いです | My stomach hurts | دلم درد می‌کند | おなかが/痛[いた]い{んです} | It's that my stomach hurts | آخر دلم درد می‌کند
+pair: 仕事[しごと]です | It's work | کار است | 仕事[しごと]{なんです} | The thing is, I have work | آخر کار دارم
+guess-en: gives or asks the reason | talks about yesterday | says “please”
+guess-fa: دلیل می‌آورد یا دلیل می‌پرسد | از دیروز می‌گوید | یعنی «لطفاً»
+rule: 痛[いた]い~です~ > 痛[いた]い{んです}
+rule-en: Plain form + んです. It says “here is why”. After nouns and な-words say なんです.
+rule-fa: شکل ساده و بعد んです. یعنی «دلیلش این است». بعد از اسم و صفت‌های な بگویید なんです.
+form: 行[い]くんです | The thing is, I'm going | آخر دارم می‌روم
+form: 行[い]くんですか | So, are you going? | یعنی دارید می‌روید؟
+form: 仕事[しごと]なんです | The thing is, I have work | آخر کار دارم
+form: 行[い]くの？ | Are you going? (to friends) | داری می‌روی؟ (خودمانی)
+mistake: 行[い]きますんです | 行[い]くんです | Before んです comes the plain form, not ます. | قبل از んです شکل ساده می‌آید، نه ます.
+build: どこ / に / 行[い]く / んですか | Where're you going? | کجا دارید می‌روید؟ | tatoeba 11630866 small_snow, CK
+extra: 行[い]きます | んですか follows the plain form: 行く. | んですか بعد از شکل ساده می‌آید: 行く.
+
+# G-N5-070
+pair: 寒[さむ]いです | It's cold | هوا سرد است | 寒[さむ]いです{ね} | It's cold, isn't it? | هوا سرد است، نه؟
+pair: おいしいです | It's tasty | خوشمزه است | おいしいです{よ} | It's tasty, you know | خوشمزه است ها!
+pair: バスが/来[き]ました | The bus came | اتوبوس آمد | バスが/来[き]ました{よ} | Look, the bus is here! | اتوبوس آمد ها!
+guess-en: ね: isn't it? よ: I'm telling you | ね: because. よ: but | ね: not. よ: very
+guess-fa: ね: مگر نه؟ よ: خبر دارید که … | ね: چون. よ: ولی | ね: منفی. よ: خیلی
+rule: 寒[さむ]いです > 寒[さむ]いです{ね}
+rule-en: At the very end: ね shares a feeling, よ tells something the other person doesn't know.
+rule-fa: در آخر جمله، ね احساس مشترک را می‌گوید و よ خبری تازه می‌دهد.
+form: 寒[さむ]いですね | It's cold, isn't it? | هوا سرد است، نه؟
+form: 寒[さむ]いですよ | It's cold, I'm telling you | هوا سرد است ها!
+form: 寒[さむ]いね | It's cold, isn't it? (to friends) | سرد است، نه؟ (خودمانی)
+form: 寒[さむ]いなあ | Oh, it's cold (to yourself) | وای، چه سرد است (با خودتان)
+mistake: 私[わたし]は学生[がくせい]ですね | 私[わたし]は学生[がくせい]ですよ | The other person doesn't know this about you, so ね sounds strange. | طرف مقابل این را دربارهٔ شما نمی‌داند، پس ね عجیب است.
+build: あなたの / 名前[なまえ] / が / 出[で]ました / よ | Your name was mentioned. | اسم شما برده شد ها! | tatoeba 232999 small_snow, CK
+extra: か | か makes a question. Here you give news, so よ fits. | か جمله را پرسشی می‌کند. اینجا خبر می‌دهید، پس よ درست است.
+
+# G-N5-071
+pair: 高[たか]いです | It's expensive | گران است | 高[たか]いです{けど} | It's expensive, but … | گران است، ولی …
+pair: 行[い]きたいです | I want to go | می‌خواهم بروم | 行[い]きたいです{けど} | I want to go, but … | می‌خواهم بروم، ولی …
+pair: おいしいです | It's tasty | خوشمزه است | {でも}、/おいしいです | But it's tasty | ولی خوشمزه است
+guess-en: but | because | and then
+guess-fa: ولی، اما | چون | و بعد
+rule: 高[たか]いです > 高[たか]いです{けど}、…
+rule-en: けど joins two halves of one sentence. でも and しかし start a new sentence.
+rule-fa: けど دو نیمهٔ یک جمله را وصل می‌کند. でも و しかし اول جملهٔ تازه می‌آیند.
+form: 高[たか]いけど、おいしい | It's expensive, but tasty (to friends) | گران است، ولی خوشمزه (خودمانی)
+form: 高[たか]いです。でも、おいしいです | It's expensive. But it's tasty. | گران است. اما خوشمزه است.
+form: 高[たか]いです。しかし、おいしいです | It's expensive. However, it's tasty. (written) | گران است. اما خوشمزه است. (نوشتاری)
+mistake: 高[たか]いでも、おいしいです | 高[たか]いけど、おいしいです | でも starts a new sentence. In the middle, use けど. | でも اول جملهٔ تازه می‌آید. وسط جمله けど بگویید.
+build: 少[すこ]し / わかる / けど / 話[はな]せない | I understand it a little, but I can't speak it. | کمی می‌فهمم، ولی نمی‌توانم حرف بزنم. | tatoeba 10163355 small_snow, sysko
+extra: から | から means “because”. You need “but”: けど. | から یعنی «چون». اینجا «ولی» لازم است: けど.
+
+# G-N5-072
+pair: 来[き]ました | You came | آمدید | {どうして}/来[き]ましたか | Why did you come? | چرا آمدید؟
+pair: 行[い]きます | You go | می‌روید | {どうやって}/行[い]きますか | How do you go? | چطور می‌روید؟
+pair: 人[ひと]です | It's a person | یک آدم است | {どんな}/人[ひと]ですか | What kind of person? | چه جور آدمی است؟
+guess-en: why, how, what kind of | when, where, who | how many, how much, how long
+guess-fa: چرا، چطور، چه جور | کِی، کجا، چه کسی | چند تا، چقدر، چه مدت
+rule: 本[ほん]です > {どんな}本[ほん]ですか
+rule-en: どうして asks why and どうやって asks how. どんな always comes before a noun.
+rule-fa: どうして یعنی «چرا» و どうやって یعنی «چطور». どんな همیشه قبل از اسم می‌آید.
+form: どうして行[い]きますか | Why are you going? | چرا می‌روید؟
+form: どうやって行[い]きますか | How will you go? | چطور می‌روید؟
+form: どんな店[みせ]ですか | What kind of shop is it? | چه جور مغازه‌ای است؟
+form: なんで？ | Why? (to friends) | چرا؟ (خودمانی)
+mistake: どんなの本[ほん]ですか | どんな本[ほん]ですか | どんな goes straight before the noun, without の. | どんな بدون の مستقیم قبل از اسم می‌آید.
+build: 今日[きょう] / は / どんな / 天気[てんき] / ですか | How is the weather today? | امروز هوا چطور است؟ | tatoeba 171732 bunbuku, CK
+extra: どうして | どうして asks why. Before a noun you need どんな. | どうして یعنی «چرا». قبل از اسم どんな لازم است.
