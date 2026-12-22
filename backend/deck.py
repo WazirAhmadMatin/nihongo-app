@@ -113,13 +113,14 @@ def due_count(c, uid: int, day: date) -> int:
 
 
 def queue(uid: int, limit: int = 50, only: Optional[list] = None) -> dict:
-    """Today's deck: everything due, of every kind, then new words up to the daily limit.
+    """Today's deck: everything due, of every kind (what was answered wrong last time comes first and is
+    marked "missed"), then new words up to the daily limit.
     only: just these kinds (a learner still on the alphabet reviews kana, with no new words yet)."""
     user = userdb.get_user(uid) or userdb.ensure_user(uid)
     day = userdb.today(user)
     kinds = kinds_for(uid, only)
     if not kinds:
-        return {"due": 0, "new": 0, "done_today": 0, "kinds": {}, "items": []}
+        return {"due": 0, "new": 0, "missed": 0, "done_today": 0, "kinds": {}, "items": []}
     with conn() as c:
         rows = [userdb._card_dict(r) for r in c.execute(
             f"SELECT * FROM cards WHERE user_id=? AND due<=? AND kind IN ({','.join('?' * len(kinds))}) "
@@ -131,14 +132,16 @@ def queue(uid: int, limit: int = 50, only: Optional[list] = None) -> dict:
         if ids:
             things.update(KINDS[k].load(uid, ids))
     rows = [r for r in rows if r["word_id"] in things]         # e.g. a word taken out of the lists
+    missed = userdb.latest_wrong(uid, [r["word_id"] for r in rows])
+    rows.sort(key=lambda r: r["word_id"] not in missed)        # mistakes first (stable: then by due day)
     new = userdb.new_words(uid, user) if "word" in kinds else []
     cards = {r["word_id"]: r for r in rows[:limit]}
-    out = [{"id": r["word_id"], "kind": r["kind"], "interval": r["interval"],
+    out = [{"id": r["word_id"], "kind": r["kind"], "interval": r["interval"], "missed": r["word_id"] in missed,
             "is_new": r["kind"] in items.VOCAB_KINDS and userdb.never_graded(r)} for r in rows[:limit]]
     for w in new[:max(0, limit - len(out))]:
         things[w["id"]] = w
         out.append({"id": w["id"], "kind": "word", "interval": 0, "is_new": True})
-    return {"due": len(rows), "new": len(new), "done_today": done[0] if done else 0,
+    return {"due": len(rows), "new": len(new), "missed": len(missed), "done_today": done[0] if done else 0,
             "kinds": dict(Counter(r["kind"] for r in rows)), "items": _dress(uid, out, things, cards)}
 
 

@@ -1,6 +1,6 @@
 // Quiz setup as a game menu: tap a card and the quiz starts.
 //   hearts pill · "Play again" (the last settings) · level switch (only with 2+ open levels) ·
-//   four ready quizzes (Quick 10, Fix mistakes, Speed run, Reading drill) · "Make my own quiz",
+//   five ready quizzes (Quick 10, Fix mistakes, Speed run, Reading drill, Grammar) · "Make my own quiz",
 //   a sheet with every choice (type, level, topic, length, timer, on a mistake) and Start.
 // The sheet's controls are in ./controls.jsx. It closes on every return (visit.js).
 import { useState, useEffect } from 'react'
@@ -16,6 +16,7 @@ import { Glyph } from '../badges/BadgeArt'
 import { TIMER_MODES, timerMode } from '../badges/badges'
 import { quizPaw, PAW_FROM } from '../paw'
 import { visit } from '../visit'
+import { navigate } from '../hooks/useTelegram'
 import { SPRING } from '../motion/Press'
 import { CountDial, Switch, LevelChips, SnapSlider, WheelSheetRow, Sheet, tick } from './controls'
 
@@ -55,14 +56,14 @@ function PawBadge({ count, secs }) {
   return <span className="qm-paw">{fa ? `${num(lo)} تا ${num(hi)}` : `+${num(lo)}–${num(hi)}`} <Art id="icon_paw" size={16} /></span>
 }
 
-function Card({ tone, art, title, sub, badge, disabled, onClick }) {
+function Card({ tone, art, wide = false, title, sub, badge, disabled, onClick }) {
   return (
-    <m.button className={`qm-card t-${tone}`} disabled={disabled} whileTap={disabled ? undefined : { scale: 0.95 }} transition={SPRING}
+    <m.button className={`qm-card t-${tone} ${wide ? 'is-wide' : ''}`} disabled={disabled} whileTap={disabled ? undefined : { scale: 0.95 }} transition={SPRING}
       onClick={() => { tick(); onClick() }}>
       {badge != null && <em className="qm-badge">{badge}</em>}
       <span className="qm-art">{art}</span>
-      <b>{title}</b>
-      <span className="qm-sub">{sub}</span>
+      <span className="qm-text"><b>{title}</b>
+        <span className="qm-sub">{sub}</span></span>
     </m.button>
   )
 }
@@ -73,6 +74,7 @@ export default function QuizSetup({ settings, onChange, onStart, loading, hearts
   const { t, num, fa, lang } = useT()
   const [topics, setTopics] = useState([])
   const [toFix, setToFix] = useState(null)
+  const [points, setPoints] = useState(null)              // grammar points studied so far
   const [lockedTap, setLockedTap] = useState(null)        // the next locked level was tapped: say how to open it
   const [saved] = useState(loadLast)
   const [own, setOwn] = useState(() => !!visit.quizCustom)     // "Make my own" closes on every return
@@ -80,7 +82,7 @@ export default function QuizSetup({ settings, onChange, onStart, loading, hearts
   // "Play again" only when that quiz can still be played (its level is open; "mixed" needs two)
   const last = saved && (saved.level ? open.includes(saved.level) : saved.missed || open.length > 1) ? saved : null
 
-  useEffect(() => { api.quizProgress({ level: null, topic: null, mode: 'meaning' }).then(p => setToFix(p.to_fix ?? 0)).catch(() => {}) }, [])
+  useEffect(() => { api.quizProgress({ level: null, topic: null, mode: 'meaning' }).then(p => { setToFix(p.to_fix ?? 0); setPoints(p.grammar ?? 0) }).catch(() => {}) }, [])
   useEffect(() => {
     setTopics([])
     if (!level || !own) return
@@ -125,6 +127,10 @@ export default function QuizSetup({ settings, onChange, onStart, loading, hearts
           disabled={loading} onClick={() => go({ timeLimit: 10 })} />
         <Card tone="sky" art={<Art id="quiz_reading" size={56} />} title={t('qmReading')} sub={t('qmReadingSub')}
           disabled={loading} onClick={() => go({ mode: 'reading' })} />
+        {/* only grammar already studied is asked; before the first lesson the card leads there */}
+        <Card tone="mint" wide art={<Art id="quiz_cloze" size={56} />} title={t('qmGrammar')}
+          sub={points ? t('qmGrammarSub', num(points)) : points === 0 ? t('qmGrammarFirst') : ''} disabled={loading || points === null}
+          onClick={() => (points ? go({ mode: 'grammar', level: null, timeLimit: 0, count: Math.min(10, points) }) : navigate('grammar'))} />
       </div>
 
       <button className="qm-own" onClick={() => { tick(); showOwn(true) }}><Icon name="gear" size={18} />{t('qmOwn')}</button>

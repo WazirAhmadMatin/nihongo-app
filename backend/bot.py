@@ -14,7 +14,7 @@ What it does
   • Personal words (/add), stats, leaderboard, settings
   • English or Persian (/language): every message follows the user's choice
 """
-import asyncio, html, logging, os, random
+import asyncio, html, logging, os, random, time
 from datetime import datetime
 from dotenv import load_dotenv
 from telegram import (BotCommand, InlineKeyboardButton, InlineKeyboardMarkup, MenuButtonWebApp,
@@ -25,7 +25,7 @@ from telegram.ext import (Application, ApplicationBuilder, ApplicationHandlerSto
                           CommandHandler, ContextTypes, MessageHandler, PollAnswerHandler, TypeHandler, filters)
 
 load_dotenv()
-import channel, deck, kana, userdb, vocab                      # noqa: E402  (after load_dotenv)
+import channel, daily, deck, kana, userdb, vocab                      # noqa: E402  (after load_dotenv)
 from quizlib import make_choice_details                  # noqa: E402
 
 logging.basicConfig(format="%(asctime)s [%(levelname)s] %(message)s", level=logging.INFO)
@@ -110,11 +110,16 @@ async def send_word(bot, chat_id: int, w: dict, title: str, user=None):
                            reply_markup=InlineKeyboardMarkup([[add_button(user, w["id"])]]))
 
 
+def path_lines(user: dict) -> str:
+    """Today's path as Home shows it: ✅ done, ▫️ still to do"""
+    return "\n".join(("✅ " if x["done"] else "▫️ ") + tr(user, f"path_{x['id']}") for x in daily.path(user["user_id"]))
+
+
 def today_text(user: dict) -> str:
     q = deck.queue(user["user_id"], limit=0)
     s = userdb.streak(user["user_id"], user)
-    lines = [tr(user, "today", level=E(user["level"])),
-             tr(user, "due", n=q["due"]),
+    lines = [tr(user, "today", level=E(user["level"])), path_lines(user), "",
+             tr(user, "due", n=q["due"]) + (tr(user, "due_missed", n=q["missed"]) if q["missed"] else ""),
              tr(user, "new_left", n=q["new"]),
              tr(user, "done_today", n=q["done_today"]),
              tr(user, "streak", n=s["current"], days=plural(user, s["current"], "day", "days"))
@@ -373,12 +378,25 @@ async def on_button(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         await q.answer()
 
 # ── Quiz polls ─────────────────────────────────────────────────────────────────
+def poll_word(user: dict, lg: str) -> dict:
+    """The next poll's word: one answered wrong last time, or met today and not quizzed today, else one of
+    the level not quizzed yet. Never one already asked in the last ten minutes (the same /quiz)."""
+    uid = user["user_id"]
+    seen = userdb.quiz_history(uid)
+    just = {i for i, (ts, _) in seen.items() if ts > time.time() - 600}
+    fits = lambda ids: [w for i in ids if i not in just and (w := vocab.BY_ID.get(i)) and len(meaning_of(w, lg)) <= 100]
+    mine = fits(daily.recent_misses(uid)) or fits(userdb.met_today(uid))
+    pool = fits([w["id"] for w in vocab.filter_words(user["level"])])
+    fresh = [w for w in pool if w["id"] not in seen]
+    # every other question is the learner's own, so a /quiz still brings something new
+    if mine and random.random() < 0.5:
+        return random.choice(mine)
+    return random.choice(fresh or pool or vocab.filter_words(user["level"]))
+
+
 async def send_quiz_poll(ctx, chat_id: int, user: dict, left: int):
     lg = lang(user)
-    pool = [w for w in vocab.filter_words(user["level"]) if len(meaning_of(w, lg)) <= 100]
-    seen = userdb.quiz_history(user["user_id"])
-    fresh = [w for w in pool if w["id"] not in seen]          # words not quizzed yet first
-    w = random.choice(fresh or pool)
+    w = poll_word(user, lg)
     details = make_choice_details(w, "meaning", last=userdb.last_choices(user["user_id"], w["id"], "poll"), lang=lg)
     userdb.save_last_choices(user["user_id"], w["id"], "poll", details)
     choices = [c["text"][:100] for c in details]
@@ -410,6 +428,8 @@ async def on_poll_answer(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         return
     ok = ans.option_ids[0] == info["correct"]
     userdb.record_quiz(info["user_id"], info["word_id"], ok, "bot:poll")
+    if not ok:
+        userdb.comes_back(info["user_id"], info["word_id"])          # in tomorrow's flashcards, like a miss in the app
     user = userdb.get_user(info["user_id"])
     if info["left_n"] > 0:
         await send_quiz_poll(ctx, info["chat_id"], user, info["left_n"])

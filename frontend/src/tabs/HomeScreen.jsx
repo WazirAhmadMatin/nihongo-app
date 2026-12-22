@@ -71,23 +71,7 @@ function StreakKept({ streak, s, num }) {
 // → the day's kanji lesson and grammar lesson (each once its course is started) → a quiz on the words
 // met today. Bonus stops (anime, the first kanji or grammar lesson) don't count toward the day.
 // What to do next is never a guess; the quiz opens once the cards are done.
-export function planSteps(me, todo) {
-  const today = me?.today, home = me?.home, k = me?.kanji
-  if (!today || !home) return []
-  const steps = [
-    { id: 'word', done: !!home.word?.done },
-    { id: 'cards', done: todo === 0, n: todo },
-  ]
-  if (k?.started) {
-    const lesson = k.lesson_open && !k.lessons_today
-    // kanji still due are in the deck: the lesson opens after them
-    steps.push({ id: 'kanji', done: !k.due && !lesson, locked: k.due > 0, next: lesson ? k.next : '' })
-  }
-  const g = me?.grammar
-  if (g?.started && (g.next || g.today)) steps.push({ id: 'grammar', done: g.today, lesson: g.next })
-  steps.push({ id: 'quiz', done: today.quizzes > 0, locked: todo > 0 && today.quizzes === 0 })
-  return steps
-}
+// The server works the stops out (backend/daily.py), so the bot's /today shows the same day.
 
 // The extra stops after the day's steps: hear the word of the day in anime; the first kanji and grammar lessons
 function bonusSteps(me, steps) {
@@ -107,11 +91,11 @@ function stopText(x, s, me, num, lang) {
   const word = me?.home?.word
   switch (x.id) {
     case 'word': return [s.stWord(word?.kanji), s.stWordSub]
-    case 'cards': return [s.stCards(x.n ? num(x.n) : 0), x.done ? s.stCardsDone : s.stCardsSub]
+    case 'cards': return [s.stCards(x.n ? num(x.n) : 0), x.done ? s.stCardsDone : x.missed ? s.stCardsMissed(num(x.missed)) : s.stCardsSub]
     case 'kanji': return x.done ? [s.stKanjiDone, s.stKanjiSub] : [s.stKanjiLesson, x.locked ? s.stQuizLocked : null]
     case 'grammar': return x.done ? [s.stGrammarDone, s.stGrammarDoneSub] : [s.stGrammarNew, titleOf(x.lesson, lang)]
     case 'firstGrammar': return [s.stFirstGrammar, titleOf(x.lesson, lang)]
-    case 'quiz': return [s.stQuiz, x.locked ? s.stQuizLocked : s.stQuizSub]
+    case 'quiz': return [s.stQuiz, x.locked ? s.stQuizLocked : me?.grammar?.today ? s.stQuizSubGrammar : s.stQuizSub]
     case 'anime': return [s.stAnime(word?.kanji), s.stAnimeSub]
     case 'firstKanji': return [s.stFirstKanji, null]
     default: return ['', null]
@@ -316,7 +300,7 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
   let summary = t('loadingDay')
   if (error) summary = error === 'Open this app from Telegram.' ? t('openFromTelegram') : t('loadFailed', error)
 
-  const steps = planSteps(me, todo)
+  const steps = me?.path || []
   const next = steps.find(x => !x.done && !x.locked)
   const allDone = steps.length > 0 && steps.every(x => x.done)
   const bonus = bonusSteps(me, steps)

@@ -149,7 +149,7 @@ export const api = {
   kanjiLessonDone:(kanji)            => post('/kanji/lesson/done', { kanji }),
   kanjiQuiz:      (section, scope, count = 10) => post('/kanji/quiz', { section, scope, count }),
   kanjiCards:     (scope, count = 20) => get(`/kanji/cards?scope=${encodeURIComponent(scope)}&count=${count}`),
-  kanjiAnswer:    (correct)          => post('/kanji/quiz/answer', { correct }),
+  kanjiAnswer:    (correct, kanji)   => post('/kanji/quiz/answer', { correct, kanji }),
   kanjiFinish:    (section, scope, correct, total) => post('/kanji/quiz/finish', { section, scope, correct, total }),
 
   // grammar (its reviews are in the one deck)

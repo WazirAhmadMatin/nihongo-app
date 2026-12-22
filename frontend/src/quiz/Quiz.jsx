@@ -47,7 +47,7 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
   const [hearts, setHearts] = useState(() => me?.hearts || null)      // {hearts, max, next_in, refill_cost}
   const [outOfHearts, setOutOfHearts] = useState(false)
   const [empty, setEmpty] = useState(null)
-  // This quiz is the last step of today's plan (word of the day and flashcards done, no quiz yet):
+  // This quiz is the last step of today's path (everything else is done, no quiz yet):
   // the results then lead back to Home, where the day is celebrated
   const lastStep = useRef(false)
   const free = !!(settings.rescue || settings.trial || settings.test)   // rescue, Final Trial and level tests cost no hearts
@@ -75,13 +75,13 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
     try {
       const { mode, level, topic, missed, count, timeLimit } = s
       // a rescue challenge (or the daily path's quiz) doesn't replace your own last settings
-      if (!s.rescue && !s.trial && !s.test && !s.today && !s.around) try { localStorage.setItem('quizLast', JSON.stringify(s)) } catch { /* storage off */ }
+      if (!s.rescue && !s.trial && !s.test && !s.today && !s.around && s.mode !== 'grammar') try { localStorage.setItem('quizLast', JSON.stringify(s)) } catch { /* storage off */ }
       // today's plan as it is now (the app's copy can be older than the flashcards just done)
       const [q, now] = await Promise.all([
         api.quizStart({ level, topic: missed ? null : topic, total: count, mode, missed_only: missed, time_limit: timeLimit, trial: !!s.trial, rescue: !!s.rescue, test: s.test || null, today: !!s.today, around: s.around || null }),
         s.rescue || s.trial || s.test ? null : api.me().catch(() => null)])
-      const td = now?.today
-      lastStep.current = !!(td && now?.home?.word?.done && td.due + td.new === 0 && td.quizzes === 0)
+      const quizStop = now?.path?.find(x => x.id === 'quiz')
+      lastStep.current = !!quizStop && !quizStop.done && now.path.every(x => x.done || x.id === 'quiz')
       cards.current = { [q.card_number]: q }
       if (q.upcoming) cards.current[q.upcoming.card_number] = q.upcoming
       chain.current = Promise.resolve(); pending.current = null; failed.current = false
@@ -152,7 +152,7 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
 
   // "Change settings": your own settings again (a rescue or Final Trial preset is a one-off)
   function reset() {
-    if (settings.rescue || settings.trial || settings.test)
+    if (settings.rescue || settings.trial || settings.test || settings.mode === 'grammar')
       setSettings(loadLast() || { mode: 'meaning', level: defaultLevel, topic: null, missed: false, count: 10, retry: false, timeLimit: 20 })
     setPhase('setup')
   }

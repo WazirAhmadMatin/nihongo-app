@@ -1008,7 +1008,7 @@ function QuizRun({ section, scope, count, timed, speed, practice: forced, onDone
           onAnswer={ok => {
             answeredN.current += 1
             if (ok) { rightN.current += 1; setRight(r => r + 1) }
-            if (!practice) api.kanjiAnswer(ok).then(r => setHearts(r.hearts)).catch(() => {})
+            if (!practice) api.kanjiAnswer(ok, q.kanji).then(r => setHearts(r.hearts)).catch(() => {})
           }}
           onNext={() => { if (i < qs.length - 1) setI(i + 1); else finish() }} />
       )}

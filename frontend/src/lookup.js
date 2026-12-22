@@ -7,10 +7,10 @@ export function lookUp(item) {
   window.dispatchEvent(new CustomEvent('lookup', { detail: item }))
 }
 
-// Props that make any word on screen open its page: <span {...wordLink(w)}>…</span>
+// Props that make any word (or grammar point, kind: 'grammar') on screen open its page: <span {...wordLink(w)}>…</span>
 export function wordLink(w) {
   if (!w?.id) return {}
-  const go = e => { e.stopPropagation(); lookUp({ kind: 'word', id: w.id, label: w.kanji }) }
+  const go = e => { e.stopPropagation(); lookUp({ kind: w.kind === 'grammar' ? 'grammar' : 'word', id: w.id, label: w.kanji }) }
   return {
     role: 'button', tabIndex: 0, 'data-word-link': '',
     onClick: go, onKeyDown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(e) } },

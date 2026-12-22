@@ -99,7 +99,9 @@ export default function Tutor({ word, onClose: close, onReview: review, onDone, 
   const reply = (label, go) => ({ label, go: () => { me(label); go() } })
 
   const aiOpen = () => !!(aiRef.current?.on && aiRef.current.left > 0)
-  const aiOptions = () => aiOpen() ? [reply(s.askAnything, () => openAsk('ask')), reply(s.checkSentence, () => openAsk('check'))] : []
+  // "Help me with 〜てもいい": the learner's latest mistake (or grammar point), one tap
+  const helpWith = () => { const x = aiRef.current?.help_with; return x ? [reply(s.helpWith(x), () => askCat(s.helpAsk(x), 'ask', []))] : [] }
+  const aiOptions = () => aiOpen() ? [...helpWith(), reply(s.askAnything, () => openAsk('ask')), reply(s.checkSentence, () => openAsk('check'))] : []
 
   const menu = () => setOptions([
     ...(w.example_jp ? [reply(s.showSentence, sentence)] : []),
@@ -121,9 +123,14 @@ export default function Tutor({ word, onClose: close, onReview: review, onDone, 
     const history = log.filter(x => x.text).slice(-4).map(x => ({ who: x.who, text: x.text }))
     setCompose(null); setDraft('')
     me(text)
+    askCat(text, mode, mode === 'ask' ? history : [])
+  }
+
+  async function askCat(text, mode, history) {
+    setOptions([])
     setTyping(true)
     let r = null
-    try { r = await api.tutorAsk({ text, mode, history: mode === 'ask' ? history : [], word_id: w.id }) } catch { r = null }
+    try { r = await api.tutorAsk({ text, mode, history, word_id: w.id }) } catch { r = null }
     setTyping(false)
     if (r) setAi(a => ({ ...(a || {}), on: a?.on ?? true, left: r.left ?? 0 }))
     if (r?.reply) {

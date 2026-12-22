@@ -10,6 +10,9 @@ kana course, kanji section, IT Japanese). Users must join the channel @NihongoLa
 - Reviews: one deck for every kind of item (word, IT word, kanji, kana; grammar next). Ids say the kind
   (`backend/items.py`), all share `userdb.schedule` and the `cards` table; a new kind is one entry in
   `backend/deck.py` and one card face in `frontend/src/review/faces.jsx`.
+- The day: `backend/daily.py` works out today's path for Home and the bot's `/today`, and what the cat tutor knows
+  about the learner. A wrong quiz or poll answer goes through `userdb.comes_back` (in the deck by tomorrow).
+  Grammar questions in the quizzes: `backend/grammar_quiz.py`.
 - Vocabulary: `backend/data/jlpt_vocab.sqlite` (read-only, shipped with the backend).
 - Voices: Style-Bert-VITS2 in GitHub Actions ("Voices (natural)" workflow, `voices-sbv2.yml`).
   Cast: 小春音アミ よふかし (narrator), ささやきB (second woman), JVNV M1 (man), tune=calm.

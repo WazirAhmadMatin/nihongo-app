@@ -5,6 +5,10 @@ import { useT, meaningOf, exampleOf, topicOf } from '../i18n'
 import QuizQuestionButton from './QuizQuestionButton'
 import { music } from '../music'
 import { api } from '../api'
+import Jp from '../grammar/Jp'
+import { wordLink } from '../lookup'
+import Icon from '../Icon'
+import '../grammar/grammar.css'
 
 // Is the AI cat on? Asked once per app session; without it the "Why?" button stays hidden.
 let aiStatus = null
@@ -30,7 +34,19 @@ function AskWhy({ question, picked }) {
   return <p className="quiz-why-text" dir="auto" role="status">{state === 'done' ? text : t('whyNone')}</p>
 }
 
-const JP_CHOICES = new Set(['reverse', 'reading', 'cloze'])
+const JP_CHOICES = new Set(['reverse', 'reading', 'cloze', 'grammar'])
+
+// After a grammar question: the point and its meaning; tap it for its page
+function GrammarFound({ w }) {
+  const { t, lang } = useT()
+  return (
+    <div className="quiz-g-found">
+      <b className="jp" lang="ja" dir="ltr">{w.kanji}</b>
+      <span dir="auto">{meaningOf(w, lang)}</span>
+      <button type="button" className="word-voice is-pill" {...wordLink(w)}><Icon name="book" size={18} /><span>{t('moreBtn')}</span></button>
+    </div>
+  )
+}
 
 // The card's question, per quiz type. `w` (the full word) arrives with the answer.
 function Prompt({ q, w }) {
@@ -66,6 +82,24 @@ function Prompt({ q, w }) {
           <p className="example-en" dir="auto" style={{ textAlign: 'center' }}>{q.example_tr}</p>
           {w && <div className="tango-hint" style={{ marginTop: 8 }}>
             <span className="jp" dir="ltr">{w.kanji}{w.reading ? `（${w.reading}）` : ''}</span>: {meaningOf(w, lang)}</div>}
+        </>
+      )
+    case 'grammar':          // a sentence with the grammar left out; filled in after the answer
+      return (
+        <>
+          <p className="quiz-g-line"><Jp segs={q.segs} blank={!w} /></p>
+          <p className="example-en" dir="auto" style={{ textAlign: 'center' }}>{q.example_tr}</p>
+          {w && <GrammarFound w={w} />}
+        </>
+      )
+    case 'grammar_meaning':  // the pattern, in a sentence
+      return (
+        <>
+          <div className="tango-word" lang="ja" dir="ltr" style={{ fontSize: wordSize(q.kanji, 40) }}>{q.kanji}</div>
+          <hr className="tango-rule" />
+          <p className="quiz-g-line"><Jp segs={q.segs} /></p>
+          {w && <p className="example-en" dir="auto" style={{ textAlign: 'center' }}>{q.after_tr}</p>}
+          {w && <GrammarFound w={w} />}
         </>
       )
     default: // meaning
@@ -227,7 +261,7 @@ export default function QuizQuestion({ question, onAnswer, onNext, retry }) {
     else if (result.correct) feedback = <><b className="ok">{t('right')}</b> {wordLabel(w)}</>
     else if (tried.length && picked === result.answer) feedback = <><b className="no">{t('gotItOnTry', tried.length + 1)}</b> {t('stillMiss')}</>
     else feedback = <><b className="no">{t('answerIs')} {ans(result.answer)}.</b> {whyOf(lastWrong)}</>
-    if (!result.correct && question.first_time) feedback = <>{feedback} <small className="feedback-free">{t('firstTimeFree')}</small></>
+    if (!result.correct && question.first_time) feedback = <>{feedback} <small className="feedback-free">{t(question.kind === 'grammar' ? 'firstTimeFreeG' : 'firstTimeFree')}</small></>
   }
 
   return (
@@ -241,7 +275,8 @@ export default function QuizQuestion({ question, onAnswer, onNext, retry }) {
       <h2 className="group-title" style={{ marginTop: limit ? 4 : 0 }}>{t(`ask.${question.mode}`)}</h2>
       <div className="choices">
         {question.choices.map((c, i) => (
-          <QuizQuestionButton key={c} text={c} state={stateOf(c)} jp={JP_CHOICES.has(question.mode)} fa={fa && question.mode === 'meaning'}
+          <QuizQuestionButton key={c} text={c} state={stateOf(c)} jp={JP_CHOICES.has(question.mode)} fa={fa && (question.mode === 'meaning' || question.mode === 'grammar_meaning')}
+            segs={question.choice_segs?.[i]}
             roma={roma ? question.roma?.choices?.[i] : null}
             onClick={handleClick} disabled={solved || busy || tried.includes(c)} />
         ))}
