@@ -1,0 +1,735 @@
+# G-N4-001
+それね、毎日[まいにち]使[つか]っ{てる}よ。 | I use it every day. | آن را هر روز استفاده می‌کنم. | tatoeba 10056858 small_snow, CK
+毎日[まいにち]サッカーやっ{てる}んだ。 | I play soccer every day. | هر روز فوتبال بازی می‌کنم. | tatoeba 12035386 bunbuku, CK
+このシャツはよく売[う]れ{ている}。 | These shirts are selling like hotcakes. | این پیراهن خوب فروش می‌رود. | tatoeba 223698 KK_kaku_, CK
+毎日[まいにち]フランス語[ご]を勉強[べんきょう]し{ています}か？ | Do you study French every day? | هر روز فرانسوی می‌خوانید؟ | tatoeba 10107069 small_snow, CK
+毎朝[まいあさ]、ザワークラウト食[た]べ{てる}んだ。 | I eat sauerkraut every morning. | هر روز صبح کلم ترش می‌خورم. | tatoeba 9528850 small_snow, Pierre
+私[わたし]はいつもイタリアとアフリカを行[い]き来[き]し{ている}。 | I'm always travelling back and forth between Italy and Africa. | همیشه بین ایتالیا و آفریقا در رفت‌وآمدم. | tatoeba 1615616 Meow, Yanahma
+# G-N4-002
+もう開[あ]い{てる}？ | Is it open yet? | باز شده؟ | tatoeba 8714272 bunbuku, CK
+ずっとここに住[す]ん{でいます}。 | I've lived here all my life. | تمام عمرم اینجا زندگی کرده‌ام. | tatoeba 12167630 small_snow, CK
+どこに住[す]ん{でいる}んですか。 | Where are you living? | کجا زندگی می‌کنید؟ | tatoeba 200923 bunbuku, CK
+長[なが]い間[あいだ]、ここに住[す]ん{でる}の？ | Have you lived here long? | خیلی وقت است اینجا زندگی می‌کنی؟ | tatoeba 11569570 small_snow, CK
+たくさんの人[ひと]がそこに住[す]ん{でいました}。 | Many people lived there. | آدم‌های زیادی آنجا زندگی می‌کردند. | tatoeba 9932181 small_snow, CK
+サンタクロースは、フィンランドに住[す]ん{でる}のよ。 | Santa Claus lives in Finland. | بابانوئل در فنلاند زندگی می‌کند. | tatoeba 10574466 small_snow, Silja
+# G-N4-003
+車[くるま]は用意[ようい]し{てあります}。 | The car is ready. | ماشین آماده است. | tatoeba 650763 arihato, CK
+予約[よやく]し{てある}。 | I have a reservation. | رزرو کرده‌ام. | tatoeba 78990 KK_kaku_, CK
+外[そと]には車[くるま]が置[お]い{てあります}。 | There's a car outside. | بیرون یک ماشین پارک شده. | tatoeba 11571574 small_snow, sundown
+この本[ほん]は、スペイン語[ご]で書[か]い{てある}んだ。 | The book is written in Spanish. | این کتاب به اسپانیایی نوشته شده. | tatoeba 10557863 small_snow, CN
+その手紙[てがみ]には何[なん]と書[か]い{てある}の。 | What is the letter about? | در آن نامه چه نوشته شده؟ | tatoeba 209511 bunbuku, CK
+リンゴがソファの上[うえ]にちょこんと置[お]い{てありました}。 | An apple was sitting on the couch. | یک سیب روی مبل گذاشته شده بود. | tatoeba 11512890 small_snow, AlanF_US
+# G-N4-004
+考[かんが]え{ておく}よ。 | I'll give it some thought. | درباره‌اش فکر می‌کنم. | tatoeba 173469 small_snow, CK
+ゴミ出[だ]し{といて}。 | Take out the trash. | آشغال را بگذار بیرون. | tatoeba 9314793 small_snow, CK
+取[と]っ{ておいて}。 | Keep it. | نگهش دار. | tatoeba 3573583 arnab, CK
+そのコンサートのチケットを買[か]っ{ておけばよかった}。 | I should've bought tickets for that concert. | کاش بلیت آن کنسرت را خریده بودم. | tatoeba 1166396 bunbuku, CK
+あの人[ひと]たちの名前[なまえ]を忘[わす]れないうちにメモし{とく}よ。 | I'm going to write down their names before I forget them. | تا اسم آن‌ها را فراموش نکرده‌ام یادداشتش می‌کنم. | tatoeba 8829484 small_snow, CK
+そのお金[かね]はいざというときのために取[と]っ{ておく}よ。 | I'm going to lay aside that money for emergencies. | آن پول را برای روز مبادا نگه می‌دارم. | tatoeba 213310 KK_kaku_, CS
+# G-N4-005
+寝[ね]{てしまった}。 | I fell asleep. | خوابم برد. | tatoeba 10333259 small_snow, CK
+忘[わす]れ{ちゃった}の？ | Did you forget? | یادت رفت؟ | tatoeba 10912672 small_snow, CK
+電車[でんしゃ]、もう行[い]っ{ちゃった}よ。 | Our train already left. | قطار دیگر رفت. | tatoeba 11052391 small_snow, AlanF_US
+ケーキはもう食[た]べ{てしまいました}か。 | Have you eaten the cake yet? | کیک را خورده‌اید؟ | tatoeba 225308 bunbuku, Eldad
+お父[とう]さんが時計[とけい]をくれたんだけど、なくし{ちゃった}。 | My father gave me a watch, but I lost it. | پدرم به من ساعت داد، ولی گمش کردم. | tatoeba 9373687 small_snow, CK
+テーブルクロスにコーヒーをこぼし{てしまいました}。 | I spilled coffee on your tablecloth. | روی رومیزی قهوه ریختم. | tatoeba 202430 bunbuku, CK
+# G-N4-006
+試[ため]し{てみる}。 | I try. | امتحانش می‌کنم. | tatoeba 1503524 bunbuku, CK
+もうちょっと食[た]べ{てみて}よ。 | Try to eat a little more. | باز هم کمی بخور ببین چطور است. | tatoeba 8619807 bunbuku, CK
+ぜひ、サラダを食[た]べ{てみて}ください。 | Please try the salad. | حتماً سالاد را امتحان کنید. | tatoeba 11753106 small_snow, ddnktr
+どうしてもオーロラを見[み]{てみたい}の。 | I would love to see the Northern Lights. | هر طور شده می‌خواهم شفق قطبی را ببینم. | tatoeba 8665516 small_snow, Hybrid
+ドアをノックし{てみた}んだけど、返事[へんじ]はなかった。 | I knocked on the door, but there was no answer. | در زدم، ولی کسی جواب نداد. | tatoeba 12037821 small_snow, Hybrid
+いろんなとこに行[い]っ{てみたい}んだけど、お金[かね]がない。 | I want to visit many places but I don't have money. | دلم می‌خواهد به جاهای مختلف بروم، ولی پول ندارم. | tatoeba 11821445 small_snow, taro
+# G-N4-007
+今[いま]、{話[はな]せる}？ | Can we talk now? | الان می‌توانی حرف بزنی؟ | tatoeba 10690223 small_snow, Airvian
+日本語[にほんご]を話[はな]す{ことができます}。 | I can speak Japanese. | می‌توانم ژاپنی صحبت کنم. | tatoeba 3456433 e4zh1nmcz, CN
+タワーはここから見[み]る{ことができます}。 | The tower can be seen from here. | برج را می‌شود از اینجا دید. | tatoeba 10326041 bunbuku, CK
+イタリア語[ご]しか{話[はな]せない}よ。 | I speak only Italian. | فقط می‌توانم ایتالیایی حرف بزنم. | tatoeba 10880186 small_snow, shekitten
+うちの子[こ]はまだ話[はな]す{ことができない}。 | Our baby can't talk yet. | بچهٔ ما هنوز نمی‌تواند حرف بزند. | tatoeba 228202 small_snow, CK
+ここに日本語[にほんご]を{話[はな]せる}人[ひと]はいますか。 | Does anyone here speak Japanese? | اینجا کسی هست که بتواند ژاپنی حرف بزند؟ | tatoeba 224392 bunbuku, CK
+# G-N4-008
+食[た]べ{なきゃ}。 | I have to eat. | باید بخورم. | tatoeba 8753239 small_snow, CK
+行[い]か{なくちゃ}。 | I have to go. | باید بروم. | tatoeba 2095014 bunbuku, CK
+アルバイトを見[み]つけ{なくては}。 | I have to find a part-time job. | باید یک کار پاره‌وقت پیدا کنم. | tatoeba 229932 bunbuku, CK
+もうすぐ七[しち]時[じ]だ。学校[がっこう]に行[い]か{なくちゃ}。 | It's almost seven. We have to go to school. | دیگر ساعت هفت می‌شود. باید برویم مدرسه. | tatoeba 1979859 bunbuku, CK
+先生[せんせい]のお話[はなし]はちゃんと聞[き]か{なければいけません}よ。 | You must pay attention to the teacher. | باید به حرف معلم خوب گوش بدهید. | tatoeba 10230449 bunbuku, CK
+今日[きょう]は、やら{なきゃいけない}ことがたくさんあるよ。 | I have a lot of things to do today. | امروز کلی کار هست که باید انجام بدهم. | tatoeba 11540121 bunbuku, CK
+# G-N4-009
+入院[にゅういん]し{なくてもいいです}。 | You don't have to stay in the hospital. | لازم نیست بستری شوید. | tatoeba 122086 KK_kaku_, CK
+これ、食[た]べ{なくてもいい}？ | Is it OK not to eat this? | می‌شود این را نخورم؟ | tatoeba 8748248 small_snow, CK
+それは今日[きょう]し{なくてもいい}よ。 | We don't need to do that today. | لازم نیست آن کار را امروز انجام بدهیم. | tatoeba 9807672 small_snow, CK
+行[い]きたくないなら行[い]か{なくていい}よ。 | If you don't want to go, you don't have to. | اگر نمی‌خواهی بروی، لازم نیست بروی. | tatoeba 3033030 tommy_san, CK
+行[い]か{なくてもいい}って言[い]われたんだ。 | He said that you need not go. | به من گفت لازم نیست بروم. | tatoeba 10144719 small_snow, CN
+出[だ]さ{なくていい}わよ。今日[きょう]のディナーは、私[わたし]のおごりよ。 | You don't need to pay anything. Today, dinner is on me. | لازم نیست حساب کنی. شام امروز مهمان من. | tatoeba 10177638 small_snow, DJ_Saidez
+# G-N4-010
+食[た]べ{なさい}！ | Eat! | بخور! | tatoeba 4770397 wat, MTC
+聞[き]き{なさい}。 | Listen. | گوش کن. | tatoeba 2160135 bunbuku, CK
+車[くるま]には気[き]をつけ{なさい}よ。 | Be careful with the car. | مواظب ماشین‌ها باش. | tatoeba 12508693 small_snow, sundown
+今[いま]すぐ話[はな]すのをやめ{なさい}。 | Stop talking right now. | همین الان حرف زدن را تمام کن. | tatoeba 1066847 bunbuku, CK
+何[なに]をしたのか、ちゃんと話[はな]し{なさい}。 | Tell us exactly what you did. | درست بگو چه کار کرده‌ای. | tatoeba 11469952 bunbuku, CK
+私[わたし]が話[はな]してる時[とき]は、ポケットから手[て]を出[だ]し{なさい}！ | Hands out of your pockets when you're talking to me! | وقتی من حرف می‌زنم، دستت را از جیبت دربیاور! | tatoeba 11015529 small_snow, sundown
+# G-N4-011
+まっすぐ{行[い]け}。 | Go straight. | مستقیم برو. | tatoeba 195365 Take32, CK
+後[うし]ろを{見[み]ろ}。 | Look back! | پشت سرت را نگاه کن. | tatoeba 174302 bunbuku, CK
+今[いま]すぐ、このドアを{開[あ]けろ}！ | Open this door now! | همین الان این در را باز کن! | tatoeba 11047973 small_snow, Hybrid
+あそこのスポーツカーを見[み]てみ{ろ}よ。 | Look at the sports car over there. | آن ماشین اسپرت را ببین! | tatoeba 10612871 bunbuku, CK
+質問[しつもん]ばっかりしてないで、自分[じぶん]で{考[かんが]えろ}。 | Don't ask me so many questions. Use your head. | این‌قدر سؤال نپرس، خودت فکر کن. | tatoeba 10737736 small_snow, CM
+言[い]いたいことあるならさっさと{言[い]え}よ！ | If you have something you want to say, hurry up and say it! | اگر حرفی داری، زود بگو! | tatoeba 2999231 tommy_san, alester237
+# G-N4-012
+食[た]べ{よう}よ。 | Let's eat. | بیا بخوریم. | tatoeba 9962253 small_snow, CK
+一休[ひとやす]みし{よう}。 | Let's take a rest. | بیا کمی استراحت کنیم. | tatoeba 190670 bunbuku, CK
+川[かわ]に行[い]{こう}よ。 | Let's go to the river. | بیا برویم رودخانه. | tatoeba 9382514 small_snow, CK
+フランス語[ご]だけで話[はな]{そう}よ。 | Let's only speak French. | بیا فقط فرانسوی حرف بزنیم. | tatoeba 10283283 small_snow, CK
+ホットドッグか何[なに]か食[た]べに行[い]{こう}よ。 | Let's go get a hot dog or something. | برویم هات‌داگی چیزی بخوریم. | tatoeba 8667907 bunbuku, CK
+なるべくいろんなものを見[み]に行[い]{こう}。 | Let's go and see as many things as we can. | بیا تا می‌توانیم چیزهای مختلف را ببینیم. | tatoeba 10017281 bunbuku, Swift
+# G-N4-013
+そこへ行[い]く{つもりだ}。 | I plan to go there. | قصد دارم به آنجا بروم. | tatoeba 213591 wat, CK
+それは売[う]らない{つもりです}。 | I don't plan to sell it. | قصد ندارم آن را بفروشم. | tatoeba 204950 bunbuku, CK
+私[わたし]は来年[らいねん]アメリカに行[い]く{つもりです}。 | I am going to go to America next year. | قصد دارم سال بعد به آمریکا بروم. | tatoeba 152396 bunbuku, CK
+大学[だいがく]で何[なに]をする{つもりですか}。 | What are you going to do in college? | در دانشگاه می‌خواهید چه کار کنید؟ | tatoeba 137646 bunbuku, CK
+明日[あした]、天気[てんき]がよければピクニックに行[い]く{つもりです}。 | We'll go on a picnic if it's fine tomorrow. | اگر فردا هوا خوب باشد، قصد داریم به پیک‌نیک برویم. | tatoeba 80649 bunbuku, CK
+出[で]かける{つもりだった}けどめんどくさくなってきた。 | I had intended to go out but now I can't be bothered. | قصد داشتم بیرون بروم، ولی حالا دیگر حوصله‌اش را ندارم. | tatoeba 3103501 tommy_san, User83551
+# G-N4-014
+行[い]く{ことにした}よ。 | I've decided to go. | تصمیم گرفتم بروم. | tatoeba 9826890 small_snow, CK
+見[み]なかった{ことにしました}。 | I turned a blind eye. | تصمیم گرفتم وانمود کنم ندیده‌ام. | tatoeba 9725229 small_snow, Dejo
+今夜[こんや]は外食[がいしょく]する{ことにした}よ。 | I've decided to eat out tonight. | تصمیم گرفتم امشب بیرون غذا بخورم. | tatoeba 8935217 small_snow, CK
+天気[てんき]が悪[わる]かったけれど出[で]かける{ことにした}。 | Even though the weather was bad, I decided to go out. | هوا بد بود، ولی تصمیم گرفتم بیرون بروم. | tatoeba 125167 bunbuku, CK
+英語[えいご]じゃなくてフランス語[ご]を勉強[べんきょう]する{ことにした}よ。 | I've decided to study French instead of English. | تصمیم گرفتم به‌جای انگلیسی فرانسوی بخوانم. | tatoeba 8547288 small_snow, CK
+高価[こうか]なものはいつもクレジットで買[か]う{ことにし}ている。 | I always buy expensive items on credit. | چیزهای گران را همیشه با کارت اعتباری می‌خرم. | tatoeba 173229 bunbuku, CK
+# G-N4-015
+面倒[めんどう]な{ことになる}よ。 | You'll get into trouble. | توی دردسر می‌افتی. | tatoeba 80195 bunbuku, CK
+私[わたし]は今夜[こんや]話[はな]す{ことになって}いる。 | I'm due to speak tonight. | قرار است امشب من صحبت کنم. | tatoeba 156898 bunbuku, CK
+いつ船[せん]が出[で]る{ことになっ}てるの？ | When is the ship leaving? | قرار است کشتی کی حرکت کند؟ | tatoeba 4836737 Ako, ddnktr
+そこに行[い]くには、かなり歩[ある]く{ことになる}よ。 | You have to walk a long way to get there. | برای رسیدن به آنجا باید خیلی پیاده بروی. | tatoeba 9780631 bunbuku, CK
+どうしてそんな{ことになった}の？ | How did that happen? | چرا این‌طور شد؟ | tatoeba 11294717 small_snow, CK
+こんな{ことになる}なんて、思[おも]ってもみなかった。 | I never thought it would happen. | اصلاً فکرش را هم نمی‌کردم این‌طور بشود. | tatoeba 10541587 small_snow, CK
+# G-N4-016
+勉強[べんきょう]する{ために}来[き]てます。 | I come here to study. | برای درس خواندن آمده‌ام. | tatoeba 11118152 small_snow, carlosalberto
+勝[か]つ{ために}ここにいる。 | We're here to win. | اینجاییم که ببریم. | tatoeba 11299803 small_snow, CK
+フランス語[ご]を学[まな]ぶ{ために}、ここに来[き]ました。 | I came here to learn French. | برای یادگرفتن فرانسوی به اینجا آمدم. | tatoeba 11989001 bunbuku, CK
+生[い]きる{ために}はお金[かね]がいります。 | We need money to live. | برای زندگی کردن پول لازم است. | tatoeba 10206551 small_snow, DJ_Saidez
+多[おお]くの外国[がいこく]人[じん]が仕事[しごと]の{ために}日本[にほん]にやって来[き]ます。 | Many foreigners come to Japan for work. | خارجی‌های زیادی برای کار به ژاپن می‌آیند. | tatoeba 10042230 small_snow, CK
+子供[こども]はいろいろなことを学[まな]ぶ{ために}学校[がっこう]に行[い]きます。 | Children go to school to learn things. | بچه‌ها برای یادگرفتن چیزهای مختلف به مدرسه می‌روند. | tatoeba 168590 bunbuku, CK
+# G-N4-017
+その話[はなし]聞[き]く{と}、笑[わら]っちゃう。 | I can't stop laughing when I hear that story. | آن داستان را که می‌شنوم، خنده‌ام می‌گیرد. | tatoeba 10723747 small_snow, AlanF_US
+夏[なつ]が終[お]わる{と}、秋[あき]が来[き]ます。 | Autumn comes after summer. | تابستان که تمام می‌شود، پاییز می‌آید. | tatoeba 11038976 small_snow, terrywallwork
+左[ひだり]に曲[ま]がる{と}、カフェがあるわ。 | Turn left, and you'll find the cafe. | به چپ که بپیچی، یک کافه هست. | tatoeba 11065730 small_snow, sundown
+ここを押[お]す{と}、音[おと]が大[おお]きくなります。 | Press here to raise the volume. | اینجا را که فشار بدهید، صدا بلند می‌شود. | tatoeba 10996884 small_snow, CK
+父[ちち]は毎朝[まいあさ]起[お]きる{と}、新聞[しんぶん]を読[よ]みます。 | When my father gets up every morning, he reads the newspaper. | پدرم هر روز صبح که بیدار می‌شود، روزنامه می‌خواند. | tatoeba 10932044 bunbuku, end
+夜[よる]になる{と}、たくさんのホタルが見[み]れるよ。 | At night you can see lots of fireflies. | شب که می‌شود، می‌شود کلی کرم شب‌تاب دید. | tatoeba 10171350 small_snow, tsp_2
+# G-N4-018
+安[やす]けれ{ば}、買[か]います。 | If it's cheap, I'll buy it. | اگر ارزان باشد، می‌خرم. | tatoeba 10982400 small_snow, CK
+時間[じかん]があれ{ば}、来[く]るよ。 | If he has time, he will come. | اگر وقت داشته باشد، می‌آید. | tatoeba 10637878 small_snow, CK
+質問[しつもん]があれ{ば}、どうぞ。 | If you have any questions, just ask. | اگر سؤالی دارید، بفرمایید. | tatoeba 10083295 small_snow, CK
+このまま真[ま]っすぐ行[い]け{ば}、駅[えき]だよ。 | Just go straight on, and you'll come to the station. | همین‌طور مستقیم که بروی، به ایستگاه می‌رسی. | tatoeba 11682779 small_snow, sundown
+水[みず]がなけれ{ば}、人間[にんげん]は生[い]きられない。 | Without water, people couldn't live. | اگر آب نباشد، انسان نمی‌تواند زنده بماند. | tatoeba 143831 small_snow, CK
+毎日[まいにち]勉強[べんきょう]しなけれ{ば}、日本語[にほんご]は上手[じょうず]になりません。 | If you don't study every day your Japanese won't improve. | اگر هر روز درس نخوانید، ژاپنی‌تان خوب نمی‌شود. | tatoeba 8856438 mochico, moxy
+# G-N4-019
+雨[あめ]だっ{たら}何[なに]する？ | What'll we do if it rains? | اگر باران بیاید، چه کار کنیم؟ | tatoeba 12018789 small_snow, CK
+あっ{たら}電話[でんわ]して。 | Call me if you find it. | اگر پیدایش کردی، به من زنگ بزن. | tatoeba 12470846 small_snow, CK
+大[おお]きくなっ{たら}先生[せんせい]になりたいです。 | I want to be a teacher when I grow up. | وقتی بزرگ شدم، می‌خواهم معلم شوم. | tatoeba 10565436 small_snow, CK
+雨[あめ]がやん{だら}外出[がいしゅつ]するかもしれない。 | If the rain stops, I may go out. | اگر باران بند بیاید، شاید بیرون بروم. | tatoeba 189820 KK_kaku_, CK
+大人[おとな]になっ{たら}、フランス語[ご]の先生[せんせい]になりたいの。 | When I grow up, I want to be a French teacher. | وقتی بزرگ شدم، می‌خواهم معلم فرانسوی شوم. | tatoeba 11494011 bunbuku, CK
+私[わたし]がそんなことし{たら}、あなたびっくりするでしょ？ | You'd be surprised if I did that, wouldn't you? | اگر من چنین کاری بکنم، تعجب می‌کنی، نه؟ | tatoeba 10557868 small_snow, CK
+# G-N4-020
+私[わたし]{なら}できる。 | I can do it. | من می‌توانم. | tatoeba 8555829 small_snow, CK
+その子[こ]{なら}、あそこにいますよ。 | The boy is over there. | اگر آن پسربچه را می‌گویید، آنجاست. | tatoeba 10551963 small_snow, CK
+サンドイッチが食[た]べたい{なら}作[つく]るよ。 | I'll make you a sandwich if you want one. | اگر ساندویچ می‌خواهی، درست می‌کنم. | tatoeba 12599036 bunbuku, CK
+話[はな]したくない{なら}、それはそれでいい。 | If you don't want to talk about it, that's OK. | اگر نمی‌خواهی حرف بزنی، اشکالی ندارد. | tatoeba 11922399 small_snow, CK
+ドラッグストア{なら}、この道[みち]のつきあたりですよ。 | The drugstore is at the end of this road. | اگر داروخانه را می‌گویید، ته همین خیابان است. | tatoeba 10339568 bunbuku, CK
+フランス語[ご]は少[すこ]し{なら}話[はな]せるけど、まだまだだよ。 | I can speak a little French, but I'm still not very good at it. | کمی می‌توانم فرانسوی حرف بزنم، ولی هنوز خیلی کار دارم تا خوب شوم. | tatoeba 10301817 small_snow, CK
+# G-N4-021
+雨[あめ]が降[ふ]っ{ても}、自転車[じてんしゃ]で行[い]きます。 | Even if it rains, I'll go by bicycle. | حتی اگر باران بیاید، با دوچرخه می‌روم. | tatoeba 10984937 small_snow, CK
+いくら考[かんが]え{ても}、わかりません。 | No matter how much I think about it, I can't understand it. | هر چقدر هم فکر می‌کنم، نمی‌فهمم. | tatoeba 6015 bunbuku, CK
+どこに行[い]っ{ても}、歓迎[かんげい]されるよ。 | Wherever you go, you'll be welcomed. | هر جا بروی، از تو استقبال می‌کنند. | tatoeba 177629 KK_kaku_, CK
+あの子[こ]に手伝[てつだ]ってもらわなくて{も}、できるよ。 | I can do it without her help. | حتی اگر او کمکم نکند، از پسش برمی‌آیم. | tatoeba 9826216 bunbuku, papabear
+最初[さいしょ]がうまくいかなくて{も}、何[なん]度[ど]でもやってみろよ。 | If at first you don't succeed, try, try, try again. | حتی اگر اولش خوب پیش نرود، بارها و بارها امتحان کن. | tatoeba 11011106 bunbuku, AMIKEMA
+たとえ雨[あめ]が降[ふ]っ{ても}、ハイキングに行[い]くつもりだよ。 | Even if it rains, we plan to go hiking. | حتی اگر باران بیاید، قصد داریم به کوه‌پیمایی برویم. | tatoeba 12757917 bunbuku, CK
+# G-N4-022
+行[い]きたい{ときに}行[い]きなさい。 | Go when you want. | هر وقت خواستی بروی، برو. | tatoeba 173406 tommy__san, CK
+来[こ]れない{時[とき]は}電話[でんわ]して。 | Call me if you can't come. | وقتی نمی‌توانی بیایی، زنگ بزن. | tatoeba 11420717 bunbuku, CK
+この本[ほん]は、小学生[しょうがくせい]の{時[とき]に}読[よ]んだよ。 | I read this book when I was in elementary school. | این کتاب را وقتی دبستانی بودم خواندم. | tatoeba 10574502 small_snow, CK
+時間[じかん]のある{ときは}何[なに]をしていますか。 | What do you do in your free time? | وقتی وقت دارید، چه کار می‌کنید؟ | tatoeba 1174353 bunbuku, CK
+人[ひと]のオフィスに入[はい]る{ときは}、まずノックしなくては。 | You're supposed to knock before you enter someone's office. | وقتی وارد دفتر کسی می‌شوی، اول باید در بزنی. | tatoeba 3460703 arnab, CK
+電話[でんわ]がかかってきた{とき}、私[わたし]はたまたま外出[がいしゅつ]していた。 | I happened to be out when the call came. | وقتی تلفن زنگ زد، من اتفاقاً بیرون بودم. | tatoeba 124755 bunbuku, CK
+# G-N4-023
+夜[よる]の{間[あいだ]に}雨[あめ]が降[ふ]った。 | It rained during the night. | در طول شب باران بارید. | tatoeba 79727 bunbuku, CK
+休[やす]みの{間[あいだ]は}何[なに]もしなかったよ。 | I did nothing during the holidays. | در مدت تعطیلات هیچ کاری نکردم. | tatoeba 9953046 bunbuku, CK
+本[ほん]を読[よ]んでいる{間[あいだ]に}眠[ねむ]ってしまった。 | I fell asleep while reading a book. | وقتی داشتم کتاب می‌خواندم، خوابم برد. | tatoeba 81609 bunbuku, CK
+ここオーストラリアにいる{間[あいだ]}、何[なに]がしたいですか？ | What would you like to do while you're here in Australia? | تا وقتی اینجا در استرالیا هستید، دوست دارید چه کار کنید؟ | tatoeba 8976403 bunbuku, CK
+夏休[なつやす]みの{間[あいだ]は}ずっと、そこでキャンプしたんだよ。 | We camped there through summer vacation. | تمام مدت تعطیلات تابستان آنجا چادر زده بودیم. | tatoeba 10044923 bunbuku, CK
+ダンスに行[い]ってる{間[あいだ]}、母[はは]が赤[あか]ちゃんを見[み]てくれます。 | While I'm at the dance, my mother will take care of the baby. | تا وقتی من در مجلس رقص هستم، مادرم مراقب بچه است. | tatoeba 1067121 bunbuku, CK
+# G-N4-024
+朝[あさ]の{うちに}電話[でんわ]するよ。 | I'll give you a call in the morning. | تا ظهر نشده زنگ می‌زنم. | tatoeba 9032501 bunbuku, CK
+近[ちか]い{うちに}話[はな]そう。 | Let's talk soon. | همین روزها با هم حرف بزنیم. | tatoeba 3137754 tommy_san, Jesse
+まだ動[うご]く{うちに}売[う]ってしまわなきゃ。 | I should sell it while it still runs. | باید تا هنوز کار می‌کند، بفروشمش. | tatoeba 195415 tommy_san, AlanF_US
+暗[くら]くならない{うちに}帰[かえ]ってきなさい。 | Come home before dark. | تا هوا تاریک نشده برگرد خانه. | tatoeba 10050406 small_snow, CK
+ラジオを聞[き]いている{うちに}、私[わたし]は眠[ねむ]ってしまった。 | While listening to the radio, I fell asleep. | همان‌طور که به رادیو گوش می‌دادم، خوابم برد. | tatoeba 192584 bunbuku, CM
+もしかしたら夕方[ゆうがた]にならない{うちに}雨[あめ]かもしれないよ。 | It might rain before evening. | شاید تا عصر نشده باران بیاید. | tatoeba 193882 bunbuku, CK
+# G-N4-025
+六[ろく]時[じ]{までに}戻[もど]る。 | I'll be back by six o'clock. | تا ساعت شش برمی‌گردم. | tatoeba 152249 KK_kaku_, CK
+明日[あした]{までに}決[き]められる？ | Can you decide by tomorrow? | می‌توانی تا فردا تصمیم بگیری؟ | tatoeba 11683155 bunbuku, CK
+金曜日[きんようび]{までに}必[かなら]ず電話[でんわ]してね。 | Be sure to telephone by Friday, OK? | تا جمعه حتماً به من زنگ بزن. | tatoeba 179609 small_snow, CK
+月曜[げつよう]{までに}この仕事[しごと]を終[お]えてください。 | Please finish this work by Monday. | لطفاً این کار را تا دوشنبه تمام کنید. | tatoeba 175607 bunbuku, CK
+できれば明日[あした]{までに}この仕事[しごと]やっといて。 | Do this work by tomorrow if possible. | اگر می‌شود، تا فردا این کار را انجام بده. | tatoeba 9961185 bunbuku, CK
+その本[ほん]を明日[あした]{までに}読[よ]み終[お]えなければならないんだ。 | I must finish reading that book by tomorrow. | باید آن کتاب را تا فردا تمام کنم. | tatoeba 159847 bunbuku, CK
+# G-N4-026
+今[いま]始[はじ]めた{ところです}。 | I'm just beginning. | همین الان شروع کردم. | tatoeba 157028 small_snow, CK
+ちょうど出[で]かける{ところだ}。 | I'm about to leave. | همین الان دارم می‌روم بیرون. | tatoeba 202898 small_snow, CK
+今[いま]調[しら]べている{ところだ}よ。 | I'm looking into it right now. | الان دارم بررسی می‌کنم. | tatoeba 12631958 bunbuku, CK
+今[いま]ここに来[き]た{ところだ}。 | I have just come here. | همین الان رسیدم اینجا. | tatoeba 172862 bunbuku, CK
+バスはちょうど出[で]た{ところだった}。 | The bus has just left. | اتوبوس تازه رفته بود. | tatoeba 9953034 bunbuku, CK
+彼女[かのじょ]はそのとき、夕食[ゆうしょく]を作[つく]っている{ところだった}。 | She was cooking dinner at that time. | او آن موقع داشت شام درست می‌کرد. | tatoeba 92592 bunbuku, CK
+# G-N4-027
+私[わたし]は今[いま]着[つ]い{たばかり}だ。 | I just arrived now. | من همین الان رسیده‌ام. | tatoeba 157014 small_snow, CK
+仕事[しごと]から帰[かえ]っ{たばかり}よ。 | I just got back from work. | تازه از سر کار برگشته‌ام. | tatoeba 9553773 small_snow, shekitten
+テニスは始[はじ]め{たばかり}なんだよ。 | I've just started playing tennis. | تازه تنیس را شروع کرده‌ام. | tatoeba 9938017 bunbuku, CK
+去年[きょねん]、子供[こども]が生[う]まれ{たばかり}なんです。 | We had a kid just last year. | بچه‌مان همین پارسال به دنیا آمد. | tatoeba 182256 bunbuku, CK
+このパンはオーブンから出[だ]してき{たばかり}です。 | This bread is fresh from the oven. | این نان تازه از فر درآمده. | tatoeba 3420087 e4zh1nmcz, CK
+もし食事[しょくじ]し{たばかり}なら泳[およ]がない方[ほう]がいいですよ。 | You'd better not swim if you've just eaten. | اگر تازه غذا خورده‌اید، بهتر است شنا نکنید. | tatoeba 193589 bunbuku, CK
+# G-N4-028
+{一[いち]日[にち]中[じゅう]}、雨[あめ]だった。 | It rained all day. | تمام روز باران می‌آمد. | tatoeba 11796810 bunbuku, Prophete
+{午前[ごぜん]中[ちゅう]に}電話[でんわ]しますね。 | I'll call you in the morning. | پیش از ظهر زنگ می‌زنم. | tatoeba 9032500 bunbuku, CK
+{一年中[いちねんじゅう]}雨[あめ]が多[おお]い。 | There's lots of rain all year. | تمام سال باران زیاد است. | tatoeba 190223 KK_kaku_, CK
+{今日[きょう]中[じゅう]に}これをやっとかなきゃ。 | I have to get this done today. | باید تا آخر امروز این را انجام بدهم. | tatoeba 11029466 small_snow, CK
+これからは、{午前[ごぜん]中[ちゅう]に}勉強[べんきょう]しようよ。 | From now on, let's study in the morning. | بیا از این به بعد پیش از ظهر درس بخوانیم. | tatoeba 10580043 small_snow, CK
+私[わたし]たちは{夏休[なつやす]み中[じゅう]}、ずっとそこでキャンプをした。 | We camped there through summer vacation. | تمام تعطیلات تابستان آنجا چادر زده بودیم. | tatoeba 166025 bunbuku, CK
+# G-N4-029
+ちょうど雨[あめ]も止[や]んだ{し}、行[い]けるね。 | The rain has just stopped. We can go. | باران هم که بند آمده، می‌توانیم برویم. | tatoeba 11924395 small_snow, sundown
+何[なに]も聞[き]こえない{し}、見[み]えない{し}。 | I can't hear or see anything. | نه چیزی می‌شنوم، نه چیزی می‌بینم. | tatoeba 11052849 small_snow, CK
+先生[せんせい]もしてる{し}、みんなしてるよ。 | Everyone does it, even the teachers. | معلم هم این کار را می‌کند، همه می‌کنند. | tatoeba 10135983 small_snow, DJ_Saidez
+何[なに]も見[み]てない{し}、何[なに]も聞[き]こえなかったよ。 | I didn't see anything or hear anything. | نه چیزی دیدم، نه چیزی شنیدم. | tatoeba 11915511 bunbuku, CK
+今[いま]までやったことない{し}、やる気[き]もない。 | I've never done this before, and I have no intention of doing it. | تا حالا انجامش نداده‌ام، حوصله‌اش را هم ندارم. | tatoeba 11001456 KK_kaku_, Winter
+天気[てんき]いい{し}今日[きょう]は一[いち]日[にち]休[やす]みだ{し}、どっか行[い]きたいなあ。 | The weather's nice and it's my day off; I want to go somewhere. | هوا خوب است، امروز هم تمام روز تعطیلم، دلم می‌خواهد جایی بروم. | tatoeba 3084791 tommy_san, N00t
+# G-N4-030
+遅[おく]れ{て}ごめん。 | I'm sorry I'm late. | ببخشید که دیر کردم. | tatoeba 126714 tommy_san, CK
+それを聞[き]い{て}うれしいよ。 | I'm glad to hear that. | از شنیدنش خوشحالم. | tatoeba 159676 bunbuku, CK
+気[き]がつい{て}よかった。 | Thank goodness, you've come to. | خدا را شکر که به هوش آمدی. | tatoeba 183290 KK_kaku_, CK
+お目[め]にかかれ{て}とてもうれしいです。 | I'm very glad to see you. | از دیدنتان خیلی خوشحالم. | tatoeba 226554 bunbuku, CK
+あなたが来[こ]られ{て}うれしいわ。くつろいで下[くだ]さい。 | I'm glad you could come. Please make yourself at home. | خوشحالم که توانستید بیایید. راحت باشید. | tatoeba 233921 rocky6959, CK
+昨日[きのう]はメールありがとう。返[かえ]せてなく{て}ごめんね。 | Thanks for the email yesterday. Sorry I didn't reply. | ممنون برای ایمیل دیروز. ببخشید که هنوز جواب نداده‌ام. | tatoeba 4478311 tommy_san, BahDuring
+# G-N4-031
+雪[ゆき]{のため}、列車[れっしゃ]が遅[おく]れた。 | Owing to the snow, the train was delayed. | به خاطر برف، قطار تأخیر داشت. | tatoeba 142000 small_snow, CM
+渋滞[じゅうたい]だっ{たため}、会議[かいぎ]に遅[おく]れた。 | Because there was traffic, I was late to the meeting. | چون ترافیک بود، به جلسه دیر رسیدم. | tatoeba 988134 bunbuku, Artfanster
+雨[あめ]{のため}、出発[しゅっぱつ]を延期[えんき]しました。 | We put off our departure because of the rain. | به خاطر باران، حرکت را عقب انداختیم. | tatoeba 158394 KK_kaku_, CK
+雨[あめ]{のため}、私[わたし]たちはビーチへ行[い]けませんでした。 | Because of rain, we couldn't go to the beach. | به خاطر باران نتوانستیم به ساحل برویم. | tatoeba 1055800 bunbuku, CK
+日曜日[にちようび]だっ{たため}、店[みせ]はやっていなかった。 | Since it was Sunday, the store was closed. | چون یکشنبه بود، مغازه تعطیل بود. | tatoeba 9799529 bunbuku, CK
+大雨[おおあめ]{のため}、子供[こども]たちは一日中[いちにちじゅう]家[いえ]に閉[と]じこもっていた。 | The heavy rain kept the children in all day. | به خاطر باران شدید، بچه‌ها تمام روز در خانه ماندند. | tatoeba 137670 bunbuku, CM
+# G-N4-032
+夢[ゆめ]の中[なか]だと飛[と]べる{のに}。 | In my dreams, I can fly. | توی خواب که می‌توانم پرواز کنم! | tatoeba 12882288 small_snow, DJ_Saidez
+きのう来[く]ればよかった{のに}。 | You should've come yesterday. | کاش دیروز می‌آمدی! | tatoeba 5651760 rocky6959, CK
+新[あたら]しい靴[くつ]、買[か]ったばっかりな{のに}。 | I just bought new shoes. | این کفش نو را که تازه خریده بودم! | tatoeba 11746278 small_snow, CK
+行[い]くつもりだった{のに}、忘[わす]れてたんだ。 | I had intended to go, but I forgot to. | قصد داشتم بروم، ولی یادم رفت. | tatoeba 10938285 bunbuku, CK
+あのギターがあんなに高[たか]くなかったら、買[か]える{のに}。 | If that guitar weren't so expensive, I could buy it. | اگر آن گیتار این‌قدر گران نبود، می‌خریدمش. | tatoeba 231344 bunbuku, CK
+これをやるのは簡単[かんたん]だと思[おも]った{のに}、一日中[いちにちじゅう]作業[さぎょう]してもまだ終[お]わらない。 | I thought doing this would be easy, but we've been working all day and we're still not finished. | فکر می‌کردم این کار آسان است، ولی تمام روز کار کرده‌ایم و هنوز تمام نشده. | tatoeba 1520070 bunbuku, CK
+# G-N4-033
+学校[がっこう]行[い]か{ないで}、家[いえ]でゲームしたらダメ？ | Can't I just stay home and play video games instead of going to school? | می‌شود مدرسه نروم و در خانه بازی کنم؟ | tatoeba 9993257 Sim5634, DJ_Saidez
+ぼーっとし{てないで}、食[た]べろよ。 | Eat. Don't get distracted. | خیالبافی نکن، غذایت را بخور. | tatoeba 10553025 small_snow, AlanF_US
+今日[きょう]は何[なに]もし{ないで}家[いえ]でごろごろしていたい気分[きぶん]だよ。 | Today, I just feel like staying home and doing nothing. | امروز دلم می‌خواهد هیچ کاری نکنم و در خانه لم بدهم. | tatoeba 1050453 bunbuku, CK
+こんな所[ところ]でサボってい{ないで}、仕事[しごと]に戻[もど]りなさい。 | Stop goofing off here and get back to work. | اینجا از زیر کار درنرو، برگرد سر کارت. | tatoeba 8499595 small_snow, DJ_Saidez
+テレビを見[み]{ないで}トランプをしようよ。 | Let's play cards instead of watching television. | به‌جای تماشای تلویزیون، بیا ورق بازی کنیم. | tatoeba 201955 bunbuku, CK
+そんなガツガツ{食[た]べないで}、もうちょっとゆっくり食[た]べようよ。 | Quit eating so quickly. You should eat more slowly. | این‌قدر تندتند نخور، کمی آرام‌تر بخوریم. | tatoeba 204433 bunbuku, CK
+# G-N4-034
+電気[でんき]ついた{まま}だよ。 | You left the light on. | چراغ روشن مانده. | tatoeba 13885267 small_snow, CK
+天気[てんき]はずっと悪[わる]い{まま}だった。 | The weather stayed bad. | هوا همین‌طور بد ماند. | tatoeba 125118 bunbuku, CK
+パジャマの{まま}朝食[ちょうしょく]を食[た]べた。 | I ate breakfast in my pajamas. | با لباس خواب صبحانه خوردم. | tatoeba 198251 small_snow, CK
+パジャマの{まま}、学校[がっこう]に行[い]っちゃった。 | I went to school in my pajamas. | با لباس خواب رفتم مدرسه. | tatoeba 11199184 small_snow, DJ_Saidez
+口[くち]に食[た]べ物[もの]を入[い]れた{まま}しゃべるな。 | Don't speak with your mouth full. | با دهان پر حرف نزن. | tatoeba 173939 bunbuku, CK
+歯[は]ブラシをくわえた{まま}走[はし]り回[まわ]ってはいけません。 | You shouldn't run around with a toothbrush in your mouth. | نباید با مسواک توی دهان این‌طرف و آن‌طرف بدوید. | tatoeba 2249879 tommy_san, MethodGT
+# G-N4-035
+母[はは]がミシンを{くれた}。 | My mother gave me a sewing machine. | مادرم یک چرخ‌خیاطی به من داد. | tatoeba 1838411 small_snow, Scott
+お父[とう]さんが本[ほん]を{くれた}んだ。 | My father gave me a book. | پدرم کتابی به من داد. | tatoeba 10900050 small_snow, CK
+彼[かれ]は時々[ときどき]電話[でんわ]を{くれます}。 | He gives me a phone call every now and then. | او گاهی به من زنگ می‌زند. | tatoeba 105275 Kaede, CK
+フランス語[ご]を教[おし]え{てくれて}ありがとう。 | Thanks for teaching me French. | ممنون که به من فرانسوی یاد دادی. | tatoeba 10769157 bunbuku, CK
+私[わたし]の父[ちち]がたくさんのお金[かね]を出[だ]し{てくれた}。 | My father gave me a lot of money. | پدرم پول زیادی به من داد. | tatoeba 878236 bunbuku, CK
+あなたが{くれた}お茶[ちゃ]はとてもおいしいです。 | The tea you gave me was really good. | چایی که به من دادید خیلی خوشمزه است. | tatoeba 6778939 tsukimori, tripbeetle
+# G-N4-036
+見[み]せ{てあげる}。 | I'll show you. | نشانت می‌دهم. | tatoeba 175189 bunbuku, CK
+このバッグ買[か]っ{てあげる}よ。 | I'll buy you this bag. | این کیف را برایت می‌خرم. | tatoeba 9241004 bunbuku, CK
+コーヒーを入[い]れ{てあげましょう}。 | Let me make you some coffee. | برایتان قهوه درست می‌کنم. | tatoeba 9496402 small_snow, CK
+買[か]ったばっかの車[くるま]、見[み]せ{てあげる}よ。 | I'll show you the car I've just bought. | ماشینی را که تازه خریده‌ام نشانت می‌دهم. | tatoeba 9301472 bunbuku, CK
+そのコンサートのチケット、買[か]ってき{てあげる}よ。 | Let me get you a ticket to the concert. | بلیت آن کنسرت را برایت می‌خرم. | tatoeba 9678139 bunbuku, CK
+あの人[ひと]たちを中[なか]に入[い]れ{てあげて}ちょうだい。 | Let them come in. | بگذار آن‌ها بیایند تو. | tatoeba 10015873 bunbuku, CK
+# G-N4-037
+見[み]せ{てもらえますか}？ | Can you let me see it? | می‌شود نشانم بدهید؟ | tatoeba 11469960 bunbuku, mccarras
+ペン貸[か]し{てもらえる}？ | Can I borrow a pen? | می‌شود یک خودکار به من قرض بدهی؟ | tatoeba 4804655 tommy_san, CK
+そこに行[い]っ{てもらえませんか}？ | Will you please go there? | می‌شود آنجا بروید؟ | tatoeba 9999036 bunbuku, CK
+車[くるま]で送[おく]っ{てもらえないかな}？ | Could you give me a lift? | می‌شود من را با ماشین برسانی؟ | tatoeba 10536823 bunbuku, CK
+友人[ゆうじん]にロビーで待[ま]っ{てもらってます}。 | I have a friend waiting for me in the lobby. | از دوستم خواسته‌ام در لابی منتظر بماند. | tatoeba 152510 KK_kaku_, CK
+その赤[あか]ちゃんはおばあさんに世話[せわ]をし{てもらった}。 | The baby was taken care of by its grandmother. | از آن نوزاد مادربزرگش مراقبت کرد. | tatoeba 208613 bunbuku, CM
+# G-N4-038
+すぐ来[き]{てほしい}。 | I want you to come at once. | می‌خواهم زود بیایی. | tatoeba 157464 KK_kaku_, CM
+ここにい{て欲[ほ]しい}。 | I want you to stay here. | می‌خواهم اینجا باشی. | tatoeba 12829691 small_snow, CK
+お前[まえ]に行[い]っ{てほしい}んだよ。 | I want you to go. | می‌خواهم تو بروی. | tatoeba 9596832 bunbuku, CK
+今日[きょう]中[じゅう]に答[こた]えを出[だ]し{てほしい}。 | I need your answer before the end of the day. | می‌خواهم تا آخر امروز جواب بدهی. | tatoeba 12524635 bunbuku, CK
+あなたが今[いま]、あたしにし{てほしい}ことは何[なに]？ | What is it that you want me to do now? | الان می‌خواهی برایت چه کار کنم؟ | tatoeba 234074 bunbuku, CK
+あの本[ほん]、読[よ]み終[お]わってるなら貸[か]し{て欲[ほ]しい}んだけど。 | If you're finished reading that book, I'd like to borrow it. | اگر آن کتاب را تمام کرده‌ای، می‌خواهم به من قرض بدهی. | tatoeba 10849804 bunbuku, CK
+# G-N4-039
+電気[でんき]をつけ{ていただけませんか}。 | Could you please turn on the lights? | می‌شود لطفاً چراغ را روشن کنید؟ | tatoeba 124844 small_snow, CK
+メニューを見[み]せ{ていただけませんか}。 | May I see a menu, please? | می‌شود لطفاً منو را نشانم بدهید؟ | tatoeba 194612 bunbuku, CK
+その本[ほん]を貸[か]し{ていただけませんか}？ | Could you lend me the book? | می‌شود لطفاً آن کتاب را به من قرض بدهید؟ | tatoeba 9051915 bunbuku, CK
+名前[なまえ]のスペルを教[おし]え{ていただけますか}？ | Could you spell your name for me, please? | می‌شود لطفاً املای اسمتان را بگویید؟ | tatoeba 11605293 small_snow, CK
+すみません、駅[えき]への道[みち]を教[おし]え{ていただけませんか}？ | Excuse me, but could you tell me the way to the station? | ببخشید، می‌شود لطفاً راه ایستگاه را نشانم بدهید؟ | tatoeba 2790222 tommy_san, Dejo
+手[て]をふい{ていただけますか}？タオルはそこにあります。 | Could you please dry your hands? There's a towel over there. | می‌شود لطفاً دست‌هایتان را خشک کنید؟ حوله آنجاست. | tatoeba 4280513 KK_kaku_, AlanF_US
+# G-N4-040
+少[すこ]し休[やす]ん{だらどうですか}。 | Why don't you rest a bit? | چطور است کمی استراحت کنید؟ | tatoeba 146815 bunbuku, CK
+何[なに]か言[い]っ{たらどう}？ | Why don't you say something? | چطور است چیزی بگویی؟ | tatoeba 9966058 small_snow, CK
+自分[じぶん]で行[い]って見[み]てき{たらどうですか}。 | You should go and see for yourself. | چطور است خودتان بروید و ببینید؟ | tatoeba 9279722 bunbuku, CK
+少[すこ]しコショウを加[くわ]え{たらどうだろう}。 | How about adding a touch of pepper? | چطور است کمی فلفل اضافه کنیم؟ | tatoeba 146865 small_snow, CK
+ジムに少[すこ]しお菓子[かし]を分[わ]けてやっ{たらどう}？ | Why don't you share your cookies with Jim? | چطور است کمی شیرینی به جیم بدهی؟ | tatoeba 216044 tommy__san, CN
+君[きみ]もこの島[しま]で、やりたかった事[こと]を自由[じゆう]にやってみ{たらどう}？ | Why don't you try doing whatever you want on this island too? | چطور است تو هم در این جزیره آزادانه هر کاری را که دلت می‌خواست امتحان کنی؟ | tatoeba 9554060 small_snow, DJ_Saidez
+# G-N4-041
+それは楽[たの]し{そう}。 | It could be fun. | به نظر جالب می‌آید. | tatoeba 8603385 small_snow, CK
+元気[げんき]{そうだ}ね。 | You're looking good! | سرحال به نظر می‌آیی. | tatoeba 175041 small_snow, CK
+楽[たの]し{そう}だったよ。 | It looked like fun. | انگار به آن‌ها خوش می‌گذشت. | tatoeba 11548167 small_snow, CK
+あなたは今日[きょう]とても忙[いそが]し{そうに}見[み]える。 | It looks like you've been busy today. | امروز خیلی سرتان شلوغ به نظر می‌رسد. | tatoeba 7577116 Fugu, CK
+そっちのケーキもおいし{そう}。ねえ、一口[ひとくち]ちょうだい。 | That cake looks good too. Give me a small piece. | آن کیک هم خوشمزه به نظر می‌رسد. یک لقمه به من بده. | tatoeba 889709 bunbuku, Scott
+木[き]の上[うえ]で鳥[とり]が楽[たの]し{そうに}鳴[な]いている。 | A bird is singing in the tree. | پرنده‌ای بالای درخت شاد می‌خواند. | tatoeba 10151424 small_snow, CK
+# G-N4-042
+今日[きょう]の新聞[しんぶん]によると、また台風[たいふう]がやってくる{そうだ}。 | Today's paper says that another typhoon is on its way. | طبق روزنامهٔ امروز، باز هم توفان می‌آید. | tatoeba 171888 bunbuku, CK
+彼[かれ]は名医[めいい]だ{そうだ}。 | He is said to be a good doctor. | می‌گویند او پزشک خیلی خوبی است. | tatoeba 99656 small_snow, Eldad
+大[おお]きなダムができる{そうだ}。 | They say that a huge dam will be built. | می‌گویند سد بزرگی ساخته می‌شود. | tatoeba 137744 bunbuku, CK
+あなたはピアノをやる{そうです}ね。 | I hear that you play the piano. | شنیده‌ام پیانو می‌زنید. | tatoeba 232414 bunbuku, CK
+日本[にほん]ではゴルフがとても人気[にんき]だ{そうだ}。 | It is said that golf is very popular in Japan. | می‌گویند گلف در ژاپن خیلی طرفدار دارد. | tatoeba 3465083 arnab, CM
+新聞[しんぶん]によれば明日[あす]は雪[ゆき]だ{そうです}。 | According to the paper, it will snow tomorrow. | طبق روزنامه، فردا برف می‌آید. | tatoeba 145155 tommy_san, CK
+# G-N4-043
+公園[こうえん]に行[い]く{らしい}よ。 | He's going to the park. | مثل اینکه می‌رود پارک. | tatoeba 10158702 small_snow, DJ_Saidez
+体調[たいちょう]が悪[わる]い{らしい}ね。 | I hear you have been sick. | مثل اینکه حالت خوب نیست. | tatoeba 10228476 small_snow, CC
+そのダイヤモンドは本物[ほんもの]{らしい}。 | That diamond seems to be real. | مثل اینکه آن الماس اصل است. | tatoeba 212993 bunbuku, CK
+風邪[かぜ]を引[ひ]いた{らしい}。少[すこ]し熱[ねつ]がある。 | I seem to have caught cold. I'm a little feverish. | مثل اینکه سرما خورده‌ام. کمی تب دارم. | tatoeba 83945 bunbuku, CK
+金曜日[きんようび]からすごいあったかくなる{らしい}よ。 | Apparently it's going to be scorching from Friday on. | مثل اینکه از جمعه هوا خیلی گرم می‌شود. | tatoeba 3987379 tommy_san, mactrey
+駅[えき]の近[ちか]くにおいしいケーキ屋[や]さんができた{らしい}よ。 | I've heard that there's a new cake shop near the station that makes delicious cakes. | مثل اینکه نزدیک ایستگاه یک شیرینی‌فروشی خوب باز شده. | tatoeba 3804269 tommy_san, CK
+# G-N4-044
+うわさは本当[ほんとう]{かもしれない}。 | The rumor may be true. | شاید شایعه راست باشد. | tatoeba 228071 small_snow, CK
+雪[ゆき]が降[ふ]る{かもしれません}。 | It may snow. | شاید برف بیاید. | tatoeba 142022 arnab, CK
+明日[あした]、あいつ来[く]る{かもしれない}よ。 | He might come tomorrow. | شاید فردا بیاید. | tatoeba 9254961 bunbuku, CK
+この本[ほん]はもう読[よ]んだことある{かもしれない}ね。 | You may have read this book already. | شاید این کتاب را قبلاً خوانده باشی. | tatoeba 10096235 bunbuku, CK
+電車[でんしゃ]が遅[おく]れてるの{かもしれません}ね。 | Perhaps the train has been delayed. | شاید قطار تأخیر دارد. | tatoeba 11071994 bunbuku, CK
+遅[おく]れちゃう{かもしれない}けど、そこには行[い]くからね。 | I'll be there, although I may be late. | شاید دیر برسم، ولی می‌آیم. | tatoeba 8724569 small_snow, sharptoothed
+# G-N4-045
+言[い]った{はずだ}よ。 | I thought I told you already. | من که گفته بودم. | tatoeba 10631706 small_snow, terrywallwork
+バスはすぐ来[く]る{はずです}。 | The bus should be coming soon. | اتوبوس باید زود برسد. | tatoeba 198131 small_snow, CK
+そのタオルはきれいな{はずです}。 | That towel should be clean. | آن حوله باید تمیز باشد. | tatoeba 11173182 small_snow, CK
+この本[ほん]は、すごく役[やく]に立[た]つ{はずだ}よ。 | This book should help you a lot. | این کتاب باید خیلی به درد بخورد. | tatoeba 9958101 bunbuku, CK
+彼[かれ]らは五[ご]時[じ]に出[で]たので、六[ろく]時[じ]までには家[いえ]に着[つ]く{はずです}。 | They left at 5 o'clock, so they ought to be home by 6. | ساعت پنج راه افتادند، پس باید تا ساعت شش به خانه برسند. | tatoeba 1735077 bunbuku, CK
+勉強[べんきょう]する{はずだった}んだけどな、テレビ見[み]ちゃった。 | I was supposed to be studying, but I watched TV instead. | قرار بود درس بخوانم، ولی نشستم پای تلویزیون. | tatoeba 10644050 small_snow, CK
+# G-N4-046
+いつ来[く]る{って言[い]ってた}？ | When did he say he would come? | گفت کی می‌آید؟ | tatoeba 11267642 bunbuku, CK
+もうやった{って言[い]ってた}よ。 | She told me she did that already. | گفت قبلاً انجامش داده. | tatoeba 11555529 small_snow, CH
+来[く]る{って言[い]ってます}よ。 | He says he will come. | می‌گوید می‌آید. | tatoeba 10671730 bunbuku, CK
+ママは、私[わたし]がきれいだ{って言[い]ってる}よ。 | My mom says I'm pretty. | مامان می‌گوید من خوشگلم. | tatoeba 9550237 small_snow, Hybrid
+君[きみ]が外出[がいしゅつ]するな{と言[い]った}から、どこにも行[い]かなかったよ。 | I didn't go out at all because you told me not to. | گفتی بیرون نرو، برای همین هیچ جا نرفتم. | tatoeba 1142394 bunbuku, CK
+トニーは知[し]らなかった{と言[い]っていた}。 | Tony said he didn't know. | تونی گفت که نمی‌دانسته. | tatoeba 2368403 wakatyann630, waldrumpus
+# G-N4-047
+夢[ゆめ]{みたいだ}。 | It's like a dream. | مثل خواب است. | tatoeba 80952 tommy_san, CK
+アメリカ人[じん]ではない{ようです}。 | They don't seem to be Americans. | مثل اینکه آمریکایی نیستند. | tatoeba 230122 bunbuku, CK
+あいつ毎日[まいにち]の{ように}ここに来[く]るんだ。 | He comes here almost every day. | تقریباً هر روز می‌آید اینجا. | tatoeba 10089720 small_snow, CH
+クリスマスプレゼント{みたいに}ラッピングしてください。 | Please wrap it like a Christmas present. | لطفاً مثل هدیهٔ کریسمس کادو کنید. | tatoeba 1202920 bunbuku, CK
+前[まえ]も同[おな]じこと聞[き]いた{ような}気[き]がする。 | I think I've heard this before. | انگار قبلاً هم همین را شنیده‌ام. | tatoeba 11027872 KK_kaku_, CK
+彼[かれ]はまるで何[なに]もなかったかの{ように}話[はな]しつづけた。 | He went on talking as though nothing had happened. | او به حرفش ادامه داد، انگار هیچ اتفاقی نیفتاده بود. | tatoeba 110725 tommy__san, CK
+# G-N4-048
+春[はる]{らしくなっ}てきましたね。 | I feel spring in the air. | هوا دیگر حسابی بهاری شده. | tatoeba 147597 small_snow, CM
+今日[きょう]は君[きみ]{らしくない}な。 | You aren't yourself today. | امروز مثل همیشه نیستی. | tatoeba 171796 small_snow, CK
+それは、いかにも彼[かれ]{らしい}。 | It is characteristic of him. | این کار واقعاً از خود اوست. | tatoeba 205612 small_snow, AlanF_US
+この頃[ごろ]あなた{らしくない}。 | You don't seem to be yourself these days. | این روزها مثل خودت نیستی. | tatoeba 221908 small_snow, CK
+どう言[い]えば、男[おとこ]{らしく}聞[き]こえる？ | What would you say to sound like a man? | چطور بگویم که مردانه به نظر برسد؟ | tatoeba 10330601 small_snow, terrywallwork
+そんなことをするとはいかにも彼[かれ]{らしい}。 | It is characteristic of him to do such a thing. | چنین کاری واقعاً از او برمی‌آید. | tatoeba 204379 small_snow, AlanF_US
+# G-N4-049
+私[わたし]はそれ{ほど}忙[いそが]しく{ない}。 | I'm not too busy. | آن‌قدرها هم سرم شلوغ نیست. | tatoeba 11254403 meow88, CK
+彼[かれ]は前[まえ]{ほど}勉強[べんきょう]し{ない}。 | He doesn't study as hard as he used to. | او به اندازهٔ قبل درس نمی‌خواند. | tatoeba 102981 bunbuku, CK
+日本[にほん]はカナダ{ほど}大[おお]きく{ない}。 | Japan is not as large as Canada. | ژاپن به بزرگی کانادا نیست. | tatoeba 122513 bunbuku, CK
+思[おも]った{ほど}高[たか]く{なかった}よ。 | It doesn't cost as much as I thought. | به آن گرانی که فکر می‌کردم نبود. | tatoeba 10098090 small_snow, DJ_Saidez
+ここはアラスカ{ほど}寒[さむ]くあり{ません}。 | It isn't as cold here as in Alaska. | اینجا به سردی آلاسکا نیست. | tatoeba 224337 bunbuku, CK
+これ{ほど}おもしろい本[ほん]は読[よ]んだことが{ない}。 | This is the most interesting book I've ever read. | تا حالا کتابی به این جالبی نخوانده‌ام. | tatoeba 160732 KK_kaku_, CK
+# G-N4-050
+小[ちい]さ{すぎる}。 | It's too small. | خیلی کوچک است. | tatoeba 442054 bunbuku, CK
+これは長[なが]{すぎます}。 | It's too long. | این زیادی بلند است. | tatoeba 218189 tommy__san, CK
+今日[きょう]は食[た]べ{すぎた}。 | I ate too much today. | امروز زیادی خوردم. | tatoeba 9842673 KK_kaku_, CK
+さっきは言[い]い{すぎて}ごめん。 | Sorry, I said too much. | ببخشید که چند لحظه پیش تند رفتم. | tatoeba 3158402 tommy_san, xorgy
+このソファーは小[ちい]さ{すぎる}よ。 | This sofa is too small. | این مبل زیادی کوچک است. | tatoeba 10659679 small_snow, CK
+ラジオの音[おと]が大[おお]き{すぎる}。少[すこ]し小[ちい]さくしてくれませんか。 | The radio is too loud. Can't you turn it down a little? | صدای رادیو خیلی بلند است. می‌شود کمی کمش کنید؟ | tatoeba 192619 small_snow, CK
+# G-N4-051
+その本[ほん]は読[よ]み{やすい}よ。 | That book is easy to read. | خواندن آن کتاب آسان است. | tatoeba 206661 bunbuku, CK
+目[め]が疲[つか]れ{やすい}です。 | My eyes get tired very easily. | چشمم زود خسته می‌شود. | tatoeba 79985 small_snow, CK
+フランス語[ご]は覚[おぼ]え{やすい}です。 | French is easy to learn. | یادگرفتن فرانسوی آسان است. | tatoeba 10563895 small_snow, CK
+この車[くるま]は運転[うんてん]し{やすい}な。 | This car is easy to drive. | رانندگی با این ماشین راحت است. | tatoeba 221402 small_snow, CK
+気[き]をつけて。ここ滑[すべ]り{やすい}からね。 | Be careful. It's slippery here. | مواظب باش. اینجا لیز است. | tatoeba 10631806 small_snow, CK
+いつも分[わ]かり{やすい}説明[せつめい]をありがとうございます。 | Thank you so much for your always easily understandable explanations. | ممنون که همیشه روشن توضیح می‌دهید. | tatoeba 10060485 small_snow, DJ_Saidez
+# G-N4-052
+言[い]い{にくい}な。 | It's hard to say. | گفتنش سخت است. | tatoeba 10006818 small_snow, Hybrid
+信[しん]じ{にくい}です。 | That's hard to believe. | باورش سخت است. | tatoeba 9101668 tontonton, CK
+このブーツは歩[ある]き{にくい}わ。 | These boots are hard to walk in. | راه رفتن با این چکمه‌ها سخت است. | tatoeba 9806370 bunbuku, CK
+フランス語[ご]って読[よ]み{にくい}んだ。 | French is difficult to read. | فرانسوی را سخت می‌شود خواند. | tatoeba 9752009 small_snow, CK
+おいしいけど、とにかく食[た]べ{にくい}。 | It tastes good, but it's hard to eat. | خوشمزه است، ولی خوردنش واقعاً سخت است. | tatoeba 11045291 KK_kaku_, CK
+口[くち]の中[なか]に口内炎[こうないえん]がたくさんできて、痛[いた]くて話[はな]し{にくい}んだ。 | I've developed so many ulcers in my mouth. It's painful and hard to talk. | توی دهانم پر از آفت شده، درد دارد و سخت می‌شود حرف زد. | tatoeba 9458535 small_snow, tsp_2
+# G-N4-053
+先生[せんせい]に褒[ほ]め{られた}の？ | Were you praised by the teacher? | معلم از تو تعریف کرد؟ | tatoeba 10592243 bunbuku, CK
+私[わたし]は先生[せんせい]に怒[おこ]{られた}。 | I was scolded by my teacher. | معلم دعوایم کرد. | tatoeba 155457 tommy_san, CK
+彼[かれ]はみんなに笑[わら]{われた}。 | He was laughed at by everybody. | همه به او خندیدند. | tatoeba 110685 bunbuku, CK
+私[わたし]たちはみんなに嫌[きら]{われて}いる。 | Everyone hates us. | همه از ما بدشان می‌آید. | tatoeba 10919737 SomeHungryBois, CK
+もっと水[みず]を飲[の]んだ方[ほう]がいいと先生[せんせい]に言[い]{われた}よ。 | My doctor told me I should drink more water. | دکترم گفت بهتر است بیشتر آب بخورم. | tatoeba 12018756 small_snow, CK
+パーティーに一緒[いっしょ]に行[い]こうと、彼[かれ]に誘[さそ]{われました}。 | He suggested I go with him to the party. | او از من خواست با هم به مهمانی برویم. | tatoeba 76484 bunbuku, CK
+# G-N4-054
+雨[あめ]に降[ふ]{られた}んだよ。 | I was caught in the rain. | زیر باران ماندم. | tatoeba 189615 bunbuku, CK
+犬[いぬ]に噛[か]{まれた}。 | A dog bit me. | سگ گازم گرفت. | tatoeba 12072965 small_snow, CK
+ハチに刺[さ]{された}の？ | Were you stung by a bee? | زنبور نیشت زد؟ | tatoeba 10224995 small_snow, NurseMeeks
+蚊[か]にたくさん刺[さ]{されました}。 | I got a lot of mosquito bites. | پشه‌ها حسابی نیشم زدند. | tatoeba 186459 small_snow, CK
+電車[でんしゃ]の扉[とびら]に足[あし]を挟[はさ]{まれた}んだよ。 | I got my foot caught in a train door. | پایم لای در قطار ماند. | tatoeba 9589294 bunbuku, CK
+にわか雨[あめ]に降[ふ]{られて}、びしょぬれになったんだ。 | I was caught in a shower and got drenched to the skin. | زیر رگبار ماندم و خیس آب شدم. | tatoeba 8996880 bunbuku, CK
+# G-N4-055
+ブラジルでは何[なに]語[ご]が使[つか]{われて}いますか？ | What language is spoken in Brazil? | در برزیل به چه زبانی صحبت می‌شود؟ | tatoeba 2682195 e4zh1nmcz, tsp_2
+この文[ぶん]はドイツ語[ご]で書[か]{かれて}います。 | This sentence is written in German. | این جمله به آلمانی نوشته شده. | tatoeba 9387886 small_snow, DJ_Saidez
+その家[いえ]は数[すう]百[ひゃく]年[ねん]前[まえ]に建[た]て{られた}。 | The house was built several hundred years ago. | آن خانه چند صد سال پیش ساخته شده است. | tatoeba 212073 bunbuku, CK
+アメリカでは何[なに]語[ご]が話[はな]{されて}いますか。 | What languages are spoken in America? | در آمریکا به چه زبانی صحبت می‌شود؟ | tatoeba 187507 arihato, CK
+私[わたし]は英語[えいご]で書[か]{かれた}新聞[しんぶん]を買[か]った。 | I bought a newspaper written in English. | روزنامه‌ای خریدم که به انگلیسی نوشته شده بود. | tatoeba 158331 bunbuku, CK
+この国[くに]ではフランス語[ご]とアラビア語[ご]が話[はな]{されて}いる。 | French and Arabic are spoken in this country. | در این کشور به فرانسوی و عربی صحبت می‌شود. | tatoeba 2263578 tommy_san, _undertoad
+# G-N4-056
+私[わたし]に行[い]{かせて}。 | Let me go! | بگذار من بروم. | tatoeba 152134 bunbuku, CK
+待[ま]た{せて}ごめん。 | I'm sorry I kept you waiting. | ببخشید که منتظرت گذاشتم. | tatoeba 137945 tommy_san, CK
+ちょっと休[やす]{ませてくれ}ませんか。 | Could you please let me rest for a while? | می‌گذارید کمی استراحت کنم؟ | tatoeba 10022354 bunbuku, CK
+しばらく考[かんが]え{させて下[くだ]さい}。 | Let me think for a while. | لطفاً بگذارید کمی فکر کنم. | tatoeba 216100 bunbuku, CK
+もう一度[いちど]{やらせて}ください。 | Let me try again. | لطفاً بگذارید یک بار دیگر امتحان کنم. | tatoeba 11526606 bunbuku, CK
+すみませんが、ここに本[ほん]を置[お]{かせてもらえ}ますか。 | Excuse me, but may I put my books here? | ببخشید، می‌گذارید کتاب‌ها را اینجا بگذارم؟ | tatoeba 214145 small_snow, CK
+# G-N4-057
+待[ま]{たされる}のが嫌[いや]なんです。 | I hate it when people keep me waiting. | بدم می‌آید منتظرم بگذارند. | tatoeba 12039577 small_snow, CK
+これ以上[いじょう]待[ま]{たされる}のはごめんだ。 | I don't want to wait any longer. | دیگر حاضر نیستم بیشتر از این منتظرم بگذارند. | tatoeba 12057535 small_snow, CK
+ケイトはその本[ほん]を読[よ]{まされた}。 | Kate was made to read the book. | کیت را مجبور کردند آن کتاب را بخواند. | tatoeba 225374 bunbuku, CP
+飲[の]{まされた}。 | I was made to drink. | مجبورم کردند بنوشم. | tatoeba 189974 small_snow, vxern
+彼[かれ]はそう{させられました}。 | He was made to do so. | او را مجبور کردند این کار را بکند. | tatoeba 113270 bunbuku, CK
+だれが彼[かれ]の代[か]わりに行[い]{かされる}のか、さっぱりわからない。 | There's no telling who'll be sent in his place. | اصلاً نمی‌دانم چه کسی مجبور می‌شود به‌جای او برود. | tatoeba 203185 bunbuku, CK
+# G-N4-058
+大[おお]き{くなった}ね。 | How you've grown! | چه بزرگ شده‌ای! | tatoeba 137759 small_snow, CK
+お金[かね]がな{くなった}。 | I'm short of money. | پولم تمام شد. | tatoeba 227283 KK_kaku_, CK
+子[こ]どもはあっという間[ま]に大[おお]き{くなる}。 | Children grow up really fast. | بچه‌ها در یک چشم به هم زدن بزرگ می‌شوند. | tatoeba 11390402 small_snow, CK
+日[ひ]がだんだん長[なが]{くなって}きています。 | The days are getting longer and longer. | روزها کم‌کم بلندتر می‌شوند. | tatoeba 122958 small_snow, CK
+大人[おとな]になったら何[なに]{になりたい}？ | What do you want to be when you grow up? | وقتی بزرگ شدی، می‌خواهی چه‌کاره شوی؟ | tatoeba 137479 small_snow, CK
+ポップコーンが食[た]べた{くなって}きた。 | I feel like eating popcorn. | هوس پاپ‌کورن کرده‌ام. | tatoeba 8623570 bunbuku, CK
+# G-N4-059
+ナイフが切[き]れ{なくなった}。 | My knife has lost its edge. | چاقو دیگر نمی‌بُرد. | tatoeba 199352 bunbuku, CK
+うちの子[こ]、しゃべれる{ようになってきた}の。 | Our baby is learning to speak. | بچهٔ ما دیگر دارد حرف زدن را یاد می‌گیرد. | tatoeba 10938377 small_snow, CK
+このマウス、急[きゅう]に動[うご]か{なくなった}よ。 | This mouse suddenly quit working. | این ماوس یک‌دفعه از کار افتاد. | tatoeba 11052107 small_snow, CK
+心[こころ]が読[よ]める{ようになりたかっ}たんだ。 | I wanted to be able to read minds. | می‌خواستم بتوانم فکر دیگران را بخوانم. | tatoeba 9551579 small_snow, DJ_Saidez
+泳[およ]げる{ようになりたい}んだ。 | I want to learn how to swim. | می‌خواهم شنا کردن یاد بگیرم. | tatoeba 10711650 bunbuku, CK
+どうやってバイオリンが弾[ひ]ける{ようになったのです}か。 | How did you learn how to play the violin? | چطور ویولن زدن را یاد گرفتید؟ | tatoeba 2434285 bunbuku, CK
+# G-N4-060
+暗[くら]{くなってきた}よ。 | It's getting dark. | هوا دارد تاریک می‌شود. | tatoeba 10572389 small_snow, Spamster
+こうやって大人[おとな]{になっていく}んだ。 | This is what growing up is like. | آدم این‌طوری کم‌کم بزرگ می‌شود. | tatoeba 10999785 small_snow, end
+なんか天気[てんき]悪[わる]く{なってきた}ね。 | Looks like the weather's gotten worse, eh? | انگار هوا دارد خراب می‌شود، نه؟ | tatoeba 3174248 tommy_san, xorgy
+私[わたし]たちの世界[せかい]は、だんだん小[ちい]さ{くなってきている}。 | Our world is getting smaller and smaller. | دنیای ما دارد کم‌کم کوچک‌تر می‌شود. | tatoeba 166921 KK_kaku_, CK
+冬[ふゆ]が{近[ちか]づいてくる}。 | Winter is coming on. | زمستان دارد نزدیک می‌شود. | tatoeba 124389 small_snow, CM
+日[ひ]が長[なが]く{なってきた}。 | Days are getting longer. | روزها دارد بلندتر می‌شود. | tatoeba 10966952 bunbuku, CK
+# G-N4-061
+{なかなか}寝[ね]つけ{なかった}。 | I couldn't get to sleep. | هر کاری کردم خوابم نبرد. | tatoeba 199317 KK_kaku_, CK
+悪[わる]いクセは{なかなか}直[なお]ら{ない}。 | Bad habits are hard to break. | عادت بد به این آسانی ترک نمی‌شود. | tatoeba 10995313 KK_kaku_, CK
+咳[せき]が{なかなか}治[なお]ら{ない}んだ。 | I can't get rid of my cough. | سرفه‌ام خوب نمی‌شود که نمی‌شود. | tatoeba 9124673 bunbuku, CK
+車[くるま]のエンジンが、{なかなか}かから{ない}んだ。 | I can't get the car to start. | موتور ماشین روشن نمی‌شود که نمی‌شود. | tatoeba 149070 small_snow, CK
+彼[かれ]は英語[えいご]が{なかなか}覚[おぼ]えられ{ない}。 | English is not easy for him to learn. | او هر کاری می‌کند انگلیسی یاد نمی‌گیرد. | tatoeba 109750 KK_kaku_, voxbubnya
+この時[じ]期[き]にスイカは{なかなか}手[て]に入[はい]ら{ない}んだぞ。 | It's not easy to come by watermelons at this time of year. | این وقت سال هندوانه به این راحتی گیر نمی‌آید. | tatoeba 12049952 small_snow, CM
+# G-N4-062
+今日[きょう]は驚[おどろ]くこと{ばかり}。 | Today has been full of surprises. | امروز همه‌اش اتفاق‌های غیرمنتظره می‌افتد. | tatoeba 10076168 Sim5634, kedymera
+言[い]い訳[わけ]{ばかり}するなよ。 | Don't just keep making excuses. | همه‌اش بهانه نیاور. | tatoeba 174794 bunbuku, CK
+ここは、優[やさ]しい人[ひと]{ばかり}よ。 | Everyone is really nice here. | اینجا همه مهربان‌اند. | tatoeba 10793120 small_snow, end
+あのころはジャンクフード{ばかり}食[た]べてた。 | Back then, I only ate junk food. | آن روزها همه‌اش هله‌هوله می‌خوردم. | tatoeba 11038468 bunbuku, CK
+人[ひと]に頼[たよ]って{ばかり}じゃぁダメだよ。 | It's not good to always rely on others. | نباید همیشه به دیگران تکیه کنی. | tatoeba 10733131 small_snow, DJ_Saidez
+かわいそうにその少女[しょうじょ]は一[いち]日[にち]中[じゅう]泣[な]いて{ばかり}いた。 | The poor little girl did nothing but sob all day. | دختر بیچاره تمام روز فقط گریه می‌کرد. | tatoeba 226109 arnab, CM
+# G-N4-063
+彼[かれ]に来[く]る{かどうか}聞[き]いてみます。 | I'll ask him if he will come. | از او می‌پرسم که می‌آید یا نه. | tatoeba 118471 small_snow, CK
+それが本当[ほんとう]{かどうか}聞[き]いてみよう。 | Let's ask if it's true. | بیا بپرسیم راست است یا نه. | tatoeba 205839 small_snow, CK
+明日[あした]雨[あめ]が降[ふ]る{かどうか}わからない。 | I don't know if it'll rain tomorrow. | نمی‌دانم فردا باران می‌آید یا نه. | tatoeba 80349 wat, CK
+今夜[こんや]、行[い]ける{かどうか}わからないんだ。 | We're not sure we can come tonight. | نمی‌دانیم امشب می‌توانیم بیاییم یا نه. | tatoeba 171171 bunbuku, CK
+できる{かどうか}わからないけど、とりあえずやってみるよ。 | I don't know whether I can do it, but I'll try. | نمی‌دانم از پسش برمی‌آیم یا نه، ولی فعلاً امتحان می‌کنم. | tatoeba 892507 bunbuku, Scott
+サイズが合[あ]う{かどうか}、この新[あたら]しいスーツを着[き]てみて。 | Try on this new suit to see if it fits well. | این کت‌وشلوار نو را بپوش و ببین اندازه‌ات است یا نه. | tatoeba 1138945 bunbuku, CK
+# G-N4-064
+これは何[なん]{という}花[はな]ですか？ | What's this flower called? | اسم این گل چیست؟ | tatoeba 3481397 tommy_san, CK
+あれは何[なん]{という}鳥[とり]ですか。 | What's that bird? | اسم آن پرنده چیست؟ | tatoeba 229721 bunbuku, CK
+ここは何[なん]{という}通[とお]りですか。 | What's the name of this street, please? | اسم این خیابان چیست؟ | tatoeba 224327 bunbuku, autuno
+タトエバ{という}名前[なまえ]の日本人[にほんじん]の女[おんな]の子[こ]はいない。 | No Japanese girl is called Tatoeba. | هیچ دختر ژاپنی‌ای به اسم «تاتوئبا» وجود ندارد. | tatoeba 2238226 tommy_san, Amastan
+彼[かれ]は犬[いぬ]にポパイ{という}名前[なまえ]をつけた。 | He named his dog Popeye. | او اسم سگش را پاپای گذاشت. | tatoeba 12140886 bunbuku, CK
+おたくのワンちゃんは、なん{という}お名前[なまえ]ですか？ | What's the name of your dog? | اسم سگ شما چیست؟ | tatoeba 3362316 arnab, CK
+# G-N4-065
+彼[かれ]に待[ま]つ{ように言[い]って}下[くだ]さい。 | Tell him to wait. | لطفاً به او بگویید منتظر بماند. | tatoeba 118542 bunbuku, CK
+彼女[かのじょ]に行[い]かない{ようにと言[い]った}。 | I told her not to go. | به او گفتم نرود. | tatoeba 153364 small_snow, CK
+私[わたし]は暫[しばら]く待[ま]つ{ように言[い]われた}。 | I was told to wait for a while. | به من گفتند کمی منتظر بمانم. | tatoeba 156643 bunbuku, CK
+父[とう]さんにドアを開[あ]ける{ように頼[たの]まれた}。 | Dad asked me to open the door. | پدرم از من خواست در را باز کنم. | tatoeba 11199148 small_snow, DJ_Saidez
+彼[かれ]にすぐにここへ来[く]る{ように言[い]いなさい}。 | Tell him to come here at once. | به او بگو فوراً بیاید اینجا. | tatoeba 119089 small_snow, CK
+先生[せんせい]は私[わたし]に、できるだけたくさん本[ほん]を読[よ]む{ように言[い]った}。 | My teacher told me to read as much as I could. | معلم به من گفت هر چه می‌توانم بیشتر کتاب بخوانم. | tatoeba 1156897 bunbuku, CK
+# G-N4-066
+女[おんな]の子[こ]{しか}い{なかった}。 | There were only girls. | فقط دخترها بودند. | tatoeba 12882301 small_snow, DJ_Saidez
+フランス語[ご]{しか}知[し]ら{ない}の。 | I only know French. | فقط فرانسوی بلدم. | tatoeba 9748980 small_snow, CK
+パンダは中国[ちゅうごく]に{しか}い{ません}。 | Giant pandas live only in China. | پاندا فقط در چین هست. | tatoeba 197762 bunbuku, CK
+ほんの少[すこ]し{しか}フランス語[ご]は話[はな]せ{ない}よ。 | I can speak only a little French. | فقط خیلی کم می‌توانم فرانسوی حرف بزنم. | tatoeba 10049938 small_snow, CK
+部屋[へや]には、ベッドとテーブルとイス{しか}{なかった}。 | The room had only a bed, a table and chairs. | توی اتاق فقط تخت و میز و صندلی بود. | tatoeba 11365393 small_snow, CK
+すみません、本当[ほんとう]にこれだけ{しか}覚[おぼ]えてい{ない}んです。 | I'm sorry. That's really all I remember. | ببخشید، واقعاً فقط همین را یادم است. | tatoeba 2813869 tommy_san, CK
+# G-N4-067
+二[ふつ]日[か]{も}待[ま]ったんですよ。 | I waited for two days. | دو روز تمام منتظر ماندم. | tatoeba 12296733 small_snow, Miktsoanit
+ぼくはもう何[なん]年[ねん]{も}テニスやってない。 | I haven't played tennis in years. | سال‌هاست که تنیس بازی نکرده‌ام. | tatoeba 196334 KK_kaku_, CK
+そんなのもう何[なん]年[ねん]{も}前[まえ]のことよ。 | That was many years ago. | آن مال سال‌ها پیش است. | tatoeba 11821547 small_snow, ddnktr
+この本[ほん]は何[なん]度[ど]{も}読[よ]みました。 | I've read this book many times. | این کتاب را چندین بار خوانده‌ام. | tatoeba 160775 bunbuku, CK
+お兄[にい]ちゃんは、もう何[なん]年[ねん]{も}ロンドンに住[す]んでます。 | My older brother has been living in London for many years. | برادر بزرگم سال‌هاست که در لندن زندگی می‌کند. | tatoeba 11512835 small_snow, ddnktr
+そこなら、もう何[なん]年[ねん]{も}前[まえ]に行[い]ったよ。 | I've been there many years ago. | آنجا را سال‌ها پیش رفته‌ام. | tatoeba 11069736 small_snow, DJ_Saidez
+# G-N4-068
+一[いち]年[ねん]{に一[いち]度[ど]}やってるよ。 | I do it once a year. | سالی یک بار انجامش می‌دهم. | tatoeba 10138297 small_snow, CK
+年[ねん]{に何[なん]回[かい]}スキーに行[い]くの？ | How many times a year do you go skiing? | سالی چند بار به اسکی می‌روی؟ | tatoeba 9792366 bunbuku, CK
+週[しゅう]{に一度[いちど]}ここに集[あつ]まりましょう。 | Let's get together here once a week. | بیایید هفته‌ای یک بار اینجا جمع شویم. | tatoeba 1085893 bunbuku, CK
+月[つき]{に一[いち]度[ど]}、母[はは]に手紙[てがみ]を書[か]きます。 | I write to my mother once a month. | ماهی یک بار به مادرم نامه می‌نویسم. | tatoeba 1174310 bunbuku, CK
+一[いっ]週間[しゅうかん]{に何[なん]回[かい]}ぐらいスーパーへ買[か]い物[もの]に行[い]きますか？ | How many times a week do you go shopping at a supermarket? | هفته‌ای چند بار برای خرید به سوپرمارکت می‌روید؟ | tatoeba 232318 KK_kaku_, CK
+クリスマスは年[ねん]{に一[いち]度[ど]}しか来[こ]ない。 | Christmas only comes once a year. | کریسمس فقط سالی یک بار می‌آید. | tatoeba 2435147 tommy_san, CK
+# G-N4-069
+犬[いぬ]が入[はい]り{たがってる}よ。 | The dog wants in. | سگ می‌خواهد بیاید تو. | tatoeba 11683197 bunbuku, CK
+父[ちち]が会[あ]い{たがっています}。 | My dad would like to meet you. | پدرم می‌خواهد شما را ببیند. | tatoeba 10796446 small_snow, shekitten
+若者[わかもの]は、外国[がいこく]に行[い]き{たがる}。 | Young people are eager to go abroad. | جوان‌ها دوست دارند به خارج بروند. | tatoeba 148753 small_snow, Alkrasnov
+彼[かれ]はそこへ行[い]き{たがらなかっ}た。 | He was reluctant to go there. | او نمی‌خواست به آنجا برود. | tatoeba 113231 small_snow, CH
+マサルは英語[えいご]クラブに入[はい]り{たがっています}。 | Masaru wants to join the English Club. | ماسارو می‌خواهد عضو باشگاه انگلیسی شود. | tatoeba 1199763 bunbuku, CN
+子供[こども]は大人[おとな]のまねをし{たがる}ものです。 | Children want to act like grown-ups. | بچه‌ها دوست دارند از بزرگ‌ترها تقلید کنند. | tatoeba 11224388 bunbuku, CK
+# G-N4-070
+{知[し]りません}。 | I don't know. | نمی‌دانم. | tatoeba 127073 wat, fatih
+これ{知[し]ってた}？ | Did you know this? | این را می‌دانستی؟ | tatoeba 8736694 small_snow, CK
+そのホテルを{知[し]っています}か。 | Do you know that hotel? | آن هتل را می‌شناسید؟ | tatoeba 212589 bunbuku, CK
+おいしいレストラン{知[し]らない}？ | Do you know a good restaurant? | یک رستوران خوب سراغ نداری؟ | tatoeba 10800056 bunbuku, CK
+そのことについては何[なに]も{知[し]りません}。 | I don't know anything about that. | دربارهٔ آن هیچ چیز نمی‌دانم. | tatoeba 213170 bunbuku, _undertoad
+フランス語[ご]を話[はな]せる人[ひと]は、私[わたし]はほとんど{知[し]りません}。 | I know very few people who can speak French. | تقریباً کسی را نمی‌شناسم که فرانسوی بلد باشد. | tatoeba 5348251 pekerappo, CK
+# G-N4-071
+忘[わす]れない{ようにする}よ。 | I'll try to remember that. | سعی می‌کنم فراموش نکنم. | tatoeba 10465367 small_snow, CK
+ニュースは読[よ]まない{ようにし}てるんだ。 | I avoid reading the news. | سعی می‌کنم اخبار نخوانم. | tatoeba 9371054 small_snow, shekitten
+火[ひ]に近[ちか]づかない{ようにし}なさい。 | Stay away from the fire. | مواظب باش نزدیک آتش نشوی. | tatoeba 186752 KK_kaku_, CK
+ケンは早起[はやお]きをする{ようにして}いる。 | Ken makes it a rule to get up early. | کن سعی می‌کند زود بیدار شود. | tatoeba 1175826 bunbuku, CN
+もっと本[ほん]を読[よ]む{ようにし}ないとね。 | I need to read more books. | باید بیشتر کتاب بخوانم. | tatoeba 9524575 small_snow, Nylez
+パスポートをスーツケースに入[い]れない{ようにして}ください。 | Don't put your passport in your suitcase. | لطفاً مواظب باشید پاسپورت را توی چمدان نگذارید. | tatoeba 8869421 mochico, CK
+# G-N4-072
+子供[こども]らは、ソファーの上[うえ]でピョンピョンし{始[はじ]めた}。 | The children started jumping on the sofa. | بچه‌ها روی مبل شروع کردند به بالا و پایین پریدن. | tatoeba 11525046 small_snow, CK
+コンタクトレンズをつけ{始[はじ]めた}のは、いつですか？ | When did you start wearing contact lenses? | کِی شروع کردید به لنز گذاشتن؟ | tatoeba 8866513 bunbuku, CK
+雨[あめ]が{降[ふ]りはじめた}。 | The rain began to fall. | باران شروع شد. | tatoeba 189746 bunbuku, CK
+今[いま]にも雨[あめ]が{降[ふ]り出[だ]しそうだ}よ。 | It looks as if it's going to rain. | انگار همین الان باران می‌گیرد. | tatoeba 9753986 bunbuku, CK
+もう{食[た]べ始[はじ]めても}いいですか。 | May I start eating now? | می‌شود شروع کنم به خوردن؟ | tatoeba 194060 bunbuku, CK
+みんな、ワッと{笑[わら]い出[だ]した}。 | Everybody suddenly burst out laughing. | همه زدند زیر خنده. | tatoeba 11029188 small_snow, AlanF_US
+# G-N4-073
+{いつでも}来[き]て下[くだ]さい。 | Come and see me whenever you want to. | هر وقت خواستید بیایید. | tatoeba 228814 bunbuku, CK
+ここには{何[なん]でも}あるよ。 | This place has everything. | اینجا همه چیز هست. | tatoeba 224460 small_snow, CK
+私[わたし]は{どこにも}行[い]きたくない。 | I don't want to go anywhere. | نمی‌خواهم هیچ جا بروم. | tatoeba 159308 small_snow, CK
+聞[き]きたいことがあったら{何[なん]でも}聞[き]いてね。 | You can ask me anything you want. | اگر سؤالی داری، هر چه می‌خواهی بپرس. | tatoeba 9819602 small_snow, CK
+あなたが行[い]くところなら、{どこにでも}ついていきたいです。 | I want to follow you wherever you're going. | هر جا بروید، می‌خواهم دنبالتان بیایم. | tatoeba 10526922 small_snow, sacredceltic
+うちに電話[でんわ]をかけましたが、{誰[だれ]も}いませんでした。 | I called home, but no one was there. | به خانه زنگ زدم، ولی هیچ‌کس نبود. | tatoeba 11005001 KK_kaku_, CK
+# G-N4-074
+いい{と思[おも]う}よ。 | I think it's OK. | به نظرم خوب است. | tatoeba 10661807 small_snow, CK
+今日[きょう]は雨[あめ]になる{と思[おも]います}。 | I think it'll rain today. | فکر می‌کنم امروز باران می‌آید. | tatoeba 171704 small_snow, CK
+ネクタイどれがいい{と思[おも]う}？ | Which tie do you like best? | به نظرت کدام کراوات خوب است؟ | tatoeba 8567859 small_snow, CK
+あの人[ひと]は日本語[にほんご]の先生[せんせい]だ{と思[おも]います}。 | I think that person is a Japanese teacher. | فکر می‌کنم او معلم ژاپنی است. | tatoeba 10899511 small_snow, CK
+うまくいった{と思[おも]った}のに。 | I thought it went well. | فکر می‌کردم خوب پیش رفته، ولی نه. | tatoeba 2865901 tommy_san, CK
+学校[がっこう]までバスより電車[でんしゃ]のほうがはやい{と思[おも]います}。 | I think it's faster to get to school by train than by bus. | فکر می‌کنم تا مدرسه قطار از اتوبوس سریع‌تر است. | tatoeba 11003528 small_snow, CK
+# G-N4-075
+車[くるま]を買[か]{おうと思[おも]う}んだ。 | I'll buy a car. | دارم فکر می‌کنم ماشین بخرم. | tatoeba 9608376 bunbuku, CK
+ここにい{ようと思[おも]う}。 | I think I'll stay here. | فکر کنم همین‌جا بمانم. | tatoeba 11801342 small_snow, ddnktr
+外国[がいこく]に行[い]{こうと思[おも]っている}。 | I'm thinking of going abroad. | در فکرم که بروم خارج. | tatoeba 184819 small_snow, CK
+もっとお金[かね]をため{ようと思[おも]う}んだ。 | I'm going to save more money. | می‌خواهم بیشتر پول پس‌انداز کنم. | tatoeba 193348 bunbuku, CK
+明日[あした]、東京[とうきょう]へ行[い]ってこ{ようと思[おも]う}の。 | I have plans to go to Tokyo tomorrow. | در فکرم که فردا سری به توکیو بزنم. | tatoeba 980703 bunbuku, CN
+来年[らいねん]はカナダに行[い]{こうかと思[おも]ってます}。 | I'm thinking of going to Canada next year. | در فکرم که سال بعد به کانادا بروم. | tatoeba 78589 KK_kaku_, CN
+# G-N4-076
+ボストンに行[い]く{予定[よてい]な}んだ。 | I plan on going to Boston. | قرار است به بوستون بروم. | tatoeba 12362394 bunbuku, CK
+今年[ことし]の夏[なつ]はどこかへ行[い]く{予定[よてい]です}か。 | Are you going to go anywhere this summer? | قرار است تابستان امسال جایی بروید؟ | tatoeba 1034630 bunbuku, Swift
+どことどこへ行[い]く{予定[よてい]ですか}。 | Where are you going? | قرار است به کجاها بروید؟ | tatoeba 200943 small_snow, phrasemix
+僕[ぼく]はガールフレンドと一緒[いっしょ]にスキーに行[い]く{予定[よてい]です}。 | I plan to go skiing with my girlfriend. | قرار است با دوست‌دخترم به اسکی بروم. | tatoeba 82117 bunbuku, CK
+ボストンにはどれくらいいる{予定[よてい]な}の？ | How long you will be in Boston? | قرار است چقدر در بوستون بمانی؟ | tatoeba 3890542 bunbuku, CK
+あなたは何[なん]時[じ]にロンドンへ向[む]けて出発[しゅっぱつ]する{予定[よてい]ですか}。 | What time are you going to leave for London? | قرار است ساعت چند به لندن حرکت کنید؟ | tatoeba 232209 bunbuku, CK
+# G-N4-077
+何[なに]を食[た]べ{たらいいですか}。 | What should I eat? | چه بخورم؟ | tatoeba 187548 small_snow, CK
+どこに座[すわ]っ{たらいいですか}。 | Where should I sit? | کجا بنشینم؟ | tatoeba 200926 small_snow, CK
+駅[えき]へはどう行[い]け{ばいいですか}？ | How can I get to the station? | چطور باید به ایستگاه بروم؟ | tatoeba 1063463 bunbuku, CK
+チケットはどこで買[か]え{ばいいですか}？ | Where can I buy tickets? | بلیت را کجا باید بخرم؟ | tatoeba 10172153 bunbuku, CK
+何時[なんじ]にチェックインすれ{ばいいですか}。 | What time should I check in? | ساعت چند باید اتاق را تحویل بگیرم؟ | tatoeba 187449 bunbuku, Eldad
+明日[あした]の朝[あさ]、何時[なんじ]にロビーに集合[しゅうごう]すれ{ばいいですか}？ | What time should I come to the lobby tomorrow? | فردا صبح ساعت چند باید در لابی جمع شویم؟ | tatoeba 80543 KK_kaku_, CK
+# G-N4-078
+入[はい]っていい{かな}？ | May we enter? | می‌شود بیاییم تو؟ | tatoeba 10913682 small_snow, CK
+雨[あめ]になるの{かしら}？ | I wonder whether it'll rain. | یعنی باران می‌آید؟ | tatoeba 11031346 small_snow, CK
+どっちに行[い]けばいいの{かな}？ | Which way should I go? | یعنی باید از کدام طرف بروم؟ | tatoeba 9345734 bunbuku, CK
+マリカは日本[にほん]に行[い]ったことあるの{かな}？ | Has Marika ever visited Japan? | یعنی ماریکا تا حالا به ژاپن رفته؟ | tatoeba 10610818 small_snow, Amastan
+どうしたらお金持[かねも]ちになれるの{かしら}？ | How can I become rich? | یعنی چه کار کنم پولدار می‌شوم؟ | tatoeba 201588 bunbuku, CK
+この作業[さぎょう]、もうちょっとスピードアップできない{か}なあ。 | I wonder if we can speed up this process a bit more. | یعنی نمی‌شود این کار را کمی سریع‌تر کرد؟ | tatoeba 221892 KK_kaku_, CK
+# G-N4-079
+{ぜひ}来[き]てください。 | Do come by all means. | حتماً بیایید. | tatoeba 214003 bunbuku, CK
+今日[きょう]は{きっと}テストがあるよ。 | I bet we'll have a test today. | امروز حتماً امتحان داریم. | tatoeba 9419115 small_snow, CK
+次[つぎ]は{きっと}うまくいきますよ。 | Better luck next time. | دفعهٔ بعد حتماً خوب پیش می‌رود. | tatoeba 150213 bunbuku, CK
+{ぜひ}その映画[えいが]を見[み]てみたいです。 | I'd love to see the movie. | خیلی دلم می‌خواهد آن فیلم را ببینم. | tatoeba 214020 bunbuku, CK
+チケットが見[み]つからないんだよ。{きっと}落[お]としちゃったんだ。 | I can't find my ticket. I must've lost it. | بلیت پیدا نمی‌شود. حتماً انداخته‌امش جایی. | tatoeba 10672068 bunbuku, CK
+明日[あした]は雨[あめ]だって思[おも]ってるかもしれないけど、{きっと}晴[は]れるよ。 | You probably think it'll rain tomorrow, but it'll most likely be sunny. | شاید فکر کنی فردا باران می‌آید، ولی حتماً آفتابی است. | tatoeba 10568338 small_snow, DJ_Saidez
+# G-N4-080
+雨[あめ]{の場合[ばあい]}私[わたし]は行[い]かない。 | I won't go if it rains. | اگر باران بیاید، من نمی‌روم. | tatoeba 189576 small_snow, CK
+火事[かじ]{の場合[ばあい]}、階段[かいだん]を使[つか]いなさい。 | In case of a fire, use the stairs. | در صورت آتش‌سوزی، از پله استفاده کنید. | tatoeba 186683 bunbuku, CK
+雨天[うてん]{の場合[ばあい]に}はお電話[でんわ]下[くだ]さい。 | If it rains, call me. | در صورت بارانی بودن هوا، لطفاً تلفن کنید. | tatoeba 189517 bunbuku, saeb
+万一[まんいち]{の場合[ばあい]は}ここへ電話[でんわ]をください。 | In case of an emergency, phone me at this number. | در صورت پیش آمدن هر اتفاقی، لطفاً به این شماره زنگ بزنید. | tatoeba 81179 huizi99, CK
+雨天[うてん]{の場合[ばあい]}、試合[しあい]は中止[ちゅうし]となります。 | If it rains, the game will be called off. | در صورت بارش باران، مسابقه لغو می‌شود. | tatoeba 9011212 bunbuku, CK
+ご質問[しつもん]やご意見[いけん]があ{る場合[ばあい]は}、メールでご連絡[れんらく]ください。 | Please send us an email if you have any questions or comments. | اگر سؤال یا نظری دارید، لطفاً با ایمیل تماس بگیرید. | tatoeba 11574419 small_snow, megamanenm
+# G-N4-081
+時々[ときどき]寂[さび]しくなる{ことがある}んだ。 | I get lonely at times. | گاهی دلم می‌گیرد. | tatoeba 150441 bunbuku, CK
+そのドアは開[あ]いている{ことがある}んだ。 | The door is sometimes open. | آن در گاهی باز است. | tatoeba 212924 bunbuku, CK
+たまに感情[かんじょう]的[てき]になる{ことがあります}。 | I get emotional sometimes. | گاهی احساساتی می‌شوم. | tatoeba 9795400 small_snow, DJ_Saidez
+だれでも間違[まちが]いを犯[おか]す{ことがある}。 | Anybody can make a mistake. | هر کسی ممکن است اشتباه کند. | tatoeba 203165 bunbuku, CK
+生[なま]の鶏肉[とりにく]を食[た]べると、食[しょく]あたりする{ことがある}よ。 | Eating raw chicken can give you food poisoning. | اگر مرغ خام بخوری، ممکن است مسموم شوی. | tatoeba 10061601 small_snow, DJ_Saidez
+彼[かれ]は会話[かいわ]の最中[さいちゅう]に口[くち]を挟[はさ]む{ことがよくある}。 | He often breaks into the middle of a conversation. | او خیلی وقت‌ها وسط صحبت دیگران می‌پرد. | tatoeba 109043 bunbuku, CM
+# G-N4-082
+そんな{はずない}って。 | It can't be true. | امکان ندارد. | tatoeba 10834870 bunbuku, CK
+彼[かれ]が若[わか]い{はずがない}。 | He can't be young. | امکان ندارد او جوان باشد. | tatoeba 104574 bunbuku, CK
+正[ただ]しい{はずがない}よ。 | They can't be right. | امکان ندارد درست باشد. | tatoeba 11692639 bunbuku, CK
+あいつがそんなことする{はずない}よ。 | He cannot have done such a thing. | امکان ندارد او چنین کاری بکند. | tatoeba 10682570 small_snow, CK
+その噂[うわさ]が本当[ほんとう]の{はずない}よ。 | The rumor can't be true. | امکان ندارد آن شایعه راست باشد. | tatoeba 213364 bunbuku, CK
+ジェーンがそんなことを言[い]った{はずはない}。 | Jane cannot have said such a thing. | امکان ندارد جین چنین حرفی زده باشد. | tatoeba 216544 bunbuku, CN
+# G-N4-083
+{必要[ひつよう]ありません}。 | I don't need it. | لازم ندارم. | tatoeba 591675 bunbuku, CK
+行[い]く{必要[ひつよう]はない}よ。 | You don't have to go. | لازم نیست بروی. | tatoeba 8732426 small_snow, CK
+入院[にゅういん]する{必要[ひつよう]がありますか}。 | Do I have to be hospitalized? | لازم است بستری شوم؟ | tatoeba 122084 bunbuku, CK
+あなたのアドバイスが{必要[ひつよう]な}んです。 | I need your advice. | به راهنمایی شما نیاز دارم. | tatoeba 1035171 bunbuku, CK
+なぜ、これを学[まな]ぶ{必要[ひつよう]がある}のですか？ | Why do I need to learn this? | چرا لازم است این را یاد بگیرم؟ | tatoeba 11990849 bunbuku, CK
+外国[がいこく]に入国[にゅうこく]するにはパスポートが{必要[ひつよう]だ}よ。 | You need a passport to enter a foreign country. | برای ورود به کشور خارجی پاسپورت لازم است. | tatoeba 184814 bunbuku, CK
+# G-N4-084
+一行[いちぎょう]{おきに}書[か]きなさい。 | Write on every other line. | یک خط در میان بنویسید. | tatoeba 190636 small_snow, CK
+三[さん]ヶ月[かげつ]{ごとに}ボーナスがあるんだ。 | Every three months, I get a bonus. | هر سه ماه یک بار پاداش می‌گیرم. | tatoeba 11505791 small_snow, LimeGreenTeknii
+日[ひ]{ごとに}だんだん暖[あたた]かくなってきた。 | It is getting warmer every day. | هوا روزبه‌روز گرم‌تر می‌شود. | tatoeba 122932 KK_kaku_, CK
+一[いち]日[にち]{おきに}、入院[にゅういん]してる友達[ともだち]のお見舞[みま]いに行[い]ってるんです。 | I go to visit my friend in the hospital every other day. | یک روز در میان به عیادت دوستم در بیمارستان می‌روم. | tatoeba 9709499 bunbuku, CK
+あいつ、年取[としと]る{ごとに}どんどん頑固[がんこ]になってくな。 | As he gets older, he's getting more and more stubborn. | او هر سال که پیرتر می‌شود، لجبازتر می‌شود. | tatoeba 10171395 small_snow, AlanF_US
+この薬[くすり]は六[ろく]時間[じかん]{おきに}飲[の]んでください。 | Please take this medicine every six hours. | لطفاً این دارو را هر شش ساعت یک بار بخورید. | own
+# G-N4-085
+生[い]きて{てよかった！} | This is life! | چه خوب که زنده‌ام! | tatoeba 142841 small_snow, CK
+仕事[しごと]が見[み]つかっ{てよかった}ね。 | I'm glad you found a job. | چه خوب که کار پیدا کردی. | tatoeba 10625476 small_snow, CK
+オーストラリアに来[き]{てよかった}よ。 | I'm glad I came to Australia. | خوشحالم که به استرالیا آمدم. | tatoeba 11935865 bunbuku, CK
+夢[ゆめ]が叶[かな]っ{てよかったです}ね。 | I'm very pleased that your dream came true. | چه خوب که به آرزویتان رسیدید. | tatoeba 10270620 bunbuku, CK
+このお店[みせ]、近[ちか]くにあっ{て良[よ]かった}ね。 | I'm glad this shop is close to us. | چه خوب که این مغازه نزدیک است. | tatoeba 9308354 small_snow, DJ_Saidez
+僕[ぼく]のお母[かあ]さん、人[ひと]の気持[きも]ちがわかる人[ひと]{でよかった}。 | I'm glad my mother is a person who understands people's feelings. | خوشحالم که مادرم حال آدم‌ها را می‌فهمد. | tatoeba 10999809 small_snow, Winter
+# G-N4-086
+{足音[あしおと]がする}。 | I hear footsteps. | صدای پا می‌آید. | tatoeba 11588172 small_snow, CK
+ベルの{音[おと]がした}よ。 | I heard a bell ringing. | صدای زنگ آمد. | tatoeba 10802288 small_snow, CK
+ノックの{音[おと]がした}？ | Did you hear a knock? | صدای در زدن آمد؟ | tatoeba 11351792 small_snow, sharptoothed
+会[あ]ったことがあるような{気[き]がします}。 | I feel as if we've already met. | احساس می‌کنم قبلاً شما را دیده‌ام. | tatoeba 9634893 small_snow, sundown
+何[なに]かいいことがありそうな{気[き]がした}。 | I felt something good was about to happen. | احساس می‌کردم قرار است اتفاق خوبی بیفتد. | tatoeba 188148 bunbuku, CK
+このウインナーは魚肉[ぎょにく]ソーセージみたいな{味[あじ]がする}。 | This wiener has a taste similar to a fish sausage. | این سوسیس مزهٔ سوسیس ماهی می‌دهد. | tatoeba 11028014 KK_kaku_, tsole
+# G-N4-087
+彼[かれ]は金持[かねも]ち{に見[み]えた}。 | He looked like a rich man. | پولدار به نظر می‌رسید. | tatoeba 108159 bunbuku, CK
+私[わたし]何[なん]歳[さい]{に見[み]える}？ | How old do I look? | به نظرت چند ساله‌ام؟ | tatoeba 3587931 tommy_san, marshmallowcat
+あなたは日本人[にほんじん]{に見[み]えます}。 | You look Japanese. | شبیه ژاپنی‌ها هستید. | tatoeba 8555402 e4zh1nmcz, CK
+ピーターはとても若[わか]{く見[み]える}。 | Peter looks very young. | پیتر خیلی جوان به نظر می‌رسد. | tatoeba 197699 bunbuku, CN
+ジェーンはとても幸[しあわ]せそう{にみえる}。 | Jane looks very happy. | جین خیلی خوشحال به نظر می‌رسد. | tatoeba 216487 bunbuku, CN
+彼女[かのじょ]は若[わか]そう{に見[み]える}が、実際[じっさい]はあなたより年上[としうえ]です。 | She looks young, but actually she's older than you are. | او جوان به نظر می‌رسد، ولی در واقع از شما بزرگ‌تر است. | tatoeba 88849 bunbuku, CK
+# G-N4-088
+彼[かれ]は海[うみ]を{怖[こわ]がる}。 | He's afraid of the sea. | او از دریا می‌ترسد. | tatoeba 109015 bunbuku, CK
+{怖[こわ]がらなくて}もいいよ。 | You don't need to be scared. | لازم نیست بترسی. | tatoeba 10128927 small_snow, DJ_Saidez
+私[わたし]の娘[むすめ]はピアノを{ほしがっている}んだ。 | My daughter wants a piano. | دخترم پیانو می‌خواهد. | tatoeba 162556 bunbuku, CK
+{怖[こわ]がらないで}。何[なに]もしないから。 | Don't be afraid. I won't hurt you. | نترس. کاری‌ات ندارم. | tatoeba 3555520 arnab, Hybrid
+母[はは]は私[わたし]がテレビを見[み]るのを{嫌[いや]がる}んです。 | My mother doesn't like me watching TV. | مادرم خوشش نمی‌آید که من تلویزیون ببینم. | tatoeba 9468519 bunbuku, CK
+うちの猫[ねこ]ね、私[わたし]がフランス語[ご]を話[はな]すと{嫌[いや]がる}のよ。 | My cat doesn't like it when I speak French. | گربهٔ ما خوشش نمی‌آید که من فرانسوی حرف بزنم. | tatoeba 10791855 small_snow, shekitten
+# G-N4-089
+説明[せつめい]し{づらい}。 | It's hard to explain. | توضیحش سخت است. | tatoeba 12281023 small_snow, CK
+それは答[こた]え{づらい}質問[しつもん]ね。 | It's an embarrassing question. | جواب دادن به آن سؤال سخت است. | tatoeba 10768339 bunbuku, CK
+居[い]{づらかった}から、帰[かえ]ったんだ。 | I felt uncomfortable, so I left. | ماندن آنجا برایم سخت بود، برای همین برگشتم خانه. | tatoeba 12829854 small_snow, CK
+あいつが言[い]うことって、分[わ]かり{づらい}よなぁ。 | It's hard to understand what he's saying. | حرف‌های او را سخت می‌شود فهمید. | tatoeba 10668557 small_snow, AlanF_US
+雪[ゆき]深[ぶか]いところは歩[ある]き{づらい}って分[わ]かったよ。 | I found it difficult to walk in the deep snow. | فهمیدم که راه رفتن توی برف عمیق سخت است. | tatoeba 10465653 small_snow, CK
+とにかく、言[い]い{づらい}事[こと]を打[う]ち明[あ]けてくれてうれしいよ。 | Anyway, I'm glad you were able to broach this difficult subject. | به هر حال، خوشحالم که حرفی را که گفتنش سخت بود به من زدی. | tatoeba 200476 tommy__san, CM
+# G-N4-090
+行[い]く{の}はやめよう。 | Let's not go. | بیا نرویم. | tatoeba 3506622 arnab, CK
+一[ひと]人[り]で行[い]く{の}はいやです。 | I don't want to go alone. | دوست ندارم تنها بروم. | tatoeba 190490 bunbuku, CK
+この日[ひ]が来[く]る{の}をずっと待[ま]っていた。 | I've waited a long time for this day. | خیلی وقت بود منتظر رسیدن این روز بودم. | tatoeba 12167970 small_snow, CK
+人[ひと]をいじめる{の}はやめろ。 | Stop bullying people. | دست از اذیت کردن مردم بردار. | tatoeba 11022991 small_snow, CK
+ボストンに行[い]く{の}はよそうよ。 | Let's not go to Boston. | بیا به بوستون نرویم. | tatoeba 10711215 small_snow, CK
+毎日[まいにち]日本語[にほんご]を話[はな]す{こと}が大切[たいせつ]です。 | It is important to speak Japanese every day. | مهم است که هر روز ژاپنی حرف بزنید. | own
+# G-N4-091
+ドア{が開[あ]いた}。 | The door opened. | در باز شد. | tatoeba 201907 tommy__san, CK
+車[くるま]{を止[と]めて}。 | Stop the car. | ماشین را نگه دار. | tatoeba 2095019 bunbuku, CK
+コーヒーにミルク{を入[い]れた}。 | He put milk in his coffee. | توی قهوه‌اش شیر ریخت. | tatoeba 224929 bunbuku, CK
+長[なが]い間[あいだ]さがしていた本[ほん]{が見[み]つかった}。 | I found the book that I'd long been looking for. | کتابی که مدت‌ها دنبالش بودم پیدا شد. | tatoeba 125977 small_snow, CK
+カップにはちょっと水[みず]{が入[はい]って}いる。 | There is a little water in the cup. | توی فنجان کمی آب هست. | tatoeba 11753187 small_snow, ekenyon
+ドア{を開[あ]け}ようとしたけど、びくともしなかったよ。 | I tried to open the door, but it wouldn't budge. | خواستم در را باز کنم، ولی تکان نخورد. | tatoeba 11027322 small_snow, CK
+# G-N4-092
+本[ほん]は紙[かみ]{で出来[でき]ている}。 | Books are made out of paper. | کتاب از کاغذ ساخته شده. | tatoeba 81641 bunbuku, CM
+このテーブルは木[き]{でできている}。 | This table is made of wood. | این میز از چوب ساخته شده. | tatoeba 2180524 tommy_san, CK
+チーズはミルク{から作[つく]られる}。 | Cheese is made from milk. | پنیر از شیر درست می‌شود. | tatoeba 203038 bunbuku, CK
+バーボンはトウモロコシ{から作[つく]られる}。 | Bourbon is made from corn. | بوربون از ذرت درست می‌شود. | tatoeba 198409 bunbuku, CK
+カッテージチーズは何[なに]{からできてるか}教[おし]えて。 | Tell me what cottage cheese is made from. | بگو پنیر کاتیج از چه درست می‌شود. | tatoeba 11264736 small_snow, AlanF_US
+このハンカチは紙[かみ]{でできている}んです。 | This handkerchief is made of paper. | این دستمال از کاغذ است. | tatoeba 223305 bunbuku, CK
+# G-N4-093
+問題[もんだい]はお金[かね]がない{ということです}。 | The trouble is that we have no money. | مشکل این است که پول نداریم. | tatoeba 79848 small_snow, CM
+あなたが先生[せんせい]だ{ということを}知[し]っています。 | I know you're a teacher. | می‌دانم که شما معلم هستید. | tatoeba 161813 small_snow, CK
+もうこの案[あん]に決[き]まった{ということです}か。 | Do you mean that you have already decided on this plan? | یعنی دیگر همین طرح قطعی شد؟ | tatoeba 194483 small_snow, CK
+彼女[かのじょ]が英語[えいご]を上手[じょうず]に話[はな]せる{ということを}みんな知[し]っています。 | Everybody knows she can speak English well. | همه می‌دانند که او انگلیسی را خوب حرف می‌زند. | tatoeba 95521 bunbuku, CK
+決[けっ]して学[まな]ぶのに遅[おそ]すぎる{ということは}ない。 | It's never too late to learn. | برای یادگرفتن هیچ‌وقت دیر نیست. | tatoeba 138774 small_snow, CK
+誰[だれ]か他[ほか]の人[ひと]に聞[き]かなければいけない{ということだ}よ。 | You'll have to ask someone else. | یعنی باید از یک نفر دیگر بپرسی. | tatoeba 1230888 bunbuku, CK
+# G-N4-094
+彼[かれ]の父親[ちちおや]は外国[がいこく]にいる{と聞[き]いて}いる。 | I hear that his father is in another country. | شنیده‌ام پدرش خارج است. | tatoeba 1171856 bunbuku, CK
+あなたが来[く]る{って聞[き]いて}なかったよ。 | I didn't hear that you would come. | نشنیده بودم که می‌آیی. | tatoeba 8596302 small_snow, shekitten
+彼[かれ]はカエルを食[た]べる{って聞[き]い}てるよ。 | I hear that he eats frogs. | شنیده‌ام او قورباغه می‌خورد. | tatoeba 1463631 bunbuku, CK
+ドリアンは臭[くさ]いけど、体[からだ]にはとてもいい{と言[い]われています}。 | Durian stinks, but it's said to be very healthy. | دوریان بدبوست، ولی می‌گویند برای بدن خیلی خوب است. | tatoeba 10536813 small_snow, CK
+喫煙[きつえん]は体[からだ]に悪[わる]い{といわれています}。 | It is said that smoking is bad for your health. | می‌گویند سیگار برای بدن ضرر دارد. | tatoeba 182816 KK_kaku_, Milenka
+女性[じょせい]は男性[だんせい]より長生[ながい]きだ{と言[い]われている}。 | It is said that women live longer than men. | می‌گویند زن‌ها بیشتر از مردها عمر می‌کنند. | tatoeba 147242 small_snow, CM
+# G-N4-095
+コーヒー{でも}飲[の]みましょう。 | Let's have some coffee. | بیایید قهوه‌ای چیزی بخوریم. | tatoeba 10793082 small_snow, CK
+お茶[ちゃ]{でも}どうですか？ | How about some tea? | چایی چیزی میل دارید؟ | tatoeba 8875105 small_snow, CK
+散歩[さんぽ]{でも}しませんか。 | How about taking a walk? | نمی‌آیید برویم قدمی بزنیم؟ | tatoeba 169346 bunbuku, CK
+今夜[こんや]、映画[えいが]{でも}見[み]に行[い]かない？ | Would you like to go to a movie tonight? | امشب برویم فیلمی چیزی ببینیم؟ | tatoeba 171183 KK_kaku_, CK
+やることないなら本[ほん]{でも}読[よ]んだら？ | If you have nothing to do, why not read a book? | اگر کاری نداری، چطور است کتابی چیزی بخوانی؟ | tatoeba 4046041 tommy_san, CK
+よかったら今度[こんど]一緒[いっしょ]にご飯[はん]{でも}行[い]きませんか？ | Would it be okay if we went out to eat together this time? | اگر مایلید، دفعهٔ بعد با هم برویم غذایی چیزی بخوریم؟ | tatoeba 3479883 tommy_san, Sethlang
+# G-N4-096
+ファッション{とか}メイク{とか}興味[きょうみ]ある？ | Are you interested in fashion or make-up? | به مد و آرایش و این‌جور چیزها علاقه داری؟ | tatoeba 3577774 tommy_san, Huskion
+ライチ{とか}マンゴー{とか}そういうのが好[す]きです。 | The kind of things I like are lychee and mango. | از میوه‌هایی مثل لیچی و انبه خوشم می‌آید. | tatoeba 10141111 small_snow, tsp_2
+最近[さいきん]、本[ほん]{とか}雑誌[ざっし]{とか}全然[ぜんぜん]読[よ]んでないよ。 | I haven't been reading any books or magazines lately. | این اواخر اصلاً کتاب و مجله و این چیزها نخوانده‌ام. | tatoeba 1017958 bunbuku, WestofEden
+私[わたし]たちはサンドイッチやケーキ{など}を食[た]べた。 | We ate sandwiches, cake and so on. | ما ساندویچ و کیک و چیزهای دیگر خوردیم. | tatoeba 166510 bunbuku, CK
+彼[かれ]らはリンゴ、みかん、卵[たまご]{など}を売[う]っている。 | They sell apples, oranges, eggs, and so on. | آن‌ها سیب و نارنگی و تخم‌مرغ و مانند این‌ها می‌فروشند. | tatoeba 97588 arnab, CK
+味噌[みそ]、納豆[なっとう]{など}の発酵[はっこう]食品[しょくひん]は健康[けんこう]にいい。 | Fermented foods like miso and natto are good for your health. | غذاهای تخمیری مثل میسو و ناتو برای سلامتی خوب است. | tatoeba 11045396 KK_kaku_, pip
+# G-N4-097
+行[い]った{のは}昨日[きのう]{だよ}。 | It was yesterday that I went. | دیروز بود که رفتم. | tatoeba 11917855 bunbuku, CK
+手[て]に持[も]っている{のは}本[ほん]{です}。 | I have a book in my hand. | چیزی که توی دستم است کتاب است. | tatoeba 9696273 small_snow, CK
+私[わたし]ができる{のは}これだけ{だ}。 | This is all I can do. | تنها کاری که از دستم برمی‌آید همین است. | tatoeba 164151 bunbuku, CK
+私[わたし]の手[て]にかみついた{のは}あの犬[いぬ]{です}。 | It was that dog that bit my hand. | همان سگ بود که دستم را گاز گرفت. | tatoeba 163405 bunbuku, CK
+ほしかった{のは}お水[みず]なの{です}。 | What I wanted was water. | چیزی که می‌خواستم آب بود. | tatoeba 196282 KK_kaku_, WestofEden
+花[はな]を買[か]った{のは}、今日[きょう]おばあちゃんが来[く]るから{だよ}。 | I bought flowers because my grandmother is coming today for a visit. | گل خریدم، چون امروز مادربزرگ می‌آید. | tatoeba 11633834 small_snow, AlanF_US
+# G-N4-098
+遅[おく]れ{てすみません}。 | Forgive me for being late. | ببخشید که دیر کردم. | tatoeba 126710 small_snow, CK
+電話[でんわ]し{てくれてありがとう}。 | Thanks for calling. | ممنون که زنگ زدی. | tatoeba 124725 bunbuku, CK
+下手[へた]なフランス語[ご]{ですみません}。 | I'm sorry for my bad French. | ببخشید که فرانسوی‌ام خوب نیست. | tatoeba 11871026 small_snow, CK
+今夜[こんや]はお会[あ]いできなく{てごめんなさい}。 | I'm sorry that I can't meet up with you tonight. | ببخشید که امشب نمی‌توانم شما را ببینم. | tatoeba 11150503 bunbuku, DJ_Saidez
+くだらない話[はなし]を最後[さいご]まで聞[き]い{てくれてありがとう}。 | Thanks for listening to my pointless story until the end. | ممنون که حرف‌های بی‌سروته من را تا آخر گوش کردی. | tatoeba 10355886 small_snow, 58mph
+お母[かあ]さん、いつも迷惑[めいわく]ばかりかけ{てごめんなさい}。 | Mom, I'm sorry for always causing you trouble. | مامان، ببخش که همیشه به تو زحمت می‌دهم. | tatoeba 886104 bunbuku, CK
+# G-N4-099
+気[き]にする{な}よ。 | Don't worry about it! | اهمیت نده. | tatoeba 183269 wat, CK
+今[いま]そこに行[い]く{な}。 | Don't go there now. | الان آنجا نرو. | tatoeba 10465280 small_snow, CK
+人前[ひとまえ]でイチャイチャする{な}！ | Get a room! | جلوی مردم این‌قدر به هم نچسبید! | tatoeba 10648979 small_snow, Cabo
+読[よ]みたくないんなら、読[よ]む{な}。 | If you don't want to read, don't. | اگر نمی‌خواهی بخوانی، نخوان. | tatoeba 10624302 small_snow, AlanF_US
+人[ひと]が話[はな]しているときは、口[くち]をはさむ{な}。 | Don't interrupt when others are talking. | وقتی کسی حرف می‌زند، وسط حرفش نپر. | tatoeba 144682 small_snow, CK
+モスクにはおもちゃは持[も]っていく{な}。 | Don't take toys to the mosque. | به مسجد اسباب‌بازی نبر. | tatoeba 11495294 small_snow, Amastan
+# G-N4-100
+来[き]{ちゃだめだ}。 | You can't come. | نباید بیایی. | tatoeba 10908794 small_snow, OsoHombre
+やめ{ちゃダメ}。 | Don't quit. | نباید ول کنی. | tatoeba 2737333 e4zh1nmcz, CK
+どこにも行[い]っ{ちゃダメ}よ。 | Don't go anywhere. | نباید هیچ جا بروی. | tatoeba 11605306 small_snow, CK
+こういう本[ほん]は読[よ]ん{じゃダメな}の。 | Don't read books like this. | نباید این‌جور کتاب‌ها را بخوانی. | tatoeba 10175956 bunbuku, CK
+青[あお]のスイッチは触[さわ]っ{ちゃダメ}！ | Don't touch the blue switch! | نباید به کلید آبی دست بزنی! | tatoeba 11178888 small_snow, AlanF_US
+若[わか]いからってあんまり無理[むり]し{ちゃだめ}だよ。 | Just because you're young doesn't mean you should be exerting yourself that much. | چون جوانی، نباید زیادی به خودت فشار بیاوری. | tatoeba 2995152 tommy_san, end
+# G-N4-101
+そう思[おも]う{かい}？ | Do you think so? | این‌طور فکر می‌کنی؟ | tatoeba 213775 small_snow, CK
+それはそうと、今[いま]何[なん]時[じ]{だい}？ | What time is it, anyway? | راستی، الان ساعت چند است؟ | tatoeba 205484 bunbuku, CM
+ゴルフをしたことはある{かい}？ | Have you ever played golf? | تا حالا گلف بازی کرده‌ای؟ | tatoeba 219037 bunbuku, CK
+マイク、今[いま]の話[はなし]を聞[き]いた{かい}？ | Did you hear that, Mike? | مایک، این حرف را شنیدی؟ | tatoeba 195799 small_snow, AlanF_US
+今日[きょう]は一体[いったい]どうしたっていうん{だい}？ | What the hell is wrong with you today? | آخر امروز چه‌ات شده؟ | tatoeba 9573217 Sim5634, tsp_2
+もしもし、僕[ぼく]だけど、駅[えき]まで迎[むか]えに来[き]てくれない{かい}？ | Hello, it's me. Could you come pick me up at the station? | الو، منم. می‌آیی ایستگاه دنبالم؟ | tatoeba 193804 KK_kaku_, CK
+# G-N4-102
+そろそろパーティーをお開[ひら]きにする時間[じかん]{じゃないか}。 | It's about time we brought this party to an end, isn't it? | وقتش نشده مهمانی را تمام کنیم؟ | tatoeba 204470 bunbuku, CK
+それ高[たか]すぎ{じゃない}？ | Isn't that too expensive? | زیادی گران نیست؟ | tatoeba 13479050 Gardenia, CK
+いつも言[い]ってる{じゃないか}。 | I say it all the time. | همیشه که می‌گویم! | tatoeba 228724 bunbuku, CK
+パーティーは、終[お]わったん{じゃない}？ | I guess the party's over. | مهمانی تمام نشده؟ | tatoeba 12070436 small_snow, CK
+今日[きょう]はツイてないん{じゃない}？ | You're having a bad day, aren't you? | انگار امروز روی شانس نیستی، نه؟ | tatoeba 8855585 bunbuku, CK
+もうちょっとゆっくり話[はな]した方[ほう]がいいん{じゃない}？ | You should probably speak a little bit slower. | بهتر نیست کمی آرام‌تر حرف بزنی؟ | tatoeba 4751829 tommy_san, CK
+# G-N4-103
+御用[ごよう]は{ございません}か。 | Could I help you? | امری ندارید؟ | tatoeba 174240 bunbuku, CK
+何[なに]かご伝言[でんごん]は{ございます}か？ | May I take a message for him? | پیغامی دارید؟ | tatoeba 10119943 bunbuku, CK
+お荷物[にもつ]はいくつ{ございます}か。 | How much luggage do you have? | چند تا چمدان دارید؟ | tatoeba 227389 tommy__san, maaster
+伝言[でんごん]が{ございます}。 | You have a message. | یک پیغام دارید. | tatoeba 11542262 bunbuku, lukaszpp
+ほかにもご入用[いりよう]のものは{ございます}か？ | Is there anything else you need? | چیز دیگری هم لازم دارید؟ | tatoeba 10880249 small_snow, CK
+お預[あず]けになる荷物[にもつ]は{ございます}か。 | Do you have any bags to check? | چمدانی دارید که بخواهید تحویل بدهید؟ | tatoeba 226538 bunbuku, CK
+# G-N4-104
+{全然[ぜんぜん]}わかりませ{ん}。 | I have no idea. | اصلاً نمی‌فهمم. | tatoeba 140787 bunbuku, CK
+フランス語[ご]は{全然[ぜんぜん]}話[はな]せ{ない}。 | I don't know any French. | اصلاً فرانسوی بلد نیستم. | tatoeba 2291099 e4zh1nmcz, CK
+この本[ほん]は{全然[ぜんぜん]}おもしろく{ない}。 | This book isn't interesting at all. | این کتاب اصلاً جالب نیست. | tatoeba 219584 bunbuku, CK
+仕事[しごと]は{全然[ぜんぜん]}終[お]わって{ない}よ。 | The job isn't anywhere near done. | کار اصلاً تمام نشده. | tatoeba 11733336 bunbuku, CK
+僕[ぼく]は、{ぜんぜん}疲[つか]れていませ{ん}。 | I'm not tired at all. | من اصلاً خسته نیستم. | tatoeba 82156 small_snow, CK
+なんか{全然[ぜんぜん]}勉強[べんきょう]する気[き]になれ{ない}な。 | Somehow I just can't work up any desire to study. | نمی‌دانم چرا اصلاً حوصلهٔ درس خواندن ندارم. | tatoeba 2751833 tommy_san, Jesse
+# G-N4-105
+{それでも}よかった。 | Even so, it was nice. | با این حال خوب بود. | tatoeba 10914924 small_snow, terrywallwork
+一[いち]日[にち]{または}二日[ふつか]ください。 | Give me a day or two. | لطفاً یکی دو روز به من وقت بدهید. | tatoeba 8672817 small_snow, CK
+{それでも}、そこに行[い]ってみたい。 | Nevertheless, I want to go there. | با این حال، دلم می‌خواهد به آنجا بروم. | tatoeba 11619795 small_snow, lukaszpp
+ユーザー名[めい]{または}パスワードが間違[まちが]っています。 | Either your user name or password is incorrect. | نام کاربری یا رمز عبور اشتباه است. | tatoeba 3551547 tommy_san, mikecash
+電車[でんしゃ]は遅[おく]れたけど、{それでも}出勤[しゅっきん]時間[じかん]には間[ま]に合[あ]ったんだよ。 | The train was late, but I still got to work on time. | قطار تأخیر داشت، ولی با این حال به‌موقع به سر کار رسیدم. | tatoeba 8944400 bunbuku, CK
+謝[あやま]ったんだけど、{それでも}僕[ぼく]と喋[しゃべ]ってくれないんだ。 | I apologized, but even then she wouldn't speak to me. | عذرخواهی کردم، ولی با این حال با من حرف نمی‌زند. | tatoeba 10569651 bunbuku, CK
