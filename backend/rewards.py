@@ -158,7 +158,7 @@ SEASONAL = ["new_year_cat", "sakura_season", "summer_festival", "tsukimi_cat", "
 TSUKIMI = {date(2026, 9, 25), date(2027, 9, 15), date(2028, 10, 3), date(2029, 9, 22), date(2030, 9, 12),
            date(2031, 10, 1), date(2032, 9, 19)}       # the harvest moon (中秋の名月)
 APP_BIRTHDAY = (4, 30)                                # the app's first day, 2026-04-30
-SCREENS = {"home", "review", "quiz", "stats", "settings"}
+SCREENS = {"home", "learn", "quiz", "words", "me"}      # the five tabs (Explorer)
 TRIAL = dict(level="N1", total=100, secs=5, pct=95)   # Maneki Legend's Final Trial
 PHOENIX_LEVELS = (1, 3, 10, 25)        # rescues for each level of Phoenix Cat
 

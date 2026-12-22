@@ -66,9 +66,10 @@ export const api = {
   channelCheck: () => post('/channel/check'),
   channelPreview: () => get('/channel/preview'),
   // words
-  words: ({ level, topic, search, mine = false, limit = 50, offset = 0 } = {}) => {
+  words: ({ level, topic, search, mine = false, fix = false, limit = 50, offset = 0 } = {}) => {
     const p = new URLSearchParams()
     if (mine)           p.set('mine', '1')
+    if (fix)            p.set('fix', '1')
     if (level)          p.set('level',  level)
     if (topic != null)  p.set('topic',  topic)
     if (search)         p.set('search', search)
@@ -102,14 +103,12 @@ export const api = {
   addReview:   (word_id, tomorrow = false) => post('/review/add', { word_id, tomorrow }),
 
   // personal words
-  myWords:     ()                        => get('/mywords'),
   addMyWord:   (word, reading, meaning)  => post('/mywords', { word, reading, meaning }),
   delMyWord:   (id)                      => del(`/mywords/${encodeURIComponent(id)}`),
 
   // quiz
   quizStart:  ({ level, topic = null, total = 10, mode = 'meaning', missed_only = false, time_limit = 0, trial = false, rescue = false, test = null, today = false, around = null }) =>
                 post('/quiz/start', { level, topic, total, mode, missed_only, time_limit, trial, rescue, test, today, around }),
-  refillHearts: () => post('/hearts/refill'),
   botInfo:    () => get('/bot/info'),
   quizAnswer: (answer, { timed_out = false, ms = null } = {}) => post('/quiz/answer', { answer, timed_out, ms }),
   quizStop:   ()       => post('/quiz/stop'),
@@ -123,7 +122,6 @@ export const api = {
 
   // badges and streak rescue
   badges:      () => get('/badges'),
-  payRescue:   () => post('/rescue/pay'),
   // small things only the app sees (cat taps, tracks, screens…); never blocks or throws
   event:       (name, value = '', tier = 0) => post('/events', { name, value: String(value), tier }).catch(() => {}),
 
@@ -159,6 +157,7 @@ export const api = {
   grammarPoint:  (id)                 => get(`/grammar/points/${encodeURIComponent(id)}`),
 
   // stats
+  learn:       () => get('/learn'),
   stats:       () => get('/stats'),
   leaderboard: () => get('/leaderboard'),
   reset:       () => post('/reset'),

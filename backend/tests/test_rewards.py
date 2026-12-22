@@ -451,7 +451,7 @@ def test_rescue_message_in_the_morning(client, user, clock, at):
     assert messages(client, uid) == []
     at("09:00")
     m = messages(client, uid)
-    assert len(m) == 1 and "save it today" in m[0] and "Speed Mode" in m[0] and "120" in m[0]
+    assert len(m) == 1 and "save it today" in m[0] and "Speed Mode" in m[0] and "paw" not in m[0]
 
 
 def test_nap_message_in_persian(client, user, clock, at):

@@ -1,4 +1,4 @@
-// The Badges room on the Progress screen: your rank and wallet, the badges you're
+// The medal shelf, opened from the Me tab: how many you have, the ones you're
 // closest to, one collection at a time (tabs), and the Maneki Legend at the end.
 // Tap any badge for details.
 import { createPortal } from 'react-dom'
@@ -6,8 +6,8 @@ import { Suspense, useEffect, useRef, useState } from 'react'
 import { Medal3D, preload3D, coinSize, showBadges } from './BadgePopup'
 import { useT } from '../i18n'
 import BadgeArt, { Glyph } from './BadgeArt'
-import { FAMILIES, FAMILY_NAMES, RANKS, badgeText } from './badges'
-import { Art } from '../art'
+import { FAMILIES, FAMILY_NAMES, badgeText } from './badges'
+import Icon from '../Icon'
 import { useOpenLevels, LevelTag } from '../levels'
 import { FAMILY_RIBBON, BADGE_FAMILY } from './frames'
 import { useBack, askConfirm } from '../hooks/useTelegram'
@@ -42,7 +42,7 @@ function Detail({ id, data, onClose }) {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
-  useBack(onClose)                  // Telegram's back closes the badge, not Progress
+  useBack(onClose)                  // Telegram's back closes the badge, not the shelf
   const when = own && new Date(own.at * 1000).toLocaleDateString(lang === 'fa' ? 'fa-IR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
   return createPortal(   // on <body>: the screen's slide-in would put it under the tab bar
     <div className="bp-backdrop" onClick={onClose}>
@@ -98,54 +98,20 @@ function SecretArt({ size = 64 }) {
   )
 }
 
-// badges needed for each rank (backend RANKS)
-const RANK_AT = { kitten: 0, street_cat: 3, house_cat: 10, ninja: 20, shogun: 35 }
-const LADDER = Object.keys(RANK_AT)
 const pct = (v, g) => `${Math.max(0, Math.min(100, (v / g) * 100))}%`
 
-// Rank stamp, the bar to the next rank, and the wallet in one card
-function RankHero({ data, earned, total }) {
-  const { t, lang, num } = useT()
+// How many medals you have, and the Nap Days that protect your streak
+function ShelfHero({ data, earned, total }) {
+  const { t, num, ratio } = useT()
   const [help, setHelp] = useState(false)
-  const rank = data.rank || { id: 'kitten', count: earned, next: null }
-  const name = id => RANKS[id]?.[lang] || id
-  const from = RANK_AT[rank.id] ?? 0
-  const step = LADDER.indexOf(rank.id)
   return (
-    <div className={`room-hero rank-${rank.id}`}>
-      <div className="room-rank">
-        <span className="rank-portrait" aria-hidden="true">
-          <Art id={`rank_${rank.id}`} size={84} />
-          <span className="rank-seal jp" lang="ja">{RANKS[rank.id]?.jp}</span>
-        </span>
-        <div className="rank-text">
-          <span className="room-kicker">{t('rankLabel')}</span>
-          <b>{name(rank.id)}</b>
-          {rank.next ? (
-            <>
-              <span className="room-bar" aria-hidden="true"><span style={{ width: pct(rank.count - from, rank.next.at - from) }} /></span>
-              <span className="room-sub">{t('rankNext', name(rank.next.id), num(rank.next.at - rank.count))}</span>
-            </>
-          ) : <span className="room-sub">{t('rankTop')}</span>}
-        </div>
-      </div>
-      {step >= 0 && (
-        <ol className="rank-ladder" aria-label={t('rankLabel')}>
-          {LADDER.map((r, i) => (
-            <li key={r} className={i < step ? 'is-past' : i === step ? 'is-now' : ''} title={name(r)}>
-              <Art id={`rank_${r}`} size={34} className="ladder-art" />
-              <span className="jp" lang="ja">{RANKS[r].jp}</span>
-            </li>
-          ))}
-        </ol>
-      )}
+    <div className="room-hero">
       <div className="room-stats">
-        <div><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M8 2h5l2 8h-5zM20 2h-5l-2 8h5z" fill="#2dd4bf" stroke="#1d2a33" strokeWidth="1.4" strokeLinejoin="round" /><circle cx="14" cy="18" r="8" fill="#f5c84c" stroke="#1d2a33" strokeWidth="1.6" /><path d="M14 13.5l1.3 2.7 3 .4-2.2 2 .6 3-2.7-1.5-2.7 1.5.6-3-2.2-2 3-.4z" fill="#fff6d6" /></svg><b>{num(earned)}<small>{lang === 'fa' ? ' از ' : '/'}{num(total)}</small></b><span>{t('badgesTitle')}</span></div>
-        <div><Glyph id="paw_points" size={28} /><b>{num(data.paw)}</b><span>{t('pawPoints')}</span></div>
-        <div><Glyph id="nap_icon" size={28} /><b>{num(data.naps)}</b><span>{t('napDays')}</span></div>
+        <div><Icon name="trophy" size={30} /><b>{ratio(earned, total)}</b><span>{t('badgesTitle')}</span></div>
+        <div><Glyph id="nap_icon" size={30} /><b>{num(data.naps)}</b><span>{t('napDays')}</span></div>
       </div>
-      <button className="room-help" aria-expanded={help} onClick={() => setHelp(h => !h)}>{t('walletHow')}</button>
-      {help && <p className="room-help-text">{t('walletHelp')}</p>}
+      <button className="room-help" aria-expanded={help} onClick={() => setHelp(h => !h)}>{t('napHow')}</button>
+      {help && <p className="room-help-text">{t('napHelp')}</p>}
     </div>
   )
 }
@@ -290,7 +256,7 @@ export default function BadgeShelf({ data, onStartQuiz }) {
   return (
     <section className="shelf room" aria-labelledby="shelf-title">
       <h2 id="shelf-title" className="group-title">{t('badgesTitle')}</h2>
-      <RankHero data={data} earned={earned} total={ids.length} />
+      <ShelfHero data={data} earned={earned} total={ids.length} />
       <AlmostThere data={data} ids={ids} onOpen={setOpen} />
 
       <h3 className="room-title">{t('collections')}</h3>

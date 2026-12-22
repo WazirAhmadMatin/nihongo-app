@@ -4,14 +4,11 @@ import { useState, useRef, useEffect } from 'react'
 import { Example, Seg } from '../levels'
 import { rescueTask } from '../badges/RescueCard'
 import { OutOfHearts } from './Hearts'
-import { Art } from '../art'
 import { useT, meaningOf, exampleOf } from '../i18n'
 import ResultCat from './ResultCat'
 import { Confetti, CountUp } from './Reveal'
 import { music } from '../music'
 import { api } from '../api'
-import { timerMode } from '../badges/badges'
-import { PAW_FROM } from '../paw'
 import CatSprite from '../CatSprite'
 import WordVoice from '../WordVoice'
 import AnimeButton from '../AnimeLines'
@@ -21,32 +18,6 @@ import ResultTicket from './ResultTicket'
 import { navigate } from '../hooks/useTelegram'
 import Jp from '../grammar/Jp'
 import '../grammar/grammar.css'
-
-// What the quiz paid in paw points: score, then the bonus (or cut) for its length and timer
-function PawEarned({ paw, total, secs, pct, have, refillCost, stopped }) {
-  const { t, num, lang } = useT()
-  const sign = n => (n > 0 ? '+' : n < 0 ? '−' : '±') + num(Math.abs(n))
-  if (!paw) return (
-    <div className="paw-earned is-none rv" style={{ '--d': '.95s' }} role="status">
-      <CatSprite name="oops" once size={76} />
-      <div><b>{stopped ? t('pawStopped') : t('pawNone', PAW_FROM)}</b><span>{t('pawNoneSub')}</span></div>
-    </div>
-  )
-  return (
-    <div className="paw-earned rv" style={{ '--d': '.95s' }} role="status">
-      <CatSprite name={pct >= 80 ? 'dance' : 'jump'} size={76} />
-      <div>
-        <b><Art id="icon_paw" size={22} />{t('plusPaw', num(paw.points))}</b>
-        <ul className="paw-math">
-          <li><span>{t('pawScore', num(pct))}</span><i>{num(paw.base)}</i></li>
-          <li><span>{t('nQuestions', total)}</span><i>{sign(paw.length)}</i></li>
-          <li><span>{timerMode(secs, lang).name}</span><i>{sign(paw.speed)}</i></li>
-        </ul>
-        {have != null && <span className="paw-have">{t('pawHave', num(have), num(refillCost))}</span>}
-      </div>
-    </div>
-  )
-}
 
 const secs = ms => Math.max(1, Math.round(ms / 1000))        // whole seconds, never a fraction
 
@@ -253,7 +224,7 @@ async function shareScore(s, t) {
   api.event('share')
 }
 
-export default function QuizEnd({ summary, rewards, paw, pawTotal, onAgain, onReset, onRescueNext, onHome, trial = false, test = null, outOfHearts = null, onRefilled, hearts = null, level = null, planDone = false }) {
+export default function QuizEnd({ summary, rewards, onAgain, onReset, onRescueNext, onHome, trial = false, test = null, outOfHearts = null, hearts = null, level = null, planDone = false }) {
   const s = summary
   const { t, num, lang } = useT()
   const of = n => (lang === 'fa' ? ` از ${num(n)}` : `/${num(n)}`)   // the small half of "8/10"
@@ -289,7 +260,7 @@ export default function QuizEnd({ summary, rewards, paw, pawTotal, onAgain, onRe
   return (
     <div className={`screen reveal ${s.pct >= 60 ? 'is-win' : 'is-lose'}`}>
       {s.pct >= 60 && <Confetti count={s.pct >= 80 ? 48 : 26} />}
-      {s.total > 0 && <ResultTicket s={s} hearts={hearts} paw={s.stopped ? null : paw} level={level} onShare={() => shareScore(s, t)} />}
+      {s.total > 0 && <ResultTicket s={s} hearts={hearts} level={level} onShare={() => shareScore(s, t)} />}
       <div className="reveal-hero is-small">
         <ResultCat win={s.pct >= 60} mood={mood} />
       </div>
@@ -305,10 +276,6 @@ export default function QuizEnd({ summary, rewards, paw, pawTotal, onAgain, onRe
 
       {mistakes.length > 0 && <ToRemember words={mistakes} />}
 
-      {/* no paw points: the "score 75%" card only helps when it was close */}
-      {s.total > 0 && (paw || s.pct >= 50) && <PawEarned paw={s.stopped ? null : paw} stopped={s.stopped} total={s.total} secs={s.time_limit || 0} pct={s.pct}
-        have={pawTotal} refillCost={outOfHearts?.refill_cost ?? 100} />}
-
       {test && (
         <div className={`rescue-note test-note rv ${test.passed ? 'is-pass' : ''}`} style={{ '--d': '.95s' }} role="status">
           <b>{test.passed ? t('testPass', test.level) : t('testFail', num(test.pct), num(test.need))}</b>
@@ -316,7 +283,7 @@ export default function QuizEnd({ summary, rewards, paw, pawTotal, onAgain, onRe
         </div>
       )}
 
-      {outOfHearts && <OutOfHearts hearts={outOfHearts} ended onRefilled={onRefilled} />}
+      {outOfHearts && <OutOfHearts hearts={outOfHearts} ended />}
 
       {rewards?.rescue && (
         <div className="rescue-note rv" style={{ '--d': '.95s' }} role="status">

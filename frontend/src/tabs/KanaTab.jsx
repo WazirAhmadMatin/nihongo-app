@@ -5,7 +5,6 @@ import { api } from '../api'
 import { useT } from '../i18n'
 import { useMe } from '../levels'
 import { useFocus, useLeaveGuard, useBack, confirmLeave } from '../hooks/useTelegram'
-import { Art } from '../art'
 import Icon from '../Icon'
 import { Confetti } from '../quiz/Reveal'
 import QuizQuestionButton from '../quiz/QuizQuestionButton'
@@ -512,7 +511,6 @@ function Done({ L, r, o, onDone, onNext, onAgain, onFinished }) {
         <p className="k-eyebrow">{s.learnedNow}</p>
         <div className="a-recap jp" lang="ja">{L.items.map(it => <button key={it.k} onClick={() => sayItem(it)}>{it.k}<small><Sound it={it} /></small></button>)}</div>
       </>}
-      {r.paw_earned > 0 && <p className="paw-earned"><Art id="icon_paw" size={20} /> {s.paw(num(r.paw_earned))}</p>}
       {finishedAll ? <button className="btn" onClick={onFinished}>{s.startWords}</button>
         : passed && nextOpen && <button className="btn" onClick={() => onNext(after.id)}>{s.nextLesson}: {after.title[lang]}</button>}
       {!passed && <button className="btn" onClick={onAgain}>{s.tryAgain}</button>}

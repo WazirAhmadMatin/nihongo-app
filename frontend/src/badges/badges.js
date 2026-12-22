@@ -73,10 +73,10 @@ const B = {
   phoenix_master:    ['Phoenix Master', '不死鳥の王', 'Own Phoenix Cat level 3, Never Give Up and Dragon Cat.', 'استاد ققنوس', 'سطح ۳ گربهٔ ققنوس، تسلیم‌ناپذیر و گربهٔ اژدها را داشته باشید.'],
   shadow_cat:        ['Shadow Cat', '影ねこ', 'Own Night Owl, Early Bird and Hundred-Day Cat.', 'گربهٔ سایه', 'شب‌بیدار، سحرخیز و گربهٔ صدروزه را داشته باشید.'],
   sensei_cat:        ['Sensei Cat', '先生ねこ', 'Own Elephant Cat, Topic Master and Scholar Cat.', 'گربهٔ استاد', 'گربهٔ فیل، استاد موضوع و گربهٔ دانشمند را داشته باشید.'],
-  festival_cat:      ['Festival Cat', 'まつりねこ', 'Earn 4 season badges in one year.', 'گربهٔ جشن', 'در یک سال ۴ نشان فصلی بگیرید.'],
-  trickster_cat:     ['Trickster Cat', 'いたずらねこ', 'Own three secret badges, all about mischief.', 'گربهٔ شیطون', 'سه نشان مخفیِ شیطنت را داشته باشید.'],
-  night_king:        ['Night King', 'よるのおう', 'Own three secret badges of the night.', 'پادشاه شب', 'سه نشان مخفیِ شب را داشته باشید.'],
-  lucky_charm:       ['Lucky Charm', 'おまもり', 'Own three secret badges of luck.', 'طلسم شانس', 'سه نشان مخفیِ شانس را داشته باشید.'],
+  festival_cat:      ['Festival Cat', 'まつりねこ', 'Earn 4 season medals in one year.', 'گربهٔ جشن', 'در یک سال ۴ مدال فصلی بگیرید.'],
+  trickster_cat:     ['Trickster Cat', 'いたずらねこ', 'Own three secret medals, all about mischief.', 'گربهٔ شیطون', 'سه مدال مخفیِ شیطنت را داشته باشید.'],
+  night_king:        ['Night King', 'よるのおう', 'Own three secret medals of the night.', 'پادشاه شب', 'سه مدال مخفیِ شب را داشته باشید.'],
+  lucky_charm:       ['Lucky Charm', 'おまもり', 'Own three secret medals of luck.', 'طلسم شانس', 'سه مدال مخفیِ شانس را داشته باشید.'],
 
   // ── wave 4 ──
   new_year_cat:      ['New Year Cat', 'おしょうがつ', 'Study on January 1.', 'گربهٔ سال نو', 'در اول ژانویه بخوانید.'],
@@ -112,11 +112,11 @@ const B = {
   crazy_cat_lover:   ['Crazy Cat Lover', 'ねこまみれ', 'Saw 200 different result cats.', 'دیوانهٔ گربه', '۲۰۰ گربهٔ مختلف در صفحهٔ نتیجه دیدید.'],
   silent_study:      ['Silent Study', 'しずか', 'Finished 20 quizzes with the sound off.', 'مطالعهٔ بی‌صدا', '۲۰ آزمونک را با صدای خاموش تمام کردید.'],
   panic_lover:       ['Panic Lover', 'ドキドキ', 'Heard all 6 panic tracks in Flash Mode.', 'عاشق هیجان', 'هر ۶ آهنگ پرهیجان حالت برق را شنیدید.'],
-  pet_the_cat:       ['Pet the Cat', 'なでなで', 'Tapped the home cat 10 times.', 'نوازش گربه', 'گربهٔ صفحهٔ خانه را ۱۰ بار لمس کردید.'],
-  annoyed_cat:       ['Annoyed Cat', 'おこった', 'Tapped the home cat 50 times.', 'گربهٔ کلافه', 'گربهٔ صفحهٔ خانه را ۵۰ بار لمس کردید.'],
+  pet_the_cat:       ['Pet the Cat', 'なでなで', 'Tapped the cat on Today 10 times.', 'نوازش گربه', 'گربهٔ صفحهٔ «امروز» را ۱۰ بار لمس کردید.'],
+  annoyed_cat:       ['Annoyed Cat', 'おこった', 'Tapped the cat on Today 50 times.', 'گربهٔ کلافه', 'گربهٔ صفحهٔ «امروز» را ۵۰ بار لمس کردید.'],
   detective:         ['Detective', 'たんてい', 'Looked into 50 answers in the result analysis.', 'کارآگاه', '۵۰ پاسخ را در تحلیل نتیجه باز کردید.'],
   night_mode:        ['Night Mode', 'よる', 'Used dark mode on 7 days.', 'حالت شب', 'در ۷ روز از حالت تیره استفاده کردید.'],
-  explorer:          ['Explorer', 'たんけんか', 'Opened every screen of the app in one day.', 'کاشف', 'در یک روز همهٔ صفحه‌های برنامه را باز کردید.'],
+  explorer:          ['Explorer', 'たんけんか', 'Opened all five tabs in one day.', 'کاشف', 'در یک روز هر پنج بخش برنامه را باز کردید.'],
   analyst:           ['Analyst', 'ぶんせき', 'Opened the result analysis 30 times.', 'تحلیلگر', '۳۰ بار تحلیل نتیجه را باز کردید.'],
   rewind:            ['Rewind', 'まきもどし', 'Tapped the time chart 10 times.', 'عقب‌گرد', '۱۰ بار روی نمودار زمان زدید.'],
   same_mistake:      ['Same Mistake', 'またか', 'Got the same word wrong 5 times.', 'باز همان اشتباه', 'یک واژه را ۵ بار اشتباه زدید.'],
@@ -126,10 +126,10 @@ const B = {
   regular:           ['Regular', 'じょうれん', 'Opened the app 100 times.', 'مشتری همیشگی', '۱۰۰ بار برنامه را باز کردید.'],
   habit_cat:         ['Habit Cat', 'しゅうかん', 'Started studying at the same hour 7 days in a row.', 'گربهٔ عادت', '۷ روز پیاپی در یک ساعت ثابت شروع به خواندن کردید.'],
   first_anniversary: ['First Anniversary', 'いっしゅうねん', 'Used the app for a whole year.', 'اولین سالگرد', 'یک سال کامل با برنامه بودید.'],
-  maneki_legend:     ['Maneki Legend', '招き猫の伝説', 'Own every combo badge, Lightning Cheetah, Unbroken Thread, Year of the Cat, N1 Graduate and Iron Paws level 2. Then pass the Final Trial: 100 N1 questions in Flash Mode with 95% or more. One try a month.', 'افسانهٔ مانکی', 'همهٔ نشان‌های ترکیبی، یوز صاعقه، نخ پاره‌نشده، سال گربه، فارغ‌التحصیل N1 و سطح ۲ پنجه‌های آهنی را داشته باشید. بعد در آزمون نهایی قبول شوید: ۱۰۰ سؤال N1 در حالت برق با ۹۵٪ یا بیشتر. ماهی یک بار.'],
+  maneki_legend:     ['Maneki Legend', '招き猫の伝説', 'Own every combo medal, Lightning Cheetah, Unbroken Thread, Year of the Cat, N1 Graduate and Iron Paws level 2. Then pass the Final Trial: 100 N1 questions in Flash Mode with 95% or more. One try a month.', 'افسانهٔ مانکی', 'همهٔ مدال‌های ترکیبی، یوز صاعقه، نخ پاره‌نشده، سال گربه، فارغ‌التحصیل N1 و سطح ۲ پنجه‌های آهنی را داشته باشید. بعد در آزمون نهایی قبول شوید: ۱۰۰ سؤال N1 در حالت برق با ۹۵٪ یا بیشتر. ماهی یک بار.'],
 }
 
-// Locked secret badges show "???" and a riddle instead of their name and hint
+// Locked secret medals show "???" and a riddle instead of their name and hint
 export const SECRET_RIDDLE = {
   butterfingers: ['Oops…', 'اوه…'], lucky_cat: ['Just in time…', 'درست به‌موقع…'], dj_cat: ['Every beat…', 'همهٔ ضرب‌ها…'],
   night_marathon: ['When the town sleeps…', 'وقتی شهر خواب است…'], comeback_kid: ['Slow start, strong finish…', 'شروع آرام، پایان قوی…'],
@@ -147,18 +147,7 @@ export const SECRET_RIDDLE = {
   first_anniversary: ['Has it been a year?', 'یک سال گذشت؟'],
 }
 
-// Ranks by how many badges you own
-export const RANKS = {
-  kitten:     { en: 'Kitten', fa: 'بچه‌گربه', jp: '子猫' },
-  street_cat: { en: 'Street Cat', fa: 'گربهٔ کوچه', jp: 'のらねこ' },
-  house_cat:  { en: 'House Cat', fa: 'گربهٔ خانگی', jp: 'いえねこ' },
-  ninja:      { en: 'Ninja Cat', fa: 'گربهٔ نینجا', jp: '忍者ねこ' },
-  shogun:     { en: 'Shogun Cat', fa: 'گربهٔ شوگان', jp: '将軍ねこ' },
-  legend:     { en: 'Legend', fa: 'افسانه', jp: '伝説' },
-}
-
-
-// Tier of each badge (backend BADGES) and the paw points it gives
+// Tier of each badge (backend BADGES)
 export const TIER = {
   warm_paws: 'bronze', one_week: 'silver', monthly_master: 'gold', hundred_days: 'sakura', year_cat: 'sakura',
   sharp_whiskers: 'bronze', perfect_pounce: 'silver', clean_paws: 'gold', unbroken_thread: 'sakura', comeback_cat: 'silver',
@@ -242,13 +231,7 @@ export const TIER = {
   first_anniversary: 'sakura',
   maneki_legend: 'sakura',
 }
-// points that differ from the tier (backend POINTS)
-export const POINTS = { maneki_legend: 4000, zero_hero: 0, sleepy_brain: 0, night_marathon: 0, butterfingers: 0, same_mistake: 0,
-  ninja_cat: 600, samurai_cat: 600, scholar_cat: 600, phoenix_master: 600, shadow_cat: 600, sensei_cat: 600, festival_cat: 600,
-  trickster_cat: 600, night_king: 600, lucky_charm: 600 }
-export const TIER_POINTS = { bronze: 40, silver: 100, gold: 200, sakura: 400 }       // = backend rewards.TIERS
-
-// `hidden`: a secret badge not earned yet shows only its riddle
+// `hidden`: a secret medal not earned yet shows only its riddle
 export function badgeText(id, lang, hidden = false) {
   const b = B[id]
   if (!b) return { name: id, jp: '', hint: '' }

@@ -12,7 +12,7 @@ export const STEPS = [
   { art: 'sticker_hello', id: 'welcome', sprite: 'wave' },
   { art: 'notebook',      id: 'review' },
   { art: 'quiz_meaning',  id: 'hearts' },
-]   // paw points and level medals are explained where they first appear (quiz results, Progress)
+]   // hearts and level medals are explained where they first appear
 
 export function guideSeen() {
   try { return !!localStorage.getItem(KEY) } catch { return true }      // no storage: don't nag

@@ -5,7 +5,6 @@ import { useFocus, useLeaveGuard, useBack, confirmLeave, navigate } from '../hoo
 import { createPortal } from 'react-dom'
 import { api } from '../api'
 import { useT } from '../i18n'
-import { Art } from '../art'
 import Icon from '../Icon'
 import { Sheet, tick } from '../quiz/controls'
 import { m, AnimatePresence } from 'motion/react'
@@ -29,7 +28,7 @@ import CatSprite from '../CatSprite'
 const useS = () => {
   const { lang } = useT()
   const s = KS[lang] || KS.en
-  return [visit.kanjiStart ? { ...s, backHome: s.backToday } : s, lang]
+  return [visit.kanjiStart && visit.from !== 'learn' ? { ...s, backHome: s.backToday } : s, lang]
 }
 const meaningOf = (w, lang) => (lang === 'fa' && w?.persian) || w?.english || ''
 const kw = (d, lang) => (lang === 'fa' ? d?.fa : d?.kw) || ''
@@ -63,7 +62,7 @@ export default function KanjiTab() {
   const [s] = useS()
   // Opened from elsewhere: "Practice this kanji" on a kanji page over a word page, or the kanji stop of
   // Home's daily path (the lesson; finishing it goes back to Home, the next stop)
-  const fromPath = useRef(visit.kanjiStart)
+  const fromPath = useRef(visit.from !== 'learn' && visit.kanjiStart)
   const [view, setView] = useState(() => visit.kanjiPractice
     ? { name: 'quiz', section: 'mixed', scope: `k:${visit.kanjiPractice}`, count: 8 }
     : visit.kanjiStart === 'lesson' ? { name: 'lesson' } : { name: 'home' })
@@ -985,7 +984,6 @@ function QuizRun({ section, scope, count, timed, speed, practice: forced, onDone
       <CatSprite name={end.pct >= 80 ? 'dance' : 'oops'} once={end.pct < 80} size={140} />
       <h2 className="it-title">{speed ? s.speedDone(num(end.correct)) : s.result(num(end.correct), num(end.total))}</h2>
       {end.test && <p><b>{end.test.passed ? s.testPassed : s.testNot}</b> {s.best(num(end.test.best))}</p>}
-      {end.paw_earned > 0 && <p className="paw-earned"><Art id="icon_paw" size={20} /> {s.paw(num(end.paw_earned))}</p>}
       {practice && <button className="btn" onClick={onAgain}>{s.moreRound}</button>}
       <button className={practice ? 'btn-text' : 'btn'} onClick={onDone}>{s.backHome}</button>
     </div>

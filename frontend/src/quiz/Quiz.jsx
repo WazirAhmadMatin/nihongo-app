@@ -32,7 +32,7 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
   const [question, setQuestion] = useState(null)
   const [progress, setProgress] = useState({ done: 0, total: 0, correct: 0 })
   const [summary,  setSummary]  = useState(null)
-  const [rewards,  setRewards]  = useState(null)        // paw points and streak rescue, after the last answer
+  const [rewards,  setRewards]  = useState(null)        // streak rescue, after the last answer
   const [testResult, setTestResult] = useState(null)    // a jump-ahead test: {level, passed, pct, need}
   const [loading,  setLoading]  = useState(false)
   const [auto,     setAuto]     = useState(!!preset)      // starting a rescue quiz by itself
@@ -44,7 +44,7 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
   const failed  = useRef(false)
   const { t, serverMsg } = useT()
   const { me, reload } = useMe()
-  const [hearts, setHearts] = useState(() => me?.hearts || null)      // {hearts, max, next_in, refill_cost}
+  const [hearts, setHearts] = useState(() => me?.hearts || null)      // {hearts, max, next_in}
   const [outOfHearts, setOutOfHearts] = useState(false)
   const [empty, setEmpty] = useState(null)
   // This quiz is the last step of today's path (everything else is done, no quiz yet):
@@ -161,13 +161,11 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
     <div className="screen"><div className="empty"><CatSprite name="search" size={150} />{empty}</div>
       <button className="btn-plain" onClick={() => setPhase('setup')}>{t('otherQuizzes')}</button></div>
   )
-  if (phase === 'nohearts') return <div className="screen"><OutOfHearts hearts={hearts} onBack={() => setPhase('setup')}
-                                     onRefilled={h => { setHearts(h); setPhase('setup') }} /></div>
+  if (phase === 'nohearts') return <div className="screen"><OutOfHearts hearts={hearts} onBack={() => setPhase('setup')} /></div>
   if (phase === 'setup' && auto) return <Loading text={t('starting')} />
   if (phase === 'setup') return <QuizSetup settings={settings} onChange={setSettings} onStart={start} loading={loading} hearts={hearts} />
   if (phase === 'end')   return <QuizEnd summary={summary} outOfHearts={outOfHearts ? hearts : null} hearts={hearts} level={settings.level}
-                                  onRefilled={h => { setHearts(h); setOutOfHearts(false) }} rewards={settings.rescue ? rewards : null} paw={rewards?.quiz_paw}
-                                  pawTotal={rewards?.paw} onAgain={start} onHome={onHome} trial={!!settings.trial || !!settings.test} test={testResult} planDone={lastStep.current && !summary?.stopped}
+                                  rewards={settings.rescue ? rewards : null} onAgain={start} onHome={onHome} trial={!!settings.trial || !!settings.test} test={testResult} planDone={lastStep.current && !summary?.stopped}
                                   onRescueNext={() => start(rescuePreset(rewards.rescue, settings.level))} onReset={reset} />
 
   return (

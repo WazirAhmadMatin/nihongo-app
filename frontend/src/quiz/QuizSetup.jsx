@@ -12,9 +12,9 @@ import { levelLabel, useOpenLevels, LEVELS } from '../levels'
 import LevelPath from '../badges/LevelPath'
 import { useT, topicOf } from '../i18n'
 import Icon from '../Icon'
+import TabHead from '../TabHead'
 import { Glyph } from '../badges/BadgeArt'
 import { TIMER_MODES, timerMode } from '../badges/badges'
-import { quizPaw, PAW_FROM } from '../paw'
 import { visit } from '../visit'
 import { navigate } from '../hooks/useTelegram'
 import { SPRING } from '../motion/Press'
@@ -35,25 +35,16 @@ export function loadLast() {
   } catch { return null }
 }
 
-// ❤ 10 · next heart in 1 h 20 min. With no hearts left, says how to get one.
-function HeartsPill({ h }) {
-  const { t, num } = useT()
+// Next heart in 1 h 20 min. With no hearts left, says how to get one.
+function HeartsNote({ h }) {
+  const { t } = useT()
   const left = useCountdown(h.next_in ?? null)
   return (
     <div className="qm-hearts">
-      <span className="qm-pill"><Art id="icon_heart" size={18} />{num(h.hearts)}</span>
-      {h.hearts < h.max && <span className="qm-next">{t('nextHeartIn', fmtWait(left, t))}</span>}
+      <span className="qm-next">{t('nextHeartIn', fmtWait(left, t))}</span>
       {h.hearts <= 0 && <p className="qm-warn">{t('heartsNeedOne')}</p>}
     </div>
   )
-}
-
-// "+8–48 🐾" on a Start button
-function PawBadge({ count, secs }) {
-  const { num, fa } = useT()
-  const lo = quizPaw(PAW_FROM, count, secs || 0)?.points, hi = quizPaw(100, count, secs || 0)?.points
-  if (!hi) return null
-  return <span className="qm-paw">{fa ? `${num(lo)} تا ${num(hi)}` : `+${num(lo)}–${num(hi)}`} <Art id="icon_paw" size={16} /></span>
 }
 
 function Card({ tone, art, wide = false, title, sub, badge, disabled, onClick }) {
@@ -102,7 +93,8 @@ export default function QuizSetup({ settings, onChange, onStart, loading, hearts
 
   return (
     <div className="screen qmenu">
-      {hearts && <HeartsPill h={hearts} />}
+      <TabHead title={t('titles.quiz')}>{hearts && <span className="pill pill-heart" title={t('heartsLeft', hearts.hearts, hearts.max)}><Art id="icon_heart" size={18} />{num(hearts.hearts)}</span>}</TabHead>
+      {hearts && hearts.hearts < hearts.max && <HeartsNote h={hearts} />}
 
       {last && (
         <m.button className="qm-again" onClick={() => { tick(); onStart(last) }} disabled={loading} whileTap={{ scale: 0.97 }} transition={SPRING}>
@@ -140,7 +132,7 @@ export default function QuizSetup({ settings, onChange, onStart, loading, hearts
           <Sheet key="own" title={t('qmOwn')} onClose={() => showOwn(false)} className="qm-sheet"
             footer={
               <button className="btn qm-start" onClick={() => onStart({ ...settings, missed: false })} disabled={loading}>
-                <Icon name="quiz" />{loading ? t('starting') : t('startQuiz')}<PawBadge count={count} secs={timeLimit} />
+                <Icon name="quiz" />{loading ? t('starting') : t('startQuiz')}
               </button>}>
             <section>
               <h4 className="qm-lab">{t('type')}</h4>
