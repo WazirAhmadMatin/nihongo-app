@@ -14,6 +14,7 @@ export const GS = {
     done: 'Lesson done!', score: (a, b) => `${a} of ${b} right the first time`,
     toDeck: 'These points are in your reviews now. The first one comes tomorrow.', nextLesson: 'Next lesson', paw: n => `+${n} paw points`,
     saveFailed: "Couldn't save your result.", retry: 'Try again',
+    story: 'Story',
     // Played lessons (Play.jsx, Manga.jsx)
     tapBubble: 'Tap a bubble to see what it means.', emptyBubble: 'Empty speech bubble', whatWillItSay: 'What will the cat say?',
     lookWhatChanges: 'Look what changes', noExplanation: 'No explanation yet. Can you work it out?', whatDoesItMean: x => `What does ${x} mean?`,
@@ -37,6 +38,7 @@ export const GS = {
     done: 'درس تمام شد!', score: (a, b) => `بار اول به ${a} سؤال از ${b} سؤال درست جواب دادید`,
     toDeck: 'این نکته‌ها به مرورهای شما اضافه شدند. اولین مرور فرداست.', nextLesson: 'درس بعدی', paw: n => `+${n} امتیاز پنجه`,
     saveFailed: 'نتیجه ذخیره نشد.', retry: 'دوباره امتحان کنید',
+    story: 'داستانی',
     // درس‌های داستانی (Play.jsx, Manga.jsx)
     tapBubble: 'روی هر حباب بزنید تا معنی‌اش را ببینید.', emptyBubble: 'حباب خالی گفت‌وگو', whatWillItSay: 'گربه چه می‌گوید؟',
     lookWhatChanges: 'ببینید چه چیزی عوض می‌شود', noExplanation: 'فعلاً توضیحی نمی‌دهیم. می‌توانید خودتان حدس بزنید؟', whatDoesItMean: x => `${x} یعنی چه؟`,
