@@ -124,7 +124,7 @@ LEFT, RIGHT, BOTTOM = 16, 194, 279              # mm on an A4 page (210 × 297)
 JP_W, TIMES_W, GAP = 62, 30, 5
 
 
-def render(part: str, found: list, lang: str, day: date) -> bytes:
+def render(part: str, found: list, lang: str, day: date, bot: str = "NihongoVocabBot") -> bytes:
     """part: "words" or "kanji"; found: that list of repeated()"""
     from fpdf import FPDF                       # slow to load, and only this needs it
 
@@ -185,6 +185,9 @@ def render(part: str, found: list, lang: str, day: date) -> bytes:
         pdf.page = p
         text(LEFT, 284, width, 5, t["page"].format(a=_num(p, lang), b=_num(pdf.pages_count, lang)),
              size=8.5, color=HINT, align="C")
+        text(LEFT, 284, width, 5, f"@{bot}", size=7, color=HINT, align=end)      # the bot's tiny signature
+        w = pdf.get_string_width(f"@{bot}")
+        pdf.link(LEFT if fa else RIGHT - w, 284, w, 5, f"https://t.me/{bot}")
     return bytes(pdf.output())
 
 
@@ -195,5 +198,5 @@ def caption(part: str, n: int, lang: str) -> str:
 def send(uid: int, part: str, found: list) -> bool:
     user = userdb.get_user(uid) or userdb.ensure_user(uid)
     lang, day = userdb.lang_of(user), userdb.today(user)
-    return share.send_file(user.get("chat_id") or uid, render(part, found, lang, day), caption(part, len(found), lang),
+    return share.send_file(user.get("chat_id") or uid, render(part, found, lang, day, os.getenv("BOT_USERNAME", "NihongoVocabBot")), caption(part, len(found), lang),
                            f"nihongo-{part}-to-fix-{day.isoformat()}.pdf")

@@ -71,7 +71,8 @@ def test_a_long_list_runs_over_many_pages(user):
     import vocab
     for lang, part, found in (("en", "words", [(w, 3) for w in vocab.WORDS[:80]]), ("fa", "kanji", [(ch, 2) for ch in list(kanji.K)[:60]])):
         pdf = mistakes.render(part, found, lang, dt.date(2026, 12, 23))
-        assert pdf.count(b"/Type /Page\n") >= 4
+        pages = pdf.count(b"/Type /Page\n")
+        assert pages >= 4 and pdf.count(b"https://t.me/NihongoVocabBot") == pages      # the bot's signature on each
 
 
 def test_persian_calendar():
