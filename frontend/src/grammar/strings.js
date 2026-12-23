@@ -24,6 +24,8 @@ export const GS = {
     // The letter (Letter.jsx)
     letterDone: 'You can read the whole letter!',
     startNo: n => `Start lesson ${n}`, againNo: n => `Do lesson ${n} again`, upNext: 'Next', isDone: 'Done', gap: 'grammar to learn',
+    // A case: its board (Case.jsx) and its lessons (Compare.jsx)
+    who: 'Who was it?', clue: n => `Clue ${n}`, clues: (a, b) => `${a} of ${b} clues`, readClue: 'Read the clue', oneWord: 'One word changes it', tells: t => `tells you ${t}.`, seeWord: 'Use them on the case', goOn: 'Go on',
     state: { new: 'New', learning: 'In your reviews', known: 'You know it' },
   },
   fa: {
@@ -50,6 +52,8 @@ export const GS = {
     // The letter (Letter.jsx)
     letterDone: 'حالا می‌توانید همهٔ نامه را بخوانید!',
     startNo: n => `شروع درس ${n}`, againNo: n => `تکرار درس ${n}`, upNext: 'بعدی', isDone: 'تمام شده', gap: 'نکتهٔ دستوری که هنوز یاد نگرفته‌اید',
+    // A case: its board (Case.jsx) and its lessons (Compare.jsx)
+    who: 'کار چه کسی بود؟', clue: n => `سرنخ ${n}`, clues: (a, b) => `${a} از ${b} سرنخ`, readClue: 'سرنخ را بخوانید', oneWord: 'یک کلمه همه‌چیز را عوض می‌کند', tells: t => `می‌گوید ${t}.`, seeWord: 'روی پرونده امتحان کنید', goOn: 'ادامه',
     state: { new: 'تازه', learning: 'در مرورهای شما', known: 'بلدید' },
   },
 }

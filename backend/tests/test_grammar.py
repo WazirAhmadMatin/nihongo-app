@@ -218,3 +218,20 @@ def test_the_lessons_of_n5_and_n4_are_letters_with_every_point_in_them(client, u
         for L in lessons:
             part = letter["parts"][L["id"]]
             assert part["en"] and part["fa"] and {p["id"] for p in L["points"]} == {s[2] for s in part["segs"]} - {""}
+
+
+def test_a_case_is_for_the_owner_only_and_its_lesson_compares_every_point(client, user, monkeypatch):
+    uid, h = user
+    get = lambda path: client.get(f"/grammar{path}", headers=h)
+    n3 = lambda: next(x for x in get("").json()["levels"] if x["level"] == "N3")
+    assert n3()["case"] is None and "pairs" not in get("/lessons/N3-01").json()
+    monkeypatch.setenv("ADMIN_CHAT_ID", str(uid))
+    level = n3()
+    clue = level["case"]["lessons"]["N3-01"]
+    ids = [p["id"] for p in level["lessons"][0]["points"]]
+    assert level["open"] and "pairs" not in clue and {s[2] for s in clue["segs"]} - {""} == set(ids)
+    L = get("/lessons/N3-01").json()
+    assert sorted(x["id"] for pair in L["pairs"] for x in pair) == sorted(ids)
+    assert all(x[k]["snd"] in grammar.spoken() for pair in L["pairs"] for x in pair for k in ("see", "try"))
+    r = client.post("/grammar/lessons/N3-01/finish", headers=h, json={"right": ids, "missed": []})
+    assert r.status_code == 200 and n3()["lessons"][0]["best"] is not None
