@@ -107,9 +107,12 @@ def _paged(L: dict) -> bool:
     return all(i in PRACTICE for i in L["points"])
 
 
+TAKE = "2:"             # the recording: phones keep a clip for a month, so when all are recorded again they get new names
+
+
 def clip_id(jp: str) -> str:
     """The clip of a sentence (frontend/public/grammar_audio). A sentence that is changed gets a new clip."""
-    return "g" + hashlib.sha1(jp.encode()).hexdigest()[:10]
+    return "g" + hashlib.sha1((TAKE + jp).encode()).hexdigest()[:10]
 
 
 def text_of(segs: list) -> str:

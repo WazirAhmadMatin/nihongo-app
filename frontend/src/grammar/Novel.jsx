@@ -56,6 +56,7 @@ export default function Novel({ level, go }) {
   }
   function pick(id) {
     haptic('tap'); voice.stop()
+    book.current.scrollIntoView({ block: 'start', behavior: 'smooth' })   // the numbers are below it
     if (done.includes(id)) return show(id, 'smooth')
     if (blank === id) show(id, 'smooth'); else setBlank(id)
   }

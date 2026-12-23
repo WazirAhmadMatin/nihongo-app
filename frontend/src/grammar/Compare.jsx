@@ -63,7 +63,7 @@ export default function Compare({ id, look, pairs, points, onEnd, onStarted }) {
       </div>
       <div key={`${i}.${screen}`} className="k-stage pg-screen">
         {screen === 0 ? <Both pair={pair} voice={voice} onDone={() => { haptic('tap'); next() }} />
-          : screen === 1 ? <Examples pair={pair} points={points} voice={voice} onDone={() => { haptic('tap'); next() }} />
+          : screen === 1 ? <Examples look={look} pair={pair} points={points} voice={voice} onDone={() => { haptic('tap'); next() }} />
             : <Try x={tries[screen - 2]} pair={pair} voice={voice} onPicked={picked} onNext={next} />}
       </div>
     </div>
@@ -96,7 +96,7 @@ function Both({ pair, voice, onDone }) {
   </>
 }
 
-function Examples({ pair, points, voice, onDone }) {
+function Examples({ look, pair, points, voice, onDone }) {
   const { lang } = useT()
   const s = GS[lang] || GS.en
   const [j, setJ] = useState(0)
@@ -107,7 +107,7 @@ function Examples({ pair, points, voice, onDone }) {
       <div className="seg cs-words" dir="ltr">{pair.map((x, k) => <button key={x.id} type="button" aria-pressed={k === j} onClick={() => turn(k)}><Jp segs={wordOf(x)} /></button>)}</div>
       <Cards key={j} items={points.find(p => p.id === pair[j].id).examples} voice={voice} />
     </div>
-    <div className="k-actionbar"><button className="btn" onClick={onDone}>{s.seeWord}</button></div>
+    <div className="k-actionbar"><button className="btn" onClick={onDone}>{look ? s.useInStory : s.seeWord}</button></div>
   </>
 }
 

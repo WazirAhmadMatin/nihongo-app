@@ -12,6 +12,8 @@ const Ruby = ({ parts, breaks }) => parts.map(({ t, r, at }, i) => {
   return <span key={i}>{out}{t.slice(from)}</span>
 })
 
+const STOPS = /^[、。」』！？…]+/                             // never first on a line: they stay with the grammar before them
+
 // Neighbours that are all grammar, or all not: 朝{から}晩{まで} is four runs
 function runs(segs) {
   const out = []
@@ -27,13 +29,18 @@ function runs(segs) {
 
 export default function Jp({ segs, blank = false, className = '' }) {
   const breaks = phraseStarts(segs.map(s => s[0]).join(''))
+  const all = runs(segs)
+  const stops = i => (all[i]?.parts[0].r ? '' : all[i]?.parts[0].t.match(STOPS)?.[0] || '')
   return (
     <span className={`jp g-jp ${className}`} lang="ja" dir="ltr">
-      {runs(segs).map(({ mark, parts }, i) => {
-        const Break = breaks.has(parts[0].at) && mark && <wbr />
-        return !mark ? <Ruby key={i} parts={parts} breaks={breaks} />
-          : <Fragment key={i}>{Break}{blank ? <span className="g-blank" role="img" aria-label="＿＿" />
-            : <mark><Ruby parts={parts} breaks={breaks} /></mark>}</Fragment>
+      {all.map(({ mark, parts }, i) => {
+        if (!mark) {
+          const [first, ...rest] = parts, cut = i ? stops(i).length : 0
+          return <Ruby key={i} parts={cut ? [{ ...first, t: first.t.slice(cut), at: first.at + cut }, ...rest] : parts} breaks={breaks} />
+        }
+        return <Fragment key={i}>{breaks.has(parts[0].at) && <wbr />}<span className="g-kept">
+          {blank ? <span className="g-blank" role="img" aria-label="＿＿" /> : <mark><Ruby parts={parts} breaks={breaks} /></mark>}{stops(i + 1)}
+        </span></Fragment>
       })}
     </span>
   )

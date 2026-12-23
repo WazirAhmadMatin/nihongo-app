@@ -24,6 +24,7 @@ a.add_argument("--man", default="jvnv-M1-jp")
 a.add_argument("--woman2", default="jvnv-F2-jp")
 a.add_argument("--levels", default="N5,N4,N3,N2,N1")
 a.add_argument("--ids", default="")
+a.add_argument("--part", default="0/1", help="k/n: only every n-th clip, starting at the k-th, so n machines share the work")
 a.add_argument("--limit", type=int, default=0)
 a.add_argument("--out", default=os.path.join(HERE, "..", "backend", "data", "audio"))
 a.add_argument("--try-mains", default="", help="comma separated: record the words once per main voice, into out/<voice>")
@@ -276,6 +277,8 @@ else:
 if args.ids:
     keep = args.ids.split(",")
     words = sorted((w for w in words if w["id"] in keep), key=lambda w: keep.index(w["id"]))
+k, n = map(int, args.part.split("/"))
+words = words[k::n]
 if args.limit:
     words = words[:args.limit]
 TUNE_NAMES = [x for x in args.tune.split(",") if x]

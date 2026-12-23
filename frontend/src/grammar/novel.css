@@ -13,7 +13,7 @@
 
 .nv-top { display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 12px; }
 .nv-top p { grid-column: 1 / -1; } .nv-top span { color: var(--hint); font-size: 14.5px; }
-.nv-book { display: block; writing-mode: vertical-rl; width: 100%; height: clamp(330px, 54dvh, 500px); margin: 10px 0 8px; overflow: auto hidden; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+.nv-book { display: block; writing-mode: vertical-rl; width: 100%; height: clamp(300px, calc(100dvh - 430px), 500px); scroll-margin-top: 76px; margin: 10px 0 8px; overflow: auto hidden; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
   border-radius: 4px 14px 14px 4px; border: 1px solid var(--edge); background: var(--surface); box-shadow: 4px 4px 0 var(--bg), 5px 5px 0 var(--edge), 9px 9px 0 var(--bg), 10px 10px 0 var(--edge); }
 .nv-page { min-block-size: 100%; padding: 22px 20px; font: 600 20px/2.2 var(--jp); color: var(--text); }
 .nv-page + section { border-block-start: 1px dashed var(--edge); }
