@@ -116,6 +116,8 @@ function Try({ x, pair, voice, onPicked, onNext }) {
   const dir = dirOf(lang)
   const [picked, setPicked] = useState(null)
   const answered = picked != null, right = picked === x.id
+  const why = useRef(null)
+  useEffect(() => { if (answered) why.current.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) }, [answered])   // on a small phone it is below the button
   function pick(y) {
     if (answered) return
     setPicked(y.id); onPicked(x, y.id === x.id); haptic(y.id === x.id ? 'success' : 'error')
@@ -132,9 +134,9 @@ function Try({ x, pair, voice, onPicked, onNext }) {
       </motion.section>
       <div className={`cs-pick ${pair.length > 2 ? 'is-three' : ''}`} dir="ltr">
         {pair.map(y => <button key={y.id} type="button" disabled={answered} onClick={() => pick(y)}
-          className={`${wordOf(y).map(([a]) => a).join('').length > 7 ? 'is-long' : ''} ${!answered ? '' : y.id === x.id ? 'is-ok' : y.id === picked ? 'is-no' : 'is-off'}`}><Jp segs={wordOf(y)} /></button>)}
+          className={`${wordOf(y).map(([a]) => a).join('').length > 6 ? 'is-long' : ''} ${!answered ? '' : y.id === x.id ? 'is-ok' : y.id === picked ? 'is-no' : 'is-off'}`}><Jp segs={wordOf(y)} /></button>)}
       </div>
-      <div className="pg-told cs-why" role="status">{answered && <>
+      <div ref={why} className="pg-told cs-why" role="status">{answered && <>
         <b className={right ? 'ok' : 'no'}>{right ? s.right : s.wrong}</b>
         <p dir={dir}><Mixed text={own(x.why, lang)} /></p></>}
       </div>

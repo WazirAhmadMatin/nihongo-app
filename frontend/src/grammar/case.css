@@ -48,10 +48,10 @@
 [lang="fa"] .pg-ask .cs-mean { font-family: var(--fa); }
 .cs-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .cs-pick button { min-height: 62px; padding: 4px 6px; border: 2px solid var(--edge); border-radius: 18px; background: var(--surface); color: var(--text); font-size: 21px; font-weight: 700; }
-.cs-pick.is-three { gap: 8px; } .cs-pick.is-three button { min-height: 52px; font-size: 19px; } .cs-pick.is-three button:last-child { grid-column: 1 / -1; }
+.cs-pick.is-three { gap: 8px; } .cs-pick.is-three button { min-height: 52px; font-size: 19px; } .cs-pick.is-three button:last-child { grid-column: 1 / -1; font-size: 19px; }
 .cs-pick button.is-long { font-size: clamp(13.5px, 4.2vw, 17px); white-space: nowrap; }
 .cs-pick button:not(:disabled):active { transform: scale(.96); }
 .cs-pick .is-ok { border-color: var(--ok); background: var(--mint-soft); } .cs-pick .is-no { border-color: var(--danger); background: var(--coral-soft); } .cs-pick .is-off { opacity: .5; }
-.pg-told.cs-why { min-height: 112px; }                      /* its room is kept, so nothing moves when it comes */
+.pg-told.cs-why { min-height: 112px; scroll-margin-bottom: 84px; }                      /* its room is kept, so nothing moves when it comes */
 .btn.cs-wait { visibility: hidden; }
 @media (max-height: 660px) { .cs-pick button { min-height: 52px; } .pg-ask { padding-block: 12px; } .cs-see, .cs-tips { padding: 7px 14px; gap: 2px; } }
