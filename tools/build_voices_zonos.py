@@ -37,7 +37,7 @@ args.out = args.out or os.path.join(HERE, "..", "frontend", "public", args.what 
 
 SR = 44100
 VOICES = {"man": "zonos_man.npy", "woman": "zonos_woman.npy", "woman2": "zonos_woman2.npy"}           # tools/voices: fumifumi (ACML 1.0) and ZONOS3's own Sakura
-CREDIT = {"man": "ZONOS3-Mini: fumifumi", "woman": "ZONOS3-Mini: Sakura"}
+CREDIT = {"man": "ZONOS3-Mini: fumifumi", "woman": "ZONOS3-Mini: Sakura", "woman2": "ZONOS3-Mini: second woman"}
 VOICE = {r: base64.b64encode(open(os.path.join(HERE, "voices", f), "rb").read()).decode() for r, f in VOICES.items()}
 hira = lambda s: "".join(chr(ord(c) - 96) if "ァ" <= c <= "ヶ" else c for c in s)
 

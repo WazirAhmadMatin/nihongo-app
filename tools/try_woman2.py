@@ -6,8 +6,8 @@ import torch, torchaudio.functional as F
 import build_voices_zonos as b
 names = ["Sakura", "Savannah", "Imogen", "Meilin", "Seoyeon", "Leonor", "Ximena", "Liesel", "Ginevra"]
 name = names[int(b.args.part.split("/")[0])]
-e = np.load(glob.glob(f"z/assets/default_voices/*/{name}_*.embedding.npy")[0]).astype(np.float32).ravel()
-b.VOICE["woman2"] = base64.b64encode(e.tobytes() if name != "Sakura" else base64.b64decode(b.VOICE["woman"])).decode()
+e = open(glob.glob(f"z/assets/default_voices/*/{name}_*.embedding.npy")[0], "rb").read()
+b.VOICE["woman2"] = base64.b64encode(e).decode()
 b.VOICES["woman2"] = name + ".npy"
 os.makedirs("/tmp/clips", exist_ok=True)
 b.CREDIT["woman2"] = name
