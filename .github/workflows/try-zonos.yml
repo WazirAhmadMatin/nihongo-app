@@ -8,6 +8,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
+      - uses: actions/checkout@v4
+        with: { path: r, sparse-checkout: frontend/public/grammar_audio }
       - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg && pip install -q huggingface_hub && nproc
       - run: |
           git clone -q --depth 1 https://github.com/Zyphra/ZONOS3-Mini z && cd z
@@ -15,9 +17,12 @@ jobs:
           cd servers/ggml && cmake -B build -DCMAKE_BUILD_TYPE=Release >/dev/null && cmake --build build -j4 2>&1 | tail -5
           hf download Zyphra/ZONOS3-Mini gguf/backbone-ptq.gguf gguf/zac-keep2.gguf gguf/zac.gguf gguf/spk-encoder.gguf --local-dir .
       - run: |
-          cd z/servers/ggml && mkdir /tmp/out && ls ../../assets/default_voices ../../assets/default_voices/Japanese
+          cd z/servers/ggml && mkdir /tmp/out /tmp/v
+          cp ../../assets/default_voices/English/Sakura_en-anime_F_1.embedding.npy /tmp/v/Sakura.embedding.npy     # no Japanese voice is shipped
+          ffmpeg -v error -i $GITHUB_WORKSPACE/r/frontend/public/grammar_audio/g4ad59c0551.m4a -i $GITHUB_WORKSPACE/r/frontend/public/grammar_audio/gf9c1d5846f.m4a -filter_complex "[0:a][1:a]concat=n=2:v=0:a=1" /tmp/v/man.wav
+          ./build/zonos3-cli gguf/backbone-ptq.gguf --zac gguf/zac.gguf --tts "こんにちは。" /tmp/v/x.wav --clone /tmp/v/man.wav --save-speaker-embedding /tmp/v/Man.embedding.npy --seed 1 | tail -2
           ./build/zonos3-cli --help 2>&1 | grep -i lang || true
-          for v in ../../assets/default_voices/Japanese/*.embedding.npy; do
+          for v in /tmp/v/*.embedding.npy; do
             n=0
             while read -r t; do n=$((n+1)); o=/tmp/out/$(basename "$v" .embedding.npy)-$n
               /usr/bin/time -f "%es $o" ./build/zonos3-cli gguf/backbone-ptq.gguf --zac gguf/zac.gguf --tts "$t" $o.wav --speaker-embedding "$v" --seed 1 2>&1 | tail -2
