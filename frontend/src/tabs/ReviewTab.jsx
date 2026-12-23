@@ -248,7 +248,7 @@ export default function ReviewTab({ onDone, onQuiz, kinds = null }) {
         <span className="fc-count">{ratio(session.done + taught + 1, total)}</span>
       </div>
 
-      {heartToast > 0 && <div key={heartToast} className="heart-toast" role="status">+1 <span className="toast-heart">❤️</span> {t('heartEarned')}</div>}
+      {heartToast > 0 && <div key={heartToast} className="heart-toast" role="status"><bdi dir="ltr">+{num(1)}</bdi> <span className="toast-heart">❤️</span> {t('heartEarned')}</div>}
       {/* a mistake from last time (a quiz or a review), back to be put right */}
       {item.missed && !teach && <p className="rv-missed">{rs.missed}</p>}
       {item.kind === 'kanji' ? (

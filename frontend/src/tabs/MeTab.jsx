@@ -173,8 +173,8 @@ export default function MeTab({ onOpen, onStartQuiz }) {
       <div className="trio">
         <div className="trio-card"><Art id="icon_flame" size={36} /><b>{num(s.streak.current)}</b><span>{t('dayStreak')}</span>
           {s.streak.best > s.streak.current && <small>{t('bestN', s.streak.best)}</small>}</div>
-        <div className="trio-card"><Art id="icon_heart" size={36} /><b>{num(me?.hearts?.hearts ?? 0)}</b><span>{t('heartsL')}</span></div>
-        <button className="trio-card" onClick={() => show(true)}><Icon name="trophy" size={36} /><b>{bd ? num(owned) : '…'}</b><span>{t('medalsL')}</span></button>
+        <div className="trio-card"><Art id="icon_heart" size={36} /><b>{num(me?.hearts?.hearts ?? 0)}</b><span>{t('heartsL', me?.hearts?.hearts ?? 0)}</span></div>
+        <button className="trio-card" onClick={() => show(true)}><Icon name="trophy" size={36} /><b>{bd ? num(owned) : '…'}</b><span>{t('medalsL', owned)}</span></button>
       </div>
       {exam != null && exam >= 0 && (
         <p className="note">{exam === 0 ? t('examIsToday') : t('examIsIn', exam, localDay(s.exam_date, lang))}</p>

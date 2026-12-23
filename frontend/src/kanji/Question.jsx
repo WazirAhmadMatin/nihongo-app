@@ -2,6 +2,7 @@
 // onAnswer(correct) is called once; onNext() when the learner moves on.
 // auto: speed rounds move on by themselves a moment after the answer (no feedback card).
 import { useEffect, useMemo, useState } from 'react'
+import { useT, textDir } from '../i18n'
 import QuizQuestionButton from '../quiz/QuizQuestionButton'
 import { StrokeAnimator, TracePad } from './Strokes'
 
@@ -17,6 +18,7 @@ const hexOf = ch => ch.codePointAt(0).toString(16).padStart(5, '0')
 const buzz = ok => window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred?.(ok ? 'success' : 'error')
 
 export default function Question({ q, s, lang, onAnswer, onNext, nextLabel, auto = false, recall = false }) {
+  const { num } = useT()
   const [picked, setPicked] = useState(null)
   // recall first: for a choice question, the learner answers in their head before the choices show
   const choiceType = !['write', 'jlpt_write', 'build', 'match'].includes(q.type)
@@ -44,7 +46,7 @@ export default function Question({ q, s, lang, onAnswer, onNext, nextLabel, auto
 
   const label = c => {
     if (q.type === 'meaning') return lang === 'fa' ? c.fa : c.en
-    return String(c)
+    return typeof c === 'number' ? num(c) : String(c)
   }
   const jp = !['meaning', 'parts', 'stroke_count'].includes(q.type)
   const fa = q.type === 'meaning' && lang === 'fa'
@@ -91,7 +93,7 @@ export default function Question({ q, s, lang, onAnswer, onNext, nextLabel, auto
       {q.type === 'word' && <div className="k-q-meaning" dir="auto">{meaningOf(q.word, lang)}</div>}
       {q.type === 'fill' && <>
         <div className="k-q-word jp" lang="ja">{q.shown}</div>
-        <div className="k-q-sub" dir="auto">{q.word.reading} · {meaningOf(q.word, lang)}</div>
+        <div className="k-q-sub" dir={textDir(meaningOf(q.word, lang))}>{q.word.reading} · {meaningOf(q.word, lang)}</div>
       </>}
       {q.type === 'build' && <>
         <div className="k-q-meaning" dir="auto">{meaningOf(q.word, lang)}</div>
@@ -104,11 +106,11 @@ export default function Question({ q, s, lang, onAnswer, onNext, nextLabel, auto
       {answered && !auto && (
         <div className={`feedback k-feedback ${correct ? 'is-ok' : 'is-no'}`} role="status">
           <b className={correct ? 'ok' : 'no'}>{correct ? s.right : s.wrong}</b>{' '}
-          {q.type !== 'match' && (q.word || q.kanji) && <span className="k-fb" dir="auto">
+          {q.type !== 'match' && (q.word || q.kanji) && <span className="k-fb" dir={lang === 'fa' ? 'rtl' : 'auto'}>
             {q.word ? <span className="jp" lang="ja">{q.word.kanji}【{q.word.reading}】</span> : <span className="jp" lang="ja">{q.kanji}</span>}
             {' '}{q.word ? meaningOf(q.word, lang) : (lang === 'fa' ? q.fa : q.kw) || ''}
           </span>}
-          {!correct && q.story && q.type !== 'match' && <div className="k-fb-story">{q.story}</div>}
+          {!correct && q.story && q.type !== 'match' && <div className="k-fb-story" dir="ltr">{q.story}</div>}
           <button className="btn quiz-continue" onClick={onNext}>{nextLabel || s.continue}</button>
         </div>
       )}
