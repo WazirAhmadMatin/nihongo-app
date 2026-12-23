@@ -42,7 +42,7 @@ function Detail({ id, data, onClose }) {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
-  useBack(onClose)                  // Telegram's back closes the badge, not the shelf
+  useBack(onClose, true, { over: true })                  // Telegram's back closes the badge, not the shelf
   const when = own && new Date(own.at * 1000).toLocaleDateString(lang === 'fa' ? 'fa-IR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
   return createPortal(   // on <body>: the screen's slide-in would put it under the tab bar
     <div className="bp-backdrop" onClick={onClose}>
@@ -235,7 +235,11 @@ export default function BadgeShelf({ data, onStartQuiz }) {
   const tabsRef = useRef(null)
   useEffect(() => { preload3D() }, [])         // ready before a badge is tapped
   useEffect(() => {                            // keep the chosen tab in view
-    tabsRef.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest', inline: 'center' })
+    // the strip only: scrollIntoView would also move the page down to the tabs when the shelf opens
+    const row = tabsRef.current, tab = row?.querySelector('[aria-selected="true"]')
+    if (!tab) return
+    const r = row.getBoundingClientRect(), b = tab.getBoundingClientRect()
+    row.scrollBy({ left: (b.left + b.width / 2) - (r.left + r.width / 2) })
   }, [tab])
   const earned = ids.filter(id => data.owned[id]).length
   const list = ids.filter(id => data.catalog[id].family === tab)

@@ -5,9 +5,14 @@ import LevelPath from '../badges/LevelPath'
 import { useT, LANGS, inputDir, localDay } from '../i18n'
 import { Art } from '../art'
 import { Switch, LevelChips, CountDial } from '../quiz/controls'
+import Icon from '../Icon'
+import { LS } from '../home/strings'
+import { navigate } from '../hooks/useTelegram'
 import Loading from '../Loading'
+import LoadError from '../LoadError'
 
 const PER_DAY = [0, 5, 10, 15, 20, 30, 50]
+const reviewsADay = n => Math.min(100, Math.max(25, 10 + 3 * Number(n || 0)))      // as deck.day_size on the server
 
 // Settings save themselves: each change goes to the server at once (the display name when you
 // leave its box), and a small "Saved" note shows that it did. The same touch controls as the quiz.
@@ -20,9 +25,11 @@ export default function SettingsTab({ onSaved }) {
   const open = useOpenLevels()
   const lastName = useRef(null)
 
-  useEffect(() => {
-    api.me().then(d => { setU(d.user); lastName.current = d.user.public_name || '' }).catch(e => setErr(serverMsg(e.message)))
-  }, [])
+  const load = () => {
+    setErr(null)
+    api.me().then(d => { setU(d.user); lastName.current = d.user.public_name || '' }).catch(e => setErr(e.message))
+  }
+  useEffect(load, [])
   useEffect(() => {                                   // the note fades after a moment
     if (!saved) return
     const id = setTimeout(() => setSaved(0), 1600)
@@ -46,7 +53,7 @@ export default function SettingsTab({ onSaved }) {
     save(u)
   }
 
-  if (err) return <div className="empty">{t('settingsFailed', err)}</div>
+  if (err) return <LoadError message={err} say={m => t('settingsFailed', m)} onRetry={load} />
   if (!u)  return <Loading className="empty" text={t('loading')} />
 
   // the open levels and the next locked one (tap it to see how it opens), as in the quiz's options
@@ -70,6 +77,7 @@ export default function SettingsTab({ onSaved }) {
       <h2 className="group-title">{t('perDay')}</h2>
       <CountDial values={perDay} value={Number(u.new_per_day)} onChange={n => set('new_per_day', n)} label={num}
         ariaLabel={t('perDay')} less={t('fewer')} more={t('more')} unit={t('aDay')} />
+      <p className="note">{t('perDayNote', num(reviewsADay(u.new_per_day)))}</p>
 
       <div className="group settings-rows">
         <label className="row">
@@ -88,6 +96,10 @@ export default function SettingsTab({ onSaved }) {
             onChange={e => setU(p => ({ ...p, public_name: e.target.value }))} onBlur={saveName}
             onKeyDown={e => { if (e.key === 'Enter') e.currentTarget.blur() }} enterKeyHint="done" />
         </label>
+        <button type="button" className="row" onClick={() => navigate('kana')}>
+          <div className="row-main"><div className="row-title">{LS[lang].kana}</div><div className="row-sub">{t('kanaAgain')}</div></div>
+          <Icon name="chev" size={18} className="step-chev" />
+        </button>
       </div>
 
     </div>

@@ -1,6 +1,6 @@
 // Me: the last week, then the only three things to keep (streak, hearts, medals), the road to the next
 // level, this week's ranking and the calendar. Settings opens from the gear; the medal shelf is a page of its own.
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useLayoutEffect } from 'react'
 import { api } from '../api'
 import { useT, localDay } from '../i18n'
 import Icon from '../Icon'
@@ -10,6 +10,7 @@ import { Art } from '../art'
 import LevelPath from '../badges/LevelPath'
 import { visit } from '../visit'
 import Loading from '../Loading'
+import LoadError from '../LoadError'
 import { wordLink } from '../lookup'
 import CatSprite from '../CatSprite'
 import SoundToggle from '../SoundToggle'
@@ -18,14 +19,14 @@ import { useBack, askConfirm } from '../hooks/useTelegram'
 
 const WEEKS = 18
 
-// The road to the next level (Matin's chosen board, Dec 18): the alphabet, the level's words,
+// The road to the next level (Matin's chosen board, Dec 18): the alphabet until it is read, the level's words,
 // kanji and grammar, each on its own bar with one clear rule. The cat sits on the card.
 function Road({ road }) {
   const { t, lang, ratio, pct: percent } = useT()
   if (!road) return null
   const pct = (a, b) => (b ? Math.round((100 * a) / b) : 0)
   const rows = [
-    { id: 'kana', glyph: 'あ', name: t('roadKana'), have: road.kana.done, of: road.kana.total, unit: t('roadLessons'), done: road.kana.finished },
+    ...(road.kana.finished ? [] : [{ id: 'kana', glyph: 'あ', name: t('roadKana'), have: road.kana.done, of: road.kana.total, unit: t('roadLessons') }]),
     { id: 'words', glyph: '語', name: t('roadWords', road.level), have: road.words.known, of: road.words.total, unit: t('roadKnown') },
     { id: 'kanji', glyph: '漢', name: t('roadKanji', road.level), have: road.kanji.learned, of: road.kanji.total, unit: t('roadLearned') },
     { id: 'grammar', glyph: '文', name: t('roadGrammar', road.grammar.level), have: road.grammar.done, of: road.grammar.total, unit: t('roadLessons'), done: road.grammar.done === road.grammar.total },
@@ -134,16 +135,18 @@ export default function MeTab({ onOpen, onStartQuiz }) {
   const [err, setErr] = useState(null)
   const open = useOpenLevels()
   const { me, reload } = useMe()
-  const { t, num, lang, serverMsg } = useT()
+  const { t, num, lang } = useT()
   const [medals, setMedals] = useState(() => visit.meView === 'medals')      // the medal shelf, a page of its own
-  const show = on => { setMedals(on); visit.meView = on ? 'medals' : null; window.scrollTo(0, 0) }
+  const show = on => { setMedals(on); visit.meView = on ? 'medals' : null }
+  useLayoutEffect(() => { window.scrollTo(0, 0) }, [medals])     // each page starts at its top
   useBack(() => show(false), medals)
 
   async function load() {
+    setErr(null)
     try {
       const [a, b, c] = await Promise.all([api.stats(), api.leaderboard(), api.badges().catch(() => null)])
       setS(a); setLb(b); setBd(c)
-    } catch (e) { setErr(serverMsg(e.message)) }
+    } catch (e) { setErr(e.message) }
   }
   useEffect(() => { load() }, [])
 
@@ -158,7 +161,7 @@ export default function MeTab({ onOpen, onStartQuiz }) {
     setJoining(false)
   }
 
-  if (err) return <div className="empty">{t('statsFailed', err)}</div>
+  if (err) return <LoadError message={err} say={m => t('statsFailed', m)} onRetry={load} />
   if (!s)  return <Loading className="empty" text={t('loading')} />
   if (medals) return (
     <div className="screen">{bd ? <BadgeShelf data={bd} onStartQuiz={onStartQuiz} /> : <Loading className="empty" size={90} text={t('loading')} />}</div>

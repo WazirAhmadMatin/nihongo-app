@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react'
 import { api } from '../api'
 import { useMe } from '../levels'
 import { useT } from '../i18n'
-import { useFocus } from '../hooks/useTelegram'
+import { useFocus, isCovered } from '../hooks/useTelegram'
 import Trail from '../Trail'
 import { stopAllSounds } from '../sounds'
 import { FACES, KanjiCard, canShow, useRS } from '../review/faces'
@@ -11,7 +11,7 @@ import Press, { SPRING } from '../motion/Press'
 import CatSprite, { preloadSprites } from '../CatSprite'
 import Loading from '../Loading'
 
-// The one review deck: words, IT words, kanji and kana that are due, then today's new words
+// The one review deck: today's share of the words, IT words, kanji and grammar due, then today's new words
 // (backend/deck.py). Every card has an id and a kind; the kind picks its face (review/faces.jsx).
 
 // Again / Hard / Good / Easy. `nextDays` mirrors the server's schedule so each
@@ -20,6 +20,7 @@ const GRADES = [{ g: 0, cls: 'again' }, { g: 1, cls: 'hard' }, { g: 2, cls: 'goo
 
 // Swipe a shown card: right is Good, left is Again (the buttons still do all four)
 const SWIPE = 100
+const MORE = 20                                  // cards in one extra round, after today's share
 // where a graded card flies off to: Again left, Good and Easy right, Hard drops away
 const FLY = {
   0: { x: -420, rotate: -16 }, 1: { y: 90, scale: 0.9 }, 2: { x: 420, rotate: 16 }, 3: { x: 420, y: -60, rotate: 20 },
@@ -72,7 +73,8 @@ export default function ReviewTab({ onDone, onQuiz, kinds = null }) {
   const [error,   setError]   = useState(null)
   const [session, setSession] = useState({ done: 0, again: 0 })
   const [taught, setTaught] = useState(0)          // new words shown this visit (each also comes back as a check)
-  const { t, serverMsg, ratio } = useT()
+  const [later, setLater] = useState(0)            // cards due that wait for the next days
+  const { t, num, serverMsg, ratio } = useT()
   const rs = useRS()
 
   // Grades are saved in the background so the next card shows at once.
@@ -83,18 +85,21 @@ export default function ReviewTab({ onDone, onQuiz, kinds = null }) {
   const saving   = useRef(new Map())
   const graded   = useRef(new Set())   // every card graded this visit; "Again" cards come back locally
   const fetching = useRef(false)
+  const extra    = useRef(false)      // going on after today's share: one batch at a time, only when asked
   const queueNow = useRef(queue)
   queueNow.current = queue
 
   // Ask the server for due cards and add the ones we don't already hold.
   // Cards already graded this visit are skipped, so a card whose grade is
   // still saving (or just saved) never comes back twice.
-  const fetchMore = useCallback(async (first = false) => {
+  const fetchMore = useCallback(async (first = false, more = false) => {
     if (fetching.current) return
     fetching.current = true
+    extra.current = more
     if (first || queueNow.current.length === 0) { setLoading(true); setError(null) }
     try {
-      const d = await api.deck(30, kinds)
+      const d = await api.deck(more ? MORE : 30, kinds, more)
+      setLater(d.later || 0)
       setQueue(q => {
         const have = new Set([...q.map(x => x.id), ...graded.current])
         return [...q, ...d.items.filter(x => !have.has(x.id) && canShow(x))]
@@ -196,7 +201,7 @@ export default function ReviewTab({ onDone, onQuiz, kinds = null }) {
   // Keyboard: space shows the answer, 1–4 grade (handy in Telegram Desktop)
   useEffect(() => {
     function onKey(e) {
-      if (!face) return
+      if (!face || e.repeat || isCovered()) return      // a word page over the card: the keys are its own
       if (teach && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); learn() }
       else if (!shown && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); reveal() }
       else if (shown && ['1', '2', '3', '4'].includes(e.key)) grade(Number(e.key) - 1)
@@ -207,7 +212,7 @@ export default function ReviewTab({ onDone, onQuiz, kinds = null }) {
 
   // Running low: fetch the next batch while the last few cards are still showing
   useEffect(() => {
-    if (session.done > 0 && queue.length <= 5) fetchMore()
+    if (session.done > 0 && queue.length <= 5 && !extra.current) fetchMore()
     if (queue.length <= 2) preloadSprites('dance')           // the "all done" cat, ready in time
   }, [queue.length])
 
@@ -215,7 +220,7 @@ export default function ReviewTab({ onDone, onQuiz, kinds = null }) {
   if (error) return (
     <div className="screen">
       <div className="empty"><CatSprite name="cable" size={140} />{t('cardsFailed', error)}</div>
-      <button className="btn-plain" onClick={() => fetchMore(true)}>{t('retry')}</button>
+      <button className="btn-plain" onClick={() => fetchMore(true, extra.current)}>{t('retry')}</button>
     </div>
   )
 
@@ -224,11 +229,12 @@ export default function ReviewTab({ onDone, onQuiz, kinds = null }) {
       <div className="empty">
         <CatSprite name={session.done ? 'dance' : 'lazy'} size={150} />
         <span className="jp">お疲れさまでした</span>
-        {session.done ? t('allDone', session.done, session.again) : t('nothingDue')}
-        <br />{kinds === 'kana' ? rs.lettersDone : t('moreToday')}
+        {session.done ? t('allDone', session.done, session.again || '') : later > 0 ? rs.dayDone : t('nothingDue')}
+        <br />{later > 0 ? rs.later(later, num(later)) : kinds === 'kana' ? rs.lettersDone : t('moreToday')}
       </div>
       {onQuiz && <Press className="btn" onClick={onQuiz}>{t('stepQuizNext')}</Press>}
       <Press className={onQuiz ? 'btn-plain' : 'btn'} onClick={onDone}>{t('backHome')}</Press>
+      {later > 0 && <button className="btn-text" style={{ display: 'block', margin: '10px auto 0' }} onClick={() => fetchMore(true, true)}>{rs.goOn(num(Math.min(MORE, later)))}</button>}
     </div>
   )
 
@@ -262,12 +268,12 @@ export default function ReviewTab({ onDone, onQuiz, kinds = null }) {
       </div>
 
       {teach ? (
-        <>
+        <div className="rv-bar">
           <Press className="btn" onClick={learn}>{t('gotIt')}</Press>
           {taught === 0 && <p className="note swipe-hint">{t('teachNote')}</p>}   {/* how it works: once, on the first new word */}
-        </>
+        </div>
       ) : shown ? (
-        <>
+        <div className="rv-bar">
         <m.div className="grades" variants={grades} initial="hidden" animate="shown">
           {GRADES.map(b => (
             <m.button key={b.g} className={`grade ${b.cls}`} onClick={() => grade(b.g)}
@@ -277,9 +283,9 @@ export default function ReviewTab({ onDone, onQuiz, kinds = null }) {
           ))}
         </m.div>
         {!swiped && <p className="note swipe-hint">{t('swipeHint')}</p>}
-        </>
+        </div>
       ) : (
-        <Press className="btn" onClick={reveal}>{t('showAnswerBtn')}</Press>
+        <div className="rv-bar"><Press className="btn" onClick={reveal}>{t('showAnswerBtn')}</Press></div>
       )}
       </>}
     </div>

@@ -1,4 +1,11 @@
-"""The one review deck: words, IT words, kanji, kana and grammar, each when its memory needs it.
+"""The one review deck: words, IT words, kanji and grammar, each when its memory needs it.
+
+Kana cards follow the same schedule but stay out of the shared deck: letters are reviewed on their own
+(only=["kana"]), and only while the learner is on the alphabet course. Reading words practises them after that.
+
+A day has a size (day_size, from the learner's words a day), so a pile of cards never becomes one long
+session: the most urgent cards make today's share, the rest wait for the next days, and new words slow
+down until the pile fits again.
 
 All kinds live in the same `cards` table and follow the same schedule (userdb.schedule). What differs
 is only how a card looks and how it is checked, and that is what a Kind says:
@@ -13,7 +20,7 @@ frontend/src/review/faces.jsx. The queue, the schedule, the counts and the rewar
 """
 from collections import Counter
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime, time
 from typing import Callable, Optional
 
 import grammar
@@ -24,6 +31,7 @@ import kanji
 import userdb
 import vocab
 from userdb import conn
+from zoneinfo import ZoneInfo
 
 
 @dataclass
@@ -93,38 +101,73 @@ KINDS: dict[str, Kind] = {
     "kana": Kind(_load_kana, lambda it, card: {"kana": it}, _kana_links),
     "grammar": Kind(_load_grammar, grammar.card, _grammar_links),
 }
+OWN_DECK = ("kana",)                            # kinds reviewed apart, never mixed into the shared deck
 LINKS_SHOWN = 4
+DAY_MIN, DAY_MAX = 25, 100                      # reviews in one day, at least and at most
 
 
 def kinds_for(uid: int, only: Optional[list] = None) -> list[str]:
-    return [k for k, v in KINDS.items() if (only is None or k in only) and v.allowed(uid)]
+    """The shared deck's kinds this learner can see, or just the ones asked for"""
+    return [k for k, v in KINDS.items() if (k not in OWN_DECK if only is None else k in only) and v.allowed(uid)]
 
 
 def exists(uid: int, item_id: str) -> bool:
     kind = items.kind_of(item_id)
-    return kind in kinds_for(uid) and item_id in KINDS[kind].load(uid, [item_id])
+    return KINDS[kind].allowed(uid) and item_id in KINDS[kind].load(uid, [item_id])
 
 
-def due_count(c, uid: int, day: date) -> int:
-    """Cards due by this day, of the kinds this learner can see"""
+# ── The size of a day ─────────────────────────────────────────────────────────
+def day_size(new_per_day: Optional[int]) -> int:
+    """Reviews in one day: 25 at 5 new words a day, 40 at 10, 70 at 20"""
+    return min(DAY_MAX, max(DAY_MIN, 10 + 3 * (new_per_day or 0)))
+
+
+def new_pace(new_per_day: Optional[int], pile: int) -> int:
+    """New words today: the learner's own number, a third of it while more reviews wait than a day holds.
+    (A word is reviewed about 7 times in its first two months, so at a third the pile shrinks again.)"""
+    n = new_per_day or 0
+    return min(n, max(1, n // 3)) if pile > day_size(n) else n
+
+
+def _done_today(c, user: dict, day: date, kinds: list) -> int:
+    """Reviews finished today: cards answered today that are no longer due (today's new words aside)"""
+    start = datetime.combine(day, time(), ZoneInfo(user.get("tz") or userdb.DEFAULT_TZ)).timestamp()
+    return c.execute(f"SELECT COUNT(*) FROM cards WHERE user_id=? AND last_review>=? AND due>? AND COALESCE(added, '')<>? "
+                     f"AND kind IN ({','.join('?' * len(kinds))})",
+                     (user["user_id"], start, day.isoformat(), day.isoformat(), *kinds)).fetchone()[0]
+
+
+def _urgency(card: dict, day: date) -> float:
+    """How late a card is for its interval: two days late matters for a 1-day card, hardly for a 60-day one"""
+    return ((day - date.fromisoformat(card["due"])).days + 1) / max(card["interval"], 1)
+
+
+def left_today(c, uid: int, user: dict, day: date) -> tuple[int, int]:
+    """(reviews, new words a day): what is left of today's share of the shared deck, and today's pace"""
     kinds = kinds_for(uid)
-    return c.execute(f"SELECT COUNT(*) FROM cards WHERE user_id=? AND due<=? AND kind IN ({','.join('?' * len(kinds))})",
-                     (uid, day.isoformat(), *kinds)).fetchone()[0]
+    waiting = c.execute(f"SELECT COUNT(*) FROM cards WHERE user_id=? AND due<=? AND kind IN ({','.join('?' * len(kinds))})",
+                        (uid, day.isoformat(), *kinds)).fetchone()[0]
+    done = _done_today(c, user, day, kinds)
+    per_day = user.get("new_per_day")
+    return min(waiting, max(0, day_size(per_day) - done)), new_pace(per_day, waiting + done)
 
 
-def queue(uid: int, limit: int = 50, only: Optional[list] = None) -> dict:
-    """Today's deck: everything due, of every kind (what was answered wrong last time comes first and is
-    marked "missed"), then new words up to the daily limit.
-    only: just these kinds (a learner still on the alphabet reviews kana, with no new words yet)."""
+def queue(uid: int, limit: int = 50, only: Optional[list] = None, more: bool = False) -> dict:
+    """Today's deck: today's share of what is due (what was answered wrong last time comes first and is
+    marked "missed", then the most urgent), then new words up to the day's pace. "later": the cards due
+    that wait for the next days.
+    only: just these kinds (a learner still on the alphabet reviews kana, with no new words yet).
+    more: the learner is done and wants to go on: the cards that would wait, no new words."""
     user = userdb.get_user(uid) or userdb.ensure_user(uid)
     day = userdb.today(user)
     kinds = kinds_for(uid, only)
     if not kinds:
-        return {"due": 0, "new": 0, "missed": 0, "done_today": 0, "kinds": {}, "items": []}
+        return {"due": 0, "new": 0, "missed": 0, "done_today": 0, "later": 0, "kinds": {}, "items": []}
     with conn() as c:
         rows = [userdb._card_dict(r) for r in c.execute(
             f"SELECT * FROM cards WHERE user_id=? AND due<=? AND kind IN ({','.join('?' * len(kinds))}) "
             "ORDER BY due, last_review", (uid, day.isoformat(), *kinds))]
+        reviewed = _done_today(c, user, day, kinds if set(kinds) & set(OWN_DECK) else kinds_for(uid))
         done = c.execute("SELECT reviews FROM activity WHERE user_id=? AND day=?", (uid, day.isoformat())).fetchone()
     things = {}
     for k in kinds:
@@ -133,8 +176,12 @@ def queue(uid: int, limit: int = 50, only: Optional[list] = None) -> dict:
             things.update(KINDS[k].load(uid, ids))
     rows = [r for r in rows if r["word_id"] in things]         # e.g. a word taken out of the lists
     missed = userdb.latest_wrong(uid, [r["word_id"] for r in rows])
-    rows.sort(key=lambda r: r["word_id"] not in missed)        # mistakes first (stable: then by due day)
-    new = userdb.new_words(uid, user) if "word" in kinds else []
+    rows.sort(key=lambda r: (r["word_id"] not in missed, -_urgency(r, day)))      # mistakes first
+    waiting = len(rows)
+    if not more:
+        rows = rows[:max(0, day_size(user["new_per_day"]) - reviewed)]
+    missed &= {r["word_id"] for r in rows}
+    new = userdb.new_words(uid, user, new_pace(user["new_per_day"], waiting + reviewed)) if "word" in kinds and not more else []
     cards = {r["word_id"]: r for r in rows[:limit]}
     out = [{"id": r["word_id"], "kind": r["kind"], "interval": r["interval"], "missed": r["word_id"] in missed,
             "is_new": r["kind"] in items.VOCAB_KINDS and userdb.never_graded(r)} for r in rows[:limit]]
@@ -142,7 +189,7 @@ def queue(uid: int, limit: int = 50, only: Optional[list] = None) -> dict:
         things[w["id"]] = w
         out.append({"id": w["id"], "kind": "word", "interval": 0, "is_new": True})
     return {"due": len(rows), "new": len(new), "missed": len(missed), "done_today": done[0] if done else 0,
-            "kinds": dict(Counter(r["kind"] for r in rows)), "items": _dress(uid, out, things, cards)}
+            "later": waiting - (len(out) if more else len(rows)), "kinds": dict(Counter(r["kind"] for r in rows)), "items": _dress(uid, out, things, cards)}
 
 
 def _dress(uid: int, out: list, things: dict, cards: dict) -> list:

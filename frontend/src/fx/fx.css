@@ -1,0 +1,5 @@
+/* Fireworks over a win: the page stays visible, and they never catch a tap. */
+.fireworks { position: fixed; inset: 0; z-index: 20; pointer-events: none; overflow: hidden; }
+.fireworks canvas { position: absolute; inset: 0; display: block; }
+/* Dark theme: only the light is added (the light theme paints its sparks, see makeInk) */
+[data-theme="dark"] .fireworks { mix-blend-mode: screen; }

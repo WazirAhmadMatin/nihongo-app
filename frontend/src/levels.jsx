@@ -70,7 +70,7 @@ export function Row({ title, sub, value, onClick, children, chevron = !!onClick 
 export function wordSize(text = '', cap = 64) {
   const n = Math.max(1, [...text].length)
   const px = Math.min(cap, n <= 3 ? 64 : n <= 4 ? 56 : n <= 5 ? 48 : n <= 6 ? 42 : n <= 8 ? 34 : 28)
-  return n > 8 ? `${px}px` : `max(22px, min(${px}px, calc((100vw - 100px) / ${n})))`
+  return n > 8 ? `max(20px, min(${px}px, calc((100vw - 100px) / ${n})))` : `max(22px, min(${px}px, calc((100vw - 100px) / ${n})))`
 }
 
 export const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`

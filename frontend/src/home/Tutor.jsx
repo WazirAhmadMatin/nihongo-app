@@ -60,7 +60,7 @@ export default function Tutor({ word, onClose: close, onReview: review, onDone, 
   }
   const onClose = () => { markDone(); close() }
   const onReview = () => { markDone(); review() }
-  useBack(onClose)                            // Telegram's back closes the chat
+  useBack(onClose, true, { over: true })                            // Telegram's back closes the chat
   const [log, setLog] = useState([])          // { who: 'cat' | 'me', text?, card?, sentence? }
   const [typing, setTyping] = useState(false)
   const [options, setOptions] = useState([])   // [{ label, go }]

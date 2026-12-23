@@ -94,7 +94,7 @@ export default function BadgePopup() {
   }, [b])
 
   function next() { setQueue(q => q.slice(1)) }
-  useBack(next, !!b)                // Telegram's back closes the card, not the screen under it
+  useBack(next, !!b, { over: true })                // Telegram's back closes the card, not the screen under it
   if (!b) return null
 
   const tier = TIER[b.id] || 'gold'

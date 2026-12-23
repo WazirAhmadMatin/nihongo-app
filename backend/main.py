@@ -500,10 +500,10 @@ def put_settings(req: SettingsRequest, uid: int = Depends(me)):
 
 # ── Spaced repetition ──────────────────────────────────────────────────────────
 @app.get("/deck")
-def review_deck(limit: int = 30, kinds: Optional[str] = None, uid: int = Depends(me)):
-    """Today's review deck: words, IT words, kanji, kana and grammar that are due, then today's new words (deck.py).
-    kinds=kana: only the letters, for a learner still on the alphabet course."""
-    return deck.queue(uid, limit=max(1, min(limit, 100)), only=kinds.split(",") if kinds else None)
+def review_deck(limit: int = 30, kinds: Optional[str] = None, more: bool = False, uid: int = Depends(me)):
+    """Today's review deck: today's share of the words, IT words, kanji and grammar due, then new words (deck.py).
+    kinds=kana: only the letters, for a learner still on the alphabet course. more=1: cards beyond today's share."""
+    return deck.queue(uid, limit=max(1, min(limit, 100)), only=kinds.split(",") if kinds else None, more=more)
 
 
 @app.get("/review/queue")
@@ -1219,7 +1219,7 @@ def road(uid: int) -> dict:
     k = kana.status(uid)
     return {"level": cur, "next": lv["next"],
             "kana": {"done": k["done"], "total": k["total"],
-                     "finished": k["finished"] or k["choice"] == "no"},   # "no" = can read kana already
+                     "finished": k["reads"]},                             # or never needed: it leaves the lists
             "words": {"known": known, "total": len(filter_words(cur))},
             "kanji": kanji.level_count(uid, cur), "grammar": grammar.level_count(uid, cur)}
 
@@ -1292,7 +1292,7 @@ def due_reminders(user: dict) -> list[tuple[str, dict]]:
             w = home.word_of_day(uid, user)
             out.append(("daily", {"m": home.minutes_of(user.get("new_per_day")), "word": w["kanji"]}))
         evening = now >= (user.get("reminder_time") or "20:00")
-        if evening and kanji.due_count(uid) and rewards._once(c, uid, f"msg:kanji:{day}"):
+        if evening and kanji.due_count(uid) and deck.queue(uid, limit=0)["due"] and rewards._once(c, uid, f"msg:kanji:{day}"):
             # kanji are waiting: say what the whole deck holds, but never as a second message
             if not any(k in ("risk", "last_call", "daily") for k, _ in out):
                 q = deck.queue(uid, limit=0)

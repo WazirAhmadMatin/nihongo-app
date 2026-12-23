@@ -7,7 +7,9 @@ kana course, kanji section, IT Japanese). Users must join the channel @NihongoLa
 - `backend/`: FastAPI + python-telegram-bot, deployed on Vercel (webhook). Entry `main.py`, bot `bot.py`.
 - `frontend/`: React + Vite Mini App, deployed on Vercel.
 - User progress: Neon Postgres in production (`DATABASE_URL`), SQLite locally and in tests.
-- Reviews: one deck for every kind of item (word, IT word, kanji, kana; grammar next). Ids say the kind
+- Reviews: one deck for words, IT words, kanji and grammar. Kana cards are reviewed apart, only during the alphabet
+  course; once `kana.status` says `reads`, the course also leaves Learn (it stays in Settings). A day has a size
+  (`deck.day_size`): the most urgent cards first, the rest wait and new words slow down. Ids say the kind
   (`backend/items.py`), all share `userdb.schedule` and the `cards` table; a new kind is one entry in
   `backend/deck.py` and one card face in `frontend/src/review/faces.jsx`.
 - The day: `backend/daily.py` works out today's path for Home and the bot's `/today`, and what the cat tutor knows
@@ -40,7 +42,9 @@ kana course, kanji section, IT Japanese). Users must join the channel @NihongoLa
 - Never commit to `main` and never force-push it. Branch from `main` → PR → wait for CI → squash-merge.
   The owner has given standing permission to squash-merge once CI is green; no need to ask.
 - Run the tests on both SQLite and Postgres before merging (CI runs both; both must pass).
-- Batch changes into few merges: Vercel's free plan allows ~100 deploys a day, and only `main` is built.
+- Batch changes into few merges: Vercel's free plan allows ~100 deploys a day, a merge uses two (frontend, backend),
+  and only `main` is built. Work on `claude/` branches: `git.deploymentEnabled` keeps them out of the count, while a push
+  to another branch uses two as well, even though `ignoreCommand` cancels it.
 - Stay strictly on free plans. Never upgrade or add a paid service.
 - Never put secrets in GitHub (tokens, `DATABASE_URL`, `CRON_SECRET`, API keys). They live in Vercel env vars.
 - Never set `DEV_MODE=1` in production (it turns off Telegram login checks).

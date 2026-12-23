@@ -218,7 +218,8 @@ const STR = {
 
     // settings
     myLevel: 'My level', myLevelSub: 'New words come from this level',
-    perDay: 'New words per day', aDay: 'a day', examDate: 'JLPT date',
+    perDay: 'New words per day', aDay: 'a day', perDayNote: n => `Reviews follow this number: up to ${n} cards a day. When more are waiting, the rest move to the next days and new words slow down.`,
+    kanaAgain: 'The alphabet course, any time you want it', examDate: 'JLPT date',
     displayName: 'Display name', hidden: 'Hidden',
     rankingNote: 'Leave it empty to stay out of the ranking.',
     saved: 'Saved',
@@ -428,7 +429,8 @@ const STR = {
     statsFailed: e => `پیشرفت شما بارگذاری نشد: ${e}`,
 
     myLevel: 'سطح من', myLevelSub: 'واژه‌های تازه از این سطح می‌آیند',
-    perDay: 'واژهٔ تازه در روز', aDay: 'در روز', examDate: 'تاریخ آزمون JLPT',
+    perDay: 'واژهٔ تازه در روز', aDay: 'در روز', perDayNote: n => `تعداد مرورها هم به این عدد بستگی دارد: روزی حداکثر ${n} کارت. اگر کارت‌ها بیشتر باشند، بقیه برای روزهای بعد می‌ماند و واژهٔ تازهٔ کمتری می‌آید.`,
+    kanaAgain: 'دورهٔ الفبا، هر وقت که خواستید', examDate: 'تاریخ آزمون JLPT',
     displayName: 'نام نمایشی', hidden: 'پنهان',
     rankingNote: 'اگر خالی بماند، در رتبه‌بندی دیده نمی‌شوید.',
     saved: 'ذخیره شد',
@@ -456,9 +458,14 @@ const SERVER_FA = {
   'Word not found.': 'این واژه پیدا نشد.',
   'Kanji not found.': 'این کانجی پیدا نشد.',
   'Lesson not found.': 'این درس پیدا نشد.',
+  'Grammar point not found.': 'این نکتهٔ دستوری پیدا نشد.',
   "Couldn't send the picture. Try again in a minute.": 'تصویر فرستاده نشد. یک دقیقهٔ دیگر دوباره امتحان کنید.',
   "Couldn't send the PDF. Open the bot's chat, press Start and try again.": 'فایل PDF فرستاده نشد. گفت‌وگوی ربات را باز کنید، دکمهٔ شروع (Start) را بزنید و دوباره امتحان کنید.',
   'No repeated mistakes yet.': 'هنوز اشتباه تکراری ندارید.',
+  'Something went wrong on our side. Please try again in a minute.': 'مشکلی از سمت ما پیش آمد. لطفاً یک دقیقهٔ دیگر دوباره امتحان کنید.',
+  'Request failed': 'درخواست انجام نشد. دوباره امتحان کنید.',
+  'Network error': 'ارتباط با سرور برقرار نشد. دوباره امتحان کنید.',
+  'Unit not found.': 'این بخش پیدا نشد.',
   'Open this app from Telegram.': 'این برنامه را از تلگرام باز کنید.',
   'No connection. Check your internet and try again.': STR.fa.noConnection,
 }

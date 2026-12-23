@@ -470,13 +470,14 @@ def rescue_status(f: Facts) -> dict | None:
            "min_pct": r["pct"], "different_modes": r["modes"], "modes_done": modes,
            "needs_reviews": r["reviews"], "cost": r["cost"], "min_questions": QUIZ_MIN}
     if r["reviews"]:
-        out["due"] = _due_today(f)
+        out["due"] = _left_today(f)[0]
     return out
 
 
-def _due_today(f: Facts) -> int:
+def _left_today(f: Facts) -> tuple[int, int]:
+    """(reviews left of today's share, new words a day at today's pace)"""
     import deck                                  # it needs the sections, and they need this module
-    return deck.due_count(f.c, f.uid, f.today)
+    return deck.left_today(f.c, f.uid, f.user, f.today)
 
 
 def _finish_rescue(f: Facts, kind: str, new: list) -> bool:
@@ -1007,7 +1008,8 @@ def on_grade(uid: int, user: dict, g: int, old_card: dict | None, new_interval: 
         if f.n("inbox_last") != day.toordinal():
             new_today = c.execute("SELECT COALESCE(new_words,0) FROM activity WHERE user_id=? AND day=?",
                                   (uid, day.isoformat())).fetchone()
-            if (new_today[0] if new_today else 0) >= (f.user.get("new_per_day") or 0) and _due_today(f) == 0 \
+            due, pace = _left_today(f)
+            if (new_today[0] if new_today else 0) >= pace and due == 0 \
                     and _once(c, uid, f"inbox:{day.isoformat()}"):
                 run = f.n("inbox_run") + 1 if f.n("inbox_last") == day.toordinal() - 1 else 1
                 _set(c, uid, "inbox_last", day.toordinal())

@@ -21,7 +21,7 @@ export default function LookUp({ path }) {
   }, [])
   useEffect(() => { setStack([]) }, [path])             // a new screen starts with none open
   const pop = () => setStack(s => s.slice(0, -1))
-  useBack(pop, stack.length > 0)
+  useBack(pop, stack.length > 0, { over: true })
   if (!stack.length) return null
   const top = stack[stack.length - 1]
   const below = stack[stack.length - 2]
