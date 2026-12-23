@@ -32,6 +32,7 @@ MAX_BYTES = 49_000_000             # Telegram takes files up to 50 MB from a bot
 @contextmanager
 def _own(snapshot: bool = False):
     """A transaction of our own, apart from the request's. snapshot: every table as it was at one moment."""
+    userdb._ready()                         # a server that has just started may still have tables to set up
     if userdb.IS_PG:
         with userdb._get_pool().connection() as raw:
             if snapshot:
