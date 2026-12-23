@@ -32,14 +32,15 @@
 .pg-hear { flex: none; color: var(--accent); }
 .pg-hear.is-on { background: var(--accent); color: var(--accent-text); }
 
-/* The examples: one card with a line of steps, the sentence and the player. It keeps its height, so nothing jumps
-   from one sentence to the next */
+/* The examples: one card with a line of steps, the sentence and the player. It is as tall as its longest sentence
+   needs, so nothing jumps from one to the next */
 .pg-cards { padding: 16px 16px 14px; border-radius: 24px; background: var(--surface); border: 1px solid var(--edge-soft); overflow: hidden; }
 .pg-cards.is-now { border-color: var(--accent); }
 .pg-steps { display: flex; gap: 4px; }
 .pg-steps i { flex: 1; height: 3px; border-radius: 3px; background: var(--edge); transition: background .2s; }
 .pg-steps i.is-on { background: var(--accent); }
-.pg-stack { position: relative; }
+.pg-stack { position: relative; display: grid; } .pg-stack > * { grid-area: 1 / 1; min-width: 0; }
+.pg-room { visibility: hidden; pointer-events: none; }
 .pg-one { display: grid; grid-template-rows: 1fr auto; justify-items: center; gap: 10px; width: 100%; min-height: 270px; padding: 16px 0 14px; text-align: center;
   touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
 .pg-line { display: grid; align-content: center; gap: 10px; width: 100%; }
