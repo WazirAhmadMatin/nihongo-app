@@ -82,8 +82,7 @@ def open_levels(uid: int, levels: Optional[dict] = None) -> list[str]:
 
 def _best(c, uid: int) -> dict:
     """{lesson: best %} of the lessons done"""
-    return {r[0][len("grammar:l:"):]: r[1] for r in c.execute(
-        "SELECT key, value FROM counters WHERE user_id=? AND key LIKE ?", (uid, "grammar:l:%"))}
+    return {k[len("grammar:l:"):]: v for k, v in userdb.counters(c, uid).items() if k.startswith("grammar:l:")}
 
 
 def _brief(p: dict) -> dict:
@@ -204,9 +203,9 @@ def today_step(uid: int, levels: Optional[dict] = None) -> dict:
     day = userdb.today(userdb.get_user(uid) or userdb.ensure_user(uid)).toordinal()
     with conn() as c:
         best = _best(c, uid)
-        row = c.execute("SELECT value FROM counters WHERE user_id=? AND key='grammar_day'", (uid,)).fetchone()
+        last = userdb.counters(c, uid).get("grammar_day")
     nxt = _next(best, open_levels(uid, levels))
-    return {"started": bool(best), "today": bool(row) and row[0] == day,
+    return {"started": bool(best), "today": last == day,
             "next": {k: nxt[k] for k in ("id", "level", "title_en", "title_fa")} if nxt else None}
 
 

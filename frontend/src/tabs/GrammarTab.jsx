@@ -3,6 +3,7 @@
 // in three short screens per point instead (grammar/Page.jsx). Finished points join the reviews.
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { api } from '../api'
+import { useSaved } from '../saved'
 import { useT } from '../i18n'
 import { useMe } from '../levels'
 import { useBack, useFocus, useLeaveGuard, confirmLeave } from '../hooks/useTelegram'
@@ -34,11 +35,8 @@ export default function GrammarTab({ onHome }) {
   const [s] = useS()
   const { reload } = useMe()
   const fromPath = useRef(visit.from !== 'learn' && visit.grammarStart)   // opened from today's path: back leads there
-  const [o, setO] = useState(null)
-  const [err, setErr] = useState(null)
+  const { data: o, err, load } = useSaved('/grammar', api.grammar, { current: true })
   const [lesson, setLesson] = useState(visit.grammarStart || null)
-  const load = () => api.grammar().then(d => { setO(d); setErr(null) }).catch(e => setErr(e.message))
-  useEffect(() => { load() }, [])
   const go = id => { setLesson(id); window.scrollTo(0, 0) }
   const leave = () => { if (fromPath.current) onHome(); else { go(null); load() } }
   useBack(() => confirmLeave(leave), !!lesson)
@@ -46,7 +44,7 @@ export default function GrammarTab({ onHome }) {
   let body
   if (lesson) body = <Lesson key={lesson} id={lesson} onNext={go} onLeave={leave} onSaved={() => reload?.()}
     leaveLabel={fromPath.current ? s.backToday : s.backHome} />
-  else if (err) body = <LoadError message={err} onRetry={() => { setErr(null); load() }} />
+  else if (err) body = <LoadError message={err} onRetry={load} />
   else if (!o) body = <Loading className="loading jp" text={s.loading} />
   else body = <Course o={o} go={go} />
   return <div className="screen grammar-screen">{body}</div>

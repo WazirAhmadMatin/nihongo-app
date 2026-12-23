@@ -205,8 +205,8 @@ def rescue_tier(streak_len: int) -> str | None:
 
 
 # ── Small helpers ──────────────────────────────────────────────────────────────
-def _counters(c, uid) -> dict:
-    return {r[0]: r[1] for r in c.execute("SELECT key, value FROM counters WHERE user_id=?", (uid,))}
+_counters = userdb.counters
+PAW_SUM = "SELECT COALESCE(SUM(delta),0) FROM paw_ledger WHERE user_id=?"
 
 
 def _set(c, uid, key, value):
@@ -221,9 +221,7 @@ def _add(c, uid, key, n=1):
 
 def quizzes_today(uid: int, user: dict) -> int:
     with conn() as c:
-        row = c.execute("SELECT value FROM counters WHERE user_id=? AND key=?",
-                        (uid, f"quizday:{userdb.today(user).isoformat()}")).fetchone()
-    return row["value"] if row else 0
+        return _counters(c, uid).get(f"quizday:{userdb.today(user).isoformat()}", 0)
 
 
 def _once(c, uid, key) -> bool:
@@ -239,12 +237,11 @@ def _paw(c, uid, ref, delta) -> bool:
 
 
 def paw_balance(c, uid) -> int:
-    return int(c.execute("SELECT COALESCE(SUM(delta),0) FROM paw_ledger WHERE user_id=?", (uid,)).fetchone()[0])
+    return int(c.execute(PAW_SUM, (uid,)).fetchone()[0])
 
 
 def _owned(c, uid) -> dict:
-    return {r[0]: {"level": r[1], "at": r[2]} for r in c.execute(
-        "SELECT badge_id, level, earned_at FROM badges WHERE user_id=?", (uid,))}
+    return {r[0]: {"level": r[1], "at": r[2]} for r in c.execute(userdb.BADGES, (uid,))}
 
 
 def _award(c, uid, owned, bid, new, level=1):
@@ -803,7 +800,7 @@ def on_open(uid: int, user: dict = None) -> dict:
         f = Facts(c, uid, user)
         events = settle(f)
         new = []
-        _bump(f, "opens")
+        f.counters["opens"] = f.n("opens") + 1        # written by opened(), at the end of the request
         t = f.today
         if t in jlpt_days(t.year) or f.user.get("exam_date") == t.isoformat():
             _set_once(f, "jlpt_day")
@@ -811,11 +808,18 @@ def on_open(uid: int, user: dict = None) -> dict:
         if created and time.time() - created >= 365 * 86400:
             _set_once(f, "anniversary")
         # every badge once a day, and again once you've studied that day
-        if _once(c, uid, f"full:{t.isoformat()}:{int(f.streak['studied_today'])}"):
+        full = f"full:{t.isoformat()}:{int(f.streak['studied_today'])}"
+        if not f.n("once:" + full) and _once(c, uid, full):
             check_all(f, new)
         else:
             _wave_rules(f, new)
         return {**events, "new_badges": new, **summary(f), "rank": rank(f.owned)["id"]}
+
+
+def opened(uid: int):
+    """Count this visit. Apart from on_open and last, because a write makes the request read the counters again."""
+    with conn() as c:
+        _add(c, uid, "opens")
 
 
 def rescue_status_for(uid: int):

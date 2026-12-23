@@ -1,7 +1,8 @@
 // Me: the last week, then the only three things to keep (streak, hearts, medals), the road to the next
 // level, this week's ranking and the calendar. Settings opens from the gear; the medal shelf is a page of its own.
-import { useState, useEffect, useLayoutEffect } from 'react'
+import { useState, useLayoutEffect } from 'react'
 import { api } from '../api'
+import { useSaved, forget } from '../saved'
 import { useT, localDay } from '../i18n'
 import Icon from '../Icon'
 import BadgeShelf from '../badges/BadgeShelf'
@@ -129,10 +130,9 @@ function Calendar({ days, today, label }) {
 }
 
 export default function MeTab({ onOpen, onStartQuiz }) {
-  const [s,   setS]   = useState(null)
-  const [lb,  setLb]  = useState(null)
-  const [bd,  setBd]  = useState(null)
-  const [err, setErr] = useState(null)
+  const { data: s, err, load: loadStats } = useSaved('/stats', api.stats)
+  const { data: lb, setData: setLb, load: loadRank } = useSaved('/leaderboard', api.leaderboard)
+  const { data: bd, load: loadMedals } = useSaved('/badges', api.badges)
   const open = useOpenLevels()
   const { me, reload } = useMe()
   const { t, num, lang } = useT()
@@ -141,16 +141,9 @@ export default function MeTab({ onOpen, onStartQuiz }) {
   useLayoutEffect(() => { window.scrollTo(0, 0) }, [medals])     // each page starts at its top
   useBack(() => show(false), medals)
 
-  async function load() {
-    setErr(null)
-    try {
-      const [a, b, c] = await Promise.all([api.stats(), api.leaderboard(), api.badges().catch(() => null)])
-      setS(a); setLb(b); setBd(c)
-    } catch (e) { setErr(e.message) }
-  }
-  useEffect(() => { load() }, [])
+  const load = () => { loadStats(); loadRank(); loadMedals() }
 
-  const doReset = () => askConfirm(t('resetConfirm'), async () => { await api.reset(); load(); reload?.() })
+  const doReset = () => askConfirm(t('resetConfirm'), async () => { await api.reset(); forget(); load(); reload?.() })
 
   // one tap to join the weekly ranking under your Telegram first name (Settings can change it)
   const tgName = (window.Telegram?.WebApp?.initDataUnsafe?.user?.first_name || '').trim().slice(0, 24)
@@ -168,7 +161,7 @@ export default function MeTab({ onOpen, onStartQuiz }) {
   )
 
   const exam = s.exam_days_left
-  const owned = bd ? Object.keys(bd.owned).length : 0
+  const owned = bd && Object.keys(bd.owned).length
   const openLevels = s.levels.filter(lv => open.includes(lv.level))
   return (
     <div className="screen me-tab">
@@ -181,7 +174,7 @@ export default function MeTab({ onOpen, onStartQuiz }) {
         <div className="trio-card"><Art id="icon_flame" size={36} /><b>{num(s.streak.current)}</b><span>{t('dayStreak')}</span>
           {s.streak.best > s.streak.current && <small>{t('bestN', s.streak.best)}</small>}</div>
         <div className="trio-card"><Art id="icon_heart" size={36} /><b>{num(me?.hearts?.hearts ?? 0)}</b><span>{t('heartsL')}</span></div>
-        <button className="trio-card" onClick={() => show(true)}><Icon name="trophy" size={36} /><b>{num(owned)}</b><span>{t('medalsL')}</span></button>
+        <button className="trio-card" onClick={() => show(true)}><Icon name="trophy" size={36} /><b>{bd ? num(owned) : '…'}</b><span>{t('medalsL')}</span></button>
       </div>
       {exam != null && exam >= 0 && (
         <p className="note">{exam === 0 ? t('examIsToday') : t('examIsIn', exam, localDay(s.exam_date, lang))}</p>

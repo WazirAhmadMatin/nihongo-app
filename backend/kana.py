@@ -50,9 +50,11 @@ def bot_text(user: dict, key: str) -> str:
     return BOT[userdb.lang_of(user)][key]
 
 
+KANA_CARDS = "SELECT COUNT(*) FROM cards WHERE user_id=? AND kind='kana'"
+
+
 def _rows(c, uid) -> dict:
-    return {r["key"]: r["value"] for r in c.execute(
-        "SELECT key, value FROM counters WHERE user_id=? AND key LIKE ?", (uid, "kana:%"))}
+    return {k: v for k, v in userdb.counters(c, uid).items() if k.startswith("kana:")}
 
 
 def _done(rows: dict) -> set:
@@ -93,7 +95,7 @@ def status(uid: int) -> dict:
         rows = _rows(c, uid)
         choice = rows.get("kana:choice")
         ask = choice is None and not _studied(c, uid)
-        cards = c.execute("SELECT COUNT(*) FROM cards WHERE user_id=? AND kind='kana'", (uid,)).fetchone()[0]
+        cards = c.execute(KANA_CARDS, (uid,)).fetchone()[0]
     done = _done(rows)
     nxt = next((L for L in LESSONS if L["id"] not in done), None)
     finished = "HT" in done and "KT" in done

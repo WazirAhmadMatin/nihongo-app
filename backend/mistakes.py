@@ -11,7 +11,6 @@ from datetime import date
 
 import items
 import kanji
-import share
 import userdb
 from userdb import conn
 
@@ -196,6 +195,7 @@ def caption(part: str, n: int, lang: str) -> str:
 
 
 def send(uid: int, part: str, found: list) -> bool:
+    import share                      # the picture library: only when a PDF is really sent, so the server starts sooner
     user = userdb.get_user(uid) or userdb.ensure_user(uid)
     lang, day = userdb.lang_of(user), userdb.today(user)
     return share.send_file(user.get("chat_id") or uid, render(part, found, lang, day, os.getenv("BOT_USERNAME", "NihongoVocabBot")), caption(part, len(found), lang),

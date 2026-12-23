@@ -20,6 +20,11 @@ kana course, kanji section, IT Japanese). Users must join the channel @NihongoLa
   ranking in Me. Paw points and cat ranks are still counted on the server but shown nowhere.
 - Repeated mistakes (`backend/mistakes.py`): words and kanji missed twice or more, sent by the bot as two PDFs; the buttons are
   in Words, "To fix". Its fonts and the picture cards' come from `tools/build_card_fonts.py`.
+- Speed: a screen's request reads the database in few trips: list its SELECTs in the `reads()` it passes to
+  `userdb.fetch_ahead` (the same text and arguments are then answered from memory; `tests/test_speed.py` holds the limits).
+  Tables are created only in `userdb.py`: a cold start skips the set-up while that file is unchanged.
+  The app asks its own address (`/api/…`, rewritten to the backend in `frontend/vercel.json`), and
+  `frontend/src/saved.js` keeps each screen's last answer on the phone, shown at once and then refreshed.
 - Channel posts open the app on their word or kanji (`?startapp=w_<id>` / `k_<hex>`) once the bot has a main Mini App.
 - Vocabulary: `backend/data/jlpt_vocab.sqlite` (read-only, shipped with the backend).
 - Voices: Style-Bert-VITS2 in GitHub Actions ("Voices (natural)" workflow, `voices-sbv2.yml`).
