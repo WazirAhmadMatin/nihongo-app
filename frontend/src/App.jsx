@@ -285,7 +285,7 @@ export default function App() {
         {path === null       && <HomeScreen me={me} error={error} onOpen={open} onReload={loadMe}
                                   onRescue={(p, where) => where ? open(where) : open('quiz', { ...p, n: Date.now() })} />}
         {path === 'review'   && <ReviewTab onDone={goHome} onQuiz={letters ? null : () => open('quiz')} kinds={letters ? 'kana' : null} />}
-        {path === 'quiz'     && <QuizTab key={missed ? 'missed' : preset ? `rescue-${preset.n}` : 'all'} defaultLevel={me?.user?.level || 'N4'}
+        {path === 'quiz'     && <QuizTab key={missed ? 'missed' : preset ? `rescue-${preset.n}` : 'all'} defaultLevel={me?.user?.level || 'N5'}
                                   presetMissed={missed} preset={preset} onHome={goHome} />}
         {path === 'learn'    && <LearnTab onOpen={open} />}
         {path === 'words'    && <WordsTab onOpen={open} onQuizMissed={() => open('quiz', { ...MISSED_QUIZ, n: Date.now() })} />}

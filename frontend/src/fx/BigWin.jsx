@@ -23,13 +23,13 @@ export default function BigWin({ count }) {
     load().then(async ({ playFireworks }) => {
       if (gone) return
       stop = await playFireworks(host.current, {
+        dark: document.documentElement.dataset.theme === 'dark',
         onEnd: () => { if (!gone && started) setMode('done') },
         onSlow: () => { markSlow(); started = false; paper() },
       })
       if (gone) { stop(); return }
       started = true
       clearTimeout(late)
-      host.current?.classList.add('is-on')
       window.addEventListener('pointerdown', stop, { once: true })     // any tap ends the show, and still does its job
     }).catch(paper)
     return () => { gone = true; clearTimeout(late); if (stop) { window.removeEventListener('pointerdown', stop); stop() } }
