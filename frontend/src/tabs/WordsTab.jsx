@@ -34,6 +34,42 @@ function WordRow({ w, onDelete }) {
   )
 }
 
+// Words and kanji missed again and again: the bot sends either list, with the meanings, as a PDF to your chat
+function MistakesPdf() {
+  const { t } = useT()
+  const [n, setN] = useState(null)
+  useEffect(() => { api.mistakes().then(setN).catch(() => {}) }, [])       // the list below shows its own load error
+  if (!n) return null
+  const parts = ['words', 'kanji'].filter(p => n[p])
+  if (!parts.length) return <p className="note pdf-none">{t('pdfNone', n.least)}</p>
+  return (
+    <section className="pdf-card">
+      <b>{t('pdfTitle')}</b>
+      <p>{t('pdfSub', n.least)}</p>
+      {parts.map(p => <PdfButton key={p} part={p} n={n[p]} />)}
+    </section>
+  )
+}
+
+function PdfButton({ part, n }) {
+  const { t, serverMsg } = useT()
+  const [state, setState] = useState(null)        // null | 'busy' | 'sent'
+  const [err, setErr] = useState(null)
+  async function send() {
+    setState('busy'); setErr(null)
+    try { await api.mistakesPdf(part); setState('sent') }
+    catch (e) { setErr(serverMsg(e.message)); setState(null) }
+  }
+  return (
+    <>
+      <button className="btn-plain" onClick={send} disabled={state === 'busy'}>
+        <Icon name={state === 'sent' ? 'check' : 'send'} size={18} />{state === 'busy' ? t('pdfSending') : t(`pdf_${part}`, n)}</button>
+      {state === 'sent' && <p className="pdf-sent" role="status">{t('pdfSent')}</p>}
+      {err && <p className="pdf-bad" role="alert">{err}</p>}
+    </>
+  )
+}
+
 // Your own word, from class, work or anime: straight into the flashcards
 function AddWord({ onAdded }) {
   const { t, serverMsg } = useT()
@@ -111,6 +147,7 @@ export default function WordsTab({ onOpen, onQuizMissed }) {
             {VIEWS.map(v => <button key={v} role="tab" aria-selected={view === v} className="pt-tab" onClick={() => show(v)}>{t(`wv_${v}`)}</button>)}
           </div>
         )}
+        {view === 'fix' && !query && <MistakesPdf />}
         {err ? <LoadError message={err} say={m => t('wordsFailed', m)} onRetry={() => setTries(n => n + 1)} />
           : list == null ? <Loading className="empty" size={70} text={t('loading')} />
           : list.length === 0 ? <div className="empty-mini"><CatSprite name={view === 'fix' && !query ? 'lazy' : 'search'} size={84} />
