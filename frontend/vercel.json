@@ -1,6 +1,17 @@
 {
-  "git": { "deploymentEnabled": { "claude/**": false, "voices-*": false } },
+  "git": {
+    "deploymentEnabled": {
+      "claude/**": false,
+      "voices-*": false
+    }
+  },
   "ignoreCommand": "[ \"$VERCEL_GIT_COMMIT_REF\" != \"main\" ]",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://nihongo-app-46nw.vercel.app/:path*"
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
@@ -21,7 +32,7 @@
       ]
     },
     {
-      "source": "/((?!assets/|it_audio/).*)",
+      "source": "/((?!assets/|it_audio/|api/).*)",
       "headers": [
         {
           "key": "Cache-Control",

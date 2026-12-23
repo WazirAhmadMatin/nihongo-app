@@ -129,12 +129,27 @@ def new_pace(new_per_day: Optional[int], pile: int) -> int:
     return min(n, max(1, n // 3)) if pile > day_size(n) else n
 
 
+def _done_read(user: dict, day: date, kinds: list) -> tuple:
+    start = datetime.combine(day, time(), ZoneInfo(user.get("tz") or userdb.DEFAULT_TZ)).timestamp()
+    return (f"SELECT COUNT(*) FROM cards WHERE user_id=? AND last_review>=? AND due>? AND COALESCE(added, '')<>? "
+            f"AND kind IN ({','.join('?' * len(kinds))})", (user["user_id"], start, day.isoformat(), day.isoformat(), *kinds))
+
+
 def _done_today(c, user: dict, day: date, kinds: list) -> int:
     """Reviews finished today: cards answered today that are no longer due (today's new words aside)"""
-    start = datetime.combine(day, time(), ZoneInfo(user.get("tz") or userdb.DEFAULT_TZ)).timestamp()
-    return c.execute(f"SELECT COUNT(*) FROM cards WHERE user_id=? AND last_review>=? AND due>? AND COALESCE(added, '')<>? "
-                     f"AND kind IN ({','.join('?' * len(kinds))})",
-                     (user["user_id"], start, day.isoformat(), day.isoformat(), *kinds)).fetchone()[0]
+    return c.execute(*_done_read(user, day, kinds)).fetchone()[0]
+
+
+def _due_read(uid: int, day: date, kinds: list) -> tuple:
+    return (f"SELECT * FROM cards WHERE user_id=? AND due<=? AND kind IN ({','.join('?' * len(kinds))}) "
+            "ORDER BY due, last_review", (uid, day.isoformat(), *kinds))
+
+
+def reads(uid: int, user: dict) -> list:
+    """What queue() asks the database, to fetch in one trip (userdb.fetch_ahead)"""
+    day, kinds = userdb.today(user), kinds_for(uid)
+    return [_due_read(uid, day, kinds), _done_read(user, day, kinds), (userdb.DAY, (uid, day.isoformat())),
+            (userdb.WAITING_NEW, (uid, day.isoformat())), (userdb.LATEST_ANSWERS, (uid,)), (userdb.CARD_IDS, (uid,))]
 
 
 def _urgency(card: dict, day: date) -> float:
@@ -164,11 +179,9 @@ def queue(uid: int, limit: int = 50, only: Optional[list] = None, more: bool = F
     if not kinds:
         return {"due": 0, "new": 0, "missed": 0, "done_today": 0, "later": 0, "kinds": {}, "items": []}
     with conn() as c:
-        rows = [userdb._card_dict(r) for r in c.execute(
-            f"SELECT * FROM cards WHERE user_id=? AND due<=? AND kind IN ({','.join('?' * len(kinds))}) "
-            "ORDER BY due, last_review", (uid, day.isoformat(), *kinds))]
+        rows = [userdb._card_dict(r) for r in c.execute(*_due_read(uid, day, kinds))]
         reviewed = _done_today(c, user, day, kinds if set(kinds) & set(OWN_DECK) else kinds_for(uid))
-        done = c.execute("SELECT reviews FROM activity WHERE user_id=? AND day=?", (uid, day.isoformat())).fetchone()
+        done = c.execute(userdb.DAY, (uid, day.isoformat())).fetchone()
     things = {}
     for k in kinds:
         ids = [r["word_id"] for r in rows if r["kind"] == k]

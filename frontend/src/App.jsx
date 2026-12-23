@@ -2,8 +2,9 @@ import { useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react'
 import { m } from 'motion/react'
 import { useTelegram, confirmLeave, goBack, useBackDepth, hasLeaveGuard } from './hooks/useTelegram'
 import { resetVisit } from './visit'
-import JoinGate from './JoinGate'
+import './home/onboard.css'          // JoinGate's: styles stay in the first file so their order never changes
 import { api } from './api'
+import { saved } from './saved'
 import { LangContext, useDocumentLang, LANGS } from './i18n'
 import { MeContext } from './levels'
 import HomeScreen  from './tabs/HomeScreen'
@@ -16,7 +17,7 @@ import { AlphabetGate } from './kana/Ask'
 import { reloadOnce } from './update'
 import { stopAllSounds } from './sounds'
 import Loading from './Loading'
-import LookUp from './LookUp'
+import LookUp, { preloadPages } from './LookUp'
 import { lookUp } from './lookup'
 
 startTracking()
@@ -36,6 +37,7 @@ const AdminTab    = page(() => import('./tabs/AdminTab'))
 const KanjiTab    = page(() => import('./tabs/KanjiTab'))
 const KanaTab     = page(() => import('./tabs/KanaTab'))
 const GrammarTab  = page(() => import('./tabs/GrammarTab'))
+const JoinGate    = page(() => import('./JoinGate'))
 const Onboard     = page(() => import('./home/Onboard'))
 
 const PATHS = ['learn', 'quiz', 'words', 'me', 'review', 'settings', 'it', 'kanji', 'kana', 'grammar', 'admin']
@@ -86,7 +88,8 @@ export default function App() {
   const { tg, ready } = useTelegram()
   const inTelegram = !!tg?.initData
   const [path,   setPath]   = useState(initialPath)
-  const [me,     setMe]     = useState(null)
+  // today's copy from the last visit shows at once; the server's answer replaces it
+  const [me,     setMe]     = useState(() => { const m = saved('/me', true); return m && !m.home?.onboard ? { ...m, kept: true } : null })
   const [missed, setMissed] = useState(false)
   const [preset, setPreset] = useState(null)        // quiz settings from the streak rescue card
   const [error,  setError]  = useState(null)
@@ -163,17 +166,25 @@ export default function App() {
   }, [])
   useEffect(() => { loadMe() }, [loadMe])
 
-  // Once Home is up, fetch the other screens quietly so switching tabs never waits
+  // Once Home is up, fetch the other screens quietly so switching tabs never waits: their code, then what
+  // the tabs show if this phone has no copy yet, one after another. (Not /badges: asking for the medals
+  // can earn one, and its card belongs to the Me tab)
+  const up = !!me && !me.kept
   useEffect(() => {
+    if (!up) return
     const later = window.requestIdleCallback || (f => setTimeout(f, 1200))
     // A failure here only means a newer version is out: opening the tab reloads then
     const quiet = () => {}
-    const id = later(() => { for (const load of [() => import('./tabs/LearnTab'), () => import('./tabs/ReviewTab'), () => import('./tabs/QuizTab'), () => import('./tabs/WordsTab'), () => import('./tabs/MeTab')]) load().catch(quiet) })
+    const id = later(async () => {
+      for (const load of [() => import('./tabs/LearnTab'), () => import('./tabs/ReviewTab'), () => import('./tabs/QuizTab'), () => import('./tabs/WordsTab'), () => import('./tabs/MeTab'), () => import('./tabs/GrammarTab'), () => import('./tabs/KanjiTab'), preloadPages]) load().catch(quiet)
+      for (const [path, ask] of [['/learn', api.learn], ['/stats', api.stats], ['/words?mine=1&limit=30&offset=0', () => api.words({ mine: true, limit: 30 })],
+        ['/leaderboard', api.leaderboard]]) if (!saved(path)) await ask().catch(quiet)
+    })
     return () => (window.cancelIdleCallback || clearTimeout)(id)
-  }, [])
+  }, [up])
 
   // Explorer and Night Mode: which screens were opened today, and dark mode (once a day each, server-side)
-  const signedIn = !!me
+  const signedIn = !!me && !me.kept          // the server has answered
   useEffect(() => {
     if (!signedIn) return
     api.event('screen', path || 'home')
@@ -262,7 +273,7 @@ export default function App() {
   return (
     <LangContext.Provider value={{ lang, setLang }}>
     <MeContext.Provider value={{ me, reload: loadMe }}>
-    {join ? <JoinGate info={join} /> : me?.home?.onboard && !onboarded ? (
+    {join ? <Suspense fallback={<Loading className="loading jp" text="読み込み中…" />}><JoinGate info={join} /></Suspense> : me?.home?.onboard && !onboarded ? (
       <Suspense fallback={<Loading className="loading jp" text="読み込み中…" />}>
         <Onboard onDone={goal => { setOnboarded(true); loadMe(); if (goal === 'kana') open('kana') }} />
       </Suspense>

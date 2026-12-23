@@ -3,14 +3,14 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { LazyMotion, MotionConfig } from 'motion/react'
 import App from './App.jsx'
-import { BASE, reportError } from './api'
+import { reportError } from './api'
+import { forget, tidy } from './saved'
 import { isStaleChunk, reloadForUpdate } from './update'
 import '@fontsource-variable/vazirmatn'
 import '@fontsource-variable/fredoka'
 import './index.css'
 
-// Wake the server while the app is still starting (free hosting sleeps when idle)
-fetch(`${BASE}/health`).catch(() => {})
+tidy()
 
 // An old copy of the app asking for files a new deploy removed is not a bug (opening the
 // screen reloads the app, see update.js): don't report it. Never reload in the middle of a screen.
@@ -28,7 +28,10 @@ const motionFeatures = () => import('./motion/features').then(m => m.default, ()
 class ErrorBoundary extends React.Component {
   state = { failed: false }
   static getDerivedStateFromError(err) { return { failed: !(isStaleChunk(err) && reloadForUpdate()) } }
-  componentDidCatch(err, info) { reportError(err?.message || err, info?.componentStack?.split('\n')[1]?.trim()) }
+  componentDidCatch(err, info) {
+    forget()                                       // in case a kept copy is what broke the screen
+    reportError(err?.message || err, info?.componentStack?.split('\n')[1]?.trim())
+  }
   render() {
     if (!this.state.failed) return this.props.children
     return (

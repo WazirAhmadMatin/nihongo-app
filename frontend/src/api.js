@@ -1,4 +1,8 @@
-export const BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000'
+import { keep, studied } from './saved'
+
+const SERVER = import.meta.env.VITE_API_URL || 'http://localhost:8000'
+// Where questions go: the app's own address online (see vite.config.js), the server itself locally
+export let BASE = __API__
 
 // Telegram signs initData; the backend verifies it to know who you are.
 export function authHeaders() {
@@ -17,21 +21,45 @@ export async function savesDone(maxMs = 8000) {
   while (saving > 0 && Date.now() < end) await wait(100)
 }
 
+// Two parts of a screen asking the same thing at the same moment share one answer
+const asking = new Map()
+
 async function req(method, path, body) {
-  if (method === 'GET') return send_(method, path, body)
+  if (method === 'GET') {
+    if (!asking.has(path)) {
+      const at = Date.now()
+      const answer = send_(method, path).then(data => { keep(path, data, at); return data }).finally(() => { if (asking.get(path) === answer) asking.delete(path) })
+      asking.set(path, answer)
+    }
+    return asking.get(path)
+  }
   saving += 1
-  try { return await send_(method, path, body) } finally { saving -= 1 }
+  asking.clear()                                  // what is asked from now on must see this change
+  try { return await send_(method, path, body) } finally { saving -= 1; asking.clear(); studied(path) }
+}
+
+// The answer index.html already asked for, if it was for this login: used once
+function early(path) {
+  const e = path === '/me' && window.earlyMe
+  if (!e) return null
+  window.earlyMe = null
+  return e.login === window.Telegram?.WebApp?.initData ? e.answer : null
 }
 
 async function send_(method, path, body) {
   const send = () => fetch(`${BASE}${path}`, {
     method,
-    headers: { 'Content-Type': 'application/json', ...authHeaders() },
+    headers: { ...(body ? { 'Content-Type': 'application/json' } : {}), ...authHeaders() },
     body: body ? JSON.stringify(body) : undefined,
   })
   let res
   try {
-    res = await send()
+    res = await (early(path) || send())
+    // Not our server's answer but an error page on the way to it: go straight to the server from now on
+    if (method === 'GET' && !(res.headers.get('content-type') || '').includes('json') && BASE !== SERVER) {
+      BASE = SERVER
+      res = await send()
+    }
   } catch {
     // The free server may be waking up: try a read once more before giving up
     if (method !== 'GET') throw new Error('No connection. Check your internet and try again.')

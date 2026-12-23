@@ -2,6 +2,7 @@
 // write it, a real word, a quick check), checkpoints, a final test for each script, and practice.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { api } from '../api'
+import { useSaved } from '../saved'
 import { useT } from '../i18n'
 import { useMe } from '../levels'
 import { useFocus, useLeaveGuard, useBack, confirmLeave } from '../hooks/useTelegram'
@@ -57,15 +58,10 @@ function Marked({ word, k }) {
 export default function KanaTab({ onFinished }) {
   const [s] = useS()
   const { me, reload } = useMe()
-  const [o, setO] = useState(null)
-  const [err, setErr] = useState(null)
+  const { data: o, err, load } = useSaved('/kana', api.kana, { current: true })
   const [view, setView] = useState({ name: 'home' })
   useKanaAudio()
-  const load = () => api.kana().then(d => { setO(d); setErr(null) }).catch(e => setErr(e.message))
-  useEffect(() => {
-    load()
-    return () => stop()
-  }, [])
+  useEffect(() => () => stop(), [])
   // opening the course from the bot's "teach me" button (or a link) answers the first question
   useEffect(() => { if (me?.kana?.ask) api.kanaChoice('yes').then(() => { reload?.(); load() }).catch(() => {}) }, [me?.kana?.ask])  // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -74,7 +70,7 @@ export default function KanaTab({ onFinished }) {
   // Back from a lesson, practice round or the chart: the course's front page (asking first mid-lesson)
   useBack(() => confirmLeave(home), view.name !== 'home')
 
-  if (err && !o) return <LoadError message={err} onRetry={() => { setErr(null); load() }} />
+  if (err && !o) return <LoadError message={err} onRetry={load} />
   if (!o) return <div className="screen"><Loading className="loading jp" text={s.loading} /></div>
   const byId = Object.fromEntries(o.lessons.map(L => [L.id, L]))
   let body

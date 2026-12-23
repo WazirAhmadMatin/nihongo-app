@@ -6,7 +6,7 @@ Vocabulary: data/jlpt_vocab.sqlite (read-only, JLPT N5–N1)   → vocab.py
 User data:  data/users.sqlite (progress, reviews, settings)   → userdb.py
 Login:      Telegram Mini App initData, verified in auth.py
 """
-import asyncio, hashlib, hmac, os, random, re
+import asyncio, hashlib, hmac, os, random, re, time
 from contextlib import asynccontextmanager
 from collections import defaultdict
 from typing import Literal, Optional
@@ -48,6 +48,7 @@ app.add_middleware(
     allow_origins=os.getenv("CORS_ORIGINS", "*").split(","),
     allow_methods=["*"],
     allow_headers=["*"],
+    max_age=7200,          # the browser asks "may I?" once per address, not again on every visit (Chrome's limit: 2 h)
 )
 app.add_middleware(GZipMiddleware, minimum_size=1000)   # word lists shrink to about a fifth
 
@@ -61,8 +62,16 @@ class OneTransactionPerRequest:
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
             return await self.app(scope, receive, send)
+        t0 = time.perf_counter()
+
+        async def timed(message):
+            """Server-Timing: how long our side took, readable in any browser's network panel"""
+            if message["type"] == "http.response.start":
+                ms = (time.perf_counter() - t0) * 1000
+                message["headers"] = [*message.get("headers", []), (b"server-timing", f"app;dur={ms:.0f}".encode())]
+            await send(message)
         with userdb.request_scope():
-            await self.app(scope, receive, send)
+            await self.app(scope, receive, timed)
 
 
 app.add_middleware(OneTransactionPerRequest)
@@ -83,6 +92,7 @@ QUIZ_MODES = ("meaning", "reverse", "reading", "cloze")
 
 def me(tg_user: dict = Depends(current_user)) -> int:
     """Authenticated user id; also makes sure the user exists in the DB and may use the app."""
+    userdb.fetch_ahead(userdb.basics(tg_user["id"]))
     userdb.ensure_user(tg_user["id"], tg_user.get("first_name"), tg_user.get("username"),
                       language_code=tg_user.get("language_code"))
     if not channel.check(tg_user["id"]):
@@ -224,7 +234,9 @@ def health():
     temporary = os.environ.get("VERCEL") and not userdb.IS_PG and "USER_DB" not in os.environ
     storage = "postgres" if userdb.IS_PG else ("temporary (/tmp)" if temporary else "sqlite")
     return {"status": "ok", "words_loaded": len(WORDS), "dev_mode": DEV_MODE, "storage": storage,
-            "bot_webhook_ready": bool(os.getenv("BOT_TOKEN") and os.getenv("CRON_SECRET"))}
+            "bot_webhook_ready": bool(os.getenv("BOT_TOKEN") and os.getenv("CRON_SECRET")),
+            # where the server and the database are: far apart, every question between them is slow
+            "server_region": os.getenv("VERCEL_REGION"), "db_region": userdb.region()}
 
 
 @app.get("/levels")
@@ -375,10 +387,17 @@ def client_error(err: ClientError):
     alerts.report("app (phone)", detail=f"{err.message[:500]}\n{where[:300]}")
     return {"ok": True}
 
+def courses_reads(uid: int) -> list:
+    """What the courses' places (kana, kanji, words) are worked out from, to fetch in one trip"""
+    return [(kanji.CARDS, (uid,)), (kana.KANA_CARDS, (uid,)), (userdb.LATEST_ANSWERS, (uid,))]
+
+
 # ── Me / settings ──────────────────────────────────────────────────────────────
 @app.get("/me")
 def get_me(uid: int = Depends(me)):
     user = userdb.get_user(uid)
+    userdb.fetch_ahead(home.reads(uid, user) + deck.reads(uid, user) + courses_reads(uid)
+                       + [(analytics.VISITED, (uid, analytics.today())), (rewards.PAW_SUM, (uid,))])
     analytics.visit(uid)                    # for /admin: who opens the app each day
     r = rewards.on_open(uid, user)          # first: a Nap Day may keep yesterday in the streak
     levels = userdb.levels(uid, user)       # before the queue: a level that isn't open is put back
@@ -386,7 +405,7 @@ def get_me(uid: int = Depends(me)):
     quizzes = rewards.quizzes_today(uid, user)
     kanji_step, grammar_step = kanji.today_step(uid), grammar.today_step(uid, levels)
     today_home = home.summary(uid, user)
-    return {
+    out = {
         "user": {k: user[k] for k in ("user_id", "first_name", "level", "new_per_day",
                                       "tz", "public_name", "exam_date", "lang", "romaji")},
         "levels": levels,
@@ -403,6 +422,8 @@ def get_me(uid: int = Depends(me)):
         "grammar": grammar_step,
         "home": today_home,
     }
+    rewards.opened(uid)
+    return out
 
 
 @app.post("/onboard")
@@ -503,6 +524,8 @@ def put_settings(req: SettingsRequest, uid: int = Depends(me)):
 def review_deck(limit: int = 30, kinds: Optional[str] = None, more: bool = False, uid: int = Depends(me)):
     """Today's review deck: today's share of the words, IT words, kanji and grammar due, then new words (deck.py).
     kinds=kana: only the letters, for a learner still on the alphabet course. more=1: cards beyond today's share."""
+    if not kinds:
+        userdb.fetch_ahead(deck.reads(uid, userdb.get_user(uid)))
     return deck.queue(uid, limit=max(1, min(limit, 100)), only=kinds.split(",") if kinds else None, more=more)
 
 
@@ -688,6 +711,7 @@ def grammar_point(point_id: str, uid: int = Depends(me)):
 # ── Kanji (lessons, reviews, quizzes: see kanji.py) ─────────────────────────────
 @app.get("/kanji")
 def kanji_overview(uid: int = Depends(me)):
+    userdb.fetch_ahead(deck.reads(uid, userdb.get_user(uid)) + courses_reads(uid))
     return kanji.overview(uid)
 
 
@@ -1200,12 +1224,14 @@ def refresh_cats(request: Request, key: Optional[str] = None):
 # ── Stats ──────────────────────────────────────────────────────────────────────
 @app.get("/stats")
 def get_stats(uid: int = Depends(me)):
+    userdb.fetch_ahead(userdb.stats_reads(uid, userdb.get_user(uid)) + courses_reads(uid))
     return {**userdb.stats(uid), "road": road(uid), "week": userdb.week(uid)}
 
 
 @app.get("/learn")
 def get_learn(uid: int = Depends(me)):
     """The Learn tab: how far each course is (what comes next in each is in /me)"""
+    userdb.fetch_ahead(courses_reads(uid))
     return road(uid)
 
 

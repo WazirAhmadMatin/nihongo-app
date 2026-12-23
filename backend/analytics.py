@@ -1,6 +1,6 @@
 """Light usage numbers for the owner's /admin: who opens the app, who comes back, and where people tap.
 
-Two small tables, kept far below the free database's size:
+Two small tables (made in userdb.py), kept far below the free database's size:
   visits(user_id, day)                  one row per person per day they open the app
   taps(user_id, ts, day, name, detail)  screens opened and buttons tapped; older than KEEP_DAYS is deleted
 Nothing typed by the user is stored: only screen names and button labels.
@@ -20,25 +20,17 @@ PER_DAY = 400                 # taps kept per user per day (enough for real use,
 NAME = re.compile(r"^[a-z][a-z0-9_]{0,23}$")
 
 
-def _schema():
-    big = "BIGINT" if userdb.IS_PG else "INTEGER"
-    flt = "DOUBLE PRECISION" if userdb.IS_PG else "REAL"
-    with conn() as c:
-        c.execute(f"CREATE TABLE IF NOT EXISTS visits (user_id {big}, day TEXT, PRIMARY KEY (user_id, day))")
-        c.execute(f"CREATE TABLE IF NOT EXISTS taps (user_id {big}, ts {flt}, day TEXT, name TEXT, detail TEXT)")
-        c.execute("CREATE INDEX IF NOT EXISTS ix_taps_day ON taps(day)")
-
-
-_schema()
-
-
 def today() -> str:
     return datetime.now(ZoneInfo(userdb.DEFAULT_TZ)).date().isoformat()
 
 
+VISITED = "SELECT day FROM visits WHERE user_id=? AND day=?"
+
+
 def visit(uid: int) -> None:
     with conn() as c:
-        c.execute("INSERT INTO visits(user_id, day) VALUES (?,?) ON CONFLICT(user_id, day) DO NOTHING", (uid, today()))
+        if not c.execute(VISITED, (uid, today())).fetchone():
+            c.execute("INSERT INTO visits(user_id, day) VALUES (?,?) ON CONFLICT(user_id, day) DO NOTHING", (uid, today()))
 
 
 def _clean(s, n) -> str:
