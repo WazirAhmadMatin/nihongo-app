@@ -39,13 +39,14 @@ SR = 44100
 VOICES = {"man": "zonos_man.npy", "woman": "zonos_woman.npy", "woman2": "zonos_woman2.npy"}    # tools/voices: fumifumi (ACML 1.0), ZONOS3's own Sakura and Ginevra
 CREDIT = {"man": "ZONOS3-Mini: fumifumi", "woman": "ZONOS3-Mini: Sakura", "woman2": "ZONOS3-Mini: Ginevra"}
 VOICE = {r: base64.b64encode(open(os.path.join(HERE, "voices", f), "rb").read()).decode() for r, f in VOICES.items()}
+AGAIN = 100 * int(os.getenv("GITHUB_RUN_NUMBER", 1)) if args.ids else 0  # a clip asked for by name gets other takes than the last time
 hira = lambda s: "".join(chr(ord(c) - 96) if "ァ" <= c <= "ヶ" else c for c in s)
 
 
 # ---- speaking ----
 def speak(text: str, role: str, seed: int) -> np.ndarray:
-    body = {"text": text, "language": "ja", "text_normalization": False, "stream": False, "format": "wav", "seed": seed + 100 * bool(args.ids),       # asked for by name: other takes than last time
-           
+    """One take. """
+    body = {"text": text, "language": "ja", "text_normalization": False, "stream": False, "format": "wav", "seed": seed + AGAIN,
             "speaker_embedding_base64": VOICE[role], "speaker_embedding_name": VOICES[role], "speaker_mode": "embedding", "decoder": "full_mr"}
     q = urllib.request.Request(args.server + "/v2/generate", json.dumps(body).encode(), {"Content-Type": "application/json"})
     try:
@@ -135,8 +136,8 @@ def wanted() -> dict:
 
 def main():
     want = wanted()
-    if args.ids:
-        want = {i: want[i] for i in open(args.ids).read().split() if i in want}
+    if args.ids:                                                        # what didn't come out well in one go is said sentence by sentence
+        want = {i: (*want[i][:2], [s for segs in want[i][2] for s in grammar._sentences(segs)]) for i in open(args.ids).read().split() if i in want}
     k, n = map(int, args.part.split("/"))
     todo = list(want.items())[k::n]
     os.makedirs(args.out, exist_ok=True)
