@@ -118,7 +118,7 @@ function Rule({ p, voice, onDone }) {
         <div className="pg-under">
           {placed ? <>
             <div className="pg-told-line">
-              <p className="pg-said" dir={dir}>{said.map(([k, text], j) => <span key={j}>{j > 0 && !/^[’?؟]/.test(text) ? ' ' : ''}
+              <p className="pg-said" dir={dir}>{said.map(([k, text], j) => <span key={j}>{j > 0 && !/^[’'?!؟,،]/.test(text) ? ' ' : ''}
                 <span className={open === k - 1 ? 'is-on' : ''}>{text}</span></span>)}</p>
               {voice.can && <button type="button" className={`icon-btn small pg-hear ${voice.now === 0 ? 'is-on' : ''}`} aria-label={s.hear}
                 onClick={() => { haptic('tap'); voice.play([map], 0) }}><Icon name="sound" size={18} /></button>}

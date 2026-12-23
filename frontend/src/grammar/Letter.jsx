@@ -39,7 +39,7 @@ export default function Letter({ level, next, go }) {
     <div className="lt">
       <header className="lt-top">
         <h1>{lang === 'fa' ? letter.title_fa : letter.title_en}</h1>
-        <p>{written.length === lessons.length ? s.letterDone : s.letterIs}</p>
+        <p>{written.length === lessons.length ? s.letterDone : lang === 'fa' ? letter.about_fa : letter.about_en}</p>
         <div className="lt-count"><i aria-hidden="true"><i style={{ width: `${100 * written.length / lessons.length}%` }} /></i>
           <span>{s.progress(num(written.length), num(lessons.length))}</span></div>
       </header>

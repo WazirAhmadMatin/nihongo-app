@@ -22,7 +22,7 @@ export const GS = {
     // Rule, examples, quick check (Page.jsx)
     hear: 'Listen', hearAll: 'Listen to the sentences', pause: 'Pause', whatSays: 'What does this mean?', putItIn: 'Tap it, or drag it into the sentence', tapWords: 'Tap a word to see what it means',
     // The letter (Letter.jsx)
-    letterIs: 'Yuki lives in Japan and wrote you a letter. Each part is a lesson: finish it, and its missing words appear.', letterDone: 'You can read the whole letter!',
+    letterDone: 'You can read the whole letter!',
     startNo: n => `Start lesson ${n}`, againNo: n => `Do lesson ${n} again`, upNext: 'Next', isDone: 'Done', gap: 'grammar to learn',
     state: { new: 'New', learning: 'In your reviews', known: 'You know it' },
   },
@@ -48,7 +48,7 @@ export const GS = {
     // Rule, examples, quick check (Page.jsx)
     hear: 'گوش کنید', hearAll: 'به جمله‌ها گوش کنید', pause: 'مکث', whatSays: 'این جمله یعنی چه؟', putItIn: 'روی آن بزنید یا آن را به داخل جمله بکشید', tapWords: 'روی هر کلمه بزنید تا معنی‌اش را ببینید',
     // The letter (Letter.jsx)
-    letterIs: 'یوکی در ژاپن زندگی می‌کند و برای شما نامه‌ای نوشته است. هر بخش نامه یک درس است؛ درس را که تمام کنید، کلمه‌های جاافتادهٔ آن بخش ظاهر می‌شوند.', letterDone: 'حالا می‌توانید همهٔ نامه را بخوانید!',
+    letterDone: 'حالا می‌توانید همهٔ نامه را بخوانید!',
     startNo: n => `شروع درس ${n}`, againNo: n => `تکرار درس ${n}`, upNext: 'بعدی', isDone: 'تمام شده', gap: 'نکتهٔ دستوری که هنوز یاد نگرفته‌اید',
     state: { new: 'تازه', learning: 'در مرورهای شما', known: 'بلدید' },
   },

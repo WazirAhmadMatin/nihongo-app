@@ -824,3 +824,1209 @@ map-fa: 1 چطور | 3 به | 2 مدرسه | 4 می‌روید | 5 ؟
 ask: {どんな}/本[ほん]が/好[す]きですか
 ask-en: What kind of books do you like? | Why do you like books? | Which book is yours?
 ask-fa: چه جور کتاب‌هایی را دوست دارید؟ | چرا کتاب دوست دارید؟ | کدام کتاب مال شماست؟
+
+# G-N4-001
+rule-en: The て form plus いる also means a habit or a job: something you do again and again.
+rule-fa: شکل て و بعد いる برای عادت و شغل هم هست: کاری که بارها تکرار می‌شود.
+map: 毎晩[まいばん] | 日記[にっき] | を | 書[か]い | {ています}
+map-en: 4 I write | 2 in my diary | 1 every night.
+map-fa: 1 هر شب | 2 در دفتر خاطراتم | 4 می‌نویسم.
+tag-en: 3 object | 5 habit
+tag-fa: 3 مفعول | 5 عادت
+ask: 母[はは]は/銀行[ぎんこう]で/働[はたら]い{ています}
+ask-en: My mother works at a bank | My mother is going to the bank | My mother wants to work at a bank
+ask-fa: مادرم در بانک کار می‌کند | مادرم دارد به بانک می‌رود | مادرم می‌خواهد در بانک کار کند
+
+# G-N4-002
+rule-en: With verbs of change, ている is the state left after it: 開いています means “it is open”. The thing takes が.
+rule-fa: با فعل‌های تغییر، ている حالتِ بعد از آن است: 開いています یعنی «باز است». چیزی که تغییر کرده با が می‌آید.
+map: 窓[まど] | が | 開[あ]い | {ています}
+map-en: 1 The window | 4 is | 3 open.
+map-fa: 1 پنجره | 3 باز | 4 است.
+tag-en: 2 subject
+tag-fa: 2 فاعل
+ask: この/時計[とけい]は/止[と]まっ{ています}
+ask-en: This clock has stopped | This clock is never late | Someone is repairing this clock
+ask-fa: این ساعت از کار افتاده است | این ساعت هیچ‌وقت عقب نمی‌ماند | کسی دارد این ساعت را تعمیر می‌کند
+
+# G-N4-003
+rule-en: The て form plus ある: someone did it on purpose, and it is still that way. Use the verb that takes を.
+rule-fa: شکل て و بعد ある: کسی عمداً این کار را کرده و هنوز همان‌طور است. فعلی بیاورید که を می‌گیرد.
+map: ドア | に | 名前[なまえ] | が | 書[か]い | {てあります}
+map-en: 3 A name | 6 has been | 5 written | 2 on | 1 the door.
+map-fa: 2 روی | 1 در | 3 یک اسم | 5 نوشته | 6 شده است.
+tag-en: 4 subject
+tag-fa: 4 فاعل
+ask: 机[つくえ]の/上[うえ]に/花[はな]が/置[お]い{てあります}
+ask-en: Someone has put flowers on the desk | Someone took the flowers off the desk | I want to put flowers on the desk
+ask-fa: روی میز گل گذاشته‌اند | گل‌ها را از روی میز برداشته‌اند | می‌خواهم روی میز گل بگذارم
+
+# G-N4-004
+rule-en: The て form plus おく: do it now because it will help later. Or: leave it as it is.
+rule-fa: شکل て و بعد おく: الان انجامش می‌دهید چون بعداً به کار می‌آید. یا: به همان حال می‌گذارید.
+map: パーティー | の | 前[まえ]に、 | 飲[の]み物[もの] | を | 買[か]っ | {ておきます}
+map-en: 6 I'll buy | 4 the drinks | 7 ready | 3 before | 1 the party.
+map-fa: 3 قبل از | 1 مهمانی | 4 نوشیدنی‌ها | 5 را | 6 می‌خرم | 7 تا آماده باشد.
+tag-en: 2 links the nouns | 5 object
+tag-fa: 2 اتصال دو اسم
+ask: 会議[かいぎ]の/前[まえ]に、/資料[しりょう]を/読[よ]ん{でおきます}
+ask-en: I'll read the papers ready for the meeting | I'll read the papers after the meeting | I forgot to read the papers before the meeting
+ask-fa: قبل از جلسه مدارک را می‌خوانم تا آماده باشم | بعد از جلسه مدارک را می‌خوانم | یادم رفت قبل از جلسه مدارک را بخوانم
+
+# G-N4-005
+rule-en: The て form plus しまう: it happened and you are sorry, or it is completely finished.
+rule-fa: شکل て و بعد しまう: اتفاقی افتاده و افسوس می‌خورید، یا کاری کاملاً تمام شده است.
+map: 電車[でんしゃ] | に | かさ | を | 忘[わす]れ | {てしまいました}
+map-en: 6 Oh no, | 5 I left | 3 my umbrella | 2 on | 1 the train.
+map-fa: 6 ای وای، | 3 چترم | 4 را | 2 در | 1 قطار | 5 جا گذاشتم.
+tag-en: 4 object
+ask: 弟[おとうと]の/ケーキを/食[た]べ{てしまいました}
+ask-en: I'm afraid I ate my little brother's cake | I'd like to try my little brother's cake | I ate cake with my little brother
+ask-fa: متأسفانه کیک برادر کوچکم را خوردم | دلم می‌خواهد کیک برادر کوچکم را بچشم | با برادر کوچکم کیک خوردم
+
+# G-N4-006
+rule-en: The て form plus みる: do it once to see what it is like.
+rule-fa: شکل て و بعد みる: یک بار انجامش می‌دهید تا ببینید چطور است.
+map: この | 靴[くつ] | を | はい | {てみます}
+map-en: 5 I'll try | 4 on | 1 these | 2 shoes.
+map-fa: 1 این | 2 کفش | 3 را | 4 می‌پوشم | 5 ببینم چطور است.
+tag-en: 3 object
+ask: 日本[にほん]の/お茶[ちゃ]を/飲[の]ん{でみました}
+ask-en: I tried some Japanese tea | I always drink Japanese tea | I'd like to buy Japanese tea
+ask-fa: چای ژاپنی را امتحان کردم | همیشه چای ژاپنی می‌نوشم | می‌خواهم چای ژاپنی بخرم
+
+# G-N4-007
+rule-en: The dictionary form plus ことができる means “can”. A shorter, more common way: 書く becomes 書ける, 食べる becomes 食べられる.
+rule-fa: شکل فرهنگ لغت و بعد ことができる یعنی «توانستن». شکل کوتاه‌تر و رایج‌تر: 書く می‌شود 書ける و 食べる می‌شود 食べられる.
+map: 私[わたし] | は | ピアノ | を | 弾[ひ]く | {ことができます}
+map-en: 1 I | 6 can | 5 play | 3 the piano.
+map-fa: 1 من | 6 می‌توانم | 3 پیانو | 5 بزنم.
+tag-en: 2 topic | 4 object
+tag-fa: 2 موضوع | 4 مفعول
+ask: 姉[あね]は/英語[えいご]が/{話[はな]せます}
+ask-en: My older sister can speak English | My older sister is learning English | My older sister can't speak English
+ask-fa: خواهر بزرگم می‌تواند انگلیسی حرف بزند | خواهر بزرگم دارد انگلیسی یاد می‌گیرد | خواهر بزرگم نمی‌تواند انگلیسی حرف بزند
+
+# G-N4-008
+rule-en: Take ない off and add なければなりません or なくてはいけません. Two negatives together mean “must”.
+rule-fa: ない را بردارید و なければなりません یا なくてはいけません بگذارید. دو منفی با هم یعنی «باید».
+map: 毎日[まいにち] | 薬[くすり] | を | 飲[の]ま | {なければなりません}
+map-en: 5 I must | 4 take | 2 medicine | 1 every day.
+map-fa: 1 هر روز | 5 باید | 2 دارو | 4 بخورم.
+tag-en: 3 object
+tag-fa: 3 مفعول
+ask: 明日[あした]は/早[はや]く/起[お]き{なくてはいけません}
+ask-en: I have to get up early tomorrow | I don't have to get up early tomorrow | I mustn't get up early tomorrow
+ask-fa: فردا باید زود بیدار شوم | فردا لازم نیست زود بیدار شوم | فردا نباید زود بیدار شوم
+
+# G-N4-009
+rule-en: Take ない off and add なくてもいい: there is no need to. It doesn't forbid anything.
+rule-fa: ない را بردارید و なくてもいい بگذارید: لازم نیست. چیزی را ممنوع نمی‌کند.
+map: 今日[きょう] | は | 料理[りょうり]し | {なくてもいいです}
+map-en: 4 I don't have to | 3 cook | 1 today.
+map-fa: 1 امروز | 4 لازم نیست | 3 آشپزی کنم.
+tag-en: 2 topic
+tag-fa: 2 موضوع
+ask: お金[かね]は/払[はら]わ{なくてもいいです}
+ask-en: You don't have to pay | You have to pay | You mustn't pay with this money
+ask-fa: لازم نیست پول بدهید | باید پول بدهید | نباید با این پول پرداخت کنید
+
+# G-N4-010
+rule-en: Take ます off and add なさい. Parents and teachers say it to children, and tests say it to you.
+rule-fa: ます را بردارید و なさい بگذارید. والدین و معلم به بچه‌ها می‌گویند و در برگهٔ امتحان هم می‌آید.
+map: 野菜[やさい] | も | 食[た]べ | {なさい}
+map-en: 3 Eat | 1 your vegetables | 2 too!
+map-fa: 1 سبزی | 2 هم | 3 بخور.
+tag-en: 4 an order
+tag-fa: 4 دستور
+ask: もう/遅[おそ]いから、/寝[ね]{なさい}
+ask-en: It's late, so go to bed | It's late, so I'm sleepy | It's late, but I can't sleep
+ask-fa: دیروقت است، برو بخواب | دیروقت است، خوابم می‌آید | دیروقت است، ولی خوابم نمی‌برد
+
+# G-N4-011
+rule-en: The strongest order: 行く becomes 行け, 食べる becomes 食べろ, する becomes しろ. For danger, sport and signs.
+rule-fa: تندترین دستور: 行く می‌شود 行け، 食べる می‌شود 食べろ و する می‌شود しろ. برای خطر، ورزش و تابلوها.
+map: 危[あぶ]ない！ | 早[はや]く | {逃[に]げろ}！
+map-en: 1 Look out! | 3 Run | 2 quickly!
+map-fa: 1 خطر! | 2 زود | 3 فرار کن!
+ask: もっと/速[はや]く/{走[はし]れ}！
+ask-en: Run faster! | You can run faster! | I ran faster!
+ask-fa: تندتر بدو! | تو می‌توانی تندتر بدوی! | من تندتر دویدم!
+
+# G-N4-012
+rule-en: The plain form of ましょう: 行く becomes 行こう, 食べる becomes 食べよう. It means “let's”.
+rule-fa: شکل سادهٔ ましょう: 行く می‌شود 行こう و 食べる می‌شود 食べよう. یعنی «بیا …».
+map: いっしょに | 昼[ひる]ご飯[はん] | を | {食[た]べよう}
+map-en: 4 Let's eat | 2 lunch | 1 together.
+map-fa: 1 با هم | 2 ناهار | 4 بخوریم.
+tag-en: 3 object
+tag-fa: 3 مفعول
+ask: 次[つぎ]の/駅[えき]で/{降[お]りよう}
+ask-en: Let's get off at the next station | I got off at the next station | Don't get off at the next station
+ask-fa: بیا ایستگاه بعد پیاده شویم | ایستگاه بعد پیاده شدم | ایستگاه بعد پیاده نشو
+
+# G-N4-013
+rule-en: The dictionary form plus つもりです: a plan you have already made. For “not”, use ないつもりです.
+rule-fa: شکل فرهنگ لغت و بعد つもりです: برنامه‌ای که از قبل دارید. برای منفی بگویید ないつもりです.
+map: 夏[なつ] | に | 山[やま] | へ | 行[い]く | {つもりです}
+map-en: 6 I plan | 5 to go | 4 to | 3 the mountains | 2 in | 1 summer.
+map-fa: 6 قصد دارم | 1 تابستان | 4 به | 3 کوه | 5 بروم.
+tag-fa: 2 زمان
+ask: 来年[らいねん]、/仕事[しごと]を/変[か]える{つもりです}
+ask-en: I plan to change jobs next year | I changed jobs this year | I don't want to change jobs next year
+ask-fa: قصد دارم سال آینده کارم را عوض کنم | امسال کارم را عوض کردم | نمی‌خواهم سال آینده کارم را عوض کنم
+
+# G-N4-014
+rule-en: The dictionary form plus ことにする: you make the decision yourself.
+rule-fa: شکل فرهنگ لغت و بعد ことにする: خودتان تصمیم می‌گیرید.
+map: 車[くるま] | を | 売[う]る | {ことにしました}
+map-en: 4 I decided | 3 to sell | 1 my car.
+map-fa: 4 تصمیم گرفتم | 1 ماشینم | 2 را | 3 بفروشم.
+tag-en: 2 object
+ask: 今日[きょう]は/家[いえ]に/いる{ことにしました}
+ask-en: I decided to stay at home today | I had to stay at home today | I left home early today
+ask-fa: تصمیم گرفتم امروز خانه بمانم | مجبور شدم امروز خانه بمانم | امروز زود از خانه بیرون رفتم
+
+# G-N4-015
+rule-en: The dictionary form plus ことになる: it was decided, by a company, a school or events. Not by you alone.
+rule-fa: شکل فرهنگ لغت و بعد ことになる: قرار شد؛ تصمیمِ شرکت، مدرسه یا شرایط، نه فقط شما.
+map: 来月[らいげつ] | から | 東京[とうきょう] | で | 働[はたら]く | {ことになりました}
+map-en: 6 It's been decided that | 5 I'll work | 4 in | 3 Tokyo | 2 from | 1 next month.
+map-fa: 6 قرار شد | 2 از | 1 ماه آینده | 4 در | 3 توکیو | 5 کار کنم.
+ask: 来週[らいしゅう]、/会議[かいぎ]を/する{ことになりました}
+ask-en: It's been decided to hold a meeting next week | I'd like to hold a meeting next week | Next week's meeting was cancelled
+ask-fa: قرار شد هفتهٔ بعد جلسه برگزار شود | دلم می‌خواهد هفتهٔ بعد جلسه بگذارم | جلسهٔ هفتهٔ بعد لغو شد
+
+# G-N4-016
+rule-en: The goal comes first, then ために. After a verb: 買うために. After a noun: 家族のために.
+rule-fa: اول هدف و بعد ために. بعد از فعل: 買うために. بعد از اسم: 家族のために.
+map: 家[いえ] | を | 買[か]う | {ために}、 | 働[はたら]いています
+map-en: 5 I'm working | 4 in order to | 3 buy | 1 a house.
+map-fa: 4 برای اینکه | 1 خانه | 3 بخرم، | 5 کار می‌کنم.
+tag-en: 2 object
+tag-fa: 2 مفعول
+ask: パンを/作[つく]る{ために}、/早[はや]く/起[お]きます
+ask-en: I get up early to make bread | I get up early but eat no bread | I make bread before I go to bed
+ask-fa: برای نان پختن زود بیدار می‌شوم | زود بیدار می‌شوم ولی نان نمی‌خورم | قبل از خواب نان می‌پزم
+
+# G-N4-017
+rule-en: Plain form plus と: when the first happens, the second always follows. Good for machines, nature and directions.
+rule-fa: شکل ساده و بعد と: هر بار که اولی رخ بدهد، دومی هم رخ می‌دهد. برای دستگاه، طبیعت و نشانی دادن.
+map: 右[みぎ] | に | 曲[ま]がる | {と}、 | 駅[えき] | が | あります
+map-en: 4 When | 3 you turn | 1 right, | 7 there is | 5 a station.
+map-fa: 1 به راست | 4 که | 3 بپیچید، | 5 ایستگاه | 7 آنجاست.
+tag-en: 2 direction | 6 subject
+tag-fa: 2 جهت | 6 فاعل
+ask: お酒[さけ]を/飲[の]む{と}、/顔[かお]が/赤[あか]く/なります
+ask-en: My face goes red whenever I drink | My face went red, so I stopped drinking | I drink even when my face is red
+ask-fa: هر وقت مشروب می‌خورم صورتم سرخ می‌شود | صورتم سرخ شد، برای همین دیگر مشروب نخوردم | حتی وقتی صورتم سرخ است مشروب می‌خورم
+
+# G-N4-018
+rule-en: Change the last sound to え and add ば: 行く becomes 行けば. い adjectives: 安い becomes 安ければ.
+rule-fa: صدای آخر را え کنید و ば بگذارید: 行く می‌شود 行けば. صفت‌های い: 安い می‌شود 安ければ.
+map: 薬[くすり] | を | 飲[の]め | {ば}、 | 治[なお]ります
+map-en: 4 If | 3 you take | 1 medicine, | 5 you'll get better.
+map-fa: 4 اگر | 1 دارو | 3 بخورید، | 5 خوب می‌شوید.
+tag-en: 2 object
+tag-fa: 2 مفعول
+ask: 天気[てんき]が/よ{ければ}、/海[うみ]へ/行[い]きます
+ask-en: If the weather is good, I'll go to the sea | Even if the weather is bad, I'll go to the sea | The weather was good, so I went to the sea
+ask-fa: اگر هوا خوب باشد، به دریا می‌روم | حتی اگر هوا بد باشد، به دریا می‌روم | هوا خوب بود، برای همین به دریا رفتم
+
+# G-N4-019
+rule-en: The た form plus ら: first this is done, then the next thing. The most useful “if” and “when”.
+rule-fa: شکل た و بعد ら: اول این تمام می‌شود و بعد کار دیگر. پرکاربردترین «اگر» و «وقتی».
+map: 駅[えき] | に | 着[つ]い | {たら}、 | 電話[でんわ]します
+map-en: 4 When | 3 I get | 2 to | 1 the station, | 5 I'll phone.
+map-fa: 4 وقتی | 2 به | 1 ایستگاه | 3 رسیدم، | 5 تلفن می‌زنم.
+ask: 雨[あめ]が/降[ふ]っ{たら}、/家[いえ]に/います
+ask-en: If it rains, I'll stay at home | It's raining, but I'll go out | I was at home when it rained
+ask-fa: اگر باران ببارد، خانه می‌مانم | باران می‌بارد، ولی بیرون می‌روم | وقتی باران بارید خانه بودم
+
+# G-N4-020
+rule-en: Take the other person's words, add なら, then your advice: “if that's what you mean…”.
+rule-fa: حرف طرف مقابل را بگیرید، なら بگذارید و توصیه کنید: «اگر منظورتان این است …».
+map: すし | {なら}、 | あの | 店[みせ] | が | おいしいです
+map-en: 2 If you want | 1 sushi, | 3 that | 4 place | 6 is good.
+map-fa: 2 اگر | 1 سوشی می‌خواهید، | 3 آن | 4 رستوران | 6 خوب است.
+tag-en: 5 subject
+tag-fa: 5 فاعل
+ask: 日本[にほん]へ/行[い]く{なら}、/春[はる]が/いいですよ
+ask-en: If you're going to Japan, spring is good | I went to Japan because spring was nice | In spring I always go to Japan
+ask-fa: اگر به ژاپن می‌روید، بهار خوب است | چون بهار قشنگ بود به ژاپن رفتم | بهارها همیشه به ژاپن می‌روم
+
+# G-N4-021
+rule-en: The て form plus も: even if. The first part changes nothing in the second.
+rule-fa: شکل て و بعد も: حتی اگر. بخش اول هیچ چیزی را در بخش دوم عوض نمی‌کند.
+map: 高[たか]く | {ても}、 | この | 本[ほん] | を | 買[か]います
+map-en: 2 Even if | 1 it's expensive, | 6 I'll buy | 3 this | 4 book.
+map-fa: 2 حتی اگر | 1 گران باشد، | 3 این | 4 کتاب | 5 را | 6 می‌خرم.
+tag-en: 5 object
+ask: 走[はし]っ{ても}、/バスに/間[ま]に合[あ]いません
+ask-en: Even if I run, I won't catch the bus | If I run, I'll catch the bus | I ran and caught the bus
+ask-fa: حتی اگر بدوم، به اتوبوس نمی‌رسم | اگر بدوم، به اتوبوس می‌رسم | دویدم و به اتوبوس رسیدم
+
+# G-N4-022
+rule-en: Verb plus とき. With る the action isn't done yet, with た it is. A noun takes の: 子どものとき.
+rule-fa: فعل و بعد とき. با る کار هنوز انجام نشده و با た انجام شده است. اسم با の می‌آید: 子どものとき.
+map: 寝[ね]る | {とき}、 | 電気[でんき] | を | 消[け]します
+map-en: 2 When | 1 I go to bed, | 5 I turn off | 3 the light.
+map-fa: 2 وقتی | 1 می‌خواهم بخوابم، | 3 چراغ | 4 را | 5 خاموش می‌کنم.
+tag-en: 4 object
+ask: 母[はは]は/若[わか]い{とき}、/歌手[かしゅ]でした
+ask-en: My mother was a singer when she was young | My mother wants to be a singer | My mother met a singer when she was young
+ask-fa: مادرم وقتی جوان بود خواننده بود | مادرم می‌خواهد خواننده شود | مادرم وقتی جوان بود با یک خواننده آشنا شد
+
+# G-N4-023
+rule-en: 間 is the whole time: the action goes on. 間に is at some point inside that time.
+rule-fa: 間 یعنی در تمام آن مدت: کار ادامه دارد. 間に یعنی کار جایی در میان آن مدت انجام می‌شود.
+map: 子[こ]ども | が | 寝[ね]ている | {間[あいだ]に}、 | 掃除[そうじ]します
+map-en: 5 I clean | 4 while | 1 my child | 3 is asleep.
+map-fa: 4 وقتی | 1 بچه | 3 خواب است، | 5 نظافت می‌کنم.
+tag-en: 2 subject
+tag-fa: 2 فاعل
+ask: 夏休[なつやす]みの/{間[あいだ]}、/ずっと/働[はたら]いていました
+ask-en: I worked all through the summer holidays | I worked one day in the summer holidays | I stopped work before the summer holidays
+ask-fa: در تمام تعطیلات تابستان کار می‌کردم | در تعطیلات تابستان یک روز کار کردم | قبل از تعطیلات تابستان از کار دست کشیدم
+
+# G-N4-024
+rule-en: うちに: do it now, before things change. After ない it means “before”: 降らないうちに.
+rule-fa: うちに: الان انجام بدهید، پیش از آنکه وضع عوض شود. بعد از ない یعنی «پیش از»: 降らないうちに.
+map: 温[あたた]かい | {うちに}、 | 食[た]べてください
+map-en: 3 Please eat | 2 while | 1 it's still warm.
+map-fa: 2 تا | 1 گرم است، | 3 لطفاً بخورید.
+ask: 暗[くら]く/ならない{うちに}、/帰[かえ]りましょう
+ask-en: Let's go home before it gets dark | Let's go home after dark | It's dark, so let's not go home yet
+ask-fa: تا هوا تاریک نشده برگردیم خانه | بعد از تاریک شدن هوا برگردیم خانه | هوا تاریک است، فعلاً به خانه برنگردیم
+
+# G-N4-025
+rule-en: までに is a deadline: do it once, any time before. まで alone means it goes on until then.
+rule-fa: までに مهلت است: یک بار، هر وقتی پیش از آن. まで تنها یعنی کار تا آن زمان ادامه دارد.
+map: 五時[ごじ] | {までに} | 帰[かえ]ります
+map-en: 3 I'll be home | 2 by | 1 five.
+map-fa: 2 تا | 1 ساعت پنج | 3 به خانه برمی‌گردم.
+ask: 水曜日[すいようび]{までに}/返事[へんじ]を/ください
+ask-en: Please answer by Wednesday | Please wait until Wednesday | Please don't answer before Wednesday
+ask-fa: لطفاً تا چهارشنبه جواب بدهید | لطفاً تا چهارشنبه صبر کنید | لطفاً قبل از چهارشنبه جواب ندهید
+
+# G-N4-026
+rule-en: ところです is this very moment. る: about to. ている: in the middle. た: just finished.
+rule-fa: ところです یعنی همین لحظه. る: الان می‌خواهم. ている: وسط کار. た: همین الان تمام شد.
+map: 今[いま]、 | 晩[ばん]ご飯[はん] | を | 作[つく]っている | {ところです}
+map-en: 5 I'm just | 4 making | 2 dinner | 1 now.
+map-fa: 5 همین | 1 الان | 2 شام | 4 دارم درست می‌کنم.
+tag-en: 3 object
+tag-fa: 3 مفعول
+ask: 今[いま]、/駅[えき]に/着[つ]いた{ところです}
+ask-en: I've just arrived at the station | I'm about to leave the station | I'll arrive at the station soon
+ask-fa: همین الان به ایستگاه رسیدم | الان می‌خواهم از ایستگاه بروم | به‌زودی به ایستگاه می‌رسم
+
+# G-N4-027
+rule-en: The た form plus ばかり: for you it feels recent, even if it was some weeks ago.
+rule-fa: شکل た و بعد ばかり: به نظر شما تازه است، حتی اگر چند هفته گذشته باشد.
+map: 先月[せんげつ]、 | この | 町[まち] | に | 来[き]た | {ばかりです}
+map-en: 6 I only just | 5 came | 4 to | 2 this | 3 town | 1 last month.
+map-fa: 6 تازه | 1 ماه پیش | 4 به | 2 این | 3 شهر | 5 آمده‌ام.
+ask: さっき/起[お]きた{ばかりです}
+ask-en: I've only just got up | I got up long ago | I'm about to get up
+ask-fa: تازه بیدار شده‌ام | خیلی وقت است که بیدار شده‌ام | الان می‌خواهم بیدار شوم
+
+# G-N4-028
+rule-en: 中に sets the limit at the end of a period. Read じゅう in 今日中 and 今年中, ちゅう in 午前中.
+rule-fa: 中に یعنی تا پایان آن دوره. در 今日中 و 今年中 «じゅう» و در 午前中 «ちゅう» خوانده می‌شود.
+map: 今日[きょう] | {中[じゅう]に} | 部屋[へや] | を | 片[かた]づけます
+map-en: 5 I'll tidy | 3 my room | 2 before the end of | 1 today.
+map-fa: 2 تا آخرِ | 1 امروز | 3 اتاقم | 4 را | 5 مرتب می‌کنم.
+tag-en: 4 object
+ask: 今年[ことし]{中[じゅう]に}/車[くるま]を/買[か]います
+ask-en: I'll buy a car before the year ends | I'll buy a car next year | I bought a car this year
+ask-fa: تا آخر امسال ماشین می‌خرم | سال آینده ماشین می‌خرم | امسال ماشین خریدم
+
+# G-N4-029
+rule-en: し after each reason: this, and also that. It hints that there are more.
+rule-fa: بعد از هر دلیل し بگذارید: هم این، هم آن. می‌رساند که دلیل‌های دیگری هم هست.
+map: この | 部屋[へや] | は | 広[ひろ]い | {し}、 | 安[やす]いです
+map-en: 1 This | 2 room | 4 is big | 5 and also | 6 cheap.
+map-fa: 1 این | 2 اتاق | 5 هم | 4 بزرگ است | 6 هم ارزان.
+tag-en: 3 topic
+tag-fa: 3 موضوع
+ask: 雨[あめ]だ{し}、/寒[さむ]い{し}、/出[で]かけません
+ask-en: It's raining and it's cold, so I'm not going out | It's raining, but it isn't cold, so I'm going out | I went out, and it was raining and cold
+ask-fa: هم باران می‌آید هم هوا سرد است، بیرون نمی‌روم | باران می‌آید ولی هوا سرد نیست، بیرون می‌روم | بیرون رفتم و هم باران می‌آمد هم هوا سرد بود
+
+# G-N4-030
+rule-en: The て form can give a soft reason, often for a feeling or an apology. い adjectives: くて. Nouns: で.
+rule-fa: شکل て دلیلی ملایم است، بیشتر برای احساس یا عذرخواهی. صفت‌های い: くて. اسم: で.
+map: 手紙[てがみ] | を | 読[よ]ん | {で}、 | うれしかったです
+map-en: 5 I was happy | 4 because | 3 I read | 1 the letter.
+map-fa: 4 چون | 1 نامه | 2 را | 3 خواندم، | 5 خوشحال شدم.
+tag-en: 2 object
+ask: うるさ{くて}、/寝[ね]られませんでした
+ask-en: It was so noisy that I couldn't sleep | It was noisy, but I slept well | I was noisy while I slept
+ask-fa: آن‌قدر سروصدا بود که نتوانستم بخوابم | سروصدا بود، ولی خوب خوابیدم | موقع خواب سروصدا می‌کردم
+
+# G-N4-031
+rule-en: A formal reason, for news and notices. After a noun: のため. After a verb: the plain form.
+rule-fa: دلیلِ رسمی، برای خبر و اعلان. بعد از اسم: のため. بعد از فعل: شکل ساده.
+map: 雪[ゆき] | {のため}、 | 電車[でんしゃ] | が | 止[と]まりました
+map-en: 3 The trains | 5 stopped | 2 because of | 1 the snow.
+map-fa: 2 به‌علتِ | 1 برف، | 3 قطارها | 5 متوقف شدند.
+tag-en: 4 subject
+tag-fa: 4 فاعل
+ask: 工事[こうじ]の{ため}、/この/道[みち]は/通[とお]れません
+ask-en: You can't use this road because of roadworks | They're working to open this road | This road is open during the roadworks
+ask-fa: به‌علت تعمیرات، این راه بسته است | برای باز شدن این راه کار می‌کنند | در مدت تعمیرات، این راه باز است
+
+# G-N4-032
+rule-en: のに: “even though”, with surprise or disappointment. Nouns and な adjectives take な: 休みなのに.
+rule-fa: のに یعنی «با اینکه»، با تعجب یا ناراحتی. اسم و صفت‌های な با な می‌آیند: 休みなのに.
+map: 勉強[べんきょう]した | {のに}、 | テスト | は | だめでした
+map-en: 2 Even though | 1 I studied, | 3 my test | 5 went badly.
+map-fa: 2 با اینکه | 1 درس خواندم، | 3 امتحانم | 5 خراب شد.
+tag-en: 4 topic
+tag-fa: 4 موضوع
+ask: 高[たか]かった{のに}、/すぐ/壊[こわ]れました
+ask-en: It was expensive, and yet it soon broke | It broke soon because it was cheap | It was expensive because it doesn't break
+ask-fa: با اینکه گران بود، زود خراب شد | چون ارزان بود، زود خراب شد | گران بود، چون خراب نمی‌شود
+
+# G-N4-033
+rule-en: The ない form plus で: without doing it, then the main action.
+rule-fa: شکل ない و بعد で: بدون انجام دادنِ آن، و بعد کار اصلی.
+map: 電気[でんき] | を | 消[け]さ | {ないで} | 寝[ね]ました
+map-en: 5 I went to sleep | 4 without | 3 turning off | 1 the light.
+map-fa: 4 بدونِ اینکه | 1 چراغ | 2 را | 3 خاموش کنم، | 5 خوابیدم.
+tag-en: 2 object
+ask: 砂糖[さとう]を/入[い]れ{ないで}/飲[の]みます
+ask-en: I drink it without sugar | I drink it with lots of sugar | I don't drink it if there's no sugar
+ask-fa: بدون شکر می‌خورم | با شکرِ زیاد می‌خورم | اگر شکر نباشد نمی‌خورم
+
+# G-N4-034
+rule-en: The た form plus まま: a state that should have changed but stayed. A noun takes の.
+rule-fa: شکل た و بعد まま: حالتی که باید عوض می‌شد ولی همان‌طور ماند. اسم با の می‌آید.
+map: 窓[まど] | を | 開[あ]けた | {まま} | 出[で]かけました
+map-en: 5 I went out | 4 leaving | 1 the window | 3 open.
+map-fa: 1 پنجره | 2 را | 3 باز | 4 گذاشتم و | 5 بیرون رفتم.
+tag-en: 2 object
+ask: くつを/はいた{まま}、/部屋[へや]に/入[はい]りました
+ask-en: I went into the room with my shoes on | I took off my shoes and went into the room | I went into the room to look for my shoes
+ask-fa: با کفش وارد اتاق شدم | کفش‌هایم را درآوردم و وارد اتاق شدم | وارد اتاق شدم تا کفش‌هایم را پیدا کنم
+
+# G-N4-035
+rule-en: Someone else does it for me or my family: て form plus くれる. The helper takes が or は.
+rule-fa: کس دیگری برای من یا خانواده‌ام انجام می‌دهد: شکل て و بعد くれる. کمک‌کننده با が یا は می‌آید.
+map: 友[とも]だち | が | 本[ほん] | を | 貸[か]し | {てくれました}
+map-en: 1 My friend | 5 lent | 6 me | 3 a book.
+map-fa: 1 دوستم | 6 به من | 3 کتاب | 5 قرض داد.
+tag-en: 2 subject | 4 object
+tag-fa: 2 فاعل | 4 مفعول
+ask: 兄[あに]が/宿題[しゅくだい]を/手伝[てつだ]っ{てくれました}
+ask-en: My older brother helped me with my homework | I helped my older brother with his homework | My older brother told me to do my homework
+ask-fa: برادر بزرگم در تکالیفم به من کمک کرد | من در تکالیف برادر بزرگم به او کمک کردم | برادر بزرگم گفت تکالیفم را انجام بدهم
+
+# G-N4-036
+rule-en: I do it for a friend or family: て form plus あげる. The person you help takes に.
+rule-fa: من برای دوست یا خانواده انجام می‌دهم: شکل て و بعد あげる. کسی که کمکش می‌کنید با に می‌آید.
+map: 妹[いもうと] | に | 絵本[えほん] | を | 読[よ]ん | {であげました}
+map-en: 5 I read | 3 a picture book | 6 for | 1 my little sister.
+map-fa: 6 برای | 1 خواهر کوچکم | 3 کتاب مصور | 5 خواندم.
+tag-en: 2 the person helped | 4 object
+tag-fa: 2 کسی که کمک می‌گیرد | 4 مفعول
+ask: 友[とも]だちに/写真[しゃしん]を/撮[と]っ{てあげました}
+ask-en: I took a photo for my friend | My friend took a photo for me | My friend and I looked at a photo
+ask-fa: برای دوستم عکس گرفتم | دوستم برای من عکس گرفت | من و دوستم به عکسی نگاه کردیم
+
+# G-N4-037
+rule-en: I am the one who gets the help: て form plus もらう. The helper takes に.
+rule-fa: من کسی هستم که کمک می‌گیرد: شکل て و بعد もらう. کمک‌کننده با に می‌آید.
+map: 父[ちち] | に | 自転車[じてんしゃ] | を | 直[なお]し | {てもらいました}
+map-en: 6 I got | 1 my father | 5 to fix | 3 my bicycle.
+map-fa: 6 دادم | 1 پدرم | 3 دوچرخه‌ام | 4 را | 5 تعمیر کند.
+tag-en: 2 the helper | 4 object
+tag-fa: 2 کمک‌کننده
+ask: 先生[せんせい]に/漢字[かんじ]を/教[おし]え{てもらいました}
+ask-en: I had my teacher teach me kanji | I taught my teacher kanji | My teacher asked me about kanji
+ask-fa: معلمم به من کانجی یاد داد | من به معلمم کانجی یاد دادم | معلمم دربارهٔ کانجی از من پرسید
+
+# G-N4-038
+rule-en: The て form plus ほしい: you want someone else to do it. The person takes に.
+rule-fa: شکل て و بعد ほしい: می‌خواهید کس دیگری انجامش بدهد. آن شخص با に می‌آید.
+map: みんな | に | この | 本[ほん] | を | 読[よ]ん | {でほしいです}
+map-en: 7 I want | 1 everyone | 6 to read | 3 this | 4 book.
+map-fa: 7 دلم می‌خواهد | 1 همه | 3 این | 4 کتاب | 5 را | 6 بخوانند.
+tag-en: 2 the person who does it | 5 object
+tag-fa: 2 انجام‌دهنده
+ask: 早[はや]く/春[はる]に/なっ{てほしいです}
+ask-en: I want spring to come soon | Spring came early | I like early spring
+ask-fa: دلم می‌خواهد زودتر بهار شود | بهار زود رسید | اول بهار را دوست دارم
+
+# G-N4-039
+rule-en: The て form plus いただけませんか or くださいませんか: “could you please…?”. Safe with anyone.
+rule-fa: شکل て و بعد いただけませんか یا くださいませんか یعنی «ممکن است لطفاً …؟». با همه مناسب است.
+map: ペン | を | 貸[か]し | {ていただけませんか}
+map-en: 4 Could you please | 3 lend me | 1 a pen?
+map-fa: 4 ممکن است لطفاً | 1 یک خودکار | 3 به من قرض بدهید؟
+tag-en: 2 object
+tag-fa: 2 مفعول
+ask: 駅[えき]までの/道[みち]を/教[おし]え{てくださいませんか}
+ask-en: Could you please tell me the way to the station? | Shall I tell you the way to the station? | Do you know the way to the station?
+ask-fa: ممکن است لطفاً راه ایستگاه را به من بگویید؟ | می‌خواهید راه ایستگاه را به شما بگویم؟ | راه ایستگاه را بلدید؟
+
+# G-N4-040
+rule-en: The た form plus らどうですか: “why don't you…?”. Friendly advice, not for people above you.
+rule-fa: شکل た و بعد らどうですか یعنی «چطور است …؟». توصیه‌ای دوستانه، نه برای بزرگ‌ترها.
+map: 少[すこ]し | 休[やす]ん | {だらどうですか}
+map-en: 3 Why don't you | 2 rest | 1 a little?
+map-fa: 3 چطور است | 1 کمی | 2 استراحت کنید؟
+ask: 医者[いしゃ]に/行[い]っ{たらどうですか}
+ask-en: Why don't you go to the doctor? | When did you go to the doctor? | What did the doctor say?
+ask-fa: چطور است پیش دکتر بروید؟ | کی پیش دکتر رفتید؟ | دکتر چه گفت؟
+
+# G-N4-041
+rule-en: Take ます off, or い off an adjective, and add そうです: a guess from what you see. いい becomes よさそう.
+rule-fa: ます یا い آخر صفت را بردارید و そうです بگذارید: حدس از روی ظاهر. いい می‌شود よさそう.
+map: この | ケーキ | は | おいし | {そうです}
+map-en: 1 This | 2 cake | 5 looks | 4 delicious.
+map-fa: 1 این | 2 کیک | 4 خوشمزه | 5 به نظر می‌رسد.
+tag-en: 3 topic
+tag-fa: 3 موضوع
+ask: 荷物[にもつ]が/落[お]ち{そうです}
+ask-en: The bag looks like it's about to fall | I heard that the bag fell | The bag has already fallen
+ask-fa: انگار بار الان می‌افتد | شنیده‌ام که بار افتاده است | بار قبلاً افتاده است
+
+# G-N4-042
+rule-en: The plain form plus そうです: news you heard or read. After a noun or な adjective, put だ first.
+rule-fa: شکل ساده و بعد そうです: خبری که شنیده یا خوانده‌اید. بعد از اسم و صفت‌های な اول だ بگذارید.
+map: 明日[あした] | は | 雨[あめ]だ | {そうです}
+map-en: 4 I hear | 3 it will rain | 1 tomorrow.
+map-fa: 4 شنیده‌ام | 1 فردا | 3 باران می‌آید.
+tag-en: 2 topic
+tag-fa: 2 موضوع
+ask: あの/店[みせ]は/おいしい{そうです}
+ask-en: I hear that place is good | That place looks good | I ate at that place
+ask-fa: شنیده‌ام غذای آنجا خوشمزه است | به نظر می‌رسد غذای آنجا خوشمزه باشد | آنجا غذا خوردم
+
+# G-N4-043
+rule-en: The plain form or a noun plus らしい: it seems so, from what you heard. You aren't quite sure.
+rule-fa: شکل ساده یا اسم و بعد らしい: از شنیده‌ها چنین برمی‌آید. کاملاً مطمئن نیستید.
+map: あの | 店[みせ] | は | 休[やす]み | {らしいです}
+map-en: 5 It seems | 1 that | 2 shop | 4 is closed.
+map-fa: 5 ظاهراً | 1 آن | 2 مغازه | 4 تعطیل است.
+tag-en: 3 topic
+tag-fa: 3 موضوع
+ask: 田中[たなか]さんは/結婚[けっこん]する{らしいです}
+ask-en: It seems Tanaka is getting married | Tanaka should get married | Tanaka wants me to get married
+ask-fa: ظاهراً تاناکا ازدواج می‌کند | تاناکا باید ازدواج کند | تاناکا می‌خواهد من ازدواج کنم
+
+# G-N4-044
+rule-en: The plain form or a noun plus かもしれません: maybe yes, maybe no. Friends just say かも.
+rule-fa: شکل ساده یا اسم و بعد かもしれません: شاید بله، شاید نه. بین دوستان فقط かも.
+map: 今夜[こんや] | は | 雪[ゆき]が | 降[ふ]る | {かもしれません}
+map-en: 5 It might | 4 fall as | 3 snow | 1 tonight.
+map-fa: 5 شاید | 1 امشب | 3 برف | 4 ببارد.
+tag-en: 2 topic
+tag-fa: 2 موضوع
+ask: 明日[あした]、/来[こ]られない{かもしれません}
+ask-en: I might not be able to come tomorrow | I can't come tomorrow | I'm sure I can come tomorrow
+ask-fa: شاید فردا نتوانم بیایم | فردا نمی‌توانم بیایم | مطمئنم فردا می‌توانم بیایم
+
+# G-N4-045
+rule-en: はずです: you have a reason, so you are almost sure. A noun takes の, a な adjective takes な.
+rule-fa: はずです: دلیلی دارید و تقریباً مطمئن هستید. اسم با の و صفت な با な می‌آید.
+map: 荷物[にもつ] | は | 今日[きょう] | 着[つ]く | {はずです}
+map-en: 1 The parcel | 5 should | 4 arrive | 3 today.
+map-fa: 1 بسته | 5 قاعدتاً باید | 3 امروز | 4 برسد.
+tag-en: 2 topic
+tag-fa: 2 موضوع
+ask: 彼[かれ]は/もう/家[いえ]に/いる{はずです}
+ask-en: He should be at home by now | He mustn't stay at home | He might leave home soon
+ask-fa: قاعدتاً باید الان خانه باشد | او نباید خانه بماند | شاید به‌زودی از خانه برود
+
+# G-N4-046
+rule-en: The person's words in the plain form, then と言っていました. You are passing on a message.
+rule-fa: حرف آن شخص به شکل ساده و بعد と言っていました. دارید پیغام کسی را می‌رسانید.
+map: 母[はは] | は | 元気[げんき]だ | {と言[い]っていました}
+map-en: 1 My mother | 4 said | 3 she's well.
+map-fa: 1 مادرم | 4 می‌گفت | 3 حالش خوب است.
+tag-en: 2 topic
+tag-fa: 2 موضوع
+ask: 林[はやし]さんは/少[すこ]し/遅[おく]れる{と言[い]っていました}
+ask-en: Hayashi said they'd be a little late | I told Hayashi I'd be a little late | Hayashi asked why I was late
+ask-fa: هایاشی می‌گفت کمی دیر می‌رسد | به هایاشی گفتم کمی دیر می‌رسم | هایاشی پرسید چرا دیر کردم
+
+# G-N4-047
+rule-en: のように or みたいに: do it like that thing. Before a noun: のような, みたいな.
+rule-fa: のように یا みたいに: مثل آن چیز. پیش از اسم: のような یا みたいな.
+map: 彼[かれ] | は | 魚[さかな] | {のように} | 泳[およ]ぎます
+map-en: 1 He | 5 swims | 4 like | 3 a fish.
+map-fa: 1 او | 4 مثلِ | 3 ماهی | 5 شنا می‌کند.
+tag-en: 2 topic
+tag-fa: 2 موضوع
+ask: この/石[いし]は/パン{みたいです}
+ask-en: This stone is like bread | This stone was under the bread | This isn't a stone, it's bread
+ask-fa: این سنگ مثل نان است | این سنگ زیر نان بود | این سنگ نیست، نان است
+
+# G-N4-048
+rule-en: A noun plus らしい: just as it should be. 春らしい is spring at its most typical.
+rule-fa: اسم و بعد らしい: همان‌طور که باید باشد. 春らしい یعنی بهارِ واقعی.
+map: 夏[なつ] | {らしい} | 天気[てんき] | です
+map-en: 4 It's | 2 real | 1 summer | 3 weather.
+map-fa: 3 هوا | 2 واقعاً | 1 تابستانی | 4 است.
+ask: これは/日本[にほん]{らしい}/料理[りょうり]です
+ask-en: This is a typically Japanese dish | This dish isn't from Japan | I hear they make this dish in Japan
+ask-fa: این غذا واقعاً ژاپنی است | این غذا مال ژاپن نیست | شنیده‌ام این غذا را در ژاپن درست می‌کنند
+
+# G-N4-049
+rule-en: A は B ほど plus a negative: A is less so than B.
+rule-fa: A は B ほど و بعد منفی: A کمتر از B این‌طور است.
+map: 今日[きょう] | は | 昨日[きのう] | {ほど} | 寒[さむ]く | {ないです}
+map-en: 1 Today | 6 isn't | 4 as | 5 cold as | 3 yesterday.
+map-fa: 1 امروز | 4 به اندازهٔ | 3 دیروز | 5 سرد | 6 نیست.
+tag-en: 2 topic
+tag-fa: 2 موضوع
+ask: バスは/電車[でんしゃ]{ほど}/速[はや]く{ないです}
+ask-en: The bus isn't as fast as the train | The bus is as fast as the train | The train isn't as fast as the bus
+ask-fa: اتوبوس به سرعت قطار نیست | اتوبوس به سرعت قطار است | قطار به سرعت اتوبوس نیست
+
+# G-N4-050
+rule-en: Take ます off a verb, or い off an adjective, and add すぎる: more than is good.
+rule-fa: ます فعل یا い صفت را بردارید و すぎる بگذارید: بیشتر از حدِ خوب.
+map: この | かばん | は | 重[おも] | {すぎます}
+map-en: 1 This | 2 bag | 5 is too | 4 heavy.
+map-fa: 1 این | 2 کیف | 5 زیادی | 4 سنگین است.
+tag-en: 3 topic
+tag-fa: 3 موضوع
+ask: 昨日[きのう]、/ケーキを/食[た]べ{すぎました}
+ask-en: I ate too much cake yesterday | I didn't eat enough cake yesterday | I wanted to eat cake yesterday
+ask-fa: دیروز زیادی کیک خوردم | دیروز کیک کم خوردم | دیروز دلم کیک می‌خواست
+
+# G-N4-051
+rule-en: Take ます off and add やすい: easy to do, or happens easily. It changes like an い adjective.
+rule-fa: ます را بردارید و やすい بگذارید: انجامش آسان است یا زود پیش می‌آید. مثل صفت い صرف می‌شود.
+map: この | ペン | は | 書[か]き | {やすいです}
+map-en: 1 This | 2 pen | 5 is easy | 4 to write with.
+map-fa: 4 نوشتن با | 1 این | 2 خودکار | 5 راحت است.
+tag-en: 3 topic
+tag-fa: 3 موضوع
+ask: この/漢字[かんじ]は/覚[おぼ]え{やすいです}
+ask-en: This kanji is easy to remember | This kanji is hard to remember | I've already learned this kanji
+ask-fa: این کانجی راحت به خاطر می‌ماند | این کانجی سخت به خاطر می‌ماند | این کانجی را قبلاً یاد گرفته‌ام
+
+# G-N4-052
+rule-en: Take ます off and add にくい: hard to do. The opposite of やすい.
+rule-fa: ます را بردارید و にくい بگذارید: انجامش سخت است. برعکسِ やすい.
+map: この | 字[じ] | は | 読[よ]み | {にくいです}
+map-en: 1 This | 2 writing | 5 is hard | 4 to read.
+map-fa: 4 خواندنِ | 1 این | 2 خط | 5 سخت است.
+tag-en: 3 topic
+tag-fa: 3 موضوع
+ask: この/靴[くつ]は/歩[ある]き{にくいです}
+ask-en: These shoes are hard to walk in | These shoes are easy to walk in | I don't want to walk in these shoes
+ask-fa: راه رفتن با این کفش سخت است | راه رفتن با این کفش راحت است | نمی‌خواهم با این کفش راه بروم
+
+# G-N4-053
+rule-en: Someone does it to you: 読む becomes 読まれる, 食べる becomes 食べられる. The doer takes に.
+rule-fa: کسی کاری را با شما می‌کند: 読む می‌شود 読まれる و 食べる می‌شود 食べられる. انجام‌دهنده با に می‌آید.
+map: 私[わたし] | は | 先生[せんせい] | に | {ほめられました}
+map-en: 1 I | 5 was praised | 4 by | 3 my teacher.
+map-fa: 1 من | 4 از طرفِ | 3 معلمم | 5 تشویق شدم.
+tag-en: 2 topic
+tag-fa: 2 موضوع
+ask: 弟[おとうと]は/母[はは]に/{呼[よ]ばれました}
+ask-en: My little brother was called by my mother | My little brother called my mother | My mother and little brother called me
+ask-fa: مادرم برادر کوچکم را صدا زد | برادر کوچکم مادرم را صدا زد | مادرم و برادر کوچکم مرا صدا زدند
+
+# G-N4-054
+rule-en: Something bad happens to you. You are the topic, and the thing keeps を.
+rule-fa: اتفاق بدی برای شما می‌افتد. موضوع جمله خودتان هستید و آن چیز با を می‌ماند.
+map: どろぼう | に | さいふ | を | {取[と]られました}
+map-en: 5 I had | 3 my wallet | 4 stolen | 2 by | 1 a thief.
+map-fa: 3 کیف پولم | 4 را | 1 دزد | 5 برد.
+tag-fa: 2 انجام‌دهنده
+ask: 犬[いぬ]に/手[て]を/{かまれました}
+ask-en: A dog bit my hand | I held the dog's paw | The dog hurt its paw
+ask-fa: سگ دستم را گاز گرفت | پنجهٔ سگ را گرفتم | پنجهٔ سگ زخمی شد
+
+# G-N4-055
+rule-en: The thing is the topic, and nobody says who did it. Common for buildings, books and events.
+rule-fa: موضوع جمله خودِ آن چیز است و گفته نمی‌شود چه کسی انجامش داده. برای ساختمان، کتاب و مراسم رایج است.
+map: この | 橋[はし] | は | 百年前[ひゃくねんまえ]に | {作[つく]られました}
+map-en: 1 This | 2 bridge | 5 was built | 4 a hundred years ago.
+map-fa: 1 این | 2 پل | 4 صد سال پیش | 5 ساخته شد.
+tag-en: 3 topic
+tag-fa: 3 موضوع
+ask: この/本[ほん]は/多[おお]くの/国[くに]で/{読[よ]まれています}
+ask-en: This book is read in many countries | This book is about many countries | I read this book in many countries
+ask-fa: این کتاب در کشورهای زیادی خوانده می‌شود | این کتاب دربارهٔ کشورهای زیادی است | من این کتاب را در کشورهای زیادی خواندم
+
+# G-N4-056
+rule-en: You make or let someone do it: 行く becomes 行かせる, 食べる becomes 食べさせる.
+rule-fa: کسی را وادار می‌کنید یا به او اجازه می‌دهید: 行く می‌شود 行かせる و 食べる می‌شود 食べさせる.
+map: 母[はは] | は | 弟[おとうと] | に | 野菜[やさい]を | {食[た]べさせました}
+map-en: 1 My mother | 6 made | 3 my little brother | 5 eat vegetables.
+map-fa: 1 مادرم | 3 برادر کوچکم | 6 را وادار کرد | 5 سبزی بخورد.
+tag-en: 2 topic | 4 the person who does it
+tag-fa: 2 موضوع | 4 انجام‌دهنده
+ask: 父[ちち]は/妹[いもうと]を/駅[えき]へ/{行[い]かせました}
+ask-en: My father sent my little sister to the station | My little sister took my father to the station | My father went to the station with my little sister
+ask-fa: پدرم خواهر کوچکم را به ایستگاه فرستاد | خواهر کوچکم پدرم را به ایستگاه برد | پدرم با خواهر کوچکم به ایستگاه رفت
+
+# G-N4-057
+rule-en: You had to do it and didn't like it: 待つ becomes 待たされる, 食べる becomes 食べさせられる.
+rule-fa: مجبور شدید و دوست نداشتید: 待つ می‌شود 待たされる و 食べる می‌شود 食べさせられる.
+map: 友[とも]だち | に | 一時間[いちじかん] | {待[ま]たされました}
+map-en: 1 My friend | 4 kept me waiting | 3 for an hour.
+map-fa: 1 دوستم | 3 یک ساعت | 4 مرا معطل کرد.
+tag-en: 2 the one who makes you
+tag-fa: 2 کسی که مجبور می‌کند
+ask: 母[はは]に/部屋[へや]を/{掃除[そうじ]させられました}
+ask-en: My mother made me clean the room | I made my mother clean the room | My mother cleaned the room for me
+ask-fa: مادرم مجبورم کرد اتاق را تمیز کنم | مادرم را مجبور کردم اتاق را تمیز کند | مادرم اتاق را برایم تمیز کرد
+
+# G-N4-058
+rule-en: A change by itself. い adjectives: 寒くなる. な adjectives and nouns: 静かになる.
+rule-fa: تغییری که خودش رخ می‌دهد. صفت‌های い: 寒くなる. صفت‌های な و اسم: 静かになる.
+map: 空[そら] | が | 暗[くら]く | {なりました}
+map-en: 1 The sky | 4 became | 3 dark.
+map-fa: 1 آسمان | 3 تاریک | 4 شد.
+tag-en: 2 subject
+tag-fa: 2 فاعل
+ask: 娘[むすめ]は/医者[いしゃ]に/{なりました}
+ask-en: My daughter became a doctor | My daughter went to a doctor | My daughter wants to be a doctor
+ask-fa: دخترم پزشک شد | دخترم پیش پزشک رفت | دخترم می‌خواهد پزشک شود
+
+# G-N4-059
+rule-en: The dictionary form plus ようになる: little by little you can, or you start to. To stop doing it: 飲まなくなる.
+rule-fa: شکل فرهنگ لغت و بعد ようになる: کم‌کم می‌توانید یا عادت می‌کنید. برای ترکِ کار: 飲まなくなる.
+map: 漢字[かんじ] | が | 読[よ]める | {ようになりました}
+map-en: 4 Now | 3 I can read | 1 kanji.
+map-fa: 4 حالا دیگر | 1 کانجی | 3 می‌توانم بخوانم.
+tag-en: 2 what you can do
+tag-fa: 2 چیزی که می‌توانید
+ask: 祖父[そふ]は/毎朝[まいあさ]/歩[ある]く{ようになりました}
+ask-en: My grandfather has started walking every morning | My grandfather has always walked every morning | My grandfather can't walk any more
+ask-fa: پدربزرگم حالا دیگر هر روز صبح پیاده‌روی می‌کند | پدربزرگم همیشه هر روز صبح پیاده‌روی می‌کرده است | پدربزرگم دیگر نمی‌تواند راه برود
+
+# G-N4-060
+rule-en: The て form plus くる: a change up to now. Plus いく: a change from now on.
+rule-fa: شکل て و بعد くる: تغییری که تا الان آمده است. با いく: تغییری که از الان به بعد ادامه دارد.
+map: 少[すこ]しずつ | 暖[あたた]かくなっ | {てきました}
+map-en: 3 It's been | 2 getting warmer | 1 little by little.
+map-fa: 1 کم‌کم | 3 هوا دارد | 2 گرم‌تر می‌شود.
+ask: 町[まち]の/人[ひと]は/これから/減[へ]っ{ていきます}
+ask-en: From now on the town will have fewer and fewer people | Up to now the town has had more and more people | People from the town are coming here
+ask-fa: از این به بعد جمعیت شهر کم و کمتر می‌شود | تا الان جمعیت شهر بیشتر و بیشتر شده است | مردم شهر دارند به اینجا می‌آیند
+
+# G-N4-061
+rule-en: なかなか plus a negative: you want it to happen, but it takes a long time.
+rule-fa: なかなか و بعد منفی: دلتان می‌خواهد بشود، ولی خیلی طول می‌کشد.
+map: {なかなか} | 仕事[しごと] | が | 終[お]わり | {ません}
+map-en: 2 My work | 5 just won't | 4 end | 1 , however long I wait.
+map-fa: 2 کارم | 1 به این زودی‌ها | 4 تمام | 5 نمی‌شود.
+tag-en: 3 subject
+tag-fa: 3 فاعل
+ask: 赤[あか]ちゃんが/{なかなか}/寝[ね]{ません}
+ask-en: The baby just won't go to sleep | The baby is sleeping well | The baby doesn't have to sleep
+ask-fa: بچه به این راحتی‌ها نمی‌خوابد | بچه خوب خوابیده است | لازم نیست بچه بخوابد
+
+# G-N4-062
+rule-en: ばかり after a noun: nothing but that. After て: always doing that. Usually a complaint.
+rule-fa: ばかり بعد از اسم: فقط همان. بعد از て: مدام همان کار. معمولاً گلایه است.
+map: 弟[おとうと] | は | ゲーム | {ばかり} | しています
+map-en: 1 My little brother | 5 plays | 4 nothing but | 3 games.
+map-fa: 1 برادر کوچکم | 4 فقط و فقط | 3 بازی کامپیوتری | 5 می‌کند.
+tag-en: 2 topic
+tag-fa: 2 موضوع
+ask: 父[ちち]は/テレビを/見[み]{てばかり}/います
+ask-en: My father does nothing but watch TV | My father has just watched TV | My father doesn't watch much TV
+ask-fa: پدرم مدام تلویزیون می‌بیند | پدرم تازه تلویزیون دیده است | پدرم زیاد تلویزیون نمی‌بیند
+
+# G-N4-071
+rule-en: The dictionary form plus ようにしています: a habit you try to keep. For “not”: ないようにしています.
+rule-fa: شکل فرهنگ لغت و بعد ようにしています: عادتی که سعی می‌کنید نگه دارید. منفی: ないようにしています.
+map: 毎日[まいにち] | 水[みず]を | たくさん | 飲[の]む | {ようにしています}
+map-en: 5 I try to | 4 drink | 3 a lot of | 2 water | 1 every day.
+map-fa: 5 سعی می‌کنم | 1 هر روز | 3 زیاد | 2 آب | 4 بخورم.
+ask: 夜[よる]は/コーヒーを/飲[の]まない{ようにしています}
+ask-en: I try not to drink coffee at night | I can't drink coffee at night | I always drink coffee at night
+ask-fa: سعی می‌کنم شب‌ها قهوه نخورم | شب‌ها نمی‌توانم قهوه بخورم | همیشه شب‌ها قهوه می‌خورم
+
+# G-N4-072
+rule-en: Take ます off. 出す starts suddenly, with no plan. 始める is a normal start.
+rule-fa: ます را بردارید. 出す شروعِ ناگهانی و بی‌برنامه است. 始める شروعِ معمولی است.
+map: 赤[あか]ちゃん | が | 急[きゅう]に | 泣[な]き | {出[だ]しました}
+map-en: 1 The baby | 3 suddenly | 5 started | 4 crying.
+map-fa: 1 بچه | 3 ناگهان | 5 شروع کرد | 4 به گریه.
+tag-en: 2 subject
+tag-fa: 2 فاعل
+ask: 先月[せんげつ]、/日本語[にほんご]を/習[なら]い{始[はじ]めました}
+ask-en: I started learning Japanese last month | I stopped learning Japanese last month | I want to start learning Japanese next month
+ask-fa: ماه پیش یاد گرفتن ژاپنی را شروع کردم | ماه پیش یاد گرفتن ژاپنی را کنار گذاشتم | می‌خواهم ماه آینده یاد گرفتن ژاپنی را شروع کنم
+
+# G-N4-063
+rule-en: A yes or no question inside a sentence: plain form plus かどうか, “whether or not”.
+rule-fa: سؤالِ بله یا نه، داخل یک جمله: شکل ساده و بعد かどうか یعنی «آیا … یا نه».
+map: 彼[かれ] | が | 来[く]る | {かどうか} | わかりません
+map-en: 5 I don't know | 4 whether | 1 he | 3 is coming.
+map-fa: 5 نمی‌دانم | 1 او | 3 می‌آید | 4 یا نه.
+tag-en: 2 subject
+tag-fa: 2 فاعل
+ask: おいしい{かどうか}、/食[た]べて/みます
+ask-en: I'll taste it to see if it's good | It's good, so I'll eat it | I'll eat it even if it isn't good
+ask-fa: می‌چشم ببینم خوشمزه است یا نه | خوشمزه است، پس می‌خورم | حتی اگر خوشمزه نباشد می‌خورم
+
+# G-N4-064
+rule-en: The name, then という, then what it is. For a name the other person may not know.
+rule-fa: اول نام، بعد という و بعد اینکه چه چیزی است. برای نامی که شاید طرف مقابل نشناسد.
+map: 「さくら」 | {という} | 店[みせ] | で | 食[た]べました
+map-en: 5 I ate | 4 at | 3 a place | 2 called | 1 Sakura.
+map-fa: 4 در | 3 رستورانی | 2 به نامِ | 1 «ساکورا» | 5 غذا خوردم.
+ask: 鈴木[すずき]さん{という}/人[ひと]に/会[あ]いました
+ask-en: I met someone called Suzuki | I met someone who knows Suzuki | Suzuki called me and we met
+ask-fa: شخصی به نام سوزوکی را دیدم | کسی را دیدم که سوزوکی را می‌شناسد | سوزوکی به من زنگ زد و همدیگر را دیدیم
+
+# G-N4-065
+rule-en: The dictionary form or ない, then ように言う: you tell someone to do it, or not to. Told by someone: に…ように言われる.
+rule-fa: شکل فرهنگ لغت یا ない و بعد ように言う: به کسی می‌گویید بکند یا نکند. اگر به شما گفته‌اند: に…ように言われる.
+map: 子[こ]ども | に | 早[はや]く寝[ね]る | {ように言[い]いました}
+map-en: 4 I told | 1 my child | 3 to go to bed early.
+map-fa: 2 به | 1 بچه‌ام | 4 گفتم | 3 زود بخوابد.
+tag-en: 2 the person told
+ask: 先生[せんせい]に/もっと/読[よ]む{ように/言[い]われました}
+ask-en: My teacher told me to read more | I told my teacher I read more | My teacher reads more than I do
+ask-fa: معلمم به من گفت بیشتر بخوانم | به معلمم گفتم بیشتر می‌خوانم | معلمم بیشتر از من می‌خواند
+
+# G-N4-066
+rule-en: しか always comes with a negative verb, but it means “only”. It feels like too little.
+rule-fa: しか همیشه با فعل منفی می‌آید، ولی یعنی «فقط». حسِ کم بودن دارد.
+map: 水[みず] | {しか} | あり | {ません}
+map-en: 3 There is | 2 only | 1 water | 4 , nothing else.
+map-fa: 4 جز | 1 آب | 2 چیزی | 3 نیست.
+ask: 昨日[きのう]は/二時間[にじかん]{しか}/寝[ね]{ませんでした}
+ask-en: I slept only two hours yesterday | I slept more than two hours yesterday | I didn't sleep for two hours yesterday
+ask-fa: دیروز فقط دو ساعت خوابیدم | دیروز بیشتر از دو ساعت خوابیدم | دیروز دو ساعت بیدار ماندم
+
+# G-N4-067
+rule-en: も after a number: that many! You feel the number is large.
+rule-fa: も بعد از عدد: این همه! به نظر شما عدد بزرگ است.
+map: パン | を | 五[いつ]つ | {も} | 食[た]べました
+map-en: 5 I ate | 4 as many as | 3 five | 1 bread rolls!
+map-fa: 3 پنج تا | 1 نان | 5 خوردم، | 4 این همه!
+tag-en: 2 object
+tag-fa: 2 مفعول
+ask: 映画[えいが]を/三回[さんかい]{も}/見[み]ました
+ask-en: I saw the film three times, no less! | I saw the film only three times | I haven't seen the film three times yet
+ask-fa: فیلم را سه بار دیدم، سه بار! | فیلم را فقط سه بار دیدم | هنوز فیلم را سه بار ندیده‌ام
+
+# G-N4-068
+rule-en: First the period with に, then how many times.
+rule-fa: اول دوره با に و بعد تعدادِ دفعه‌ها.
+map: 一週間[いっしゅうかん] | {に} | 三回[さんかい] | 走[はし]ります
+map-en: 4 I run | 3 three times | 2 a | 1 week.
+map-fa: 2 در | 1 هفته | 3 سه بار | 4 می‌دوم.
+ask: 一年[いちねん]{に}/一回[いっかい]、/国[くに]へ/帰[かえ]ります
+ask-en: I go back to my country once a year | I go back to my country for one year | I went back to my country a year ago
+ask-fa: سالی یک بار به کشورم برمی‌گردم | برای یک سال به کشورم برمی‌گردم | یک سال پیش به کشورم برگشتم
+
+# G-N4-069
+rule-en: たい is only for you. For what someone else wants, take ます off and add たがっています.
+rule-fa: たい فقط برای خودتان است. برای خواستهٔ یک نفر دیگر، ます را بردارید و たがっています بگذارید.
+map: 弟[おとうと] | は | 犬[いぬ] | を | 飼[か]い | {たがっています}
+map-en: 1 My little brother | 6 wants | 5 to have | 3 a dog.
+map-fa: 1 برادر کوچکم | 6 می‌خواهد | 3 سگ | 5 داشته باشد.
+tag-en: 2 topic | 4 object
+tag-fa: 2 موضوع | 4 مفعول
+ask: 娘[むすめ]は/外[そと]で/遊[あそ]び{たがっています}
+ask-en: My daughter wants to play outside | I want to play outside with my daughter | My daughter is playing outside
+ask-fa: دخترم می‌خواهد بیرون بازی کند | می‌خواهم با دخترم بیرون بازی کنم | دخترم دارد بیرون بازی می‌کند
+
+# G-N4-070
+rule-en: “I know” is 知っています, but “I don't know” is 知りません, never 知っていません.
+rule-fa: «می‌دانم» می‌شود 知っています ولی «نمی‌دانم» می‌شود 知りません، نه 知っていません.
+map: あの人[ひと] | の | 名前[なまえ] | を | {知[し]っています}
+map-en: 5 I know | 1 that person | 2 's | 3 name.
+map-fa: 3 اسمِ | 1 آن شخص | 4 را | 5 می‌دانم.
+tag-en: 4 object
+tag-fa: 2 اتصال دو اسم
+ask: この/言葉[ことば]は/{知[し]りません}でした
+ask-en: I didn't know this word | I knew this word | I don't use this word
+ask-fa: این کلمه را نمی‌دانستم | این کلمه را می‌دانستم | از این کلمه استفاده نمی‌کنم
+
+# G-N4-073
+rule-en: A question word plus でも: any at all. A question word plus も with a negative: none.
+rule-fa: کلمهٔ پرسشی و بعد でも: هر کدام که باشد. کلمهٔ پرسشی و بعد も با منفی: هیچ.
+map: {だれでも} | この | プール | で | 泳[およ]げます
+map-en: 1 Anyone | 5 can swim | 4 in | 2 this | 3 pool.
+map-fa: 4 در | 2 این | 3 استخر | 1 هر کسی | 5 می‌تواند شنا کند.
+ask: 日曜日[にちようび]は/{どこにも}/行[い]きませんでした
+ask-en: I didn't go anywhere on Sunday | I can go anywhere on Sunday | Where did you go on Sunday?
+ask-fa: یکشنبه هیچ جا نرفتم | یکشنبه می‌توانم هر جایی بروم | یکشنبه کجا رفتید؟
+
+# G-N4-074
+rule-en: Your opinion in the plain form, then と思います. A noun or な adjective takes だ first.
+rule-fa: نظرتان به شکل ساده و بعد と思います. اسم و صفت な اول だ می‌گیرد.
+map: この | 映画[えいが] | は | おもしろい | {と思[おも]います}
+map-en: 5 I think | 1 this | 2 film | 4 is interesting.
+map-fa: 5 فکر می‌کنم | 1 این | 2 فیلم | 4 جالب است.
+tag-en: 3 topic
+tag-fa: 3 موضوع
+ask: 駅[えき]は/遠[とお]くない{と/思[おも]います}
+ask-en: I think the station isn't far | I think the station is far | I heard the station isn't far
+ask-fa: فکر می‌کنم ایستگاه دور نیست | فکر می‌کنم ایستگاه دور است | شنیده‌ام ایستگاه دور نیست
+
+# G-N4-075
+rule-en: The “let's” form plus と思っています: something you are thinking of doing.
+rule-fa: شکل 行こう و بعد と思っています: کاری که در فکرش هستید.
+map: 新[あたら]しい | 仕事[しごと] | を | {探[さが]そうと思[おも]っています}
+map-en: 4 I'm thinking of looking for | 1 a new | 2 job.
+map-fa: 4 در فکرم بگردم دنبالِ | 2 یک کارِ | 1 تازه.
+tag-en: 3 object
+tag-fa: 3 مفعول
+ask: 冬[ふゆ]に/スキーを/{しようと/思[おも]っています}
+ask-en: I'm thinking of skiing this winter | I went skiing last winter | I think skiing is difficult
+ask-fa: در فکرم که زمستان اسکی کنم | زمستان پیش اسکی کردم | فکر می‌کنم اسکی سخت است
+
+# G-N4-076
+rule-en: The dictionary form plus 予定です: it is in the calendar. A noun takes の: 会議の予定です.
+rule-fa: شکل فرهنگ لغت و بعد 予定です: در برنامه ثبت شده است. اسم با の می‌آید: 会議の予定です.
+map: 金曜日[きんようび] | に | 友[とも]だち | と | 会[あ]う | {予定[よてい]です}
+map-en: 6 The plan is | 5 to meet | 3 a friend | 2 on | 1 Friday.
+map-fa: 6 قرار است | 1 جمعه | 3 دوستم | 5 را ببینم.
+tag-en: 4 with
+tag-fa: 2 زمان | 4 با
+ask: 飛行機[ひこうき]は/九時[くじ]に/出[で]る{予定[よてい]です}
+ask-en: The plane is due to leave at nine | The plane left at nine | The plane may be late
+ask-fa: قرار است هواپیما ساعت نه پرواز کند | هواپیما ساعت نه پرواز کرد | شاید هواپیما تأخیر داشته باشد
+
+# G-N4-077
+rule-en: A question word, then the た form plus らいいですか: “what should I do?”.
+rule-fa: کلمهٔ پرسشی و بعد شکل た با らいいですか: «باید چه کار کنم؟».
+map: どこ | で | 切符[きっぷ] | を | 買[か]っ | {たらいいですか}
+map-en: 1 Where | 6 should I | 5 buy | 3 a ticket?
+map-fa: 3 بلیت | 4 را | 6 باید | 2 از | 1 کجا | 5 بخرم؟
+tag-en: 2 place of the action | 4 object
+ask: 何時[なんじ]に/来[き]{たらいいですか}
+ask-en: What time should I come? | What time did you come? | What time will you be home?
+ask-fa: چه ساعتی باید بیایم؟ | چه ساعتی آمدید؟ | چه ساعتی به خانه می‌رسید؟
+
+# G-N4-078
+rule-en: かな at the end, in plain form: you wonder, half to yourself.
+rule-fa: かな در آخر جمله و با شکل ساده: با خودتان فکر می‌کنید.
+map: 明日[あした] | は | 晴[は]れる | {かな}
+map-en: 4 I wonder if | 3 it will be sunny | 1 tomorrow.
+map-fa: 4 یعنی | 1 فردا | 3 هوا آفتابی می‌شود؟
+tag-en: 2 topic
+tag-fa: 2 موضوع
+ask: この/ケーキ、/おいしい{かな}
+ask-en: I wonder if this cake is good | This cake is really good | This cake isn't good
+ask-fa: یعنی این کیک خوشمزه است؟ | این کیک واقعاً خوشمزه است | این کیک خوشمزه نیست
+
+# G-N4-079
+rule-en: きっと is a sure guess. ぜひ is for a wish or an invitation: “please do!”.
+rule-fa: きっと حدسی مطمئن است. ぜひ برای آرزو یا دعوت است: «حتماً این کار را بکنید!».
+map: {ぜひ} | 私[わたし] | の | 家[いえ] | に | 来[き]てください
+map-en: 1 Please do | 6 come | 5 to | 2 my | 4 house.
+map-fa: 1 حتماً | 5 به | 4 خانهٔ | 2 من | 6 بیایید.
+tag-en: 3 links the nouns
+tag-fa: 3 اتصال دو اسم
+ask: 明日[あした]は/{きっと}/晴[は]れます
+ask-en: I'm sure it will be sunny tomorrow | I want it to be sunny tomorrow | It may not be sunny tomorrow
+ask-fa: مطمئنم فردا هوا آفتابی می‌شود | دلم می‌خواهد فردا هوا آفتابی باشد | شاید فردا هوا آفتابی نباشد
+
+# G-N4-080
+rule-en: Plain form plus 場合は: in that case, do this. Nouns take の, な adjectives take な.
+rule-fa: شکل ساده و بعد 場合は: در آن صورت، این کار را بکنید. اسم با の و صفت な با な می‌آید.
+map: 雨[あめ] | の | {場合[ばあい]は}、 | 試合[しあい] | は | ありません
+map-en: 3 In case of | 1 rain, | 6 there's no | 4 match.
+map-fa: 3 در صورتِ | 1 بارندگی، | 4 مسابقه | 6 برگزار نمی‌شود.
+tag-en: 2 links the nouns | 5 topic
+tag-fa: 2 اتصال دو اسم | 5 موضوع
+ask: 熱[ねつ]が/ある{場合[ばあい]は}、/休[やす]んでください
+ask-en: If you have a fever, please stay at home | Even if you have a fever, please come | Please rest so you don't get a fever
+ask-fa: اگر تب دارید، لطفاً در خانه بمانید | حتی اگر تب دارید، لطفاً بیایید | لطفاً استراحت کنید تا تب نکنید
+
+# G-N4-081
+rule-en: The dictionary form plus ことがある: sometimes. With た it means you have done it before.
+rule-fa: شکل فرهنگ لغت و بعد ことがある: گاهی. با た یعنی قبلاً این کار را کرده‌اید.
+map: 仕事[しごと]に | 遅[おく]れる | {ことがあります}
+map-en: 3 Sometimes | 2 I'm late | 1 for work.
+map-fa: 3 گاهی | 1 سر کار | 2 دیر می‌رسم.
+ask: 朝[あさ]ご飯[はん]を/食[た]べない{ことがあります}
+ask-en: Sometimes I don't eat breakfast | I never eat breakfast | I have never eaten breakfast here
+ask-fa: گاهی صبحانه نمی‌خورم | هیچ‌وقت صبحانه نمی‌خورم | تا حالا اینجا صبحانه نخورده‌ام
+
+# G-N4-082
+rule-en: はずがない: it can't be true. You know something that rules it out.
+rule-fa: はずがない: امکان ندارد. چیزی می‌دانید که آن را رد می‌کند.
+map: 彼[かれ] | が | 忘[わす]れる | {はずがありません}
+map-en: 1 He | 4 can't possibly | 3 forget.
+map-fa: 4 امکان ندارد | 1 او | 3 فراموش کند.
+tag-en: 2 subject
+tag-fa: 2 فاعل
+ask: この/答[こた]えが/正[ただ]しい{はずがありません}
+ask-en: This answer can't be right | This answer must be right | This answer might be right
+ask-fa: امکان ندارد این جواب درست باشد | این جواب قاعدتاً درست است | شاید این جواب درست باشد
+
+# G-N4-083
+rule-en: The dictionary form plus 必要がある, or a noun plus が必要です: it is needed.
+rule-fa: شکل فرهنگ لغت و بعد 必要がある، یا اسم و بعد が必要です: لازم است.
+map: もっと | 練習[れんしゅう]する | {必要[ひつよう]があります}
+map-en: 3 I need to | 2 practice | 1 more.
+map-fa: 3 لازم است | 1 بیشتر | 2 تمرین کنم.
+ask: 予約[よやく]する{必要[ひつよう]は/ありません}
+ask-en: There's no need to book | You need to book | You can't book
+ask-fa: لازم نیست رزرو کنید | لازم است رزرو کنید | نمی‌توانید رزرو کنید
+
+# G-N4-084
+rule-en: おきに is the gap: 十分おきに is every ten minutes, 一日おきに is every other day. ごとに is each time, with none skipped.
+rule-fa: おきに فاصله را می‌گوید: 十分おきに یعنی هر ده دقیقه یک بار و 一日おきに یعنی یک روز در میان. ごとに یعنی هر بار، بدون رد کردن.
+map: バス | は | 十分[じゅっぷん] | {おきに} | 来[き]ます
+map-en: 1 A bus | 5 comes | 4 every | 3 ten minutes.
+map-fa: 1 اتوبوس | 4 هر | 3 ده دقیقه یک بار | 5 می‌آید.
+tag-en: 2 topic
+tag-fa: 2 موضوع
+ask: 一日[いちにち]{おきに}/泳[およ]ぎます
+ask-en: I swim every other day | I swim twice a day | I swam all day
+ask-fa: یک روز در میان شنا می‌کنم | روزی دو بار شنا می‌کنم | تمام روز شنا کردم
+
+# G-N4-085
+rule-en: The て form plus よかった: you are glad it happened. For “not”, use なくてよかった.
+rule-fa: شکل て و بعد よかった: خوشحالید که این‌طور شد. برای منفی بگویید なくてよかった.
+map: あなた | に | 会[あ]え | {てよかったです}
+map-en: 4 I'm glad | 3 I could meet | 1 you.
+map-fa: 4 خوشحالم که | 1 شما | 3 را دیدم.
+tag-en: 2 the person you meet
+tag-fa: 2 کسی که می‌بینید
+ask: かさを/持[も]ってき{てよかったです}
+ask-en: I'm glad I brought an umbrella | I should have brought an umbrella | It's fine not to bring an umbrella
+ask-fa: چه خوب شد چتر آوردم | باید چتر می‌آوردم | اگر چتر نیاورید هم اشکالی ندارد
+
+# G-N4-086
+rule-en: A smell, a sound or a taste plus がする: it reaches you by itself. Never を.
+rule-fa: بو، صدا یا مزه و بعد がする: خودش به شما می‌رسد. هیچ‌وقت を نمی‌آید.
+map: コーヒー | の | におい | {がします}
+map-en: 4 I can smell | 1 coffee.
+map-fa: 3 بوی | 1 قهوه | 4 می‌آید.
+tag-en: 2 links the nouns | 3 smell
+tag-fa: 2 اتصال دو اسم
+ask: となりの/部屋[へや]で/声[こえ]{がします}
+ask-en: I can hear a voice in the next room | I talk in the next room | It's quiet in the next room
+ask-fa: از اتاق کناری صدایی می‌آید | در اتاق کناری حرف می‌زنم | اتاق کناری ساکت است
+
+# G-N4-087
+rule-en: How it looks to the eye. い becomes く: 若く見える. Nouns and な adjectives take に.
+rule-fa: به چشم چطور می‌آید. い می‌شود く: 若く見える. اسم و صفت‌های な با に می‌آیند.
+map: 母[はは] | は | {若[わか]く見[み]えます}
+map-en: 1 My mother | 3 looks young.
+map-fa: 1 مادرم | 3 جوان به نظر می‌رسد.
+tag-en: 2 topic
+tag-fa: 2 موضوع
+ask: あの/人[ひと]は/学生[がくせい]{に/見[み]えます}
+ask-en: That person looks like a student | That person can see the students | That person is meeting a student
+ask-fa: آن شخص به نظر دانشجو می‌آید | آن شخص دانشجوها را می‌بیند | آن شخص با یک دانشجو قرار دارد
+
+# G-N4-088
+rule-en: Another person's feeling that you can see: take い off and add がっています.
+rule-fa: احساسِ یک نفر دیگر که از بیرون پیداست: い را بردارید و がっています بگذارید.
+map: 子[こ]ども | が | 寒[さむ] | {がっています}
+map-en: 1 The child | 4 seems to feel | 3 cold.
+map-fa: 1 بچه | 4 انگار | 3 سردش است.
+tag-en: 2 subject
+tag-fa: 2 فاعل
+ask: 妹[いもうと]は/犬[いぬ]を/怖[こわ]{がっています}
+ask-en: My little sister is afraid of the dog | The dog is afraid of my little sister | My little sister wants a dog
+ask-fa: خواهر کوچکم از سگ می‌ترسد | سگ از خواهر کوچکم می‌ترسد | خواهر کوچکم سگ می‌خواهد
+
+# G-N4-089
+rule-en: Take ます off and add づらい: hard for you to do, because of pain, shame or bad conditions.
+rule-fa: ます را بردارید و づらい بگذارید: برایتان سخت است، به‌خاطر درد، خجالت یا شرایط بد.
+map: 歯[は] | が | 痛[いた]くて、 | 食[た]べ | {づらいです}
+map-en: 1 My tooth | 3 hurts, so | 5 it's hard | 4 to eat.
+map-fa: 1 دندانم | 3 درد می‌کند و | 4 غذا خوردن | 5 سخت است.
+tag-en: 2 subject
+tag-fa: 2 فاعل
+ask: この/話[はなし]は/母[はは]に/し{づらいです}
+ask-en: It's hard to tell my mother about this | It's easy to tell my mother about this | My mother told me about this
+ask-fa: گفتن این موضوع به مادرم سخت است | گفتن این موضوع به مادرم راحت است | مادرم این موضوع را به من گفت
+
+# G-N4-090
+rule-en: こと or の after a verb makes it a noun: 見る, “to see”, becomes 見ること, “seeing”. Before です use こと.
+rule-fa: こと یا の بعد از فعل آن را اسم می‌کند: 見る «می‌بیند» و 見ること «دیدن». پیش از です بگویید こと.
+map: 趣味[しゅみ] | は | 絵[え] | を | かく | {ことです}
+map-en: 1 My hobby | 6 is | 5 drawing | 3 pictures.
+map-fa: 1 سرگرمی من | 5 کشیدنِ | 3 نقاشی | 6 است.
+tag-en: 2 topic | 4 object
+tag-fa: 2 موضوع | 4 مفعول
+ask: 一人[ひとり]で/食[た]べる{の}は/寂[さび]しいです
+ask-en: Eating alone is lonely | I'm lonely, so I eat a lot | I like eating alone
+ask-fa: تنها غذا خوردن دلگیر است | تنها هستم، برای همین زیاد می‌خورم | تنها غذا خوردن را دوست دارم
+
+# G-N4-091
+rule-en: を開ける: someone opens it. が開く: it opens, and nobody is named. Many verbs come in such pairs.
+rule-fa: を開ける: کسی بازش می‌کند. が開く: خودش باز می‌شود و از کسی نام نمی‌برید. خیلی از فعل‌ها چنین جفتی دارند.
+map: 電気[でんき] | {が} | {消[き]えました}
+map-en: 1 The light | 3 went out.
+map-fa: 1 چراغ | 3 خاموش شد.
+tag-en: 2 it happens by itself
+tag-fa: 2 خودش رخ می‌دهد
+ask: 弟[おとうと]が/電気[でんき]{を/消[け]しました}
+ask-en: My little brother turned off the light | The light went out by itself | My little brother turned on the light
+ask-fa: برادر کوچکم چراغ را خاموش کرد | چراغ خودش خاموش شد | برادر کوچکم چراغ را روشن کرد
+
+# G-N4-092
+rule-en: から: the material has changed, like milk into cheese. で: you can still see it, like wood.
+rule-fa: から: ماده عوض شده است، مثل شیر که پنیر می‌شود. で: هنوز دیده می‌شود، مثل چوب.
+map: 紙[かみ] | {で} | 飛行機[ひこうき] | を | {作[つく]りました}
+map-en: 5 I made | 3 a plane | 2 out of | 1 paper.
+map-fa: 2 با | 1 کاغذ | 3 هواپیما | 5 درست کردم.
+tag-en: 4 object
+tag-fa: 4 مفعول
+ask: 日本酒[にほんしゅ]は/米[こめ]{から/作[つく]ります}
+ask-en: Sake is made from rice | Sake goes well with rice | Rice is washed with sake
+ask-fa: ساکه از برنج درست می‌شود | ساکه با برنج می‌چسبد | برنج را با ساکه می‌شویند
+
+# G-N4-093
+rule-en: A whole sentence plus ということ: “the fact that…”. Then you can know it or forget it.
+rule-fa: یک جملهٔ کامل و بعد ということ: «اینکه …». بعد می‌توانید آن را بدانید یا فراموش کنید.
+map: 彼[かれ] | が | 先生[せんせい]だ | {ということ} | を | 知[し]りませんでした
+map-en: 6 I didn't know | 4 that | 1 he | 3 is a teacher.
+map-fa: 6 نمی‌دانستم | 4 که | 1 او | 3 معلم است.
+tag-en: 2 subject | 5 object
+tag-fa: 2 فاعل | 5 مفعول
+ask: 明日[あした]は/休[やす]みだ{という/こと}を/忘[わす]れていました
+ask-en: I'd forgotten that tomorrow is a day off | I'd forgotten what to do on my day off | I'd forgotten to take a day off
+ask-fa: یادم رفته بود که فردا تعطیل است | یادم رفته بود روز تعطیل چه کار کنم | یادم رفته بود مرخصی بگیرم
+
+# G-N4-094
+rule-en: と言われています: people in general say so. と聞きました: you heard it yourself.
+rule-fa: と言われています: مردم این‌طور می‌گویند. と聞きました: خودتان شنیده‌اید.
+map: この | 水[みず] | は | 体[からだ]にいい | {と言[い]われています}
+map-en: 5 People say | 1 this | 2 water | 4 is good for you.
+map-fa: 5 می‌گویند | 1 این | 2 آب | 4 برای بدن خوب است.
+tag-en: 3 topic
+tag-fa: 3 موضوع
+ask: 林[はやし]さんが/入院[にゅういん]した{と/聞[き]きました}
+ask-en: I heard that Hayashi is in hospital | I told Hayashi to go to hospital | I asked Hayashi about the hospital
+ask-fa: شنیدم هایاشی در بیمارستان بستری شده است | به هایاشی گفتم به بیمارستان برود | از هایاشی دربارهٔ بیمارستان پرسیدم
+
+# G-N4-095
+rule-en: でも after a noun: “or something”. You leave the choice open.
+rule-fa: でも بعد از اسم: «… یا چیزی». انتخاب را باز می‌گذارید.
+map: コーヒー | {でも} | 飲[の]みませんか
+map-en: 3 Shall we drink | 1 coffee | 2 or something?
+map-fa: 1 قهوه‌ای | 2 چیزی | 3 بخوریم؟
+ask: 公園[こうえん]{でも}/散歩[さんぽ]しましょう
+ask-en: Let's take a walk in the park or somewhere | Let's not walk in the park | Even the park is closed
+ask-fa: بیایید توی پارکی جایی قدم بزنیم | بیایید توی پارک قدم نزنیم | حتی پارک هم بسته است
+
+# G-N4-096
+rule-en: とか after each example, or など after the last: “things like…”. There are more.
+rule-fa: とか بعد از هر مثال، یا など بعد از آخری: «چیزهایی مثل …». بیشتر از این‌ها هست.
+map: りんご | {とか} | バナナ | {とか} | を | 買[か]いました
+map-en: 6 I bought | 4 things like | 1 apples | 2 and | 3 bananas.
+map-fa: 4 چیزهایی مثلِ | 1 سیب | 2 و | 3 موز | 6 خریدم.
+tag-en: 5 object
+tag-fa: 5 مفعول
+ask: 京都[きょうと]や/奈良[なら]{など}へ/行[い]きたいです
+ask-en: I want to go to places like Kyoto and Nara | I want to go only to Kyoto and Nara | I want to go from Kyoto to Nara
+ask-fa: می‌خواهم به جاهایی مثل کیوتو و نارا بروم | می‌خواهم فقط به کیوتو و نارا بروم | می‌خواهم از کیوتو به نارا بروم
+
+# G-N4-097
+rule-en: Put the known part before のは and the news after it: “the one who… is…”.
+rule-fa: بخش معلوم را پیش از のは و خبر تازه را بعد از آن بگذارید: «کسی که … است».
+map: 窓[まど] | を | 割[わ]った | {のは} | 弟[おとうと] | です
+map-en: 4 The one who | 3 broke | 1 the window | 6 is | 5 my little brother.
+map-fa: 4 کسی که | 1 پنجره | 2 را | 3 شکست، | 5 برادر کوچکم | 6 است.
+tag-en: 2 object
+ask: 一番[いちばん]/好[す]きな{のは}/夏[なつ]です
+ask-en: The one I like best is summer | The best thing about summer is the sea | Summer is the longest season
+ask-fa: چیزی که بیشتر از همه دوست دارم تابستان است | بهترین چیزِ تابستان دریا است | تابستان بلندترین فصل است
+
+# G-N4-098
+rule-en: The て form plus すみません: sorry for it. Plus くれてありがとう: thank you for it.
+rule-fa: شکل て و بعد すみません: ببخشید که. با くれてありがとう: ممنون که.
+map: 手紙[てがみ] | を | 送[おく]っ | {てくれてありがとう}
+map-en: 4 Thank you for | 3 sending me | 1 a letter.
+map-fa: 4 ممنون که | 1 نامه | 3 فرستادید.
+tag-en: 2 object
+tag-fa: 2 مفعول
+ask: 電話[でんわ]に/出[で]られなく{てすみません}
+ask-en: Sorry I couldn't answer the phone | Thank you for phoning me | Sorry to phone you so late
+ask-fa: ببخشید که نتوانستم تلفن را جواب بدهم | ممنون که به من تلفن کردید | ببخشید که این‌قدر دیر تلفن می‌زنم
+
+# G-N4-099
+rule-en: The dictionary form plus な: “don't!”. Very strong, on signs or in danger.
+rule-fa: شکل فرهنگ لغت و بعد な: «نکن!». بسیار تند است؛ روی تابلوها یا هنگام خطر.
+map: その | 箱[はこ] | に | さわる | {な}！
+map-en: 5 Don't | 4 touch | 1 that | 2 box!
+map-fa: 3 به | 1 آن | 2 جعبه | 4 دست | 5 نزن!
+tag-en: 3 what you touch
+ask: ここに/ごみを/捨[す]てる{な}
+ask-en: Don't drop litter here | Put your litter here | There's no litter here
+ask-fa: اینجا آشغال نریزید | آشغال را اینجا بریزید | اینجا آشغالی نیست
+
+# G-N4-100
+rule-en: ては becomes ちゃ, では becomes じゃ: ちゃだめ is the casual “you mustn't”.
+rule-fa: ては می‌شود ちゃ و では می‌شود じゃ: ちゃだめ یعنی «نباید» به زبان خودمانی.
+map: ここ | で | 走[はし]っ | {ちゃだめ}だよ
+map-en: 4 You mustn't | 3 run | 1 here.
+map-fa: 2 در | 1 اینجا | 4 نباید | 3 بدوی.
+tag-en: 2 place of the action
+ask: この/水[みず]は/飲[の]ん{じゃだめ}だよ
+ask-en: You mustn't drink this water | You must drink this water | You don't have to drink this water
+ask-fa: نباید این آب را بخوری | باید این آب را بخوری | لازم نیست این آب را بخوری
+
+# G-N4-101
+rule-en: かい asks a yes or no question, だい goes with a question word. Mostly older men say it.
+rule-fa: かい برای سؤال بله یا نه است و だい با کلمهٔ پرسشی می‌آید. بیشتر مردهای مسن می‌گویند.
+map: もう | ご飯[はん] | は | 食[た]べた | {かい}
+map-en: 4 Have you eaten | 2 dinner | 1 yet | 5 ?
+map-fa: 2 غذایت | 4 را خورده‌ای | 5 ؟
+tag-en: 3 topic
+tag-fa: 1 دیگر | 3 موضوع
+ask: それは/何[なん]{だい}
+ask-en: What's that? | Is that yours? | That's nothing
+ask-fa: آن چیست؟ | آن مال توست؟ | آن چیزی نیست
+
+# G-N4-102
+rule-en: じゃない？ with a rising voice asks for agreement. じゃないか shows surprise, or scolds.
+rule-fa: じゃない؟ با لحن سؤالی تأیید می‌خواهد. じゃないか تعجب یا سرزنش را می‌رساند.
+map: この | 店[みせ]、 | いい | {じゃない}？
+map-en: 1 This | 2 shop | 3 is nice, | 4 isn't it?
+map-fa: 1 این | 2 مغازه | 3 خوب است، | 4 نه؟
+ask: もう/十時[じゅうじ]{じゃないか}
+ask-en: Look, it's already ten! | It isn't ten yet | Is it ten or eleven?
+ask-fa: ببین، ساعت ده شده! | هنوز ساعت ده نشده | ساعت ده است یا یازده؟
+
+# G-N4-103
+rule-en: でございます is です, and ございます is あります, in the words of shops and hotels.
+rule-fa: でございます همان です است و ございます همان あります، به زبان مغازه‌ها و هتل‌ها.
+map: レストラン | は | 五階[ごかい] | {でございます}
+map-en: 1 The restaurant | 4 is | 3 on the fifth floor.
+map-fa: 1 رستوران | 3 در طبقهٔ پنجم | 4 است.
+tag-en: 2 topic
+tag-fa: 2 موضوع
+ask: もっと/大[おお]きい/サイズも/{ございます}
+ask-en: We have a bigger size too | We don't have a bigger size | Would you like a bigger size?
+ask-fa: اندازهٔ بزرگ‌تر هم داریم | اندازهٔ بزرگ‌تر نداریم | اندازهٔ بزرگ‌تر می‌خواهید؟
+
+# G-N4-104
+rule-en: 全然 plus a negative: not at all.
+rule-fa: 全然 و بعد منفی: اصلاً، به‌هیچ‌وجه.
+map: この | 本[ほん] | は | {全然[ぜんぜん]} | 難[むずか]しく | {ないです}
+map-en: 1 This | 2 book | 6 isn't | 5 difficult | 4 at all.
+map-fa: 1 این | 2 کتاب | 4 اصلاً | 5 سخت | 6 نیست.
+tag-en: 3 topic
+tag-fa: 3 موضوع
+ask: テレビは/{全然[ぜんぜん]}/見[み]{ません}
+ask-en: I don't watch TV at all | I watch a little TV | I watch TV all the time
+ask-fa: اصلاً تلویزیون نمی‌بینم | کمی تلویزیون می‌بینم | مدام تلویزیون می‌بینم
+
+# G-N4-105
+rule-en: それでも starts a new sentence: “even so”. または stands between two choices: “or”.
+rule-fa: それでも جملهٔ تازه‌ای را شروع می‌کند: «با این حال». または بین دو انتخاب می‌آید: «یا».
+map: 雨[あめ]です。 | {それでも}、 | 出[で]かけます
+map-en: 1 It's raining. | 2 Even so, | 3 I'm going out.
+map-fa: 1 باران می‌بارد. | 2 با این حال، | 3 بیرون می‌روم.
+ask: 電車[でんしゃ]、/{または}/バスで/来[き]てください
+ask-en: Please come by train or by bus | Please come by train, not by bus | Please come by train and then by bus
+ask-fa: لطفاً با قطار یا اتوبوس بیایید | لطفاً با قطار بیایید، نه با اتوبوس | لطفاً اول با قطار و بعد با اتوبوس بیایید
