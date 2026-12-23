@@ -1,5 +1,5 @@
 # The clips of the grammar lessons, or of the IT course, in ZONOS3-Mini, on free runners. Every take is listened to and compared with our furigana (tools/build_voices_zonos.py).
-name: Grammar voices (ZONOS3)
+name: Grammar and IT voices (ZONOS3)
 on:
   workflow_dispatch:
     inputs:
@@ -54,14 +54,12 @@ jobs:
           for i in $(seq 60); do curl -sf http://127.0.0.1:1919/v2/capabilities -o /dev/null && break; sleep 2; done
           tail -5 /tmp/server.log
           tr ' ' '\n' <<< "$IDS" > /tmp/ids.txt
-          if [ "${{ inputs.what }}" = try ]; then python tools/try_woman2.py "${{ matrix.part }}/9"; exit; fi
           python tools/build_voices_zonos.py --what "${{ inputs.what }}" --out /tmp/clips --part "${{ matrix.part }}/${{ strategy.job-total }}" --ids "${IDS:+/tmp/ids.txt}" || { tail -20 /tmp/server.log; exit 1; }
       - uses: actions/upload-artifact@v4
         with: { name: "clips-${{ matrix.part }}", path: /tmp/clips, retention-days: 3 }
 
   join:                                       # the clips of all machines as one commit; asked for by name, they join the ones we have
     needs: speak
-    if: inputs.what != 'try'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

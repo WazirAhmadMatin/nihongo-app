@@ -89,3 +89,20 @@ def test_only_the_owner_sees_it(client, user, monkeypatch):
     assert client.post("/it/finish/IT-M-01", json={"answers": [0]}, headers=h).status_code == 404
     monkeypatch.setenv("IT_USERS", f"5, {uid}")
     assert client.get("/it", headers=h).status_code == 200
+
+
+def test_furigana_reads_as_people_say_it():
+    """Words the dictionary alone reads wrongly; the voices follow the furigana (tools/it_furigana.py, AROUND)"""
+    lines = [[(t, r) for t, r, *_ in v["example_r"]] for v in it_japanese.DATA["vocab"]]
+    lines += [[(t, r) for t, r, *_ in ln["jp_r"]] for k in ("expressions", "missions") for x in it_japanese.DATA[k] for ln in x["dialogue"]]
+    read = {pair for line in lines for pair in line}
+    assert {("日本", "にほん"), ("私", "わたし"), ("何", "なに"), ("三十分", "さんじゅっぷん"), ("人日", "にんにち")} <= read
+    assert not {("日本", "にっぽん"), ("私", "わたくし"), ("人日", "じんじつ"), ("朝会", "ちょうかい")} & read
+
+
+def test_every_line_has_its_clip():
+    root = os.path.join(os.path.dirname(__file__), "..", "..")
+    sys.path.insert(0, os.path.join(root, "tools"))
+    from voice_cast import it_lines
+    folder = os.path.join(root, "frontend", "public", "it_audio")
+    assert set(it_lines()) == {f[:-4] for f in os.listdir(folder) if f.endswith(".m4a")}

@@ -1,4 +1,4 @@
-"""The clips of the grammar lessons and of the IT course in ZONOS3-Mini (owner's choice, Dec 23 2026), run by the "Grammar voices (ZONOS3)" workflow.
+"""The clips of the grammar lessons and of the IT course in ZONOS3-Mini (owner's choice, Dec 23 2026), run by the "Grammar and IT voices (ZONOS3)" workflow.
 
 ZONOS3 has no switch for the reading of a kanji (金 as かね or きん). So every take is listened to (voice_ear.py) and compared with
 our furigana. A word that sounds different is written in kana for the next take, a sentence with words of its own is said again; the best
@@ -36,8 +36,8 @@ args = p.parse_args()
 args.out = args.out or os.path.join(HERE, "..", "frontend", "public", args.what + "_audio")
 
 SR = 44100
-VOICES = {"man": "zonos_man.npy", "woman": "zonos_woman.npy", "woman2": "zonos_woman2.npy"}           # tools/voices: fumifumi (ACML 1.0) and ZONOS3's own Sakura
-CREDIT = {"man": "ZONOS3-Mini: fumifumi", "woman": "ZONOS3-Mini: Sakura", "woman2": "ZONOS3-Mini: second woman"}
+VOICES = {"man": "zonos_man.npy", "woman": "zonos_woman.npy", "woman2": "zonos_woman2.npy"}    # tools/voices: fumifumi (ACML 1.0), ZONOS3's own Sakura and Ginevra
+CREDIT = {"man": "ZONOS3-Mini: fumifumi", "woman": "ZONOS3-Mini: Sakura", "woman2": "ZONOS3-Mini: Ginevra"}
 VOICE = {r: base64.b64encode(open(os.path.join(HERE, "voices", f), "rb").read()).decode() for r, f in VOICES.items()}
 hira = lambda s: "".join(chr(ord(c) - 96) if "ァ" <= c <= "ヶ" else c for c in s)
 
