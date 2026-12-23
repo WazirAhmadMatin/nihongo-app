@@ -23,6 +23,7 @@
 .cs-clue rt { color: #5a6a73; }
 .cs-text { margin: 0; padding: 0 14px; font-size: 19px; font-weight: 500; line-height: 2.2; text-align: left; }
 .cs-text rt { font: 500 .48em var(--ui); }
+.cs-g { white-space: nowrap; }
 .cs-text .lt-g { background-image: linear-gradient(#0b8a7c, #0b8a7c); }
 .cs-mine { display: flex; align-items: center; gap: 12px; margin-top: 8px; padding: 10px 14px 14px; border-top: 1px dashed #c9c4b2; }
 .cs-mine p { flex: 1; margin: 0; color: #46555e; font-size: 15px; line-height: 1.65; }
