@@ -94,6 +94,9 @@ def problems(case: dict, points: dict) -> list:
             elif marked(x["see"]) != marked(x["try"]):
                 out.append(f"{x['id']}: the buttons show {marked(x['see'])}, the sentence takes {marked(x['try'])}")
             for k in ("see", "try"):
+                long = [ph for ph in x.get(k, {"line": []})["line"] if sum(len(s[0]) for s in ph) > 11]
+                if long:                                            # a phrase never breaks, and a small phone has room for 11
+                    out.append(f"{x['id']}: put a / in {''.join(s[0] for s in long[0])} ({k})")
                 if [s for ph in x.get(k, {"line": []})["line"] for s in ph if re.search(KANJI, s[0]) and not s[1]]:
                     out.append(f"{x['id']}: kanji without furigana in {k}")
     return out

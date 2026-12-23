@@ -32,7 +32,16 @@
       ]
     },
     {
-      "source": "/((?!assets/|it_audio/|api/).*)",
+      "source": "/grammar_audio/(.*).m4a",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/((?!assets/|it_audio/|api/|grammar_audio/.*\\.m4a).*)",
       "headers": [
         {
           "key": "Cache-Control",

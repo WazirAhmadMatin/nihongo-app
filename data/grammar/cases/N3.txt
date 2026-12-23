@@ -62,10 +62,10 @@ pair: 1 5
 1 see: 会議[かいぎ]は/台所[だいどころ]{において}/行[おこな]われた。 | The meeting was held in the kitchen. | جلسه در آشپزخانه برگزار شد.
 1 tip: where or when, in formal language | کجا یا کی، با لحن رسمی
 1 try: 発表[はっぴょう]は/警察署[けいさつしょ]{において}/行[おこな]われます。 | The announcement will take place at the police station. | بیانیه در ادارهٔ پلیس اعلام می‌شود.
-1 why: The police station is simply the place, said formally. | ادارهٔ پلیس فقط محل کار است و جمله رسمی است.
+1 why: The police station is simply the place, said formally. | ادارهٔ پلیس فقط محل برگزاری است و جمله رسمی است.
 5 see: 警察[けいさつ]は/台所[だいどころ]{を中心[ちゅうしん]に}/調[しら]べた。 | The police searched mainly the kitchen. | پلیس عمدتاً آشپزخانه را گشت.
 5 tip: what is at the center, with more around it | مرکز چیست؛ اطرافش هم هست
-5 try: この/店[みせ]は/魚[さかな]の/料理[りょうり]{を中心[ちゅうしん]に}/出[だ]している。 | This restaurant serves mainly fish dishes. | این رستوران عمدتاً غذای ماهی سرو می‌کند.
+5 try: この/店[みせ]は/魚[さかな]の/料理[りょうり]{を中心[ちゅうしん]に}/出[だ]している。 | This restaurant serves mainly fish dishes. | این رستوران عمدتاً غذاهایی با ماهی سرو می‌کند.
 5 why: Fish is the main thing, but not the only thing. | ماهی غذای اصلی است، ولی تنها غذا نیست.
 
 pair: 4 6
@@ -87,8 +87,8 @@ fa: کارآگاه موری وضع مالی رستوران را هم بررسی 
 pair: 1 6
 1 see: 調[しら]べる{につれて}、/いろいろな/ことが/分[わ]かった。 | As we looked into it, we learned various things. | هر چه جلوتر رفتیم، چیزهای مختلفی فهمیدیم.
 1 tip: that two things change together, little by little | که دو چیز کم‌کم با هم تغییر می‌کنند
-1 try: 夜[よる]が/ふける{につれて}、/町[まち]は/静[しず]かに/なった。 | As the night went on, the town became quiet. | هر چه از شب می‌گذشت، شهر ساکت‌تر می‌شد.
-1 why: Only one verb comes before it. ほど would need ふければふけるほど. | قبلش فقط یک فعل آمده است. برای ほど باید ふければふけるほど می‌گفتیم.
+1 try: 気温[きおん]の/上昇[じょうしょう]{につれて}、/冷[つめ]たい/料理[りょうり]が/売[う]れるように/なった。 | As the temperature rose, cold dishes began to sell. | هر چه هوا گرم‌تر می‌شد، غذاهای سرد بیشتر فروش می‌رفت.
+1 why: It stands right after a noun, 上昇. ほど here would need a verb, as in 上がれば上がるほど. | درست بعد از اسم 上昇 آمده است. برای ほど اینجا فعل لازم بود، مثل 上がれば上がるほど.
 6 see: 調[しら]べれば/調[しら]べる{ほど}、/分[わ]からなく/なった。 | The more we looked into it, the less we understood. | هر چه بیشتر بررسی کردیم، کمتر فهمیدیم.
 6 tip: that more of one brings more of the other, after 〜ば | که بیشتر شدن یکی، دیگری را هم بیشتر می‌کند؛ قبلش 〜ば می‌آید
 6 try: この/スープは/飲[の]めば/飲[の]む{ほど}、/おいしく/感[かん]じる。 | The more you drink of this soup, the better it tastes. | هر چه بیشتر از این سوپ بخورید، خوشمزه‌تر به نظر می‌رسد.
@@ -123,8 +123,8 @@ fa: رستوران «میناتو» را پدر این دو برادر راه ا
 pair: 1 2
 1 see: 父[ちち]の/ノート{をもとに}、/本[ほん]を/作[つく]った。 | I made a book out of Father's notes. | با استفاده از یادداشت‌های پدر، کتابی درست کردم.
 1 tip: what material something new was made from | چیز تازه از چه مایه‌ای ساخته شده است
-1 try: この/映画[えいが]は、/本当[ほんとう]の/事件[じけん]{をもとに}/作[つく]られた。 | This movie was made from a true case. | این فیلم با الهام از پرونده‌ای واقعی ساخته شده است.
-1 why: The true case is material for something new, the movie. | پروندهٔ واقعی مایهٔ ساختن چیز تازه‌ای، یعنی فیلم، بوده است.
+1 try: 父[ちち]の/味[あじ]{をもとに}、/新[あたら]しい/ラーメンを/作[つく]った。 | I made a new ramen out of Father's flavors. | با الهام از طعم غذاهای پدر، رامن تازه‌ای درست کردم.
+1 why: Father's flavors are material for something new, the ramen. | طعم غذاهای پدر مایهٔ ساختن چیز تازه‌ای، یعنی این رامن، بوده است.
 2 see: 法律[ほうりつ]{に基[もと]づいて}、/店[みせ]を/分[わ]けた。 | They divided the restaurant in accordance with the law. | رستوران را بر اساس قانون تقسیم کردند.
 2 tip: which law, fact or data the act stands on | کار بر پایهٔ چه قانون، واقعیت یا داده‌ای است
 2 try: 契約[けいやく]{に基[もと]づいて}、/毎月[まいつき]/お金[かね]を/払[はら]う。 | We pay every month, as the contract says. | بر اساس قرارداد، هر ماه پول پرداخت می‌کنیم.
@@ -137,7 +137,7 @@ pair: 3 4
 3 why: You learn “under” a teacher. | آدم «زیر نظر» استاد یاد می‌گیرد.
 4 see: 父[ちち]が/言[い]った{とおりに}、/スープを/作[つく]った。 | I made the soup just as Father said. | سوپ را درست همان‌طور که پدر گفته بود درست کردم.
 4 tip: that it is done in exactly the same way | که کار دقیقاً به همان شکل انجام می‌شود
-4 try: 地図[ちず]に/書[か]いてある{とおりに}、/歩[ある]いた。 | I walked just as it was shown on the map. | درست همان‌طور که روی نقشه نوشته شده بود راه رفتم.
+4 try: 地図[ちず]に/書[か]いてある{とおりに}、/歩[ある]いた。 | I walked just as it was shown on the map. | درست همان‌طور که روی نقشه نوشته شده بود رفتم.
 4 why: It follows a verb, and means “exactly the way it is written”. | بعد از فعل می‌آید و یعنی «درست همان‌طور که نوشته شده است».
 
 pair: 5 6
@@ -171,15 +171,15 @@ pair: 3 4
 3 tip: that two things don't match | که دو چیز با هم نمی‌خوانند
 3 try: 毎日[まいにち]/来[く]る{わりに}、/あまり/食[た]べない。 | Considering that he comes every day, he doesn't eat much. | با اینکه هر روز می‌آید، زیاد نمی‌خورد.
 3 why: Coming every day and eating little don't match. | هر روز آمدن و کم خوردن با هم نمی‌خوانند.
-4 see: 駅前[えきまえ]の/店[みせ]{に比[くら]べて}、/おいしい。 | It is good compared with the restaurant at the station. | در مقایسه با رستوران جلوی ایستگاه، خوشمزه است.
+4 see: 駅前[えきまえ]の/店[みせ]{に比[くら]べて}、/おいしい。 | It is good compared with the restaurant at the station. | در مقایسه با رستوران جلوی ایستگاه، غذای اینجا خوشمزه‌تر است.
 4 tip: what you compare with | با چه چیزی مقایسه می‌کنید
 4 try: 去年[きょねん]{に比[くら]べて}、/客[きゃく]が/半分[はんぶん]に/なった。 | Compared with last year, the customers are down to half. | در مقایسه با پارسال، مشتری‌ها نصف شده‌اند.
 4 why: Two years are put side by side. | دو سال کنار هم گذاشته شده‌اند.
 
 pair: 5 6
-5 see: 泣[な]きたい{くらい}、/困[こま]って/いる。 | I'm so troubled that I could cry. | آن‌قدر گرفتارم که می‌خواهم گریه کنم.
+5 see: 泣[な]きたい{くらい}/困[こま]って/いる。 | I'm so troubled that I could cry. | آن‌قدر درمانده‌ام که دلم می‌خواهد گریه کنم.
 5 tip: how strong it is, with a picture | شدتش چقدر است، با یک تصویر
-5 try: 声[こえ]が/出[で]ない{くらい}、/驚[おどろ]いた。 | I was so surprised that I couldn't speak. | آن‌قدر تعجب کردم که زبانم بند آمد.
+5 try: 声[こえ]が/出[で]ない{くらい}/驚[おどろ]いた。 | I was so surprised that I couldn't speak. | آن‌قدر تعجب کردم که زبانم بند آمد.
 5 why: “Not a word came out” paints how big the surprise was. | «بند آمدن زبان» نشان می‌دهد تعجب چقدر زیاد بوده است.
 6 see: 家族[かぞく]{ほど}/大切[たいせつ]な/もの{はない}。 | Nothing is as precious as family. | هیچ چیز به اندازهٔ خانواده ارزشمند نیست.
 6 tip: that it is number one | که این از همه بالاتر است
@@ -190,7 +190,7 @@ pair: 5 6
 note: 客[きゃく]は金庫[きんこ]の場所[ばしょ]まで聞[き]いた。
 jp: その客[きゃく]は質問[しつもん]が多[おお]かった。メニュー{はもちろん:2}、店[みせ]の売[う]り上[あ]げや、金庫[きんこ]の場所[ばしょ]{まで:7}店長[てんちょう]に聞[き]いた。店長[てんちょう]は親切[しんせつ]な{うえに:5}、人[ひと]をすぐ信[しん]じる。金庫[きんこ]{をはじめ:1}、台所[だいどころ]や倉庫[そうこ]も見[み]せてしまった。質問[しつもん]{に加:4}[くわ]{えて:4}、客[きゃく]は写真[しゃしん]も撮[と]っていたという。ただし、客[きゃく]{だけでなく:3}、弟[おとうと]も何[なに]か隠[かく]しているようだ。警察[けいさつ]が聞[き]いても、火曜日[かようび]にどこにいたか{さえ:6}言[い]わない。
 en: That customer asked many questions. The menu, of course, but also the restaurant's sales and even where the safe was. The manager is kind, and on top of that he trusts people quickly. He showed him the safe, first of all, and also the kitchen and the storeroom. In addition to asking questions, the customer is said to have taken pictures. But not only the customer: the brother, too, seems to be hiding something. When the police ask, he won't even say where he was on Tuesday.
-fa: آن مشتری زیاد سؤال می‌کرد. منو که جای خود دارد، از فروش رستوران و حتی جای گاوصندوق هم از مدیر پرسیده بود. مدیر مهربان است و تازه زود هم به آدم‌ها اعتماد می‌کند. از جمله گاوصندوق، و همین‌طور آشپزخانه و انبار را به او نشان داد. می‌گویند مشتری علاوه بر سؤال کردن، عکس هم می‌گرفته است. البته نه‌تنها مشتری، بلکه برادر مدیر هم انگار چیزی را پنهان می‌کند. پلیس که می‌پرسد، حتی نمی‌گوید سه‌شنبه کجا بوده است.
+fa: آن مشتری زیاد سؤال می‌کرد. منو که جای خود دارد، از فروش رستوران و حتی جای گاوصندوق هم از مدیر پرسیده بود. مدیر مهربان است و تازه زود هم به آدم‌ها اعتماد می‌کند. پیش از همه گاوصندوق و بعد هم آشپزخانه و انبار را به او نشان داد. می‌گویند مشتری علاوه بر سؤال کردن، عکس هم می‌گرفته است. البته نه‌تنها مشتری، بلکه برادر مدیر هم انگار چیزی را پنهان می‌کند. پلیس که می‌پرسد، حتی نمی‌گوید سه‌شنبه کجا بوده است.
 
 pair: 1 2
 1 see: スープ{をはじめ}、/いろいろな/料理[りょうり]が/ある。 | There are many dishes, the soup first of all. | غذاهای گوناگونی هست، در رأس همه سوپ.
@@ -205,16 +205,16 @@ pair: 1 2
 pair: 3 4 5
 3 see: 客[きゃく]{だけでなく}、/弟[おとうと]も/怪[あや]しい。 | Not only the customer but the brother is suspicious too. | نه‌تنها مشتری، بلکه برادر مدیر هم مشکوک است.
 3 tip: that one is not all, and も brings the next | که فقط یکی نیست و も بعدی را می‌آورد
-3 try: お金[かね]{だけでなく}、/手紙[てがみ]も/消[き]えた。 | Not only the money but the letter disappeared too. | نه‌تنها پول، بلکه نامه هم ناپدید شد.
-3 why: “Not only … but also”: the money isn't all that is gone. | «نه‌تنها … بلکه»: فقط پول نیست که ناپدید شده است.
+3 try: 自分[じぶん]の/こと{だけでなく}、/店[みせ]の/ことも/考[かんが]えて/ください。 | Please think not only of yourself but of the restaurant too. | لطفاً نه‌تنها به خودتان، بلکه به رستوران هم فکر کنید.
+3 why: “Not only … but also”: don't stop at yourself. | «نه‌تنها … بلکه»: فقط به خودتان فکر نکنید.
 4 see: 質問[しつもん]{に加[くわ]えて}、/写真[しゃしん]も/多[おお]い。 | In addition to questions, there are many photos. | علاوه بر سؤال‌ها، عکس‌ها هم زیاد است.
 4 tip: what the next thing is added to, a little formally | چیز بعدی به چه چیزی اضافه می‌شود، کمی رسمی
-4 try: 給料[きゅうりょう]{に加[くわ]えて}、/食事[しょくじ]も/出[で]ます。 | In addition to the pay, meals are provided. | علاوه بر حقوق، غذا هم داده می‌شود.
-4 why: Meals are added to the pay, in the formal style of a job ad. | غذا به حقوق اضافه می‌شود، با لحن رسمی آگهی استخدام.
+4 try: 今月[こんげつ]は/給料[きゅうりょう]{に加[くわ]えて}、/ボーナスが/出[で]ました。 | This month there was a bonus in addition to the pay. | این ماه علاوه بر حقوق، پاداش هم داده شد.
+4 why: The bonus is added to the pay. だけでなく would need も after it. | پاداش به حقوق اضافه شده است. با だけでなく باید بعدش も می‌آمد.
 5 see: 店長[てんちょう]は/親切[しんせつ]な{うえに}、/料理[りょうり]も/上手[じょうず]だ。 | The manager is kind, and on top of that a good cook. | مدیر مهربان است و تازه آشپز خوبی هم هست.
-5 tip: that one more thing of the same kind comes on top of a whole statement | که روی یک جملهٔ کامل، چیزی از همان جنس اضافه می‌شود
-5 try: この/店[みせ]は/安[やす]い{うえに}、/おいしい。 | This restaurant is cheap, and good on top of that. | این رستوران ارزان است و تازه غذایش هم خوشمزه است.
-5 why: It stands right after the adjective 安い: one good point on top of another. | درست بعد از صفت 安い می‌آید: یک خوبی روی خوبی دیگر.
+5 tip: that one more thing of the same kind comes on top of a whole statement | که به یک جملهٔ کامل، چیزی از همان جنس اضافه می‌شود
+5 try: 財布[さいふ]を/なくした{うえに}、/雨[あめ]に/降[ふ]られた。 | I lost my wallet, and on top of that I got caught in the rain. | کیف پولم را گم کردم و تازه زیر باران هم ماندم.
+5 why: One bad thing on top of another. It stands right after the verb なくした, and there is no も. | یک بدبیاری روی بدبیاری دیگر. درست بعد از فعل なくした می‌آید و も هم در جمله نیست.
 
 pair: 6 7
 6 see: 名前[なまえ]{さえ}/言[い]わなかった。 | He didn't even tell us his name. | حتی اسمش را هم نگفت.
@@ -230,7 +230,7 @@ pair: 6 7
 note: 雨[あめ]のせいで、顔[かお]は見[み]えなかった。
 jp: 隣[となり]の人[ひと]がもう一度[いちど]話[はな]してくれた。「うちの犬[いぬ]がほえた{おかげで:1}、外[そと]の人[ひと]に気[き]がつきました。でも、雨[あめ]の{せいで:2}、顔[かお]は見[み]えませんでした。黒[くろ]い傘[かさ]を持[も]っていた{ものだから:3}、男[おとこ]か女[おんな]かも分[わ]からないんです。驚[おどろ]きの{あまり:5}、すぐに警察[けいさつ]に電話[でんわ]できませんでした。毎日[まいにち]会[あ]う人[ひと]たちだ{からこそ:4}、うそは言[い]いたくありません。」
 en: The neighbor talked to us once more. "Thanks to my dog barking, I noticed the person outside. But because of the rain I couldn't see the face. They had a black umbrella, you see, so I don't even know if it was a man or a woman. I was so shocked that I couldn't call the police right away. It's precisely because I meet these people every day that I don't want to say anything untrue."
-fa: همسایه یک بار دیگر با ما حرف زد: «به لطف پارس کردن سگمان متوجه کسی در بیرون شدم. ولی به خاطر باران صورتش را ندیدم. آخر چتر سیاهی دستش بود؛ حتی نمی‌دانم مرد بود یا زن. از شدت تعجب نتوانستم فوراً به پلیس زنگ بزنم. درست به همین دلیل که این آدم‌ها را هر روز می‌بینم، نمی‌خواهم حرف نادرستی بزنم.»
+fa: همسایه یک بار دیگر با ما حرف زد: «به لطف پارس کردن سگمان متوجه شدم کسی بیرون است. ولی به خاطر باران صورتش را ندیدم. آخر چتر سیاهی دستش بود؛ حتی نمی‌دانم مرد بود یا زن. از شدت تعجب نتوانستم فوراً به پلیس زنگ بزنم. درست به این دلیل که این آدم‌ها را هر روز می‌بینم، نمی‌خواهم حرف نادرستی بزنم.»
 
 pair: 1 2
 1 see: 雨[あめ]の{おかげで}、/涼[すず]しく/なった。 | Thanks to the rain, it has become cool. | به لطف باران، هوا خنک شد.
@@ -247,9 +247,9 @@ pair: 3 4 5
 3 tip: that the speaker is explaining or excusing something | که گوینده دارد توضیح یا بهانه می‌آورد
 3 try: 「どうして/遅[おく]れたの？」「電車[でんしゃ]が/止[と]まった{ものだから}…」 | “Why are you late?” “Well, the train stopped, you see…” | «چرا دیر کردید؟» «آخر قطار ایستاد…»
 3 why: Someone asks why, and this is the excuse. | کسی دلیل را می‌پرسد و این بهانه است.
-4 see: 家族[かぞく]だ{からこそ}、/本当[ほんとう]の/ことを/言[い]う。 | It's precisely because we're family that I tell the truth. | درست به همین دلیل که خانواده‌ایم، حقیقت را می‌گویم.
+4 see: 家族[かぞく]だ{からこそ}、/本当[ほんとう]の/ことを/言[い]う。 | It's precisely because we're family that I tell the truth. | درست به این دلیل که خانواده‌ایم، حقیقت را می‌گویم.
 4 tip: that this very reason, and no other, counts | که دقیقاً همین دلیل مهم است، نه دلیل دیگر
-4 try: 好[す]きだ{からこそ}、/店[みせ]を/売[う]って/ほしくない。 | It's precisely because I love the restaurant that I don't want it sold. | درست به همین دلیل که رستوران را دوست دارم، نمی‌خواهم فروخته شود.
+4 try: 好[す]きだ{からこそ}、/店[みせ]を/売[う]って/ほしくない。 | It's precisely because I love the restaurant that I don't want it sold. | درست به این دلیل که رستوران را دوست دارم، نمی‌خواهم فروخته شود.
 4 why: The love for the restaurant is the very reason. | عشق به رستوران دقیقاً همان دلیل است.
 5 see: 心配[しんぱい]の{あまり}、/寝[ね]られなかった。 | I was so worried that I couldn't sleep. | از شدت نگرانی خوابم نبرد.
 5 tip: that a feeling was so strong it had an effect | که حسی آن‌قدر شدید بوده که اثری گذاشته است
@@ -293,7 +293,7 @@ pair: 6 7 8
 6 why: Suppose it is so, what then? The question follows from it. | فرض کنیم این‌طور باشد، بعدش چه؟ سؤال از همین فرض درمی‌آید.
 7 see: 弟[おとうと]だ{としても}、/理由[りゆう]が/分[わ]からない。 | Even supposing it was the brother, we don't know why. | حتی به فرض اینکه کار برادرش باشد، دلیلش را نمی‌دانیم.
 7 tip: that even if we suppose it, the rest doesn't change | که حتی با این فرض هم چیزی عوض نمی‌شود
-7 try: 今[いま]から/走[はし]った{としても}、/もう/間[ま]に/合[あ]わない。 | Even if we ran now, we wouldn't make it anymore. | حتی به فرض اینکه از حالا بدویم، دیگر نمی‌رسیم.
+7 try: 今[いま]から/走[はし]った{としても}、/もう/間[ま]に合[あ]わない。 | Even if we ran now, we wouldn't make it anymore. | حتی به فرض اینکه از حالا بدویم، دیگر نمی‌رسیم.
 7 why: Running changes nothing: “even supposing”. | دویدن چیزی را عوض نمی‌کند: «حتی به فرض».
 8 see: 早[はや]く/話[はな]さ{ないと}、/困[こま]りますよ。 | If you don't talk soon, you'll be in trouble. | اگر زودتر حرف نزنید، به دردسر می‌افتید.
 8 tip: what goes wrong if something isn't done | که اگر کاری نشود، چه مشکلی پیش می‌آید
@@ -319,7 +319,7 @@ pair: 1 5
 pair: 2 3
 2 see: 食事[しょくじ]の{最中[さいちゅう]に}、/電話[でんわ]が/鳴[な]った。 | The phone rang right in the middle of the meal. | درست وسط غذا تلفن زنگ زد.
 2 tip: that it came right in the middle of something | که درست وسط کاری پیش آمد
-2 try: 会議[かいぎ]の{最中[さいちゅう]に}、/弟[おとうと]は/出[で]て/いった。 | The brother walked out right in the middle of the meeting. | برادر مدیر درست وسط جلسه بیرون رفت.
+2 try: 昨日[きのう]、/会議[かいぎ]の{最中[さいちゅう]に}、/弟[おとうと]は/出[で]て/いった。 | Yesterday the brother walked out right in the middle of the meeting. | دیروز برادر مدیر درست وسط جلسه بیرون رفت.
 2 why: It happened once, in the middle of one meeting. | یک بار، وسط یک جلسه رخ داده است.
 3 see: 食事[しょくじ]の{たびに}、/電話[でんわ]が/鳴[な]る。 | Every time we eat, the phone rings. | هر بار که غذا می‌خوریم، تلفن زنگ می‌زند.
 3 tip: that it is the same each time | که هر بار همین اتفاق می‌افتد
@@ -373,7 +373,7 @@ pair: 5 6
 5 why: Until morning: the silence went on. It joins the stem 黙り. | تا صبح: سکوت ادامه داشت. به ریشهٔ 黙り می‌چسبد.
 6 see: 道[みち]で/転[ころ]ぶ{ところだった}。 | I almost fell on the road. | نزدیک بود در خیابان زمین بخورم.
 6 tip: that it almost happened, but didn't | که نزدیک بود پیش بیاید، ولی نیامد
-6 try: もう/少[すこ]しで、/電車[でんしゃ]に/乗[の]り遅[おく]れる{ところだった}。 | I very nearly missed the train. | چیزی نمانده بود از قطار جا بمانم.
+6 try: もう/少[すこ]しで、/電車[でんしゃ]に/乗[の]り遅[おく]れる/{ところだった}。 | I very nearly missed the train. | چیزی نمانده بود از قطار جا بمانم.
 6 why: もう少しで, “just a little more”: in the end it didn't happen. | もう少しで یعنی «چیزی نمانده بود»: آخرش پیش نیامد.
 
 # N3-11
@@ -387,7 +387,7 @@ pair: 1 3
 1 tip: that something bad is all over it | که چیز بدی همه جایش را گرفته است
 1 try: 床[ゆか]は/ガラス{だらけ}で、/歩[ある]けない。 | The floor is covered in glass, and we can't walk. | کف آشپزخانه پر از شیشه است و نمی‌شود راه رفت.
 1 why: Real glass is all over the floor. | واقعاً همه جای کف شیشه ریخته است.
-3 see: この/シャツは/子[こ]ども{っぽい}。 | This shirt looks childish. | این پیراهن بچگانه است.
+3 see: この/シャツは/子[こ]ども{っぽい}。 | This shirt looks childish. | این پیراهن بچگانه به نظر می‌رسد.
 3 tip: that it seems like something, without being it | که شبیه چیزی به نظر می‌رسد، ولی خودِ آن نیست
 3 try: あの/客[きゃく]の/話[はなし]は、/うそ{っぽい}。 | That customer's story sounds like a lie. | حرف آن مشتری به دروغ می‌ماند.
 3 why: It only seems like a lie. We don't know yet. | فقط به دروغ می‌ماند؛ هنوز مطمئن نیستیم.
@@ -395,7 +395,7 @@ pair: 1 3
 pair: 2 4
 2 see: 弟[おとうと]は/病気[びょうき]{がち}で、/よく/休[やす]む。 | The brother is often ill and takes many days off. | برادر مدیر زیاد مریض می‌شود و خیلی مرخصی می‌گیرد.
 2 tip: that it happens often, and it isn't good | که زیاد پیش می‌آید و خوب نیست
-2 try: 冬[ふゆ]の/電車[でんしゃ]は/遅[おく]れ{がち}だ。 | Trains are often late in winter. | قطارها در زمستان معمولاً دیر می‌کنند.
+2 try: 冬[ふゆ]の/電車[でんしゃ]は/遅[おく]れ{がち}だ。 | Trains are often late in winter. | زمستان‌ها قطارها زیاد دیر می‌کنند.
 2 why: It is about what often happens in winter, not about one day. | حرف از چیزی است که در زمستان زیاد پیش می‌آید، نه یک روز خاص.
 4 see: 弟[おとうと]は/今日[きょう]、/風邪[かぜ]{ぎみ}だ。 | The brother has a bit of a cold today. | برادر مدیر امروز کمی سرما خورده است.
 4 tip: that there is a little of it right now | که الان کمی این حالت هست
@@ -425,7 +425,7 @@ pair: 1 2
 1 why: Paying back is a duty for everyone, not a tip for one person. | پس دادن قرض وظیفهٔ همه است، نه توصیه به یک نفر.
 2 see: 風邪[かぜ]なら、/早[はや]く/寝[ね]る{ことだ}。 | If you have a cold, the best thing is to go to bed early. | اگر سرما خورده‌اید، بهترین کار این است که زود بخوابید.
 2 tip: what is best for the person, as advice | به‌عنوان توصیه، چه کاری برای او بهتر است
-2 try: 料理[りょうり]が/上手[じょうず]に/なりたければ、/毎日[まいにち]/作[つく]る{ことだ}。 | If you want to get good at cooking, the best thing is to cook every day. | اگر می‌خواهید آشپز خوبی شوید، بهترین کار این است که هر روز بپزید.
+2 try: 元気[げんき]に/なりたければ、/無理[むり]を/しない{ことだ}。 | If you want to get well, the best thing is not to overdo it. | اگر می‌خواهید حالتان خوب شود، بهترین کار این است که به خودتان فشار نیاورید.
 2 why: Advice on how to reach a goal, not a duty. | توصیه‌ای برای رسیدن به هدف است، نه وظیفه.
 
 pair: 4 5 6
@@ -435,16 +435,16 @@ pair: 4 5 6
 4 why: Ten minutes is far too short, so it can't be. | ده دقیقه خیلی کم است؛ پس نمی‌شود.
 5 see: 弟[おとうと]が/嫌[きら]いな{わけではない}。 | It's not that I dislike my brother. | این‌طور نیست که از برادرم بدم بیاید.
 5 tip: that one shouldn't conclude that | که نباید چنین نتیجه‌ای گرفت
-5 try: 安[やす]いが、/おいしくない{わけではない}。 | It's cheap, but that doesn't mean it isn't good. | ارزان است، ولی معنایش این نیست که خوشمزه نیست.
+5 try: 安[やす]いが、/おいしくない/{わけではない}。 | It's cheap, but that doesn't mean it isn't good. | ارزان است، ولی معنایش این نیست که خوشمزه نیست.
 5 why: Someone may think cheap means bad. This corrects it. | شاید کسی فکر کند ارزان یعنی بد؛ این جمله آن را اصلاح می‌کند.
 6 see: 弟[おとうと]の/名前[なまえ]を/言[い]う{わけにはいかない}。 | I can't very well give my brother's name. | نمی‌شود که اسم برادرم را بگویم.
 6 tip: that one could, but it wouldn't be right | که می‌شود، ولی درست نیست
-6 try: 仕事中[しごとちゅう]だから、/お酒[さけ]を/飲[の]む{わけにはいかない}。 | I'm at work, so I can't drink alcohol. | سر کارم؛ درست نیست که الکل بنوشم.
-6 why: Drinking is possible, but not right at work. | نوشیدن ممکن است، ولی سر کار درست نیست.
+6 try: 飲[の]みたいけれど、/仕事中[しごとちゅう]だから、/お酒[さけ]を/飲[の]む{わけにはいかない}。 | I'd like to, but I'm at work, so I can't drink alcohol. | دلم می‌خواهد، ولی سر کارم؛ نمی‌شود که مشروب بخورم.
+6 why: Drinking is possible, but not right at work. | خوردنش ممکن است، ولی سر کار درست نیست.
 
 pair: 3 7
 3 see: 昔[むかし]は、/よく/歩[ある]いた{ものだ}。 | In the old days I used to walk a lot. | آن وقت‌ها خیلی پیاده می‌رفتم.
-3 tip: with a た verb, that one looks back on old habits | همراه با فعل た، که کسی از عادت‌های قدیم یاد می‌کند
+3 tip: that one looks back on old habits, with a た verb | که کسی از عادت‌های قدیم یاد می‌کند، همراه با فعل た
 3 try: 子[こ]どものころ、/父[ちち]と/釣[つ]りを/した{ものだ}。 | As a child I used to go fishing with Father. | بچه که بودم، با پدرم به ماهیگیری می‌رفتم.
 3 why: した is past, and it recalls childhood. | した گذشته است و از کودکی یاد می‌کند.
 7 see: バスが/ないから、/歩[ある]く{しかない}。 | There's no bus, so I have no choice but to walk. | اتوبوس نیست، پس چاره‌ای جز پیاده رفتن ندارم.
@@ -461,17 +461,17 @@ fa: کارآگاه موری در دفترش نوشت: «گاوصندوق با ر
 pair: 1 2
 1 see: 足跡[あしあと]が/ある。/だれか/いた{に違[ちが]いない}。 | There are footprints. Someone must have been here. | رد پا هست. حتماً کسی اینجا بوده است.
 1 tip: that the speaker is sure, from a sign | که گوینده از روی نشانه‌ای مطمئن است
-1 try: 電気[でんき]が/ついている。/弟[おとうと]は/家[いえ]に/いる{に違[ちが]いない}。 | The light is on. My brother must be home. | چراغ روشن است. حتماً برادرم خانه است.
-1 why: The light is a sign, and the speaker concludes from it, calmly. | چراغ یک نشانه است و گوینده آرام از آن نتیجه می‌گیرد.
+1 try: 足跡[あしあと]から/考[かんが]えると、/犯人[はんにん]は/一人[ひとり]である{に違[ちが]いない}。 | Judging from the footprints, the culprit must have been alone. | از رد پاها برمی‌آید که مجرم حتماً تنها بوده است.
+1 why: The footprints are a sign, and the writer concludes from them, calmly. である is written style. | رد پاها نشانه‌اند و نویسنده آرام از آن‌ها نتیجه می‌گیرد. である مخصوص نوشتار است.
 2 see: そんな/話[はなし]、/うそ{に決[き]まっている}。 | A story like that is a lie, obviously. | چنین حرفی، معلوم است که دروغ است.
-2 tip: that it is obvious to the speaker, in a strong tone | که با لحنی محکم، موضوع برای گوینده بدیهی است
-2 try: ねえ、/そんなに/食[た]べたら、/おなかが/痛[いた]くなる{に決[き]まっている}よ。 | Hey, eat that much and of course you'll get a stomachache. | ببین، این‌قدر بخوری معلوم است که دلت درد می‌گیرد.
+2 tip: that it is obvious to the speaker, in a strong tone | که موضوع برای گوینده بدیهی است، با لحنی محکم
+2 try: ねえ、/そんなに/食[た]べたら、/おなかが/痛[いた]くなる/{に決[き]まっている}よ。 | Hey, eat that much and of course you'll get a stomachache. | ببین، این‌قدر بخوری معلوم است که دلت درد می‌گیرد.
 2 why: Said to someone's face, strongly: “obviously”. に違いない is calmer and mostly written. | رو در رو و محکم گفته می‌شود: «معلوم است». に違いない آرام‌تر است و بیشتر در نوشتار می‌آید.
 
 pair: 3 4
 3 see: 高[たか]い/料理[りょうり]が、/おいしい{とは限[かぎ]らない}。 | Expensive food isn't necessarily good. | غذای گران لزوماً خوشمزه نیست.
 3 tip: that it isn't always so | که همیشه این‌طور نیست
-3 try: 社長[しゃちょう]が/みんな、/お金持[かねも]ちだ{とは限[かぎ]らない}。 | Not every company president is necessarily rich. | همهٔ رئیس‌ها لزوماً پولدار نیستند.
+3 try: 社長[しゃちょう]が/みんな、/お金持[かねも]ちだ/{とは限[かぎ]らない}。 | Not every company president is necessarily rich. | این‌طور نیست که همهٔ رئیس شرکت‌ها پولدار باشند.
 3 why: Many may be rich, but not all: there are exceptions. | شاید خیلی‌ها پولدار باشند، ولی نه همه: استثنا هست.
 4 see: この/店[みせ]は、/なくなる{おそれがある}。 | There is a risk that this restaurant will disappear. | خطر از بین رفتن این رستوران وجود دارد.
 4 tip: that something bad may happen | که ممکن است اتفاق بدی بیفتد
@@ -483,7 +483,7 @@ pair: 5 6 7
 5 tip: that it isn't needed | که لازم نیست
 5 try: ただの/風邪[かぜ]だ。/心配[しんぱい]する{ことはない}。 | It's just a cold. There is no need to worry. | فقط یک سرماخوردگی است. لازم نیست نگران باشید.
 5 why: It calms someone down: worrying isn't needed. | کسی را آرام می‌کند: نگرانی لازم نیست.
-6 see: 辛[から]いけれど、/食[た]べられ{ないことはない}。 | It's spicy, but I can eat it if I must. | تند است، ولی این‌طور نیست که نشود خورد.
+6 see: 辛[から]いけれど、/食[た]べられ/{ないことはない}。 | It's spicy, but I can eat it if I must. | تند است، ولی این‌طور نیست که نشود خورد.
 6 tip: that it is possible, but not a full yes | که می‌شود، ولی نه با اطمینان کامل
 6 try: 古[ふる]い/車[くるま]だが、/乗[の]れ{ないことはない}。 | It's an old car, but it can still be driven, more or less. | ماشین قدیمی است، ولی این‌طور نیست که نشود سوارش شد.
 6 why: Two negatives make a careful yes. 乗れ needs a ない. | دو منفی با هم یک «بله»ی محتاطانه می‌سازند. بعد از 乗れ باید ない بیاید.
@@ -509,7 +509,7 @@ pair: 1 2 3
 2 why: It wasn't done, and now it is too late. 調べれ takes ば. | این کار نشده و حالا دیر است. 調べれ با ば می‌آید.
 3 see: 昨日[きのう]、/会[あ]う{つもりだったのに}、/雨[あめ]が/降[ふ]った。 | I meant to meet them yesterday, but it rained. | دیروز قصد داشتم او را ببینم، ولی باران آمد.
 3 tip: that there was a plan, but it failed | که قصدی بوده، ولی عملی نشده است
-3 try: 早[はや]く/起[お]きる{つもりだったのに}、/十時[じゅうじ]まで/寝[ね]て/しまった。 | I meant to get up early, but I slept until ten. | قصد داشتم زود بیدار شوم، ولی تا ده خوابیدم.
+3 try: 早[はや]く/起[お]きる/{つもりだったのに}、/十時[じゅうじ]まで/寝[ね]て/しまった。 | I meant to get up early, but I slept until ten. | قصد داشتم زود بیدار شوم، ولی تا ده خوابیدم.
 3 why: First the plan, then what really happened. | اول قصد می‌آید، بعد آنچه واقعاً پیش آمد.
 
 pair: 4 5
@@ -527,7 +527,7 @@ pair: 6 7
 6 tip: that the speaker firmly refuses | که گوینده محکم رد می‌کند
 6 try: あの/客[きゃく]に、/店[みせ]を/売[う]る{ものか}。 | As if I'd ever sell the restaurant to that customer! | محال است رستوران را به آن مشتری بفروشم!
 6 why: It ends the sentence after a verb: “no way!” | بعد از فعل و در پایان جمله می‌آید: «محال است!»
-7 see: お金[かね]{なんか}、/いらない。 | I don't need any money or such things. | چیزی مثل پول لازم ندارم.
+7 see: お金[かね]{なんか}、/いらない。 | I don't need any money or such things. | پول و این جور چیزها لازم ندارم.
 7 tip: that the speaker makes little of something | که گوینده چیزی را کم‌اهمیت می‌شمارد
 7 try: うそ{なんか}、/つきたくない。 | I don't want to tell lies or anything like that. | نمی‌خواهم دروغ و این جور چیزها بگویم.
 7 why: It stands after the noun うそ and pushes it aside. | بعد از اسم うそ می‌آید و آن را بی‌ارزش می‌شمارد.
@@ -536,7 +536,7 @@ pair: 6 7
 note: 弟[おとうと]は「約束[やくそく]」のことを知[し]っていた。
 jp: 弟[おとうと]が友[とも]だちと電話[でんわ]で話[はな]しているのを、隣[となり]の人[ひと]が聞[き]いていた。「兄[あに]がお金[かね]を渡[わた]す約束[やくそく]、水曜日[すいようび]だった{っけ:2}？あの客[きゃく]、社長[しゃちょう]だ{って:1}言[い]ってるけど、怪[あや]しい{もん:5}。このままじゃ、店[みせ]がなくなっ{ちゃう:3}よ。でも、兄[あに]に言[い]っても、分[わ]かり{っこない:4}。だから、ぼくが何[なに]かしなきゃ。」それは、事件[じけん]の前[まえ]の日[ひ]のことだった。
 en: The neighbor had overheard the brother talking with a friend on the phone. "My brother's promise to hand over the money, was that for Wednesday? That customer says he's a company president, but he's fishy, you know. At this rate we'll end up losing the restaurant. But telling my brother is no use, there's no way he'd get it. So I've got to do something." That was the day before the crime.
-fa: همسایه حرف‌های تلفنی برادر مدیر را با یک دوست شنیده بود: «قولی که داداشم داده بود پول را بدهد، چهارشنبه بود؟ آن مشتری می‌گوید رئیس شرکت است، ولی آخه مشکوک است. این‌طوری پیش برود، رستوران از دستمان می‌رود. ولی به داداشم هم بگویم، عمراً بفهمد. پس خودم باید یک کاری بکنم.» این حرف‌ها مال یک روز پیش از حادثه بود.
+fa: همسایه حرف‌های تلفنی برادر مدیر را با یک دوست شنیده بود: «قرار بود داداشم چهارشنبه پول را بدهد، نه؟ آن مشتری می‌گوید رئیس شرکت است، ولی آخه مشکوک است. این‌طوری پیش برود، رستوران از دستمان می‌رود. ولی به داداشم هم بگویم، عمراً بفهمد. پس خودم باید یک کاری بکنم.» این حرف‌ها مال یک روز پیش از حادثه بود.
 
 pair: 1 2
 1 see: 休[やす]みは/月曜日[げつようび]だ{って}。 | They say the day off is Monday. | می‌گویند روز تعطیل دوشنبه است.
@@ -566,7 +566,7 @@ pair: 3 4 5
 note: 三百万円[さんびゃくまんえん]は、火曜日[かようび]に金庫[きんこ]に入[い]れた。
 jp: 店長[てんちょう]が、やっとあの契約[けいやく]について話[はな]した。客[きゃく]は店[みせ]を高[たか]く買[か]う{かわりに:1}、先[さき]に三百万円[さんびゃくまんえん]を払[はら]えと言[い]った。社長[しゃちょう]の{くせに:3}、なぜ先[さき]にお金[かね]がいるのか。弟[おとうと]の反対[はんたい]{にもかかわらず:4}、店長[てんちょう]は約束[やくそく]してしまった。亡[な]くなった父[ちち]{にかわって:2}店[みせ]を守[まも]りたいという気持[きも]ちがある{反面:5}[はんめん]、もう疲[つか]れてもいたのだ。お金[かね]は火曜日[かようび]の夕方[ゆうがた]、金庫[きんこ]に入[い]れた。約束[やくそく]{に反:6}[はん]{して:6}、客[きゃく]は水曜日[すいようび]、お金[かね]のことを何[なに]も聞[き]かなかった。昼[ひる]も夜[よる]も、時間[じかん]{を問:7}[と]{わず:7}電話[でんわ]してきた人[ひと]なのに。
 en: At last the manager talked about that contract. In exchange for buying the restaurant at a high price, the customer told him to pay three million yen first. He's supposed to be a company president, so why would he need money in advance? Despite his brother's objections, the manager gave his word. He wanted to protect the restaurant in his late father's place, but on the other hand he was already tired. The money went into the safe on Tuesday evening. Contrary to what they had agreed, on Wednesday the customer didn't ask about the money at all. And this was a man who used to call at any hour, day or night.
-fa: مدیر بالاخره دربارهٔ آن قرارداد حرف زد. مشتری گفته بود در عوض اینکه رستوران را گران می‌خرد، اول باید سه میلیون ین به او بدهند. با اینکه مثلاً رئیس شرکت است، چرا پیشاپیش پول می‌خواهد؟ با وجود مخالفت برادرش، مدیر قول داده بود. از یک طرف می‌خواست به‌جای پدر مرحومش از رستوران نگهداری کند، از سوی دیگر دیگر خسته شده بود. پول را عصر سه‌شنبه در گاوصندوق گذاشته بود. برخلاف قرارشان، مشتری چهارشنبه هیچ سراغی از پول نگرفت؛ آن هم کسی که صرف‌نظر از ساعت، شب و روز زنگ می‌زد.
+fa: مدیر بالاخره دربارهٔ آن قرارداد حرف زد. مشتری گفته بود در عوض اینکه رستوران را گران می‌خرد، اول باید سه میلیون ین به او بدهند. با اینکه مثلاً رئیس شرکت است، چرا پیشاپیش پول می‌خواهد؟ با وجود مخالفت برادرش، مدیر قول داده بود. از یک طرف می‌خواست به‌جای پدر مرحومش رستوران را حفظ کند، از طرف دیگر هم خسته شده بود. پول را عصر سه‌شنبه در گاوصندوق گذاشته بود. برخلاف قرارشان، مشتری چهارشنبه هیچ سراغی از پول نگرفت؛ آن هم کسی که در هر ساعتی از شب و روز زنگ می‌زد.
 
 pair: 1 2
 1 see: 手伝[てつだ]う{かわりに}、/晩[ばん]ご飯[はん]を/もらう。 | I help out, and get dinner in exchange. | کمک می‌کنم و در عوض شام می‌گیرم.
@@ -585,7 +585,7 @@ pair: 3 4
 3 why: Angry words to someone's face: it blames. | حرفی از سر عصبانیت است و سرزنش می‌کند.
 4 see: 雨[あめ]{にもかかわらず}、/大勢[おおぜい]の/人[ひと]が/来[き]た。 | Despite the rain, many people came. | با وجود باران، آدم‌های زیادی آمدند.
 4 tip: that it happened in spite of something, formally | که با وجود مانعی انجام شده است، با لحن رسمی
-4 try: 警察[けいさつ]の/注意[ちゅうい]{にもかかわらず}、/契約[けいやく]は/行[おこな]われた。 | Despite the warning by the police, the contract was signed. | با وجود هشدار پلیس، قرارداد بسته شد.
+4 try: 警察[けいさつ]の/注意[ちゅうい]{にもかかわらず}、/契約[けいやく]は/結[むす]ばれた。 | Despite the warning by the police, the contract was signed. | با وجود هشدار پلیس، قرارداد بسته شد.
 4 why: A plain report, like the news. Nobody is scolded. | گزارشی خنثی است، مثل خبر. کسی سرزنش نمی‌شود.
 
 pair: 5 6 7
@@ -606,7 +606,7 @@ pair: 5 6 7
 note: 弟[おとうと]は、火曜日[かようび]も台所[だいどころ]へ行[い]った。
 jp: 弟[おとうと]の動[うご]きが分[わ]かってきた。火曜日[かようび]の夜[よる]、九時[くじ]ごろ、店[みせ]へ行[い]ったらしい。「スープは毎晩[まいばん]見[み]る{ことになっている:7}んです」と弟[おとうと]は言[い]う。スープを見[み]る{ついでに:4}、お茶[ちゃ]も飲[の]んだという。しかし、金庫[きんこ]の話[はなし]になると、聞[き]こえない{ふりをする:6}。質問[しつもん]に答[こた]え{ずに:3}、部屋[へや]を出[で]{ようとした:1}。「兄[あに]{抜:5}[ぬ]{きで:5}話[はな]したいことがあります。あの客[きゃく]にも聞[き]こえない{ように:2}、小[ちい]さい声[こえ]でお願[ねが]いします」と、最後[さいご]に言[い]った。
 en: The brother's movements are becoming clear. On Tuesday night, at about nine, he seems to have gone to the restaurant. "I'm supposed to check the soup every night," he says. While he was at it, he also drank some tea. But when it comes to the safe, he pretends not to hear. He tried to leave the room without answering the question. At the end he said, "There is something I want to talk about, without my brother. And please keep your voice down, so that the customer doesn't hear it either."
-fa: رفت‌وآمد برادر مدیر کم‌کم دارد روشن می‌شود. گویا سه‌شنبه شب حدود ساعت نُه به رستوران رفته بوده است. می‌گوید: «قرار است هر شب به سوپ سر بزنم.» حالا که به سوپ سر می‌زده، چای هم خورده است. ولی حرف گاوصندوق که می‌شود، وانمود می‌کند نمی‌شنود. خواست بدون اینکه جواب سؤال را بدهد، از اتاق بیرون برود. آخر سر گفت: «حرفی دارم که می‌خواهم بدون حضور برادرم بزنم. لطفاً آهسته صحبت کنید تا آن مشتری هم نشنود.»
+fa: رفت‌وآمد برادر مدیر کم‌کم دارد روشن می‌شود. گویا سه‌شنبه شب حدود ساعت نُه به رستوران رفته بوده است. می‌گوید: «قرار بر این است که هر شب به سوپ سر بزنم.» می‌گوید همان موقع که به سوپ سر می‌زده، چای هم خورده است. ولی حرف گاوصندوق که می‌شود، وانمود می‌کند نمی‌شنود. خواست بدون اینکه جواب سؤال را بدهد، از اتاق بیرون برود. آخر سر گفت: «حرفی دارم که می‌خواهم بدون حضور برادرم بزنم. لطفاً آهسته صحبت کنید تا آن مشتری هم نشنود.»
 
 pair: 1 6
 1 see: 寝[ね]{ようとした}/とき、/電話[でんわ]が/鳴[な]った。 | I was about to go to sleep when the phone rang. | می‌خواستم بخوابم که تلفن زنگ زد.
@@ -633,28 +633,28 @@ pair: 2 4 7
 2 tip: what the goal is | هدف چیست
 2 try: 客[きゃく]に/聞[き]こえない{ように}、/小[ちい]さい/声[こえ]で/話[はな]した。 | We spoke in low voices so that the customer wouldn't hear. | آهسته حرف زدیم تا مشتری نشنود.
 2 why: The low voice has a goal: not to be heard. | آهسته حرف زدن هدفی دارد: شنیده نشدن.
-4 see: 買[か]い物[もの]の{ついでに}、/花[はな]を/見[み]た。 | While I was out shopping, I looked at the flowers too. | حالا که برای خرید رفته بودم، گل‌ها را هم دیدم.
+4 see: 買[か]い物[もの]の{ついでに}、/花[はな]を/見[み]た。 | While I was out shopping, I looked at the flowers too. | برای خرید که رفته بودم، گل‌ها را هم دیدم.
 4 tip: that one uses the chance to do something else too | که از فرصت برای کار دیگری هم استفاده می‌شود
 4 try: 駅[えき]へ/行[い]く{ついでに}、/手紙[てがみ]を/出[だ]して/ください。 | While you're going to the station, please mail this letter too. | حالا که به ایستگاه می‌روید، این نامه را هم پست کنید.
 4 why: The trip is for the station. The letter is done on the way. | مقصد ایستگاه است و نامه سرِ راه انجام می‌شود.
-7 see: 九時[くじ]に/店[みせ]を/閉[し]める{ことになっている}。 | We are supposed to close the restaurant at nine. | قرار است ساعت نُه رستوران را ببندیم.
+7 see: 九時[くじ]に/店[みせ]を/閉[し]める/{ことになっている}。 | We are supposed to close the restaurant at nine. | قرار بر این است که رستوران را ساعت نُه ببندیم.
 7 tip: that it is a rule or an arrangement | که این یک قانون یا قرار است
 7 try: 日本[にほん]では、/家[いえ]で/靴[くつ]を/脱[ぬ]ぐ{ことになっている}。 | In Japan, you are supposed to take off your shoes in the house. | در ژاپن رسم است که در خانه کفش را درآورند.
 7 why: It ends the sentence and states a rule. | در پایان جمله می‌آید و قاعده‌ای را می‌گوید.
 
 # N3-18
 note: 「そのような会社[かいしゃ]はございません。」
-jp: 森刑事[もりけいじ]は、客[きゃく]の名刺[めいし]の番号[ばんごう]に電話[でんわ]した。「警察[けいさつ]の森[もり]と申[もう]します。社長[しゃちょう]は{いらっしゃいます:1}か。」「失礼[しつれい]ですが、どちらに{おかけになりました:2}か。こちらは花屋[はなや]でございます。」「では、住所[じゅうしょ]を{お聞:4}[き]{きして:4}もよろしいですか。」「はい、少々[しょうしょう]{お待:5}[ま]{ちください:5}。……その住所[じゅうしょ]に、そのような会社[かいしゃ]はございません。」「ありがとうございます。明日[あした]そちらに{うかがいます:3}。くわしいお話[はなし]を聞[き]か{せてください:6}。」
-en: Detective Mori called the number on the customer's card. "This is Mori from the police. Is the president there?" "Excuse me, but which number did you call? This is a flower shop." "Then may I ask you for your address?" "Yes, one moment, please. … At that address there is no such company." "Thank you very much. I will visit you tomorrow. Please let me hear more about it."
-fa: کارآگاه موری به شمارهٔ روی کارت مشتری زنگ زد: «موری هستم، از پلیس. جناب رئیس تشریف دارند؟» «ببخشید، با کجا تماس گرفته‌اید؟ اینجا گل‌فروشی است.» «پس اجازه هست نشانی‌تان را بپرسم؟» «بله، لطفاً چند لحظه صبر کنید. … در آن نشانی چنین شرکتی وجود ندارد.» «خیلی ممنونم. فردا خدمتتان می‌رسم. اجازه بدهید ماجرا را کامل‌تر بشنوم.»
+jp: 森刑事[もりけいじ]は、客[きゃく]の名刺[めいし]の番号[ばんごう]に電話[でんわ]した。「警察[けいさつ]の森[もり]と申[もう]します。社長[しゃちょう]は{いらっしゃいます:1}か。」「失礼[しつれい]ですが、どちらに{おかけになりました:2}か。こちらは花屋[はなや]でございます。」「では、名刺[めいし]の住所[じゅうしょ]について{お聞:4}[き]{きして:4}もよろしいですか。」「はい、少々[しょうしょう]{お待:5}[ま]{ちください:5}。……その住所[じゅうしょ]に、そのような会社[かいしゃ]はございません。」「ありがとうございます。明日[あした]そちらに{うかがいます:3}。くわしいお話[はなし]を聞[き]か{せてください:6}。」
+en: Detective Mori called the number on the customer's card. "This is Mori from the police. Is the president there?" "Excuse me, but which number did you call? This is a flower shop." "Then may I ask you about the address on the card?" "Yes, one moment, please. … At that address there is no such company." "Thank you very much. I will visit you tomorrow. Please let me hear more about it."
+fa: کارآگاه موری به شمارهٔ روی کارت مشتری زنگ زد: «موری هستم، از پلیس. جناب رئیس تشریف دارند؟» «ببخشید، با کجا تماس گرفته‌اید؟ اینجا گل‌فروشی است.» «پس اجازه هست دربارهٔ نشانی روی کارت از شما بپرسم؟» «بله، لطفاً چند لحظه صبر کنید. … در آن نشانی چنین شرکتی وجود ندارد.» «خیلی ممنونم. فردا خدمتتان می‌رسم. اجازه بدهید ماجرا را کامل‌تر بشنوم.»
 
 pair: 1 3
 1 see: 社長[しゃちょう]は/明日[あした]、/店[みせ]に/{いらっしゃいます}。 | The president will come to the restaurant tomorrow. | جناب رئیس فردا به رستوران تشریف می‌آورند.
-1 tip: that you raise the other person | که طرف مقابل را بالا می‌برید
+1 tip: that you raise the other person | که به کنندهٔ کار احترام می‌گذارید
 1 try: 先生[せんせい]は/今[いま]、/台所[だいどころ]に/{いらっしゃいます}。 | The teacher is in the kitchen now. | استاد الان در آشپزخانه تشریف دارند.
 1 why: The teacher is someone you honor. | استاد کسی است که به او احترام می‌گذارید.
-3 see: 私[わたし]が/明日[あした]、/店[みせ]に/{うかがいます}。 | I will come to your restaurant tomorrow. | من فردا به رستوران شما خدمت می‌رسم.
-3 tip: that you lower yourself | که خودتان را پایین می‌آورید
+3 see: 私[わたし]が/明日[あした]、/店[みせ]に/{うかがいます}。 | I will come to your restaurant tomorrow. | من فردا در رستوران خدمتتان می‌رسم.
+3 tip: that you lower yourself | که با فروتنی از کار خودتان حرف می‌زنید
 3 try: では、/三時[さんじ]に/先生[せんせい]の/お宅[たく]へ/{うかがいます}。 | Then I will come to your house at three, Professor. | پس ساعت سه خدمتتان به منزل می‌رسم، استاد.
 3 why: The speaker goes, so it is the humble word. | خود گوینده می‌رود؛ پس کلمهٔ فروتنانه می‌آید.
 
@@ -669,9 +669,9 @@ pair: 2 4
 4 why: 私が: I did it, for a guest. | 私が: من این کار را برای مهمان کردم.
 
 pair: 5 6
-5 see: こちらに/名前[なまえ]を/{お書[か]きください}。 | Please write your name here. | لطفاً نامتان را اینجا بنویسید.
+5 see: こちらに/お名前[なまえ]を/{お書[か]きください}。 | Please write your name here. | لطفاً نامتان را اینجا بنویسید.
 5 tip: that you politely ask the other person to do it | که مؤدبانه از طرف مقابل می‌خواهید کاری کند
-5 try: 予約[よやく]の/方[かた]は、/ここに/電話番号[でんわばんごう]を/{お書[か]きください}。 | If you have a reservation, please write your phone number here. | اگر رزرو کرده‌اید، لطفاً شماره تلفنتان را اینجا بنویسید.
+5 try: ご予約[よやく]の/方[かた]は、/ここに/電話番号[でんわばんごう]を/{お書[か]きください}。 | If you have a reservation, please write your phone number here. | اگر رزرو کرده‌اید، لطفاً شماره تلفنتان را اینجا بنویسید.
 5 why: The guests do the writing. | مهمان‌ها می‌نویسند.
 6 see: 私[わたし]に/名前[なまえ]を/{書[か]かせてください}。 | Please let me write the name. | اجازه بدهید نام را من بنویسم.
 6 tip: that you ask to be allowed to do it yourself | که اجازه می‌خواهید خودتان کاری کنید
@@ -680,7 +680,7 @@ pair: 5 6
 
 # N3-19
 note: 「金庫[きんこ]は空[から]だった」と、客[きゃく]が言[い]った。
-jp: 森刑事[もりけいじ]は客[きゃく]に会[あ]いに行[い]った。「事件[じけん]{というと:1}、怖[こわ]いですね」と客[きゃく]は笑[わら]った。「社長[しゃちょう]{といっても:2}、小[ちい]さな会社[かいしゃ]ですよ。」火曜日[かようび]の夜[よる]のことを聞[き]い{たところ:5}、「家[いえ]にいました。金庫[きんこ]は空[から]だったし、店長[てんちょう]さんも大変[たいへん]ですね」と答[こた]えた。森刑事[もりけいじ]のペンが止[と]まった。警察[けいさつ]は「金庫[きんこ]が開[あ]いていた」としか発表[はっぴょう]していない。つまり、空[から]だったことを知[し]っている客[きゃく]は、中[なか]を見[み]た{ということだ:3}。この答[こた]え{からすると:4}、客[きゃく]はあの夜[よる]、台所[だいどころ]にいた。
+jp: 森刑事[もりけいじ]は客[きゃく]に会[あ]いに行[い]った。「事件[じけん]{というと:1}、怖[こわ]いイメージですね」と客[きゃく]は笑[わら]った。「社長[しゃちょう]{といっても:2}、小[ちい]さな会社[かいしゃ]ですよ。」火曜日[かようび]の夜[よる]のことを聞[き]い{たところ:5}、「家[いえ]にいました。金庫[きんこ]は空[から]だったし、店長[てんちょう]さんも大変[たいへん]ですね」と答[こた]えた。森刑事[もりけいじ]のペンが止[と]まった。警察[けいさつ]は「金庫[きんこ]が開[あ]いていた」としか発表[はっぴょう]していない。つまり、空[から]だったことを知[し]っている客[きゃく]は、中[なか]を見[み]た{ということだ:3}。この答[こた]え{からすると:4}、客[きゃく]はあの夜[よる]、台所[だいどころ]にいた。
 en: Detective Mori went to see the customer. "Speaking of crime, how scary," he laughed. "I say I'm a president, but it's only a small company." When asked about Tuesday night, he answered, "I was at home. The safe was empty, too, so the poor manager must be having a hard time." Detective Mori's pen stopped. The police had only announced that the safe was open. If the customer knows it was empty, it means that he looked inside. Judging from this answer, the customer was in the kitchen that night.
 fa: کارآگاه موری به دیدن مشتری رفت. مشتری خندید و گفت: «حرف پرونده و پلیس که می‌شود، آدم می‌ترسد. می‌گویم رئیسم، ولی شرکت کوچکی است.» وقتی از او دربارهٔ سه‌شنبه شب پرسید، جواب داد: «خانه بودم. گاوصندوق هم که خالی بوده؛ بیچاره مدیر.» خودکار کارآگاه موری از حرکت ایستاد. پلیس فقط اعلام کرده بود «گاوصندوق باز بوده است». اینکه مشتری می‌داند خالی بوده، یعنی داخلش را دیده است. با توجه به این جواب، مشتری آن شب در آشپزخانه بوده است.
 
@@ -699,9 +699,9 @@ pair: 3 4 5
 3 tip: what it means | معنایش چیست
 3 try: 返事[へんじ]が/ないのは、/反対[はんたい]だ{ということだ}。 | No answer means that he is against it. | جواب ندادنش یعنی مخالف است.
 3 why: It closes the sentence and says what the silence means. | جمله را تمام می‌کند و معنای سکوت را می‌گوید.
-4 see: この/足跡[あしあと]{からすると}、/犯人[はんにん]は/背[せ]が/高[たか]い。 | Judging from these footprints, the culprit is tall. | با توجه به این رد پا، مجرم قدبلند است.
+4 see: この/足跡[あしあと]{からすると}、/犯人[はんにん]は/背[せ]が/高[たか]いようだ。 | Judging from these footprints, the culprit seems to be tall. | با توجه به این رد پا، مجرم باید قدبلند باشد.
 4 tip: what the judgment is based on | قضاوت بر پایهٔ چیست
-4 try: 話[はな]し方[かた]{からすると}、/客[きゃく]は/この/町[まち]の/人[ひと]では/ない。 | Judging from his way of speaking, the customer is not from this town. | با توجه به طرز حرف زدنش، مشتری اهل این شهر نیست.
+4 try: 話[はな]し方[かた]{からすると}、/客[きゃく]は/この/町[まち]の/人[ひと]では/ないようだ。 | Judging from his way of speaking, the customer doesn't seem to be from this town. | با توجه به طرز حرف زدنش، مشتری انگار اهل این شهر نیست.
 4 why: The way he speaks is the clue, and it follows a noun. | طرز حرف زدن سرنخ است و این الگو بعد از اسم می‌آید.
 5 see: 花屋[はなや]に/聞[き]い{たところ}、/知[し]らないと/言[い]われた。 | When I asked at the flower shop, they said they didn't know. | وقتی از گل‌فروشی پرسیدم، گفتند نمی‌دانند.
 5 tip: what was found out by doing something | با انجام کاری چه چیزی معلوم شد
@@ -712,16 +712,16 @@ pair: 3 4 5
 note: お茶[ちゃ]を飲[の]んでいたのは、弟[おとうと]だ。
 jp: 店長[てんちょう]に、あのお茶[ちゃ]の写真[しゃしん]を見[み]せた。「これは弟[おとうと]の湯飲[ゆの]みです。私[わたし]は{めったに:2}お茶[ちゃ]を飲[の]ま{ない:2}し、火曜日[かようび]は八時半[はちじはん]に帰[かえ]りました。」番号[ばんごう]について、もう一度[いちど]聞[き]いた。「母[はは]の誕生日[たんじょうび]です。{そんなに:3}難[むずか]しく{ない:3}番号[ばんごう]ですが、ほかの人[ひと]には{決:4}[けっ]{して:4}話[はな]してい{ません:4}。」そして、つらそうに続[つづ]けた。「弟[おとうと]が来[き]ていたなんて、{ちっとも:1}知[し]り{ませんでした:1}。」
 en: We showed the manager the photo of that tea. "This is my brother's cup. I hardly ever drink tea, and on Tuesday I went home at half past eight." We asked him about the number once more. "It's our mother's birthday. It isn't such a difficult number, but I have never told it to anyone else." Then he went on, with difficulty, "I didn't know at all that my brother had been here."
-fa: عکس آن چای را به مدیر نشان دادیم. «این فنجان برادرم است. من به‌ندرت چای می‌خورم و سه‌شنبه هم ساعت هشت و نیم به خانه رفتم.» یک بار دیگر دربارهٔ رمز پرسیدیم. «تاریخ تولد مادرمان است. رمز آن‌قدرها هم سختی نیست، ولی هرگز آن را به کس دیگری نگفته‌ام.» بعد با ناراحتی ادامه داد: «اصلاً نمی‌دانستم برادرم اینجا آمده بوده است.»
+fa: عکس آن چای را به مدیر نشان دادیم. «این فنجان برادرم است. من به‌ندرت چای می‌خورم و سه‌شنبه هم ساعت هشت و نیم به خانه رفتم.» یک بار دیگر دربارهٔ رمز پرسیدیم. «تاریخ تولد مادرمان است. رمزش آن‌قدرها هم سخت نیست، ولی هرگز آن را به کس دیگری نگفته‌ام.» بعد با ناراحتی ادامه داد: «اصلاً نمی‌دانستم برادرم به اینجا آمده بود.»
 
 pair: 1 3
 1 see: この/本[ほん]は/{ちっとも}/おもしろくない。 | This book isn't interesting at all. | این کتاب اصلاً جالب نیست.
 1 tip: that it is zero | که مقدارش صفر است
-1 try: 一日[いちにち]/待[ま]ったのに、/電話[でんわ]は/{ちっとも}/鳴[な]らない。 | I've waited all day, but the phone doesn't ring at all. | یک روز تمام منتظر ماندم، ولی تلفن اصلاً زنگ نمی‌زند.
+1 try: 一日[いちにち]/待[ま]ったのに、/電話[でんわ]は/{ちっとも}/鳴[な]らない。 | I've waited all day, but the phone doesn't ring at all. | یک روز تمام است که منتظرم، ولی تلفن اصلاً زنگ نمی‌زند.
 1 why: Not even one call: zero. | حتی یک تماس هم نه: صفر.
 3 see: この/本[ほん]は/{そんなに}/おもしろくない。 | This book isn't that interesting. | این کتاب آن‌قدرها هم جالب نیست.
 3 tip: that it is less than one might think | که کمتر از چیزی است که فکر می‌کنند
-3 try: 駅[えき]は/{そんなに}/遠[とお]くない。/歩[ある]いて/十五分[じゅうごふん]だ。 | The station isn't that far. It's fifteen minutes on foot. | ایستگاه آن‌قدرها هم دور نیست. پیاده یک ربع راه است.
+3 try: 駅[えき]は/{そんなに}/遠[とお]くない。/でも、/歩[ある]いて/十五分[じゅうごふん]は/かかる。 | The station isn't that far. Still, it takes a good fifteen minutes on foot. | ایستگاه آن‌قدرها هم دور نیست. ولی پیاده یک ربعی طول می‌کشد.
 3 why: Fifteen minutes is something, just not much. | یک ربع هم راهی است، ولی زیاد نیست.
 
 pair: 2 4
@@ -730,7 +730,7 @@ pair: 2 4
 2 try: この/町[まち]では、/雪[ゆき]は/{めったに}/降[ふ]らない。 | It hardly ever snows in this town. | در این شهر به‌ندرت برف می‌بارد.
 2 why: Snow is rare here, a matter of how often. | اینجا برف کم می‌بارد؛ حرف از تعداد دفعات است.
 4 see: 兄[あに]は/{決[けっ]して}/うそを/つかない。 | My brother never lies. | برادرم هرگز دروغ نمی‌گوید.
-4 tip: that it is a firm “never” | که «هرگز»ی محکم است
+4 tip: that it is a firm “never” | که یک «هرگز» محکم است
 4 try: 約束[やくそく]は/{決[けっ]して}/忘[わす]れません。 | I will never forget my promise. | قولم را هرگز فراموش نمی‌کنم.
 4 why: A strong promise. “Rarely forget” would be a poor one. | قولی محکم است. «به‌ندرت فراموش می‌کنم» قول خوبی نمی‌شد.
 
@@ -768,7 +768,7 @@ pair: 2 3 4
 note: 開[あ]けた人[ひと]と割[わ]った人[ひと]は、別[べつ]だ。
 jp: 川[かわ]の足跡[あしあと]は、客[きゃく]の靴[くつ]と同[おな]じだった。{しかも:3}、右手[みぎて]にはガラスの傷[きず]がある。窓[まど]を割[わ]ったのは客[きゃく]だ。{ところが:1}、客[きゃく]の家[いえ]にお金[かね]はなかった。客[きゃく]が見[み]た時[とき]、金庫[きんこ]はもう空[から]だったのだ。お金[かね]は弟[おとうと]が持[も]っているのか、{それとも:4}、別[べつ]の場所[ばしょ]にあるのか。「{ところで:2}、弟[おとうと]さんは手紙[てがみ]を書[か]く人[ひと]ですか」と森刑事[もりけいじ]は聞[き]いた。「ええ、何[なん]でもすぐ紙[かみ]に書[か]きます。{ただ:5}、いつも机[つくえ]に置[お]くだけなんですが……」
 en: The footprints by the river matched the customer's shoes. What's more, his right hand has a cut from glass. It was the customer who broke the window. However, there was no money at his home. When he looked, the safe was already empty. Does the brother have the money, or is it somewhere else? "By the way, is your brother someone who writes notes?" asked Detective Mori. "Yes, he writes everything down on paper right away. Only, he just leaves it on the table …"
-fa: رد پای کنار رودخانه با کفش‌های مشتری یکی بود. تازه، روی دست راستش هم جای بریدگی شیشه هست. پنجره را مشتری شکسته بود. اما در خانه‌اش پولی پیدا نشد. وقتی او نگاه کرده بود، گاوصندوق دیگر خالی بوده است. پول پیش برادر مدیر است یا جای دیگری است؟ کارآگاه موری پرسید: «راستی، برادرتان اهل یادداشت نوشتن است؟» «بله، هر چیزی را فوری روی کاغذ می‌نویسد. فقط همیشه همین‌طور روی میز می‌گذاردش …»
+fa: رد پای کنار رودخانه با کفش‌های مشتری یکی بود. تازه، روی دست راستش هم جای بریدگی شیشه هست. پنجره را مشتری شکسته بود. اما در خانه‌اش پولی پیدا نشد. وقتی او نگاه کرد، گاوصندوق دیگر خالی بود. پول پیش برادر مدیر است یا جای دیگری است؟ کارآگاه موری پرسید: «راستی، برادرتان اهل یادداشت نوشتن است؟» «بله، هر چیزی را فوری روی کاغذ می‌نویسد. فقط همیشه همین‌طور روی میز می‌گذاردش …»
 
 pair: 1 3
 1 see: 早[はや]く/着[つ]いた。/{ところが}、/店[みせ]は/休[やす]みだった。 | I got there early. However, the restaurant was closed. | زود رسیدم. اما رستوران تعطیل بود.
@@ -796,13 +796,13 @@ pair: 2 4 5
 
 # N3-23
 note: 冷蔵庫[れいぞうこ]の下[した]に、手紙[てがみ]があった。
-jp: 店長[てんちょう]と森刑事[もりけいじ]は助[たす]け{合:1}[あ]{って:1}、台所[だいどころ]をもう一度[いちど]最初[さいしょ]から調[しら]べ{直:3}[なお]{した:3}。暗[くら]い所[ところ]にも目[め]が{慣:5}[な]{れて:5}きたころ、冷蔵庫[れいぞうこ]の下[した]に紙[かみ]が一枚[いちまい]見[み]えた。割[わ]れた窓[まど]からの風[かぜ]で、飛[と]び{込:2}[こ]{んだ:2}らしい。店長[てんちょう]は、弟[おとうと]の字[じ]を三[みっ]か月[げつ]{ぶりに:7}見[み]た。一行[いちぎょう]{ずつ:6}、最後[さいご]まで読[よ]み{通:4}[とお]{した:4}。「お金[かね]と父[とう]さんの手紙[てがみ]は、ぼくが持[も]っている。あの客[きゃく]はうそつきだ。明日[あした]、お金[かね]を渡[わた]さないで。電話[でんわ]して。」
+jp: 店長[てんちょう]と森刑事[もりけいじ]は助[たす]け{合:1}[あ]{って:1}、台所[だいどころ]をもう一度[いちど]最初[さいしょ]から調[しら]べ{直:3}[なお]{した:3}。暗[くら]い所[ところ]にも目[め]が{慣:5}[な]{れて:5}きたころ、冷蔵庫[れいぞうこ]の下[した]に紙[かみ]が一枚[いちまい]見[み]えた。割[わ]れた窓[まど]からの風[かぜ]で、飛[と]び{込:2}[こ]{んだ:2}らしい。店長[てんちょう]は、弟[おとうと]の字[じ]を三[さん]か月[げつ]{ぶりに:7}見[み]た。一行[いちぎょう]{ずつ:6}、最後[さいご]まで読[よ]み{通:4}[とお]{した:4}。「お金[かね]と父[とう]さんの手紙[てがみ]は、ぼくが持[も]っている。あの客[きゃく]はうそつきだ。明日[あした]、お金[かね]を渡[わた]さないで。電話[でんわ]して。」
 en: Helping each other, the manager and Detective Mori searched the kitchen all over again from the start. Just as their eyes got used to the dark corners, they saw a sheet of paper under the refrigerator. The wind from the broken window had probably blown it in there. It was the first time in three months that the manager saw his brother's handwriting. Line by line, he read it through to the end. "I have the money and Father's letter. That customer is a liar. Don't hand over the money tomorrow. Call me."
 fa: مدیر و کارآگاه موری با کمک هم آشپزخانه را دوباره از اول گشتند. وقتی چشمشان به گوشه‌های تاریک هم عادت کرد، یک برگ کاغذ زیر یخچال دیدند. گویا باد پنجرهٔ شکسته آن را به آنجا برده بود. مدیر بعد از سه ماه دستخط برادرش را می‌دید. خط به خط تا آخر خواندش: «پول و نامهٔ بابا پیش من است. آن مشتری دروغگو است. فردا پول را به او نده. به من زنگ بزن.»
 
 pair: 1 2
 1 see: 二人[ふたり]は/話[はな]し{合[あ]った}。 | The two talked it over with each other. | آن دو با هم گفت‌وگو کردند.
-1 tip: that people do it to each other | که آدم‌ها کار را نسبت به هم انجام می‌دهند
+1 tip: that people do it to each other | که آدم‌ها کاری را با هم یا برای هم انجام می‌دهند
 1 try: 兄弟[きょうだい]は/いつも/助[たす]け{合[あ]った}。 | The brothers always helped each other. | دو برادر همیشه به هم کمک می‌کردند.
 1 why: Each helped the other. | هر کدام به دیگری کمک می‌کرد.
 2 see: 客[きゃく]が/店[みせ]に/飛[と]び{込[こ]んだ}。 | A customer rushed into the restaurant. | مشتری‌ای با عجله داخل رستوران پرید.
@@ -817,7 +817,7 @@ pair: 3 4
 3 why: There was a mistake, so it was done again. | اشتباهی بود؛ پس دوباره انجام شد.
 4 see: 手紙[てがみ]を/最後[さいご]まで/読[よ]み{通[とお]した}。 | I read the letter right through to the end. | نامه را یک‌نفس تا آخر خواندم.
 4 tip: that it is done to the end without giving up | که کار بدون دست کشیدن تا آخر انجام می‌شود
-4 try: 雨[あめ]の/中[なか]、/四十[よんじゅう]キロを/最後[さいご]まで/走[はし]り{通[とお]した}。 | In the rain I ran the forty kilometers right to the end. | زیر باران چهل کیلومتر را تا آخر دویدم.
+4 try: 雨[あめ]の/中[なか]、/四十[よんじゅっ]キロを/最後[さいご]まで/走[はし]り{通[とお]した}。 | In the rain I ran the forty kilometers right to the end. | زیر باران چهل کیلومتر را تا آخر دویدم.
 4 why: 最後まで, to the end, without stopping. | 最後まで یعنی تا آخر، بدون توقف.
 
 pair: 5 6 7
@@ -827,7 +827,7 @@ pair: 5 6 7
 5 why: What was hard before is normal now. | چیزی که قبلاً سخت بود، حالا عادی است.
 6 see: パンを/二[ふた]つ{ずつ}/食[た]べた。 | We ate two pieces of bread each. | نفری دو تا نان خوردیم.
 6 tip: how many for each person or each time | برای هر نفر یا هر بار چند تا
-6 try: 毎日[まいにち]、/漢字[かんじ]を/五[いつ]つ{ずつ}/覚[おぼ]える。 | Every day I learn kanji, five at a time. | هر روز پنج تا پنج تا کانجی یاد می‌گیرم.
+6 try: 毎日[まいにち]、/漢字[かんじ]を/五[いつ]つ{ずつ}/覚[おぼ]える。 | Every day I learn kanji, five at a time. | روزی پنج تا کانجی یاد می‌گیرم.
 6 why: The same number, five, each day. | هر روز همان تعداد، پنج تا.
 7 see: 一年[いちねん]{ぶりに}/会[あ]った。 | We met for the first time in a year. | بعد از یک سال همدیگر را دیدیم.
 7 tip: how long it had been since the last time | از دفعهٔ قبل چقدر گذشته است
@@ -838,7 +838,7 @@ pair: 5 6 7
 note: 弟[おとうと]は、兄[あに]が読[よ]んだと思[おも]っていた。
 jp: 弟[おとうと]は{まるで:1}子[こ]どもの{ように:1}泣[な]き出[だ]した。「兄[あに]は手紙[てがみ]を読[よ]んだと思[おも]っていました。{まさか:2}、風[かぜ]で飛[と]んだとは思[おも]わ{なかった:2}。読[よ]んだのに警察[けいさつ]を呼[よ]んだんだと思[おも]うと、腹[はら]が立[た]って、{とても:5}本当[ほんとう]のことは言[い]え{なかった:5}んです。{別:7}[べつ]{に:7}お金[かね]がほしかったわけじゃ{ない:7}。{どうしても:4}店[みせ]を守[まも]りたかった。客[きゃく]がうそつきだという証拠[しょうこ]を、{なるべく:6}早[はや]く見[み]つけるつもりでした。{もしかしたら:3}、兄[あに]も同[おな]じ気持[きも]ち{かもしれない:3}と思[おも]って。」
 en: The brother burst into tears just like a child. "I thought my brother had read my note. I never expected it to be blown away by the wind. Thinking he'd read it and still called the police, I got angry and couldn't possibly tell the truth. It's not that I particularly wanted the money. I wanted to protect the restaurant at any cost. I meant to find proof as soon as possible that the customer was a liar. I thought that maybe my brother felt the same way."
-fa: برادر مدیر درست مثل یک بچه زد زیر گریه: «فکر می‌کردم داداشم یادداشت را خوانده است. فکرش را هم نمی‌کردم که باد برده باشدش. با خودم گفتم خوانده و باز هم پلیس را خبر کرده؛ برای همین عصبانی شدم و به هیچ وجه نمی‌توانستم حقیقت را بگویم. همچین دنبال پول هم نبودم. می‌خواستم هر طور شده رستوران را نجات بدهم. می‌خواستم تا جای ممکن زود مدرکی پیدا کنم که آن مشتری دروغگو است. با خودم می‌گفتم شاید داداشم هم همین حس را داشته باشد.»
+fa: برادر مدیر درست مثل یک بچه زد زیر گریه: «فکر می‌کردم داداشم یادداشت را خوانده است. فکرش را هم نمی‌کردم که باد برده باشدش. با خودم گفتم خوانده و باز هم پلیس را خبر کرده؛ برای همین عصبانی شدم و به هیچ وجه نمی‌توانستم حقیقت را بگویم. همچین دنبال پول هم نبودم. می‌خواستم هر طور شده رستوران را نجات بدهم. می‌خواستم هر چه زودتر مدرکی پیدا کنم که آن مشتری دروغگو است. با خودم می‌گفتم شاید داداشم هم همین حس را داشته باشد.»
 
 pair: 1 2 3
 1 see: {まるで}/夢[ゆめ]のようだ。 | It's just like a dream. | درست مثل یک رؤیاست.
@@ -850,7 +850,7 @@ pair: 1 2 3
 2 try: {まさか}/ここで/先生[せんせい]に/会[あ]うとは/思[おも]わなかった。 | I never expected to meet my teacher here. | فکرش را هم نمی‌کردم اینجا استادم را ببینم.
 2 why: とは思わなかった: nobody expected it. | とは思わなかった: کسی انتظارش را نداشت.
 3 see: {もしかしたら}/弟[おとうと]は/家[いえ]に/いるかもしれない。 | Maybe my brother is at home. | شاید هم برادرم خانه باشد.
-3 tip: that it is just possible, with かもしれない | که شاید ممکن باشد، همراه با かもしれない
+3 tip: that it is just possible, with かもしれない | که احتمالش هست، همراه با かもしれない
 3 try: {もしかしたら}/明日[あした]は/雪[ゆき]に/なるかもしれない。 | It might just snow tomorrow. | شاید هم فردا برف بیاید.
 3 why: かもしれない at the end: a small possibility. | かもしれない در آخر جمله: احتمالی کم.
 
@@ -861,14 +861,14 @@ pair: 4 5
 4 why: 会いたい: a strong wish. とても in this sense needs ない. | 会いたい: خواسته‌ای قوی. とても به این معنا با ない می‌آید.
 5 see: こんな/高[たか]い/店[みせ]は、/{とても}/買[か]えない。 | I can't possibly buy such an expensive place. | چنین رستوران گرانی را به هیچ وجه نمی‌توانم بخرم.
 5 tip: that it is far beyond what one can do | که خیلی فراتر از توان کسی است
-5 try: こんなに/たくさん、/一人[ひとり]では/{とても}/食[た]べられない。 | I can't possibly eat this much by myself. | این همه را به هیچ وجه نمی‌توانم تنهایی بخورم.
+5 try: ラーメンを/十杯[じゅっぱい]なんて、/{とても}/食[た]べられない。 | Ten bowls of ramen? I can't possibly eat that. | ده کاسه رامن؟ محال است بتوانم بخورم.
 5 why: So much that it is out of the question. | آن‌قدر زیاد است که اصلاً حرفش را هم نمی‌شود زد.
 
 pair: 6 7
 6 see: {なるべく}/静[しず]かに/話[はな]して/ください。 | Please speak as quietly as possible. | لطفاً تا جای ممکن آهسته حرف بزنید.
 6 tip: that one should do as much as one can | که کار باید تا جای ممکن انجام شود
-6 try: 忙[いそが]しいと/思[おも]いますが、/{なるべく}/早[はや]く/来[き]て/ください。 | I know you're busy, but please come as early as you can. | می‌دانم سرتان شلوغ است، ولی لطفاً تا جای ممکن زود بیایید.
-6 why: As early as you can: a request with 早く. | تا جای ممکن زود: خواهشی با 早く.
+6 try: 忙[いそが]しいと/思[おも]いますが、/{なるべく}/早[はや]く/来[き]て/ください。 | I know you're busy, but please come as early as you can. | می‌دانم سرتان شلوغ است، ولی لطفاً تا جای ممکن زودتر بیایید.
+6 why: As early as you can: a request with 早く. | تا جای ممکن زودتر: خواهشی با 早く.
 7 see: {別[べつ]に}/怒[おこ]っていない。 | I'm not particularly angry. | همچین عصبانی هم نیستم.
 7 tip: that it is nothing special, with ない | که چیز خاصی نیست، همراه با ない
 7 try: 「何[なに]か/ほしい？」「いや、/{別[べつ]に}/何[なに]も/いらない。」 | “Do you want anything?” “No, nothing in particular.” | «چیزی می‌خواهی؟» «نه، چیز خاصی لازم ندارم.»
@@ -883,7 +883,7 @@ fa: کارآگاه موری دوباره مشتری را دید: «سکوت فا
 pair: 1 2
 1 see: 店[みせ]が/大変[たいへん]だ。/寝[ね]{ている場合[ばあい]じゃない}。 | The restaurant is in trouble. This is no time to sleep. | رستوران گرفتار شده است. الان وقت خوابیدن نیست.
 1 tip: that there is something more urgent | که کار فوری‌تری هست
-1 try: 火事[かじ]だ！/テレビを/見[み]{ている場合[ばあい]じゃない}よ。 | Fire! This is no time to watch TV. | آتش‌سوزی شده! الان وقت تلویزیون دیدن نیست.
+1 try: 火事[かじ]だ！/テレビを/見[み]/{ている場合[ばあい]じゃない}よ。 | Fire! This is no time to watch TV. | آتش‌سوزی شده! الان وقت تلویزیون دیدن نیست.
 1 why: A fire is more urgent than TV. | آتش‌سوزی از تلویزیون فوری‌تر است.
 2 see: 終[お]わった/ことを/悩[なや]ん{でも始[はじ]まらない}。 | It's no use worrying about what is over. | غصه خوردن برای گذشته فایده‌ای ندارد.
 2 tip: that doing it changes nothing | که این کار چیزی را عوض نمی‌کند
@@ -914,12 +914,12 @@ pair: 5 6
 note: 弟[おとうと]は、三百万円[さんびゃくまんえん]を返[かえ]した。
 jp: 弟[おとうと]は、米[こめ]の袋[ふくろ]の中[なか]からお金[かね]と手紙[てがみ]を出[だ]した。「兄[あに]を守[まも]る{つもりで:2}隠[かく]したんです。悪[わる]い{ことは:5}悪[わる]い{が:5}、ほかに方法[ほうほう]がなかった。約束[やくそく]の日[ひ]を乗[の]り切[き]る{には:3}、お金[かね]がなくなるしかないと思[おも]って。法律[ほうりつ]{的:4}[てき]{に:4}も、あの契約[けいやく]はおかしかった。」店長[てんちょう]は静[しず]かに言[い]った。「お茶[ちゃ]{か何:6}[なに]{か:6}飲[の]もう。」それから、父[ちち]の手紙[てがみ]を開[ひら]いた。父[ちち]の声[こえ]が聞[き]こえる{ような気:1}[き]{がした:1}。
 en: The brother took the money and the letter out of a sack of rice. "I hid them with the intention of protecting my brother. It was wrong, all right, but there was no other way. I thought that in order to get past the promised day, the money just had to be gone. In legal terms, too, that contract was strange." The manager said quietly, "Let's have some tea or something." Then he opened Father's letter. He had the feeling he could hear Father's voice.
-fa: برادر مدیر پول و نامه را از داخل کیسهٔ برنج بیرون آورد: «به قصد محافظت از داداشم پنهانشان کردم. کار بدی که بود، ولی راه دیگری نداشتم. فکر کردم برای آنکه روز قرار بگذرد، باید پولی در کار نباشد. آن قرارداد از نظر قانونی هم عجیب بود.» مدیر آرام گفت: «بیا یک چای یا چیزی بخوریم.» بعد نامهٔ پدر را باز کرد. حس کرد صدای پدر را می‌شنود.
+fa: برادر مدیر پول و نامه را از داخل کیسهٔ برنج بیرون آورد: «به قصد محافظت از داداشم پنهانشان کردم. کار بدی که بود، ولی راه دیگری نداشتم. فکر کردم برای آنکه روز قرار بگذرد، باید پولی در کار نباشد. آن قرارداد از نظر قانونی هم عجیب بود.» مدیر آرام گفت: «بیا چایی، چیزی بخوریم.» بعد نامهٔ پدر را باز کرد. حس کرد صدای پدر را می‌شنود.
 
 pair: 1 2
 1 see: だれかが/いる{ような気[き]がした}。 | I had the feeling that someone was there. | حس کردم کسی آنجاست.
 1 tip: that it is only a feeling, not a fact | که فقط یک حس است، نه واقعیت
-1 try: 名前[なまえ]を/呼[よ]ばれた{ような気[き]がした}。 | I had the feeling that someone had called my name. | حس کردم کسی صدایم زد.
+1 try: 名前[なまえ]を/呼[よ]ばれた/{ような気[き]がした}。 | I had the feeling that someone had called my name. | حس کردم کسی صدایم زد.
 1 why: Maybe nobody called. It only felt that way. | شاید کسی صدا نزده باشد؛ فقط این‌طور حس شد.
 2 see: 謝[あやま]る{つもりで}、/電話[でんわ]した。 | I called with the intention of apologizing. | به قصد عذرخواهی زنگ زدم.
 2 tip: what someone had in mind | کسی چه قصدی داشته است
@@ -933,24 +933,24 @@ pair: 3 5
 3 why: Three days is what the goal needs. | سه روز چیزی است که این هدف لازم دارد.
 5 see: 行[い]く{ことは}/行[い]くが、/少[すこ]し/遅[おく]れる。 | I will go all right, but I'll be a little late. | رفتن که می‌روم، ولی کمی دیر می‌رسم.
 5 tip: “yes, but not fully”, saying the word twice | «بله، ولی نه کامل»، با تکرار کلمه
-5 try: 読[よ]む{ことは}/読[よ]んだが、/よく/分[わ]からなかった。 | I did read it, but I didn't really understand it. | خواندن که خواندم، ولی خوب نفهمیدم.
-5 why: 読む comes twice, and が brings the “but”. | 読む دو بار آمده است و が همان «ولی» است.
+5 try: この/部屋[へや]は/きれいな{ことは}/きれいだが、/少[すこ]し/せまい。 | The room is clean all right, but it's a little small. | این اتاق تمیز که هست، ولی کمی کوچک است.
+5 why: きれい comes twice, and が brings the “but”. | きれい دو بار آمده است و が همان «ولی» است.
 
 pair: 4 6
 4 see: 弟[おとうと]は/{積極的[せっきょくてき]}に/手伝[てつだ]う。 | The brother actively helps. | برادر مدیر فعالانه کمک می‌کند.
 4 tip: what something is like, made from a noun | چیزی چه ویژگی‌ای دارد؛ از اسم ساخته می‌شود
-4 try: 店長[てんちょう]は/新[あたら]しい/料理[りょうり]を/{積極的[せっきょくてき]}に/作[つく]る。 | The manager actively creates new dishes. | مدیر فعالانه غذاهای تازه درست می‌کند.
+4 try: 店長[てんちょう]は/新[あたら]しい/料理[りょうり]を/{積極的[せっきょくてき]}に/作[つく]る。 | The manager actively creates new dishes. | مدیر با جدیت غذاهای تازه درست می‌کند.
 4 why: 〜的に describes how he does it. | 〜的に می‌گوید کار را چگونه انجام می‌دهد.
-6 see: 雨[あめ]{か何[なに]か}で、/道[みち]が/ぬれている。 | The road is wet from rain or something. | خیابان از باران یا چیزی خیس است.
+6 see: 雨[あめ]{か何[なに]か}で、/道[みち]が/ぬれている。 | The road is wet from rain or something. | خیابان به خاطر باران یا چیزی مثل آن خیس است.
 6 tip: that it is this or something like it | که این است یا چیزی شبیه آن
-6 try: お茶[ちゃ]{か何[なに]か}/飲[の]みませんか。 | Won't you have some tea or something? | چای یا چیزی میل ندارید؟
+6 try: お茶[ちゃ]{か何[なに]か}/飲[の]みませんか。 | Won't you have some tea or something? | چای یا چیز دیگری میل ندارید؟
 6 why: Tea is just one example. Anything similar is fine. | چای فقط یک مثال است؛ چیز مشابه هم خوب است.
 
 # N3-27
 note: 金庫[きんこ]は弟[おとうと]、窓[まど]は客[きゃく]だった。
-jp: {やっと:7}、すべてが分[わ]かった。金庫[きんこ]を開[あ]けたのは弟[おとうと]、窓[まど]を割[わ]ったのは客[きゃく]だった。「あの客[きゃく]、ほかの町[まち]でも同[おな]じことをしていた{んだって:1}」と弟[おとうと]が言[い]った。「父[とう]さんは、怒[おこ]っている{のでしょうか:3}」と店長[てんちょう]が聞[き]くと、森刑事[もりけいじ]は笑[わら]った。「{むしろ:4}、喜[よろこ]んでいますよ。手紙[てがみ]をもう一度[いちど]読[よ]ん{でごらん:2}なさい。」「店[みせ]はなくなってもいい。{少:6}[すく]{なくとも:6}、二人[ふたり]で一緒[いっしょ]にご飯[はん]を食[た]べなさい。」父[ちち]の手紙[てがみ]は短[みじか]かった。次[つぎ]の日[ひ]、「みなと」はまた開[あ]いた。森刑事[もりけいじ]は{わざわざ:5}遠[とお]くから、スープを飲[の]みに来[き]た。
+jp: {やっと:7}、すべてが分[わ]かった。金庫[きんこ]を開[あ]けたのは弟[おとうと]、窓[まど]を割[わ]ったのは客[きゃく]だった。「あの客[きゃく]、ほかの町[まち]でも同[おな]じことをしていた{んだって:1}」と弟[おとうと]が言[い]った。「父[ちち]は、怒[おこ]っている{のでしょうか:3}」と店長[てんちょう]が聞[き]くと、森刑事[もりけいじ]は笑[わら]った。「{むしろ:4}、喜[よろこ]んでいますよ。手紙[てがみ]をもう一度[いちど]読[よ]ん{でごらん:2}なさい。」「店[みせ]はなくなってもいい。{少:6}[すく]{なくとも:6}、二人[ふたり]で一緒[いっしょ]にご飯[はん]を食[た]べなさい。」父[ちち]の手紙[てがみ]は短[みじか]かった。次[つぎ]の日[ひ]、「みなと」はまた開[あ]いた。森刑事[もりけいじ]は{わざわざ:5}遠[とお]くから、スープを飲[の]みに来[き]た。
 en: At last everything was clear. The brother had opened the safe, and the customer had broken the window. "I heard that customer did the same thing in other towns too," said the brother. "I wonder, is Father angry?" asked the manager, and Detective Mori smiled. "If anything, he is happy. Take another look at the letter." "I don't mind if the restaurant is gone. At least, eat together, the two of you." Father's letter was short. The next day Minato opened again. Detective Mori came all the way from far off to have the soup.
-fa: بالاخره همه چیز روشن شد. گاوصندوق را برادر مدیر باز کرده بود و پنجره را مشتری شکسته بود. برادرش گفت: «می‌گویند آن مشتری در شهرهای دیگر هم همین کار را کرده است.» مدیر پرسید: «آیا پدر از دستمان عصبانی است؟» کارآگاه موری لبخند زد: «برعکس، خوشحال هم هست. نامه را یک بار دیگر بخوانید و ببینید.» نامهٔ پدر کوتاه بود: «رستوران اگر نماند هم عیبی ندارد. دست‌کم دوتایی با هم غذا بخورید.» روز بعد «میناتو» دوباره باز شد. کارآگاه موری از راه دور زحمت کشید و برای خوردن سوپ آمد.
+fa: بالاخره همه چیز روشن شد. گاوصندوق را برادر مدیر باز کرده بود و پنجره را مشتری شکسته بود. برادرش گفت: «می‌گویند آن مشتری در شهرهای دیگر هم همین کار را کرده است.» مدیر پرسید: «آیا پدر از دستمان عصبانی است؟» کارآگاه موری لبخند زد: «برعکس، خوشحال هم هست. نامه را یک بار دیگر بخوانید و ببینید.» نامهٔ پدر کوتاه بود: «رستوران اگر نماند هم عیبی ندارد. دست‌کم دوتایی با هم غذا بخورید.» روز بعد «میناتو» دوباره باز شد. کارآگاه موری زحمت کشید و از راه دور برای خوردن سوپ آمد.
 
 pair: 1 2 3
 1 see: あの/店[みせ]、/明日[あした]/開[あ]く{んだって}。 | I heard that restaurant opens tomorrow. | می‌گویند آن رستوران فردا باز می‌شود.
@@ -969,7 +969,7 @@ pair: 1 2 3
 pair: 4 5
 4 see: 怖[こわ]くない。/{むしろ}、/楽[たの]しい。 | It isn't scary. If anything, it's fun. | ترسناک نیست؛ بیشتر سرگرم‌کننده است.
 4 tip: that the other thing is closer to the truth | که چیز دیگر به واقعیت نزدیک‌تر است
-4 try: 今日[きょう]は/暖[あたた]かくない。/{むしろ}、/寒[さむ]い。 | It isn't warm today. If anything, it's cold. | امروز گرم نیست؛ بیشتر سرد است.
+4 try: 今日[きょう]は/暖[あたた]かくない。/{むしろ}、/寒[さむ]い。 | It isn't warm today. If anything, it's cold. | امروز گرم نیست؛ حتی می‌شود گفت سرد است.
 4 why: Not warm: “cold” is the better word. | گرم نه؛ «سرد» کلمهٔ درست‌تری است.
 5 see: {わざわざ}/遠[とお]くから/来[き]てくれた。 | They took the trouble to come from far away. | زحمت کشید و از راه دور آمد.
 5 tip: that someone went to extra trouble | که کسی زحمت اضافه کشیده است

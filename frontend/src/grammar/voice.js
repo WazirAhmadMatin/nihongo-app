@@ -6,6 +6,18 @@ import { onStopSounds } from '../sounds'
 const pause = text => Math.min(4500, 1500 + 45 * text.length)   // after a sentence: time to read its meaning
 let clips = null
 const loadClips = () => (clips = clips || fetch('/grammar_audio/clips.json').then(r => (r.ok ? r.json() : [])).catch(() => []).then(l => new Set(l)))
+
+// Clips that will be played soon, loaded one after another and kept in memory, so they start at once
+const ready = new Map()                                     // clip → its address in memory ('' while it loads)
+export async function warmClips(ids) {
+  const have = await loadClips()
+  for (const id of ids) {
+    if (!have.has(id) || ready.has(id)) continue
+    ready.set(id, '')
+    await fetch(`/grammar_audio/${id}.m4a`).then(r => (r.ok ? r.blob() : Promise.reject()))
+      .then(b => ready.set(id, URL.createObjectURL(b))).catch(() => ready.delete(id))
+  }
+}
 const synth = () => window.speechSynthesis
 const SILENCE = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA='
 
@@ -49,7 +61,8 @@ export function useVoice() {
       }
       if (!have.has(items[k].snd)) return speak()
       p.onended = done; p.onerror = () => { p.onerror = null; if (me === run.current) speak() }
-      p.src = `/grammar_audio/${items[k].snd}.m4a`
+      p.src = ready.get(items[k].snd) || `/grammar_audio/${items[k].snd}.m4a`
+      if (k < to) warmClips([items[k + 1].snd])
       p.play().catch(e => { if (e.name === 'NotAllowedError' && me === run.current) stop() })
     }
     say(from)

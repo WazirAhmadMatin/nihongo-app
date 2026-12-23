@@ -256,7 +256,7 @@
 そこに行[い]っ{てもらえませんか}？ | Will you please go there? | می‌شود آنجا بروید؟ | tatoeba 9999036 bunbuku, CK
 車[くるま]で送[おく]っ{てもらえないかな}？ | Could you give me a lift? | می‌شود من را با ماشین برسانی؟ | tatoeba 10536823 bunbuku, CK
 友人[ゆうじん]にロビーで待[ま]っ{てもらってます}。 | I have a friend waiting for me in the lobby. | از دوستم خواسته‌ام در لابی منتظر بماند. | tatoeba 152510 KK_kaku_, CK
-その赤[あか]ちゃんはおばあさんに世話[せわ]をし{てもらった}。 | The baby was taken care of by its grandmother. | از آن نوزاد مادربزرگش مراقبت کرد. | tatoeba 208613 bunbuku, CM
+僕[ぼく]は妹[いもうと]に写真[しゃしん]を撮[と]っ{てもらった}。 | I had my sister take a picture of me. | از خواهر کوچکم خواستم و او از من عکس گرفت. | tatoeba 81749 bunbuku, CK
 # G-N4-038
 すぐ来[き]{てほしい}。 | I want you to come at once. | می‌خواهم زود بیایی. | tatoeba 157464 KK_kaku_, CM
 ここにい{て欲[ほ]しい}。 | I want you to stay here. | می‌خواهم اینجا باشی. | tatoeba 12829691 small_snow, CK
@@ -297,7 +297,7 @@
 体調[たいちょう]が悪[わる]い{らしい}ね。 | I hear you have been sick. | مثل اینکه حالت خوب نیست. | tatoeba 10228476 small_snow, CC
 そのダイヤモンドは本物[ほんもの]{らしい}。 | That diamond seems to be real. | مثل اینکه آن الماس اصل است. | tatoeba 212993 bunbuku, CK
 風邪[かぜ]を引[ひ]いた{らしい}。少[すこ]し熱[ねつ]がある。 | I seem to have caught cold. I'm a little feverish. | مثل اینکه سرما خورده‌ام. کمی تب دارم. | tatoeba 83945 bunbuku, CK
-金曜日[きんようび]からすごいあったかくなる{らしい}よ。 | Apparently it's going to be scorching from Friday on. | مثل اینکه از جمعه هوا خیلی گرم می‌شود. | tatoeba 3987379 tommy_san, mactrey
+彼[かれ]の妹[いもうと]は料理[りょうり]が上手[じょうず]{らしい}。 | It seems that his sister is a good cook. | مثل اینکه خواهر کوچکش دست‌پخت خوبی دارد. | tatoeba 116105 small_snow, CK
 駅[えき]の近[ちか]くにおいしいケーキ屋[や]さんができた{らしい}よ。 | I've heard that there's a new cake shop near the station that makes delicious cakes. | مثل اینکه نزدیک ایستگاه یک شیرینی‌فروشی خوب باز شده. | tatoeba 3804269 tommy_san, CK
 # G-N4-044
 うわさは本当[ほんとう]{かもしれない}。 | The rumor may be true. | شاید شایعه راست باشد. | tatoeba 228071 small_snow, CK
@@ -647,7 +647,7 @@
 あなたが先生[せんせい]だ{ということを}知[し]っています。 | I know you're a teacher. | می‌دانم که شما معلم هستید. | tatoeba 161813 small_snow, CK
 もうこの案[あん]に決[き]まった{ということです}か。 | Do you mean that you have already decided on this plan? | یعنی دیگر همین طرح قطعی شد؟ | tatoeba 194483 small_snow, CK
 彼女[かのじょ]が英語[えいご]を上手[じょうず]に話[はな]せる{ということを}みんな知[し]っています。 | Everybody knows she can speak English well. | همه می‌دانند که او انگلیسی را خوب حرف می‌زند. | tatoeba 95521 bunbuku, CK
-決[けっ]して学[まな]ぶのに遅[おそ]すぎる{ということは}ない。 | It's never too late to learn. | برای یادگرفتن هیچ‌وقت دیر نیست. | tatoeba 138774 small_snow, CK
+彼[かれ]が来月[らいげつ]国[くに]へ帰[かえ]る{ということを}、だれも知[し]らなかった。 | Nobody knew he was going back to his country next month. | هیچ‌کس نمی‌دانست که او ماه بعد به کشورش برمی‌گردد. | own
 誰[だれ]か他[ほか]の人[ひと]に聞[き]かなければいけない{ということだ}よ。 | You'll have to ask someone else. | یعنی باید از یک نفر دیگر بپرسی. | tatoeba 1230888 bunbuku, CK
 # G-N4-094
 彼[かれ]の父親[ちちおや]は外国[がいこく]にいる{と聞[き]いて}いる。 | I hear that his father is in another country. | شنیده‌ام پدرش خارج است. | tatoeba 1171856 bunbuku, CK
