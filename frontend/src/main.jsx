@@ -8,6 +8,7 @@ import { forget, tidy } from './saved'
 import { isStaleChunk, reloadForUpdate } from './update'
 import '@fontsource-variable/vazirmatn'
 import '@fontsource-variable/fredoka'
+import './fonts/klee.css'
 import './index.css'
 
 tidy()

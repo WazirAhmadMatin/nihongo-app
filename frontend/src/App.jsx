@@ -179,6 +179,9 @@ export default function App() {
       for (const load of [() => import('./tabs/LearnTab'), () => import('./tabs/ReviewTab'), () => import('./tabs/QuizTab'), () => import('./tabs/WordsTab'), () => import('./tabs/MeTab'), () => import('./tabs/GrammarTab'), () => import('./tabs/KanjiTab'), preloadPages]) load().catch(quiet)
       for (const [path, ask] of [['/learn', api.learn], ['/stats', api.stats], ['/words?mine=1&limit=30&offset=0', () => api.words({ mine: true, limit: 30 })],
         ['/leaderboard', api.leaderboard]]) if (!saved(path)) await ask().catch(quiet)
+      // The grammar lesson of today's path, and the font of the grammar letters
+      document.fonts?.load("20px 'Klee App'", '文').catch(quiet)
+      if (!me.grammar?.today) import('./grammar/ahead').then(m => m.lessonAhead(me.grammar?.next?.id)).catch(quiet)
     })
     return () => (window.cancelIdleCallback || clearTimeout)(id)
   }, [up])
