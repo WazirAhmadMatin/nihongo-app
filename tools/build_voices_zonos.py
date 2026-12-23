@@ -125,10 +125,11 @@ def wanted() -> dict:
     """{clip: (voice, the voice that takes over when this one can't say it, its sentences)}"""
     turns = (("woman", "man"), ("man", "woman"))
     if args.what == "it":                                               # a word and its example in one voice; in a dialogue everyone keeps their own
-        cast, n, out = {"main": "woman", "man": "man", "woman2": "woman2"}, 0, {}
-        for i, (who, segs) in it_lines().items():
+        cast, n, out, lines = {"main": "woman", "man": "man", "woman2": "woman2"}, 0, {}, it_lines()
+        for i, (who, segs) in lines.items():
             n += not who and not i.endswith("-x")
-            out[i] = (cast[who], "", [segs]) if who else (*turns[n % 2], [segs])
+            alone = who == "main" and i.startswith("IT-E") and "woman2" not in {lines.get(f"{i[:9]}-{k}", ("",))[0] for k in range(4)}
+            out[i] = (cast[who], "woman2" if alone else "", [segs]) if who else (*turns[n % 2], [segs])         # two lines that stand alone: either woman
         return out
     out = {i: (*turns[n % 2], [segs]) for n, (i, segs) in enumerate(grammar.spoken().items())}
     return out | {i: ("woman", "", part) for i, part in grammar.told().items()}         # letters and cases: one narrator
