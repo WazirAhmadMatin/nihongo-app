@@ -25,12 +25,12 @@ TOWN_WORDS = 6
 FIRST_WORD = "N5-0603"                                         # ねこ (猫), the first-run word
 FIRST_WORDS = (FIRST_WORD, "N5-0601", "N5-0037")               # ねこ 猫, いぬ 犬, みず 水: the first mini lesson
 PROMISE_DAYS = 7
+KANJI_CARDS = "SELECT COUNT(*) FROM cards WHERE user_id=? AND kind='kanji'"
 INDEX = {w["id"]: i for i, w in enumerate(vocab.WORDS)}
 
 
 def _counter(c, uid: int, key: str) -> int:
-    row = c.execute("SELECT value FROM counters WHERE user_id=? AND key=?", (uid, key)).fetchone()
-    return int(row[0]) if row else 0
+    return int(userdb.counters(c, uid).get(key, 0))
 
 
 def _set(c, uid: int, key: str, value: int) -> None:
@@ -102,7 +102,7 @@ def _pick(uid: int, day: date, level: str) -> dict:
         kept = _counter(c, uid, key)
         if kept:
             return vocab.WORDS[kept - 1]
-        have = {r[0] for r in c.execute("SELECT word_id FROM cards WHERE user_id=?", (uid,))}
+        have = {r[0] for r in c.execute(userdb.CARD_IDS, (uid,))}
     pool = [w for w in vocab.WORDS if w["level"] == level and w.get("example_jp")
             and "〜" not in w["kanji"] and "~" not in w["kanji"] and w.get("pos") not in ("suffix", "prefix")]
     fresh = [w for w in pool if w["id"] not in have] or pool
@@ -144,11 +144,15 @@ def word_done(uid: int, user: dict) -> dict:
     return {"ok": True, "word_id": w["id"]}
 
 
+def town_read(uid: int) -> tuple:
+    return (f"""SELECT word_id, MAX(ts) AS t FROM reviews WHERE user_id=? AND correct=1 AND {userdb.WORD_ANSWERS}
+                GROUP BY word_id ORDER BY t DESC LIMIT ?""", (uid, TOWN_WORDS * 3))
+
+
 def town(uid: int) -> list[dict]:
     """The last words you got right: they appear as signs in the town picture."""
     with conn() as c:
-        rows = c.execute(f"""SELECT word_id, MAX(ts) AS t FROM reviews WHERE user_id=? AND correct=1 AND {userdb.WORD_ANSWERS}
-                            GROUP BY word_id ORDER BY t DESC LIMIT ?""", (uid, TOWN_WORDS * 3)).fetchall()
+        rows = c.execute(*town_read(uid)).fetchall()
     out = []
     for r in rows:
         w = vocab.BY_ID.get(r[0])
@@ -179,10 +183,15 @@ def promise(uid: int, user: dict, goal: str | None, known: int) -> dict | None:
     return {"kind": "words", "day": day, "days": PROMISE_DAYS, "have": min(known, need), "need": need}
 
 
+def reads(uid: int, user: dict) -> list:
+    """What summary() asks the database, to fetch in one trip (userdb.fetch_ahead)"""
+    return [town_read(uid), (KANJI_CARDS, (uid,)), (userdb.LATEST_ANSWERS, (uid,)), (userdb.CARD_IDS, (uid,))]
+
+
 def summary(uid: int, user: dict) -> dict:
     with conn() as c:
         known = sum(userdb.known_per_level(c, uid).values())
-        kanji_read = c.execute("SELECT COUNT(*) FROM cards WHERE user_id=? AND kind='kanji'", (uid,)).fetchone()[0]
+        kanji_read = c.execute(KANJI_CARDS, (uid,)).fetchone()[0]
     goal = goal_of(uid)
     per_day = user.get("new_per_day") or 10
     return {"known": known, "kanji": kanji_read, "town": town(uid), "word": word_of_day(uid, user),

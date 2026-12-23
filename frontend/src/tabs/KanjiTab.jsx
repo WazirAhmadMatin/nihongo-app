@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useFocus, useLeaveGuard, useBack, confirmLeave, navigate } from '../hooks/useTelegram'
 import { createPortal } from 'react-dom'
 import { api } from '../api'
+import { useSaved } from '../saved'
 import { useT } from '../i18n'
 import Icon from '../Icon'
 import { Sheet, tick } from '../quiz/controls'
@@ -70,10 +71,7 @@ export default function KanjiTab() {
   const [pages, setPages] = useState([])              // the kanji page over any view; a part or look-alike opened from it stacks
   const page = pages[pages.length - 1] || null
   const setPage = ch => setPages(ch ? [ch] : [])
-  const [o, setO] = useState(null)
-  const [err, setErr] = useState(null)
-  const load = () => api.kanji().then(d => { setO(d); setErr(null) }).catch(e => setErr(e.message))
-  useEffect(() => { load() }, [])
+  const { data: o, setData: setO, err, load } = useSaved('/kanji', api.kanji, { current: true })
   useEffect(() => stopAllSounds, [view.name, page])   // a slow clip never plays on the next view
   const home = () => {
     if (fromPath.current) { fromPath.current = null; navigate(null); return }
@@ -86,8 +84,9 @@ export default function KanjiTab() {
   useBack(() => (page ? setPages(p => p.slice(0, -1)) : confirmLeave(home)), !!page || view.name !== 'home')
 
   let body
-  if (err && !o) body = <LoadError message={err} onRetry={() => { setErr(null); load() }} />
-  else if (!o) body = <Loading className="loading jp" text={s.loading} />
+  // (a lesson or quiz opened from another screen doesn't wait for the section's front page)
+  if (view.name === 'home' && err) body = <LoadError message={err} onRetry={load} />
+  else if (view.name === 'home' && !o) body = <Loading className="loading jp" text={s.loading} />
   else if (view.name === 'lesson') body = <Lesson onDone={home} onOpen={setPage} />
   else if (view.name === 'quiz') body = <QuizRun key={view.round || 0} {...view} onDone={home} onOpen={setPage}
     onAgain={() => setView(v => ({ ...v, round: (v.round || 0) + 1 }))} />

@@ -5,20 +5,22 @@ import CatSprite from '../CatSprite'
 import Icon from '../Icon'
 import SoundToggle from '../SoundToggle'
 import RescueCard from '../badges/RescueCard'
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { api } from '../api'
 import Guide, { guideSeen } from '../Guide'
 import { AlphabetAsk, AlphabetCard } from '../kana/Ask'
 import { AS } from '../kana/strings'
 import Press from '../motion/Press'
 import Town from '../home/Town'
-import Tutor from '../home/Tutor'
 import { HS } from '../home/strings'
 import { titleOf } from '../grammar/strings'
 import { lookUp } from '../lookup'
 import { RS } from '../review/strings'
 import '../home/home.css'
 import { testPreset, levelsBelow } from '../levels'
+import { reloadOnce } from '../update'
+
+const Tutor = lazy(() => import('../home/Tutor').catch(reloadOnce))
 
 // Tap the cat: it purrs (or, after many taps, gets grumpy). Taps go to the server in batches.
 // The day's moments that move (the morning stretch plays once and stays sitting up); the
@@ -334,9 +336,9 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
         </div>
       )}
 
-      {tutor && word && <Tutor word={word} onClose={() => setTutor(false)} onDone={onReload}
+      {tutor && word && <Suspense fallback={null}><Tutor word={word} onClose={() => setTutor(false)} onDone={onReload}
         nextLabel={todo > 0 ? s.tutorNextCards : s.tutorNextQuiz}
-        onReview={() => { setTutor(false); todo > 0 ? onOpen('review') : step(steps.find(x => !x.done && x.id !== 'word') || { id: 'quiz' }) }} />}
+        onReview={() => { setTutor(false); todo > 0 ? onOpen('review') : step(steps.find(x => !x.done && x.id !== 'word') || { id: 'quiz' }) }} /></Suspense>}
     </div>
   )
 }

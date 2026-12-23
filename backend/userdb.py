@@ -7,7 +7,7 @@ Storage:
   • otherwise                         → SQLite file data/users.sqlite (set USER_DB to move it)
 Used by both the API (main.py) and the bot (bot.py).
 """
-import json, os, re, sqlite3, time
+import hashlib, json, os, re, sqlite3, time
 from contextlib import contextmanager, nullcontext
 from contextvars import ContextVar
 from datetime import date, datetime, timedelta
@@ -187,6 +187,19 @@ CREATE TABLE IF NOT EXISTS channel_log (
     kind  TEXT,
     ref   TEXT
 );
+CREATE TABLE IF NOT EXISTS visits (
+    user_id  {BIGINT},
+    day      TEXT,
+    PRIMARY KEY (user_id, day)
+);
+CREATE TABLE IF NOT EXISTS taps (
+    user_id  {BIGINT},
+    ts       {FLOAT},
+    day      TEXT,
+    name     TEXT,
+    detail   TEXT
+);
+CREATE INDEX IF NOT EXISTS ix_taps_day ON taps(day);
 """
 TYPES = ({"BIGINT": "BIGINT", "FLOAT": "DOUBLE PRECISION", "SERIAL": "BIGSERIAL PRIMARY KEY"} if IS_PG else
          {"BIGINT": "INTEGER", "FLOAT": "REAL", "SERIAL": "INTEGER PRIMARY KEY AUTOINCREMENT"})
@@ -255,7 +268,23 @@ def _row_factory(cursor):
     return lambda values: _Row(names, values)
 
 
+def region() -> Optional[str]:
+    """Where the database is, e.g. "us-east-1" (the only part of its address that is not private)"""
+    m = re.search(r"\.((?:[a-z]+-){2,3}\d)\.(?:aws|azure)\.neon\.tech", DATABASE_URL)
+    return m[1] if m else None
+
+
 _pool = None
+CHECK_AFTER = 20             # seconds a connection may rest before it is tested again (a test is a trip to Neon)
+
+
+def _used(raw):
+    raw.used_at = time.time()
+
+
+def _check(raw):
+    if time.time() - getattr(raw, "used_at", 0) > CHECK_AFTER:
+        _get_pool().check_connection(raw)
 
 
 def _get_pool():
@@ -265,7 +294,7 @@ def _get_pool():
         # prepare_threshold=None: required for Neon's pooled (pgbouncer) connection string
         _pool = ConnectionPool(DATABASE_URL, min_size=0, max_size=4, open=True,
                                kwargs={"prepare_threshold": None, "autocommit": False},
-                               check=ConnectionPool.check_connection)
+                               check=_check, configure=_used, reset=_used)
         import atexit
         atexit.register(lambda: _pool.close(timeout=1))
     return _pool
@@ -277,20 +306,84 @@ def _get_pool():
 _req = ContextVar("userdb_request", default=None)
 
 
+class _Rows:
+    """The rows of a SELECT, read like a cursor."""
+    def __init__(self, rows):
+        self._rows, self._at = rows, 0
+
+    def fetchone(self):
+        row = self._rows[self._at] if self._at < len(self._rows) else None
+        self._at += 1
+        return row
+
+    def fetchall(self):
+        rows, self._at = self._rows[self._at:], len(self._rows)
+        return rows
+
+    def __iter__(self):
+        return iter(self.fetchall())
+
+
+_WRITES = re.compile(r"\s*(?:INSERT\s+INTO|UPDATE|DELETE\s+FROM)\s+(\w+)", re.I)
+
+
+class _Remembers:
+    """A request's connection. The same SELECT asked twice in one request goes to the database once, until
+    something is written to a table it reads. The screens ask for the same few things (the user, the
+    counters, the study days) from many places, and every question is a trip to Neon."""
+    def __init__(self, raw):
+        self._raw, self._seen = raw, {}
+
+    def execute(self, sql, params=()):
+        params = tuple(params)
+        if sql.lstrip()[:6].upper() == "SELECT":
+            key = (sql, params)
+            if key not in self._seen:
+                self._seen[key] = self._raw.execute(sql, params).fetchall()
+            return _Rows(self._seen[key])
+        table = _WRITES.match(sql)
+        if table:
+            word = re.compile(rf"\b{table[1]}\b", re.I)
+            self._seen = {k: v for k, v in self._seen.items() if not word.search(k[0])}
+        else:
+            self._seen = {}
+        return self._raw.execute(sql, params)
+
+    def fetch_ahead(self, reads):
+        """Ask many SELECTs in one trip (Postgres), so they are remembered when the code asks them.
+        Each result comes back as JSON, so every column of a read needs a name of its own."""
+        reads = [(sql, tuple(p)) for sql, p in dict.fromkeys((q, tuple(p)) for q, p in reads) if (sql, tuple(p)) not in self._seen]
+        if not reads:
+            return
+        both = "SELECT " + ", ".join(f"(SELECT json_agg(ahead) FROM ({sql}) ahead)" for sql, _ in reads)
+        for key, rows in zip(reads, self._raw.execute(both, [x for _, p in reads for x in p]).fetchone()):
+            self._seen[key] = [_Row(row.keys(), row.values()) for row in rows or []]
+
+
+def fetch_ahead(reads):
+    """[(sql, params)] a request is about to ask, fetched together. SQLite has no trips to save, and outside
+    a request nothing is remembered: both skip it."""
+    scope = _req.get()
+    if IS_PG and scope is not None:
+        scope.get().fetch_ahead(reads)
+
+
 class _Scope:
     def __init__(self):
         self.c = None          # the open connection, once something needs it
+        self._raw = None
         self._close = None
 
     def get(self):
         if self.c is None:
             if IS_PG:
                 cm = _get_pool().connection()
-                self.c, self._close = _PG(cm.__enter__()), cm.__exit__
+                self._raw, self._close = _PG(cm.__enter__()), cm.__exit__
             else:
-                self.c = _sqlite()
-                self.c.execute("BEGIN IMMEDIATE")   # requests take turns instead of tripping over each other
+                self._raw = _sqlite()
+                self._raw.execute("BEGIN IMMEDIATE")   # requests take turns instead of tripping over each other
                 self._close = None
+            self.c = _Remembers(self._raw)
         return self.c
 
     def end(self, ok: bool):
@@ -301,10 +394,10 @@ class _Scope:
             self._close(*exc)                   # the pool commits on success, rolls back on error
         else:
             try:
-                self.c.commit() if ok else self.c.rollback()
+                self._raw.commit() if ok else self._raw.rollback()
             finally:
-                self.c.close()
-        self.c = None
+                self._raw.close()
+        self.c = self._raw = None
 
 
 @contextmanager
@@ -356,6 +449,22 @@ def conn():
         c.close()
 
 
+def _version() -> str:
+    """Changes with this file, which holds the tables and everything that moves old data"""
+    with open(os.path.abspath(__file__), "rb") as f:
+        return "schema:" + hashlib.sha1(f.read()).hexdigest()[:12]
+
+
+def _is_set_up() -> bool:
+    """Did this version of the app already prepare this database? Then a cold start asks one question
+    instead of sending init()'s sixty statements, each a trip to Neon."""
+    try:
+        with conn() as c:
+            return c.execute("SELECT 1 FROM counters WHERE user_id=-1 AND key=?", (_version(),)).fetchone() is not None
+    except Exception:                       # a new, empty database
+        return False
+
+
 def init():
     ddl = SCHEMA.format(**TYPES)
     with _lock, conn() as c:
@@ -395,6 +504,8 @@ def init():
                      "ON CONFLICT(user_id, key) DO NOTHING RETURNING key").fetchone():
             _it_words_into_cards(c)
             _kana_into_cards(c)
+        c.execute("DELETE FROM counters WHERE user_id=-1 AND key LIKE ?", ("schema:%",))
+        c.execute("INSERT INTO counters(user_id, key, value) VALUES (-1, ?, 1) ON CONFLICT(user_id, key) DO NOTHING", (_version(),))
 
 
 def _kanji_into_cards(c):
@@ -474,7 +585,7 @@ def _migrate_fa_iran(c):
 def ensure_user(user_id: int, first_name: str = None, username: str = None,
                 chat_id: int = None, language_code: str = None) -> dict:
     with _lock, conn() as c:
-        row = c.execute("SELECT * FROM users WHERE user_id=?", (user_id,)).fetchone()
+        row = c.execute(USER, (user_id,)).fetchone()
         if not row:
             # ON CONFLICT: a brand-new user's first requests can arrive together (the bot and the app,
             # or two app calls on different servers); the second one just finds the row already there
@@ -492,12 +603,12 @@ def ensure_user(user_id: int, first_name: str = None, username: str = None,
                 sets.append("blocked_at=NULL")
             if sets:
                 c.execute(f"UPDATE users SET {', '.join(sets)} WHERE user_id=?", (*args, user_id))
-        return dict(c.execute("SELECT * FROM users WHERE user_id=?", (user_id,)).fetchone())
+        return dict(c.execute(USER, (user_id,)).fetchone())
 
 
 def get_user(user_id: int) -> Optional[dict]:
     with conn() as c:
-        row = c.execute("SELECT * FROM users WHERE user_id=?", (user_id,)).fetchone()
+        row = c.execute(USER, (user_id,)).fetchone()
         return dict(row) if row else None
 
 
@@ -572,6 +683,29 @@ def app_numbers() -> dict:
 
 def now_hhmm(user: dict) -> str:
     return datetime.now(ZoneInfo(user.get("tz") or DEFAULT_TZ)).strftime("%H:%M")
+
+# ── What every screen reads (the SQL is shared so that one request asks it once) ──
+USER = "SELECT * FROM users WHERE user_id=?"
+COUNTERS = "SELECT key, value FROM counters WHERE user_id=?"
+BADGES = "SELECT badge_id, level, earned_at FROM badges WHERE user_id=?"
+STUDY_DAYS = "SELECT day FROM activity WHERE user_id=? AND reviews>0 ORDER BY day"
+SAVED_DAYS = "SELECT day FROM streak_saves WHERE user_id=?"
+CARD_IDS = "SELECT word_id FROM cards WHERE user_id=?"
+DAY = "SELECT reviews, new_words FROM activity WHERE user_id=? AND day=?"
+# words waiting as cards but never studied (missed in a quiz, added by hand)
+WAITING_NEW = ("SELECT COUNT(*) FROM cards WHERE user_id=? AND kind='word' AND due<=? AND reps=0 "
+               "AND lapses=0 AND last_review IS NULL")
+
+
+def basics(user_id: int) -> list:
+    """What nearly every request looks at, to fetch in one trip (fetch_ahead)"""
+    return [(q, (user_id,)) for q in (USER, COUNTERS, BADGES, STUDY_DAYS, SAVED_DAYS)]
+
+
+def counters(c, user_id: int) -> dict:
+    """All of a user's counters: a screen looks at a dozen of them"""
+    return {r[0]: r[1] for r in c.execute(COUNTERS, (user_id,))}
+
 
 # ── Personal words ─────────────────────────────────────────────────────────────
 def _custom_word(row) -> dict:
@@ -764,14 +898,12 @@ def new_words(user_id: int, user: dict, per_day: int) -> list[dict]:
     """The new words still to learn today, at the user's level. per_day: today's pace (deck.new_pace)"""
     day = today(user).isoformat()
     with conn() as c:
-        row = c.execute("SELECT new_words FROM activity WHERE user_id=? AND day=?", (user_id, day)).fetchone()
-        # words already waiting as cards but never studied (missed in a quiz, added by hand) are new words too
-        waiting = c.execute("SELECT COUNT(*) FROM cards WHERE user_id=? AND kind='word' AND due<=? AND reps=0 "
-                            "AND lapses=0 AND last_review IS NULL", (user_id, day)).fetchone()[0]
-        left = max(0, per_day - ((row[0] if row else 0) or 0) - waiting)
+        row = c.execute(DAY, (user_id, day)).fetchone()
+        waiting = c.execute(WAITING_NEW, (user_id, day)).fetchone()[0]          # they are new words too
+        left = max(0, per_day - ((row["new_words"] if row else 0) or 0) - waiting)
         if not left:
             return []
-        known = {r[0] for r in c.execute("SELECT word_id FROM cards WHERE user_id=?", (user_id,))}
+        known = {r[0] for r in c.execute(CARD_IDS, (user_id,))}
     return [w for w in vocab.filter_words(user["level"]) if w["id"] not in known][:left]
 
 
@@ -783,10 +915,8 @@ WORD_CARDS = "kind IN ('word', 'it')"
 # ── Stats ──────────────────────────────────────────────────────────────────────
 def study_days(c, user_id: int) -> tuple[list, set]:
     """Days with study, and days kept by a Nap Day or a streak rescue."""
-    days = [date.fromisoformat(r[0]) for r in c.execute(
-        "SELECT day FROM activity WHERE user_id=? AND reviews>0 ORDER BY day", (user_id,))]
-    saved = {date.fromisoformat(r[0]) for r in c.execute(
-        "SELECT day FROM streak_saves WHERE user_id=?", (user_id,))}
+    days = [date.fromisoformat(r[0]) for r in c.execute(STUDY_DAYS, (user_id,))]
+    saved = {date.fromisoformat(r[0]) for r in c.execute(SAVED_DAYS, (user_id,))}
     return days, saved
 
 
@@ -815,18 +945,41 @@ def _streak_from(days: list, user: dict, saved=()) -> dict:
     return {"current": cur, "best": max(best, cur), "studied_today": t in studied}
 
 
+def _stats_reads(user_id: int, t: date) -> list:
+    return [("SELECT word_id, ivl, reps FROM cards WHERE user_id=?", (user_id,)),
+            ("SELECT day, reviews, correct FROM activity WHERE user_id=? AND day>=? ORDER BY day",
+             (user_id, (t - timedelta(days=364)).isoformat())),
+            ("SELECT COALESCE(SUM(reviews),0) AS n, COALESCE(SUM(correct),0) AS ok FROM activity WHERE user_id=?", (user_id,)),
+            ("""SELECT word_id, COUNT(*) n FROM reviews WHERE user_id=? AND correct=0
+                GROUP BY word_id ORDER BY n DESC, MAX(ts) DESC""", (user_id,))]
+
+
+def _week_reads(user_id: int, since: str) -> list:
+    return [("SELECT COUNT(*) AS days, COALESCE(SUM(reviews),0) AS n, COALESCE(SUM(correct),0) AS ok, COALESCE(SUM(new_words),0) AS new "
+             "FROM activity WHERE user_id=? AND day>=? AND reviews>0", (user_id, since)),
+            ("SELECT word_id, COUNT(*) n FROM reviews WHERE user_id=? AND day>=? AND correct=0 "
+             "GROUP BY word_id ORDER BY n DESC, MAX(ts) DESC", (user_id, since))]
+
+
+def _week_start(user: dict) -> str:
+    return (today(user) - timedelta(days=6)).isoformat()
+
+
+def stats_reads(user_id: int, user: dict) -> list:
+    """What stats() and week() ask the database, to fetch in one trip (fetch_ahead)"""
+    return [*_stats_reads(user_id, today(user)), *_week_reads(user_id, _week_start(user)),
+            (LATEST_ANSWERS, (user_id,)), (CARD_IDS, (user_id,))]
+
+
 def stats(user_id: int) -> dict:
     user = get_user(user_id) or ensure_user(user_id)
     t = today(user)
+    cards_read, days_read, sums_read, missed_read = _stats_reads(user_id, t)
     with conn() as c:
-        cards = [dict(r) for r in c.execute("SELECT word_id, ivl, reps FROM cards WHERE user_id=?", (user_id,))]
-        act = [dict(r) for r in c.execute(
-            "SELECT day, reviews, correct FROM activity WHERE user_id=? AND day>=? ORDER BY day",
-            (user_id, (t - timedelta(days=364)).isoformat()))]
-        tot = c.execute("SELECT COALESCE(SUM(reviews),0), COALESCE(SUM(correct),0) FROM activity WHERE user_id=?",
-                        (user_id,)).fetchone()
-        missed = c.execute("""SELECT word_id, COUNT(*) n FROM reviews WHERE user_id=? AND correct=0
-                              GROUP BY word_id ORDER BY n DESC, MAX(ts) DESC""", (user_id,)).fetchall()
+        cards = [dict(r) for r in c.execute(*cards_read)]
+        act = [dict(r) for r in c.execute(*days_read)]
+        tot = c.execute(*sums_read).fetchone()
+        missed = c.execute(*missed_read).fetchall()
         states = word_states(c, user_id)
     # known / learning: the app's one rule (word_states); mastered: a card three weeks or more away
     per = {lv: {"level": lv, "total": len(vocab.filter_words(lv)), "known": 0, "learning": 0, "mastered": 0}
@@ -861,13 +1014,10 @@ def week(user_id: int) -> dict:
     right, and the two or three things missed most (words and grammar points, with their ids to open)."""
     import grammar                                   # here: grammar imports this module
     user = get_user(user_id) or ensure_user(user_id)
-    since = (today(user) - timedelta(days=6)).isoformat()
+    sums_read, missed_read = _week_reads(user_id, _week_start(user))
     with conn() as c:
-        n, answers, right, new = c.execute(
-            "SELECT COUNT(*), COALESCE(SUM(reviews),0), COALESCE(SUM(correct),0), COALESCE(SUM(new_words),0) "
-            "FROM activity WHERE user_id=? AND day>=? AND reviews>0", (user_id, since)).fetchone()
-        missed = c.execute("SELECT word_id, COUNT(*) n FROM reviews WHERE user_id=? AND day>=? AND correct=0 "
-                           "GROUP BY word_id ORDER BY n DESC, MAX(ts) DESC", (user_id, since)).fetchall()
+        n, answers, right, new = c.execute(*sums_read).fetchone()
+        missed = c.execute(*missed_read).fetchall()
     hard = []
     for r in missed:
         kind = items.kind_of(r["word_id"])
@@ -952,7 +1102,7 @@ def has_met(user_id: int, word_id: str) -> bool:
 
 def known_word_ids(user_id: int) -> set:
     with conn() as c:
-        return {r[0] for r in c.execute("SELECT word_id FROM cards WHERE user_id=?", (user_id,))}
+        return {r[0] for r in c.execute(CARD_IDS, (user_id,))}
 
 
 # ── Quiz in progress (kept in the DB: a serverless instance can restart mid-quiz) ─
@@ -1009,17 +1159,26 @@ TEST_QUESTIONS, TEST_PCT = 20, 85
 #   learning = met (in the cards, or answered once) but not known
 #   new      = never met
 # A future section (grammar points) should keep the same three states.
+FEW = 5
+# one row per word, not the whole answer log (thousands of rows for a keen learner)
+LATEST_ANSWERS = """SELECT word_id, correct FROM (
+    SELECT word_id, correct, ROW_NUMBER() OVER (PARTITION BY word_id ORDER BY ts DESC, id DESC) AS n
+    FROM reviews WHERE user_id=?) latest WHERE n=1"""
+
+
 def _latest(c, user_id: int, ids=None) -> dict:
     """{word_id: latest answer right (1/0)}, for all the user's words or only `ids`"""
-    sql, args = "SELECT word_id, correct FROM reviews WHERE user_id=?", [user_id]
-    if ids is not None:
-        ids = list(ids)
-        if not ids:
-            return {}
-        sql += f" AND word_id IN ({','.join('?' * len(ids))})"
-        args += ids
+    if ids is None:
+        return {wid: ok for wid, ok in c.execute(LATEST_ANSWERS, (user_id,))}
+    ids = list(ids)
+    if not ids:
+        return {}
+    if len(ids) > FEW:                       # the whole map is asked for anyway on most screens: share it
+        every = _latest(c, user_id)
+        return {i: every[i] for i in ids if i in every}
     last = {}
-    for wid, ok in c.execute(sql + " ORDER BY ts", args):
+    for wid, ok in c.execute(f"SELECT word_id, correct FROM reviews WHERE user_id=? AND word_id IN ({','.join('?' * len(ids))}) "
+                             "ORDER BY ts, id", (user_id, *ids)):
         last[wid] = ok
     return last
 
@@ -1109,9 +1268,8 @@ def levels(user_id: int, user: Optional[dict] = None) -> dict:
     "need": 3, "just_unlocked": "N4" or None}"""
     user = user or get_user(user_id) or {}
     with conn() as c:
-        owned = {r[0] for r in c.execute("SELECT badge_id FROM badges WHERE user_id=?", (user_id,))}
-        tries = {k[6:]: v for k, v in c.execute(
-            "SELECT key, value FROM counters WHERE user_id=? AND key LIKE ?", (user_id, "place:%"))}
+        owned = {r[0] for r in c.execute(BADGES, (user_id,))}
+        tries = {k[6:]: v for k, v in counters(c, user_id).items() if k.startswith("place:")}
     day = today(user).toordinal()
     tested = [lv for lv in LADDER[1:] if int(tries.get(lv) or 0) == day]
     kept = {x for x in (user.get("unlocked") or "").split(",") if x}
@@ -1191,7 +1349,8 @@ def hearts(user_id: int, user: Optional[dict] = None, now: float | None = None) 
             h, at = min(HEARTS_MAX, h + gained), at + gained * HEART_EVERY
     if h >= HEARTS_MAX:
         at = now
-    if (h, at, day) != (user.get("hearts"), user.get("hearts_at"), user.get("hearts_day")):
+    # with full hearts the refill clock doesn't matter (change_hearts starts it), so it alone is no reason to write
+    if (h, day) != (user.get("hearts"), user.get("hearts_day")) or (h < HEARTS_MAX and at != user.get("hearts_at")):
         with _lock, conn() as c:
             c.execute("UPDATE users SET hearts=?, hearts_at=?, hearts_day=? WHERE user_id=?", (h, at, day, user_id))
         if user:
@@ -1286,4 +1445,5 @@ def quiz_history(user_id: int) -> dict:
     return out
 
 
-init()          # last: moving old progress needs the functions above
+if not _is_set_up():
+    init()      # last: moving old progress needs the functions above

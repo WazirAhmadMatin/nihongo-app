@@ -1,7 +1,7 @@
 // Learn: every course in one place. On top the one lesson that comes next (the alphabet first, then the
 // day's grammar and kanji lessons), then each course with how far you are (GET /learn; what is next: /me).
-import { useEffect, useState } from 'react'
 import { api } from '../api'
+import { useSaved } from '../saved'
 import { useT } from '../i18n'
 import { useMe } from '../levels'
 import { titleOf } from '../grammar/strings'
@@ -31,10 +31,7 @@ export default function LearnTab({ onOpen }) {
   const { lang, num } = useT()
   const { me } = useMe()
   const s = LS[lang]
-  const [road, setRoad] = useState(null)
-  const [err, setErr] = useState(null)
-  const load = () => { setErr(null); api.learn().then(setRoad).catch(e => setErr(e.message)) }
-  useEffect(load, [])
+  const { data: road, err, load } = useSaved('/learn', api.learn)
   const next = me && nextLesson(me, s, lang)
   const courses = [
     { id: 'grammar', glyph: '文', name: s.grammar, n: road?.grammar, have: road?.grammar.done, sub: r => s.lessons(r.grammar.level, num(r.grammar.done), num(r.grammar.total)) },

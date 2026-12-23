@@ -64,8 +64,7 @@ def _today(uid):
 
 
 def _counter(c, uid, key, default=0):
-    row = c.execute("SELECT value FROM counters WHERE user_id=? AND key=?", (uid, key)).fetchone()
-    return row[0] if row else default
+    return userdb.counters(c, uid).get(key, default)
 
 
 def _set(c, uid, key, value):
@@ -73,10 +72,13 @@ def _set(c, uid, key, value):
                  ON CONFLICT(user_id, key) DO UPDATE SET value=excluded.value""", (uid, key, int(value)))
 
 
+CARDS = "SELECT * FROM cards WHERE user_id=? AND kind='kanji'"
+
+
 def _cards(c, uid) -> dict:
     """{kanji: its review card} for every kanji learned"""
     return {items.text_of(r["word_id"]): userdb._card_dict(r) for r in c.execute(
-        "SELECT * FROM cards WHERE user_id=? AND kind='kanji'", (uid,))}
+        CARDS, (uid,))}
 
 
 def _study(c, uid, day: date, n: int, correct: int):
@@ -222,8 +224,7 @@ def overview(uid: int) -> dict:
         plan = _counter(c, uid, "kanji_plan")
         start = _counter(c, uid, "kanji_start")
         lessons_today = _counter(c, uid, f"kanji_lessons:{day.isoformat()}")
-        tests = {r[0].split(":", 1)[1]: r[1] for r in c.execute(
-            "SELECT key, value FROM counters WHERE user_id=? AND key LIKE ?", (uid, "kanji_test:%"))}
+        tests = {k.split(":", 1)[1]: v for k, v in userdb.counters(c, uid).items() if k.startswith("kanji_test:")}
     waiting = _due_count(cards, day)
     import deck                                             # it needs this module
     due = min(waiting, deck.queue(uid, limit=0)["kinds"].get("kanji", 0))      # in today's share of the deck

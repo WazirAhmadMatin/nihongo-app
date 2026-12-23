@@ -2,6 +2,7 @@
 // and your own. A tap opens the word's page.
 import { useEffect, useState } from 'react'
 import { api } from '../api'
+import { saved } from '../saved'
 import { useT, meaningOf, inputDir } from '../i18n'
 import { useMe } from '../levels'
 import { wordLink } from '../lookup'
@@ -16,6 +17,7 @@ import Press from '../motion/Press'
 
 const PAGE = 30
 const VIEWS = ['all', 'fix', 'mine']
+const FRONT = `/words?mine=1&limit=${PAGE}&offset=0`       // the list the tab opens with (kept by saved.js)
 const ask = (view, q, offset) => q ? api.words({ search: q, limit: PAGE, offset })
   : api.words({ limit: PAGE, offset, ...(view === 'fix' ? { fix: true } : view === 'mine' ? { level: 'MY' } : { mine: true }) })
 
@@ -104,8 +106,9 @@ export default function WordsTab({ onOpen, onQuizMissed }) {
   const { me } = useMe()
   const [q, setQ] = useState('')
   const [view, setView] = useState(() => (VIEWS.includes(visit.wordsView) ? visit.wordsView : 'all'))
-  const [list, setList] = useState(null)
-  const [total, setTotal] = useState(0)
+  const front = () => (view === 'all' && !q.trim() ? saved(FRONT) : null)
+  const [list, setList] = useState(() => front()?.words || null)
+  const [total, setTotal] = useState(() => front()?.total || 0)
   const [err, setErr] = useState(null)
   const [more, setMore] = useState(false)
   const [tries, setTries] = useState(0)
@@ -115,10 +118,11 @@ export default function WordsTab({ onOpen, onQuizMissed }) {
 
   useEffect(() => {
     let live = true
-    setList(null); setErr(null)
+    const kept = front()
+    setList(kept?.words || null); setTotal(kept?.total || 0); setErr(null)
     const id = setTimeout(() => {
       ask(view, query, 0).then(d => { if (live) { setList(d.words); setTotal(d.total) } })
-        .catch(e => { if (live) setErr(e.message) })
+        .catch(e => { if (live && !kept) setErr(e.message) })
     }, query ? 250 : 0)
     return () => { live = false; clearTimeout(id) }
   }, [view, query, tries])
