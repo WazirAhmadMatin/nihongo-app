@@ -58,8 +58,8 @@ def send_photo(chat_id: int, png: bytes, text: str) -> bool:
     return _send("sendPhoto", "photo", chat_id, png, text, "progress.png", "image/png")
 
 
-def send_file(chat_id: int, pdf: bytes, text: str, name: str) -> bool:
-    return _send("sendDocument", "document", chat_id, pdf, text, name, "application/pdf")
+def send_file(chat_id: int, data: bytes, text: str, name: str, mime: str = "application/pdf") -> bool:
+    return _send("sendDocument", "document", chat_id, data, text, name, mime)
 
 
 def _send(method: str, field: str, chat_id: int, data: bytes, text: str, name: str, mime: str) -> bool:

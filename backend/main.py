@@ -6,6 +6,8 @@ Vocabulary: data/jlpt_vocab.sqlite (read-only, JLPT N5–N1)   → vocab.py
 User data:  data/users.sqlite (progress, reviews, settings)   → userdb.py
 Login:      Telegram Mini App initData, verified in auth.py
 """
+import boot        # first: it times the start
+import userdb      # next: it connects to the database while the rest loads
 import asyncio, hashlib, hmac, os, random, re, time
 from contextlib import asynccontextmanager
 from collections import defaultdict
@@ -16,7 +18,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-import ai, alerts, anime, analytics, daily, deck, gifs, grammar, grammar_quiz, home, it_japanese, items, kana, kanji, mistakes, retention, rewards, romaji, userdb, vocab
+import ai, alerts, anime, analytics, backup, daily, deck, gifs, grammar, grammar_quiz, home, it_japanese, items, kana, kanji, mistakes, retention, rewards, romaji, userdb, vocab
 import logging
 log = logging.getLogger("api")
 from auth import current_user, DEV_MODE
@@ -236,7 +238,8 @@ def health():
     return {"status": "ok", "words_loaded": len(WORDS), "dev_mode": DEV_MODE, "storage": storage,
             "bot_webhook_ready": bool(os.getenv("BOT_TOKEN") and os.getenv("CRON_SECRET")),
             # where the server and the database are: far apart, every question between them is slow
-            "server_region": os.getenv("VERCEL_REGION"), "db_region": userdb.region()}
+            "server_region": os.getenv("VERCEL_REGION"), "db_region": userdb.region(),
+            "start_ms": boot.report()}
 
 
 @app.get("/levels")
@@ -1381,7 +1384,15 @@ async def run_reminders(request: Request, key: Optional[str] = None):
         posted = await channel_posts.run(app_.bot)
     except Exception as e:
         alerts.report("channel post", e, detail="is the bot an admin of the channel, allowed to post?")
-    return {"ok": True, "sent": sent, "failed": failed, "channel_post": posted}
+    saved = await asyncio.to_thread(backup.run, backup.SPARE_AFTER)      # only if the daily cron didn't
+    return {"ok": True, "sent": sent, "failed": failed, "channel_post": posted, "backup": saved}
+
+
+@app.get("/backup/run")
+def run_backup(request: Request, key: Optional[str] = None):
+    """Vercel cron, once a day: everyone's progress as a file in the owner's chat (backup.py)."""
+    _check_key(key, request)
+    return {"backup": backup.run(backup.CRON_AFTER)}
 
 
 @app.get("/channel-posts/run")
@@ -1504,3 +1515,5 @@ async def telegram_setup(request: Request, key: Optional[str] = None):
     return {"ok": True, "webhook": info.url, "pending_updates": info.pending_update_count,
             "menu_button": bot.WEBAPP_URL if bot.WEBAPP_URL.startswith("https://") else "not set (add WEBAPP_URL)"}
 
+
+boot.mark("loaded")

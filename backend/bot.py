@@ -541,6 +541,7 @@ async def admin_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         return
     import html
     import analytics
+    import backup
     pct = lambda k, n: f"{round(100 * k / n)}% ({k}/{n})" if n else "-"
     rank = lambda pairs: "\n".join(f"{i}. {html.escape(x or '?')} · {k}" for i, (x, k) in enumerate(pairs, 1)) or "-"
     from datetime import datetime
@@ -548,6 +549,7 @@ async def admin_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     n = userdb.app_numbers()
     a = analytics.numbers()
     tz = ZoneInfo(userdb.DEFAULT_TZ)
+    saved = backup.last()
     who = "\n".join(
         f"• {html.escape(u['first_name'] or '?')}" + (f" (@{html.escape(u['username'])})" if u.get("username") else "")
         + f" · {datetime.fromtimestamp(u['created_at'] or 0, tz):%b %d}" for u in n["latest"]) or "-"
@@ -563,7 +565,8 @@ async def admin_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
             f"↩️ Came back next day: {pct(*a['back_d1'])} · after a week: {pct(*a['back_d7'])}\n"
             f"💔 Out of hearts today: {a['hearts_out']}\n"
             f"🤖 AI tutor today: {_ai_line()}\n"
-            f"🎬 Anime lines today: {_anime_line()}\n\n"
+            f"🎬 Anime lines today: {_anime_line()}\n"
+            f"💾 Last backup: {f'{datetime.fromtimestamp(saved, tz):%b %d, %H:%M} (Japan)' if saved else 'none yet'}\n\n"
             f"<b>Screens (7 days)</b>\n{rank(a['screens'])}\n\n"
             f"<b>Most tapped (7 days)</b>\n{rank(a['taps'])}\n\n"
             f"<b>Newest</b>\n{who}\n\n"

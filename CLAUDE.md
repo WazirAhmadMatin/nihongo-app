@@ -23,6 +23,9 @@ kana course, kanji section, IT Japanese). Users must join the channel @NihongoLa
 - Speed: a screen's request reads the database in few trips: list its SELECTs in the `reads()` it passes to
   `userdb.fetch_ahead` (the same text and arguments are then answered from memory; `tests/test_speed.py` holds the limits).
   Tables are created only in `userdb.py`: a cold start skips the set-up while that file is unchanged.
+  A cold start connects to Neon in a thread (`userdb._Start`) while the code loads; `GET /health` shows its steps (`boot.py`).
+  Above 225 MB Vercel adds the Python packages at every cold start (`packages_added` in `/health`): big files the server
+  doesn't read go in `excludeFiles` in `backend/vercel.json` (`.vercelignore` alone let the voice clips through).
   The app asks its own address (`/api/…`, rewritten to the backend in `frontend/vercel.json`), and
   `frontend/src/saved.js` keeps each screen's last answer on the phone, shown at once and then refreshed.
   Klee One is served by the app in small files, kana first, then kanji in the order learners meet them
@@ -32,6 +35,8 @@ kana course, kanji section, IT Japanese). Users must join the channel @NihongoLa
 - Vocabulary: `backend/data/jlpt_vocab.sqlite` (read-only, shipped with the backend).
 - Voices: Style-Bert-VITS2 in GitHub Actions ("Voices (natural)" workflow, `voices-sbv2.yml`).
   Cast: 小春音アミ よふかし (narrator), ささやきB (second woman), JVNV M1 (man), tune=calm.
+- Backup: `backend/backup.py` sends every table (from `userdb.SCHEMA`, caches left out) as a file to the owner's chat once a
+  day; `tools/restore_backup.py` puts one into a new, empty database. Never commit such a file.
 
 ## Commands
 - Backend tests (SQLite): `cd backend && python -m pytest -q tests` (about 2 minutes)

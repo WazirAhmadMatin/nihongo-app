@@ -1,10 +1,17 @@
 {
   "git": { "deploymentEnabled": { "claude/**": false, "voices-*": false } },
   "ignoreCommand": "[ \"$VERCEL_GIT_COMMIT_REF\" != \"main\" ]",
+  "functions": {
+    "main.py": { "excludeFiles": "{word_images/**,data/audio/*.ogg,data/phrase_audio/*.ogg,data/audio/split.json,image_mapping.csv,jlpt_vocabulary_enriched.csv,tests/**}" }
+  },
   "crons": [
     {
       "path": "/cats/refresh",
       "schedule": "17 3 * * *"
+    },
+    {
+      "path": "/backup/run",
+      "schedule": "30 18 * * *"
     },
     {
       "path": "/channel-posts/run",

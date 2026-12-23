@@ -6,7 +6,7 @@ import './home/onboard.css'          // JoinGate's: styles stay in the first fil
 import { api } from './api'
 import { saved } from './saved'
 import { fontsFor } from './fonts/ahead'
-import { LangContext, useDocumentLang, LANGS } from './i18n'
+import { LangContext, useDocumentLang, useT, LANGS } from './i18n'
 import { MeContext } from './levels'
 import HomeScreen  from './tabs/HomeScreen'
 import Icon from './Icon'
@@ -62,6 +62,9 @@ const TITLES = {
   en: { review: 'Review', quiz: 'Quiz', learn: 'Learn', words: 'Words', me: 'Me', settings: 'Settings', it: 'IT Japanese', kanji: 'Kanji', kana: 'Alphabet', grammar: 'Grammar', admin: 'Dashboard' },
   fa: { review: 'مرور', quiz: 'آزمونک', learn: 'یادگیری', words: 'واژه‌ها', me: 'من', settings: 'تنظیمات', it: 'ژاپنی IT', kanji: 'کانجی', kana: 'الفبا', grammar: 'دستور زبان', admin: 'Dashboard' },
 }
+
+// A section this learner doesn't have (the owner's pages)
+function NotFound() { return <div className="empty">{useT().t('notFound')}</div> }
 
 // Language before the server answers: last choice on this device, else Telegram's language
 function initialLang() {
@@ -271,6 +274,7 @@ export default function App() {
 
   // still on the alphabet: the review tab opens for the letters learned so far, words wait
   const letters = !!me?.kana?.first && !gateOff && path === 'review' && me.kana.cards > 0
+  const gated = !!me?.kana?.first && !gateOff && !letters
 
   if (!ready) return <Loading className="loading jp" text="読み込み中…" />
   // (the tab bar hides itself while a quiz or review is in progress: see useFocus)
@@ -295,7 +299,7 @@ export default function App() {
       )}
 
       <m.main key={`${path || 'home'}-${visitNo}`} initial={{ opacity: 0, x: slide }} animate={{ opacity: 1, x: 0 }} transition={SLIDE}>
-        {me?.kana?.first && !gateOff && !letters && AFTER_KANA.includes(path) ? (
+        {gated && AFTER_KANA.includes(path) ? (
           <AlphabetGate status={me.kana} onGo={() => open('kana')} onLater={() => setGateOff(true)} />
         ) : <Suspense fallback={<Loading className="loading jp" text="読み込み中…" />}>
         {path === null       && <HomeScreen me={me} error={error} onOpen={open} onReload={loadMe}
@@ -304,14 +308,14 @@ export default function App() {
         {path === 'quiz'     && <QuizTab key={missed ? 'missed' : preset ? `rescue-${preset.n}` : 'all'} defaultLevel={me?.user?.level || 'N5'}
                                   presetMissed={missed} preset={preset} onHome={goHome} />}
         {path === 'learn'    && <LearnTab onOpen={open} />}
-        {path === 'words'    && <WordsTab onOpen={open} onQuizMissed={() => open('quiz', { ...MISSED_QUIZ, n: Date.now() })} />}
+        {path === 'words'    && <WordsTab onOpen={open} gated={gated} onQuizMissed={() => open('quiz', { ...MISSED_QUIZ, n: Date.now() })} />}
         {path === 'me'       && <MeTab onOpen={open} onStartQuiz={p => open('quiz', { ...p, n: Date.now() })} />}
         {path === 'settings' && <SettingsTab onSaved={loadMe} />}
         {path === 'kanji'    && <KanjiTab />}
         {path === 'kana'     && <KanaTab onFinished={goHome} />}
         {path === 'grammar'  && <GrammarTab onHome={goHome} />}
-        {path === 'it'       && (me?.features?.it ? <ITTab /> : me && <div className="empty">Not found.</div>)}
-        {path === 'admin'    && (me?.features?.admin ? <AdminTab /> : me && <div className="empty">Not found.</div>)}
+        {path === 'it'       && (me?.features?.it ? <ITTab /> : me && <NotFound />)}
+        {path === 'admin'    && (me?.features?.admin ? <AdminTab /> : me && <NotFound />)}
         </Suspense>}
       </m.main>
 

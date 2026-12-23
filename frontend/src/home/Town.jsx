@@ -2,6 +2,7 @@
 // Words you got right lately hang in it as signs, so the town fills up as you learn.
 // Light theme is a sunny morning street with sakura; dark is the same street at night,
 // lanterns lit. The colours come from CSS (home.css), so one drawing serves both.
+import { useLayoutEffect, useRef, useState } from 'react'
 import { useT } from '../i18n'
 import { wordLink } from '../lookup'
 
@@ -122,14 +123,26 @@ export default function Town({ words = [], children }) {
   const { lang } = useT()
   const shown = words.slice(0, SLOTS.length)
   const slots = SLOTS.slice(0, Math.max(shown.length, 2))     // two empty signs wait for the first words
+  const signs = useRef(null)
+  const [covered, setCovered] = useState([])                  // signs that would hang over a nearer one stay away
+  const ids = shown.map(w => w.id).join()
+  useLayoutEffect(() => {
+    const box = signs.current, up = [], off = []
+    ;[...box.children].forEach((el, i) => {
+      const me = { x: SLOTS[i].x * box.clientWidth / 100, y: SLOTS[i].y * box.clientHeight / 100, w: el.offsetWidth, h: el.offsetHeight }
+      if (up.some(o => Math.abs(o.x - me.x) < (o.w + me.w) / 2 + 2 && Math.abs(o.y - me.y) < (o.h + me.h) / 2 + 2)) off.push(i)
+      else up.push(me)
+    })
+    setCovered(off)
+  }, [ids, lang])
   return (
     <div className="town">
       <TownArt />
-      <div className="town-signs">
+      <div className="town-signs" ref={signs}>
         {slots.map((p, i) => {
           const w = shown[i]
           return (
-            <span key={w ? w.id : `empty${i}`} className={`town-sign ${w ? '' : 'is-empty'}`} {...wordLink(w)}
+            <span key={w ? w.id : `empty${i}`} className={`town-sign ${w ? '' : 'is-empty'} ${covered.includes(i) ? 'is-covered' : ''}`} {...wordLink(w)}
               style={{ insetInlineStart: lang === 'fa' ? `${100 - p.x}%` : `${p.x}%`, top: `${p.y}%`, '--d': `${i * 120}ms` }}>
               {w ? <>
                 {lang === 'fa' && <small className="town-fa" dir="rtl">{w.persian.split(/[،,]/)[0]}</small>}

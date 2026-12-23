@@ -1,6 +1,6 @@
 // Words: today's flashcards, search, and the words you have met: all, the ones to fix (missed last time),
 // and your own. A tap opens the word's page.
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { api } from '../api'
 import { saved } from '../saved'
 import { useT, meaningOf, inputDir } from '../i18n'
@@ -101,7 +101,7 @@ function AddWord({ onAdded }) {
   )
 }
 
-export default function WordsTab({ onOpen, onQuizMissed }) {
+export default function WordsTab({ onOpen, onQuizMissed, gated }) {
   const { t, num, serverMsg } = useT()
   const { me } = useMe()
   const [q, setQ] = useState('')
@@ -114,6 +114,8 @@ export default function WordsTab({ onOpen, onQuizMissed }) {
   const [tries, setTries] = useState(0)
   const query = q.trim()
   const due = me?.today ? me.today.due + me.today.new : 0
+  const listOf = useRef()                         // the view and search the list belongs to
+  listOf.current = `${view} ${query}`
   const show = v => { setView(v); visit.wordsView = v }
 
   useEffect(() => {
@@ -128,8 +130,9 @@ export default function WordsTab({ onOpen, onQuizMissed }) {
   }, [view, query, tries])
 
   async function showMore() {
+    const mine = listOf.current
     setMore(true)
-    try { const d = await ask(view, query, list.length); setList(l => [...l, ...d.words]) } catch (e) { alert(serverMsg(e.message)) }
+    try { const d = await ask(view, query, list.length); if (listOf.current === mine) setList(l => [...l, ...d.words]) } catch (e) { alert(serverMsg(e.message)) }
     setMore(false)
   }
   const remove = w => askConfirm(t('delConfirm', w.kanji), () =>
@@ -139,8 +142,8 @@ export default function WordsTab({ onOpen, onQuizMissed }) {
   return (
     <div className="screen words-tab">
       <TabHead title={t('titles.words')} />
-      <Press className={due ? 'btn' : 'btn-plain'} onClick={() => onOpen('review')}>
-        <Icon name="cards" size={20} />{due ? t('reviewN', due) : t('allCaughtUp')}</Press>
+      {!gated && <Press className={due ? 'btn' : 'btn-plain'} onClick={() => onOpen('review')}>
+        <Icon name="cards" size={20} />{due ? t('reviewN', due) : t('allCaughtUp')}</Press>}
       <section className="finder">
         <label className="finder-box">
           <Icon name="search" size={18} />

@@ -42,7 +42,7 @@ nihongo-app/
 
 ```bash
 cd backend
-pip install -r requirements.txt
+pip install -r requirements.txt -r requirements-dev.txt
 cp .env.example .env          # fill in BOT_TOKEN and WEBAPP_URL
 ./start.sh                    # API on :8000 + bot
 ```
@@ -94,6 +94,19 @@ GitHub pauses scheduled workflows in a repository with no activity for 60 days; 
   GitHub runs them on every push (SQLite and Postgres) and builds the frontend; a red ✗ means something broke.
 - **Error alerts:** add `ADMIN_CHAT_ID` (your Telegram id; send `/myid` to the bot) to the API project on Vercel.
   Server errors, bot crashes and app crashes on phones are then sent to you on Telegram (max once per 10 min per problem).
+
+## Backups
+
+- **Daily:** the bot sends the owner (`ADMIN_CHAT_ID`) one file a day, `nihongo_backup_<date>.jsonl.gz`, with every
+  user's progress (`backend/backup.py`). It holds names: never put it in this repository or share it.
+  `/admin` shows when the last one was sent, and a backup that fails is reported in the same chat.
+- **A mistake from the last 6 hours:** Neon can go back by itself (Neon console → Backup & Restore).
+- **Anything older, or a lost database:**
+  1. Create a new, empty Neon project or database and copy its connection string.
+  2. Save the newest backup file from the bot's chat, then run
+     `pip install -r backend/requirements.txt` and `python tools/restore_backup.py <file>`. It asks for the
+     connection string, and refuses a database that already has users.
+  3. Put the new connection string in `DATABASE_URL` in the backend's Vercel settings and redeploy.
 
 ## 3. API
 

@@ -95,6 +95,7 @@
   animation: sign-in .55s cubic-bezier(.3, 1.5, .5, 1) both; animation-delay: var(--d);
 }
 [dir=rtl] .town-sign { transform: translate(50%, -50%); }
+.town-sign.is-covered { visibility: hidden; }
 .town-sign b { font-size: 17px; font-weight: 700; white-space: nowrap; }
 .town-sign .town-fa { white-space: nowrap; }
 .town-sign .town-fa { font: 600 10.5px var(--fa); color: var(--hint); }
