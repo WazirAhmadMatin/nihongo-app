@@ -6,7 +6,7 @@ on:
       parts:  { description: "How many machines share the work (at most 20)", default: "18" }
       ids:    { description: "Only these clips, separated by spaces (empty = all)", default: "" }
       branch: { description: "Branch to push the clips to", default: "voices-zonos" }
-  push: { branches: ["claude/project-thread-e63600"], paths: [".github/zonos-run.json"] }
+  push: { branches: ["claude/project-thread-e63600"], paths: [".github/zonos-run"] }
 permissions: { contents: write }
 env:
   ZONOS: 77a3bafdeb2eb2b99d1c15d2bf3339b6062bfc74
@@ -14,21 +14,11 @@ jobs:
   ready:                                      # the program and the models, once for all machines
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    outputs: { parts: "${{ steps.plan.outputs.parts }}", ids: "${{ steps.plan.outputs.ids }}", branch: "${{ steps.plan.outputs.branch }}" }
+    outputs: { parts: "${{ steps.plan.outputs.parts }}" }
     steps:
       - uses: actions/checkout@v4
       - id: plan
-        env: { PARTS: "${{ inputs.parts }}", IDS: "${{ inputs.ids }}", BRANCH: "${{ inputs.branch }}" }
-        run: |
-          python3 - <<'P' >> "$GITHUB_OUTPUT"
-          import json, os
-          d = {"parts": os.environ["PARTS"], "ids": os.environ["IDS"], "branch": os.environ["BRANCH"]}
-          if not d["parts"]:
-              d = json.load(open(".github/zonos-run.json"))
-          print("parts=" + json.dumps(list(range(int(d["parts"])))))
-          print("ids=" + d["ids"])
-          print("branch=" + d["branch"])
-          P
+        run: echo "parts=$(python3 -c 'import json; print(json.dumps(list(range(18))))')" >> "$GITHUB_OUTPUT"
       - id: cache
         uses: actions/cache@v4
         with: { path: z, key: "zonos-${{ env.ZONOS }}-1" }
@@ -58,7 +48,7 @@ jobs:
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install -q transformers -r backend/requirements.txt
       - name: Speak
-        env: { IDS: "${{ needs.ready.outputs.ids }}" }
+        env: { IDS: "g1a78e08fb2 g7f9223c67b g635d616634 g2e25f818d1 gb3a034a3fe g9674f2566b g623ebdeec7 gcf932ffe27 gf9807093b6 gaa7930a439 g8010aaef83 g1325fc2342 ga4087d036f g8a090fa4ac g7dfc025c48 g5f3acdb934 gf83ab28e5a gaeb4d689f1 g56234aaeee g2a54f2d932 g55a332a96c ga02ce955e1 gbd1e022be9 g38390d4cd8 g893416e53b g03e5e80131 gf0cd8a57b0 g08fade2623 g4613fff1c2 g759b4c1053 gc00ce09423 ge91bb5272c g922722b50e g721596be3f ge74261ac87 gbb6a42860c gce5d8b4c69 g06ae6d0fcb g78786d954f ge9f8d35a41 g39255105ca g31cd62fa1a g0891b42fc2 gee38095dbf gfd3a2032cf g4bee80e471 g41d1c99727 gf649b39c58 gac0727b172 g95b5882e7d g0912f50e45 g4e6e43f73e gb180b098e9 g4293ce51d1 g9d14dde4cf gb4475a6ee3 ga99d37aab5 ga51d20a4eb g9365a0b23f g976422d220 g9dbc802c36 gf9fdb146b4 g66034f4c44 gf4d5a685dd gc65253e847 gdaaf7ebb94 g516779bcf0 g4e4d8fbabb g92d9ce7520 g282c140e1d g25fc68cdb2 g2393d9d2c1 g93c0ce57ee g636324c420 ga294fb9c69 gc60365886f g18a89eb153 gcb3c1e67ac g0e45c33f39 ge8f97afccb g3ff43a132a gde49170cc0 gcf992fa41d g94c596b703 g25586d339c gcfe67823e3 gc78a126554 ga548929373 gcbe8efd2ec gd758935535 g739ba86329 ge471e56f5c g51ab8e7324 g8221c998b8 g07bf63b178 g4c6403f5bf g2b75fc3a5e g738b423ae7 gaf330c26d1 gc21e9c135b g094ef54841 gc6a8f1c7e1 g5b19257739 g9d1365c8ea g1b2f25f5c7 ge9ec19ceff gc0aa3230cb g4c7f349fde ge54ef36de9 g0e5eda844c gee3cfd99b9 gaef1c9860d g9b2bca4b9b g2e1f930841 gb4267ad650 g9e4d07e71c g4fa1df852f g01c631566f g0caa62bf22 gf70b3e883e" }
         run: |
           (cd z/servers/ggml && ./build/zonos3-server gguf/backbone-ptq.gguf --zac gguf/zac-keep2.gguf --zac gguf/zac.gguf --port 1919 > /tmp/server.log 2>&1 &)
           for i in $(seq 60); do curl -sf http://127.0.0.1:1919/v2/capabilities -o /dev/null && break; sleep 2; done
@@ -69,13 +59,13 @@ jobs:
         with: { name: "clips-${{ matrix.part }}", path: /tmp/clips, retention-days: 3 }
 
   join:                                       # the clips of all machines as one commit; asked for by name, they join the ones we have
-    needs: [ready, speak]
+    needs: speak
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { path: /tmp/parts }
-      - env: { OUT: frontend/public/grammar_audio, IDS: "${{ needs.ready.outputs.ids }}", BRANCH: "${{ needs.ready.outputs.branch }}" }
+      - env: { OUT: frontend/public/grammar_audio, IDS: "g1a78e08fb2 g7f9223c67b g635d616634 g2e25f818d1 gb3a034a3fe g9674f2566b g623ebdeec7 gcf932ffe27 gf9807093b6 gaa7930a439 g8010aaef83 g1325fc2342 ga4087d036f g8a090fa4ac g7dfc025c48 g5f3acdb934 gf83ab28e5a gaeb4d689f1 g56234aaeee g2a54f2d932 g55a332a96c ga02ce955e1 gbd1e022be9 g38390d4cd8 g893416e53b g03e5e80131 gf0cd8a57b0 g08fade2623 g4613fff1c2 g759b4c1053 gc00ce09423 ge91bb5272c g922722b50e g721596be3f ge74261ac87 gbb6a42860c gce5d8b4c69 g06ae6d0fcb g78786d954f ge9f8d35a41 g39255105ca g31cd62fa1a g0891b42fc2 gee38095dbf gfd3a2032cf g4bee80e471 g41d1c99727 gf649b39c58 gac0727b172 g95b5882e7d g0912f50e45 g4e6e43f73e gb180b098e9 g4293ce51d1 g9d14dde4cf gb4475a6ee3 ga99d37aab5 ga51d20a4eb g9365a0b23f g976422d220 g9dbc802c36 gf9fdb146b4 g66034f4c44 gf4d5a685dd gc65253e847 gdaaf7ebb94 g516779bcf0 g4e4d8fbabb g92d9ce7520 g282c140e1d g25fc68cdb2 g2393d9d2c1 g93c0ce57ee g636324c420 ga294fb9c69 gc60365886f g18a89eb153 gcb3c1e67ac g0e45c33f39 ge8f97afccb g3ff43a132a gde49170cc0 gcf992fa41d g94c596b703 g25586d339c gcfe67823e3 gc78a126554 ga548929373 gcbe8efd2ec gd758935535 g739ba86329 ge471e56f5c g51ab8e7324 g8221c998b8 g07bf63b178 g4c6403f5bf g2b75fc3a5e g738b423ae7 gaf330c26d1 gc21e9c135b g094ef54841 gc6a8f1c7e1 g5b19257739 g9d1365c8ea g1b2f25f5c7 ge9ec19ceff gc0aa3230cb g4c7f349fde ge54ef36de9 g0e5eda844c gee3cfd99b9 gaef1c9860d g9b2bca4b9b g2e1f930841 gb4267ad650 g9e4d07e71c g4fa1df852f g01c631566f g0caa62bf22 gf70b3e883e", BRANCH: "voices-zonos" }
         run: |
           python3 - <<'P'
           import glob, json, os, shutil

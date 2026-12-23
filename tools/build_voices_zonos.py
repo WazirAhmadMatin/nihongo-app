@@ -80,11 +80,14 @@ def halves(segs: list) -> list:
     return [segs[:i], segs[i:]]
 
 
-def sentence(segs: list, role: str, tries: int = 12):
+def sentence(segs: list, role: str, other: str = "", tries: int = 24):
+    """The best take. other: the voice that takes over when this one can't say it"""
     takes, kana = [], set()
     for n in range(1, tries + 1):
+        if n == 13 and other:
+            role, kana = other, set()
         text = written(segs, kana, kata if n % 3 == 0 else hira)
-        if n > 6 and len(halves(segs)) > 1:                             # still not right: in two breaths
+        if n % 12 in (0, 7, 8, 9, 10, 11) and len(halves(segs)) > 1:                             # still not right: in two breaths
             first, second = halves(segs)
             texts = written(first, kana), written(second, {i - len(first) for i in kana})
             x = np.concatenate([speak(texts[0], role, n), np.zeros(SR // 10, np.float32), speak(texts[1], role, n)])
@@ -97,7 +100,7 @@ def sentence(segs: list, role: str, tries: int = 12):
                 x, j = shorter, {**judge(segs, shorter, SR), "cut": True}
         doubt = j.pop("doubt")
         takes.append((sum(min(20, d[3]) for d in doubt.values()) + 5 * j["extra"] + 60 * max(0, j["off"] - 0.03), x,
-                      {"text": text, **j, "doubt": list(doubt.values())}))
+                      {"text": text, **j, "doubt": list(doubt.values()), "role": role}))
         if not doubt and not j["extra"] and j["off"] <= 0.06:
             break
         kana |= set(doubt)
@@ -117,15 +120,16 @@ def main():
     want.update({i: ("woman", part) for i, part in grammar.told().items()})             # letters and cases: one narrator
     if args.ids:
         want = {i: want[i] for i in open(args.ids).read().split() if i in want}
+    tales = grammar.told()                                              # a letter keeps its narrator
     k, n = map(int, args.part.split("/"))
     todo = list(want.items())[k::n]
     os.makedirs(args.out, exist_ok=True)
     report, voices, start = {}, {}, time.time()
     for m, (clip, (role, part)) in enumerate(todo, 1):
-        done = [sentence(segs, role) for segs in part]
+        done = [sentence(segs, role, "" if clip in tales else "man" if role == "woman" else "woman") for segs in part]
         gap = np.zeros(int(SR * 0.35), np.float32)
         save(np.concatenate([x for i, (sound_, _) in enumerate(done) for x in ((gap, sound_) if i else (sound_,))]), clip)
-        report[clip], voices[clip] = [r for _, r in done], [CREDIT[role]]
+        report[clip], voices[clip] = [r for _, r in done], sorted({CREDIT[r["takes"][r["kept"]]["role"]] for _, r in done})
         if m % 20 == 0 or m == len(todo):
             print(m, "of", len(todo), f"{(time.time() - start) / m:.1f} s each", flush=True)
     for name, data in (("report", report), ("voices", voices)):
