@@ -1,0 +1,43 @@
+title: The empty safe | گاوصندوقِ خالی
+about: Someone emptied the safe at the restaurant Minato. Each lesson gives you one clue. Read them all and find out who did it. | کسی گاوصندوق رستوران «میناتو» را خالی کرده است. هر درس یک سرنخ به شما می‌دهد. همه را بخوانید و بفهمید کار چه کسی بوده است.
+who: 店長[てんちょう] | The manager | مدیر رستوران
+who: 弟[おとうと] | His brother | برادر مدیر
+who: 客[きゃく] | A customer | یک مشتری
+
+# N3-01
+note: 朝[あさ]、金庫[きんこ]は空[から]だった。
+jp: 昨日[きのう]の朝[あさ]、「みなと」の金庫[きんこ]{について:1}、警察[けいさつ]に電話[でんわ]があった。店長[てんちょう]{によると:6}、金庫[きんこ]は空[から]だったそうだ。だれか{によって:5}、夜[よる]の間[あいだ]に開[あ]けられたらしい。中[なか]には、店長[てんちょう]{にとって:4}とても大切[たいせつ]な手紙[てがみ]もあった。店長[てんちょう]の弟[おとうと]は、警察[けいさつ]{に対:3}[たい]{して:3}「何[なに]も知[し]らない」と答[こた]えた。この事件[じけん]{に関:2}[かん]{して:2}、警察[けいさつ]は三人[さんにん]から話[はなし]を聞[き]いている。
+en: Yesterday morning the police got a call about the safe at Minato. According to the manager, the safe was empty. It seems it was opened by someone during the night. In it there was also a letter that is very precious to the manager. The manager's brother told the police, "I don't know anything." The police are talking to three people about this case.
+fa: دیروز صبح دربارهٔ گاوصندوق رستوران «میناتو» به پلیس زنگ زدند. به گفتهٔ مدیر، گاوصندوق خالی بوده است. ظاهراً شب به دست کسی باز شده است. در آن نامه‌ای هم بود که برای مدیر خیلی ارزشمند است. برادر مدیر به پلیس گفت: «من چیزی نمی‌دانم.» پلیس در خصوص این پرونده با سه نفر صحبت می‌کند.
+
+pair: 6 5
+6 see: 店長[てんちょう]{によると}、/金庫[きんこ]は/開[あ]いていた/そうだ。 | The manager says the safe was open. | مدیر می‌گوید گاوصندوق باز بوده است.
+6 tip: who said it | چه کسی گفته است
+6 try: 隣[となり]の/人[ひと]{によると}、/夜[よる]/十時[じゅうじ]に/音[おと]が/した/そうだ。 | The neighbor says there was a noise at ten at night. | همسایه می‌گوید ساعت ده شب صدایی آمده است.
+6 why: The neighbor is the one who told us, and the sentence ends in そうだ, “they say”. | همسایه این را گفته است و جمله با そうだ، یعنی «این‌طور می‌گویند»، تمام می‌شود.
+5 see: 店長[てんちょう]{によって}、/金庫[きんこ]が/開[あ]けられた。 | The safe was opened by the manager. | گاوصندوق به دست مدیر باز شد.
+5 tip: who did it | چه کسی انجام داده است
+5 try: 窓[まど]は/犯人[はんにん]{によって}、/外[そと]から/割[わ]られた。 | The window was broken from outside by the culprit. | پنجره به دست مجرم از بیرون شکسته شد.
+5 why: The culprit did it, and the verb is passive: 割られた, “was broken”. | مجرم این کار را کرده است و فعل مجهول است: 割られた، «شکسته شد».
+
+pair: 4 3
+4 see: 店長[てんちょう]{にとって}、/この/手紙[てがみ]は/大切[たいせつ]だ。 | To the manager, this letter is precious. | این نامه برای مدیر ارزشمند است.
+4 tip: how it is for that person | آن شخص چه نظر یا حسی دارد
+4 try: 弟[おとうと]{にとって}、/この/店[みせ]は/家[いえ]のような/所[ところ]だ。 | To the brother, this restaurant is like home. | این رستوران برای برادر مدیر مثل خانه است.
+4 why: This is how the brother sees the restaurant. Nobody does anything to him. | برادر رستوران را این‌طور می‌بیند. جمله دربارهٔ رفتار کسی با او نیست.
+3 see: 店長[てんちょう]{に対[たい]して}、/客[きゃく]は/怒[おこ]って/いる。 | The customer is angry with the manager. | مشتری از دست مدیر عصبانی است.
+3 tip: who the feeling or action is aimed at | آن حس یا کار نسبت به چه کسی است
+3 try: 弟[おとうと]は/警察[けいさつ]{に対[たい]して}、/とても/失礼[しつれい]だった。 | The brother was very rude to the police. | برادر مدیر با پلیس خیلی بی‌ادبانه رفتار کرد.
+3 why: The rudeness was aimed at the police. | این بی‌ادبی نسبت به پلیس بوده است.
+
+pair: 1 2
+1 see: 友[とも]だちと、/事件[じけん]{について}/話[はな]した。 | I talked about the case with a friend. | با دوستم دربارهٔ پرونده حرف زدم.
+1 tip: the topic, in everyday talk | موضوع چیست؛ در گفت‌وگوی روزمره
+1 at: Said to a friend | به یک دوست
+1 try: ねえ、/あの/店[みせ]{について}、/何[なに]か/知[し]ってる？ | Hey, do you know anything about that restaurant? | ببین، دربارهٔ آن رستوران چیزی می‌دانی؟
+1 why: Between friends, について sounds natural. に関して isn't wrong, but it is too stiff here. | بین دوستان について طبیعی است. に関して غلط نیست، ولی اینجا زیادی رسمی است.
+2 see: 警察[けいさつ]は、/事件[じけん]{に関[かん]して}/新[あたら]しい/情報[じょうほう]を/発表[はっぴょう]した。 | The police released new information concerning the case. | پلیس در خصوص پرونده اطلاعات تازه‌ای منتشر کرد.
+2 tip: the topic, in news and notices | موضوع چیست؛ در خبر و اطلاعیه
+2 at: On a police notice | در اطلاعیهٔ پلیس
+2 try: この/事件[じけん]{に関[かん]して}、/お知[し]らせが/ございます。 | We have an announcement concerning this case. | در خصوص این پرونده، اطلاعیه‌ای داریم.
+2 why: A notice is formal, so に関して fits best. について is also possible, but plainer. | اطلاعیه رسمی است، پس に関して مناسب‌تر است. について هم ممکن است، ولی ساده‌تر است.
