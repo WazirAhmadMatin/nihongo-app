@@ -10,7 +10,7 @@ Format:
     # N3-01
     note: the clue in a few words, for the board
     jp: / en: / fa: the whole clue, every point of the lesson in it, written as in the letters (tools/build_letters.py)
-    pair: 6 5                                            points of the lesson (by number) that look alike, side by side
+    pair: 6 5                                            two or three points of the lesson (by number) that look alike
     6 see: Japanese | English | Persian                  the sentence to compare. 食[た]べ is furigana, {たい} the grammar,
     6 tip: English | Persian                             what the pattern tells you      / where a line may break
     6 try: Japanese | English | Persian                  a sentence to fill in
@@ -73,6 +73,9 @@ def parse(text: str, points: dict) -> dict:
     return out
 
 
+marked = lambda x: "".join(s[0] for ph in x["line"] for s in ph if s[2])          # the pattern in a sentence
+
+
 def problems(case: dict, points: dict) -> list:
     out = []
     for lid, L in case["lessons"].items():
@@ -88,6 +91,11 @@ def problems(case: dict, points: dict) -> list:
                 out.append(f"{x['id']}: needs see, tip, try and why")
             elif any(not any(s[2] for ph in x[k]["line"] for s in ph) for k in ("see", "try")):
                 out.append(f"{x['id']}: the grammar is not marked")
+            elif marked(x["see"]) != marked(x["try"]):
+                out.append(f"{x['id']}: the buttons show {marked(x['see'])}, the sentence takes {marked(x['try'])}")
+            for k in ("see", "try"):
+                if [s for ph in x.get(k, {"line": []})["line"] for s in ph if re.search(KANJI, s[0]) and not s[1]]:
+                    out.append(f"{x['id']}: kanji without furigana in {k}")
     return out
 
 
