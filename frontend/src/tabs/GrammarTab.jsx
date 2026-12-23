@@ -1,6 +1,6 @@
 // The grammar course (backend/grammar.py): lessons of a few points each. A lesson shows every point,
 // then asks one question about each; a missed one comes back at the end. A lesson with practice goes
-// in three short screens per point instead (grammar/Page.jsx). Finished points join the reviews.
+// in three short screens per point instead (grammar/Page.jsx), and a lesson of a case compares its points in pairs (Compare.jsx). Finished points join the reviews.
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { api } from '../api'
 import { useSaved } from '../saved'
@@ -16,7 +16,10 @@ import LoadError from '../LoadError'
 import QuizQuestionButton from '../quiz/QuizQuestionButton'
 import Jp from '../grammar/Jp'
 import Point, { ExtraDot, PointRow } from '../grammar/Point'
-import Page, { forgetPlace } from '../grammar/Page'
+import Page from '../grammar/Page'
+import Compare from '../grammar/Compare'
+import Case from '../grammar/Case'
+import { forgetPlace } from '../grammar/place'
 import Letter from '../grammar/Letter'
 import { Deck } from '../grammar/Teach'
 import { GS, titleOf } from '../grammar/strings'
@@ -37,25 +40,27 @@ export default function GrammarTab({ onHome }) {
   const fromPath = useRef(visit.from !== 'learn' && visit.grammarStart)   // opened from today's path: back leads there
   const { data: o, err, load } = useSaved('/grammar', api.grammar, { current: true })
   const [lesson, setLesson] = useState(visit.grammarStart || null)
-  const go = id => { setLesson(id); window.scrollTo(0, 0) }
-  const leave = () => { if (fromPath.current) onHome(); else { go(null); load() } }
+  const last = useRef(null)                                // the lesson just left: a case shows its new clue
+  const go = id => { if (id) last.current = id; setLesson(id); window.scrollTo(0, 0) }
+  const toLessons = () => { last.current = lesson; go(null); load() }
+  const leave = () => { if (fromPath.current) onHome(); else toLessons() }
   useBack(() => confirmLeave(leave), !!lesson)
 
   let body
-  if (lesson) body = <Lesson key={lesson} id={lesson} onNext={go} onLeave={leave} onSaved={() => reload?.()}
+  if (lesson) body = <Lesson key={lesson} id={lesson} onNext={go} onLeave={leave} onClue={toLessons} onSaved={() => reload?.()}
     leaveLabel={fromPath.current ? s.backToday : s.backHome} />
   else if (err) body = <LoadError message={err} onRetry={load} />
   else if (!o) body = <Loading className="loading jp" text={s.loading} />
-  else body = <Course o={o} go={go} />
+  else body = <Course o={o} go={go} last={last.current} />
   return <div className="screen grammar-screen">{body}</div>
 }
 
-// ── The lessons, level by level: a letter where the level has one (grammar/Letter.jsx), else a list ───────────────────────────────────────────────
-function Course({ o, go }) {
+// ── The lessons, level by level: a letter or a case where the level has one (grammar/Letter.jsx, Case.jsx), else a list ───────────────────────────────────────────────
+function Course({ o, go, last }) {
   const [s, lang] = useS()
   const { num } = useT()
   const nextLevel = o.levels.find(L => L.lessons.some(x => x.id === o.next))
-  const [level, setLevel] = useState((nextLevel || o.levels[0]).level)
+  const [level, setLevel] = useState((o.levels.find(L => L.case && L.lessons.some(x => x.id === last)) || nextLevel || o.levels[0]).level)
   const [open, setOpen] = useState(null)                   // the lesson whose points are unfolded
   const cur = o.levels.find(L => L.level === level)
   const course = nextLevel || o.levels[o.levels.length - 1]  // the card on top is about the next lesson, whatever level is shown below
@@ -66,6 +71,7 @@ function Course({ o, go }) {
       {!L.open && <Icon name="lock" size={14} />} {L.level}</button>)}
   </div>
   if (cur.letter && cur.open) return <>{levels}<Letter key={level} level={cur} go={go} /></>
+  if (cur.case && cur.open) return <>{levels}<Case key={level} level={cur} go={go} /></>
   return (
     <div className="a-home">
       <section className="a-hero g-hero">
@@ -113,7 +119,7 @@ function Course({ o, go }) {
 }
 
 // ── One lesson: its points, the questions, the result ─────────────────────────
-function Lesson({ id, onNext, onLeave, onSaved, leaveLabel }) {
+function Lesson({ id, onNext, onLeave, onClue, onSaved, leaveLabel }) {
   const [s, lang] = useS()
   const { num, ratio } = useT()
   const [L, setL] = useState(null)
@@ -149,10 +155,11 @@ function Lesson({ id, onNext, onLeave, onSaved, leaveLabel }) {
       <p className="g-score">{s.score(num(result.correct), num(result.total))}</p>
       {result.added > 0 && <p>{s.toDeck}</p>}
       <div className="g-rows">{L.points.map(p => <PointRow key={p.id} p={p} />)}</div>
-      {result.next && <button className="btn" onClick={() => onNext(result.next.id)}>{s.nextLesson}: {titleOf(result.next, lang)}</button>}
-      <button className={result.next ? 'btn-text' : 'btn'} onClick={onLeave}>{leaveLabel}</button>
+      {result.next && !L.pairs && <button className="btn" onClick={() => onNext(result.next.id)}>{s.nextLesson}: {titleOf(result.next, lang)}</button>}
+      <button className={result.next && !L.pairs ? 'btn-text' : 'btn'} onClick={L.pairs ? onClue : onLeave}>{L.pairs ? s.readClue : leaveLabel}</button>
     </div>
   )
+  if (L.pairs) return <Compare id={id} pairs={L.pairs} points={L.points} onStarted={() => setPlayed(true)} onEnd={save} />
   if (L.paged) return <Page id={id} points={L.points} onStarted={() => setPlayed(true)} onEnd={save} />
   if (phase === 'quiz') return <Check points={L.points} onEnd={save} />
 

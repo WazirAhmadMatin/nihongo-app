@@ -41,6 +41,7 @@ kana course, kanji section, IT Japanese). Users must join the channel @NihongoLa
   `data/grammar/practice.txt` (per point: the rule, one sentence laid over both languages, one question on meaning; a lesson with all its points here gets the three short screens) → `tools/build_practice.py`;
   `data/grammar/examples/` (at least 8 per point, easy to hard, real sentences with their source) → `tools/build_examples.py`, after build_grammar;
   `data/grammar/letters/<level>.txt` (the level's lessons as one letter, every point in it) → `tools/build_letters.py`;
+  `data/grammar/cases/<level>.txt` (N3 up, on trial, owner only: a level as a mystery, each lesson compares its points in pairs and gives a clue) → `tools/build_cases.py`;
   `data/kanji/content.tsv` → `tools/build_kanji_learn.py`; `data/persian*/` → `tools/load_persian.py`.
 
 ## Workflow (standing rules from the owner)
