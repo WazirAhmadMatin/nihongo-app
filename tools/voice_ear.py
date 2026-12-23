@@ -56,7 +56,7 @@ def fit(lp, ph: list) -> float:
 
 
 def judge(segs: list, x: np.ndarray, rate: int, doubt_at: float = 3.0, pad: float = 0.5) -> dict:
-    """{heard, extra: phonemes after the end, off: how far from our reading (0 = the same), doubt: {segment: [text, our phonemes, heard, how much better]}}"""
+    """{heard, extra: phonemes after the end, end: when the last of our phonemes starts (seconds), off: how far from our reading (0 = the same), doubt: {segment: [text, our phonemes, heard, how much better]}}"""
     y = F.resample(torch.from_numpy(np.array(x, np.float32)), rate, 16000)
     y = torch.nn.functional.pad(y, (int(16000 * pad), int(16000 * pad)))            # without silence before it, the first word gets lost
     with torch.inference_mode():
@@ -65,8 +65,8 @@ def judge(segs: list, x: np.ndarray, rate: int, doubt_at: float = 3.0, pad: floa
     lp[:, [VOCAB["i"], VOCAB["u"]]] = torch.logaddexp(lp[:, [VOCAB["i"], VOCAB["u"]]], lp[:, [VOCAB["I"], VOCAB["U"]]])      # voiceless i, u
     lp = lp.log_softmax(-1)
     best = lp.argmax(-1).tolist()
-    said = [same.get(NAMES[i], NAMES[i]) for i, before in zip(best, [-1, *best]) if i != before and i not in (0, 1, 2, 3)]
-    said = [p for p in said if p not in ("pau", "sil")]
+    said = [(same.get(NAMES[i], NAMES[i]), at) for at, (i, before) in enumerate(zip(best, [-1, *best])) if i != before and i not in (0, 1, 2, 3)]
+    said, when = [p for p, _ in said if p not in ("pau", "sil")], [at for p, at in said if p not in ("pau", "sil")]
     ours, owner = [], []
     after = [flat(s[0]) for s in segs[1:]] + [""]
     before = [""] + [flat(s[0]) for s in segs]
@@ -89,4 +89,5 @@ def judge(segs: list, x: np.ndarray, rate: int, doubt_at: float = 3.0, pad: floa
                 doubt[n] = [t, " ".join(ours[a:b]), " ".join(said[max(0, c):d]), round(gain, 1)]
     wrong = sum(max(b - a, d - c) for _, a, b, c, d in ops)
     extra = max([d - c for op, a, b, c, d in ops if a == b == len(ours)] or [0])         # words the voice made up after the end
-    return {"heard": " ".join(said), "extra": extra, "off": round(wrong / max(1, len(ours)), 3), "fit": round(base / max(1, len(ours)), 2), "doubt": doubt}
+    end = when[len(said) - extra - 1] * len(y) / len(lp) / 16000 - pad if len(said) > extra else 0                    # where our sentence is over
+    return {"heard": " ".join(said), "extra": extra, "end": round(end, 2), "off": round(wrong / max(1, len(ours)), 3), "fit": round(base / max(1, len(ours)), 2), "doubt": doubt}

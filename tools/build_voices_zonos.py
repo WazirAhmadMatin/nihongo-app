@@ -59,12 +59,42 @@ def written(segs: list, kana=(), how=hira) -> str:
     return "".join(how(kata(r)) if r and (n in kana or re.search("[0-9０-９]", t)) else t for n, (t, r, *_) in enumerate(segs))
 
 
-def sentence(segs: list, role: str):
+def cut(x: np.ndarray, end: float) -> np.ndarray:
+    """Without what the voice made up after the sentence: up to the first pause after its last sound"""
+    step = SR // 100
+    loud = np.array([np.sqrt(np.mean(x[i:i + step] ** 2)) for i in range(0, len(x) - step, step)])
+    quiet = loud < max(0.004, 0.04 * loud.max())
+    for i in range(int(end * 100) + 3, len(quiet) - 6):
+        if quiet[i:i + 6].all():
+            return x[:(i + 6) * step]
+    return x
+
+
+def halves(segs: list) -> list:
+    """A long sentence as two, at the comma nearest to its middle"""
+    size = len(grammar.text_of(segs))
+    commas = [i for i, s in enumerate(segs[:-1], 1) if s[0].endswith("、")]
+    if size < 35 or not commas:
+        return [segs]
+    i = min(commas, key=lambda i: abs(len(grammar.text_of(segs[:i])) - size / 2))
+    return [segs[:i], segs[i:]]
+
+
+def sentence(segs: list, role: str, tries: int = 12):
     takes, kana = [], set()
-    for seed, how in ((1, hira), (2, hira), (3, kata), (4, hira), (5, kata), (6, hira)):
-        text = written(segs, kana, how)
-        x = speak(text, role, seed)
+    for n in range(1, tries + 1):
+        text = written(segs, kana, kata if n % 3 == 0 else hira)
+        if n > 6 and len(halves(segs)) > 1:                             # still not right: in two breaths
+            first, second = halves(segs)
+            texts = written(first, kana), written(second, {i - len(first) for i in kana})
+            x = np.concatenate([speak(texts[0], role, n), np.zeros(SR // 10, np.float32), speak(texts[1], role, n)])
+        else:
+            x = speak(text, role, n)
         j = judge(segs, x, SR)
+        if j["extra"]:
+            shorter = cut(x, j["end"])
+            if len(shorter) < len(x):
+                x, j = shorter, {**judge(segs, shorter, SR), "cut": True}
         doubt = j.pop("doubt")
         takes.append((sum(min(20, d[3]) for d in doubt.values()) + 5 * j["extra"] + 60 * max(0, j["off"] - 0.03), x,
                       {"text": text, **j, "doubt": list(doubt.values())}))
