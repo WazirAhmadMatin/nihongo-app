@@ -19,6 +19,9 @@ function lastChange() {
   return learnedAt
 }
 
+// Something was learned since then: an answer from that time may be out of date
+export const changedSince = at => at <= lastChange()
+
 // at: when the question was sent (something learned while the answer was on its way isn't in it)
 export function keep(path, data, at) {
   if (!KEPT.includes(path)) return
