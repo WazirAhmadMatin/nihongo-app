@@ -1,4 +1,4 @@
-import { keep, studied } from './saved'
+import { changedSince, keep, studied } from './saved'
 
 const SERVER = import.meta.env.VITE_API_URL || 'http://localhost:8000'
 // Where questions go: the app's own address online (see vite.config.js), the server itself locally
@@ -24,8 +24,24 @@ export async function savesDone(maxMs = 8000) {
 // Two parts of a screen asking the same thing at the same moment share one answer
 const asking = new Map()
 
+// Answers asked for before their screen is opened (api.soon): used once, within a few minutes, and only if
+// nothing was learned in between
+const FRESH = 5 * 60 * 1000
+const ahead = new Map()
+const useful = x => x && Date.now() - x.at < FRESH && !changedSince(x.at)
+function soon(path) {
+  if (useful(ahead.get(path))) return ahead.get(path).answer
+  const at = Date.now(), answer = req('GET', path)
+  ahead.set(path, { at, answer })
+  answer.catch(() => ahead.delete(path))
+  return answer
+}
+
 async function req(method, path, body) {
   if (method === 'GET') {
+    const x = ahead.get(path)
+    ahead.delete(path)
+    if (useful(x)) return x.answer
     if (!asking.has(path)) {
       const at = Date.now()
       const answer = send_(method, path).then(data => { keep(path, data, at); return data }).finally(() => { if (asking.get(path) === answer) asking.delete(path) })
@@ -91,6 +107,7 @@ const put  = (path, body) => req('PUT',    path, body)
 const del  = (path)       => req('DELETE', path)
 
 export const api = {
+  soon,                                             // soon('/deck?limit=30'): ask now what a screen will ask later
   channelCheck: () => post('/channel/check'),
   channelPreview: () => get('/channel/preview'),
   // words

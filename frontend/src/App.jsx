@@ -5,6 +5,7 @@ import { resetVisit } from './visit'
 import './home/onboard.css'          // JoinGate's: styles stay in the first file so their order never changes
 import { api } from './api'
 import { saved } from './saved'
+import { fontsFor } from './fonts/ahead'
 import { LangContext, useDocumentLang, LANGS } from './i18n'
 import { MeContext } from './levels'
 import HomeScreen  from './tabs/HomeScreen'
@@ -177,11 +178,12 @@ export default function App() {
     const quiet = () => {}
     const id = later(async () => {
       for (const load of [() => import('./tabs/LearnTab'), () => import('./tabs/ReviewTab'), () => import('./tabs/QuizTab'), () => import('./tabs/WordsTab'), () => import('./tabs/MeTab'), () => import('./tabs/GrammarTab'), () => import('./tabs/KanjiTab'), preloadPages]) load().catch(quiet)
+      // Today's reviews, the likely next tap, with the font of the first cards
+      if (me.today?.due + me.today?.new > 0 && !me.kana?.first) api.soon('/deck?limit=30').then(({ items: [a, b] }) => { fontsFor([a?.word?.kanji, b?.word?.kanji], 600); fontsFor(a?.word?.example_jp, 400) }).catch(quiet)
       for (const [path, ask] of [['/learn', api.learn], ['/stats', api.stats], ['/words?mine=1&limit=30&offset=0', () => api.words({ mine: true, limit: 30 })],
         ['/leaderboard', api.leaderboard]]) if (!saved(path)) await ask().catch(quiet)
-      // The grammar lesson of today's path, and the font of the grammar letters
-      document.fonts?.load("20px 'Klee App'", '文').catch(quiet)
-      if (!me.grammar?.today) import('./grammar/ahead').then(m => m.lessonAhead(me.grammar?.next?.id)).catch(quiet)
+      // The grammar lesson of today's path
+      if (!me.grammar?.today && !me.home?.onboard) import('./grammar/ahead').then(m => m.lessonAhead(me.grammar?.next?.id)).catch(quiet)
     })
     return () => (window.cancelIdleCallback || clearTimeout)(id)
   }, [up])

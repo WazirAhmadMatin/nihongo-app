@@ -1,24 +1,33 @@
-"""The app's Japanese font, made small: Klee One cut down to the characters of the grammar course's letters
-(klee-a: one file instead of the 20 or more pieces Google Fonts splits it into) and of the other N5 and N4 grammar
-pages (klee-b, only what klee-a lacks). Any other character still comes from Google Fonts (index.html).
-Run it again after a change in data/grammar: a new character works without it, only slower.
+"""The app's Japanese font (Klee One, a textbook-style 教科書体 face), cut into small files that the app serves itself.
+Google Fonts' own cut follows how common a character is on the web, so a screen of ours needed up to 25 files, a list
+of 59 kB and two more servers. Ours follows how the app teaches: one file with the kana, then the kanji in the order
+learners meet them (N5 words, the grammar letters, N4 …), SIZE to a file. A phone fetches only the files a screen needs.
+Covered: every character of the app's content and JIS level 1; a rarer one shows in the phone's own font.
+Run it again only when new content brings kanji outside of that (it says how many it covers).
 Usage: python tools/build_app_fonts.py <folder with KleeOne-Regular.ttf and KleeOne-SemiBold.ttf>
 Font: https://github.com/fontworks-fonts/Klee (SIL Open Font License 1.1, frontend/src/fonts/OFL.txt). Needs fonttools, brotli.
 """
-import json, os, re, sys
+import glob, json, os, re, sys
 from fontTools import subset
 from fontTools.ttLib import TTFont
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "backend"))
-import grammar
+ROOT = os.path.join(os.path.dirname(__file__), "..")
+sys.path.insert(0, os.path.join(ROOT, "backend"))
+import grammar, vocab
 
-OUT = os.path.join(os.path.dirname(__file__), "..", "frontend", "src", "fonts")
-JAPANESE = re.compile(r"[\u3000-\u30ff\u4e00-\u9fff\uff01-\uff5e]")
-used = lambda content: set(JAPANESE.findall(json.dumps(content, ensure_ascii=False)))
+OUT = os.path.join(ROOT, "frontend", "src", "fonts")
+SIZE = 80
+KANJI = re.compile(r"[\u3400-\u9fff\uf900-\ufaff]")
+kanji = lambda content: KANJI.findall(json.dumps(content, ensure_ascii=False))
 
-letters = used(grammar.LETTERS) | {chr(c) for c in (*range(0x3041, 0x3097), *range(0x30A1, 0x30FD))}
-ids = [i for L in grammar.LESSONS if L["level"] in ("N5", "N4") for i in L["points"]]
-pages = used([[grammar.BY_ID[i], grammar.PRACTICE.get(i)] for i in ids])
+words = lambda level, key: [w.get(key) for w in vocab.WORDS if w["level"] == level]
+content = [json.load(open(f, encoding="utf-8")) for f in sorted(glob.glob(os.path.join(ROOT, "backend", "data", "*.json")))]
+jis1 = "".join(bytes((a, b)).decode("shift_jis", "ignore") for a in range(0x88, 0x99) for b in range(0x40, 0xFD))
+in_order = [words("N5", "kanji"), grammar.LETTERS, words("N5", "example_jp"), words("N4", "kanji"), words("N4", "example_jp"),
+            *(words(lv, "kanji") for lv in ("N3", "N2", "N1")), [vocab.WORDS, grammar.BY_ID, content], jis1]
+order = list(dict.fromkeys(c for part in in_order for c in kanji(part)))
+used = set(json.dumps([vocab.WORDS, grammar.BY_ID, content], ensure_ascii=False)) | {chr(c) for c in range(0xFF01, 0xFF5F)}
+kana = {chr(c) for c in (*range(0x20, 0x7F), *range(0x3041, 0x3097), *range(0x30A1, 0x30FD))} | set("　、。「」『』々〜！？（）：…・“”‘’–—")
 
 
 def ranges(chars) -> str:
@@ -32,19 +41,29 @@ def ranges(chars) -> str:
     return ",".join(f"U+{a:X}" + (f"-{b:X}" if b > a else "") for a, b in out)
 
 
-css = ["/* Written by tools/build_app_fonts.py */"]
-for name, chars in (("klee-a", letters), ("klee-b", pages - letters)):
-    for style, weight in (("Regular", 400), ("SemiBold", 600)):
-        font = TTFont(os.path.join(sys.argv[1], f"KleeOne-{style}.ttf"))
-        chars = chars & {chr(c) for c in font.getBestCmap()}
-        s = subset.Subsetter(subset.Options())
+for old in glob.glob(os.path.join(OUT, "klee-*.woff2")):
+    os.remove(old)
+total, css = 0, {"kana": [], "kanji": []}
+for style, weight in (("Regular", 400), ("SemiBold", 600)):
+    source = os.path.join(sys.argv[1], f"KleeOne-{style}.ttf")
+    has = {chr(c) for c in TTFont(source).getBestCmap()}
+    known = [c for c in order if c in has]
+    signs = {c for c in used & has if not KANJI.match(c)} - kana     # arrows, circled numbers, wide letters …
+    files = [("kana", kana & has), ("signs", signs)] + [(f"{n // SIZE + 1:02}", set(known[n:n + SIZE])) for n in range(0, len(known), SIZE)]
+    for name, chars in files:
+        font = TTFont(source)
+        s = subset.Subsetter(subset.Options(hinting=False, layout_features=["kern", "liga", "ccmp", "mark", "mkmk"]))
         s.populate(text="".join(chars))
         s.subset(font)
         font.flavor = "woff2"
-        path = os.path.join(OUT, f"{name}-{weight}.woff2")
+        path = os.path.join(OUT, f"klee-{name}-{weight}.woff2")
         font.save(path)
-        print(os.path.basename(path), len(chars), "characters", os.path.getsize(path) // 1024, "kB")
-        css.append(f"@font-face{{font-family:'Klee App';font-weight:{weight};font-display:swap;"
-                   f"src:url('./{name}-{weight}.woff2') format('woff2');unicode-range:{ranges(chars)}}}")
-with open(os.path.join(OUT, "klee.css"), "w", encoding="utf-8") as f:
-    f.write("\n".join(css) + "\n")
+        total += os.path.getsize(path)
+        css["kana" if name == "kana" else "kanji"].append(
+            f"@font-face{{font-family:'Klee App';font-weight:{weight};font-display:swap;"
+            f"src:url('./klee-{name}-{weight}.woff2') format('woff2');unicode-range:{ranges(chars)}}}")
+    print(weight, len(known), "kanji of", len(order), "in", len(files) - 2, "files")
+for name, rules in css.items():
+    with open(os.path.join(OUT, f"{name}.css"), "w", encoding="utf-8") as f:
+        f.write("/* Written by tools/build_app_fonts.py */\n" + "\n".join(rules) + "\n")
+print(total // 1024, "kB in all")

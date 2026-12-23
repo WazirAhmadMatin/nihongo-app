@@ -53,7 +53,7 @@ function backTexture(m) {
     const pad = (x, y, rx, ry) => { g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); g.fill() }
     pad(c, c + 30, 62, 50)
     pad(c - 70, c - 40, 24, 30); pad(c - 26, c - 82, 24, 30); pad(c + 26, c - 82, 24, 30); pad(c + 70, c - 40, 24, 30)
-    g.font = '600 46px "Klee One", "Hiragino Mincho ProN", serif'
+    g.font = '600 46px "Klee App", "Hiragino Mincho ProN", serif'
     g.textAlign = 'center'
     g.fillText('よくできました', c, c + 150)
   })
