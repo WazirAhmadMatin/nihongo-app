@@ -8,8 +8,11 @@ import { forget, tidy } from './saved'
 import { isStaleChunk, reloadForUpdate } from './update'
 import '@fontsource-variable/vazirmatn'
 import '@fontsource-variable/fredoka'
-import './fonts/klee.css'
+import './fonts/kana.css'
 import './index.css'
+
+// The kanji of the Japanese font: a list of many small files, fetched beside the app and not before it
+import('./fonts/kanji.css').catch(() => {})
 
 tidy()
 

@@ -25,8 +25,9 @@ kana course, kanji section, IT Japanese). Users must join the channel @NihongoLa
   Tables are created only in `userdb.py`: a cold start skips the set-up while that file is unchanged.
   The app asks its own address (`/api/…`, rewritten to the backend in `frontend/vercel.json`), and
   `frontend/src/saved.js` keeps each screen's last answer on the phone, shown at once and then refreshed.
-  Klee One comes from two small files of our own (`frontend/src/fonts`, `tools/build_app_fonts.py`, run it again after
-  grammar changes); other characters still load from Google Fonts, in many pieces.
+  Klee One is served by the app in small files, kana first, then kanji in the order learners meet them
+  (`frontend/src/fonts`, `tools/build_app_fonts.py`, run it again if content brings rarer kanji). What a tap will need is
+  asked for early: `api.soon(path)` (dropped once something is learned), `fontsFor`, `grammar/ahead.js`.
 - Channel posts open the app on their word or kanji (`?startapp=w_<id>` / `k_<hex>`) once the bot has a main Mini App.
 - Vocabulary: `backend/data/jlpt_vocab.sqlite` (read-only, shipped with the backend).
 - Voices: Style-Bert-VITS2 in GitHub Actions ("Voices (natural)" workflow, `voices-sbv2.yml`).

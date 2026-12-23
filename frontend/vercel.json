@@ -32,7 +32,7 @@
       ]
     },
     {
-      "source": "/grammar_audio/(.*).m4a",
+      "source": "/(grammar_audio|kana_audio)/(.*).m4a",
       "headers": [
         {
           "key": "Cache-Control",
@@ -41,7 +41,16 @@
       ]
     },
     {
-      "source": "/((?!assets/|it_audio/|api/|grammar_audio/.*\\.m4a).*)",
+      "source": "/(kanji/.*|cat-loading.webp)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/((?!assets/|it_audio/|api/|kanji/|cat-loading\\.webp|(?:grammar|kana)_audio/.*\\.m4a).*)",
       "headers": [
         {
           "key": "Cache-Control",

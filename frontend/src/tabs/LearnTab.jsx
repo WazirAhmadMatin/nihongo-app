@@ -3,6 +3,7 @@
 import { useEffect } from 'react'
 import { api } from '../api'
 import { saved, useSaved } from '../saved'
+import { fontsFor } from '../fonts/ahead'
 import { useT } from '../i18n'
 import { useMe } from '../levels'
 import { titleOf } from '../grammar/strings'
@@ -33,8 +34,14 @@ export default function LearnTab({ onOpen }) {
   const { me } = useMe()
   const s = LS[lang]
   const { data: road, err, load } = useSaved('/learn', api.learn)
-  // the heaviest course, asked for while the learner is choosing
-  useEffect(() => { if (!saved('/grammar', true)) api.grammar().catch(() => {}) }, [])
+  // what the courses show first, asked for while the learner is choosing
+  useEffect(() => {
+    const ask = path => (saved(path, true) ? Promise.reject() : api.soon(path))
+    ask('/grammar').then(o => fontsFor(o.levels.find(L => L.lessons.some(x => x.id === o.next))?.letter?.parts, 400)).catch(() => {})
+    ask('/kanji').catch(() => {})
+    if (me?.kanji?.lesson_open) api.soon('/kanji/lesson').catch(() => {})
+    if (me?.kana && !me.kana.reads) ask('/kana').catch(() => {})
+  }, [])
   const next = me && nextLesson(me, s, lang)
   const courses = [
     { id: 'grammar', glyph: '文', name: s.grammar, n: road?.grammar, have: road?.grammar.done, sub: r => s.lessons(r.grammar.level, num(r.grammar.done), num(r.grammar.total)) },
