@@ -39,4 +39,4 @@ jobs:
       - run: |
           cd r && git config user.name voices-bot && git config user.email voices-bot@users.noreply.github.com
           git checkout --orphan voices-samples-zonos && git rm -rfq --cached . && mkdir zonos && cp /tmp/out/*.m4a zonos/
-          git add zonos && git commit -qm "ZONOS3-Mini samples" && git push -qf origin voices-samples-zonos
+          git add --sparse zonos && git commit -qm "ZONOS3-Mini samples" && git push -qf origin voices-samples-zonos
