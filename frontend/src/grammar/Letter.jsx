@@ -1,5 +1,5 @@
-// A level's lessons as one letter that fills in as they are finished: the grammar of the next lesson is missing from
-// its part, and the parts after it are still too faint to read. A tap on known grammar opens its page, a tap on a part
+// A level's lessons as one letter that fills in as they are finished. Each part is a numbered lesson: the grammar of the
+// next one is missing from its part, and the text of the parts after it is still too faint to read. A tap on known grammar opens its page, a tap on a part
 // brings up its lesson at the foot. Text: data/grammar/letters.
 import { useEffect, useRef, useState } from 'react'
 import { useT } from '../i18n'
@@ -26,11 +26,11 @@ export default function Letter({ level, next, go }) {
   useEffect(() => {                                         // runs again when the result of a lesson arrives
     const now = seen[level.level] ? written.filter(id => !seen[level.level].includes(id)) : []
     seen[level.level] = written
-    const to = now[0] || at
-    if (now.length) { setFresh(now); setAt(to) }
-    paper.current.querySelector(`[data-part="${to}"]`)?.scrollIntoView({ block: 'center' })
+    if (!now.length) return                                 // the page opens at its top, where the letter is explained
+    setFresh(now); setAt(now[0])
+    paper.current.querySelector(`[data-part="${now[0]}"]`)?.scrollIntoView({ block: 'center' })
   }, [written.length])
-  const L = lessons.find(x => x.id === at)
+  const noOf = id => lessons.findIndex(x => x.id === id) + 1
   const known = written.includes(at)
   const part = letter.parts[at]
   const pick = id => { if (id !== at) { haptic('tap'); voice.stop(); setAt(id) } }
@@ -39,44 +39,48 @@ export default function Letter({ level, next, go }) {
     <div className="lt">
       <header className="lt-top">
         <h1>{lang === 'fa' ? letter.title_fa : letter.title_en}</h1>
-        <span>{written.length === lessons.length ? s.letterDone : s.written(num(written.length), num(lessons.length))}</span>
+        <p>{written.length === lessons.length ? s.letterDone : s.letterIs}</p>
+        <div className="lt-count"><i aria-hidden="true"><i style={{ width: `${100 * written.length / lessons.length}%` }} /></i>
+          <span>{s.progress(num(written.length), num(lessons.length))}</span></div>
       </header>
       <div className="lt-paper" ref={paper}>
-        {lessons.map(x => <Part key={x.id} lesson={x} segs={letter.parts[x.id].segs} on={x.id === at} fresh={fresh.includes(x.id)}
-          look={written.includes(x.id) ? 'known' : x.id === at || x.id === next ? 'next' : 'faint'} onPick={() => pick(x.id)} />)}
+        {lessons.map((x, i) => <Part key={x.id} lesson={x} no={i + 1} segs={letter.parts[x.id].segs} on={x.id === at} fresh={fresh.includes(x.id)}
+          look={written.includes(x.id) ? 'known' : x.id === next ? 'next' : 'faint'} onPick={() => pick(x.id)} />)}
       </div>
       <div className="k-actionbar lt-foot">
-        <div className="lt-about">
-          <div>
-            <b>{titleOf(L, lang)}{L.extra && <ExtraDot />}</b>
-            <p dir={lang === 'fa' ? 'rtl' : 'ltr'}>{known ? (lang === 'fa' ? part.fa : part.en) : s.letterHint}</p>
-          </div>
-          {known && voice.can && <button type="button" className={`icon-btn ${voice.now === 0 ? 'is-on' : ''}`} aria-label={s.hear}
+        {known && <div className="lt-about">
+          <p dir={lang === 'fa' ? 'rtl' : 'ltr'}>{lang === 'fa' ? part.fa : part.en}</p>
+          {voice.can && <button type="button" className={`icon-btn ${voice.now === 0 ? 'is-on' : ''}`} aria-label={s.hear}
             onClick={() => { haptic('tap'); voice.play([{ jp: part.segs.map(x => x[0]).join('') }]) }}><Icon name="sound" size={20} /></button>}
-        </div>
-        {here && (at === here || fresh.includes(at)) ? <button className="btn" onClick={() => go(here)}>{s.writeNext}</button>
-          : <button className={known ? 'btn-plain' : 'btn'} onClick={() => go(at)}>{known ? s.readAgain : s.writePart}</button>}
+        </div>}
+        {here && (at === here || fresh.includes(at)) ? <button className="btn" onClick={() => go(here)}>{s.startNo(num(noOf(here)))}</button>
+          : <button className={known ? 'btn-plain' : 'btn'} onClick={() => go(at)}>{(known ? s.againNo : s.startNo)(num(noOf(at)))}</button>}
       </div>
     </div>
   )
 }
 
-function Part({ lesson, segs, look, on, fresh, onPick }) {
-  const { lang } = useT()
+function Part({ lesson, no, segs, look, on, fresh, onPick }) {
+  const { lang, num } = useT()
   const s = GS[lang] || GS.en
   const text = ([t, r], i) => (r ? <ruby key={i}>{t}<rt>{r}</rt></ruby> : <span key={i}>{t}</span>)
-  if (look === 'faint') return <button type="button" className="lt-part is-faint" data-part={lesson.id} onClick={onPick} aria-label={titleOf(lesson, lang)}>
-    <span className="jp" lang="ja" dir="ltr" aria-hidden="true">{segs.map(text)}</span></button>
   const point = id => lesson.points.find(p => p.id === id)
   function open(e, id) {
     e.stopPropagation(); haptic('tap')
     lookUp({ kind: 'grammar', id, label: patternOf(point(id), lang) })
   }
   return (
-    <p className={`lt-part jp is-${look} ${on ? 'is-on' : ''} ${fresh ? 'is-fresh' : ''}`} lang="ja" dir="ltr" data-part={lesson.id} onClick={onPick}>
-      {segs.map((x, i) => (!x[2] ? text(x, i)
-        : look === 'known' ? <button key={i} type="button" className="lt-g" style={{ '--i': i }} onClick={e => { onPick(); open(e, x[2]) }}>{text(x, i)}</button>
-          : <span key={i} className="lt-gap" role="img" aria-label={s.gap}><span aria-hidden="true">{text(x, i)}</span></span>))}
-    </p>
+    <section className={`lt-part is-${look} ${on ? 'is-on' : ''} ${fresh ? 'is-fresh' : ''}`} data-part={lesson.id} onClick={onPick}>
+      <button type="button" className="lt-head" aria-pressed={on}>
+        <i className="lt-no">{look === 'known' ? <Icon name="check" size={16} /> : num(no)}</i>
+        <span><small>{s.lesson(num(no))}{look !== 'faint' && ` · ${look === 'known' ? s.isDone : s.upNext}`}</small>
+          <b>{titleOf(lesson, lang)}{lesson.extra && <ExtraDot />}</b></span>
+      </button>
+      <p className="jp" lang="ja" dir="ltr" aria-hidden={look === 'faint' || undefined}>
+        {segs.map((x, i) => (!x[2] || look === 'faint' ? text(x, i)
+          : look === 'known' ? <button key={i} type="button" className="lt-g" style={{ '--i': i }} onClick={e => { onPick(); open(e, x[2]) }}>{text(x, i)}</button>
+            : <span key={i} className="lt-gap" role="img" aria-label={s.gap}><span aria-hidden="true">{text(x, i)}</span></span>))}
+      </p>
+    </section>
   )
 }
