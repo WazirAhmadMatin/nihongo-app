@@ -99,7 +99,7 @@
 # G-N4-015
 面倒[めんどう]な{ことになる}よ。 | You'll get into trouble. | توی دردسر می‌افتی. | tatoeba 80195 bunbuku, CK
 私[わたし]は今夜[こんや]話[はな]す{ことになって}いる。 | I'm due to speak tonight. | قرار است امشب من صحبت کنم. | tatoeba 156898 bunbuku, CK
-いつ船[せん]が出[で]る{ことになっ}てるの？ | When is the ship leaving? | قرار است کشتی کی حرکت کند؟ | tatoeba 4836737 Ako, ddnktr
+いつ船[ふね]が出[で]る{ことになっ}てるの？ | When is the ship leaving? | قرار است کشتی کی حرکت کند؟ | tatoeba 4836737 Ako, ddnktr
 そこに行[い]くには、かなり歩[ある]く{ことになる}よ。 | You have to walk a long way to get there. | برای رسیدن به آنجا باید خیلی پیاده بروی. | tatoeba 9780631 bunbuku, CK
 どうしてそんな{ことになった}の？ | How did that happen? | چرا این‌طور شد؟ | tatoeba 11294717 small_snow, CK
 こんな{ことになる}なんて、思[おも]ってもみなかった。 | I never thought it would happen. | اصلاً فکرش را هم نمی‌کردم این‌طور بشود. | tatoeba 10541587 small_snow, CK
@@ -116,7 +116,7 @@
 左[ひだり]に曲[ま]がる{と}、カフェがあるわ。 | Turn left, and you'll find the cafe. | به چپ که بپیچی، یک کافه هست. | tatoeba 11065730 small_snow, sundown
 ここを押[お]す{と}、音[おと]が大[おお]きくなります。 | Press here to raise the volume. | اینجا را که فشار بدهید، صدا بلند می‌شود. | tatoeba 10996884 small_snow, CK
 父[ちち]は毎朝[まいあさ]起[お]きる{と}、新聞[しんぶん]を読[よ]みます。 | When my father gets up every morning, he reads the newspaper. | پدرم هر روز صبح که بیدار می‌شود، روزنامه می‌خواند. | tatoeba 10932044 bunbuku, end
-夜[よる]になる{と}、たくさんのホタルが見[み]れるよ。 | At night you can see lots of fireflies. | شب که می‌شود، می‌شود کلی کرم شب‌تاب دید. | tatoeba 10171350 small_snow, tsp_2
+ここから少[すこ]し西[にし]へ行[い]く{と}、海[うみ]があります。 | If you go a little west from here, you'll find the sea. | از اینجا که کمی به‌سمت غرب بروید، به دریا می‌رسید. | tatoeba 11021414 small_snow, Morg
 # G-N4-018
 安[やす]けれ{ば}、買[か]います。 | If it's cheap, I'll buy it. | اگر ارزان باشد، می‌خرم. | tatoeba 10982400 small_snow, CK
 時間[じかん]があれ{ば}、来[く]るよ。 | If he has time, he will come. | اگر وقت داشته باشد، می‌آید. | tatoeba 10637878 small_snow, CK
@@ -147,7 +147,7 @@
 たとえ雨[あめ]が降[ふ]っ{ても}、ハイキングに行[い]くつもりだよ。 | Even if it rains, we plan to go hiking. | حتی اگر باران بیاید، قصد داریم به کوه‌پیمایی برویم. | tatoeba 12757917 bunbuku, CK
 # G-N4-022
 行[い]きたい{ときに}行[い]きなさい。 | Go when you want. | هر وقت خواستی بروی، برو. | tatoeba 173406 tommy__san, CK
-来[こ]れない{時[とき]は}電話[でんわ]して。 | Call me if you can't come. | وقتی نمی‌توانی بیایی، زنگ بزن. | tatoeba 11420717 bunbuku, CK
+出[で]かける{ときは}、ドアに鍵[かぎ]をかけて下[くだ]さい。 | Please lock the door when you leave. | وقتی بیرون می‌روید، لطفاً در را قفل کنید. | tatoeba 147815 bunbuku, CK
 この本[ほん]は、小学生[しょうがくせい]の{時[とき]に}読[よ]んだよ。 | I read this book when I was in elementary school. | این کتاب را وقتی دبستانی بودم خواندم. | tatoeba 10574502 small_snow, CK
 時間[じかん]のある{ときは}何[なに]をしていますか。 | What do you do in your free time? | وقتی وقت دارید، چه کار می‌کنید؟ | tatoeba 1174353 bunbuku, CK
 人[ひと]のオフィスに入[はい]る{ときは}、まずノックしなくては。 | You're supposed to knock before you enter someone's office. | وقتی وارد دفتر کسی می‌شوی، اول باید در بزنی. | tatoeba 3460703 arnab, CK
