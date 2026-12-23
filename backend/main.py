@@ -9,7 +9,7 @@ Login:      Telegram Mini App initData, verified in auth.py
 import asyncio, hashlib, hmac, os, random, re
 from contextlib import asynccontextmanager
 from collections import defaultdict
-from typing import Optional
+from typing import Literal, Optional
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
@@ -1419,25 +1419,25 @@ def share_progress(uid: int = Depends(me)):
 
 @app.get("/mistakes")
 def repeated_mistakes(uid: int = Depends(me)):
-    """How many words and kanji this learner keeps getting wrong (the PDF's button in Words)."""
+    """How many words and kanji this learner keeps getting wrong (the PDF buttons in Words)."""
     found = mistakes.repeated(uid)
     return {"words": len(found["words"]), "kanji": len(found["kanji"]), "least": mistakes.LEAST}
 
 
 @app.post("/mistakes/pdf")
-def mistakes_pdf(uid: int = Depends(me)):
-    """The repeated mistakes with their meanings as a PDF: the bot sends it to the learner's own chat."""
-    found = mistakes.repeated(uid)
-    if not found["words"] and not found["kanji"]:
+def mistakes_pdf(part: Literal["words", "kanji"], uid: int = Depends(me)):
+    """The repeated mistakes with their meanings as a PDF, words or kanji: the bot sends it to the learner's own chat."""
+    found = mistakes.repeated(uid)[part]
+    if not found:
         raise HTTPException(404, "No repeated mistakes yet.")
     try:
-        sent = mistakes.send(uid, found)
+        sent = mistakes.send(uid, part, found)
     except OSError as e:                             # Telegram didn't take it (a blocked bot, no network)
         log.warning("mistakes pdf not sent: %s", e)
         sent = False
     if not sent:
         raise HTTPException(503, "Couldn't send the PDF. Open the bot's chat, press Start and try again.")
-    return {"ok": True, "words": len(found["words"]), "kanji": len(found["kanji"])}
+    return {"ok": True, "count": len(found)}
 
 
 @app.get("/bot/info")

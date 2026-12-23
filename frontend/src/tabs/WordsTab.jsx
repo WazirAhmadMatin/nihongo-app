@@ -33,31 +33,39 @@ function WordRow({ w, onDelete }) {
   )
 }
 
-// Words and kanji missed again and again: the bot sends them, with their meanings, as a PDF to your chat
+// Words and kanji missed again and again: the bot sends either list, with the meanings, as a PDF to your chat
 function MistakesPdf() {
-  const { t, serverMsg } = useT()
+  const { t } = useT()
   const [n, setN] = useState(null)
-  const [state, setState] = useState(null)        // null | 'busy' | 'sent'
-  const [err, setErr] = useState(null)
   useEffect(() => { api.mistakes().then(setN).catch(() => {}) }, [])       // the list below shows its own load error
   if (!n) return null
-  const what = [n.words && t('pdfWords', n.words), n.kanji && t('pdfKanji', n.kanji)].filter(Boolean).join(t('pdfAnd'))
-  if (!what) return <p className="note pdf-none">{t('pdfNone', n.least)}</p>
-  async function send() {
-    setState('busy'); setErr(null)
-    try { await api.mistakesPdf(); setState('sent') }
-    catch (e) { setErr(serverMsg(e.message)); setState(null) }
-  }
+  const parts = ['words', 'kanji'].filter(p => n[p])
+  if (!parts.length) return <p className="note pdf-none">{t('pdfNone', n.least)}</p>
   return (
     <section className="pdf-card">
       <b>{t('pdfTitle')}</b>
-      <p>{t('pdfSub', what, n.least)}</p>
-      {state === 'sent'
-        ? <p className="pdf-sent" role="status"><Icon name="check" size={18} /><span>{t('pdfSent')}</span>
-            <button className="btn-text" onClick={send}>{t('pdfAgain')}</button></p>
-        : <button className="btn-plain" onClick={send} disabled={state === 'busy'}><Icon name="send" size={18} />{t(state === 'busy' ? 'pdfSending' : 'pdfSend')}</button>}
-      {err && <p className="pdf-bad" role="alert">{err}</p>}
+      <p>{t('pdfSub', n.least)}</p>
+      {parts.map(p => <PdfButton key={p} part={p} n={n[p]} />)}
     </section>
+  )
+}
+
+function PdfButton({ part, n }) {
+  const { t, serverMsg } = useT()
+  const [state, setState] = useState(null)        // null | 'busy' | 'sent'
+  const [err, setErr] = useState(null)
+  async function send() {
+    setState('busy'); setErr(null)
+    try { await api.mistakesPdf(part); setState('sent') }
+    catch (e) { setErr(serverMsg(e.message)); setState(null) }
+  }
+  return (
+    <>
+      <button className="btn-plain" onClick={send} disabled={state === 'busy'}>
+        <Icon name={state === 'sent' ? 'check' : 'send'} size={18} />{state === 'busy' ? t('pdfSending') : t(`pdf_${part}`, n)}</button>
+      {state === 'sent' && <p className="pdf-sent" role="status">{t('pdfSent')}</p>}
+      {err && <p className="pdf-bad" role="alert">{err}</p>}
+    </>
   )
 }
 

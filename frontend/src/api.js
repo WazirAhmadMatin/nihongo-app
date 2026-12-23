@@ -102,9 +102,9 @@ export const api = {
   grade:       (word_id, grade, results = null) => post('/review/grade', { word_id, grade, results }),
   addReview:   (word_id, tomorrow = false) => post('/review/add', { word_id, tomorrow }),
 
-  // words and kanji missed again and again: how many, and the bot sends them as a PDF
+  // words and kanji missed again and again: how many, and the bot sends either as a PDF
   mistakes:    () => get('/mistakes'),
-  mistakesPdf: () => post('/mistakes/pdf'),
+  mistakesPdf: (part) => post(`/mistakes/pdf?part=${part}`),   // 'words' or 'kanji'
 
   // personal words
   addMyWord:   (word, reading, meaning)  => post('/mywords', { word, reading, meaning }),

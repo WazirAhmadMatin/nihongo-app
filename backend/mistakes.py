@@ -1,9 +1,9 @@
-"""The words and kanji a learner keeps getting wrong, as a PDF the bot sends to their own chat.
+"""The words and kanji a learner keeps getting wrong, as PDFs the bot sends to their own chat: one of words, one of kanji.
 
 repeated()  what counts: answered wrong at least twice (reviews, quizzes and the bot's polls together), the most
             missed first. One that is mastered since (a card three weeks or more away, last answer right) is left out.
-render()    the PDF, A4: every word with its reading and meaning, every kanji with its readings and meaning,
-            and how often each was missed. In Persian it runs right to left, Persian meaning first.
+render()    one PDF, A4: every word (or every kanji) with its readings and meaning, and how often it was missed.
+            In Persian it runs right to left, Persian meaning first.
 send()      the bot sends it as a file, ready to save or print.
 """
 import os
@@ -20,10 +20,10 @@ QUIZ_KEY = "kanji_missed:"                      # counters: wrong answers in kan
 FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "fonts")
 
 TEXT = {
-    "en": {"title": "Words and kanji to work on", "words": "Words", "kanji": "Kanji",
+    "en": {"words": "Words to work on", "kanji": "Kanji to work on",
            "sub": "Missed {least} times or more, the most missed first", "times": "missed {n} times", "page": "{a}/{b}",
            "caption": "Your repeated mistakes: {what}. Save it or print it, and go over a few every day."},
-    "fa": {"title": "واژه‌ها و کانجی‌هایی که باید تمرین کنید", "words": "واژه‌ها", "kanji": "کانجی‌ها",
+    "fa": {"words": "واژه‌هایی که باید تمرین کنید", "kanji": "کانجی‌هایی که باید تمرین کنید",
            "sub": "{least} بار یا بیشتر اشتباه جواب داده‌اید؛ پراشتباه‌ترین‌ها اول آمده‌اند", "times": "{n} بار اشتباه", "page": "{a} از {b}",
            "caption": "اشتباه‌های تکراری شما: {what}. فایل را ذخیره یا چاپ کنید و هر روز چندتا را مرور کنید."},
 }
@@ -86,12 +86,11 @@ def _day(d: date, lang: str) -> str:
     return f"{_num(day, lang)} {MONTHS_FA[m - 1]} {_num(y, lang)}"
 
 
-def summary(found: dict, lang: str) -> str:
-    """12 words and 3 kanji"""
-    w, k = len(found["words"]), len(found["kanji"])
+def summary(part: str, n: int, lang: str) -> str:
+    """12 words, or 3 kanji"""
     if lang == "fa":
-        return " و ".join(f"{_num(n, lang)} {name}" for n, name in ((w, "واژه"), (k, "کانجی")) if n)
-    return " and ".join(f"{n} {name}" for n, name in ((w, "word" if w == 1 else "words"), (k, "kanji")) if n)
+        return f"{_num(n, lang)} {'واژه' if part == 'words' else 'کانجی'}"
+    return f"{n} {'kanji' if part == 'kanji' else 'word' if n == 1 else 'words'}"
 
 
 def _meanings(en: str, fa: str, lang: str) -> tuple[str, str]:
@@ -106,16 +105,17 @@ def _kun(r: str) -> str:
     return f"{stem}({tail})" if tail else stem
 
 
-def _rows(found: dict, lang: str) -> dict:
-    """{"words"/"kanji": [(Japanese, reading lines, meaning, small meaning, times)]}"""
-    words = [(w["kanji"], [w["reading"]] if w["reading"] and w["reading"] != w["kanji"] else [],
-              *_meanings(w["english"], w.get("persian"), lang), n) for w, n in found["words"]]
+def _rows(part: str, found: list, lang: str) -> list:
+    """[(Japanese, reading lines, meaning, small meaning, times)]"""
+    if part == "words":
+        return [(w["kanji"], [w["reading"]] if w["reading"] and w["reading"] != w["kanji"] else [],
+                 *_meanings(w["english"], w.get("persian"), lang), n) for w, n in found]
     chars = []
-    for ch, n in found["kanji"]:
+    for ch, n in found:
         d = kanji.info(ch, full=False)
         chars.append((ch, ["　".join(filter(None, ("、".join(d["on"][:4]), "、".join(dict.fromkeys(map(_kun, d["kun"][:5]))))))],
                       *_meanings(d["kw"], d["fa"], lang), n))
-    return {"words": words, "kanji": chars}
+    return chars
 
 
 # ── The PDF ───────────────────────────────────────────────────────────────────
@@ -124,7 +124,8 @@ LEFT, RIGHT, BOTTOM = 16, 194, 279              # mm on an A4 page (210 × 297)
 JP_W, TIMES_W, GAP = 62, 30, 5
 
 
-def render(found: dict, lang: str, day: date) -> bytes:
+def render(part: str, found: list, lang: str, day: date) -> bytes:
+    """part: "words" or "kanji"; found: that list of repeated()"""
     from fpdf import FPDF                       # slow to load, and only this needs it
 
     t = TEXT[lang]
@@ -139,7 +140,7 @@ def render(found: dict, lang: str, day: date) -> bytes:
     pdf.add_font("jp", "", os.path.join(FONTS, "KleeOne-SemiBold.ttf"))
     pdf.set_fallback_fonts(["jp", "ui"], exact_match=False)
     pdf.set_text_shaping(True)
-    pdf.set_title(t["title"])
+    pdf.set_title(t[part])
     pdf.set_lang(lang)
     pdf.add_page()
 
@@ -151,9 +152,9 @@ def render(found: dict, lang: str, day: date) -> bytes:
         return pdf.multi_cell(w, h, s, align=align, dry_run=dry, output="HEIGHT", new_x="LEFT", new_y="NEXT")
 
     width = RIGHT - LEFT
-    y = 16 + text(LEFT, 16, width, 10, t["title"], style="B", size=19, align=start)
-    y += text(LEFT, y, width, 6, f"{summary(found, lang)}  ·  {_day(day, lang)}", size=11, align=start)
-    y += text(LEFT, y, width, 6, t["sub"].format(least=_num(LEAST, lang)), size=9.5, color=HINT, align=start)
+    y = 16 + text(LEFT, 16, width, 10, t[part], style="B", size=19, align=start)
+    y += text(LEFT, y, width, 6, f"{summary(part, len(found), lang)}  ·  {_day(day, lang)}", size=11, align=start)
+    y += text(LEFT, y, width, 6, t["sub"].format(least=_num(LEAST, lang)), size=9.5, color=HINT, align=start) + 5
 
     mid_w = width - JP_W - TIMES_W - 2 * GAP
     jp_x, mid_x, times_x = ((RIGHT - JP_W, LEFT + TIMES_W + GAP, LEFT) if fa
@@ -169,24 +170,16 @@ def render(found: dict, lang: str, day: date) -> bytes:
         text(times_x, y + 0.6, TIMES_W, 6, t["times"].format(n=_num(n, lang)), size=9.5, color=ACCENT, align=end, dry=dry)
         return max(left, mid + 0.6)
 
-    for part, rows in _rows(found, lang).items():
-        if not rows:
-            continue
-        big = 16 if part == "words" else 26
-        if y + 40 > BOTTOM:
+    big = 16 if part == "words" else 26
+    for r in _rows(part, found, lang):
+        h = row(*r, big, y, dry=True) + 4.5
+        if y + h > BOTTOM:
             pdf.add_page()
-            y = 10
-        y += 6
-        y += text(LEFT, y, width, 8, t[part], style="B", size=14, align=start) + 1
-        for r in rows:
-            h = row(*r, big, y, dry=True) + 4.5
-            if y + h > BOTTOM:
-                pdf.add_page()
-                y = 16
-            pdf.set_draw_color(*LINE)
-            pdf.line(LEFT, y, RIGHT, y)
-            row(*r, big, y + 2.5)
-            y += h
+            y = 16
+        pdf.set_draw_color(*LINE)
+        pdf.line(LEFT, y, RIGHT, y)
+        row(*r, big, y + 2.5)
+        y += h
 
     for p in range(1, pdf.pages_count + 1):     # last: only now is the number of pages known
         pdf.page = p
@@ -195,12 +188,12 @@ def render(found: dict, lang: str, day: date) -> bytes:
     return bytes(pdf.output())
 
 
-def caption(found: dict, lang: str) -> str:
-    return TEXT[lang]["caption"].format(what=summary(found, lang))
+def caption(part: str, n: int, lang: str) -> str:
+    return TEXT[lang]["caption"].format(what=summary(part, n, lang))
 
 
-def send(uid: int, found: dict) -> bool:
+def send(uid: int, part: str, found: list) -> bool:
     user = userdb.get_user(uid) or userdb.ensure_user(uid)
     lang, day = userdb.lang_of(user), userdb.today(user)
-    return share.send_file(user.get("chat_id") or uid, render(found, lang, day), caption(found, lang),
-                           f"nihongo-mistakes-{day.isoformat()}.pdf")
+    return share.send_file(user.get("chat_id") or uid, render(part, found, lang, day), caption(part, len(found), lang),
+                           f"nihongo-{part}-to-fix-{day.isoformat()}.pdf")

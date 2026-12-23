@@ -44,30 +44,33 @@ def test_a_word_mastered_since_is_left_out_until_missed_again(user):
     assert len(mistakes.repeated(uid)["words"]) == 1
 
 
-def test_the_bot_sends_the_pdf_to_your_chat(client, user, monkeypatch):
+def test_the_bot_sends_words_and_kanji_as_separate_pdfs(client, user, monkeypatch):
     uid, h = user
     sent = {}
     monkeypatch.setattr(share, "send_file", lambda chat, pdf, text, name: sent.update(chat=chat, pdf=pdf, text=text, name=name) or True)
-    assert client.post("/mistakes/pdf", headers=h).status_code == 404 and not sent
+    assert client.post("/mistakes/pdf?part=words", headers=h).status_code == 404 and not sent
+    assert client.post("/mistakes/pdf?part=all", headers=h).status_code == 422
     miss(uid, "N5-0002", 2)
     mine = userdb.add_my_word(uid, "猫舌 🐱", "ねこじた", "someone who can't eat <hot> food")
     miss(uid, mine["id"], 3)
-    for lang, says in (("en", "2 words"), ("fa", "۲ واژه")):
+    for _ in range(2):
+        userdb.grade(uid, "K:日", 0)
+    for lang, part, n, says in (("en", "words", 2, "2 words"), ("fa", "words", 2, "۲ واژه"),
+                                ("en", "kanji", 1, "1 kanji"), ("fa", "kanji", 1, "۱ کانجی")):
         userdb.update_settings(uid, lang=lang)
-        assert client.post("/mistakes/pdf", headers=h).json() == {"ok": True, "words": 2, "kanji": 0}
-        assert sent["chat"] == uid and sent["pdf"][:5] == b"%PDF-" and sent["name"].endswith(".pdf") and says in sent["text"]
+        assert client.post(f"/mistakes/pdf?part={part}", headers=h).json() == {"ok": True, "count": n}
+        assert sent["chat"] == uid and sent["pdf"][:5] == b"%PDF-" and part in sent["name"] and says in sent["text"]
 
     def blocked(*a):
         raise OSError("403")
     monkeypatch.setattr(share, "send_file", blocked)
-    assert client.post("/mistakes/pdf", headers=h).status_code == 503
+    assert client.post("/mistakes/pdf?part=kanji", headers=h).status_code == 503
 
 
 def test_a_long_list_runs_over_many_pages(user):
     import vocab
-    found = {"words": [(w, 3) for w in vocab.WORDS[:80]], "kanji": [(ch, 2) for ch in list(kanji.K)[:40]]}
-    for lang in ("en", "fa"):
-        pdf = mistakes.render(found, lang, dt.date(2026, 12, 23))
+    for lang, part, found in (("en", "words", [(w, 3) for w in vocab.WORDS[:80]]), ("fa", "kanji", [(ch, 2) for ch in list(kanji.K)[:60]])):
+        pdf = mistakes.render(part, found, lang, dt.date(2026, 12, 23))
         assert pdf.count(b"/Type /Page\n") >= 4
 
 
