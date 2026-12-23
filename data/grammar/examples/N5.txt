@@ -447,7 +447,7 @@
 映画[えいが]は{もう}始[はじ]まりましたか。 | Has the movie started yet? | فیلم شروع شده است؟ | tatoeba 189310 small_snow, CK
 {もう}食[た]べられません。 | I can't eat any more. | دیگر نمی‌توانم بخورم. | tatoeba 194062 bunbuku, CK
 {もう}電話[でんわ]したよ。 | I already called. | قبلاً زنگ زده‌ام. | tatoeba 11384786 small_snow, CK
-{もう}行[い]かないと。 | I have to go now. | دیگر باید بروم. | tatoeba 194212 bunbuku, CK
+彼[かれ]は{もう}ここには{いない}。 | He is no longer here. | او دیگر اینجا نیست. | tatoeba 110636 bunbuku, CK
 この本[ほん]は{もう}読[よ]んだんでしょ？ | You've already read this book, right? | این کتاب را قبلاً خوانده‌ای، نه؟ | tatoeba 11619812 small_snow, CK
 出[で]てけ！お前[まえ]なんかと{もう}話[はな]したくない。 | Get out! I don't want to talk to you anymore! | برو بیرون! دیگر نمی‌خواهم با تو حرف بزنم. | tatoeba 11563381 small_snow, Hybrid
 スタジアムについた時[とき]には、試合[しあい]は{もう}始[はじ]まっていた。 | When we arrived at the stadium, the game had already started. | وقتی به استادیوم رسیدم، مسابقه شروع شده بود. | tatoeba 214684 bunbuku, CK
@@ -494,7 +494,7 @@
 店[みせ]にあるのはこれ{だけ}です。 | This is the only one in the store. | در مغازه فقط همین یکی هست. | tatoeba 11102013 small_snow, CK
 話[はなし]はそれ{だけ}？ | Is that all? | حرفت همین بود؟ | tatoeba 3507406 arnab, CK
 二[ふた]つ{だけ}だったよ。 | There were only two. | فقط دو تا بود. | tatoeba 10880137 small_snow, shekitten
-タマネギ{だけ}は食[た]べれないの。 | I can eat anything but onions. | فقط پیاز را نمی‌توانم بخورم. | tatoeba 159536 small_snow, CK
+週末[しゅうまつ]{だけ}ここにいます。 | I'm only here for the weekend. | فقط آخر هفته را اینجا هستم. | tatoeba 8587335 small_snow, CK
 もうちょっと{だけ}時間[じかん]くれない？ | Can you give me a little bit more time? | می‌شود فقط کمی دیگر وقت بدهی؟ | tatoeba 3154147 tommy_san, CK
 コーヒーにちょっと{だけ}シナモンを入[い]れてみな。 | Try adding a little cinnamon to your coffee. | فقط کمی دارچین در قهوه‌ات بریز. | tatoeba 11559534 small_snow, CK
 # G-N5-056
@@ -603,7 +603,7 @@
 # G-N5-069
 今[いま]電話[でんわ]中[ちゅう]な{んだ}。 | I'm on the phone right now. | آخر الان دارم تلفنی حرف می‌زنم. | tatoeba 11200497 bunbuku, CK
 これね、お気[き]に入[い]りな{んだ}。 | This is my favorite. | راستش این را خیلی دوست دارم. | tatoeba 11038425 small_snow, CK
-どうして来[こ]れない{んです}か？ | Why can't you come? | چرا نمی‌توانید بیایید؟ | tatoeba 11132484 small_snow, CK
+腕時計[うでどけい]が見[み]つからない{んです}。 | I can't find my watch. | ساعت مچی‌ام را پیدا نمی‌کنم. | tatoeba 77108 mookeee, CK
 ボストンの大学[だいがく]に行[い]く{んだ}。 | I'm going to college in Boston. | قرار است به دانشگاهی در بوستون بروم. | tatoeba 11485224 bunbuku, CK
 これどうやって食[た]べればいい{んです}か？ | How do I eat this? | این را چطور باید خورد؟ | tatoeba 4910795 tommy_san, CK
 ここボストンには、見[み]どころがたくさんある{んです}よ。 | There are many things to see here in Boston. | اینجا، بوستون، جای دیدنی زیاد دارد. | tatoeba 11673112 bunbuku, CK
