@@ -24,6 +24,8 @@ kana course, kanji section, IT Japanese). Users must join the channel @NihongoLa
   `userdb.fetch_ahead` (the same text and arguments are then answered from memory; `tests/test_speed.py` holds the limits).
   Tables are created only in `userdb.py`: a cold start skips the set-up while that file is unchanged.
   A cold start connects to Neon in a thread (`userdb._Start`) while the code loads; `GET /health` shows its steps (`boot.py`).
+  Above 225 MB Vercel adds the Python packages at every cold start (`packages_added` in `/health`): big files the server
+  doesn't read go in `excludeFiles` in `backend/vercel.json` (`.vercelignore` alone let the voice clips through).
   The app asks its own address (`/api/…`, rewritten to the backend in `frontend/vercel.json`), and
   `frontend/src/saved.js` keeps each screen's last answer on the phone, shown at once and then refreshed.
   Klee One is served by the app in small files, kana first, then kanji in the order learners meet them
