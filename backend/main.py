@@ -6,6 +6,8 @@ Vocabulary: data/jlpt_vocab.sqlite (read-only, JLPT N5–N1)   → vocab.py
 User data:  data/users.sqlite (progress, reviews, settings)   → userdb.py
 Login:      Telegram Mini App initData, verified in auth.py
 """
+import boot        # first: it times the start
+import userdb      # next: it connects to the database while the rest loads
 import asyncio, hashlib, hmac, os, random, re, time
 from contextlib import asynccontextmanager
 from collections import defaultdict
@@ -236,7 +238,8 @@ def health():
     return {"status": "ok", "words_loaded": len(WORDS), "dev_mode": DEV_MODE, "storage": storage,
             "bot_webhook_ready": bool(os.getenv("BOT_TOKEN") and os.getenv("CRON_SECRET")),
             # where the server and the database are: far apart, every question between them is slow
-            "server_region": os.getenv("VERCEL_REGION"), "db_region": userdb.region()}
+            "server_region": os.getenv("VERCEL_REGION"), "db_region": userdb.region(),
+            "start_ms": boot.report()}
 
 
 @app.get("/levels")
@@ -1504,3 +1507,5 @@ async def telegram_setup(request: Request, key: Optional[str] = None):
     return {"ok": True, "webhook": info.url, "pending_updates": info.pending_update_count,
             "menu_button": bot.WEBAPP_URL if bot.WEBAPP_URL.startswith("https://") else "not set (add WEBAPP_URL)"}
 
+
+boot.mark("loaded")
