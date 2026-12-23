@@ -1,0 +1,14 @@
+/* Pieces of the grammar lessons (Teach.jsx) */
+.p-phrase { display: inline-block; white-space: nowrap; }
+.p-card { position: relative; margin: 14px 0; padding: 22px 14px 18px; border-radius: 20px; background: var(--surface); border: 1px solid var(--edge-soft); text-align: center; }
+.p-card small { display: block; margin-top: 4px; color: var(--hint); font: 500 17px/1.6 var(--ui); }
+[lang="fa"] .p-card small { font-family: var(--fa); }
+@keyframes p-in { from { opacity: 0; } }
+.p-more { display: block; margin: 8px auto 0; }
+.p-deck-top { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+.p-sentence { display: grid; gap: 10px; justify-items: center; padding-top: 12px; animation: p-in .25s ease-out; }
+.p-sentence > p { width: 100%; font-size: clamp(21px, 6.2vw, 27px); line-height: 2; text-align: center; }
+.p-sentence small { margin: 0; min-height: 50px; color: var(--text); animation: p-in .25s ease-out; }
+.p-cover { min-height: 50px; padding: 8px 18px; border-radius: 14px; border: 2px dashed var(--edge); background: var(--sunken); color: var(--hint); font: 600 15px/1.5 var(--ui); }
+[lang="fa"] .p-cover { font-family: var(--fa); }
+@media (prefers-reduced-motion: reduce) { .p-sentence, .p-sentence small { animation: none; } }

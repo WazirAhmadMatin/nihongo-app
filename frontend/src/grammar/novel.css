@@ -1,0 +1,44 @@
+/* The N1 lessons as a novel: its pages (Novel.jsx), and the same paper, ink and red pencil in its lessons (Compare.jsx) */
+@import '../fonts/novel.css';
+:root:has(.is-novel) {
+  --bg: #f4ecdc; --surface: #fffaf0; --sunken: #eadfc9; --text: #2a2320; --hint: #6b5d50; --edge: #d8cbb2; --edge-soft: #e3d8c2;
+  --accent: #a62c1f; --accent-deep: #84210f; --accent-soft: #f6ddd3; --accent-text: #fff; --link: #a62c1f; --sun-soft: #f9dccb; --sky-soft: #eadfc9; --paper: #fffaf0;
+  --jp: 'Novel', 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', 'Klee App', serif;
+}
+[data-theme="dark"]:has(.is-novel) {
+  --bg: #1b1613; --surface: #28211c; --sunken: #342b24; --text: #f3e8d6; --hint: #b7a58f; --edge: #4a3e34; --edge-soft: #3b3129;
+  --accent: #ff9280; --accent-deep: #d8604c; --accent-soft: #4a2720; --accent-text: #2c0f09; --link: #ff9280; --sun-soft: #56291f; --sky-soft: #342b24; --paper: #28211c;
+}
+.is-novel mark { color: var(--accent); }
+
+.nv-top { display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 12px; }
+.nv-top p { grid-column: 1 / -1; } .nv-top span { color: var(--hint); font-size: 14.5px; }
+.nv-book { display: block; writing-mode: vertical-rl; width: 100%; height: clamp(300px, calc(100dvh - 430px), 500px); scroll-margin-top: 76px; margin: 10px 0 8px; overflow: auto hidden; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+  border-radius: 4px 14px 14px 4px; border: 1px solid var(--edge); background: var(--surface); box-shadow: 4px 4px 0 var(--bg), 5px 5px 0 var(--edge), 9px 9px 0 var(--bg), 10px 10px 0 var(--edge); }
+.nv-page { min-block-size: 100%; padding: 22px 20px; font: 600 20px/2.2 var(--jp); color: var(--text); }
+.nv-page + section { border-block-start: 1px dashed var(--edge); }
+.nv-page h2 { margin: 0; font: 600 22px/2 var(--jp); color: var(--accent); }
+.nv-page p { margin: 0; text-align: start; line-break: strict; }
+.nv-page rt { font: 500 .46em var(--jp); color: var(--hint); }
+.nv-g { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-position: right; text-underline-offset: 3px; cursor: pointer; }
+.nv-g:active { background: var(--accent-soft); }
+/* A blank manuscript sheet, its squares drawn in red as on 原稿用紙 */
+.nv-blank { display: grid; place-items: center; inline-size: 100%; block-size: 100%; --red: color-mix(in srgb, var(--accent) 26%, transparent);
+  background: linear-gradient(var(--red) 1px, transparent 1px) 0 0 / 100% 26px, linear-gradient(90deg, var(--red) 1px, transparent 1px) 0 0 / 34px 100%; }
+.nv-blank > div { writing-mode: horizontal-tb; display: grid; gap: 4px; max-width: 78%; padding: 16px 18px; border-radius: 14px; background: var(--surface); border: 1px solid var(--edge); text-align: center; }
+.nv-blank small { color: var(--accent); font: 600 15px/1.5 var(--ui); } .nv-blank b { font: 600 18px/1.5 var(--ui); }
+.nv-blank :lang(fa) { font-family: var(--fa); }
+.nv-page.is-fresh p { animation: nv-ink 1.6s ease-out both; }
+@keyframes nv-ink { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+@media (prefers-reduced-motion: reduce) { .nv-page.is-fresh p { animation: none; } }
+
+.nv-means { padding: 10px 4px 4px; } .nv-means p { margin: 4px 0 6px; font-size: 15.5px; line-height: 1.65; color: var(--text); }
+.nv-means-top { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+.nv-means .icon-btn.is-on { background: var(--accent); color: var(--accent-text); }
+.nv-again { min-height: 44px; padding: 0; border: 0; background: none; color: var(--link); font: inherit; font-weight: 600; cursor: pointer; }
+.nv .cs-who .g-jp { font-size: 20px; }
+.nv-pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 8px; margin: 6px 0 10px; }
+.nv-pages button { min-height: 46px; padding: 0; border: 1.5px solid var(--edge); border-radius: 8px; background: none; color: var(--hint); font: 600 16px var(--ui); cursor: pointer; }
+[lang="fa"] .nv-pages button { font-family: var(--fa); }
+.nv-pages .is-known { background: var(--surface); color: var(--text); } .nv-pages .is-next { border-color: var(--accent); color: var(--accent); }
+.nv-pages [aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }

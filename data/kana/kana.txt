@@ -1,0 +1,259 @@
+# The hiragana and katakana course: our own wording, English and Iranian Persian.
+# Built into backend/data/kana.json by tools/build_kana.py (with stroke order from KanjiVG).
+#
+# @lesson id | kind | title EN | title FA | intro EN | intro FA
+#   kind: learn (new kana), marks (゛ ゜ rows), combo (small ゃゅょ), extra (っ, long vowels, ー),
+#         check (a checkpoint over earlier lessons), test (the final test of one script)
+# kana | romaji | memory hook EN | memory hook FA | example word | its romaji | meaning EN | meaning FA | emoji | note EN | note FA
+#   An empty hook on a ゛/゜ kana means "base kana + mark" (the app writes it).
+#   A word with no kana in it is fine for particles and rare kana: the note explains.
+
+@H1|learn|The 5 vowels|۵ مصوت|Hiragana is the first Japanese alphabet. Each character is one sound, a syllable. Everything starts with these 5 vowels: every other sound is a consonant plus one of them. Japanese vowels are short and clear, and they never change.|هیراگانا اولین الفبای ژاپنی است. هر حرف یک صدا (یک هجا) است. همه چیز با این ۵ مصوت شروع می‌شود: بقیهٔ صداها یک صامت به اضافهٔ یکی از همین مصوت‌ها هستند. مصوت‌های ژاپنی کوتاه و واضح‌اند و هیچ‌وقت عوض نمی‌شوند.
+あ|a|A cross with a big swirl under it: someone stirs a pot of soup and says "Ahh, that smells good!"|یک صلیب با یک حلقهٔ بزرگ زیرش؛ انگار کسی دیگ سوپ را هم می‌زند و می‌گوید «آه، چه بویی!»|あめ|ame|rain|باران|☔|Like the a in "father", but short.|مثل «آ» در «آب»، ولی کوتاه‌تر.
+い|i|Two short lines leaning toward each other, like two small letters "ii" side by side.|دو خط کوتاه که به هم تکیه داده‌اند، مثل دو حرف «i» کوچک کنار هم؛ پس صدایش «ای» است.|いぬ|inu|dog|سگ|🐕|Like the ee in "see", but short.|مثل «ای» در «ایران»، ولی کوتاه.
+う|u|A little dash over a curve: a person bent over with a stomach ache, groaning "oooh".|یک خط کوچک روی یک منحنی؛ آدمی که از دل‌درد خم شده و می‌گوید «اووو».|うみ|umi|sea|دریا|🌊|Like the oo in "food", but short and with relaxed lips.|مثل «او» در «اوج»، ولی کوتاه و بدون غنچه کردن لب‌ها.
+え|e|A dash on top and a zig-zag leg: a strange bird on one leg asking "eh?"|یک خط کوچک بالا و یک پایهٔ زیگزاگ؛ پرنده‌ای عجیب روی یک پا که می‌پرسد «اِ؟»|えき|eki|train station|ایستگاه قطار|🚉|Like the e in "pen".|مثل «اِ» در «اِسم».
+お|o|Like あ with one more dash on the right: someone spots a flying saucer and says "Oh!"|شبیه あ است با یک خط کوچک اضافه در سمت راست؛ کسی بشقاب‌پرنده دیده و می‌گوید «اُه!»|おかし|okashi|sweets, snacks|شیرینی و تنقلات|🍬|Like the o in "more", but short. お has the extra dash on the right; あ does not.|مثل «اُ» در «اُردک». お خط کوچک سمت راست را دارد؛ あ ندارد.
+
+@H2|learn|The K row: か き く け こ|ردیف «ک»: か き く け こ|Add a k to each vowel: ka, ki, ku, ke, ko. The order is always a, i, u, e, o, so you already know the pattern.|به هر مصوت یک «ک» اضافه کنید: کا، کی، کو، کِه، کُ. ترتیب همیشه آ، ای، او، اِ، اُ است؛ پس الگو را از قبل بلدید.
+か|ka|A blade swinging next to a small dash: a karate chop that goes "ka!"|مثل آدمی که با یک شمشیر ضربه می‌زند و صدای «کا!» می‌دهد.|かさ|kasa|umbrella|چتر|☂️||
+き|ki|A key: two teeth on the shaft and a curved end you turn.|شبیه یک کلید است: دو دندانه روی دسته و سری خمیده؛ «کی» مثل «کلید».|き|ki|tree|درخت|🌳|Some fonts join the bottom curve to the line; both are the same letter.|در بعضی فونت‌ها قوس پایین به خط وصل است؛ هر دو همان حرف‌اند.
+く|ku|An open beak: a cuckoo bird calling "ku, ku".|مثل نوک باز یک پرنده؛ فاخته که می‌خواند «کوکو».|くつ|kutsu|shoes|کفش|👟||
+け|ke|A post with a little shelf beside it, and a cake on the shelf: "ke" as in "cake".|یک ستون و کنارش یک قفسهٔ کوچک که رویش کیک گذاشته‌اند؛ «کِه» مثل اول «کیک».|けしごむ|keshigomu|eraser|پاک‌کن|🧽||
+こ|ko|Two short lines, like the two buttons of a coat: "ko" as in "coat".|دو خط کوتاه روی هم، مثل دو دکمهٔ یک کُت؛ «کُ» مثل «کُت».|こども|kodomo|child|بچه|🧒||
+
+@H3|learn|The S row: さ し す せ そ|ردیف «س»: さ し す せ そ|S plus the vowels. Watch out for し: it is "shi", not "si". Japanese simply has no "si" sound.|صامت «س» با مصوت‌ها. حواستان به し باشد: «شی» است، نه «سی». در ژاپنی اصلاً صدای «سی» وجود ندارد.
+さ|sa|Someone bending down to pick up a heavy sack: "sa" as in "sack".|کسی خم شده تا یک ساک سنگین را بردارد؛ «سا» مثل «ساک».|さかな|sakana|fish|ماهی|🐟|Do not mix it up with ち: さ opens to the left, ち curls to the right.|با ち اشتباهش نکنید: قوس さ به چپ باز است، قوس ち به راست.
+し|shi|A fishhook: she goes fishing with it.|شبیه یک قلاب ماهیگیری است؛ «شی» مثل «شیلات» (ماهیگیری).|しお|shio|salt|نمک|🧂|Say "shi", never "si".|بگویید «شی»، نه «سی».
+す|su|A bar with a swing hanging from it, looped around: a kid swings and whistles "suuu".|یک میله و یک تاب حلقه‌ای که از آن آویزان است؛ بچه‌ای تاب می‌خورد و سوت می‌زند: «سو».|すし|sushi|sushi|سوشی|🍣||
+せ|se|A seat with a tall back and a hook to hang your bag: "se" as in "seat".|せ سه خط دارد؛ عدد «سه» را به یاد بیاورید: صدایش هم «سه» است.|せんせい|sensei|teacher|معلم|👩‍🏫||
+そ|so|A zig-zag thread going down, as if you were sewing: "so" as in "sew".|مثل سُسی که زیگزاگ روی ساندویچ ریخته‌اند؛ «سُ» مثل «سُس».|そら|sora|sky|آسمان|🌤️||
+
+@H4|learn|The T row: た ち つ て と|ردیف «ت»: た ち つ て と|T plus the vowels, with two surprises: ち is "chi" and つ is "tsu".|صامت «ت» با مصوت‌ها، با دو استثنا: ち «چی» است و つ «تسو».
+た|ta|If you squint you can see a small "t" and an "a" inside it: t + a = ta.|اگر دقت کنید، یک «t» و یک «a» کوچک در آن می‌بینید: t + a = «تا».|たまご|tamago|egg|تخم‌مرغ|🥚||
+ち|chi|It looks like a backwards number 5. "Chee? Why is this 5 backwards?"|شبیه عدد 5 لاتین برعکس است؛ «چی؟ این پنج چرا برعکس است؟»|ちず|chizu|map|نقشه|🗺️|It is "chi", like Persian چ. Curls to the right, unlike さ.|«چی» است، با «چ» فارسی. قوسش به راست است، برعکس さ.
+つ|tsu|One big wave rolling in: a tsunami.|شبیه یک موج بزرگ است؛ «تسو» مثل «تسونامی».|つき|tsuki|moon|ماه|🌙|"ts" as at the end of "cats", said quickly together.|«ت» و «س» با هم و سریع، مثل «تس» در «تست».
+て|te|A long arm reaching out with a hand: in Japanese "te" means hand.|شبیه یک بازوی دراز و خمیده است؛ «تِه» به ژاپنی یعنی دست.|て|te|hand|دست|✋||
+と|to|A nail hammered into a board at an angle, with a thorn next to it: tap it, "to!"|شبیه میخی که کج در تخته کوبیده‌اند و یک خار کنارش؛ با چکش می‌زنید: «تُ!»|とり|tori|bird|پرنده|🐦||
+
+@H5|learn|The N row: な に ぬ ね の|ردیف «ن»: な に ぬ ね の|N plus the vowels. ぬ and ね have a little loop at the end: look for it.|صامت «ن» با مصوت‌ها. ぬ و ね آخرشان یک حلقهٔ کوچک دارند؛ دنبالش بگردید.
+な|na|A cross and a knot: someone tied their napkin into a knot.|یک صلیب و یک گره؛ کسی دستمال را گره زده و می‌گوید «نَه، باز نمی‌کنم!»|なつ|natsu|summer|تابستان|☀️||
+に|ni|A line next to two short bars, like a knee next to the letter こ.|یک نی ایستاده و کنارش دو خط کوتاه؛ «نی» مثل «نی».|にく|niku|meat|گوشت|🍖||
+ぬ|nu|Chopsticks lifting noodles out of a bowl, with a little loop at the end.|مثل چوب‌های غذاخوری که رشتهٔ نودل را از کاسه برمی‌دارند؛ «نو» مثل «نودل».|ぬいぐるみ|nuigurumi|stuffed toy|عروسک پارچه‌ای|🧸|Like め, but ぬ has a small loop at the end.|شبیه め است، ولی ぬ آخرش یک حلقهٔ کوچک دارد.
+ね|ne|A post and a tail curled at the end: the tail of a "neko", a cat.|یک خط عمودی و یک دم که آخرش حلقه می‌شود؛ دم «نِکو»، یعنی گربه.|ねこ|neko|cat|گربه|🐈|Like れ and わ on the left; ね ends with a loop.|سمت چپش مثل れ و わ است؛ ね با یک حلقه تمام می‌شود.
+の|no|A big "No" sign: a circle with a slash through it.|شبیه علامت ممنوع است؛ یعنی «نُ!»|のみもの|nomimono|drink|نوشیدنی|🥤||
+
+@C1|check|Checkpoint: the first 25|آزمون میانی: ۲۵ حرف اول|A short test on everything so far. Get 8 out of 10 right to pass. Missed ones come back at the end.|یک آزمون کوتاه روی همهٔ حرف‌های تا اینجا. با ۸ از ۱۰ قبول می‌شوید. اشتباه‌ها در آخر دوباره می‌آیند.
+
+@H6|learn|The H row: は ひ ふ へ ほ|ردیف «ه»: は ひ ふ へ ほ|H plus the vowels. ふ is soft, between "f" and "h". は and へ have a second job as grammar words.|صامت «ه» با مصوت‌ها. ふ نرم است، چیزی بین «ف» و «ه». は و へ یک کار دوم هم در دستور زبان دارند.
+は|ha|A post and a little face laughing beside it: "ha!" It even looks like an "H" and an "a" together.|یک ستون و کنارش صورتی که می‌خندد: «ها!» حتی شبیه «H» و «a» کنار هم است.|はな|hana|flower|گل|🌸|As the grammar word after a topic, は is read "wa": わたしは = watashi wa.|وقتی بعد از موضوع جمله می‌آید (حرف اضافه)، は را «وا» می‌خوانند: わたしは = واتاشی وا.
+ひ|hi|A big wide smile: "hee hee!"|شبیه یک لبخند بزرگ است؛ «هی هی!»|ひと|hito|person|آدم|🧍||
+ふ|fu|Mount Fuji with a few clouds floating around it.|مثل کوه «فو»جی با چند تکه ابر دورش.|ふね|fune|boat|قایق|⛵|Blow softly: the lips almost close, but the teeth do not touch the lip.|آرام فوت کنید: لب‌ها تقریباً به هم می‌رسند، ولی دندان به لب نمی‌خورد.
+へ|he|A small hill. You climb it and say "heh, that was easy".|مثل یک تپهٔ کوچک؛ به بالایش می‌رسید و می‌گویید «هِه، آسان بود!»|へや|heya|room|اتاق|🚪|As the grammar word for "toward", へ is read "e". Katakana ヘ looks the same.|وقتی به معنی «به سمتِ» می‌آید، へ را «اِ» می‌خوانند. ヘ کاتاکانا هم دقیقاً همین شکل است.
+ほ|ho|Like は with one more bar on top: a house with a chimney, home.|شبیه は است با یک خط اضافه بالا؛ مثل خانه‌ای با دودکش.|ほん|hon|book|کتاب|📕||
+
+@H7|learn|The M row: ま み む め も|ردیف «م»: ま み む め も|M plus the vowels. These shapes are friendly: mama, the number 21, a cow, an eye and a fishhook.|صامت «م» با مصوت‌ها. شکل‌هایشان آشناست: مامان، عدد ۲۱، گاو، چشم و قلاب.
+ま|ma|Two bars and a loop: a mama holding a baby in her arms.|دو خط و یک حلقه پایین؛ مثل «مامان» که بچه را بغل کرده.|まど|mado|window|پنجره|🪟||
+み|mi|It looks like the number 21. "Me? I'm 21!"|شبیه عدد 21 لاتین است؛ «می‌خواهم همیشه ۲۱ ساله باشم!»|みみ|mimi|ear|گوش|👂||
+む|mu|A cow with a curly tail, mooing "muuu".|مثل گاوی با دم حلقه‌ای که می‌گوید «مووو».|むし|mushi|insect, bug|حشره|🐛||
+め|me|An eye with a loop for the eyeball: "me" means eye in Japanese.|شبیه یک چشم است؛ «مِه» به ژاپنی یعنی چشم.|め|me|eye|چشم|👁️|Like ぬ, but め has no loop at the end.|شبیه ぬ است، ولی め آخرش حلقه ندارد.
+も|mo|A fishhook with two bait lines on it, for catching more fish.|شبیه قلابی با دو تکه طعمه؛ برای گرفتن «مُرغ»ابی.|もも|momo|peach|هلو|🍑||
+
+@H8|learn|Y and W, and ん|ردیف «ی» و «و»، و ん|Only three kana start with y (や ゆ よ), two with w (わ を), and ん is a sound of its own.|فقط سه کانا با «ی» شروع می‌شوند (や ゆ よ)، دو تا با «و» (わ を)، و ん یک صدای جداست.
+や|ya|A yak with big curved horns.|شبیه گلی با ساقه و برگ؛ «یا» مثل گل «یاس».|やま|yama|mountain|کوه|⛰️||
+ゆ|yu|A fish with a line through it, swimming in a U-turn.|شبیه یوزپلنگی که دمش را بالا گرفته؛ «یو» مثل «یوزپلنگ».|ゆき|yuki|snow|برف|❄️||
+よ|yo|A yo-yo hanging from a string.|شبیه یویو که از نخ آویزان است؛ «یُ» مثل «یُ»یو.|よる|yoru|night|شب|🌃||
+わ|wa|Like ね, but the tail curls back in without a loop: water swirling.|شبیه ね است، ولی دمش بدون حلقه برمی‌گردد؛ «وا» مثل «وای».|わたし|watashi|I, me|من|🙋|Persian و as in «وای», with only lightly rounded lips.|مثل «و» در «وای»، با لب‌هایی که کمی گرد می‌شوند.
+を|o|Someone pushing an object forward. This kana has one job: it marks the object of a verb.|کسی که چیزی را به جلو هل می‌دهد. این کانا یک کار دارد: نشانهٔ مفعول است، مثل «را» در فارسی.|ほんをよむ|hon o yomu|to read a book|کتاب را خواندن|📖|Read "o", the same sound as お. It is only used as a grammar word.|«اُ» خوانده می‌شود، همان صدای お. فقط به عنوان حرف دستوری به کار می‌رود.
+ん|n|A small "n" with a long tail. The only kana that is a consonant alone.|شبیه «n» لاتین با یک دم است. تنها کانایی که فقط یک صامت است: «ن».|みかん|mikan|mandarin orange|نارنگی|🍊|Before b, p and m it sounds like m: さんぽ (walk) sounds like "sampo".|قبل از «ب»، «پ» و «م» شبیه «م» می‌شود: さんぽ (قدم زدن) را «سامپو» می‌شنوید.
+
+@H9|learn|The R row: ら り る れ ろ|ردیف «ر»: ら り る れ ろ|R plus the vowels. Good news for Persian speakers: the Japanese r is a quick tap of the tongue, almost like ر in «باران».|صامت «ر» با مصوت‌ها. خبر خوب برای فارسی‌زبان‌ها: «ر» ژاپنی یک ضربهٔ سریع زبان است، تقریباً مثل «ر» در «باران».
+ら|ra|A small cap and a curved body, like a camel's hump.|شبیه عدد 5 با یک کلاه کوچک؛ «را» مثل «راه».|らくだ|rakuda|camel|شتر|🐫|A light tap of the tongue, between r and l.|یک ضربهٔ سبک زبان، چیزی بین «ر» و «ل».
+り|ri|Two reeds by a river, the right one longer.|مثل دو خط باران که کج می‌بارد؛ «ری» مثل «ریزش» باران.|りんご|ringo|apple|سیب|🍎|Not い: in り the right line is the long one.|با い اشتباه نشود: در り خط سمت راست بلندتر است.
+る|ru|Like ろ, but the road ends in a loop: a loop route.|مثل ろ است، ولی آخرش یک حلقه دارد؛ «رو» مثل «روبان» که حلقه زده.|はる|haru|spring (season)|بهار|🌷|る has a loop at the end; ろ does not.|る آخرش حلقه دارد؛ ろ ندارد.
+れ|re|Like ね, but the tail kicks out and runs away: "re" as in "rest".|شبیه ね است، ولی پای آخرش آزاد است و به بیرون می‌رود؛ «رِ» مثل «رِفت».|れいぞうこ|reizōko|refrigerator|یخچال|🧊||
+ろ|ro|A number 3 with a flat top: a road with no loop.|شبیه عدد 3 با سر صاف؛ حلقه ندارد (برخلاف る): «رُ».|ろうそく|rōsoku|candle|شمع|🕯️||
+
+@H10|marks|Two dots: が and ざ rows|دو خط کوچک: ردیف‌های が و ざ|Two small strokes (゛, called dakuten) make a sound "voiced": k becomes g, and s becomes z. You do not need new shapes, only the mark.|دو خط کوچک (゛ که به آن «داکوتِن» می‌گویند) صدا را «واک‌دار» می‌کند: «ک» می‌شود «گ» و «س» می‌شود «ز». شکل تازه‌ای لازم نیست، فقط همین علامت.
+が|ga|||がっこう|gakkō|school|مدرسه|🏫||
+ぎ|gi|||ぎんこう|ginkō|bank|بانک|🏦||
+ぐ|gu|||かぐ|kagu|furniture|مبلمان|🛋️||
+げ|ge|||げんき|genki|well, full of energy|سرحال|💪||
+ご|go|||ごはん|gohan|cooked rice, a meal|برنج، غذا|🍚||
+ざ|za|||ざっし|zasshi|magazine|مجله|📰||
+じ|ji|||じかん|jikan|time|وقت|⏰|し becomes じ, "ji", like Persian ج.|し می‌شود じ یعنی «جی»، با «ج» فارسی.
+ず|zu|||みず|mizu|water|آب|💧||
+ぜ|ze|||かぜ|kaze|wind; a cold|باد؛ سرماخوردگی|🌬️||
+ぞ|zo|||ぞう|zō|elephant|فیل|🐘||
+
+@H11|marks|Two dots: だ and ば rows|دو خط کوچک: ردیف‌های だ و ば|The same mark again: t becomes d, and h becomes b. ぢ and づ sound just like じ and ず and are rare.|باز همان علامت: «ت» می‌شود «د» و «ه» می‌شود «ب». ぢ و づ صدایشان دقیقاً مثل じ و ず است و کم به کار می‌روند.
+だ|da|||だいがく|daigaku|university|دانشگاه|🎓||
+ぢ|ji|||はなぢ|hanaji|nosebleed|خون‌دماغ|🩸|Rare. Sounds like じ.|کم‌کاربرد. مثل じ خوانده می‌شود.
+づ|zu|||つづく|tsuzuku|to continue|ادامه داشتن|➡️|Rare. Sounds like ず.|کم‌کاربرد. مثل ず خوانده می‌شود.
+で|de|||でんわ|denwa|telephone|تلفن|☎️||
+ど|do|||どこ|doko|where?|کجا؟|❓||
+ば|ba|||ばんごはん|bangohan|dinner|شام|🍽️||
+び|bi|||えび|ebi|shrimp|میگو|🦐||
+ぶ|bu|||ぶどう|budō|grapes|انگور|🍇||
+べ|be|||べんきょう|benkyō|study|درس خواندن|📚||
+ぼ|bo|||ぼうし|bōshi|hat, cap|کلاه|🧢||
+
+@H12|marks|The small circle: ぱ row|دایرهٔ کوچک: ردیف ぱ|A small circle (゜, called handakuten) turns h into p. Only the は row takes it.|یک دایرهٔ کوچک (゜ که به آن «هان‌داکوتِن» می‌گویند) «ه» را به «پ» تبدیل می‌کند. فقط ردیف は این علامت را می‌گیرد.
+ぱ|pa|||ぱちぱち|pachipachi|the sound of clapping|صدای دست زدن|👏||
+ぴ|pi|||えんぴつ|enpitsu|pencil|مداد|✏️||
+ぷ|pu|||てんぷら|tenpura|tempura|تمپورا (سرخ‌کردنی ژاپنی)|🍤||
+ぺ|pe|||ぺこぺこ|pekopeko|very hungry|خیلی گرسنه|😋||
+ぽ|po|||たんぽぽ|tanpopo|dandelion|قاصدک|🌼||
+
+@H13|combo|Small ゃ ゅ ょ: one sound|ゃ ゅ ょ کوچک: یک صدا|A kana that ends in i (き, し, ち, に…) plus a small ゃ, ゅ or ょ makes one sound: き + ゃ = きゃ, "kya". It takes the time of one beat, not two. Look at the size: a big や is a separate sound.|کانایی که به «ای» ختم می‌شود (き، し، ち، に…) به اضافهٔ یک ゃ، ゅ یا ょ کوچک یک صدای واحد می‌سازد: き + ゃ = きゃ یعنی «کیا». زمانش یک ضرب است، نه دو. به اندازه دقت کنید: や بزرگ یک صدای جداست.
+きゃ|kya|き + small ゃ|き + ゃ کوچک|きゃく|kyaku|guest, customer|مهمان، مشتری|🧳||
+きゅ|kyu|き + small ゅ|き + ゅ کوچک|きゅうり|kyūri|cucumber|خیار|🥒||
+きょ|kyo|き + small ょ|き + ょ کوچک|きょう|kyō|today|امروز|📅||
+しゃ|sha|し + small ゃ|し + ゃ کوچک|しゃしん|shashin|photo|عکس|📷||
+しゅ|shu|し + small ゅ|し + ゅ کوچک|しゅくだい|shukudai|homework|تکلیف|📝||
+しょ|sho|し + small ょ|し + ょ کوچک|しょくどう|shokudō|cafeteria|غذاخوری|🍱||
+ちゃ|cha|ち + small ゃ|ち + ゃ کوچک|おちゃ|ocha|green tea|چای سبز|🍵||
+ちゅ|chu|ち + small ゅ|ち + ゅ کوچک|ちゅうい|chūi|attention, caution|توجه، احتیاط|⚠️||
+ちょ|cho|ち + small ょ|ち + ょ کوچک|ちょっと|chotto|a little|کمی|🤏||
+にゃ|nya|に + small ゃ|に + ゃ کوچک|にゃあ|nyā|meow|میو|🐱||
+ひゃ|hya|ひ + small ゃ|ひ + ゃ کوچک|ひゃく|hyaku|hundred|صد|💯||
+りょ|ryo|り + small ょ|り + ょ کوچک|りょこう|ryokō|trip, travel|سفر|✈️||
+ぎゅ|gyu|ぎ + small ゅ|ぎ + ゅ کوچک|ぎゅうにゅう|gyūnyū|milk|شیر|🥛||
+じゃ|ja|じ + small ゃ|じ + ゃ کوچک|じゃあね|jā ne|see you, bye|فعلاً، خداحافظ|👋||
+じゅ|ju|じ + small ゅ|じ + ゅ کوچک|じゅぎょう|jugyō|class, lesson|کلاس درس|🏫||
+びょ|byo|び + small ょ|び + ょ کوچک|びょういん|byōin|hospital|بیمارستان|🏥||
+
+@H14|extra|Double consonants and long vowels|صامت مشدّد و مصوت کشیده|Two small things change a word's meaning. A small っ means: stop for one beat, then say the next consonant twice. It works like تشدید in Persian. And two vowels in a row are held twice as long.|دو چیز کوچک معنی واژه را عوض می‌کنند. یک っ کوچک یعنی: یک لحظه مکث کنید و صامت بعدی را مشدّد بگویید؛ درست مثل تشدید در فارسی. و دو مصوت پشت هم یعنی آن صدا را دو برابر بکشید.
+っ|(pause)|A small つ: a tiny stop sign. Pause, then double the next sound.|یک つ کوچک: تابلوی ایست کوچک. مکث کنید و صدای بعدی را مشدّد بگویید.|きって|kitte|postage stamp|تمبر|📮|きて (kite, "come") and きって (kitte, "stamp") are different words.|きて (کیتِه، «بیا») با きって (کیت‌تِه، «تمبر») فرق دارد.
+ああ|ā|Two a's in a row: hold the a twice as long.|دو «آ» پشت هم: «آ» را دو برابر بکشید.|おばあさん|obāsan|grandmother|مادربزرگ|👵|おばさん (obasan) is "aunt"; おばあさん (obāsan) is "grandmother". Only the length is different!|おばさん (اوباسان) یعنی «خاله/عمه» و おばあさん (اوباآسان) یعنی «مادربزرگ». فقط کشش صدا فرق دارد!
+いい|ī|Two i's: a long "ee".|دو «ای» پشت هم: «ای» کشیده.|おにいさん|onīsan|older brother|برادر بزرگ‌تر|👦||
+おう|ō|After o, an う only makes the o long: おう = ō.|بعد از «اُ»، حرف う فقط «اُ» را کشیده می‌کند: おう = «اُ» کشیده.|おとうさん|otōsan|father|پدر|👨|Most long o's are written おう, not おお.|بیشتر «اُ»های کشیده با おう نوشته می‌شوند، نه おお.
+えい|ē|After e, an い usually just makes the e long: せんせい = sensē.|بعد از «اِ»، حرف い معمولاً فقط «اِ» را کشیده می‌کند: せんせい = «سِنسِه» کشیده.|せんせい|sensei|teacher|معلم|👩‍🏫||
+
+@HT|test|Hiragana final test|آزمون نهایی هیراگانا|20 questions on all of hiragana: reading, listening and words. Pass with 16 or more. Already know hiragana? Take this test now and skip ahead.|۲۰ سؤال از کل هیراگانا: خواندن، شنیدن و واژه‌ها. با ۱۶ یا بیشتر قبول می‌شوید. هیراگانا را بلدید؟ همین حالا این آزمون را بدهید و جلو بروید.
+
+@K1|learn|Katakana: the 5 vowels|کاتاکانا: ۵ مصوت|Katakana is the second alphabet. It has the very same sounds as hiragana, with sharper, straighter shapes. It is used for words from other languages, like コーヒー (coffee), for names, and for emphasis. Many shapes look like their hiragana twin.|کاتاکانا الفبای دوم است. همان صداهای هیراگانا را دارد، با شکل‌های تیزتر و صاف‌تر. برای واژه‌هایی که از زبان‌های دیگر آمده‌اند، مثل コーヒー (قهوه)، برای اسم‌ها و برای تأکید به کار می‌رود. خیلی از شکل‌ها شبیه جفت هیراگانای خودشان هستند.
+ア|a|A capital A with one leg missing.|شبیه حرف A لاتین که یک پایش افتاده؛ «آ».|アイス|aisu|ice cream|بستنی|🍦||
+イ|i|A person leaning against a pole: like the left half of い.|آدمی که به یک تیر تکیه داده؛ مثل نیمهٔ چپ い؛ «ای».|イギリス|igirisu|the UK, Britain|انگلیس|💂||
+ウ|u|う with a roof on top: "ooh" under a roof.|همان う است با یک سقف؛ «او».|ウイルス|uirusu|virus|ویروس|🦠||
+エ|e|A steel beam, like a capital I, the frame of a building.|شبیه تیرآهن است، مثل حرف I لاتین؛ تیرآهن در اسکلت ساختمان.|エアコン|eakon|air conditioner|کولر|❄️||
+オ|o|A cross with a slanted leg, someone tripping: "oh!"|شبیه یک صلیب با پایهٔ کج؛ کسی سکندری خورده و می‌گوید «اُه!»|オレンジ|orenji|orange|پرتقال|🍊||
+
+@K2|learn|Katakana K row: カ キ ク ケ コ|ردیف «ک» کاتاکانا: カ キ ク ケ コ|These five are very close to their hiragana twins. Spot the twin first, then notice the straight lines.|این پنج تا خیلی شبیه جفت هیراگانای خودشان هستند. اول جفتش را پیدا کنید، بعد به خط‌های صاف دقت کنید.
+カ|ka|か without its little dash.|همان か است بدون خط کوچکش.|カメラ|kamera|camera|دوربین|📷||
+キ|ki|The key from き, made of straight lines.|کلید き، این بار با خط‌های صاف.|キロ|kiro|kilo (gram or meter)|کیلو|⚖️||
+ク|ku|く with a little roof: a cuckoo's beak under a hat.|مثل く با یک سقف کوچک؛ نوک فاخته زیر کلاه.|クラス|kurasu|class|کلاس|🏫|Not ケ (one more line) or タ (a line inside).|با ケ (یک خط بیشتر) و タ (یک خط در وسط) اشتباه نشود.
+ケ|ke|A bent letter K: K for "ke".|شبیه حرف K کج؛ «کِه».|ケーキ|kēki|cake|کیک|🍰||
+コ|ko|A corner: a square with one side missing.|مثل یک گوشه، مربعی که یک ضلعش نیست؛ «کُ» مثل «کُنج».|コーヒー|kōhī|coffee|قهوه|☕||
+
+@K3|learn|Katakana S row: サ シ ス セ ソ|ردیف «س» کاتاکانا: サ シ ス セ ソ|Careful here: シ and ソ look a lot like ツ and ン. The secret is the direction of the strokes.|اینجا حواستان جمع باشد: シ و ソ خیلی شبیه ツ و ン هستند. راز تشخیصشان جهت خط‌هاست.
+サ|sa|A sack with two handles.|مثل ساکی با دو دسته؛ «سا».|サラダ|sarada|salad|سالاد|🥗||
+シ|shi|A smiling face looking up from the left. All strokes go up.|سه خط که از پایین به بالا کشیده می‌شوند؛ مثل صورتی خندان که از سمت چپ نگاه می‌کند.|シーソー|shīsō|seesaw|الاکلنگ|🛝|シ: the two dots are on the left and the long line goes up. ツ: dots on top, line goes down.|シ: دو نقطه سمت چپ‌اند و خط بلند به بالا می‌رود. ツ: نقطه‌ها بالا هستند و خط به پایین می‌آید.
+ス|su|A coat hanger with a coat swinging from it.|شبیه چوب‌لباسی با یک کت آویزان؛ «سو».|スープ|sūpu|soup|سوپ|🍲||
+セ|se|Like せ, a little simpler.|مثل せ، کمی ساده‌تر؛ «سه».|セーター|sētā|sweater|پلیور|🧶||
+ソ|so|Two strokes falling from the top, like rain: "so it rains".|دو خط که از بالا پایین می‌آیند، مثل باران؛ «سُ».|ソファ|sofa|sofa|مبل|🛋️|ソ: the long line goes from top to bottom. ン: it goes up from the bottom.|ソ: خط بلند از بالا به پایین است. ン: از پایین به بالا می‌رود.
+
+@K4|learn|Katakana T row: タ チ ツ テ ト|ردیف «ت» کاتاکانا: タ チ ツ テ ト|Same sounds as た ち つ て と. ツ is the third member of the シ ソ ン ツ family: you will learn to tell them apart fast.|همان صداهای た ち つ て と. ツ عضو سوم خانوادهٔ シ ソ ン ツ است؛ زود یاد می‌گیرید از هم تشخیصشان بدهید.
+タ|ta|Like ク with an extra line inside.|مثل ク با یک خط اضافه در وسط؛ «تا».|タクシー|takushī|taxi|تاکسی|🚕||
+チ|chi|A cheerleader with arms spread wide.|مثل آدمی با دست‌های باز؛ «چی».|チーズ|chīzu|cheese|پنیر|🧀||
+ツ|tsu|Three drops on top falling into a big wave: tsunami.|سه خط که بالا هستند و خط بلند از بالا به پایین می‌آید؛ «تسو»نامی.|ツアー|tsuā|tour|تور|🧳|ツ: dots on top, the long line goes down. シ: dots on the left, line goes up.|ツ: نقطه‌ها بالا هستند و خط بلند به پایین می‌آید. シ: نقطه‌ها سمت چپ‌اند و خط به بالا می‌رود.
+テ|te|A telephone pole with its wires.|شبیه تیر تلفن با سیم‌هایش؛ «تِ» مثل «تِلفن».|テレビ|terebi|TV|تلویزیون|📺||
+ト|to|A post with one branch, like a totem.|شبیه یک تیر با یک شاخه؛ «تُ».|トマト|tomato|tomato|گوجه‌فرنگی|🍅||
+
+@K5|learn|Katakana N row: ナ ニ ヌ ネ ノ|ردیف «ن» کاتاکانا: ナ ニ ヌ ネ ノ|Five simple shapes, most of them just two strokes.|پنج شکل ساده که بیشترشان فقط دو خط دارند.
+ナ|na|A cross with a slanted leg, like a nail hammered in.|مثل یک صلیب کج، میخی که کوبیده‌اند؛ «نا».|ナイフ|naifu|knife|چاقو|🔪||
+ニ|ni|Two lines. "Ni" is also the number two in Japanese.|دو خط. به ژاپنی «نی» یعنی دو.|テニス|tenisu|tennis|تنیس|🎾||
+ヌ|nu|Chopsticks crossing to grab noodles.|مثل چوب غذاخوری که رشته را برداشته؛ «نو».|ヌードル|nūdoru|noodles|نودل|🍜|Not ス: ヌ has an extra stroke crossing it.|با ス اشتباه نشود: ヌ یک خط اضافه دارد که از رویش رد می‌شود.
+ネ|ne|A little person wearing a necktie.|شبیه آدمکی با کراوات؛ ネクタイ (کراوات) هم با همین شروع می‌شود.|ネクタイ|nekutai|necktie|کراوات|👔||
+ノ|no|A single slash: "No!"|یک خط کج: «نُ!»|ノート|nōto|notebook|دفتر|📓||
+
+@C2|check|Checkpoint: katakana so far|آزمون میانی: کاتاکانا تا اینجا|A short test on the first 25 katakana. Get 8 out of 10 right to pass.|یک آزمون کوتاه روی ۲۵ کاتاکانای اول. با ۸ از ۱۰ قبول می‌شوید.
+
+@K6|learn|Katakana H row: ハ ヒ フ ヘ ホ|ردیف «ه» کاتاکانا: ハ ヒ フ ヘ ホ|Same sounds as は ひ ふ へ ほ. ヘ is identical to へ.|همان صداهای は ひ ふ へ ほ. ヘ دقیقاً مثل へ است.
+ハ|ha|Two lines spreading apart, like a laugh: "ha!"|دو خط که از هم باز می‌شوند، مثل خنده: «ها!»|ハンバーガー|hanbāgā|hamburger|همبرگر|🍔||
+ヒ|hi|ひ with sharp corners.|شبیه ひ است با گوشه‌های تیز؛ «هی».|ヒーター|hītā|heater|بخاری|🔥||
+フ|fu|A simple hook: the top of ふ.|یک قلاب ساده؛ «فو».|フルーツ|furūtsu|fruit|میوه|🍓||
+ヘ|he|Exactly the same hill as hiragana へ.|دقیقاً همان تپهٔ へ هیراگاناست.|ヘリコプター|herikoputā|helicopter|هلیکوپتر|🚁||
+ホ|ho|A cross with two little legs, like a holy tree.|مثل صلیب با دو پایهٔ کوچک؛ «هُ».|ホテル|hoteru|hotel|هتل|🏨||
+
+@K7|learn|Katakana M row: マ ミ ム メ モ|ردیف «م» کاتاکانا: マ ミ ム メ モ|Same sounds as ま み む め も.|همان صداهای ま み む め も.
+マ|ma|A funnel, or a mama's pointy nose.|شبیه یک قیف؛ «ما».|マスク|masuku|face mask|ماسک|😷||
+ミ|mi|Three lines, and "mittsu" means three.|سه خط؛ عدد سه به ژاپنی «میتسو» است.|ミルク|miruku|milk|شیر|🥛||
+ム|mu|An arm flexing its muscle.|شبیه بازویی که عضله‌اش را نشان می‌دهد؛ «مو».|チーム|chīmu|team|تیم|⚽||
+メ|me|An X, like the mark on a memo.|شبیه یک ضربدر؛ مثل علامتی روی «مِ»مو (یادداشت).|メロン|meron|melon|طالبی|🍈||
+モ|mo|Like も without the hook at the bottom.|مثل も است، ولی پایینش قلاب ندارد.|モニター|monitā|monitor, screen|مانیتور|🖥️||
+
+@K8|learn|Katakana Y and W, and ン|ردیف «ی» و «و» کاتاکانا، و ン|Same sounds as や ゆ よ わ を ん. ヲ is almost never used.|همان صداهای や ゆ よ わ を ん. ヲ تقریباً هیچ‌وقت به کار نمی‌رود.
+ヤ|ya|や made of straight lines.|همان や با خط‌های صاف.|タイヤ|taiya|tire|لاستیک|🛞||
+ユ|yu|A U lying on its side.|شبیه حرف U خوابیده؛ «یو».|ユニフォーム|yunifōmu|uniform|لباس فرم|🎽||
+ヨ|yo|A backwards E: "yo!"|شبیه E برعکس؛ «یُ».|ヨーグルト|yōguruto|yogurt|ماست|🥣||
+ワ|wa|ウ without the dash on top: a cup of water.|مثل ウ بدون خط کوچک بالا؛ «وا».|ワニ|wani|crocodile|تمساح|🐊||
+ヲ|o|The katakana twin of を. You will almost never see it.|جفت کاتاکانای を. تقریباً هیچ‌وقت آن را نمی‌بینید.|ヲ|o|(the object marker, very rare)|(نشانهٔ مفعول، بسیار کم‌کاربرد)|🔍|Rare. Read "o".|کم‌کاربرد. «اُ» خوانده می‌شود.
+ン|n|A short dash and a long line going up: a nose and a smile.|یک خط کوچک و یک خط که به بالا می‌رود؛ «ن».|パソコン|pasokon|computer, PC|کامپیوتر|💻|ン: the long line goes up. ソ: it comes down.|ン: خط بلند به بالا می‌رود. ソ: به پایین می‌آید.
+
+@K9|learn|Katakana R row: ラ リ ル レ ロ|ردیف «ر» کاتاکانا: ラ リ ル レ ロ|Same sounds as ら り る れ ろ. Most foreign words with l or r use this row.|همان صداهای ら り る れ ろ. بیشتر واژه‌های خارجی که «ل» یا «ر» دارند با همین ردیف نوشته می‌شوند.
+ラ|ra|ら with a flat cap.|مثل ら با سر صاف.|ラジオ|rajio|radio|رادیو|📻||
+リ|ri|The same two reeds as り.|همان دو خط り.|リモコン|rimokon|remote control|کنترل تلویزیون|🎮||
+ル|ru|Two legs, one kicking out: running.|دو پا که یکی به بیرون می‌زند؛ «رو».|ルール|rūru|rule|قانون|📏||
+レ|re|A check mark: ready!|شبیه تیک (✓)؛ «رِ».|レモン|remon|lemon|لیمو|🍋||
+ロ|ro|A square box, like a room.|یک مربع، مثل یک اتاق؛ «رُ».|ロボット|robotto|robot|ربات|🤖|Like the kanji 口 (mouth), only smaller.|شبیه کانجی 口 (دهان) است، فقط کوچک‌تر.
+
+@K10|marks|Katakana with ゛: ガ and ザ rows|کاتاکانا با ゛: ردیف‌های ガ و ザ|The two small strokes work just like in hiragana: k becomes g, s becomes z.|دو خط کوچک دقیقاً مثل هیراگانا کار می‌کنند: «ک» می‌شود «گ» و «س» می‌شود «ز».
+ガ|ga|||ガム|gamu|chewing gum|آدامس|🍬||
+ギ|gi|||ギター|gitā|guitar|گیتار|🎸||
+グ|gu|||グループ|gurūpu|group|گروه|👥||
+ゲ|ge|||ゲーム|gēmu|game|بازی|🎮||
+ゴ|go|||ゴール|gōru|goal|گُل (فوتبال)|🥅||
+ザ|za|||ピザ|piza|pizza|پیتزا|🍕||
+ジ|ji|||ジム|jimu|gym|باشگاه ورزشی|🏋️||
+ズ|zu|||ズボン|zubon|trousers|شلوار|👖||
+ゼ|ze|||ゼロ|zero|zero|صفر|0️⃣||
+ゾ|zo|||ゾーン|zōn|zone|منطقه|📍||
+
+@K11|marks|Katakana with ゛: ダ and バ rows|کاتاکانا با ゛: ردیف‌های ダ و バ|t becomes d and h becomes b. ヂ and ヅ are very rare.|«ت» می‌شود «د» و «ه» می‌شود «ب». ヂ و ヅ خیلی کم‌کاربردند.
+ダ|da|||ダンス|dansu|dance|رقص|💃||
+ヂ|ji|||ヂ|ji|(very rare; sounds like ジ)|(بسیار کم‌کاربرد؛ مثل ジ)|🔍|Very rare. Sounds like ジ.|بسیار کم‌کاربرد. مثل ジ خوانده می‌شود.
+ヅ|zu|||ヅ|zu|(very rare; sounds like ズ)|(بسیار کم‌کاربرد؛ مثل ズ)|🔍|Very rare. Sounds like ズ.|بسیار کم‌کاربرد. مثل ズ خوانده می‌شود.
+デ|de|||デパート|depāto|department store|فروشگاه بزرگ|🏬||
+ド|do|||ドア|doa|door|در|🚪||
+バ|ba|||バス|basu|bus|اتوبوس|🚌||
+ビ|bi|||ビル|biru|building|ساختمان|🏢||
+ブ|bu|||ブーツ|būtsu|boots|چکمه|👢||
+ベ|be|||ベッド|beddo|bed|تخت‌خواب|🛏️||
+ボ|bo|||ボール|bōru|ball|توپ|⚽||
+
+@K12|marks|Katakana with ゜: パ row|کاتاکانا با ゜: ردیف パ|The small circle turns h into p, the same as in hiragana.|دایرهٔ کوچک «ه» را به «پ» تبدیل می‌کند، درست مثل هیراگانا.
+パ|pa|||パン|pan|bread|نان|🍞||
+ピ|pi|||ピアノ|piano|piano|پیانو|🎹||
+プ|pu|||プール|pūru|swimming pool|استخر|🏊||
+ペ|pe|||ペン|pen|pen|خودکار|🖊️||
+ポ|po|||ポスト|posuto|mailbox|صندوق پست|📮||
+
+@K13|combo|Katakana small ャ ュ ョ, ッ and ー|ャ ュ ョ کوچک، ッ و ー در کاتاکانا|Small ャ ュ ョ and small ッ work exactly as in hiragana. One thing is new: a long vowel is written with a dash, ー. ケーキ is kēki.|ャ ュ ョ کوچک و ッ کوچک دقیقاً مثل هیراگانا کار می‌کنند. یک چیز تازه است: مصوت کشیده را با یک خط تیره (ー) می‌نویسند. ケーキ یعنی «کِه‌کی» با «اِ»ی کشیده.
+ー|(long)|A long dash: hold the vowel before it for one more beat.|یک خط بلند: مصوتِ قبلش را یک ضرب دیگر بکشید.|ケーキ|kēki|cake|کیک|🍰|In vertical text the dash stands up: ｜.|در نوشتهٔ عمودی این خط ایستاده نوشته می‌شود.
+ッ|(pause)|A small ツ: pause, then double the next sound.|یک ツ کوچک: مکث کنید و صدای بعدی را مشدّد بگویید.|ベッド|beddo|bed|تخت‌خواب|🛏️||
+キャ|kya|キ + small ャ|キ + ャ کوچک|キャンプ|kyanpu|camping|اردو، کمپ|⛺||
+シャ|sha|シ + small ャ|シ + ャ کوچک|シャツ|shatsu|shirt|پیراهن|👕||
+ショ|sho|シ + small ョ|シ + ョ کوچک|ショップ|shoppu|shop|مغازه|🛍️||
+チャ|cha|チ + small ャ|チ + ャ کوچک|チャンス|chansu|chance|فرصت|🍀||
+チョ|cho|チ + small ョ|チ + ョ کوچک|チョコレート|chokorēto|chocolate|شکلات|🍫||
+ジャ|ja|ジ + small ャ|ジ + ャ کوچک|ジャム|jamu|jam|مربا|🍓||
+ジュ|ju|ジ + small ュ|ジ + ュ کوچک|ジュース|jūsu|juice|آبمیوه|🧃||
+ニュ|nyu|ニ + small ュ|ニ + ュ کوچک|ニュース|nyūsu|news|خبر|📰||
+ミュ|myu|ミ + small ュ|ミ + ュ کوچک|ミュージック|myūjikku|music|موسیقی|🎵||
+リュ|ryu|リ + small ュ|リ + ュ کوچک|リュック|ryukku|backpack|کوله‌پشتی|🎒||
+
+@K14|extra|New sounds for foreign words|صداهای تازه برای واژه‌های خارجی|Japanese had no "fa", "ti" or "v". Katakana makes them by adding a small vowel: フ + small ァ = ファ, "fa". You will meet these in words from English and other languages.|زبان ژاپنی صداهایی مثل «فا»، «تی» یا «و» را نداشت. کاتاکانا با اضافه کردن یک مصوت کوچک آن‌ها را می‌سازد: フ + ァ کوچک = ファ یعنی «فا». این‌ها را در واژه‌هایی می‌بینید که از انگلیسی و زبان‌های دیگر آمده‌اند.
+ファ|fa|フ + small ァ|フ + ァ کوچک|ファン|fan|fan (supporter)|طرفدار|📣||
+フィ|fi|フ + small ィ|フ + ィ کوچک|フィルム|firumu|film (for a camera)|فیلم عکاسی|🎞️||
+フェ|fe|フ + small ェ|フ + ェ کوچک|カフェ|kafe|café|کافه|☕||
+フォ|fo|フ + small ォ|フ + ォ کوچک|フォーク|fōku|fork|چنگال|🍴||
+ティ|ti|テ + small ィ|テ + ィ کوچک|パーティー|pātī|party|مهمانی|🎉|Before this, "tea" was written チ (chi). Now ティ gives a real "ti".|قبلاً «تی» را با チ (چی) می‌نوشتند. حالا ティ یک «تی» واقعی است.
+ディ|di|デ + small ィ|デ + ィ کوچک|ディナー|dinā|dinner|شام|🍽️||
+ウェ|we|ウ + small ェ|ウ + ェ کوچک|ウェブ|webu|the web|وب|🌐||
+ヴ|vu|ウ + ゛|ウ + ゛|ヴァイオリン|vaiorin|violin|ویولن|🎻|Many people just say "b": バイオリン is also common.|خیلی‌ها همان «ب» را می‌گویند: バイオリン هم رایج است.
+シェ|she|シ + small ェ|シ + ェ کوچک|シェフ|shefu|chef|سرآشپز|👨‍🍳||
+ジェ|je|ジ + small ェ|ジ + ェ کوچک|ジェット|jetto|jet|جت|✈️||
+チェ|che|チ + small ェ|チ + ェ کوچک|チェス|chesu|chess|شطرنج|♟️||
+
+@KT|test|Katakana final test|آزمون نهایی کاتاکانا|20 questions on all of katakana: reading, listening and words. Pass with 16 or more, and the alphabet is yours.|۲۰ سؤال از کل کاتاکانا: خواندن، شنیدن و واژه‌ها. با ۱۶ یا بیشتر قبول می‌شوید و الفبا را کامل بلدید.

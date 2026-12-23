@@ -1,0 +1,72 @@
+title: Yuki's letter | نامهٔ یوکی
+about: Yuki lives in Japan and wrote you a letter. Each part is a lesson: finish it, and its missing words appear. | یوکی در ژاپن زندگی می‌کند و برای شما نامه‌ای نوشته است. هر بخش نامه یک درس است؛ درس را که تمام کنید، کلمه‌های جاافتادهٔ آن بخش ظاهر می‌شوند.
+
+# N5-01
+わたし{は:1}ユキ{です:1}。学生[がくせい]{じゃありません:2}。先生[せんせい]です。父[ちち]{も:4}先生[せんせい]です。これはわたし{の:5}手紙[てがみ]です。あなたは学生[がくせい]です{か:3}。
+en: I'm Yuki. I'm not a student. I'm a teacher. My father is a teacher too. This is my letter. Are you a student?
+fa: من یوکی هستم. دانشجو نیستم. معلم هستم. پدرم هم معلم است. این نامهٔ من است. شما دانشجو هستید؟
+
+# N5-02
+{これ:1}はわたしの町[まち]の写真[しゃしん]です。海[うみ]は{ここ:3}です。{この:2}山[やま]は富士山[ふじさん]です。あなたの町[まち]は{どちら:4}ですか。
+en: This is a photo of my town. The sea is here. This mountain is Mount Fuji. Where is your town?
+fa: این عکس شهر من است. دریا اینجاست. این کوه، کوه فوجی است. شهر شما کجاست؟
+
+# N5-03
+毎朝[まいあさ]六時[ろくじ]{に:3}起[お]き{ます:1}。パン{を:2}食[た]べます。九時[くじ]{から:4}五時[ごじ]{まで:4}働[はたら]きます。夜[よる]、家[いえ]{へ:5}帰[かえ]ります。日曜日[にちようび]は海[うみ]へ泳[およ]ぎ{に行:6}[い]{きます:6}。
+en: Every morning I get up at six. I eat bread. I work from nine to five. In the evening I go home. On Sundays I go to the sea to swim.
+fa: هر روز صبح ساعت شش بیدار می‌شوم. نان می‌خورم. از نُه تا پنج کار می‌کنم. شب به خانه برمی‌گردم. یکشنبه‌ها برای شنا به دریا می‌روم.
+
+# N5-04
+海[うみ]の近[ちか]く{に:1}小[ちい]さい店[みせ]{があります:1}。友[とも]だち{と:4}自転車[じてんしゃ]{で:3}行[い]きます。大[おお]きい橋[はし]{を:5}渡[わた]ります。その店[みせ]{で:2}魚[さかな]を食[た]べます。
+en: Near the sea there is a small restaurant. I go there by bicycle with a friend. We cross a big bridge. We eat fish at that restaurant.
+fa: نزدیک دریا یک رستوران کوچک هست. با دوستم با دوچرخه می‌روم. از یک پل بزرگ رد می‌شویم. در آن رستوران ماهی می‌خوریم.
+
+# N5-05
+春[はる]です。花[はな]{が:1}咲[さ]きます。町[まち]{には:3}パン屋[や]{や:4}本屋[ほんや]があります。映画館[えいがかん]{は:2}ありません。土曜日[どようび]{か:5}日曜日[にちようび]に買[か]い物[もの]をします。
+en: It's spring. The flowers bloom. In the town there are a bakery, a bookshop and so on. There is no cinema. I do my shopping on Saturday or Sunday.
+fa: بهار است. گل‌ها باز می‌شوند. در شهر نانوایی، کتاب‌فروشی و مانند این‌ها هست. ولی سینما نیست. شنبه یا یکشنبه خرید می‌کنم.
+
+# N5-06
+昨日[きのう]は寒[さむ]{かった:1}です。今日[きょう]は寒[さむ]{くない:1}です。わたしの町[まち]{は:5}海[うみ]{が:5}きれいです。とても静[しず]か{な:2}町[まち]です。朝[あさ]、早[はや]{く:3}起[お]きます。新[あたら]しい自転車[じてんしゃ]を見[み]ました。赤[あか]い{の:4}を買[か]いました。
+en: Yesterday was cold. Today isn't cold. In my town the sea is beautiful. It's a very quiet town. I get up early in the morning. I looked at new bicycles. I bought the red one.
+fa: دیروز سرد بود. امروز سرد نیست. دریای شهر من زیباست. شهر خیلی آرامی است. صبح زود بیدار می‌شوم. چند دوچرخهٔ نو دیدم. قرمزش را خریدم.
+
+# N5-07
+小[ちい]さい船[ふね]{がほしい:1}です。海[うみ]の向[む]こうへ行[い]き{たい:2}です。夏[なつ]、ここへ来[き]{ませんか:3}。いっしょに海[うみ]を見[み]{ましょう:4}。あなたの写真[しゃしん]{をください:5}。
+en: I want a small boat. I want to go across the sea. Won't you come here in summer? Let's look at the sea together. Please give me a photo of you.
+fa: یک قایق کوچک می‌خواهم. دلم می‌خواهد به آن‌سوی دریا بروم. تابستان به اینجا نمی‌آیید؟ بیایید با هم دریا را تماشا کنیم. لطفاً عکسی از خودتان به من بدهید.
+
+# N5-08
+今[いま]、この手紙[てがみ]を書[か]い{ています:4}。夏[なつ]、わたしの家[いえ]に来[き]{てください:2}。駅[えき]を出[で]{て:1}、海[うみ]まで歩[ある]きます。心配[しんぱい]し{ないでください:3}。何時[なんじ]に来[き]{てもいいです:5}。でも、犬[いぬ]にパンをあげ{てはいけません:6}。
+en: I'm writing this letter now. Please come to my house in summer. You leave the station and walk to the sea. Please don't worry. You may come at any time. But you mustn't give bread to the dog.
+fa: الان دارم این نامه را می‌نویسم. تابستان به خانهٔ من بیایید. از ایستگاه بیرون می‌آیید و تا دریا پیاده می‌روید. نگران نباشید. هر ساعتی می‌توانید بیایید. ولی نباید به سگ نان بدهید.
+
+# N5-09
+朝[あさ]、顔[かお]を洗[あら]っ{てから:1}、犬[いぬ]と散歩[さんぽ]します。散歩[さんぽ]し{たあとで:2}、朝[あさ]ご飯[はん]を食[た]べます。音楽[おんがく]を聞[き]き{ながら:4}、料理[りょうり]をします。寝[ね]る{まえに:3}、本[ほん]を読[よ]みます。休[やす]みの日[ひ]は、泳[およ]い{だり:5}絵[え]をかい{たりします:5}。
+en: In the morning I wash my face and then walk with the dog. After the walk I eat breakfast. I cook while listening to music. Before I go to bed, I read a book. On days off I swim, draw and so on.
+fa: صبح‌ها صورتم را می‌شویم و بعد با سگم قدم می‌زنم. بعد از قدم زدن صبحانه می‌خورم. موقع آشپزی موسیقی گوش می‌کنم. قبل از خواب کتاب می‌خوانم. روزهای تعطیل شنا می‌کنم، نقاشی می‌کشم و از این کارها.
+
+# N5-10
+冬[ふゆ]です{から:1}、海[うみ]で泳[およ]ぎません。寒[さむ]いです{が:2}、空[そら]がきれいです。夜[よる]は暗[くら]{くて:3}静[しず]かです。店[みせ]は{もう:4}閉[し]まりました。雪[ゆき]は{まだ:5}降[ふ]っ{ていません:5}。明日[あした]は降[ふ]る{でしょう:6}。
+en: It's winter, so I don't swim in the sea. It's cold, but the sky is beautiful. The nights are dark and quiet. The shops have already closed. It hasn't snowed yet. It will probably snow tomorrow.
+fa: زمستان است، برای همین در دریا شنا نمی‌کنم. هوا سرد است، ولی آسمان زیباست. شب‌ها تاریک و آرام است. مغازه‌ها دیگر بسته شده‌اند. هنوز برف نباریده است. احتمالاً فردا می‌بارد.
+
+# N5-11
+駅[えき]から家[いえ]まで十分[じゅっぷん]{ぐらい:1}です。電車[でんしゃ]は朝[あさ]七時[しちじ]{ごろ:2}来[き]ます。一日[いちにち]に三本[さんぼん]{だけ:3}です。車[くるま]は{あまり:4}通[とお]り{ません:4}。わたしは町[まち]{より:5}海[うみ]{のほうが:5}好[す]きです。夏[なつ]{がいちばん:6}好[す]きです。
+en: It's about ten minutes from the station to my house. The train comes at around seven in the morning. There are only three a day. Not many cars pass. I like the sea more than the town. I like summer best.
+fa: از ایستگاه تا خانهٔ من حدود ده دقیقه راه است. قطار حدود ساعت هفت صبح می‌آید. روزی فقط سه قطار هست. ماشین زیاد رد نمی‌شود. من دریا را بیشتر از شهر دوست دارم. تابستان را از همه بیشتر دوست دارم.
+
+# N5-12
+昨日[きのう]、海[うみ]の店[みせ]で買[か]っ{た箱:1}[はこ]を開[あ]けました。中[なか]に{何:2}[なに]{か:2}ありました。きれいな貝[かい]でした。部屋[へや]をきれい{にしました:3}。そして、貝[かい]を窓[まど]のそばに置[お]きました。
+en: Yesterday I opened the box I bought at the shop by the sea. There was something inside. It was a beautiful shell. I tidied up my room. Then I put the shell by the window.
+fa: دیروز جعبه‌ای را که از مغازهٔ کنار دریا خریده بودم باز کردم. چیزی داخلش بود. یک صدف زیبا بود. اتاقم را مرتب کردم. بعد صدف را کنار پنجره گذاشتم.
+
+# N5-13
+わたしは料理[りょうり]をする{のが好:1}[す]{き:1}です。魚[さかな]の切[き]り{方:2}[かた]は父[ちち]に習[なら]いました。日本[にほん]の魚[さかな]を食[た]べ{たことがあります:3}か。夏[なつ]は暑[あつ]いですから、朝[あさ]早[はや]く来[き]た{ほうがいいです:4}。八月[はちがつ]{はどうですか:5}。駅[えき]へ迎[むか]えに行[い]き{ましょうか:6}。
+en: I like cooking. I learned how to cut fish from my father. Have you ever eaten Japanese fish? Summer is hot, so you should come early in the morning. How about August? Shall I come and meet you at the station?
+fa: آشپزی را دوست دارم. طرز برش زدن ماهی را از پدرم یاد گرفتم. تا حالا ماهی ژاپنی خورده‌اید؟ تابستان گرم است، پس بهتر است صبح زود بیایید. ماه اوت چطور است؟ می‌خواهید به ایستگاه بیایم دنبالتان؟
+
+# N5-14
+もう遅[おそ]い{ので:1}、今日[きょう]はここまでです。{どうして:5}この手紙[てがみ]を書[か]いたと思[おも]いますか。新[あたら]しい友[とも]だちがほしかった{んです:2}。日本語[にほんご]は難[むずか]しいです{ね:3}。{でも:4}、あなたはこの手紙[てがみ]を全部[ぜんぶ]読[よ]みました{よ:3}。夏[なつ]に会[あ]いましょう。ユキ
+en: It's late now, so I'll stop here for today. Why do you think I wrote this letter? Because I wanted a new friend. Japanese is difficult, isn't it? But you have read this whole letter! See you in summer. Yuki
+fa: دیگر دیروقت است، برای همین، نامهٔ امروز را همین‌جا تمام می‌کنم. فکر می‌کنید چرا این نامه را نوشتم؟ چون دلم یک دوست تازه می‌خواست. ژاپنی سخت است، نه؟ ولی شما کل این نامه را خواندید! تابستان همدیگر را می‌بینیم. یوکی

@@ -1,0 +1,82 @@
+# The most natural spoken words (Style-Bert-VITS2), pushed to a branch.
+# Run from the Actions tab, or: gh api -X POST repos/<owner>/<repo>/actions/workflows/voices-sbv2.yml/dispatches -f ref=main
+name: Voices (natural)
+on:
+  workflow_dispatch:
+    inputs:
+      main:    { description: "Main voice", default: "jvnv-F1-jp" }
+      man:     { description: "Man's voice", default: "jvnv-M1-jp" }
+      woman2:  { description: "Second woman's voice", default: "jvnv-F2-jp" }
+      levels:  { description: "Levels, comma separated, 'phrases' for the phrase clips, 'it' for the IT course, 'kana' for the kana course, 'grammar' for the grammar lessons", default: "N5,N4,N3,N2,N1" }
+      ids:     { description: "Only these word ids (empty = all)", default: "" }
+      out:     { description: "Folder for the clips", default: "backend/data/audio" }
+      try:     { description: "Try several main voices side by side (comma separated), into out/<voice>", default: "" }
+      styles:  { description: "Styles: main,second woman (main 'all' = try every style)", default: "Neutral,Neutral" }
+      tune:    { description: "Delivery: plain, calm, calmer (comma separated to try)", default: "calm" }
+      parts:   { description: "Machines that share the work, as a list: [0] is one, [0,1,2,3] four (IT, kana and grammar clips only)", default: "[0]" }
+      branch:  { description: "Branch to push the clips to", default: "voices-natural" }
+permissions:
+  contents: write
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy: { matrix: { part: "${{ fromJSON(inputs.parts) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+      - run: |
+          pip install -q "torch<2.16" --index-url https://download.pytorch.org/whl/cpu     # 2.16 dropped torch.jit.script, which the voices need
+          pip install -q style-bert-vits2 huggingface_hub -r backend/requirements.txt
+          pip install -q "numpy<2"     # the Open JTalk wheel is built for numpy 1
+          python -c "import pyopenjtalk, numpy; print('numpy', numpy.__version__)"
+      - name: Speak
+        run: python tools/build_voices_sbv2.py --main "${{ inputs.main }}" --man "${{ inputs.man }}" --woman2 "${{ inputs.woman2 }}" --levels "${{ inputs.levels }}" --ids "${{ inputs.ids }}" --out "${{ inputs.out }}" --try-mains "${{ inputs.try }}" --tune "${{ inputs.tune }}" --styles "${{ inputs.styles }}" --part "${{ matrix.part }}/${{ strategy.job-total }}"
+      - name: Find the pause between word and sentence (split.json)
+        if: ${{ inputs.out == 'backend/data/audio' && inputs.try == '' }}
+        run: python tools/split_voices.py
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.parts != '[0]' }}
+        with: { name: "clips-${{ matrix.part }}", path: "${{ inputs.out }}", retention-days: 3 }
+      - name: Push the clips
+        if: ${{ inputs.parts == '[0]' }}
+        run: |
+          git config user.name "voices-bot"
+          git config user.email "voices-bot@users.noreply.github.com"
+          git checkout -B "${{ inputs.branch }}"
+          git add "${{ inputs.out }}" backend/data/phrase_audio frontend/public/it_audio frontend/public/kana_audio frontend/public/grammar_audio 2>/dev/null || git add "${{ inputs.out }}"
+          git commit -m "Spoken words (Style-Bert-VITS2): ${{ inputs.main }}, ${{ inputs.man }}, ${{ inputs.woman2 }}" || echo "nothing new"
+          git push -f origin "${{ inputs.branch }}"
+
+  join:                                       # the clips of all machines as one commit
+    needs: voices
+    if: ${{ inputs.parts != '[0]' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: /tmp/parts }
+      - env: { OUT: "${{ inputs.out }}" }
+        run: |
+          mkdir -p "$OUT" && rm -f "$OUT"/*
+          python3 - <<'E'
+          import glob, json, os, shutil
+          out, voices = os.environ["OUT"], {}
+          for f in sorted(glob.glob("/tmp/parts/*/*")):
+              if f.endswith("voices.json"):
+                  voices.update(json.load(open(f)))
+              elif not f.endswith(".json"):
+                  shutil.copy(f, out)
+          clips = sorted(f.rsplit(".", 1)[0] for f in os.listdir(out))
+          for name, data in (("clips", clips), ("voices", {k: voices[k] for k in clips})):
+              json.dump(data, open(f"{out}/{name}.json", "w"), ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+          print(len(clips), "clips")
+          E
+          git config user.name "voices-bot"
+          git config user.email "voices-bot@users.noreply.github.com"
+          git checkout -B "${{ inputs.branch }}"
+          git add -A "$OUT"
+          git commit -qm "Spoken words (Style-Bert-VITS2): ${{ inputs.main }}, ${{ inputs.man }}"
+          git push -qf origin "${{ inputs.branch }}"

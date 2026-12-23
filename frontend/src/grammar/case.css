@@ -1,0 +1,58 @@
+/* A grammar case: the board (Case.jsx) */
+.cs-who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+.cs-who > div { display: grid; justify-items: center; align-content: start; gap: 2px; padding: 8px 6px 10px; border-radius: 16px; background: var(--surface); border: 1px solid var(--edge-soft); text-align: center; }
+.cs-who .g-jp { font-size: 22px; font-weight: 700; line-height: 1.8; }
+.cs-who small { color: var(--hint); font-size: 13.5px; line-height: 1.4; }
+.cs-board { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 24px 14px; padding: 24px 14px 22px; border-radius: 24px; background: #2b3a45; }
+.cs-string { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.cs-string path { fill: none; stroke: #ff6b5e; stroke-width: 2.5; stroke-linejoin: round; }
+.cs-clue { position: relative; scroll-margin-top: 84px; min-width: 0; border-radius: 6px; background: #8b9ba5; color: #22303a; box-shadow: 0 5px 12px rgba(0, 0, 0, .3); }
+.cs-clue:nth-of-type(odd) { transform: rotate(-1.4deg); } .cs-clue:nth-of-type(even) { transform: rotate(1.4deg); }
+.cs-clue.is-known { background: #fffdf5; } .cs-clue.is-next { background: #ffe9a8; }
+.cs-clue.is-on { outline: 3px solid var(--accent); outline-offset: 2px; }
+.cs-clue.is-open { grid-column: 1 / -1; transform: none; }
+.cs-pin { position: absolute; top: -7px; left: calc(50% - 7px); z-index: 1; width: 14px; height: 14px; border-radius: 50%; background: #d3dade; box-shadow: 0 2px 3px rgba(0, 0, 0, .35); }
+.cs-pin[data-string] { background: #ff6b5e; }
+.cs-head { display: block; width: 100%; min-height: 84px; padding: 14px 12px 10px; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.is-open > .cs-head { min-height: 0; }
+.cs-head small { display: block; color: #35525a; font: 600 13px/1.5 var(--ui); }
+[lang="fa"] .cs-head small { font-family: var(--fa); }
+.cs-head b { font: 600 15.5px/1.5 var(--ui); }
+[lang="fa"] .cs-head b { font-family: var(--fa); }
+.cs-head .g-jp { font-size: 18px; font-weight: 600; line-height: 1.95; }
+.cs-clue rt { color: #5a6a73; }
+.cs-text { margin: 0; padding: 0 14px; font-size: 19px; font-weight: 500; line-height: 2.2; text-align: left; }
+.cs-text rt { font: 500 .48em var(--ui); }
+.cs-g { white-space: nowrap; }
+.cs-text .lt-g { background-image: linear-gradient(#0b8a7c, #0b8a7c); }
+.cs-mine { display: flex; align-items: center; gap: 12px; margin-top: 8px; padding: 10px 14px 14px; border-top: 1px dashed #c9c4b2; }
+.cs-mine p { flex: 1; margin: 0; color: #46555e; font-size: 15px; line-height: 1.65; }
+.cs-mine .icon-btn { flex: none; background: #e3efec; border-color: transparent; color: #0b7d70; }
+
+/* Its lessons (Compare.jsx) */
+.pg-main.cs-both { gap: 10px; }
+.cs-see { display: grid; gap: 4px; width: 100%; padding: 10px 16px; border: 1.5px solid var(--edge-soft); border-radius: 22px; background: var(--surface); color: var(--text); font: inherit; text-align: start; }
+.cs-see:disabled { opacity: 1; }
+.cs-see.is-now { border-color: var(--accent); }
+.cs-jp { font-size: clamp(20px, 6vw, 24px); font-weight: 600; line-height: 1.85; text-align: left; }
+.cs-said { display: flex; align-items: center; justify-content: space-between; gap: 10px; font: 500 16.5px/1.55 var(--ui); }
+.cs-said svg { flex: none; color: var(--accent); }
+[lang="fa"] .cs-said { font-family: var(--fa); }
+.cs-at { justify-self: start; padding: 2px 10px; border-radius: 20px; background: var(--sky-soft); font: 600 13.5px/1.6 var(--ui); }
+[lang="fa"] .cs-at { font-family: var(--fa); }
+.pg-ask .cs-at { justify-self: center; }
+.cs-tips { display: grid; gap: 4px; margin: 0; padding: 10px 16px; border-radius: 18px; background: var(--sunken); list-style: none; font-size: 16px; line-height: 1.55; }
+.cs-tip { padding-top: 6px; border-top: 1px dashed var(--edge); font: 500 15.5px/1.55 var(--ui); } [lang="fa"] .cs-tip { font-family: var(--fa); }
+.cs-tips .g-jp, .cs-tip .g-jp { font-weight: 700; color: var(--accent); }
+.cs-words button { flex: 1; min-height: 48px; font-size: 18px; }
+.pg-ask .cs-mean { font: 500 17px/1.6 var(--ui); color: var(--hint); }
+[lang="fa"] .pg-ask .cs-mean { font-family: var(--fa); }
+.cs-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cs-pick button { min-height: 62px; padding: 4px 6px; border: 2px solid var(--edge); border-radius: 18px; background: var(--surface); color: var(--text); font-size: 21px; font-weight: 700; }
+.cs-pick.is-three { gap: 8px; } .cs-pick.is-three button { min-height: 52px; font-size: 19px; } .cs-pick.is-three button:last-child { grid-column: 1 / -1; font-size: 19px; }
+.cs-pick button.is-long { font-size: clamp(13.5px, 4.2vw, 17px); white-space: nowrap; }
+.cs-pick button:not(:disabled):active { transform: scale(.96); }
+.cs-pick .is-ok { border-color: var(--ok); background: var(--mint-soft); } .cs-pick .is-no { border-color: var(--danger); background: var(--coral-soft); } .cs-pick .is-off { opacity: .5; }
+.pg-told.cs-why { min-height: 112px; scroll-margin-bottom: 84px; }                      /* its room is kept, so nothing moves when it comes */
+.btn.cs-wait { visibility: hidden; }
+@media (max-height: 660px) { .cs-pick button { min-height: 52px; } .pg-ask { padding-block: 12px; } .cs-see, .cs-tips { padding: 7px 14px; gap: 2px; } }

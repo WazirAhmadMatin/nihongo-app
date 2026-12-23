@@ -1,0 +1,871 @@
+title: The fourth boat | قایق چهارم
+about: The most famous painting of a small museum has turned into a copy overnight. Each lesson gives you one clue. Read them all and find out who did it, and why. | معروف‌ترین تابلوی یک موزهٔ کوچک یک‌شبه به کپی تبدیل شده است. هر درس یک سرنخ به شما می‌دهد. همه را بخوانید و بفهمید کار چه کسی بوده و چرا.
+who: 館長[かんちょう] | The director | مدیر موزه
+who: 修復家[しゅうふくか] | The restorer | مرمتگر
+who: 警備員[けいびいん] | The guard | نگهبان
+
+# N2-01
+note: 船[ふね]が三[さん]そうではなく、四[よん]そうある。
+jp: 「調査[ちょうさ]{につき:5}、本日[ほんじつ]休館[きゅうかん]」。町[まち]の美術館[びじゅつかん]のドアに紙[かみ]がはられた。昨日[きのう]、一人[ひとり]の少年[しょうねん]が有名[ゆうめい]な絵[え]「冬[ふゆ]の港[みなと]」の前[まえ]で、「船[ふね]が一[いっ]そう多[おお]い」と言[い]った。絵[え]はがきの船[ふね]は三[さん]そうなのに、壁[かべ]の絵[え]には四[よん]そうある。この{ことから:3}、壁[かべ]の絵[え]は偽物[にせもの]だと分[わ]かった。{あまりの:7}驚[おどろ]き{に:7}、館長[かんちょう]は座[すわ]りこんだ。毎日[まいにち]見[み]に来[く]る少年[しょうねん]{だけあって:6}、目[め]がいい。正直[しょうじき]な少年[しょうねん]の{ことだから:4}、うそではないだろう。「気[き]づかなかった{ばかりに:1}、大変[たいへん]なことに……。警察[けいさつ]を呼[よ]んだ{からには:2}、必[かなら]ず本物[ほんもの]を見[み]つけます。」
+en: "Closed today due to an investigation." This notice was put on the door of the town museum. Yesterday a boy stood in front of the famous painting "Winter Harbor" and said, "There is one boat too many." The postcard shows three boats, but the painting on the wall has four. From this it became clear that the painting on the wall was a fake. The shock was so great that the director sank to the floor. The boy has a sharp eye, as you would expect from someone who comes to look every day. And knowing how honest he is, it can't be a lie. "Just because I didn't notice, it has come to this … Now that I have called the police, we will find the real one, whatever it takes."
+fa: «به علت تحقیقات، امروز تعطیل است.» این کاغذ را روی در موزهٔ شهر چسباندند. دیروز پسربچه‌ای جلوی تابلوی معروف «بندر زمستانی» گفت: «یک قایق زیادی دارد.» روی کارت‌پستال سه قایق هست، ولی تابلوی روی دیوار چهار قایق دارد. از همین جا معلوم شد که تابلوی روی دیوار تقلبی است. مدیر موزه از شدت تعجب همان‌جا روی زمین نشست. پسربچه هر روز به دیدن تابلو می‌آید و بی‌خود نیست که چشمش این‌قدر تیز است. با شناختی که از صداقتش داریم، دروغ هم نمی‌گوید. «فقط به خاطر اینکه متوجه نشدم، کار به اینجا کشید … حالا که پلیس را خبر کرده‌ام، باید حتماً تابلوی اصلی را پیدا کنیم.»
+
+pair: 1 2
+1 see: 一言[ひとこと]/言[い]った{ばかりに}、/けんかに/なった。 | Just because I said one word, it turned into a fight. | فقط به خاطر یک کلمه که گفتم، دعوا شد.
+1 tip: that one small thing led to a bad result, with regret | که یک چیز کوچک نتیجهٔ بدی داشته است، با افسوس
+1 try: 鍵[かぎ]を/忘[わす]れた{ばかりに}、/家[いえ]に/入[はい]れなかった。 | Just because I forgot my key, I couldn't get into the house. | فقط به خاطر اینکه کلید را جا گذاشته بودم، نتوانستم وارد خانه شوم.
+1 why: A small slip, and a bad result that one regrets. | یک اشتباه کوچک و نتیجه‌ای بد که مایهٔ افسوس است.
+2 see: 一度[いちど]/言[い]った{からには}、/必[かなら]ず/やる。 | Now that I've said it, I will do it for sure. | حالا که گفته‌ام، حتماً انجامش می‌دهم.
+2 tip: that now one must see it through | که حالا دیگر باید تا آخرش رفت
+2 try: 試合[しあい]に/出[で]る{からには}、/絶対[ぜったい]に/勝[か]ちたい。 | Now that I'm playing in the match, I want to win by all means. | حالا که در مسابقه شرکت می‌کنم، می‌خواهم حتماً ببرم.
+2 why: A strong will follows: 絶対に勝ちたい. | بعدش اراده‌ای محکم می‌آید: 絶対に勝ちたい.
+
+pair: 3 4
+3 see: 足跡[あしあと]が/ある/{ことから}、/だれか/来[き]たと/分[わ]かった。 | From the fact that there were footprints, we knew that someone had come. | از روی رد پاها فهمیدیم کسی آمده است.
+3 tip: from which fact one knows it | این را از روی چه واقعیتی می‌دانیم
+3 try: 花[はな]が/多[おお]い/{ことから}、/「花[はな]の/町[まち]」と/呼[よ]ばれている。 | It is called “the town of flowers” from the fact that it has so many flowers. | چون گل زیاد دارد، به آن «شهر گل» می‌گویند.
+3 why: A fact, and the name that came from it. | یک واقعیت و نامی که از آن آمده است.
+4 see: 彼[かれ]の/{ことだから}、/また/遅[おく]れて/来[く]るだろう。 | Knowing him, he'll probably be late again. | با شناختی که از او دارم، لابد باز هم دیر می‌آید.
+4 tip: that one guesses because one knows the person well | که گوینده چون طرف را خوب می‌شناسد، حدس می‌زند
+4 try: 優[やさ]しい/母[はは]の/{ことだから}、/きっと/許[ゆる]してくれる。 | Knowing how kind my mother is, she'll surely forgive me. | مادرم را که می‌شناسم؛ آن‌قدر مهربان است که حتماً مرا می‌بخشد.
+4 why: A guess about a person we know, after の. | حدسی دربارهٔ کسی که می‌شناسیم، بعد از の.
+
+pair: 5 6 7
+5 see: 工事中[こうじちゅう]{につき}、/入[はい]れません。 | No entry due to construction work. | به علت عملیات ساختمانی، ورود ممنوع است.
+5 tip: the reason, as written in notices | که دلیل چیست، به زبان اعلان‌ها
+5 try: 雨天[うてん]{につき}、/試合[しあい]は/中止[ちゅうし]です。 | Due to rain, the match is cancelled. | به علت بارندگی، مسابقه لغو شد.
+5 why: A notice that gives a plain reason. | اعلانی است که دلیل ساده‌ای می‌آورد.
+6 see: プロ{だけあって}、/絵[え]を/見[み]る/目[め]が/ある。 | As you'd expect of a professional, she has an eye for paintings. | بی‌خود نیست که حرفه‌ای است؛ تابلو را خوب می‌شناسد.
+6 tip: that it is just as good as one would expect | که همان‌قدر خوب است که انتظار می‌رود
+6 try: 高[たか]い/ホテル{だけあって}、/部屋[へや]が/すばらしい。 | As you'd expect of an expensive hotel, the rooms are wonderful. | بی‌خود گران نیست؛ اتاق‌های این هتل عالی است.
+6 why: Praise that fits the high price. | تعریفی که با قیمت بالا جور است.
+7 see: {あまりの}/寒[さむ]さ{に}、/声[こえ]も/出[で]なかった。 | It was so cold that I couldn't even speak. | از شدت سرما حتی صدایم درنمی‌آمد.
+7 tip: that something was so extreme it had an effect | که چیزی آن‌قدر شدید بوده که اثر گذاشته است
+7 try: {あまりの}/痛[いた]さ{に}、/泣[な]いてしまった。 | The pain was so bad that I cried. | از شدت درد گریه‌ام گرفت.
+7 why: 痛さ is a quality, and it was too much. | 痛さ یک حالت است و بیش از حد شدید بوده است.
+
+# N2-02
+note: 館長[かんちょう]は「知[し]らない」と言[い]うが……。
+jp: 本物[ほんもの]に近[ちか]づける人[ひと]は三人[さんにん]だ。館長[かんちょう]は「絵[え]は毎日[まいにち]見[み]ている」と言[い]った{ものの:1}、いつ変[か]わったかは答[こた]えられなかった。小[ちい]さい{ながらも:5}、ここは百年[ひゃくねん]続[つづ]く美術館[びじゅつかん]だ。修復家[しゅうふくか]は、古[ふる]い絵[え]を直[なお]す専門家[せんもんか]だ。{とはいえ:2}、絵[え]をかける人[ひと]だ{からといって:3}、犯人[はんにん]とは言[い]えない。警備員[けいびいん]は三十年[さんじゅうねん]ここで働[はたら]いている。何[なに]か知[し]り{つつ:4}、黙[だま]っているようだ。だれが犯人[はんにん]{にしても:6}、理由[りゆう]が分[わ]からない。
+en: Three people can get close to the real painting. The director said he looks at it every day, but he couldn't say when it had changed. Small though it is, this museum has been here for a hundred years. The restorer is an expert who repairs old paintings. That said, just because someone can paint doesn't make them the culprit. The guard has worked here for thirty years and seems to be keeping quiet while knowing something. Whoever it was, we don't know the reason.
+fa: سه نفر به تابلوی اصلی دسترسی دارند. مدیر موزه گفت هر روز تابلو را می‌بیند، اما نتوانست بگوید کی عوض شده است. اینجا با همهٔ کوچکی‌اش صد سال سابقه دارد. مرمتگر متخصص ترمیم تابلوهای قدیمی است. با این حال، صرف اینکه کسی نقاشی بلد است دلیل نمی‌شود مجرم باشد. نگهبان سی سال است اینجا کار می‌کند. انگار چیزی می‌داند و در عین حال ساکت مانده است. مجرم هر که باشد، انگیزه‌اش را نمی‌دانیم.
+
+pair: 1 4
+1 see: 薬[くすり]を/飲[の]んだ{ものの}、/熱[ねつ]が/下[さ]がらない。 | I took the medicine, but the fever won't go down. | دارو را خوردم، اما تبم پایین نمی‌آید.
+1 tip: that it is a fact, but things didn't go as hoped | که این واقعیت دارد، اما کار آن‌طور که باید پیش نرفت
+1 try: 新[あたら]しい/服[ふく]を/買[か]った{ものの}、/着[き]る/機会[きかい]が/ない。 | I bought new clothes, but I have no chance to wear them. | لباس نو خریدم، اما فرصت پوشیدنش پیش نمی‌آید.
+1 why: It follows the plain past 買った. つつ would need the stem 買い. | بعد از گذشتهٔ سادهٔ 買った آمده است. つつ ریشهٔ 買い را می‌خواهد.
+4 see: 悪[わる]いと/知[し]り{つつ}、/うそを/ついた。 | I lied, knowing that it was wrong. | با اینکه می‌دانستم بد است، دروغ گفتم.
+4 tip: that one does it while knowing or thinking something else | که کسی کاری می‌کند و در عین حال چیز دیگری می‌داند یا فکر می‌کند
+4 try: 早[はや]く/寝[ね]ようと/思[おも]い{つつ}、/朝[あさ]まで/本[ほん]を/読[よ]んだ。 | While thinking I should go to bed early, I read until morning. | با اینکه می‌خواستم زود بخوابم، تا صبح کتاب خواندم.
+4 why: It joins the stem 思い: thinking one thing, doing another. | به ریشهٔ 思い می‌چسبد: فکری در سر و کاری دیگر در عمل.
+
+pair: 2 5
+2 see: 春[はる]{とはいえ}、/まだ/寒[さむ]い。 | It's spring, but even so it is still cold. | درست است که بهار است، اما هنوز هوا سرد است.
+2 tip: that it is true, but not the whole picture | که این درست است، اما همهٔ ماجرا نیست
+2 try: 休日[きゅうじつ]{とはいえ}、/仕事[しごと]の/電話[でんわ]が/多[おお]い。 | It's my day off, but even so there are many calls from work. | درست است که تعطیلم، اما تلفن کاری زیاد دارم.
+2 why: “A day off, true, but …”: the name promises more than it holds. | «تعطیل است، درست، اما …»: از اسمش انتظار بیشتری می‌رود.
+5 see: 知[し]ってい{ながら}、/教[おし]えてくれなかった。 | Although he knew, he didn't tell me. | با اینکه می‌دانست، به من نگفت.
+5 tip: that two things that don't go together are true at once | که دو چیز که با هم جور درنمی‌آیند، هم‌زمان درست‌اند
+5 try: 学生[がくせい]であり{ながら}、/会社[かいしゃ]も/経営[けいえい]している。 | Although still a student, she also runs a company. | با اینکه هنوز دانشجوست، شرکتی را هم اداره می‌کند.
+5 why: It joins the stem あり. とはいえ would follow 学生 directly. | به ریشهٔ あり می‌چسبد. とはいえ مستقیم بعد از 学生 می‌آمد.
+
+pair: 3 6
+3 see: 高[たか]い{からといって}、/いい/絵[え]とは/限[かぎ]らない。 | Just because it's expensive doesn't mean it's a good painting. | صرف اینکه گران است دلیل نمی‌شود تابلوی خوبی باشد.
+3 tip: that this reason alone is not enough | که این دلیل به‌تنهایی کافی نیست
+3 try: 日本人[にほんじん]だ{からといって}、/漢字[かんじ]を/全部[ぜんぶ]/読[よ]めるわけではない。 | Just because someone is Japanese doesn't mean they can read every kanji. | صرف اینکه کسی ژاپنی است دلیل نمی‌شود همهٔ کانجی‌ها را بلد باشد.
+3 why: わけではない at the end: the conclusion would be wrong. | わけではない در آخر جمله: چنین نتیجه‌ای درست نیست.
+6 see: 冗談[じょうだん]{にしても}、/言[い]いすぎだ。 | Even if it was a joke, it went too far. | شوخی هم که باشد، زیاده‌روی است.
+6 tip: that even if we accept it, the point stands | که حتی اگر این را بپذیریم، حرف سر جایش است
+6 try: 遅[おく]れる{にしても}、/電話[でんわ]ぐらいは/してほしい。 | Even if you're going to be late, I'd like you to at least call. | دیر هم که می‌کنید، دست‌کم یک زنگ بزنید.
+6 why: Being late is accepted, but the wish to get a call stays. | دیر آمدن پذیرفته شده است، ولی انتظار تلفن سر جایش است.
+
+# N2-03
+note: 月曜[げつよう]の夜[よる]、カメラが十分[じゅっぷん]止[と]まった。
+jp: 美術館[びじゅつかん]が開館[かいかん]し{て以来:3}[いらい]、こんな事件[じけん]は初[はじ]めてだ。土曜日[どようび]に始[はじ]まる特別展[とくべつてん]{に先立:5}[さきだ]{って:5}、記者[きしゃ]も呼[よ]ばれていた。特別展[とくべつてん]{に際:4}[さい]{して:4}、館長[かんちょう]は新[あたら]しいカメラもつけた。ところが、休館日[きゅうかんび]の月曜日[げつようび]、夜九時[よるくじ]になるかならない{かのうちに:1}、二階[にかい]のカメラが消[き]えた。消[き]えた{かと思:2}[おも]{うと:2}、十分後[じゅっぷんご]にはまた動[うご]いていた。警備員[けいびいん]は、「先日[せんじつ]お会[あ]いした{折:6}[おり]{に:6}もお話[はな]しましたが、館長[かんちょう]に聞[き]い{てからでないと:7}答[こた]えられません」と言[い]う。
+en: Nothing like this has ever happened since the museum opened. Reporters had even been invited ahead of the special exhibition that starts on Saturday. For the occasion the director had also put in new cameras. But on Monday, when the museum is closed, it had hardly turned nine in the evening when the camera on the second floor went off. It went off, and just ten minutes later it was already running again. The guard says, "As I told you when we met the other day, I can't answer until I have asked the director."
+fa: از وقتی موزه باز شده، چنین اتفاقی بی‌سابقه بوده است. نمایشگاه ویژه شنبه شروع می‌شود و پیش از آن خبرنگارها را هم دعوت کرده بودند. به مناسبت همین نمایشگاه، مدیر دوربین‌های تازه هم نصب کرده بود. اما دوشنبه که موزه تعطیل بود، ساعت هنوز درست نُه شب نشده بود که دوربین طبقهٔ دوم خاموش شد. خاموش شد و فقط ده دقیقه بعد دوباره کار می‌کرد. نگهبان می‌گوید: «آن روز هم که خدمتتان رسیدم عرض کردم؛ تا از مدیر نپرسم، نمی‌توانم جواب بدهم.»
+
+pair: 1 2
+1 see: 座[すわ]るか/座[すわ]らない{かのうちに}、/話[はな]し始[はじ]めた。 | He had hardly sat down when he began to talk. | هنوز درست ننشسته بود که شروع به حرف زدن کرد.
+1 tip: that the second thing came before the first was even over | که اولی تمام نشده، دومی شروع شده است
+1 try: ベルが/鳴[な]るか/鳴[な]らない{かのうちに}、/外[そと]へ/飛[と]び出[だ]した。 | The bell had hardly begun to ring when he rushed outside. | زنگ هنوز درست نخورده بود که بیرون پرید.
+1 why: The verb comes twice, yes and no: 鳴るか鳴らないか. | فعل دو بار آمده، مثبت و منفی: 鳴るか鳴らないか.
+2 see: 泣[な]いた{かと思[おも]うと}、/もう/笑[わら]っている。 | Just when you think he's crying, he's laughing again. | تا گریه‌اش می‌گیرد، می‌بینی دارد می‌خندد.
+2 tip: that things changed surprisingly fast | که اوضاع با سرعتی عجیب عوض شده است
+2 try: 晴[は]れた{かと思[おも]うと}、/また/雨[あめ]が/降[ふ]り出[だ]した。 | Just when it had cleared up, it started to rain again. | تا آفتاب شد، دوباره باران گرفت.
+2 why: One verb, 晴れた, and then a sudden change. | یک فعل، 晴れた، و بعد تغییری ناگهانی.
+
+pair: 3 7
+3 see: この/絵[え]を/見[み]{て以来[いらい]}、/港[みなと]が/好[す]きだ。 | Ever since I saw this painting, I have liked harbors. | از وقتی این تابلو را دیدم، بندرها را دوست دارم.
+3 tip: that it has been so from then until now | که از آن موقع تا حالا همین‌طور بوده است
+3 try: 日本[にほん]へ/来[き]{て以来[いらい]}、/一度[いちど]も/国[くに]へ/帰[かえ]っていない。 | Ever since I came to Japan, I haven't gone home once. | از وقتی به ژاپن آمده‌ام، یک بار هم به کشورم برنگشته‌ام.
+3 why: From coming until now: a stretch of time. | از آمدن تا حالا: یک دورهٔ زمانی.
+7 see: 実物[じつぶつ]を/見[み]{てからでないと}、/買[か]えない。 | I can't buy it until I have seen the real thing. | تا خودش را از نزدیک نبینم، نمی‌توانم بخرم.
+7 tip: what has to come first | اول چه کاری باید انجام شود
+7 try: 電話[でんわ]で/予約[よやく]し{てからでないと}、/入[はい]れません。 | You can't get in unless you book by phone first. | تا اول تلفنی رزرو نکنید، نمی‌توانید وارد شوید.
+7 why: 入れません: without that first step it is impossible. | 入れません: بدون قدم اول ممکن نیست.
+
+pair: 4 5 6
+4 see: 開館[かいかん]{に際[さい]して}、/市長[しちょう]が/あいさつした。 | On the occasion of the opening, the mayor gave a speech. | به مناسبت افتتاح موزه، شهردار سخنرانی کرد.
+4 tip: on which special occasion | به مناسبت چه رویداد مهمی
+4 try: 五十周年[ごじゅっしゅうねん]{に際[さい]して}、/当日[とうじつ]に/記念[きねん]の/会[かい]が/開[ひら]かれた。 | On the occasion of the fiftieth anniversary, a memorial event was held on the day itself. | به مناسبت پنجاهمین سالگرد، در همان روز مراسم یادبودی برگزار شد.
+4 why: 当日に: it was on the day itself, not before it. | 当日に: در همان روز بوده است، نه پیش از آن.
+5 see: 開館[かいかん]{に先立[さきだ]って}、/絵[え]が/運[はこ]ばれた。 | Prior to the opening, the paintings were brought in. | پیش از افتتاح موزه، تابلوها را آوردند.
+5 tip: what is done beforehand | پیش از آن چه کاری انجام می‌شود
+5 try: 試合[しあい]{に先立[さきだ]って}、/前[まえ]の/日[ひ]に/説明会[せつめいかい]が/あった。 | Prior to the match, there was a briefing the day before. | پیش از مسابقه، روز قبل جلسهٔ توضیحی برگزار شد.
+5 why: 前の日に: it came before the match. | 前の日に: پیش از مسابقه بوده است.
+6 see: お越[こ]しの/{折[おり]に}、/お渡[わた]しします。 | I will give it to you when you come by. | هر وقت تشریف آوردید، تقدیم می‌کنم.
+6 tip: when, politely, as in letters | که چه وقت، مؤدبانه و به سبک نامه
+6 try: お近[ちか]くに/お越[こ]しの/{折[おり]に}、/ぜひ/お立[た]ち寄[よ]りください。 | When you are in the neighborhood, please do drop in. | هر وقت گذرتان به این طرف‌ها افتاد، حتماً سری به ما بزنید.
+6 why: After の, in a warm and polite invitation. | بعد از の، در دعوتی گرم و مؤدبانه.
+
+# N2-04
+note: 止[と]まったのは、二階[にかい]のカメラだけだ。
+jp: カメラは十台[じゅうだい]ある。それなのに、あの夜[よる]{に限:1}[かぎ]{って:1}、「冬[ふゆ]の港[みなと]」の前[まえ]の一台[いちだい]だけが止[と]まった。私[わたし]が調[しら]べた{限:3}[かぎ]{り:3}、機械[きかい]の故障[こしょう]ではない。スイッチは警備室[けいびしつ]にあり、警備員[けいびいん]{に限:2}[かぎ]{らず:2}、館長[かんちょう]も修復家[しゅうふくか]も入[はい]れる。鍵[かぎ]{はもとより:5}、窓[まど]にも傷[きず]はない。外[そと]から入[はい]った人[ひと]がいない{のみならず:4}、外[そと]へ出[で]た物[もの]もない。三人[さんにん]は驚[おどろ]く{どころか:6}、静[しず]かに聞[き]いていた。修復家[しゅうふくか]は、名前[なまえ]を呼[よ]ばれるまで、顔[かお]{すら:7}上[あ]げなかった。
+en: There are ten cameras. And yet, on that night of all nights, only the one in front of "Winter Harbor" stopped. As far as I have been able to find out, it was not a fault in the machine. The switch is in the guard room, and not only the guard but the director and the restorer can go in too. The windows have no scratches, not to mention the locks. Not only did nobody come in from outside, nothing went out either. Far from being surprised, the three listened quietly. The restorer didn't even look up until called by name.
+fa: ده تا دوربین هست. با این حال، درست همان شب فقط دوربین جلوی «بندر زمستانی» از کار افتاد. تا جایی که من بررسی کرده‌ام، دستگاه خراب نبوده است. کلیدش در اتاق نگهبانی است و نه فقط نگهبان، بلکه مدیر و مرمتگر هم می‌توانند وارد آنجا شوند. قفل‌ها که جای خود دارد، روی پنجره‌ها هم خراشی نیست. نه‌تنها کسی از بیرون نیامده، بلکه چیزی هم بیرون نرفته است. آن سه نفر نه‌تنها تعجب نکردند، بلکه آرام گوش می‌دادند. مرمتگر تا اسمش را صدا نزدند، حتی سرش را هم بلند نکرد.
+
+pair: 1 3 5
+1 see: 今日[きょう]{に限[かぎ]って}、/バスが/来[こ]ない。 | Today of all days, the bus doesn't come. | درست همین امروز اتوبوس نمی‌آید.
+1 tip: that it is so just this once, unlike usual | که فقط همین یک بار این‌طور است، برخلاف همیشه
+1 try: 傘[かさ]を/忘[わす]れた/日[ひ]{に限[かぎ]って}、/雨[あめ]が/降[ふ]る。 | It always rains on just the day I forget my umbrella. | درست همان روزی که چترم را جا می‌گذارم، باران می‌آید.
+1 why: Just on that day, of all days. | درست در همان روز، از میان همهٔ روزها.
+3 see: 私[わたし]が/知[し]る{限[かぎ]り}、/彼[かれ]は/正直[しょうじき]だ。 | As far as I know, he is honest. | تا جایی که من می‌دانم، آدم صادقی است.
+3 tip: how far it holds true | این حرف تا کجا درست است
+3 try: 体[からだ]が/動[うご]く{限[かぎ]り}、/働[はたら]きたい。 | As long as I can move, I want to work. | تا وقتی توان دارم، می‌خواهم کار کنم.
+3 why: It follows the verb 動く: as long as that lasts. | بعد از فعل 動く می‌آید: تا وقتی ادامه دارد.
+5 see: 大人[おとな]{はもとより}、/子[こ]どもも/楽[たの]しめる。 | Children can enjoy it, not to mention adults. | بزرگ‌ترها که جای خود دارند، بچه‌ها هم لذت می‌برند.
+5 tip: what goes without saying, before something more | چه چیزی گفتن ندارد، پیش از چیزی بیشتر
+5 try: 東京[とうきょう]{はもとより}、/海外[かいがい]からも/客[きゃく]が/来[く]る。 | Visitors come from abroad too, not to mention Tokyo. | از توکیو که جای خود دارد، از خارج هم بازدیدکننده می‌آید.
+5 why: Tokyo is obvious, and からも adds the surprise. | توکیو معلوم است و からも چیز غیرمنتظره را اضافه می‌کند.
+
+pair: 2 6
+2 see: 日曜日[にちようび]{に限[かぎ]らず}、/平日[へいじつ]も/込[こ]んでいる。 | It is crowded not only on Sundays but on weekdays too. | نه فقط یکشنبه‌ها، روزهای عادی هم شلوغ است.
+2 tip: that it is not limited to this | که به همین محدود نمی‌شود
+2 try: 絵[え]{に限[かぎ]らず}、/古[ふる]い/物[もの]は/水[みず]に/弱[よわ]い。 | Not only paintings but old things in general don't stand up to water. | نه فقط تابلو، بلکه هر چیز قدیمی در برابر آب آسیب‌پذیر است.
+2 why: Paintings are one case of a wider group. | تابلو نمونه‌ای از گروهی بزرگ‌تر است.
+6 see: 涼[すず]しい{どころか}、/寒[さむ]いくらいだ。 | Far from being cool, it's almost cold. | خنک که چه عرض کنم، تقریباً سرد است.
+6 tip: that the truth is quite the opposite, or far beyond | که واقعیت کاملاً برعکس یا خیلی فراتر است
+6 try: 彼[かれ]は/謝[あやま]る{どころか}、/怒[おこ]り出[だ]した。 | Far from apologizing, he got angry. | عذرخواهی که نکرد هیچ، عصبانی هم شد.
+6 why: He did the opposite of what one expects. | درست برعکس انتظار عمل کرد.
+
+pair: 4 7
+4 see: この/本[ほん]は/高[たか]い{のみならず}、/重[おも]い。 | This book is not only expensive but heavy. | این کتاب نه‌تنها گران، بلکه سنگین هم هست.
+4 tip: that one more thing is added, in formal language | که چیز دیگری هم اضافه می‌شود، با لحن رسمی
+4 try: 彼女[かのじょ]は/歌[うた]が/うまい{のみならず}、/曲[きょく]も/作[つく]る。 | She not only sings well but also writes songs. | او نه‌تنها خوب می‌خواند، بلکه آهنگ هم می‌سازد.
+4 why: It follows うまい and adds a second talent. | بعد از うまい می‌آید و هنر دوم را اضافه می‌کند.
+7 see: 忙[いそが]しくて、/食事[しょくじ]の/時間[じかん]{すら}/ない。 | I'm so busy that I don't even have time to eat. | آن‌قدر سرم شلوغ است که حتی وقت غذا خوردن ندارم.
+7 tip: “even”, for something very basic | که منظور «حتی» است، دربارهٔ چیزی خیلی ابتدایی
+7 try: 疲[つか]れて、/立[た]つこと{すら}/できなかった。 | I was so tired that I couldn't even stand up. | آن‌قدر خسته بودم که حتی نمی‌توانستم بایستم.
+7 why: Standing up is the least one can do, and even that failed. | ایستادن کمترین کار است و همان هم نشد.
+
+# N2-05
+note: 館長[かんちょう]と修復家[しゅうふくか]は、お金[かね]のことで争[あらそ]っていた。
+jp: 館員[かんいん]の話[はなし]では、修理[しゅうり]のお金[かね]{をめぐって:1}、館長[かんちょう]と修復家[しゅうふくか]が何度[なんど]もけんかしていた。修復家[しゅうふくか]は人目[ひとめ]{もかまわず:3}、「絵[え]が死[し]んでしまう！」と叫[さけ]んだという。色[いろ]を見[み]る目[め]{にかけては:6}、町[まち]で一番[いちばん]の人[ひと]だ。「天気[てんき]{にかかわらず:2}毎朝[まいあさ]絵[え]を見[み]に来[く]る。だれが悪[わる]いか{はともかく:4}、絵[え]を心配[しんぱい]していたのは確[たし]かです。あの顔[かお]を思[おも]い出[だ]す{につけ:5}、胸[むね]が痛[いた]みます」と館員[かんいん]は言[い]う。しかし、犯人[はんにん]{となると:7}、話[はなし]は別[べつ]だ。
+en: According to the staff, the director and the restorer had quarreled many times over the money for repairs. Once, without caring who was watching, the restorer cried out, "The painting will die!" When it comes to an eye for color, nobody in town is better. "Whatever the weather, she comes to look at the painting every morning. Never mind who is to blame, she certainly was worried about it. Whenever I remember that face, my heart aches," says a member of staff. But if we are speaking of the culprit, that is another matter.
+fa: به گفتهٔ کارکنان، مدیر و مرمتگر بارها بر سر هزینهٔ تعمیر دعوا کرده بودند. می‌گویند مرمتگر یک بار بی‌اعتنا به نگاه مردم فریاد زده بود: «تابلو دارد می‌میرد!» در تشخیص رنگ کسی در شهر به پایش نمی‌رسد. یکی از کارکنان می‌گوید: «هوا هر جور باشد، هر روز صبح به دیدن تابلو می‌آید. مقصر هر که هست، بماند؛ ولی حتماً نگران تابلو بود. هر وقت یاد آن چهره می‌افتم، دلم می‌گیرد.» اما وقتی پای پیدا کردن مجرم در میان باشد، حساب جداست.
+
+pair: 2 3
+2 see: 年齢[ねんれい]{にかかわらず}、/参加[さんか]できます。 | Anyone can join, regardless of age. | صرف‌نظر از سن، همه می‌توانند شرکت کنند.
+2 tip: what makes no difference to the rule | چه چیزی در این قاعده فرقی ایجاد نمی‌کند
+2 try: 経験[けいけん]の/有無[うむ]{にかかわらず}、/応募[おうぼ]できる。 | You can apply whether you have experience or not. | چه سابقه داشته باشید چه نه، می‌توانید درخواست بدهید.
+2 why: 有無, “having or not”: neither changes the rule. | 有無 یعنی «داشتن یا نداشتن»: هیچ‌کدام قاعده را عوض نمی‌کند.
+3 see: 雨[あめ]{もかまわず}、/外[そと]へ/走[はし]り出[だ]した。 | Without minding the rain, he ran outside. | بی‌اعتنا به باران، بیرون دوید.
+3 tip: what someone does not care about | کسی به چه چیزی اهمیت نمی‌دهد
+3 try: 服[ふく]が/汚[よご]れるの{もかまわず}、/子[こ]どもを/助[たす]けた。 | Not caring that her clothes got dirty, she saved the child. | بی‌آنکه نگران کثیف شدن لباسش باشد، بچه را نجات داد.
+3 why: Usually one would mind, but she didn't. | آدم معمولاً اهمیت می‌دهد، ولی او نداد.
+
+pair: 1 6
+1 see: 土地[とち]{をめぐって}、/二人[ふたり]が/争[あらそ]っている。 | The two are fighting over the land. | آن دو بر سر زمین دعوا دارند.
+1 tip: what people argue about | آدم‌ها بر سر چه چیزی بحث یا دعوا دارند
+1 try: 新[あたら]しい/駅[えき]{をめぐって}、/意見[いけん]が/分[わ]かれた。 | Opinions were divided over the new station. | بر سر ایستگاه جدید، نظرها دو دسته شد.
+1 why: Many people, different opinions, one topic. | آدم‌های زیاد، نظرهای مختلف، یک موضوع.
+6 see: 料理[りょうり]{にかけては}、/父[ちち]が/一番[いちばん]だ。 | When it comes to cooking, Father is the best. | در آشپزی کسی به پای پدرم نمی‌رسد.
+6 tip: at what someone is the best | کسی در چه چیزی از همه بهتر است
+6 try: 走[はし]ること{にかけては}、/だれにも/負[ま]けない。 | When it comes to running, I'm second to none. | در دویدن از هیچ‌کس کم نمی‌آورم.
+6 why: A skill, with “second to none” after it. | یک مهارت است و بعدش «از هیچ‌کس کم نمی‌آورم» آمده.
+
+pair: 4 5 7
+4 see: 値段[ねだん]{はともかく}、/色[いろ]が/すてきだ。 | Never mind the price, the color is lovely. | قیمتش بماند، رنگش قشنگ است.
+4 tip: what we leave aside for now | چه چیزی را فعلاً کنار می‌گذاریم
+4 try: 結果[けっか]{はともかく}、/最後[さいご]まで/やった/ことが/大切[たいせつ]だ。 | Never mind the result, what matters is that you did it to the end. | نتیجه‌اش بماند، مهم این است که تا آخرش رفتید.
+4 why: The result is put aside for something more important. | نتیجه به خاطر چیزی مهم‌تر کنار گذاشته می‌شود.
+5 see: この/歌[うた]を/聞[き]く{につけ}、/母[はは]を/思[おも]い出[だ]す。 | Whenever I hear this song, I remember my mother. | هر وقت این آهنگ را می‌شنوم، یاد مادرم می‌افتم.
+5 tip: that a feeling comes up each time | که هر بار حسی زنده می‌شود
+5 try: 故郷[こきょう]の/写真[しゃしん]を/見[み]る{につけ}、/帰[かえ]りたくなる。 | Whenever I see photos of my hometown, I want to go back. | هر وقت عکس‌های زادگاهم را می‌بینم، دلم هوای برگشتن می‌کند.
+5 why: Seeing the photos wakes a feeling, each time. | دیدن عکس‌ها هر بار حسی را بیدار می‌کند.
+7 see: 毎日[まいにち]{となると}、/お金[かね]が/かかる。 | If it comes to doing it every day, it costs a lot. | اگر قرار باشد کار هر روز شود، خرج دارد.
+7 tip: that things look different in this case | که در این حالت وضع فرق می‌کند
+7 try: 外国[がいこく]で/暮[く]らす{となると}、/準備[じゅんび]が/大変[たいへん]だ。 | If it comes to living abroad, the preparations are hard work. | اگر پای زندگی در خارج در میان باشد، مقدماتش سخت است.
+7 why: “If it comes to that”: a big step, and what it brings. | «اگر پای آن در میان باشد»: قدمی بزرگ و پیامدهایش.
+
+# N2-06
+note: 修復家[しゅうふくか]の手紙[てがみ]に、返事[へんじ]はなかった。
+jp: 修復家[しゅうふくか]の机[つくえ]に、館長[かんちょう]への手紙[てがみ]が残[のこ]っていた。「絵[え]の色[いろ]が変[か]わり{つつあります:2}。部屋[へや]の湿気[しっけ]が原因[げんいん]です。早[はや]く動[うご]かせば、大[おお]きな修理[しゅうり]はせ{ずにすみます:6}。」館長[かんちょう]は手紙[てがみ]を受[う]け取[と]った{きり:3}、返事[へんじ]をしなかった。修復家[しゅうふくか]は何度[なんど]も頼[たの]んだ{末:1}[すえ]{に:1}、理由[りゆう]も聞[き]け{ずじまい:4}だった。手紙[てがみ]の最後[さいご]には、強[つよ]い字[じ]で「私[わたし]はこの絵[え]を守[まも]り{抜:5}[ぬ]{きます:5}」と書[か]いてあった。
+en: On the restorer's desk there was still a letter to the director. "The colors of the painting are changing. The cause is the damp in the room. If we move it soon, we can get by without a big repair." The director took the letter, and that was the last of it: no answer. After asking many times, in the end the restorer never even learned the reason. At the end of the letter it said, in strong handwriting, "I will protect this painting to the very end."
+fa: نامه‌ای به مدیر روی میز مرمتگر مانده بود: «رنگ‌های تابلو دارد تغییر می‌کند. علتش رطوبت اتاق است. اگر زود جابه‌جایش کنیم، به تعمیر بزرگ نیازی نمی‌شود.» مدیر نامه را گرفت و دیگر هیچ جوابی نداد. مرمتگر بارها خواهش کرد و آخرش هم دلیلش را نفهمید. در پایان نامه با خطی محکم نوشته بود: «من از این تابلو تا آخر محافظت می‌کنم.»
+
+pair: 1 3
+1 see: いろいろ/考[かんが]えた{末[すえ]に}、/断[ことわ]ることに/した。 | After thinking it over a lot, I decided to refuse. | بعد از کلی فکر کردن، آخر تصمیم گرفتم رد کنم.
+1 tip: that after a long time it ended in a result | که بعد از مدتی طولانی به نتیجه‌ای رسیده است
+1 try: 長[なが]い/話[はな]し合[あ]いをした{末[すえ]に}、/やっと/決[き]まった。 | After long talks, it was finally decided. | بعد از بحث‌های طولانی، بالاخره تصمیم گرفته شد.
+1 why: A long way, and a result at its end: 決まった. | راهی طولانی و نتیجه‌ای در آخرش: 決まった.
+3 see: 朝[あさ]/出[で]かけた{きり}、/まだ/帰[かえ]らない。 | He went out in the morning and still hasn't come back. | صبح بیرون رفت و هنوز برنگشته است.
+3 tip: that it was the last time, and nothing came after | که آن آخرین بار بوده و بعدش خبری نشده است
+3 try: 十年前[じゅうねんまえ]に/会[あ]った{きり}、/一度[いちど]も/会[あ]っていない。 | We met ten years ago, and I haven't seen them since. | ده سال پیش دیدمش و از آن موقع دیگر ندیده‌امش.
+3 why: Since then, not even once: nothing came after. | از آن موقع حتی یک بار هم نه: بعدش خبری نشده است.
+
+pair: 2 5
+2 see: 町[まち]の/人口[じんこう]は/増[ふ]え{つつある}。 | The town's population is growing. | جمعیت شهر رو به افزایش است.
+2 tip: that a change is going on right now | که تغییری همین حالا در جریان است
+2 try: 日[ひ]が/沈[しず]み{つつある}。/急[いそ]ごう。 | The sun is setting. Let's hurry. | خورشید دارد غروب می‌کند. عجله کنیم.
+2 why: The sun is on its way down, right now. | خورشید همین حالا در حال پایین رفتن است.
+5 see: 四十[よんじゅっ]キロを/走[はし]り{抜[ぬ]いた}。 | I ran the full forty kilometers. | چهل کیلومتر را تا آخر دویدم.
+5 tip: that someone did it to the end, though it was hard | که کسی با وجود سختی تا آخر رفته است
+5 try: 警備員[けいびいん]は/最後[さいご]まで/秘密[ひみつ]を/守[まも]り{抜[ぬ]いた}。 | The guard kept the secret to the very end. | نگهبان راز را تا آخرِ آخر نگه داشت.
+5 why: 最後まで: it was hard, but the guard didn't give in. | 最後まで: سخت بود، ولی نگهبان کوتاه نیامد.
+
+pair: 4 6
+4 see: 忙[いそが]しくて、/映画[えいが]は/見[み]{ずじまい}だった。 | I was so busy that I never got to see the movie. | آن‌قدر سرم شلوغ بود که آخرش هم فیلم را ندیدم.
+4 tip: that in the end it was never done, with regret | که آخرش هم انجام نشده است، با افسوس
+4 try: 先生[せんせい]に/お礼[れい]を/言[い]え{ずじまい}で、/国[くに]へ/帰[かえ]った。 | I went back to my country without ever having thanked my teacher. | به کشورم برگشتم و آخرش هم نشد از استادم تشکر کنم.
+4 why: The speaker wanted to do it, and is sorry. | گوینده می‌خواسته انجامش بدهد و متأسف است.
+6 see: 友[とも]だちが/くれたので、/買[か]わ{ずにすんだ}。 | A friend gave me one, so I didn't have to buy it. | دوستم یکی داد و دیگر لازم نشد بخرم.
+6 tip: that it wasn't necessary, luckily | که خوشبختانه لازم نشده است
+6 try: 軽[かる]い/けがだったので、/入院[にゅういん]せ{ずにすんだ}。 | It was a light injury, so I got by without going to hospital. | جراحت سطحی بود و خوشبختانه کار به بستری شدن نکشید.
+6 why: It's a relief: no hospital needed. | مایهٔ آسودگی است: بیمارستان لازم نشد.
+
+# N2-07
+note: 「その質問[しつもん]には、お答[こた]えしかねます。」
+jp: 館長[かんちょう]は話[はなし]を変[か]えた。「湿気[しっけ]？　その質問[しつもん]には、お答[こた]えし{かねます:2}。」「手紙[てがみ]を読[よ]まなかったとは、信[しん]じ{がたい:1}ですね」と森刑事[もりけいじ]は言[い]った。「特別展[とくべつてん]の準備[じゅんび]で忙[いそが]しくて、手紙[てがみ]を読[よ]む{どころではなかった:3}んです。それに、あの部屋[へや]に湿気[しっけ]などあり{得:4}[え]{ません:4}。もし本当[ほんとう]でも、お金[かね]がなければ直[なお]し{ようがない:5}でしょう。」知[し]らないはずなのに、「直[なお]す」と言[い]った。森刑事[もりけいじ]はその言葉[ことば]をノートに書[か]いた。
+en: The director changed the subject. "Damp? I'm afraid I can't answer that question." "It's hard to believe that you didn't read the letter," said Detective Mori. "I was so busy preparing the special exhibition that reading letters was out of the question. Besides, there can't possibly be damp in that room. And even if it were true, without money there would be no way to repair it, would there?" He was not supposed to know anything, yet he had said "repair." Detective Mori wrote that word down.
+fa: مدیر حرف را عوض کرد: «رطوبت؟ از پاسخ به این سؤال معذورم.» کارآگاه موری گفت: «باورش سخت است که نامه را نخوانده باشید.» «آن‌قدر درگیر مقدمات نمایشگاه ویژه بودم که مجالی برای نامه خواندن نبود. در ضمن، محال است آن اتاق رطوبت داشته باشد. تازه اگر هم درست باشد، بدون پول هیچ راهی برای تعمیرش نیست.» قرار بود چیزی نداند، اما گفت «تعمیر». کارآگاه موری این کلمه را در دفترش نوشت.
+
+pair: 1 2
+1 see: それは/許[ゆる]し{がたい}/うそだ。 | That is a lie hard to forgive. | این دروغی است که بخشیدنش سخت است.
+1 tip: that it is hard for the heart to do | که انجامش برای دل سخت است
+1 try: 初[はじ]めて/見[み]た/海[うみ]は、/忘[わす]れ{がたい}/思[おも]い出[で]だ。 | The first time I saw the sea is a memory hard to forget. | اولین باری که دریا را دیدم، برایم خاطره‌ای فراموش‌نشدنی است.
+1 why: It describes the noun 思い出: hard to forget. | اسم 思い出 را توصیف می‌کند: سخت فراموش می‌شود.
+2 see: その/お願[ねが]いは/お受[う]けし{かねます}。 | I'm afraid I can't accept that request. | متأسفانه از پذیرفتن این درخواست معذورم.
+2 tip: that one refuses, politely | که کسی مؤدبانه رد می‌کند
+2 try: 申[もう]し訳[わけ]ありませんが、/私[わたし]には/分[わ]かり{かねます}。 | I'm sorry, but I'm afraid I can't say. | ببخشید، من در این باره اطلاعی ندارم.
+2 why: 申し訳ありませんが: a polite “no”, as staff say it. | 申し訳ありませんが: یک «نه»ی مؤدبانه، به زبان کارمندها.
+
+pair: 3 4 5
+3 see: 風邪[かぜ]で、/旅行[りょこう]{どころではない}。 | With this cold, a trip is out of the question. | با این سرماخوردگی، اصلاً وقت سفر نیست.
+3 tip: that the situation leaves no room for it | که وضعیت اصلاً جایی برای آن نمی‌گذارد
+3 try: うるさくて、/勉強[べんきょう]{どころではない}。 | It's so noisy that studying is out of the question. | آن‌قدر سروصدا هست که اصلاً نمی‌شود حرف درس خواندن زد.
+3 why: It follows the noun 勉強: no room for that now. | بعد از اسم 勉強 می‌آید: الان جایش نیست.
+4 see: そんな/ことは/起[お]こり{得[え]ない}。 | Such a thing cannot possibly happen. | چنین چیزی امکان ندارد رخ بدهد.
+4 tip: that it is not possible in this world | که اصلاً امکان وقوع ندارد
+4 try: あんなに/正直[しょうじき]な/人[ひと]が/うそを/つくなんて、/あり{得[え]ない}。 | It can't be that such an honest person would lie. | محال است آدمی به آن صداقت دروغ بگوید.
+4 why: It joins あり: such a thing cannot exist. | به あり می‌چسبد: چنین چیزی نمی‌تواند وجود داشته باشد.
+5 see: 住所[じゅうしょ]を/知[し]らないので、/送[おく]り{ようがない}。 | I don't know the address, so there is no way to send it. | نشانی را نمی‌دانم و هیچ راهی برای فرستادنش نیست.
+5 tip: that no way or means can be found | که هیچ راه و وسیله‌ای پیدا نمی‌شود
+5 try: 道具[どうぐ]が/ないから、/直[なお]し{ようがない}。 | We have no tools, so there is no way to fix it. | ابزار نداریم و هیچ راهی برای تعمیرش نیست.
+5 why: The means, the tools, are missing. | وسیلهٔ کار، یعنی ابزار، در دست نیست.
+
+# N2-08
+note: 警備員[けいびいん]は、火曜日[かようび]の朝[あさ]もここにいた。
+jp: 警備員[けいびいん]は休[やす]む{ことなく:5}、三十年[さんじゅうねん]この絵[え]を見[み]てきた。「絵[え]が変[か]わったことに気[き]づきませんでしたか」と聞[き]くと、長[なが]い沈黙[ちんもく]があった。「……言[い]う{までもない:4}でしょう。毎日[まいにち]見[み]ているんですから。」気[き]づいていたと認[みと]め{ざるを得:1}[え]{なかった:1}のだ。「では、なぜ警察[けいさつ]に言[い]わなかったんですか。」「館長[かんちょう]が決[き]めるまで、待[ま]つ{よりほかなかった:2}んです。でも、あの少年[しょうねん]が気[き]づいた時[とき]は、笑[わら]わ{ずにはいられません:3}でした。やっと、だれかが見[み]てくれたと思[おも]って。」
+en: The guard has watched over this painting for thirty years without a break. When asked, "Didn't you notice that the painting had changed?" there was a long silence. "… Needless to say, I did. I see it every day." The guard had no choice but to admit having noticed. "Then why didn't you tell the police?" "There was nothing for it but to wait until the director decided. But when that boy noticed, I couldn't help smiling. At last, I thought, somebody has really looked."
+fa: نگهبان سی سال است که بی‌وقفه مراقب این تابلو بوده است. وقتی پرسیدیم «متوجه نشدید تابلو عوض شده؟» مدتی طولانی ساکت ماند. «… گفتن ندارد. هر روز می‌بینمش دیگر.» چاره‌ای نداشت جز اینکه قبول کند متوجه شده بود. «پس چرا به پلیس نگفتید؟» «تا مدیر تصمیم بگیرد، کاری جز صبر کردن از دستم برنمی‌آمد. ولی وقتی آن پسربچه متوجه شد، نتوانستم جلوی لبخندم را بگیرم. با خودم گفتم بالاخره یکی واقعاً نگاه کرد.»
+
+pair: 1 2
+1 see: 証拠[しょうこ]を/見[み]て、/認[みと]め{ざるを得[え]ない}。 | Seeing the proof, I have no choice but to admit it. | با دیدن مدرک، چاره‌ای جز پذیرفتن ندارم.
+1 tip: that one must, though one doesn't want to | که کسی برخلاف میلش مجبور است
+1 try: 大雪[おおゆき]で、/旅行[りょこう]を/あきらめ{ざるを得[え]ない}。 | With the heavy snow, we have no choice but to give up the trip. | با این برف سنگین، چاره‌ای جز چشم پوشیدن از سفر نداریم.
+1 why: It joins the ない stem, あきらめ. よりほかない needs あきらめる. | به ریشهٔ منفی あきらめ می‌چسبد. よりほかない شکل あきらめる را می‌خواهد.
+2 see: 電車[でんしゃ]が/ない。/歩[ある]く{よりほかない}。 | There are no trains. There's nothing for it but to walk. | قطار نیست. راهی جز پیاده رفتن نمانده است.
+2 tip: that only this one way is left | که فقط همین یک راه مانده است
+2 try: ここまで/来[き]たら、/最後[さいご]まで/やる{よりほかない}。 | Having come this far, there's nothing for it but to go through to the end. | حالا که تا اینجا آمده‌ایم، راهی جز تا آخر رفتن نمانده است.
+2 why: It follows the plain verb やる. | بعد از شکل سادهٔ やる می‌آید.
+
+pair: 3 4 5
+3 see: その/話[はなし]を/聞[き]いて、/泣[な]か/{ずにはいられなかった}。 | Hearing that story, I couldn't help crying. | با شنیدن آن ماجرا نتوانستم جلوی گریه‌ام را بگیرم.
+3 tip: that one can't stop oneself | که کسی نمی‌تواند جلوی خودش را بگیرد
+3 try: 心配[しんぱい]で、/電話[でんわ]を/かけ/{ずにはいられなかった}。 | I was so worried that I couldn't help calling. | آن‌قدر نگران بودم که نتوانستم زنگ نزنم.
+3 why: The worry was stronger than the will. | نگرانی از اراده قوی‌تر بود.
+4 see: 有名[ゆうめい]だから、/説明[せつめい]する{までもない}。 | It's famous, so there is no need to explain. | معروف است و نیازی به توضیح نیست.
+4 tip: that it is too obvious or easy to need it | که آن‌قدر بدیهی یا ساده است که لازم نیست
+4 try: 近[ちか]いから、/車[くるま]を/呼[よ]ぶ{までもない}。 | It's close, so there's no need to call a car. | نزدیک است و لازم نیست ماشین خبر کنیم.
+4 why: The way is short: a car would be too much. | راه کوتاه است: ماشین لازم ندارد.
+5 see: 彼[かれ]は/休[やす]む{ことなく}、/働[はたら]き続[つづ]けた。 | He went on working without a rest. | بدون استراحت به کار ادامه داد.
+5 tip: what never happens while something goes on | در طول کار چه چیزی هرگز پیش نمی‌آید
+5 try: 二人[ふたり]は/一度[いちど]も/けんかする/{ことなく}、/十年[じゅうねん]/いっしょに/暮[く]らした。 | The two lived together for ten years without ever quarreling. | آن دو ده سال با هم زندگی کردند، بدون اینکه حتی یک بار دعوا کنند.
+5 why: The sentence goes on after it: “without …, they lived together”. | جمله بعد از آن ادامه دارد: «بدون …، با هم زندگی کردند».
+
+# N2-09
+note: 修復家[しゅうふくか]は、絵[え]のために泣[な]いた。
+jp: 修復家[しゅうふくか]は、「冬[ふゆ]の港[みなと]」を子[こ]どもの時[とき]から知[し]っている。「初[はじ]めて見[み]た日[ひ]から、もう四十年[よんじゅうねん]。早[はや]い{ものです:4}ね。また子[こ]どもたちに本物[ほんもの]の色[いろ]を見[み]せ{たいものです:5}。今[いま]の姿[すがた]を思[おも]うと、つらく{てなりません:2}。だれか、あの絵[え]を助[たす]けられ{ないものか:6}と、毎晩[まいばん]考[かんが]えていました。」不思議[ふしぎ]な{ことに:3}、絵[え]がなくなったことについては、一度[いちど]も「悲[かな]しい」と言[い]わなかった。森刑事[もりけいじ]は、その理由[りゆう]が気[き]になっ{てたまらなかった:1}。
+en: The restorer has known "Winter Harbor" since childhood. "It has been forty years since the day I first saw it. How time flies! How I'd like to show children the real colors again. When I think of how it looks now, I can't help feeling pain. Every night I wondered if there wasn't some way for someone to save that painting." Strangely enough, the restorer never once said "I'm sad" about the painting being gone. Detective Mori was dying to know the reason.
+fa: مرمتگر «بندر زمستانی» را از بچگی می‌شناسد. «از روزی که اولین بار دیدمش چهل سال گذشته است. زمان چه زود می‌گذرد! چقدر دلم می‌خواهد باز رنگ‌های واقعی‌اش را به بچه‌ها نشان بدهم. به حال امروزش که فکر می‌کنم، بی‌اختیار دلم می‌گیرد. هر شب با خودم می‌گفتم یعنی کسی نیست که بتواند آن تابلو را نجات بدهد؟» عجیب اینکه دربارهٔ گم شدن تابلو حتی یک بار هم نگفت «ناراحتم». کارآگاه موری بی‌تاب بود که دلیلش را بداند.
+
+pair: 1 3
+1 see: 国[くに]へ/帰[かえ]りたく{てたまらない}。 | I'm dying to go back to my country. | بی‌تابم که به کشورم برگردم.
+1 tip: that a feeling is too strong to bear | که حسی آن‌قدر شدید است که نمی‌شود تحملش کرد
+1 try: 今日[きょう]は/朝[あさ]から/眠[ねむ]く{てたまらない}。 | I've been terribly sleepy since this morning. | امروز از صبح دارم از خواب می‌میرم.
+1 why: It follows 眠く and ends the sentence. | بعد از 眠く می‌آید و جمله را تمام می‌کند.
+3 see: 驚[おどろ]いた{ことに}、/だれも/知[し]らなかった。 | To my surprise, nobody knew. | در کمال تعجب، هیچ‌کس نمی‌دانست.
+3 tip: how the speaker feels about what comes next | گوینده دربارهٔ حرف بعدی چه حسی دارد
+3 try: 残念[ざんねん]な{ことに}、/その/店[みせ]は/もう/ない。 | Unfortunately, that shop is no longer there. | متأسفانه آن مغازه دیگر نیست.
+3 why: It stands at the start and comments on the news. | در اول جمله می‌آید و دربارهٔ خبر نظر می‌دهد.
+
+pair: 2 4
+2 see: 結果[けっか]が/気[き]になっ{てならない}。 | I can't help wondering about the result. | فکر نتیجه از سرم بیرون نمی‌رود.
+2 tip: that a feeling comes by itself and won't stop | که حسی خودبه‌خود می‌آید و دست برنمی‌دارد
+2 try: あの/人[ひと]が/うそを/ついているように/思[おも]え{てならない}。 | I can't help feeling that that person is lying. | هر کاری می‌کنم، حس می‌کنم آن آدم دروغ می‌گوید.
+2 why: 思えて: the thought comes by itself. | 思えて: این فکر خودش می‌آید.
+4 see: 時[とき]が/たつのは/早[はや]い{ものだ}。 | How time flies! | زمان چه زود می‌گذرد!
+4 tip: that the speaker is deeply moved | که گوینده از ته دل تحت تأثیر است
+4 try: 一人[ひとり]で/よく/ここまで/来[き]た{ものだ}。 | How far you have come, all by yourself! | چه خوب که تنهایی تا اینجا رسیده‌اید!
+4 why: Said with a sigh of wonder, after the plain 来た. | با آهی از سر شگفتی گفته می‌شود، بعد از 来た.
+
+pair: 5 6
+5 see: いつか/世界[せかい]を/回[まわ]り{たいものだ}。 | How I'd like to travel around the world someday. | چقدر دلم می‌خواهد روزی دور دنیا را بگردم.
+5 tip: that it is a wish held for a long time | که این آرزویی قدیمی است
+5 try: 一度[いちど]、/オーロラを/見[み]てみ{たいものだ}。 | How I'd like to see the northern lights once. | چقدر دلم می‌خواهد یک بار شفق قطبی را ببینم.
+5 why: みたい: the speaker's own dream. | みたい: آرزوی خود گوینده.
+6 see: もっと/早[はや]く/着[つ]け{ないものか}。 | Isn't there some way to get there sooner? | یعنی راهی نیست که زودتر برسیم؟
+6 tip: that one wishes for a way to do something hard | که کسی دنبال راهی برای کاری سخت است
+6 try: この/騒音[そうおん]、/なんとか/なら{ないものか}。 | Can't something be done about this noise? | یعنی نمی‌شود فکری به حال این سروصدا کرد؟
+6 why: なんとかならない: looking for a way out. | なんとかならない: دنبال راه‌حل بودن.
+
+# N2-10
+note: だます気[き]なら、船[ふね]を増[ふ]やすはずがない。
+jp: 森刑事[もりけいじ]はノートを開[ひら]いた。「人[ひと]をだましたいなら、本物[ほんもの]と同[おな]じにする{に越:4}[こ]{したことはない:4}。上手[じょうず]にかければいい{というものではない:6}。船[ふね]が一[いっ]そう多[おお]ければ、いつか気[き]づかれる。それが普通[ふつう]{というものだ:5}。ただの間違[まちが]い{にすぎない:3}のか。いや、これほどの腕[うで]の人[ひと]だ。わざとかいた{に相違:1}[そうい]{ない:1}。四[よん]そう目[め]の船[ふね]は、『これは本物[ほんもの]ではない』という言葉[ことば]{にほかならない:2}のではないか。すると、だれも盗[ぬす]んでい{ないとも限:7}[かぎ]{らない:7}。」
+en: Detective Mori opened the notebook. "If you want to fool people, nothing beats making it the same as the real one. It isn't enough simply to paint well. With one boat too many, someone will notice someday. That's only normal. Is it no more than a mistake? No, not from someone this skilled. It was painted on purpose, there is no doubt. Perhaps the fourth boat is nothing other than the words, 'This is not the real one.' In that case, it is not impossible that nothing was stolen at all."
+fa: کارآگاه موری دفترش را باز کرد: «اگر کسی بخواهد مردم را گول بزند، چه بهتر که درست مثل اصلش بکشد. فقط به خوب کشیدن نیست. با یک قایق اضافه، بالاخره روزی یکی متوجه می‌شود. طبیعی هم همین است. یعنی فقط یک اشتباه ساده است و بس؟ نه، با این مهارت بی‌شک عمدی کشیده شده است. شاید قایق چهارم چیزی نیست جز این جمله که “این تابلو اصل نیست”. پس بعید هم نیست که اصلاً دزدی‌ای در کار نبوده باشد.»
+
+pair: 2 3
+2 see: この/成功[せいこう]は、/努力[どりょく]の/結果[けっか]{にほかならない}。 | This success is nothing other than the result of hard work. | این موفقیت چیزی جز حاصل تلاش نیست.
+2 tip: that it is exactly this, stated firmly | که دقیقاً همین است، با قاطعیت
+2 try: 母[はは]が/怒[おこ]るのは、/愛[あい]している/から{にほかならない}。 | Mother gets angry precisely because she loves you. | اگر مادر عصبانی می‌شود، دلیلش چیزی جز عشق نیست.
+2 why: The one true reason, said with weight. | تنها دلیل واقعی، با تأکید.
+3 see: それは/うわさ{にすぎない}。 | That is no more than a rumor. | آن فقط یک شایعه است و بس.
+3 tip: that it is only this much | که فقط همین‌قدر است
+3 try: 知[し]っているのは、/ほんの/一部[いちぶ]{にすぎない}。 | What we know is only a small part. | چیزی که می‌دانیم فقط بخش کوچکی است.
+3 why: ほんの, “just a”: it makes the thing small. | ほんの یعنی «فقط یک»: موضوع را کوچک می‌کند.
+
+pair: 1 4
+1 see: この/字[じ]は/館長[かんちょう]の/もの{に相違[そうい]ない}。 | This handwriting is without doubt the director's. | این خط بی‌شک مال مدیر موزه است.
+1 tip: that the speaker is sure, in formal language | که گوینده مطمئن است، با لحن رسمی
+1 try: 道[みち]が/ぬれている。/雨[あめ]が/降[ふ]った{に相違[そうい]ない}。 | The road is wet. It rained, no doubt. | خیابان خیس است. بی‌شک باران آمده است.
+1 why: A sure conclusion from a sign. | نتیجه‌ای قطعی از روی یک نشانه.
+4 see: 準備[じゅんび]は/早[はや]い/{に越[こ]したことはない}。 | It is always best to prepare early. | برای آماده شدن هر چه زودتر، بهتر.
+4 tip: what is always best | چه چیزی همیشه بهتر است
+4 try: 保険[ほけん]に/入[はい]っておく/{に越[こ]したことはない}。 | It is always best to have insurance. | در هر حال، بیمه داشتن بهتر است.
+4 why: Advice about what is safest, not a guess. | توصیه‌ای دربارهٔ کار مطمئن‌تر است، نه حدس.
+
+pair: 5 6 7
+5 see: 困[こま]ったら/助[たす]ける。/それが/友[とも]だち{というものだ}。 | You help when someone is in trouble. That's what friends are. | آدم در گرفتاری کمک می‌کند. رفاقت همین است.
+5 tip: what something truly is, in the speaker's view | از نظر گوینده، ذات چیزی چیست
+5 try: 何[なん]でも/金[かね]で/買[か]えると/思[おも]うのは、/間違[まちが]い{というものだ}。 | To think that money can buy everything is simply wrong. | فکر اینکه پول هر چیزی را می‌خرد، اشتباه محض است.
+5 why: It states the speaker's view firmly, after a noun. | نظر گوینده را محکم می‌گوید، بعد از اسم.
+6 see: 高[たか]ければ/いい/{というものではない}。 | It isn't simply a matter of being expensive. | هر چیز گرانی لزوماً خوب نیست.
+6 tip: that it isn't as simple as that | که قضیه به این سادگی نیست
+6 try: 謝[あやま]れば/済[す]む/{というものではない}。/弁償[べんしょう]も/してほしい。 | It isn't enough simply to apologize. I want you to pay for the damage too. | با یک عذرخواهی ساده کار تمام نمی‌شود. باید خسارت را هم جبران کنید.
+6 why: 〜ば before it: one step alone doesn't settle it. | قبلش 〜ば آمده: یک کار تنها مسئله را حل نمی‌کند.
+7 see: 雨[あめ]が/降[ふ]ら{ないとも限[かぎ]らない}。 | It is not impossible that it will rain. | بعید هم نیست که باران بیاید.
+7 tip: that it could happen after all, so be careful | که شاید هم پیش بیاید، پس باید مراقب بود
+7 try: 泥棒[どろぼう]が/入[はい]ら/{ないとも限[かぎ]らない}から、/鍵[かぎ]を/かけよう。 | A thief might get in after all, so let's lock the door. | بعید هم نیست که دزد بیاید؛ در را قفل کنیم.
+7 why: It joins 入ら, and a careful step follows. | به 入ら می‌چسبد و بعدش احتیاط می‌آید.
+
+# N2-11
+note: 絵[え]の後[うし]ろの壁[かべ]は、ぬれていた。
+jp: 壁[かべ]から偽物[にせもの]を下[お]ろすと、後[うし]ろの壁[かべ]は黒[くろ]いカビ{まみれ:7}だった。水[みず]の跡[あと]がある{ところをみると:2}、屋根[やね]から雨[あめ]が入[はい]っているらしい。千枚[せんまい]{からの:6}絵[え]を持[も]つ美術館[びじゅつかん]なのに、壁[かべ]{からして:1}この状態[じょうたい]だ。修復家[しゅうふくか]{にしたら:5}、許[ゆる]せないだろう。館長[かんちょう]は初[はじ]めて見[み]た{かのように:4}驚[おどろ]いたが、もう知[し]っていた{とみえて:3}、近[ちか]くへ来[こ]ようとしない。偽物[にせもの]の絵[え]は、裏[うら]に新[あたら]しい木[き]が使[つか]われていた。専門家[せんもんか]の仕事[しごと]{だけのことはある:8}。
+en: When the fake was taken down, the wall behind it was covered in black mold. Judging from the water stains, rain seems to be coming in through the roof. This is a museum with no fewer than a thousand paintings, and yet the very wall is in this state. From the restorer's position it must be unforgivable. The director acted surprised, as if seeing it for the first time, but he seems to have known already, since he wouldn't come near. New wood had been used on the back of the fake. No wonder: it was the work of an expert.
+fa: تابلوی تقلبی را که از دیوار پایین آوردند، دیوار پشتش پر از کپک سیاه بود. از لکه‌های آب پیداست که آب باران از سقف می‌آید. موزه‌ای که بیش از هزار تابلو دارد، حتی دیوارش هم در این وضع است. اگر جای مرمتگر باشید، نمی‌توانید از این بگذرید. مدیر طوری تعجب کرد که انگار اولین بار است آن را می‌بیند، ولی گویا از قبل می‌دانست، چون حاضر نشد نزدیک بیاید. در پشت تابلوی تقلبی چوب نو به کار رفته بود. الحق که کار یک متخصص است.
+
+pair: 1 5
+1 see: あの/人[ひと]は/話[はな]し方[かた]{からして}、/先生[せんせい]らしい。 | Even the way that person speaks is like a teacher. | آن آدم حتی طرز حرف زدنش هم مثل معلم‌هاست.
+1 tip: that it shows already in this one thing | که از همین یک چیز هم پیداست
+1 try: このレストランは、/入[い]り口[ぐち]{からして}/高[たか]そうだ。 | This restaurant looks expensive from the entrance on. | این رستوران از همان در ورودی‌اش پیداست که گران است.
+1 why: The entrance alone already shows it. | همان در ورودی به‌تنهایی نشان می‌دهد.
+5 see: 子[こ]ども{にしたら}、/一年[いちねん]は/長[なが]い。 | From a child's position, a year is long. | از نگاه بچه‌ها، یک سال زمان زیادی است.
+5 tip: in whose position one puts oneself | خودمان را جای چه کسی می‌گذاریم
+5 try: 親[おや]{にしたら}、/子[こ]どもは/いつまでも/子[こ]どもだ。 | From a parent's position, a child is always a child. | از نگاه پدر و مادر، بچه همیشه بچه است.
+5 why: It looks at things from the parent's side. | از زاویهٔ دید پدر و مادر نگاه می‌کند.
+
+pair: 2 3 4
+2 see: 電気[でんき]が/ついている/{ところをみると}、/家[いえ]に/いるらしい。 | Judging from the light being on, he seems to be home. | از چراغ روشن پیداست که خانه است.
+2 tip: from which sign one draws the conclusion | نتیجه از روی چه نشانه‌ای است
+2 try: 笑[わら]っている/{ところをみると}、/試験[しけん]は/うまくいったらしい。 | Judging from the smile, the exam seems to have gone well. | از خندیدنش پیداست که امتحانش خوب شده است.
+2 why: First the sign, then the guess with らしい. | اول نشانه، بعد حدس با らしい.
+3 see: よほど/疲[つか]れた{とみえて}、/すぐに/寝[ね]た。 | He was very tired, it seems, for he fell asleep at once. | گویا خیلی خسته بود، چون فوری خوابش برد.
+3 tip: what one guesses, with the sign coming after | چه حدسی می‌زنیم؛ نشانه بعدش می‌آید
+3 try: 彼[かれ]は/忙[いそが]しい{とみえて}、/このごろ/電話[でんわ]も/くれない。 | He is busy, it seems, for he doesn't even call these days. | گویا سرش شلوغ است، چون این روزها حتی زنگ هم نمی‌زند.
+3 why: First the guess, busy, then the sign, no calls. | اول حدس، یعنی شلوغ بودن سرش، بعد نشانه، یعنی زنگ نزدن.
+4 see: 彼[かれ]は/何[なに]も/なかった{かのように}、/笑[わら]った。 | He smiled as if nothing had happened. | طوری لبخند زد که انگار هیچ اتفاقی نیفتاده است.
+4 tip: that it looks so, but isn't true | که این‌طور به نظر می‌رسد، ولی واقعیت ندارد
+4 try: まるで/冬[ふゆ]に/戻[もど]った{かのように}、/寒[さむ]い。 | It's cold, just as if winter had come back. | آن‌قدر سرد است که انگار زمستان برگشته است.
+4 why: まるで: winter hasn't really come back. | まるで: زمستان واقعاً برنگشته است.
+
+pair: 6 7 8
+6 see: 五百人[ごひゃくにん]{からの}/人[ひと]が/集[あつ]まった。 | No fewer than five hundred people came together. | بیش از پانصد نفر جمع شدند.
+6 tip: that the number is surprisingly large | که این عدد به طرز عجیبی بزرگ است
+6 try: 一億円[いちおくえん]{からの}/お金[かね]が/消[き]えた。 | No less than a hundred million yen disappeared. | بیش از صد میلیون ین پول ناپدید شد.
+6 why: A large number stands before it. | عدد بزرگی قبلش آمده است.
+7 see: 子[こ]どもが/泥[どろ]{まみれ}で/帰[かえ]ってきた。 | The child came home covered in mud. | بچه سراپا گلی به خانه برگشت.
+7 tip: that something dirty sticks all over it | که چیز کثیفی همه جایش چسبیده است
+7 try: 古[ふる]い/箱[はこ]は/ほこり{まみれ}だった。 | The old box was covered in dust. | جعبهٔ کهنه سراپا خاک گرفته بود.
+7 why: Dust sticks to the whole box. | گردوخاک به همه جای جعبه چسبیده است.
+8 see: 上手[じょうず]だ。/練習[れんしゅう]した/{だけのことはある}。 | How good! It was worth all that practice. | عالی است! آن همه تمرین بی‌خود نبود.
+8 tip: that the good result has its reason | که این نتیجهٔ خوب بی‌دلیل نیست
+8 try: おいしい。/一時間[いちじかん]/並[なら]んだ/{だけのことはある}。 | It's good. It was worth standing in line for an hour. | خوشمزه است. یک ساعت در صف ایستادن می‌ارزید.
+8 why: An hour in line, and it was worth it. | یک ساعت در صف بودن ارزشش را داشت.
+
+# N2-12
+note: 屋根[やね]を直[なお]すお金[かね]は、別[べつ]のことに使[つか]われた。
+jp: 屋根[やね]の話[はなし]{をきっかけに:5}、森刑事[もりけいじ]は美術館[びじゅつかん]のお金[かね]を調[しら]べた。三年前[さんねんまえ]、町[まち]は屋根[やね]のためにお金[かね]を出[だ]していた。ところが、館長[かんちょう]はそれを特別展[とくべつてん]の広告[こうこく]に使[つか]っていた。「人[ひと]が来[き]{てこそ:4}、美術館[びじゅつかん]です。客[きゃく]が来[こ]{ないことには:3}、屋根[やね]も直[なお]せません。直[なお]せる{ものなら:1}、とっくに直[なお]していますよ。でも、このことが知[し]られよ{うものなら:2}、美術館[びじゅつかん]は終[お]わりだ」と館長[かんちょう]は言[い]った。すべては特別展[とくべつてん]の結果[けっか]{次第:6}[しだい]だった。しかし、絵[え]{を抜:7}[ぬ]{きにしては:7}、美術館[びじゅつかん]は語[かた]れない。
+en: Starting from the roof, Detective Mori looked into the museum's money. Three years ago the town had paid money for the roof. But the director had used it to advertise the special exhibition. "It's only a museum if people come. Unless visitors come first, we can't fix the roof either. If I could have fixed it, I would have done so long ago. But if this ever got out, the museum would be finished," he said. Everything depended on how the special exhibition went. And yet you can't speak of a museum and leave out the paintings.
+fa: ماجرای سقف باعث شد کارآگاه موری وضع مالی موزه را بررسی کند. سه سال پیش شهرداری برای سقف پول داده بود، ولی مدیر آن را خرج تبلیغات نمایشگاه ویژه کرده بود. گفت: «موزه وقتی موزه است که مردم بیایند. تا بازدیدکننده نیاید، سقف را هم نمی‌شود تعمیر کرد. اگر می‌شد، خیلی وقت پیش تعمیرش کرده بودم. ولی کافی است این موضوع درز کند تا کار موزه تمام شود.» همه چیز به نتیجهٔ نمایشگاه ویژه بستگی داشت. اما بدون تابلوها نمی‌شود از موزه حرف زد.
+
+pair: 1 2
+1 see: 帰[かえ]れる{ものなら}、/今[いま]すぐ/帰[かえ]りたい。 | If only I could go home, I'd go right now. | اگر می‌شد برگردم، همین حالا برمی‌گشتم.
+1 tip: that it is a wish that is hardly possible | که این آرزویی تقریباً نشدنی است
+1 try: 戻[もど]れる{ものなら}、/子[こ]どもの/ころに/戻[もど]りたい。 | If only I could go back, I'd go back to my childhood. | اگر می‌شد به گذشته برگشت، به کودکی برمی‌گشتم.
+1 why: It follows 戻れる, “can go back”, and a wish comes after. | بعد از 戻れる یعنی «بتوان برگشت» می‌آید و بعدش آرزوست.
+2 see: 父[ちち]に/うそを/つこ{うものなら}、/大変[たいへん]だ。 | If you so much as tell Father a lie, you're in trouble. | کافی است به پدر دروغ بگویید تا کارتان زار شود.
+2 tip: that the smallest try brings big trouble | که کوچک‌ترین اقدام دردسر بزرگی می‌آورد
+2 try: その/絵[え]に/触[さわ]ろ{うものなら}、/ベルが/鳴[な]り出[だ]す。 | If you so much as touch that painting, the alarm goes off. | کافی است به آن تابلو دست بزنید تا زنگ خطر به صدا درآید.
+2 why: It joins 触ろう, and trouble follows at once. | به 触ろう می‌چسبد و فوری دردسر پیش می‌آید.
+
+pair: 3 4
+3 see: 会[あ]ってみ{ないことには}、/何[なに]も/分[わ]からない。 | Unless we meet first, we can't know anything. | تا اول او را نبینیم، چیزی معلوم نمی‌شود.
+3 tip: without what nothing can start | بدون چه چیزی کار شروع نمی‌شود
+3 try: お金[かね]が/{ないことには}、/何[なに]も/始[はじ]められない。 | Without money, nothing can be started. | تا پول نباشد، هیچ کاری را نمی‌شود شروع کرد.
+3 why: 始められない: a negative follows, nothing can begin. | 始められない: بعدش منفی می‌آید و هیچ کاری شروع نمی‌شود.
+4 see: 会[あ]っ{てこそ}、/気持[きも]ちが/伝[つた]わる。 | Only by meeting do feelings get across. | فقط با دیدار است که احساس منتقل می‌شود.
+4 tip: that only then does it have its value | که فقط در این صورت ارزش پیدا می‌کند
+4 try: 毎日[まいにち]/続[つづ]け{てこそ}、/力[ちから]に/なる。 | Only by keeping at it every day does it make you strong. | فقط با تمرین هرروزه است که نتیجه می‌گیرید.
+4 why: Something good follows: 力になる. | بعدش چیز خوبی می‌آید: 力になる.
+
+pair: 5 6 7
+5 see: 旅行[りょこう]{をきっかけに}、/日本語[にほんご]を/始[はじ]めた。 | A trip got me started on Japanese. | یک سفر باعث شد ژاپنی را شروع کنم.
+5 tip: what set something new in motion | چه چیزی باعث شروع کار تازه‌ای شده است
+5 try: 病気[びょうき]{をきっかけに}、/酒[さけ]を/やめた。 | An illness made me give up drinking. | یک بیماری باعث شد مشروب را کنار بگذارم.
+5 why: The illness was the start of a change. | بیماری شروع یک تغییر بوده است.
+6 see: 行[い]くか/どうかは、/天気[てんき]{次第[しだい]だ}。 | Whether we go or not depends on the weather. | رفتن یا نرفتنمان به هوا بستگی دارد.
+6 tip: on what it depends | به چه چیزی بستگی دارد
+6 try: 成功[せいこう]するか/どうかは、/あなたの/努力[どりょく]{次第[しだい]だ}。 | Whether you succeed depends on your effort. | موفق شدن یا نشدنتان به تلاش خودتان بستگی دارد.
+6 why: かどうか: two possible endings, decided by effort. | かどうか: دو نتیجهٔ ممکن که تلاش تعیینش می‌کند.
+7 see: 水[みず]{を抜[ぬ]きにしては}、/生活[せいかつ]は/成[な]り立[た]たない。 | Life cannot go on without water. | بدون آب زندگی ممکن نیست.
+7 tip: what can't be left out | چه چیزی را نمی‌شود کنار گذاشت
+7 try: 今日[きょう]の/勝利[しょうり]は、/彼[かれ]{を抜[ぬ]きにしては}/語[かた]れない。 | One can't speak of today's victory without mentioning him. | بدون نام بردن از او نمی‌شود از پیروزی امروز حرف زد.
+7 why: 語れない: it can't be told without him. | 語れない: بدون او نمی‌شود ماجرا را گفت.
+
+# N2-13
+note: 偽物[にせもの]は、子[こ]どもたちのための絵[え]だった。
+jp: 古[ふる]い手紙[てがみ]の住所[じゅうしょ]{を頼:2}[たよ]{りに:2}、森刑事[もりけいじ]は修復家[しゅうふくか]の部屋[へや]をたずねた。壁[かべ]には「冬[ふゆ]の港[みなと]」のかきかけの絵[え]が何枚[なんまい]もある。「子[こ]ども{向:5}[む]{け:5}の教室[きょうしつ]で使[つか]うんです。触[さわ]ってもいいように。教[おし]える{上:6}[うえ]{で:6}、いい絵[え]が必要[ひつよう]ですから。自分[じぶん]の勉強[べんきょう]{を兼:3}[か]{ねて:3}、心[こころ]{をこめて:1}かきました。」何年[なんねん]も練習[れんしゅう]した{かいがあって:4}、本物[ほんもの]そっくりだ。ただ、どの絵[え]にも船[ふね]は四[よん]そうあった。「一[いっ]そうは、私[わたし]の船[ふね]です」と修復家[しゅうふくか]は言[い]った。
+en: With the address on an old letter to go by, Detective Mori visited the restorer's studio. On the walls were several unfinished versions of "Winter Harbor." "I use them in classes for children, so that they may touch them. For teaching, one needs good pictures. They also served as my own study, and I put my heart into them." The years of practice had paid off: they looked just like the real one. Only, every one of them had four boats. "One of them is my boat," said the restorer.
+fa: کارآگاه موری به کمک نشانی روی یک نامهٔ قدیمی، به کارگاه مرمتگر رفت. روی دیوار چند نسخهٔ ناتمام از «بندر زمستانی» بود. «این‌ها را در کلاس بچه‌ها استفاده می‌کنم تا بتوانند به آن دست بزنند. برای درس دادن، تابلوی خوب لازم است. هم تمرین خودم بود و هم با تمام وجود کشیدمشان.» آن همه سال تمرین نتیجه داده بود و با اصلش مو نمی‌زد. فقط در همهٔ آن‌ها چهار قایق بود. مرمتگر گفت: «یکی‌شان قایق خودم است.»
+
+pair: 1 2
+1 see: 感謝[かんしゃ]{をこめて}、/手紙[てがみ]を/書[か]いた。 | I wrote the letter with gratitude. | نامه را با قدردانی تمام نوشتم.
+1 tip: which feeling is put into it | کار با چه حسی انجام شده است
+1 try: 愛[あい]{をこめて}、/娘[むすめ]に/セーターを/編[あ]んだ。 | I knitted a sweater for my daughter with love. | با عشق برای دخترم پلیور بافتم.
+1 why: Love is a feeling that goes into the work. | عشق حسی است که کار با آن انجام می‌شود.
+2 see: 地図[ちず]{を頼[たよ]りに}、/知[し]らない/町[まち]を/歩[ある]いた。 | With a map to go by, I walked through an unknown town. | به کمک نقشه در شهری ناآشنا قدم زدم.
+2 tip: what helps one find the way | چه چیزی راهنمای کسی است
+2 try: 小[ちい]さな/明[あ]かり{を頼[たよ]りに}、/山[やま]を/下[お]りた。 | With a small light to go by, we came down the mountain. | به کمک نوری کوچک از کوه پایین آمدیم.
+2 why: The light is the help one depends on. | نور همان کمکی است که به آن تکیه می‌کنند.
+
+pair: 3 4
+3 see: 散歩[さんぽ]{を兼[か]ねて}、/買[か]い物[もの]に/行[い]く。 | I go shopping and have a walk at the same time. | هم برای پیاده‌روی و هم برای خرید می‌روم.
+3 tip: that one act serves two purposes | که یک کار دو هدف دارد
+3 try: 仕事[しごと]{を兼[か]ねて}、/京都[きょうと]を/旅行[りょこう]した。 | I traveled to Kyoto, partly for work. | هم برای کار و هم برای گردش به کیوتو سفر کردم.
+3 why: Work and travel in one trip. | کار و گردش در یک سفر.
+4 see: 練習[れんしゅう]した{かいがあって}、/優勝[ゆうしょう]した。 | The practice paid off, and we won. | تمرین‌ها نتیجه داد و قهرمان شدیم.
+4 tip: that the effort was rewarded | که زحمت نتیجه داده است
+4 try: 早[はや]く/起[お]きた{かいがあって}、/美[うつく]しい/朝日[あさひ]が/見[み]られた。 | Getting up early paid off: we saw a beautiful sunrise. | زود بیدار شدنمان ارزشش را داشت و طلوع زیبایی دیدیم.
+4 why: An effort, and then its reward. | اول زحمت و بعد پاداشش.
+
+pair: 5 6
+5 see: これは/子[こ]ども{向[む]け}の/本[ほん]だ。 | This is a book for children. | این کتاب برای بچه‌هاست.
+5 tip: for whom something is made | چیزی برای چه کسانی ساخته شده است
+5 try: 外国人[がいこくじん]{向[む]け}の/案内[あんない]を/作[つく]った。 | We made a guide for people from abroad. | راهنمایی برای خارجی‌ها درست کردیم.
+5 why: The guide is made for those readers. | راهنما برای همین خواننده‌ها ساخته شده است.
+6 see: 外国[がいこく]で/暮[く]らす{上[うえ]で}、/言葉[ことば]は/大切[たいせつ]だ。 | In living abroad, language is important. | در زندگی خارج از کشور، زبان مهم است.
+6 tip: in doing what something matters | در انجام چه کاری چیزی مهم است
+6 try: 仕事[しごと]を/進[すす]める{上[うえ]で}、/問題[もんだい]が/一[ひと]つ/ある。 | In going forward with the work, there is one problem. | در پیش بردن کار، یک مشکل داریم.
+6 why: It follows the verb 進める: in the course of doing it. | بعد از فعل 進める می‌آید: در جریان انجام کار.
+
+# N2-14
+note: 町[まち]は、うわさでいっぱいだ。
+jp: 町[まち]では、「館長[かんちょう]が売[う]った」{やら:1}「外国[がいこく]へ運[はこ]ばれた」{やら:1}、うわさが広[ひろ]がっている。修復家[しゅうふくか]は、絵[え]{も:2}かけ{ば:2}古[ふる]い木[き]{も:2}直[なお]せる、町[まち]の自慢[じまん]の人[ひと]だった。その人[ひと]を疑[うたが]う声[こえ]もある。「お金[かね]が目的[もくてき]{ならまだしも:3}、絵[え]を愛[あい]する人[ひと]が、仕事[しごと]を失[うしな]っ{てまで:4}盗[ぬす]むでしょうか」と花屋[はなや]は言[い]った。警備員[けいびいん]の様子[ようす]もおかしい。怖[こわ]がっている{というより:5}、何[なに]かを待[ま]っているように見[み]える。時々[ときどき]、三階[さんがい]の倉庫[そうこ]の方[ほう]を見[み]ているのだ。
+en: In town the rumors are spreading, what with "the director sold it" and "it was taken abroad." The restorer, who can both paint and repair old wood, was the pride of the town. Now there are voices that suspect her. "It would be one thing if it were for money, but would someone who loves paintings go so far as to lose her job to steal one?" said the florist. The guard is acting strangely too, seeming not so much afraid as waiting for something, and from time to time looking toward the storeroom on the third floor.
+fa: شایعه در شهر پیچیده است؛ یکی می‌گوید «مدیر فروخته‌اش»، یکی می‌گوید «برده‌اندش خارج». مرمتگر که هم نقاشی بلد است و هم ترمیم چوب کهنه، مایهٔ افتخار شهر بود. حالا بعضی‌ها به او شک دارند. گل‌فروش گفت: «اگر برای پول بود باز یک چیزی، ولی کسی که عاشق نقاشی است، به قیمت از دست دادن کارش دزدی می‌کند؟» رفتار نگهبان هم عجیب است. بیشتر از آنکه ترسیده باشد، انگار منتظر چیزی است. گاهی هم به سمت انبار طبقهٔ سوم نگاه می‌کند.
+
+pair: 1 2
+1 see: 本[ほん]{やら}/服[ふく]{やら}で、/部屋[へや]が/いっぱいだ。 | What with books and clothes, the room is full. | اتاق از کتاب و لباس و این چیزها پر شده است.
+1 tip: that it is a jumble of this and that | که چیزهای جورواجور با هم قاطی شده‌اند
+1 try: 掃除[そうじ]{やら}/洗濯[せんたく]{やら}で、/一日中[いちにちじゅう]/忙[いそが]しい。 | What with cleaning and laundry, I'm busy all day. | با نظافت و لباس شستن و این کارها، تمام روز سرم شلوغ است.
+1 why: Two examples out of a busy jumble. | دو نمونه از میان کارهای درهم‌وبرهم.
+2 see: 彼[かれ]は/歌[うた]{も}/歌[うた]え{ば}、/踊[おど]り{も}/踊[おど]る。 | He both sings and dances. | او هم می‌خواند و هم می‌رقصد.
+2 tip: that two points of the same kind add up | که دو ویژگی هم‌جنس با هم جمع می‌شوند
+2 try: この/町[まち]は/海[うみ]{も}/あれ{ば}、/山[やま]{も}/ある。 | This town has both the sea and mountains. | این شهر هم دریا دارد و هم کوه.
+2 why: あれば … ある: the same verb, one good point after another. | あれば … ある: همان فعل دو بار، یک خوبی پشت خوبی دیگر.
+
+pair: 3 4 5
+3 see: 一度[いちど]{ならまだしも}、/三度[さんど]も/遅[おく]れた。 | Once would be one thing, but he was late three times. | یک بار بود باز یک چیزی، سه بار دیر کرد.
+3 tip: what could still be accepted, unlike the real case | چه چیزی باز قابل قبول بود، برخلاف آنچه پیش آمده
+3 try: 子[こ]ども{ならまだしも}、/大人[おとな]が/そんな/ことを/するなんて。 | It would be one thing for a child, but for an adult to do that! | بچه بود باز یک چیزی، آدم بزرگ چنین کاری می‌کند؟
+3 why: From a child it could be forgiven. | از بچه می‌شد پذیرفت.
+4 see: 借金[しゃっきん]をし{てまで}、/車[くるま]を/買[か]いたくない。 | I don't want to go into debt just to buy a car. | نمی‌خواهم به قیمت قرض گرفتن ماشین بخرم.
+4 tip: how far someone goes for a goal | کسی برای هدفش تا کجا پیش می‌رود
+4 try: 友[とも]だちを/失[うしな]っ{てまで}、/勝[か]ちたいですか。 | Do you want to win even at the cost of losing your friends? | می‌خواهید به قیمت از دست دادن دوستانتان برنده شوید؟
+4 why: Losing friends is a price too high. | از دست دادن دوستان بهای سنگینی است.
+5 see: 彼女[かのじょ]は/先生[せんせい]{というより}、/友[とも]だちだ。 | She is a friend rather than a teacher. | او بیشتر دوست است تا معلم.
+5 tip: that the second word fits better | که کلمهٔ دوم مناسب‌تر است
+5 try: 彼[かれ]は/歌手[かしゅ]{というより}、/俳優[はいゆう]だ。 | He is an actor rather than a singer. | او بیشتر بازیگر است تا خواننده.
+5 why: Two words are weighed, and “actor” fits better. | دو کلمه سبک‌سنگین می‌شوند و «بازیگر» مناسب‌تر است.
+
+# N2-15
+note: 警備員[けいびいん]は、話[はな]すかどうか迷[まよ]っている。
+jp: 警備員[けいびいん]の日記[にっき]から。「三階[さんがい]のことを言[い]お{うか:3}言[い]う{まいか:3}、今日[きょう]も迷[まよ]った。だれにも言[い]う{まい:1}と約束[やくそく]したのだ。しかし、これは間違[まちが]い{ではあるまいか:2}。人[ひと]をだます{ものではない:6}と、いつも子[こ]どもに教[おし]えてきたのに。あの人[ひと]は言[い]った。『二人[ふたり]で絵[え]を守[まも]ろ{うではありませんか:4}。土曜日[どようび]までに、必[かなら]ず館長[かんちょう]を動[うご]かし{てみせます:5}』と。土曜日[どようび]まで、あと二日[ふつか]だ。」
+en: From the guard's diary: "Today again I wavered whether or not to speak of the third floor. I have promised that I will never tell anyone. But isn't this perhaps a mistake? I have always taught my children that one should not deceive people. That person said, 'Let us protect the painting together. By Saturday I'll get the director to act, you'll see.' There are two days left until Saturday."
+fa: از دفتر خاطرات نگهبان: «امروز هم دودل بودم که ماجرای طبقهٔ سوم را بگویم یا نگویم. قول داده‌ام که هرگز به کسی نگویم. ولی نکند این کار اشتباه باشد؟ منی که همیشه به بچه‌هایم یاد داده‌ام آدم نباید کسی را گول بزند. او گفت: “بیایید دوتایی از تابلو محافظت کنیم. تا شنبه هر طور شده مدیر را به کار وامی‌دارم، حالا می‌بینید.” تا شنبه دو روز مانده است.»
+
+pair: 1 6
+1 see: あんな/店[みせ]には/二度[にど]と/行[い]く{まい}。 | I will never go to a place like that again. | دیگر هرگز پایم را به چنین جایی نمی‌گذارم.
+1 tip: that the speaker is determined not to | که گوینده تصمیم گرفته انجامش ندهد
+1 try: もう/酒[さけ]は/飲[の]む{まい}と、/心[こころ]に/決[き]めた。 | I made up my mind that I will never drink again. | با خودم عهد کردم که دیگر لب به مشروب نزنم.
+1 why: 心に決めた: the speaker's own decision. | 心に決めた: تصمیم خود گوینده است.
+6 see: 食[た]べ物[もの]を/残[のこ]す{ものではない}。 | One should not leave food on one's plate. | آدم نباید غذایش را نصفه بگذارد.
+6 tip: what one shouldn't do, as a rule of life | چه کاری را نباید کرد، به‌عنوان رسم زندگی
+6 try: 人[ひと]の/手紙[てがみ]を/勝手[かって]に/読[よ]む{ものではない}よ。 | One should not read other people's letters without asking. | آدم نباید بی‌اجازه نامهٔ دیگران را بخواند.
+6 why: Advice to everyone about good manners. | پندی برای همه دربارهٔ ادب.
+
+pair: 2 3
+2 see: 犯人[はんにん]は/彼[かれ]な/{のではあるまいか}。 | Isn't he perhaps the culprit? | نکند مجرم او باشد؟
+2 tip: that the speaker carefully guesses | که گوینده با احتیاط حدس می‌زند
+2 try: この/絵[え]は、/偽物[にせもの]な/{のではあるまいか}。 | Isn't this painting perhaps a fake? | نکند این تابلو تقلبی باشد؟
+2 why: A careful guess that ends the sentence. | حدسی محتاطانه که جمله را تمام می‌کند.
+3 see: 買[か]お{うか}/買[か]う{まいか}、/迷[まよ]っている。 | I can't decide whether to buy it or not. | دودلم که بخرم یا نخرم.
+3 tip: that someone can't decide | که کسی دودل است
+3 try: 本当[ほんとう]の/ことを/話[はな]そ{うか}/話[はな]す{まいか}、/一晩[ひとばん]/考[かんが]えた。 | All night I thought about whether to tell the truth or not. | تمام شب فکر کردم که حقیقت را بگویم یا نگویم.
+3 why: The verb comes twice: do it, or not do it. | فعل دو بار آمده است: انجام بدهم یا ندهم.
+
+pair: 4 5
+4 see: みんなで/町[まち]を/きれいにしよ/{うではないか}。 | Let us all make the town clean. | بیایید همه با هم شهر را تمیز کنیم.
+4 tip: that the speaker calls on everyone | که گوینده همه را به کاری فرا می‌خواند
+4 try: もう一度[いちど]、/力[ちから]を/合[あ]わせよ{うではないか}。 | Let us join forces once more. | بیایید یک بار دیگر دست به دست هم بدهیم.
+4 why: 力を合わせる: something to do together. | 力を合わせる: کاری که با هم می‌کنند.
+5 see: 来年[らいねん]は/必[かなら]ず/合格[ごうかく]し{てみせる}。 | I'll pass next year, you'll see. | سال آینده حتماً قبول می‌شوم، حالا می‌بینید.
+5 tip: that the speaker will prove it | که گوینده می‌خواهد ثابتش کند
+5 try: 一人[ひとり]で/最後[さいご]まで/やっ{てみせる}よ。 | I'll do it to the end by myself, just watch me. | تنهایی تا آخرش می‌روم، حالا می‌بینید.
+5 why: 一人で: I'll show you that I can. | 一人で: نشانتان می‌دهم که می‌توانم.
+
+# N2-16
+note: 絵[え]は、外[そと]へ出[で]ていない。
+jp: 出入[でい]りの記録[きろく]を見[み]た。月曜日[げつようび]の夜[よる]、大[おお]きな荷物[にもつ]は{一切:2}[いっさい]運[はこ]び出[だ]されてい{ない:2}。あの絵[え]は、はしごがなければ、一人[ひとり]では{とうてい:4}運[はこ]べ{ない:4}大[おお]きさだ。では、絵[え]はどこにあるのか。館長[かんちょう]は、「{さっぱり:3}分[わ]かり{ません:3}」と言[い]うだけだ。しかし、なくなったからといって、{必:1}[かなら]{ずしも:1}盗[ぬす]まれたとは限[かぎ]ら{ない:1}。三階[さんがい]の倉庫[そうこ]は、二階[にかい]から{大:5}[たい]{して:5}遠[とお]く{ない:5}。はしごと二人[ふたり]の力[ちから]があれば、十分[じゅっぷん]で運[はこ]べる。
+en: We looked at the records of who and what went in and out. On Monday night no large load whatsoever was carried out. The painting is so big that one person could not possibly carry it without a ladder. Then where is it? The director only says, "I haven't the faintest idea." But the fact that it is gone doesn't necessarily mean it was stolen. The storeroom on the third floor isn't very far from the second. With a ladder and two people, it can be moved in ten minutes.
+fa: دفتر رفت‌وآمد را نگاه کردیم. دوشنبه شب مطلقاً هیچ بار بزرگی بیرون نرفته است. آن تابلو آن‌قدر بزرگ است که یک نفر بدون نردبان به هیچ وجه نمی‌تواند جابه‌جایش کند. پس تابلو کجاست؟ مدیر فقط می‌گوید: «هیچ سر درنمی‌آورم.» اما گم شدن لزوماً به معنای دزدیده شدن نیست. انبار طبقهٔ سوم چندان از طبقهٔ دوم دور نیست. با یک نردبان و دو نفر، ده‌دقیقه‌ای می‌شود جابه‌جایش کرد.
+
+pair: 1 5
+1 see: 高[たか]い/絵[え]が/{必[かなら]ずしも}/いい/絵[え]ではない。 | An expensive painting is not necessarily a good one. | تابلوی گران لزوماً تابلوی خوبی نیست.
+1 tip: that it isn't always true | که همیشه درست نیست
+1 try: 有名[ゆうめい]な/大学[だいがく]を/出[で]ても、/{必[かなら]ずしも}/成功[せいこう]するとは/限[かぎ]らない。 | Even graduates of famous universities don't necessarily succeed. | فارغ‌التحصیل دانشگاه معروف هم لزوماً موفق نمی‌شود.
+1 why: とは限らない: there are exceptions. | とは限らない: استثنا هست.
+5 see: この/絵[え]は/{大[たい]して}/高[たか]くない。 | This painting is not very expensive. | این تابلو چندان گران نیست.
+5 tip: that it isn't much | که مقدارش زیاد نیست
+5 try: 昨日[きのう]の/試験[しけん]は/{大[たい]して}/難[むずか]しくなかった。 | Yesterday's exam wasn't very hard. | امتحان دیروز چندان سخت نبود.
+5 why: It is about how hard, a matter of degree. | حرف از میزان سختی است.
+
+pair: 2 3 4
+2 see: ここでの/撮影[さつえい]は/{一切[いっさい]}/認[みと]めません。 | No photography whatsoever is allowed here. | عکاسی در اینجا مطلقاً ممنوع است.
+2 tip: that there isn't a single exception | که حتی یک استثنا هم ندارد
+2 try: 私[わたし]は/この/事件[じけん]に/{一切[いっさい]}/関係[かんけい]ありません。 | I have nothing whatsoever to do with this case. | من مطلقاً هیچ ربطی به این پرونده ندارم.
+2 why: Zero connection, stated firmly and formally. | هیچ ارتباطی نیست، با لحنی قاطع و رسمی.
+3 see: この/説明[せつめい]は/{さっぱり}/分[わ]からない。 | I can't make head or tail of this explanation. | از این توضیح هیچ سر درنمی‌آورم.
+3 tip: that nothing at all becomes clear or works out | که هیچ چیز روشن نمی‌شود یا پیش نمی‌رود
+3 try: 最近[さいきん]、/店[みせ]は/{さっぱり}だ。/客[きゃく]が/来[こ]ない。 | Business has been hopeless lately. No customers come. | این روزها کسب‌وکار هیچ تعریفی ندارد. مشتری نمی‌آید.
+3 why: Only さっぱり can stand before だ: “no good at all”. | فقط さっぱり می‌تواند قبل از だ بیاید: «هیچ خوب نیست».
+4 see: 一日[いちにち]では/{とうてい}/終[お]わらない。 | It can't possibly be finished in a day. | به هیچ وجه یک‌روزه تمام نمی‌شود.
+4 tip: that it is far beyond what is possible | که خیلی فراتر از حد ممکن است
+4 try: 私[わたし]の/給料[きゅうりょう]では、/{とうてい}/家[いえ]は/買[か]えない。 | On my salary I can't possibly buy a house. | با حقوق من به هیچ وجه نمی‌شود خانه خرید.
+4 why: 買えない: far out of reach. | 買えない: خیلی دور از دسترس است.
+
+# N2-17
+note: 「しばらくの間[あいだ]、休[やす]んでいる」だけ？
+jp: 森刑事[もりけいじ]は考[かんが]えを書[か]いた。「{確:6}[たし]{かに:6}絵[え]は消[き]えた{が:6}、盗[ぬす]まれた証拠[しょうこ]はない。{というのも:2}、何[なに]も外[そと]へ出[で]ていないからだ。犯人[はんにん]は一人[ひとり]ではなく、二人[ふたり]、{もしくは:3}それ以上[いじょう]だろう。偽物[にせもの]は、{いわば:4}『ただ今[いま]休[やす]み中[ちゅう]』という札[ふだ]のようなものだ。{だからといって:1}、黙[だま]って絵[え]を動[うご]かしていいわけではない。{それにしても:5}、修復家[しゅうふくか]はなぜ何[なに]も言[い]わないのだろう。だれかをかばっているのか。」
+en: Detective Mori wrote down some thoughts: "It is true that the painting is gone, but there is no proof that it was stolen. The reason is that nothing has left the building. It wasn't one person, but two, or more than that. The fake is, so to speak, a sign saying 'Resting at the moment.' But that doesn't mean it's all right to move a painting without a word. Even so, why does the restorer say nothing? Is she covering for someone?"
+fa: کارآگاه موری فکرهایش را نوشت: «درست است که تابلو ناپدید شده، اما مدرکی برای دزدیده شدنش نیست. دلیلش این است که چیزی از ساختمان بیرون نرفته است. کار یک نفر نبوده؛ دو نفر یا بیشتر بوده‌اند. تابلوی تقلبی انگار اعلانی است که رویش نوشته “فعلاً در حال استراحت”. اما این دلیل نمی‌شود که بی‌خبر تابلو را جابه‌جا کنند. با همهٔ این‌ها، چرا مرمتگر چیزی نمی‌گوید؟ یعنی دارد از کسی محافظت می‌کند؟»
+
+pair: 1 2
+1 see: 彼[かれ]は/若[わか]い。/{だからといって}、/許[ゆる]されるわけではない。 | He is young. But that doesn't mean it can be excused. | او جوان است. اما این دلیل نمی‌شود که بخشیده شود.
+1 tip: that the expected conclusion doesn't follow | که از این حرف نمی‌شود چنان نتیجه‌ای گرفت
+1 try: 時間[じかん]が/ない。/{だからといって}、/急[いそ]ぎすぎてはいけない。 | There's no time. But that doesn't mean we should rush too much. | وقت نداریم. اما این دلیل نمی‌شود که زیادی عجله کنیم.
+1 why: てはいけない: it stops a wrong conclusion. | てはいけない: جلوی نتیجهٔ نادرست را می‌گیرد.
+2 see: 今日[きょう]は/帰[かえ]ります。/{というのも}、/子[こ]どもが/熱[ねつ]を/出[だ]したからです。 | I'm going home today. The reason is that my child has a fever. | امروز به خانه می‌روم. آخر بچه‌ام تب کرده است.
+2 tip: that the background comes next, ending in からだ | که بعدش توضیح ماجرا می‌آید و با からだ تمام می‌شود
+2 try: 旅行[りょこう]は/やめた。/{というのも}、/急[きゅう]に/仕事[しごと]が/入[はい]ったからだ。 | I called off the trip. The reason is that some work suddenly came up. | از سفر منصرف شدم. آخر ناگهان کاری پیش آمد.
+2 why: からだ closes it: this is the reason. | با からだ تمام می‌شود: دلیل را می‌گوید.
+
+pair: 3 4
+3 see: 電話[でんわ]、/{もしくは}/メールで/お答[こた]えします。 | We will answer by phone or by e-mail. | تلفنی یا با ایمیل پاسخ می‌دهیم.
+3 tip: that either one will do, formally | که هر کدام باشد فرقی ندارد، با لحن رسمی
+3 try: 黒[くろ]、/{もしくは}/青[あお]の/ペンで/書[か]いてください。 | Please write with a black or blue pen. | لطفاً با خودکار مشکی یا آبی بنویسید.
+3 why: Black or blue: a choice, as on forms. | مشکی یا آبی: یک انتخاب، مثل فرم‌ها.
+4 see: 京都[きょうと]は、/{いわば}/私[わたし]の/第二[だいに]の/故郷[こきょう]だ。 | Kyoto is, so to speak, my second hometown. | کیوتو، می‌شود گفت، زادگاه دوم من است.
+4 tip: that a picture or comparison comes next | که بعدش تشبیه می‌آید
+4 try: 辞書[じしょ]は、/{いわば}/言葉[ことば]の/地図[ちず]だ。 | A dictionary is, so to speak, a map of words. | فرهنگ لغت، می‌شود گفت، نقشهٔ کلمه‌هاست.
+4 why: A dictionary isn't really a map: it's a picture. | فرهنگ لغت واقعاً نقشه نیست: تشبیه است.
+
+pair: 5 6
+5 see: 冬[ふゆ]だ。/{それにしても}、/今日[きょう]は/寒[さむ]すぎる。 | It's winter. Even so, it's too cold today. | زمستان است، ولی باز هم امروز زیادی سرد است.
+5 tip: that it is more than that explains | که از حد این توضیح هم فراتر است
+5 try: 道[みち]が/込[こ]んでいるのだろう。/{それにしても}、/遅[おそ]いね。 | The roads must be crowded. Even so, they're late. | لابد خیابان‌ها شلوغ است. ولی باز هم خیلی دیر کرده‌اند.
+5 why: The traffic explains a part, but not all of it. | ترافیک بخشی از ماجرا را توضیح می‌دهد، نه همه‌اش را.
+6 see: {確[たし]かに}/安[やす]い/{が}、/すぐに/壊[こわ]れる。 | It is cheap, true, but it breaks soon. | درست است که ارزان است، اما زود خراب می‌شود.
+6 tip: that one agrees first, then says “but” | که اول تأیید می‌کند، بعد «اما» می‌آورد
+6 try: {確[たし]かに}/便利[べんり]だ/{が}、/値段[ねだん]が/高[たか]い。 | It is handy, true, but the price is high. | درست است که کاربردی است، اما قیمتش بالاست.
+6 why: “True … but”: が brings the other side. | «درست است … اما»: が طرف دیگر را می‌آورد.
+
+# N2-18
+note: 倉庫[そうこ]の鍵[かぎ]は、三人[さんにん]だけが持[も]っている。
+jp: 三階[さんがい]の倉庫[そうこ]は、関係者[かんけいしゃ]{以外:3}[いがい]入[はい]れない。月曜日[げつようび]{を除:5}[のぞ]{いて:5}、毎日[まいにち]温度[おんど]と湿度[しつど]が記録[きろく]されている。だが、今週[こんしゅう]の月曜日[げつようび]だけ、夜[よる]の記録[きろく]があった。しかも、湿度[しつど]はいつも{以上:4}[いじょう]{に:4}低[ひく]い。だれかが、部屋[へや]を絵[え]のために準備[じゅんび]したのだ。館長[かんちょう]の「忙[いそが]しかった」は、もう言[い]い訳[わけ]{でしかない:1}。壁[かべ]のカビは増[ふ]える{ばかりだ:2}。これは絵[え]の命[いのち]{に関:6}[かか]{わる:6}問題[もんだい]だ。土曜日[どようび]の開会[かいかい]{に向:7}[む]{けて:7}、時間[じかん]がなくなってきた。
+en: Nobody but authorized staff can enter the storeroom on the third floor. The temperature and humidity there are recorded every day except Mondays. This week alone, though, there was a record for Monday night. What is more, the air was drier than usual. Somebody had made the room ready for a painting. The director's "I was busy" is no more than an excuse by now. The mold on the wall just keeps growing. This is a matter of life and death for the painting. With the opening on Saturday ahead, time is running out.
+fa: به انبار طبقهٔ سوم کسی جز افراد مسئول راه ندارد. دما و رطوبتش را هر روز به‌جز دوشنبه‌ها ثبت می‌کنند. اما فقط همین هفته، برای دوشنبه شب هم عددی ثبت شده بود. تازه، رطوبت از همیشه هم کمتر بود. کسی اتاق را برای تابلو آماده کرده بود. «سرم شلوغ بود»ِ مدیر دیگر بهانه‌ای بیش نیست. کپک دیوار مدام بیشتر می‌شود. پای مرگ و زندگی تابلو در میان است. تا افتتاح روز شنبه وقت زیادی نمانده است.
+
+pair: 1 2
+1 see: それは/夢[ゆめ]{でしかない}。 | That is no more than a dream. | این رؤیایی بیش نیست.
+1 tip: that it is only this, nothing better | که فقط همین است و نه چیزی بهتر
+1 try: 「忙[いそが]しい」は、/言[い]い訳[わけ]{でしかない}。 | “I'm busy” is no more than an excuse. | «سرم شلوغ است» بهانه‌ای بیش نیست.
+1 why: It follows the noun 言い訳: just an excuse. | بعد از اسم 言い訳 می‌آید: فقط بهانه.
+2 see: 物[もの]の/値段[ねだん]は/上[あ]がる{ばかりだ}。 | Prices just keep going up. | قیمت‌ها مدام بالا می‌رود.
+2 tip: that it keeps changing in one direction | که مدام در یک جهت تغییر می‌کند
+2 try: 仕事[しごと]は/たまる{ばかりだ}。 | The work just keeps piling up. | کارها مدام روی هم جمع می‌شود.
+2 why: It follows the verb たまる: more and more. | بعد از فعل たまる می‌آید: هر روز بیشتر.
+
+pair: 3 4
+3 see: 関係者[かんけいしゃ]{以外[いがい]}、/入[はい]れません。 | Nobody but staff may enter. | ورود برای همه به‌جز افراد مسئول ممنوع است.
+3 tip: that all others are meant | که منظور همهٔ بقیه است
+3 try: 水[みず]{以外[いがい]}、/何[なに]も/飲[の]まなかった。 | I drank nothing except water. | به‌جز آب چیزی ننوشیدم.
+3 why: Water is the only exception. | آب تنها استثناست.
+4 see: 思[おも]った{以上[いじょう]に}/寒[さむ]い。 | It's colder than I thought. | سردتر از چیزی است که فکر می‌کردم.
+4 tip: that it goes beyond this | که از این حد فراتر می‌رود
+4 try: 映画[えいが]は/期待[きたい]した{以上[いじょう]に}/おもしろかった。 | The movie was even better than I had hoped. | فیلم از انتظارم هم جالب‌تر بود.
+4 why: Better than hoped: it goes beyond. | بهتر از انتظار: فراتر رفته است.
+
+pair: 5 6 7
+5 see: 一人[ひとり]{を除[のぞ]いて}、/全員[ぜんいん]が/来[き]た。 | Everyone came, with the exception of one. | به استثنای یک نفر، همه آمدند.
+5 tip: what is taken out of the count | چه چیزی از شمارش کنار می‌رود
+5 try: 日曜日[にちようび]{を除[のぞ]いて}、/毎日[まいにち]/開[あ]いている。 | It is open every day with the exception of Sundays. | به استثنای یکشنبه‌ها، هر روز باز است.
+5 why: Every day, minus one. | هر روز، منهای یک روز.
+6 see: これは/命[いのち]{に関[かか]わる}/病気[びょうき]だ。 | This is a life-threatening illness. | این بیماری با جان آدم سروکار دارد.
+6 tip: what is at stake | پای چه چیزی در میان است
+6 try: 店[みせ]の/信用[しんよう]{に関[かか]わる}/問題[もんだい]だ。 | It is a matter that touches the shop's good name. | موضوعی است که با اعتبار مغازه سروکار دارد.
+6 why: It describes the noun 問題: the good name is at stake. | اسم 問題 را توصیف می‌کند: پای اعتبار در میان است.
+7 see: 試験[しけん]{に向[む]けて}、/毎日[まいにち]/勉強[べんきょう]する。 | I study every day with the exam ahead. | هر روز برای امتحانِ پیش رو درس می‌خوانم.
+7 tip: at what one is aiming | هدف پیش رو چیست
+7 try: 大会[たいかい]{に向[む]けて}、/練習[れんしゅう]が/始[はじ]まった。 | Practice has begun with the tournament ahead. | تمرین‌ها برای مسابقاتِ پیش رو شروع شد.
+7 why: The tournament is the goal of the practice. | مسابقات هدف تمرین است.
+
+# N2-19
+note: 今夜[こんや]、大雨[おおあめ]が来[く]る。
+jp: 天気予報[てんきよほう]は大雨[おおあめ]だ。森刑事[もりけいじ]は三人[さんにん]を集[あつ]めた。「このまま黙[だま]っ{ていては:2}、本物[ほんもの]の絵[え]も危[あぶ]ない。屋根[やね]が雨[あめ]に負[ま]ける{ようでは:1}、三階[さんがい]の倉庫[そうこ]も安全[あんぜん]ではありません。もう待[ま]っ{てはいられない:6}んです。」修復家[しゅうふくか]の顔[かお]が白[しろ]くなった。「あの絵[え]は、何[なに]をし{てでも:3}守[まも]ります。たとえ仕事[しごと]を失[うしな]お{うとも:4}。」警備員[けいびいん]が立[た]ち上[あ]がった。「絵[え]をぬらし{てはなりません:5}。鍵[かぎ]は、ここにあります。」
+en: The forecast is for heavy rain. Detective Mori brought the three together. "If you keep silent like this, the real painting will be in danger too. If the roof can't hold out against the rain, the storeroom on the third floor isn't safe either. We can't afford to wait any longer." The restorer's face turned white. "I will protect that painting, whatever it takes, even if I lose my job." The guard stood up. "The painting must not get wet. The key is here."
+fa: هواشناسی باران شدید پیش‌بینی کرده است. کارآگاه موری هر سه نفر را جمع کرد: «اگر همین‌طور ساکت بمانید، تابلوی اصلی هم به خطر می‌افتد. اگر قرار باشد سقف جلوی باران کم بیاورد، انبار طبقهٔ سوم هم امن نیست. دیگر نمی‌شود دست روی دست گذاشت.» رنگ از روی مرمتگر پرید: «به هر قیمتی شده از آن تابلو محافظت می‌کنم، حتی اگر کارم را از دست بدهم.» نگهبان از جا بلند شد: «تابلو نباید خیس شود. کلید همین‌جاست.»
+
+pair: 1 2
+1 see: これが/できない{ようでは}、/合格[ごうかく]は/無理[むり]だ。 | If you can't do even this, passing is impossible. | اگر همین را هم نتوانی، قبولی ممکن نیست.
+1 tip: that with such a poor state the rest won't work | که با چنین وضع ضعیفی بقیه‌اش هم نمی‌شود
+1 try: 自分[じぶん]で/起[お]きられない{ようでは}、/一人暮[ひとりぐ]らしは/できない。 | If you can't even get up on your own, you can't live alone. | اگر نتوانی خودت بیدار شوی، نمی‌توانی تنها زندگی کنی.
+1 why: It follows 起きられない: such a state is not good enough. | بعد از 起きられない می‌آید: این وضع کافی نیست.
+2 see: ゲームばかり/し{ていては}、/合格[ごうかく]できない。 | If you do nothing but play games, you won't pass. | اگر مدام بازی کنی، قبول نمی‌شوی.
+2 tip: that going on like this leads nowhere good | که ادامه دادن به این کار عاقبت خوبی ندارد
+2 try: 毎日[まいにち]/コンビニの/弁当[べんとう]を/食[た]べ{ていては}、/体[からだ]に/悪[わる]い。 | If you keep eating convenience store lunches every day, it's bad for you. | اگر هر روز غذای آماده بخوری، برای بدنت ضرر دارد.
+2 why: It joins 食べ: a habit that goes on. | به 食べ می‌چسبد: عادتی که ادامه دارد.
+
+pair: 3 4
+3 see: 借[か]り{てでも}、/その/本[ほん]を/読[よ]みたい。 | I want to read that book, even if I have to borrow it. | حتی اگر لازم باشد قرضش بگیرم، می‌خواهم آن کتاب را بخوانم.
+3 tip: what one would even do to reach the goal | کسی برای هدفش حاضر است چه کند
+3 try: 会社[かいしゃ]を/やめ{てでも}、/夢[ゆめ]を/かなえたい。 | I want to make my dream come true, even if I have to quit my job. | حتی اگر لازم باشد کارم را رها کنم، می‌خواهم به آرزویم برسم.
+3 why: A strong will: かなえたい, at any cost. | اراده‌ای محکم: かなえたい، به هر قیمتی.
+4 see: 何[なに]が/あろ{うとも}、/約束[やくそく]は/守[まも]る。 | Whatever may happen, I will keep my promise. | هر اتفاقی هم که بیفتد، سر قولم می‌مانم.
+4 tip: that whatever happens, nothing changes | که هر چه پیش بیاید، چیزی عوض نمی‌شود
+4 try: だれが/反対[はんたい]しよ{うとも}、/私[わたし]は/行[い]く。 | Whoever may object, I will go. | هر کس هم که مخالف باشد، من می‌روم.
+4 why: It joins しよう, with だれが before it. | به しよう می‌چسبد و قبلش だれが آمده است.
+
+pair: 5 6
+5 see: ここに/入[はい]っ{てはならない}。 | One must not enter here. | ورود به اینجا ممنوع است.
+5 tip: that it is forbidden, in strict language | که این کار با لحنی سخت‌گیرانه ممنوع است
+5 try: 戦争[せんそう]を/二度[にど]と/起[お]こし{てはならない}。 | War must never be started again. | نباید دیگر هرگز جنگی به راه بیفتد.
+5 why: A strict “must not” for everyone. | یک «نباید» محکم برای همه.
+6 see: もう/黙[だま]っ{てはいられない}。 | I can't keep silent any longer. | دیگر نمی‌توانم ساکت بمانم.
+6 tip: that the speaker can't go on like this | که گوینده دیگر نمی‌تواند همین‌طور ادامه دهد
+6 try: 心配[しんぱい]で、/じっとし/{てはいられない}。 | I'm so worried that I can't sit still. | از نگرانی نمی‌توانم آرام بنشینم.
+6 why: 心配で: the feeling won't let one stay still. | 心配で: نگرانی نمی‌گذارد آدم آرام بماند.
+
+# N2-20
+note: 本物[ほんもの]は、美術館[びじゅつかん]の中[なか]にあった！
+jp: 雨[あめ]の{中:4}[なか]{を:4}、みんなで美術館[びじゅつかん]へ走[はし]った。倉庫[そうこ]のドアを開[あ]ける{と同時:1}[どうじ]{に:1}、停電[ていでん]になった。真[ま]っ暗[くら]な{ところに:2}、警備員[けいびいん]が明[あ]かりを持[も]ってきた。一番[いちばん]奥[おく]に、白[しろ]い布[ぬの]に包[つつ]まれた箱[はこ]がある。天井[てんじょう]から水[みず]が落[お]ち始[はじ]めていて、{もう少:3}[すこ]{しで:3}箱[はこ]に届[とど]く{ところだった:3}。「{せっかく:5}ここまで守[まも]ったのに！」と修復家[しゅうふくか]が箱[はこ]を抱[だ]いた。「{せめて:6}一目[ひとめ]、見[み]せてください」と館長[かんちょう]が言[い]った。箱[はこ]の中[なか]の「冬[ふゆ]の港[みなと]」に、船[ふね]は三[さん]そうだった。
+en: Everyone ran to the museum through the rain. At the same moment that the storeroom door was opened, the power went out. Just as they stood in the pitch dark, the guard brought a light. At the very back was a box wrapped in white cloth. Water had begun to drip from the ceiling and had almost reached the box. "After all we did to protect it!" said the restorer, holding the box in both arms. "Please let me at least have one look," said the director. In the "Winter Harbor" inside the box, there were three boats.
+fa: همه زیر باران به طرف موزه دویدند. هم‌زمان با باز شدن در انبار، برق رفت. درست وقتی همه جا تاریک بود، نگهبان چراغی آورد. در انتهای انبار جعبه‌ای بود پیچیده در پارچه‌ای سفید. آب داشت از سقف چکه می‌کرد و نزدیک بود به جعبه برسد. مرمتگر جعبه را در آغوش گرفت: «این همه زحمت کشیدیم و تا اینجا حفظش کردیم!» مدیر گفت: «بگذارید دست‌کم یک نظر ببینمش.» در «بندر زمستانی»ِ داخل جعبه، سه قایق بود.
+
+pair: 1 2 4
+1 see: ベルが/鳴[な]る{と同時[どうじ]に}、/走[はし]り出[だ]した。 | The moment the bell rang, they started running. | هم‌زمان با صدای زنگ، شروع به دویدن کردند.
+1 tip: that two things happen in the same instant | که دو چیز در یک لحظه رخ می‌دهند
+1 try: 卒業[そつぎょう]{と同時[どうじ]に}、/結婚[けっこん]した。 | They got married at the same time as they graduated. | هم‌زمان با فارغ‌التحصیلی ازدواج کردند.
+1 why: It follows the noun 卒業: both at once. | بعد از اسم 卒業 می‌آید: هر دو با هم.
+2 see: 出[で]かけようとした/{ところに}、/客[きゃく]が/来[き]た。 | Just as I was about to go out, a visitor came. | درست وقتی می‌خواستم بیرون بروم، مهمان آمد.
+2 tip: that something comes in just at that point | که درست در همان موقع چیزی سر می‌رسد
+2 try: 困[こま]っている{ところに}、/友[とも]だちが/来[き]てくれた。 | Just when I was in trouble, a friend came. | درست وقتی گرفتار بودم، دوستم سر رسید.
+2 why: It follows 困っている, and someone turns up. | بعد از 困っている می‌آید و کسی سر می‌رسد.
+4 see: 雪[ゆき]の/{中[なか]を}、/歩[ある]いて/帰[かえ]った。 | I walked home through the snow. | زیر برف پیاده به خانه برگشتم.
+4 tip: through what weather or crowd one moves | کسی از میان چه هوا یا جمعیتی می‌گذرد
+4 try: 強[つよ]い/風[かぜ]の/{中[なか]を}、/船[ふね]は/進[すす]んだ。 | The ship went on through the strong wind. | کشتی از میان باد شدید پیش رفت.
+4 why: After の, with a verb of moving: 進んだ. | بعد از の و همراه با فعل حرکت: 進んだ.
+
+pair: 3 5 6
+3 see: {もう少[すこ]しで}/電車[でんしゃ]に/乗[の]り遅[おく]れる/ところだった。 | I almost missed the train. | چیزی نمانده بود از قطار جا بمانم.
+3 tip: that it almost happened, with ところだった | که نزدیک بود پیش بیاید، همراه با ところだった
+3 try: {もう少[すこ]しで}/車[くるま]に/ぶつかるところだった。 | I was almost hit by a car. | چیزی نمانده بود ماشین به من بزند.
+3 why: ところだった: it was close, but it didn't happen. | ところだった: نزدیک بود، ولی نشد.
+5 see: {せっかく}/作[つく]ったのに、/だれも/食[た]べない。 | I went to the trouble of cooking, and nobody eats. | این همه زحمت کشیدم و پختم، ولی کسی نمی‌خورد.
+5 tip: that an effort or a chance shouldn't be wasted | که زحمت یا فرصتی نباید هدر برود
+5 try: {せっかく}/来[き]たのだから、/ゆっくり/見[み]ていこう。 | Since we've come all this way, let's take our time looking. | حالا که این همه راه آمده‌ایم، با خیال راحت تماشا کنیم.
+5 why: のだから: the effort is made, so let's use it. | のだから: زحمتش را کشیده‌ایم، پس استفاده کنیم.
+6 see: {せめて}/一言[ひとこと]、/謝[あやま]ってほしい。 | I wish they would at least say they're sorry. | کاش دست‌کم یک کلمه عذرخواهی کند.
+6 tip: the least one wishes for | کمترین خواستهٔ کسی چیست
+6 try: 旅行[りょこう]は/無理[むり]でも、/{せめて}/日曜日[にちようび]は/休[やす]みたい。 | Even if a trip is impossible, I'd like to have at least Sundays off. | اگر سفر نمی‌شود، کاش دست‌کم یکشنبه‌ها تعطیل باشم.
+6 why: Not the big wish, but at least this small one. | آرزوی بزرگ نه، ولی دست‌کم همین کوچک.
+
+# N2-21
+note: 盗[ぬす]まれたのではなく、守[まも]られていた。
+jp: 森刑事[もりけいじ]は説明[せつめい]した。「絵[え]が美術館[びじゅつかん]の中[なか]にある{ということは:4}、盗[ぬす]んだ{ことにはなりません:1}。二人[ふたり]は、絵[え]を湿気[しっけ]から守[まも]るために動[うご]かしたと{考:7}[かんが]{えられます:7}。四[よん]そう目[め]の船[ふね]は、『本物[ほんもの]は別[べつ]の所[ところ]にある』という{ふうに:5}読[よ]めばいい。はしごや白[しろ]い布[ぬの]{といった:6}道具[どうぐ]も、月曜日[げつようび]に使[つか]われていました。館長[かんちょう]、二人[ふたり]が怒[おこ]っ{て当然:3}[とうぜん]{です:3}よ。」本物[ほんもの]の静[しず]かな青[あお]には、人[ひと]を黙[だま]らせる{ものがあった:2}。
+en: Detective Mori explained. "The fact that the painting is inside the museum means that it doesn't count as stolen. One can assume that the two moved it to protect it from the damp. The fourth boat should be read in this way: 'The real one is somewhere else.' Tools such as a ladder and white cloth were also used on Monday. Director, it's only natural that the two are angry." There was something about the quiet blue of the real painting that left everyone silent.
+fa: کارآگاه موری توضیح داد: «اینکه تابلو داخل موزه است یعنی دزدی به حساب نمی‌آید. می‌توان گفت آن دو برای محافظت از رطوبت جابه‌جایش کرده‌اند. قایق چهارم را باید این‌طور خواند: “تابلوی اصلی جای دیگری است.” وسایلی مثل نردبان و پارچهٔ سفید هم دوشنبه به کار رفته بود. آقای مدیر، این دو نفر حق دارند عصبانی باشند.» در آبیِ آرام تابلوی اصلی چیزی بود که همه را به سکوت وامی‌داشت.
+
+pair: 1 2
+1 see: 読[よ]んだだけでは、/分[わ]かった/{ことにはならない}。 | Just reading it doesn't mean that you have understood it. | فقط خواندن به معنای فهمیدن نیست.
+1 tip: that it doesn't count as that | که این کار به حساب آن نمی‌آید
+1 try: お金[かね]を/返[かえ]しても、/謝[あやま]った/{ことにはならない}。 | Giving the money back doesn't count as an apology. | پس دادن پول، عذرخواهی به حساب نمی‌آید.
+1 why: One thing doesn't count as the other. | یکی به حساب دیگری نمی‌آید.
+2 see: 彼[かれ]の/話[はなし]には、/心[こころ]を/打[う]つ{ものがある}。 | There is something moving about his story. | در حرف‌هایش چیزی هست که به دل می‌نشیند.
+2 tip: that one feels something special in it | که در آن چیز خاصی حس می‌شود
+2 try: 古[ふる]い/友[とも]だちとの/別[わか]れは、/つらい{ものがある}。 | There is something painful about parting from an old friend. | جدایی از دوست قدیمی چیز دردناکی در خود دارد.
+2 why: つらい is a feeling that one has about it. | つらい حسی است که آدم در آن پیدا می‌کند.
+
+pair: 3 7
+3 see: うそを/ついたのだから、/怒[おこ]られ{て当然[とうぜん]だ}。 | You lied, so it's only natural to be scolded. | دروغ گفته‌ای؛ معلوم است که دعوایت می‌کنند.
+3 tip: that nobody should be surprised | که جای تعجب ندارد
+3 try: あんなに/練習[れんしゅう]したのだから、/勝[か]っ{て当然[とうぜん]だ}。 | After so much practice, it's only natural that they won. | با آن همه تمرین، معلوم است که بردند.
+3 why: のだから gives the reason: of course they won. | のだから دلیل را می‌گوید: معلوم است که بردند.
+7 see: 原因[げんいん]は/湿気[しっけ]だと/{考[かんが]えられる}。 | The cause is thought to be the damp. | به نظر می‌رسد علت آن رطوبت باشد.
+7 tip: what one can assume, in careful language | با لحنی محتاطانه، چه نتیجه‌ای می‌شود گرفت
+7 try: この/町[まち]は/昔[むかし]、/海[うみ]だったと/{考[かんが]えられる}。 | It is thought that this town used to be sea. | به نظر می‌رسد این شهر در گذشته دریا بوده است.
+7 why: と before it: a careful conclusion, as in science. | قبلش と آمده: نتیجه‌ای محتاطانه، مثل متن علمی.
+
+pair: 4 5 6
+4 see: 電気[でんき]が/ついている/{ということは}、/家[いえ]に/いるのだ。 | The light being on means that they're home. | چراغ روشن است، یعنی خانه‌اند.
+4 tip: which fact one draws the meaning from | معنا را از چه واقعیتی می‌گیریم
+4 try: 返事[へんじ]が/ない{ということは}、/反対[はんたい]なのだろう。 | No answer probably means that they are against it. | جواب نداده‌اند، یعنی لابد مخالف‌اند.
+4 why: The fact comes first, then what it means. | اول واقعیت، بعد معنایش.
+5 see: こんな{ふうに}、/紙[かみ]を/折[お]ってください。 | Please fold the paper like this. | لطفاً کاغذ را این‌طور تا کنید.
+5 tip: in which way | به چه شکلی
+5 try: どんな{ふうに}/作[つく]ったのか、/教[おし]えてください。 | Please tell me how you made it. | لطفاً بگویید چطور درستش کردید.
+5 why: It asks about the way it was made. | دربارهٔ طرز درست کردنش می‌پرسد.
+6 see: 犬[いぬ]や/猫[ねこ]{といった}/動物[どうぶつ]が/好[す]きだ。 | I like animals such as dogs and cats. | حیواناتی مثل سگ و گربه را دوست دارم.
+6 tip: that examples of a group come before it | که قبلش نمونه‌هایی از یک گروه آمده است
+6 try: 京都[きょうと]や/奈良[なら]{といった}/古[ふる]い/町[まち]を/旅[たび]した。 | I traveled to old towns such as Kyoto and Nara. | به شهرهای قدیمی‌ای مثل کیوتو و نارا سفر کردم.
+6 why: Two examples, then the group 古い町. | دو نمونه و بعد گروهشان، 古い町.
+
+# N2-22
+note: 二人[ふたり]は、すべてを話[はな]した。
+jp: 「{どうせ:1}分[わ]かることだから、話[はな]します」と修復家[しゅうふくか]が言[い]った。「手紙[てがみ]は{ろくに:4}読[よ]んでもらえ{ません:4}でした。{よほど:6}お金[かね]に困[こま]っているのだと思[おも]いましたが、絵[え]は待[ま]てない。それで警備員[けいびいん]さんに頼[たの]んだんです。」「カメラを止[と]めたのは私[わたし]です」と警備員[けいびいん]が続[つづ]けた。「{恐:5}[おそ]{らく:5}すぐに気[き]づかれる{だろう:5}と思[おも]っていました。ところが、館長[かんちょう]は気[き]づかない。{どうやら:2}、絵[え]を見[み]ていない{らしい:2}。{かえって:3}、少年[しょうねん]の方[ほう]がよく見[み]ていました。」
+en: "You'll find out anyway, so I'll tell you," said the restorer. "My letters were hardly even read. I thought he must be in serious trouble over money, but the painting couldn't wait. So I asked the guard for help." "I was the one who stopped the camera," the guard went on. "I thought that it would most likely be noticed at once. But the director didn't notice. Apparently he doesn't look at the painting. It was the boy, on the contrary, who looked closely."
+fa: مرمتگر گفت: «به هر حال که معلوم می‌شود، پس می‌گویم. نامه‌هایم را درست‌وحسابی هم نخواندند. فکر کردم لابد خیلی مشکل مالی دارد، ولی تابلو نمی‌توانست صبر کند. برای همین از نگهبان کمک خواستم.» نگهبان ادامه داد: «دوربین را من خاموش کردم. فکر می‌کردم به احتمال زیاد فوری متوجه می‌شوند. اما مدیر متوجه نشد. از قرار معلوم اصلاً به تابلو نگاه نمی‌کند. برعکس، آن پسربچه بود که خوب نگاه می‌کرد.»
+
+pair: 1 3
+1 see: {どうせ}/間[ま]に/合[あ]わないから、/ゆっくり/行[い]こう。 | We won't make it anyway, so let's go slowly. | به هر حال که نمی‌رسیم، پس آرام برویم.
+1 tip: that the speaker sees the end as fixed | که گوینده آخرش را از قبل معلوم می‌داند
+1 try: {どうせ}/負[ま]けるなら、/全力[ぜんりょく]で/戦[たたか]おう。 | If we're going to lose anyway, let's fight with all we have. | حالا که به هر حال می‌بازیم، با تمام توان بجنگیم.
+1 why: Losing seems certain to the speaker. | باختن برای گوینده قطعی به نظر می‌رسد.
+3 see: 薬[くすり]を/飲[の]んだら、/{かえって}/悪[わる]くなった。 | I took medicine, and it got worse instead. | دارو خوردم، ولی برعکس بدتر شدم.
+3 tip: that the result was the opposite | که نتیجه برعکس شده است
+3 try: 手伝[てつだ]ったら、/{かえって}/邪魔[じゃま]に/なった。 | I tried to help, but I only got in the way instead. | خواستم کمک کنم، ولی برعکس مزاحم شدم.
+3 why: Help was the plan, and trouble came of it. | قصد کمک بود و نتیجه‌اش دردسر شد.
+
+pair: 2 5
+2 see: {どうやら}/道[みち]を/間違[まちが]えたらしい。 | It seems we have taken the wrong road. | از قرار معلوم راه را اشتباه آمده‌ایم.
+2 tip: that signs point to it, with らしい or ようだ | که نشانه‌ها این را می‌گویند، همراه با らしい یا ようだ
+2 try: {どうやら}/雨[あめ]が/やんだようだ。/音[おと]が/しない。 | It seems the rain has stopped. I can't hear it. | از قرار معلوم باران بند آمده است. صدایش نمی‌آید.
+2 why: ようだ, and the quiet is the sign. | ようだ، و سکوت نشانهٔ آن است.
+5 see: {恐[おそ]らく}/彼[かれ]は/来[こ]ないだろう。 | Most likely he won't come. | به احتمال زیاد نمی‌آید.
+5 tip: that it is very likely, with だろう | که احتمالش زیاد است، همراه با だろう
+5 try: 十年後[じゅうねんご]、/この/店[みせ]は/{恐[おそ]らく}/ないだろう。 | Ten years from now this shop most likely won't exist. | ده سال دیگر این مغازه به احتمال زیاد وجود ندارد.
+5 why: だろう about the future: there are no signs to see yet. | だろう دربارهٔ آینده است و هنوز نشانه‌ای نیست.
+
+pair: 4 6
+4 see: 忙[いそが]しくて、/{ろくに}/寝[ね]ていない。 | I'm so busy that I have hardly slept. | از بس سرم شلوغ است، درست‌وحسابی نخوابیده‌ام.
+4 tip: that it isn't done properly, with ない | که درست‌وحسابی انجام نشده است، همراه با ない
+4 try: 彼[かれ]は/{ろくに}/見[み]もしないで、/サインした。 | He signed it without even looking properly. | بدون اینکه درست‌وحسابی نگاه کند، امضا کرد.
+4 why: しないで is negative: not properly done. | しないで منفی است: درست انجام نشده.
+6 see: {よほど}/うれしかったのだろう。/泣[な]いていた。 | They must have been very happy. They were crying. | لابد خیلی خوشحال بوده است. داشت گریه می‌کرد.
+6 tip: that the degree must be unusual | که حتماً شدتش غیرعادی بوده است
+6 try: 全部[ぜんぶ]/食[た]べるなんて、/{よほど}/おなかが/すいていたんだね。 | To eat it all, you must have been really hungry. | همه‌اش را خوردی؛ لابد خیلی گرسنه بوده‌ای.
+6 why: The empty plate shows how strong it was. | بشقاب خالی نشان می‌دهد چقدر شدید بوده است.
+
+# N2-23
+note: 四[よん]そう目[め]の船[ふね]も、今[いま]は壁[かべ]にある。
+jp: 館長[かんちょう]は頭[あたま]を下[さ]げた。「知[し]ら{ぬ:6}ふりをしてきたのは私[わたし]です。できる{だけは:9}やったつもりでしたが……。」「{それなら:2}、もう一度[いちど]始[はじ]めましょう」と修復家[しゅうふくか]が言[い]った。安心[あんしん]した{せいか:11}、警備員[けいびいん]は少[すこ]し泣[な]いていた。{要:3}[よう]{するに:3}、泥棒[どろぼう]はいなかった。{それなのに:1}、みんなが苦[くる]しんでいたのだ。土曜日[どようび]は大雨[おおあめ]の後[あと]の掃除[そうじ]{とかで:7}、特別展[とくべつてん]は一週間[いっしゅうかん]遅[おく]れた。新[あたら]しい紙[かみ]がはられた。「屋根[やね]の工事[こうじ]{及:8}[およ]{び:8}絵[え]の修理[しゅうり]を行[おこな]います。『冬[ふゆ]の港[みなと]』は三階[さんがい]{にて:5}公開[こうかい]。{ちなみに:4}、船[ふね]が四[よん]そうの絵[え]は、触[さわ]ってもかまいません。」館長[かんちょう]は少年[しょうねん]に、「一番[いちばん]に入[はい]り{たまえ:10}」と笑[わら]った。
+en: The director bowed his head. "I am the one who pretended not to know. I thought I had done all that I could, but …" "In that case, let's start again," said the restorer. Perhaps because of the relief, the guard was crying a little. In short, there was no thief. And yet everyone had been suffering. On Saturday there was cleaning up to do after the heavy rain, or something like that, and the special exhibition opened a week late. A new notice was put up: "We will carry out work on the roof and repairs to the painting. 'Winter Harbor' is on show on the third floor. By the way, you may touch the painting with four boats." The director smiled at the boy: "You go in first, my friend."
+fa: مدیر سرش را پایین انداخت: «کسی که خودش را به ندانستن می‌زد، من بودم. فکر می‌کردم هر کاری از دستم برمی‌آمد کرده‌ام، ولی …» مرمتگر گفت: «در این صورت بیایید از نو شروع کنیم.» نگهبان، شاید از آسودگی خیال، کمی اشک می‌ریخت. خلاصه اینکه دزدی در کار نبود. با این حال همه رنج کشیده بودند. شنبه انگار به خاطر نظافت بعد از باران و این جور کارها، نمایشگاه ویژه یک هفته عقب افتاد. اعلان تازه‌ای چسباندند: «تعمیر سقف و مرمت تابلو انجام می‌شود. “بندر زمستانی” در طبقهٔ سوم به نمایش درآمده است. ضمناً دست زدن به تابلویی که چهار قایق دارد اشکالی ندارد.» مدیر با لبخند به پسربچه گفت: «اول شما بفرما تو، رفیق.»
+
+pair: 1 2
+1 see: 約束[やくそく]した。/{それなのに}、/来[こ]なかった。 | We had arranged to meet. And yet they didn't come. | قرار گذاشته بودیم. با این حال نیامد.
+1 tip: that the result is a disappointment | که نتیجه مایهٔ دلخوری است
+1 try: 一生懸命[いっしょうけんめい]/勉強[べんきょう]した。/{それなのに}、/落[お]ちてしまった。 | I studied as hard as I could. And yet I failed. | با تمام توان درس خواندم. با این حال رد شدم.
+1 why: The result goes against the effort. | نتیجه برخلاف زحمت بوده است.
+2 see: 「電車[でんしゃ]が/ないよ。」/「{それなら}、/歩[ある]こう。」 | “There are no trains.” “In that case, let's walk.” | «قطار نیست.» «در این صورت پیاده برویم.»
+2 tip: what follows if that is so | اگر این‌طور باشد، بعدش چه می‌شود
+2 try: 「明日[あした]は/ひまだよ。」/「{それなら}、/映画[えいが]に/行[い]かない？」 | “I'm free tomorrow.” “In that case, shall we go to the movies?” | «فردا بیکارم.» «در این صورت، برویم سینما؟»
+2 why: The answer uses what was just said. | جواب از حرف طرف مقابل استفاده می‌کند.
+
+pair: 3 4
+3 see: 時間[じかん]も/お金[かね]も/ない。/{要[よう]するに}、/無理[むり]だ。 | We have neither time nor money. In short, it's impossible. | نه وقت داریم نه پول. خلاصه اینکه نمی‌شود.
+3 tip: that the main point comes next | که بعدش اصل مطلب می‌آید
+3 try: 彼[かれ]は/いろいろ/言[い]ったが、/{要[よう]するに}/反対[はんたい]なのだ。 | He said all sorts of things, but in short, he is against it. | خیلی حرف زد، ولی خلاصه اینکه مخالف است.
+3 why: Many words, put into one. | حرف‌های زیاد در یک کلمه جمع شده است.
+4 see: 絵[え]は/百年前[ひゃくねんまえ]の/ものだ。/{ちなみに}、/作者[さくしゃ]は/この/町[まち]の/人[ひと]だ。 | The painting is a hundred years old. By the way, the artist was from this town. | تابلو مال صد سال پیش است. ضمناً نقاشش اهل همین شهر بوده است.
+4 tip: that a small extra fact comes next | که بعدش نکته‌ای جانبی می‌آید
+4 try: 次[つぎ]の/会議[かいぎ]は/金曜日[きんようび]です。/{ちなみに}、/昼食[ちゅうしょく]が/出[で]ます。 | The next meeting is on Friday. By the way, lunch will be served. | جلسهٔ بعد جمعه است. ضمناً ناهار هم می‌دهند.
+4 why: Lunch is only an extra bit of news. | ناهار فقط خبری جانبی است.
+
+pair: 5 8
+5 see: 会議[かいぎ]は/二階[にかい]{にて}/行[おこな]います。 | The meeting will be held on the second floor. | جلسه در طبقهٔ دوم برگزار می‌شود.
+5 tip: where, in formal writing | کجا، در نوشتهٔ رسمی
+5 try: 説明会[せつめいかい]は/東京[とうきょう]{にて}/開[ひら]かれます。 | The briefing will be held in Tokyo. | جلسهٔ توضیحی در توکیو برگزار می‌شود.
+5 why: Tokyo is the place, as on an invitation. | توکیو محل برگزاری است، مثل متن دعوت‌نامه.
+8 see: 名前[なまえ]/{及[およ]び}/住所[じゅうしょ]を/書[か]いてください。 | Please write your name and address. | لطفاً نام و نشانی خود را بنویسید.
+8 tip: that two things are joined, officially | که دو چیز به زبان اداری به هم وصل شده‌اند
+8 try: 飲酒[いんしゅ]/{及[およ]び}/喫煙[きつえん]は/禁止[きんし]です。 | Drinking and smoking are prohibited. | نوشیدن الکل و استعمال دخانیات ممنوع است.
+8 why: Two nouns in an official rule: A and B. | دو اسم در یک قانون رسمی: این و آن.
+
+pair: 6 10
+6 see: 言[い]わ{ぬ}が/花[はな]。 | Some things are better left unsaid. | بعضی حرف‌ها نگفتنش قشنگ‌تر است.
+6 tip: “not”, in old and literary words | «نـ»، در زبان قدیمی و ادبی
+6 try: 知[し]ら{ぬ}/町[まち]を/一人[ひとり]で/歩[ある]く。 | I walk alone through a town I do not know. | تنها در شهری ناآشنا قدم می‌زنم.
+6 why: 知らぬ町 is 知らない町 in a literary tone. | 知らぬ町 همان 知らない町 است، با لحن ادبی.
+10 see: 君[きみ]、/座[すわ]り{たまえ}。 | You there, sit down. | تو، بنشین.
+10 tip: that a superior tells someone to do it | که یک بالادست به کسی دستور می‌دهد
+10 try: 遠慮[えんりょ]しないで、/入[はい]り{たまえ}。 | Don't be shy, come in. | تعارف نکن، بیا تو.
+10 why: It joins the stem 入り: it sounds like an old-fashioned boss. | به ریشهٔ 入り می‌چسبد: لحن رئیس‌های قدیم را دارد.
+
+pair: 7 9 11
+7 see: 風邪[かぜ]{とかで}、/彼女[かのじょ]は/休[やす]みだ。 | She is off today, with a cold or something, I hear. | مثل اینکه سرما خورده؛ امروز نیامده است.
+7 tip: that one has heard it, but isn't sure of the details | که گوینده آن را شنیده، ولی از جزئیاتش مطمئن نیست
+7 try: 急用[きゅうよう]{とかで}、/彼[かれ]は/先[さき]に/帰[かえ]った。 | He went home early, on some urgent business or something. | مثل اینکه کار فوری‌ای برایش پیش آمده بود؛ زودتر رفت.
+7 why: The reason is only hearsay. | دلیل فقط شنیده شده است.
+9 see: やる{だけは}/やった。/あとは/待[ま]つだけだ。 | I've done all I could. Now I can only wait. | هر کاری از دستم برمی‌آمد کردم. حالا فقط باید صبر کنم.
+9 tip: that one did as much as one could | که کسی هر چه می‌توانسته کرده است
+9 try: 調[しら]べる{だけは}/調[しら]べたが、/分[わ]からなかった。 | I looked into it as far as I could, but I didn't find out. | تا جایی که می‌شد بررسی کردم، ولی چیزی نفهمیدم.
+9 why: The verb comes twice: 調べる … 調べた. | فعل دو بار آمده است: 調べる … 調べた.
+11 see: 年[とし]の{せいか}、/朝[あさ]/早[はや]く/目[め]が/覚[さ]める。 | Perhaps because of my age, I wake up early. | شاید به خاطر سنم باشد که صبح زود بیدار می‌شوم.
+11 tip: that this is perhaps the reason | که شاید دلیلش این باشد
+11 try: 暑[あつ]さの{せいか}、/食欲[しょくよく]が/ない。 | Perhaps because of the heat, I have no appetite. | شاید به خاطر گرما باشد که اشتها ندارم.
+11 why: After の: a possible reason for one's own state. | بعد از の: دلیلی احتمالی برای حال خود آدم.
