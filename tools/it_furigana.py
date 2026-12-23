@@ -22,6 +22,44 @@ FIX = {"二日": "ふつか", "一日": "いちにち", "今日": "きょう", "
        "何件": "なんけん", "何時": "なんじ", "何日": "なんにち", "今回": "こんかい", "次回": "じかい", "前日": "ぜんじつ",
        "当日": "とうじつ", "一日中": "いちにちじゅう", "今日中": "きょうじゅう", "十日": "とおか", "二十日": "はつか"}
 
+# Readings that depend on the words around them, set last. One group = one stretch of text that gets the reading.
+TENS = "(?:[二三四五六七八九]?十)"
+AROUND = [(re.compile(p), r) for p, r in (
+    ("(日本)", "にほん"), ("(私)", "わたし"), ("外国(人)", "じん"), ("〜(人)", "にん"), ("(人日)", "にんにち"),
+    ("曜(日)", "び"), ("(?:入社|希望|出荷|営業|購入)(日)", "び"), ("年(月日)", "がっぴ"), ("十(二日)", "ににち"),
+    ("(?<!十)(一)(?=[件個回]|週間|か月)", "いっ"), ("(九)時", "く"), ("(四)月", "し"), ("(四)時", "よ"), ("(八)件", "はっ"),
+    (f"({TENS})(?=[件％])", None), (f"({TENS}分)", None), ("(二〇〇五)", "にせんご"), ("(二〇二一)", "にせんにじゅういち"),
+    ("(九九九)", "きゅうひゃくきゅうじゅうきゅう"), ("(一行)", "いちぎょう"), ("第三(版)", "ぱん"), ("(?:前の|古い)(版)", "はん"),
+    ("(何)(?=[かをがもす])", "なに"), ("の(方)(?=[もはを]|$)", "かた"), ("(言)う", "い"), ("(他)の機能", "ほか"),
+    ("後ろ(倒)", "だお"), ("使い(勝手)", "がって"), ("予定(通)", "どお"), ("報連(相)", "そう"), ("(朝会)", "あさかい"),
+    ("仕様(書)だ", "しょ"), ("確認(不足)", "ぶそく"), ("末(払)", "ばら"), ("株式(会社)", "がいしゃ"), ("決裁が(下)", "お"))]
+DIGIT = dict(zip("二三四五六七八九", ("に", "さん", "よん", "ご", "ろく", "なな", "はち", "きゅう")))
+
+
+def tens(s):
+    """二十 before 件, ％ and in minutes: にじゅっ, にじゅっぷん"""
+    return DIGIT.get(s[0], "") + "じゅっ" + ("ぷん" if s.endswith("分") else "")
+
+
+def around(segs):
+    """[[text, reading]] with the readings of AROUND"""
+    text = "".join(s for s, _ in segs)
+    for pat, reading in AROUND:
+        for m in pat.finditer(text):
+            a, b = m.span(1)
+            out, pos = [], 0
+            for s, r in segs:
+                x, y = pos, pos + len(s)
+                pos = y
+                if y <= a or x >= b:
+                    out.append([s, r])
+                    continue
+                assert not r or (x >= a and y <= b), f"{text}: {s} is wider than {m[1]}"
+                out += [[t, k] for t, k in ((s[:max(0, a - x)], ""), (m[1], reading or tens(m[1])) if x <= a else ("", ""),
+                                            (s[b - x:] if y > b else "", "")) if t]
+            segs = out
+    return segs
+
 
 def hira(s):
     return "".join(chr(ord(c) - 0x60) if "ァ" <= c <= "ヶ" else c for c in s or "")
@@ -67,7 +105,7 @@ def ruby(text, fix=FIX):
     if pos < len(text):
         segs.append([text[pos:], ""])
     merged = []
-    for s, r in segs:
+    for s, r in around(segs):
         if merged and not r and not merged[-1][1]:
             merged[-1][0] += s
         else:
