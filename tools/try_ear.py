@@ -12,6 +12,7 @@ for k in open("tools/try_ids.txt").read().split():
     r = {"text": grammar.text_of(S[k]), "bad": k in bad}
     for name, f in (("old", f"frontend/public/grammar_audio/{old}.m4a"), ("new", f"/tmp/new/frontend/public/grammar_audio/{k}.m4a"), ("zonos", f"/tmp/zz/frontend/public/grammar_audio/{k}.m4a")):
         if os.path.exists(f): r[name] = judge(S[k], load(f), 16000, 0.0)
+        if os.path.exists(f) and name == 'new': r['p02'], r['p10'] = (judge(S[k], load(f), 16000, 0.0, p) for p in (0.2, 1.0))
     out[k] = r
 print(time.time() - t, len(out))
 json.dump(out, open("/tmp/ear.json", "w"), ensure_ascii=False)

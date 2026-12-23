@@ -55,9 +55,10 @@ def fit(lp, ph: list) -> float:
     return float(torch.nn.functional.ctc_loss(lp[:, None], t[None], [len(lp)], [len(t)], blank=BLANK, reduction="sum", zero_infinity=True))
 
 
-def judge(segs: list, x: np.ndarray, rate: int, doubt_at: float = 3.0) -> dict:
+def judge(segs: list, x: np.ndarray, rate: int, doubt_at: float = 3.0, pad: float = 0.5) -> dict:
     """{heard, off: how far from our reading (0 = the same), doubt: {segment: [text, our phonemes, heard, how much better]}}"""
     y = F.resample(torch.from_numpy(np.array(x, np.float32)), rate, 16000)
+    y = torch.nn.functional.pad(y, (int(16000 * pad), int(16000 * pad)))            # without silence before it, the first word gets lost
     with torch.inference_mode():
         lp = _ear(y[None]).logits[0]
     lp = lp.clone()                                                     # an inference tensor can't be changed
@@ -77,7 +78,7 @@ def judge(segs: list, x: np.ndarray, rate: int, doubt_at: float = 3.0) -> dict:
         if not (r and KANJI.search(t)) or n not in owner:
             continue
         i, j = owner.index(n), len(owner) - owner[::-1].index(n)
-        there = [(a, b, c, d) for _, a, b, c, d in ops if (a < j and b > i) or i < a == b < j]
+        there = [(a, b, c, d) for _, a, b, c, d in ops if (a < j and b > i) or i <= a == b <= j]
         if there:                                                       # our line with this word as it was heard
             a, b = min(i, there[0][0]), max(j, there[-1][1])
             c, d = there[0][2] - max(0, there[0][0] - a), there[-1][3] + max(0, b - there[-1][1])
