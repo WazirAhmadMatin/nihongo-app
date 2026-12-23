@@ -110,19 +110,24 @@ def clip_id(jp: str) -> str:
     return "g" + hashlib.sha1(jp.encode()).hexdigest()[:10]
 
 
+def text_of(segs: list) -> str:
+    return "".join(s[0] for s in segs)
+
+
 def map_text(m: dict) -> str:
-    return "".join(t for piece in m["pieces"] for t, _, _ in piece) + "。"
+    return "".join(map(text_of, m["pieces"])) + "。"
 
 
 def spoken() -> dict:
-    """{clip: sentence} of every sentence a page lesson can play (tools/build_voices_sbv2.py --levels grammar)"""
-    ids = [i for L in LESSONS if _paged(L) for i in L["points"]]
-    texts = [t for i in ids for t in [map_text(PRACTICE[i]["map"]), *(x["jp"] for x in BY_ID[i]["examples"])]]
+    """{clip: segments} of every sentence a page lesson can play (tools/build_voices_sbv2.py --levels grammar)"""
+    flat = lambda parts, end="": [seg for part in parts for seg in part] + ([[end, "", 0]] if end else [])
+    said = []
+    for i in (i for L in LESSONS if _paged(L) for i in L["points"]):
+        said += [flat(PRACTICE[i]["map"]["pieces"], "。"), *(x["segs"] for x in BY_ID[i]["examples"])]
     for case in CASES.values():
-        for pair in (pair for L in case["lessons"].values() for pair in L["pairs"]):
-            for x in pair:
-                texts += [x["see"]["jp"], x["try"]["jp"], *(e["jp"] for e in BY_ID[x["id"]]["examples"])]
-    return {clip_id(t): t for t in texts}
+        for x in (x for L in case["lessons"].values() for pair in L["pairs"] for x in pair):
+            said += [flat(x["see"]["line"]), flat(x["try"]["line"]), *(e["segs"] for e in BY_ID[x["id"]]["examples"])]
+    return {clip_id(text_of(segs)): segs for segs in said}
 
 
 def _voiced(p: dict) -> dict:

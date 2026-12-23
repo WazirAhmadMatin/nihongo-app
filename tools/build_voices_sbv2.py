@@ -15,6 +15,7 @@ HERE = os.path.dirname(__file__)
 sys.path.insert(0, os.path.join(HERE, "..", "backend"))
 sys.path.insert(0, HERE)
 import channel_posts as cp
+import voice_readings
 from voice_cast import clean, parts
 
 a = argparse.ArgumentParser()
@@ -39,6 +40,8 @@ import time
 from huggingface_hub import hf_hub_download
 from style_bert_vits2.constants import Languages
 from style_bert_vits2.nlp import bert_models
+from style_bert_vits2.nlp.japanese import pyopenjtalk_worker
+from style_bert_vits2.nlp.japanese.normalizer import normalize_text
 from style_bert_vits2.tts_model import TTSModel
 
 def retry(fn, *a, **k):
@@ -98,14 +101,32 @@ SR = 44100
 CALM_HINT = "落ち着いた、やさしい声で、ゆっくり丁寧に話します。"
 TUNES = {
     "plain":  dict(style_weight=1.0, sdp_ratio=0.25, noise=0.6, noise_w=0.8, length=1.0, intonation_scale=1.0, hint=0),
+    # no change to the melody: intonation_scale other than 1 sends the voice through a vocoder, which makes it sound robotic
+    "clear":  dict(style_weight=0.5, sdp_ratio=0.2, noise=0.5, noise_w=0.7, length=1.05, intonation_scale=1.0, hint=0.5),
+    "lively": dict(style_weight=1.0, sdp_ratio=0.4, noise=0.6, noise_w=0.8, length=0.97, intonation_scale=1.0, hint=0),
     "calm":   dict(style_weight=0.5, sdp_ratio=0.2, noise=0.5, noise_w=0.7, length=1.05, intonation_scale=0.9, hint=0.5),
     "calmer": dict(style_weight=0.3, sdp_ratio=0.1, noise=0.4, noise_w=0.6, length=1.08, intonation_scale=0.85, hint=0.7),
 }
 TUNE = TUNES["calm"]
 
 
-def say(text, role, speed=1.0):
+READ = {}                                          # {the sentence as Open JTalk gets it: its segments with furigana}
+_frontend = pyopenjtalk_worker.run_frontend
+
+
+def _read_as_shown(text):
+    """Open JTalk's words, with our furigana where it reads a kanji differently"""
+    nodes = _frontend(text)
+    return voice_readings.corrected(nodes, READ[text], _frontend) if text in READ else nodes
+
+
+pyopenjtalk_worker.run_frontend = _read_as_shown
+
+
+def say(text, role, speed=1.0, segs=None):
     text = text.replace("Wi-Fi", "ワイファイ")      # the voices spell Latin letters out
+    if segs:
+        READ[normalize_text(text)] = segs
     m, t = MODELS[ROLES[role]], TUNE
     want = STYLE if role == "main" else args.woman2_style if role == "woman2" else "Neutral"
     style = want if want in m.style2id else ("Neutral" if "Neutral" in m.style2id else next(iter(m.style2id)))
@@ -189,27 +210,28 @@ def kana_clips():
 
 def grammar_clips():
     """--levels grammar: the sentences of the grammar lessons that are read and heard, two voices in turn.
-    Only the ones without a clip yet; clips of sentences that are gone are deleted."""
+    Only the ones without a clip yet, or the ones asked for by --ids; clips of sentences that are gone are deleted."""
     import grammar
     want, folder = grammar.spoken(), os.path.join(HERE, "..", "frontend", "public", "grammar_audio")
     os.makedirs(folder, exist_ok=True)
     have = {f[:-4] for f in os.listdir(folder) if f.endswith(".m4a")}
     for gone in have - set(want):
         os.remove(os.path.join(folder, gone + ".m4a"))
-    return [(i, [(t, "man" if n % 2 else "main", 0.92)]) for n, (i, t) in enumerate(want.items()) if i not in have]
+    return [(i, [(grammar.text_of(segs), "man" if n % 2 else "main", 0.92, segs)])
+            for n, (i, segs) in enumerate(want.items()) if i not in have or args.ids]
 
 
 def build_it(clip_id, lines):
     x = []
-    for i, (text, role, speed) in enumerate(lines):
+    for i, (text, role, *how) in enumerate(lines):          # how: speed, and for a grammar sentence its segments
         if i:
             x.append(silence(0.35))
-        x.append(say(text, role, speed))
+        x.append(say(text, role, *how))
     pcm = np.concatenate(x).clip(-32767, 32767).astype(np.int16)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-",
                     "-af", "afade=t=in:d=0.02,loudnorm=I=-18:TP=-1.5", "-ar", "44100", "-c:a", "aac", "-b:a", "40k",
                     "-movflags", "+faststart", os.path.join(OUT, f"{clip_id}.m4a")], input=pcm.tobytes(), check=True)
-    return sorted({CREDIT[ROLES[r]] for _, r, _ in lines})
+    return sorted({CREDIT[ROLES[r]] for _, r, *_ in lines})
 
 
 KANA = args.levels == "kana"                        # --levels kana: the kana course clips (data/kana.json)
