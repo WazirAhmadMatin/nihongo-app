@@ -138,7 +138,7 @@ def spoken() -> dict:
 def _sentences(segs: list) -> list:
     """A part of a letter or a case, cut into its sentences"""
     out = [[]]
-    for text, reading, _ in segs:
+    for text, reading, *_ in segs:
         start = 0
         for i, c in enumerate(text):
             if c == "。":
