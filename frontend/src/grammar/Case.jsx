@@ -12,6 +12,7 @@ import { useVoice } from './voice'
 import './letter.css'
 import './case.css'
 
+const STOPS = /^[、。」』！？…]+/                             // never first on a line: they stay with the grammar before them
 const seen = {}                                             // {level: the lessons done at the last visit}: a new clue opens by itself
 
 export default function Case({ level, go }) {
@@ -74,8 +75,9 @@ function Clue({ L, no, clue, look, open, on, voice, onTap }) {
       </button>
       {open && <>
         <p className="jp cs-text" lang="ja" dir="ltr">{clue.segs.map(([t, r, id], i) => {
-          const text = r ? <ruby>{t}<rt>{r}</rt></ruby> : t
-          return id ? <button key={i} type="button" className="lt-g" onClick={() => page(id)}>{text}</button> : <span key={i}>{text}</span>
+          const text = r ? <ruby>{t}<rt>{r}</rt></ruby> : clue.segs[i - 1]?.[2] && !id ? t.replace(STOPS, '') : t
+          return id ? <span key={i} className="cs-g"><button type="button" className="lt-g" onClick={() => page(id)}>{text}</button>{clue.segs[i + 1]?.[0].match(STOPS)}</span>
+            : <span key={i}>{text}</span>
         })}</p>
         <div className="cs-mine">
           <p dir={lang === 'fa' ? 'rtl' : 'ltr'}>{own(clue, lang)}</p>

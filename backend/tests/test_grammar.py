@@ -227,6 +227,7 @@ def test_a_case_is_for_the_owner_only_and_its_lesson_compares_every_point(client
     assert n3()["case"] is None and "pairs" not in get("/lessons/N3-01").json()
     monkeypatch.setenv("ADMIN_CHAT_ID", str(uid))
     level = n3()
+    assert list(level["case"]["lessons"]) == [L["id"] for L in level["lessons"]]
     clue = level["case"]["lessons"]["N3-01"]
     ids = [p["id"] for p in level["lessons"][0]["points"]]
     assert level["open"] and "pairs" not in clue and {s[2] for s in clue["segs"]} - {""} == set(ids)

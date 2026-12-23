@@ -1,4 +1,4 @@
-// A lesson of a case (Case.jsx): points that look alike, two at a time. First both in almost the same sentence, with what
+// A lesson of a case (Case.jsx): points that look alike, two or three at a time. First all of them in almost the same sentence, with what
 // each tells you; then their examples; then a sentence of the case for each, to complete with the right one.
 // Content: data/grammar/cases. onEnd({ right, missed }): how each point went at the first try.
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -17,7 +17,16 @@ import './page.css'
 import './case.css'
 
 const dirOf = lang => (lang === 'fa' ? 'rtl' : 'ltr')
-const wordOf = x => x.see.line.flat().filter(y => y[2]).map(([a, b]) => [a, b, 0])      // the pattern, as it stands in its sentence
+// The pattern as it stands in its sentence. Parts that stand apart are shown with 〜 between them.
+const wordOf = x => {
+  const segs = x.see.line.flat(), out = []
+  segs.forEach(([a, b, on], i) => {
+    if (!on) return
+    if (out.length && !segs[i - 1][2]) out.push(['〜', '', 0])
+    out.push([a, b, 0])
+  })
+  return out
+}
 const Line = ({ line, blank }) => line.map((segs, i) => <span key={i} className="p-phrase"><Jp segs={segs} blank={blank} /></span>)
 
 export default function Compare({ id, pairs, points, onEnd, onStarted }) {
@@ -60,10 +69,16 @@ export default function Compare({ id, pairs, points, onEnd, onStarted }) {
   )
 }
 
+function Tip({ x }) {
+  const { lang } = useT()
+  return <><b><Jp segs={wordOf(x)} /></b> <span>{(GS[lang] || GS.en).tells(own(x.tip, lang))}</span></>
+}
+
 function Both({ pair, voice, onDone }) {
   const { lang } = useT()
   const s = GS[lang] || GS.en
   const dir = dirOf(lang)
+  const three = pair.length > 2                             // then what each tells you stands in its own card, so none is far away
   return <>
     <h2 className="pg-title">{s.oneWord}</h2>
     <div className="pg-main cs-both">
@@ -72,10 +87,9 @@ function Both({ pair, voice, onDone }) {
         {x.at && <small className="cs-at" dir={dir}>{own(x.at, lang)}</small>}
         <span className="cs-jp" dir="ltr"><Line line={x.see.line} /></span>
         <span className="cs-said" dir={dir}>{own(x.see, lang)}{voice.can && <Icon name="sound" size={18} />}</span>
+        {three && <span className="cs-tip" dir={dir}><Tip x={x} /></span>}
       </button>)}
-      <ul className="cs-tips" dir={dir}>
-        {pair.map(x => <li key={x.id}><b><Jp segs={wordOf(x)} /></b> <span>{s.tells(own(x.tip, lang))}</span></li>)}
-      </ul>
+      {!three && <ul className="cs-tips" dir={dir}>{pair.map(x => <li key={x.id}><Tip x={x} /></li>)}</ul>}
     </div>
     <div className="k-actionbar"><button className="btn" onClick={onDone}>{s.seeExamples}</button></div>
   </>
@@ -102,6 +116,8 @@ function Try({ x, pair, voice, onPicked, onNext }) {
   const dir = dirOf(lang)
   const [picked, setPicked] = useState(null)
   const answered = picked != null, right = picked === x.id
+  const why = useRef(null)
+  useEffect(() => { if (answered) why.current.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) }, [answered])   // on a small phone it is below the button
   function pick(y) {
     if (answered) return
     setPicked(y.id); onPicked(x, y.id === x.id); haptic(y.id === x.id ? 'success' : 'error')
@@ -116,11 +132,11 @@ function Try({ x, pair, voice, onPicked, onNext }) {
         <p dir="ltr"><Line line={x.try.line} blank={!answered} /></p>
         <p className="cs-mean" dir={dir}>{own(x.try, lang)}</p>
       </motion.section>
-      <div className="cs-pick" dir="ltr">
+      <div className={`cs-pick ${pair.length > 2 ? 'is-three' : ''}`} dir="ltr">
         {pair.map(y => <button key={y.id} type="button" disabled={answered} onClick={() => pick(y)}
-          className={!answered ? '' : y.id === x.id ? 'is-ok' : y.id === picked ? 'is-no' : 'is-off'}><Jp segs={wordOf(y)} /></button>)}
+          className={`${wordOf(y).map(([a]) => a).join('').length > 6 ? 'is-long' : ''} ${!answered ? '' : y.id === x.id ? 'is-ok' : y.id === picked ? 'is-no' : 'is-off'}`}><Jp segs={wordOf(y)} /></button>)}
       </div>
-      <div className="pg-told cs-why" role="status">{answered && <>
+      <div ref={why} className="pg-told cs-why" role="status">{answered && <>
         <b className={right ? 'ok' : 'no'}>{right ? s.right : s.wrong}</b>
         <p dir={dir}><Mixed text={own(x.why, lang)} /></p></>}
       </div>
