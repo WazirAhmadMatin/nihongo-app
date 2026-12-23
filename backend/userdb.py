@@ -7,13 +7,14 @@ Storage:
   • otherwise                         → SQLite file data/users.sqlite (set USER_DB to move it)
 Used by both the API (main.py) and the bot (bot.py).
 """
-import hashlib, json, os, re, sqlite3, time
+import hashlib, json, os, re, sqlite3, threading, time
 from contextlib import contextmanager, nullcontext
 from contextvars import ContextVar
 from datetime import date, datetime, timedelta
 from typing import Optional
 from zoneinfo import ZoneInfo
 
+import boot
 import items
 import vocab
 
@@ -376,6 +377,7 @@ class _Scope:
 
     def get(self):
         if self.c is None:
+            _ready()
             if IS_PG:
                 cm = _get_pool().connection()
                 self._raw, self._close = _PG(cm.__enter__()), cm.__exit__
@@ -437,6 +439,7 @@ def conn():
     if scope is not None:                       # inside a request: share its transaction
         yield scope.get()
         return
+    _ready()
     if IS_PG:
         with _get_pool().connection() as raw:   # commits on success, rolls back on error
             yield _PG(raw)
@@ -447,6 +450,44 @@ def conn():
         c.commit()
     finally:
         c.close()
+
+
+class _Start(threading.Thread):
+    """Connects to Neon and asks whether the tables are set up, while the rest of the app is still loading:
+    a sleeping server and a sleeping database wake side by side, not one after the other."""
+    def __init__(self):
+        super().__init__(daemon=True)
+        self.ok = False
+        self.lock = threading.RLock()
+        self.setting_up = False
+
+    def run(self):
+        self.ok = _is_set_up()
+        boot.mark("database")
+
+
+_start = None                # until the tables are known to be there
+
+
+def _ready():
+    """Before the first use of the database: wait for _Start, and set the tables up if they are not"""
+    global _start
+    start = _start
+    if start is None or threading.current_thread() is start:
+        return
+    with start.lock:
+        if _start is None or start.setting_up:           # done meanwhile, or init() itself is asking
+            return
+        start.join()
+        if not start.ok:
+            start.setting_up = True
+            own = _req.set(None)                          # not inside the transaction of the request that waits
+            try:
+                init()
+            finally:
+                _req.reset(own)
+                start.setting_up = False
+        _start = None
 
 
 def _version() -> str:
@@ -1445,5 +1486,9 @@ def quiz_history(user_id: int) -> dict:
     return out
 
 
-if not _is_set_up():
-    init()      # last: moving old progress needs the functions above
+# last: moving old progress needs the functions above
+if IS_PG:
+    _start = _Start()
+    _start.start()
+elif not _is_set_up():
+    init()

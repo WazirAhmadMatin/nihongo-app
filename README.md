@@ -42,7 +42,7 @@ nihongo-app/
 
 ```bash
 cd backend
-pip install -r requirements.txt
+pip install -r requirements.txt -r requirements-dev.txt
 cp .env.example .env          # fill in BOT_TOKEN and WEBAPP_URL
 ./start.sh                    # API on :8000 + bot
 ```
