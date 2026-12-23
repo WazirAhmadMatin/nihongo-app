@@ -48,7 +48,7 @@ def it_lines() -> dict:
     """{clip: (the speaker, or "" for a word, an example or a phrase; its segments with furigana)} of the IT course (frontend/public/it_audio)"""
     d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "backend", "data", "it_japanese.json"), encoding="utf-8"))
     say = lambda t: re.sub("[〇○]+", "なになに", t).replace("％", "パーセント")
-    segs = lambda parts: [[say(t), r] for t, r, *_ in parts]
+    segs = lambda parts: [[t, r] for text, r, *_ in parts for t in ([say(text)] if r else re.split("(?<=[、。！？])", say(text))) if t]     # cut where a voice may breathe
     out = {}
     for v in d["vocab"]:
         term = re.sub("（.*?）", "", v["term"]).strip("〜")

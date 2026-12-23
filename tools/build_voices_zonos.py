@@ -44,7 +44,8 @@ hira = lambda s: "".join(chr(ord(c) - 96) if "ァ" <= c <= "ヶ" else c for c in
 
 # ---- speaking ----
 def speak(text: str, role: str, seed: int) -> np.ndarray:
-    body = {"text": text, "language": "ja", "text_normalization": False, "stream": False, "format": "wav", "seed": seed,
+    body = {"text": text, "language": "ja", "text_normalization": False, "stream": False, "format": "wav", "seed": seed + 100 * bool(args.ids),       # asked for by name: other takes than last time
+           
             "speaker_embedding_base64": VOICE[role], "speaker_embedding_name": VOICES[role], "speaker_mode": "embedding", "decoder": "full_mr"}
     q = urllib.request.Request(args.server + "/v2/generate", json.dumps(body).encode(), {"Content-Type": "application/json"})
     try:
@@ -74,12 +75,13 @@ def cut(x: np.ndarray, end: float) -> np.ndarray:
 
 
 def halves(segs: list) -> list:
-    """A long sentence as two, at the comma nearest to its middle"""
+    """Two sentences as two, a long one too: at the end of a sentence, or else the comma, nearest to the middle"""
     size = len(grammar.text_of(segs))
+    ends = [i for i, s in enumerate(segs[:-1], 1) if s[0][-1:] in "。！？"]
     commas = [i for i, s in enumerate(segs[:-1], 1) if s[0].endswith("、")]
-    if size < 35 or not commas:
+    if not ends and (size < 35 or not commas):
         return [segs]
-    i = min(commas, key=lambda i: abs(len(grammar.text_of(segs[:i])) - size / 2))
+    i = min(ends or commas, key=lambda i: abs(len(grammar.text_of(segs[:i])) - size / 2))
     return [segs[:i], segs[i:]]
 
 
