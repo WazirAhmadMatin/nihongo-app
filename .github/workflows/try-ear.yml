@@ -1,0 +1,18 @@
+name: Try the ear
+on: { push: { branches: ["claude/project-thread-e63600"], paths: ["tools/try_ear.py"] } }
+permissions: { contents: write }
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers -r backend/requirements.txt
+          for p in new:voices-natural zz:voices-samples-zonos-try; do git fetch -q --depth 1 origin ${p#*:} && mkdir /tmp/${p%%:*} && git archive FETCH_HEAD frontend/public/grammar_audio | tar x -C /tmp/${p%%:*}; done
+          python tools/try_ear.py
+          git config user.name voices-bot && git config user.email voices-bot@users.noreply.github.com
+          git checkout -q --orphan voices-samples-ear && git rm -rfq --cached . && cp /tmp/ear.json . && git add -f ear.json && git commit -qm "Ear trial" && git push -qf origin voices-samples-ear
