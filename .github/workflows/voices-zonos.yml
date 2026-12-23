@@ -1,0 +1,121 @@
+# The grammar clips in ZONOS3-Mini, on free runners. Every take is listened to and compared with our furigana (tools/build_voices_zonos.py).
+name: Grammar voices (ZONOS3)
+on:
+  workflow_dispatch:
+    inputs:
+      parts:  { description: "How many machines share the work (at most 20)", default: "18" }
+      ids:    { description: "Only these clips, separated by spaces (empty = all)", default: "" }
+      branch: { description: "Branch to push the clips to", default: "voices-zonos" }
+  push: { branches: ["claude/project-thread-e63600"], paths: [".github/zonos-run.json"] }
+permissions: { contents: write }
+env:
+  ZONOS: 77a3bafdeb2eb2b99d1c15d2bf3339b6062bfc74
+jobs:
+  ready:                                      # the program and the models, once for all machines
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs: { parts: "${{ steps.plan.outputs.parts }}", ids: "${{ steps.plan.outputs.ids }}", branch: "${{ steps.plan.outputs.branch }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        env: { PARTS: "${{ inputs.parts }}", IDS: "${{ inputs.ids }}", BRANCH: "${{ inputs.branch }}" }
+        run: |
+          python3 - <<'P' >> "$GITHUB_OUTPUT"
+          import json, os
+          d = {"parts": os.environ["PARTS"], "ids": os.environ["IDS"], "branch": os.environ["BRANCH"]}
+          if not d["parts"]:
+              d = json.load(open(".github/zonos-run.json"))
+          print("parts=" + json.dumps(list(range(int(d["parts"])))))
+          print("ids=" + d["ids"])
+          print("branch=" + d["branch"])
+          P
+      - id: cache
+        uses: actions/cache@v4
+        with: { path: z, key: "zonos-${{ env.ZONOS }}-1" }
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          pip install -q huggingface_hub
+          git init -q z && cd z && git fetch -q --depth 1 https://github.com/Zyphra/ZONOS3-Mini $ZONOS && git checkout -q FETCH_HEAD
+          git submodule update -q --init --depth 1 servers/ggml/ggml third_party/zyphra-textnorm
+          cd servers/ggml && cmake -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON >/dev/null
+          cmake --build build -j4 2>&1 | tail -2
+          hf download Zyphra/ZONOS3-Mini gguf/backbone-ptq.gguf gguf/zac-keep2.gguf gguf/zac.gguf --local-dir .
+          rm -rf ../../third_party/zyphra-textnorm/target
+      - run: |                                 # TRIAL
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+          cd z/servers/ggml && pip install -q huggingface_hub && hf download Zyphra/ZONOS3-Mini gguf/spk-encoder.gguf --local-dir /tmp/enc
+          for c in g4ad59c0551 gf9c1d5846f; do curl -sfL https://raw.githubusercontent.com/$GITHUB_REPOSITORY/voices-samples-fu/voice-samples-fu/koharune-ami-clear/$c.m4a -o /tmp/$c.m4a; done
+          ffmpeg -v error -i /tmp/g4ad59c0551.m4a -i /tmp/gf9c1d5846f.m4a -filter_complex "[0:a][1:a]concat=n=2:v=0:a=1" /tmp/man.wav
+          mkdir -p /tmp/man && ./build/zonos3-cli gguf/backbone-ptq.gguf --zac gguf/zac.gguf --spk-encoder /tmp/enc/gguf/spk-encoder.gguf --tts "こんにちは。" /tmp/x.wav --clone /tmp/man.wav --save-speaker-embedding /tmp/man/zonos_man.npy --seed 1 | tail -2
+      - uses: actions/upload-artifact@v4      # TRIAL
+        with: { name: man, path: /tmp/man }
+
+  speak:
+    needs: ready
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: { fail-fast: false, matrix: { part: "${{ fromJSON(needs.ready.outputs.parts) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/cache/restore@v4
+        with: { path: z, key: "zonos-${{ env.ZONOS }}-1", fail-on-cache-miss: true }
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q transformers -r backend/requirements.txt
+      - uses: actions/download-artifact@v4    # TRIAL
+        with: { name: man, path: tools/voices }
+      - run: |                                 # TRIAL
+          mkdir /tmp/other && for c in ${{ needs.ready.outputs.ids }}; do curl -sfL https://raw.githubusercontent.com/$GITHUB_REPOSITORY/voices-natural/frontend/public/grammar_audio/$c.m4a -o /tmp/other/$c.m4a || true; done; ls /tmp/other | wc -l
+      - name: Speak
+        env: { IDS: "${{ needs.ready.outputs.ids }}" }
+        run: |
+          (cd z/servers/ggml && ./build/zonos3-server gguf/backbone-ptq.gguf --zac gguf/zac-keep2.gguf --zac gguf/zac.gguf --port 1919 > /tmp/server.log 2>&1 &)
+          for i in $(seq 60); do curl -sf http://127.0.0.1:1919/v2/capabilities -o /dev/null && break; sleep 2; done
+          tail -5 /tmp/server.log
+          tr ' ' '\n' <<< "$IDS" > /tmp/ids.txt
+          python tools/build_voices_zonos.py --out /tmp/clips --part "${{ matrix.part }}/${{ strategy.job-total }}" --compare /tmp/other --ids "${IDS:+/tmp/ids.txt}" || { tail -20 /tmp/server.log; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with: { name: "clips-${{ matrix.part }}", path: /tmp/clips, retention-days: 3 }
+
+  join:                                       # the clips of all machines as one commit; asked for by name, they join the ones we have
+    needs: [ready, speak]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: /tmp/parts }
+      - env: { OUT: frontend/public/grammar_audio, IDS: "${{ needs.ready.outputs.ids }}", BRANCH: "${{ needs.ready.outputs.branch }}" }
+        run: |
+          python3 - <<'P'
+          import glob, json, os, shutil
+          out, old = os.environ["OUT"], {}
+          if os.environ["IDS"]:
+              old = json.load(open(f"{out}/voices.json"))
+          else:
+              shutil.rmtree(out, ignore_errors=True)
+          os.makedirs(out, exist_ok=True)
+          report = {}
+          for f in sorted(glob.glob("/tmp/parts/*/*")):
+              if f.endswith("voices.json"):
+                  old.update(json.load(open(f)))
+              elif f.endswith("report.json"):
+                  report.update(json.load(open(f)))
+              elif f.endswith(".npy"):
+                  shutil.copy(f, "tools/voices")
+              else:
+                  shutil.copy(f, out)
+          clips = sorted(f[:-4] for f in os.listdir(out) if f.endswith(".m4a"))
+          for name, data in (("clips", clips), ("voices", {k: old[k] for k in clips if k in old})):
+              json.dump(data, open(f"{out}/{name}.json", "w"), ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+          json.dump(report, open("zonos-report.json", "w"), ensure_ascii=False, indent=0)
+          print(len(clips), "clips")
+          P
+          git config user.name "voices-bot"
+          git config user.email "voices-bot@users.noreply.github.com"
+          git checkout -qB "$BRANCH"
+          git add -A "$OUT" zonos-report.json tools/voices
+          git commit -qm "Grammar clips (ZONOS3-Mini)"
+          git push -qf origin "$BRANCH"
