@@ -10,3 +10,7 @@ backend/data/users.sqlite*
 analysis/out/
 analysis/data/
 nihongo_export_*.json
+
+# users' data: the daily backups
+nihongo_backup_*
+*.jsonl.gz

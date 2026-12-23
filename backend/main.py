@@ -18,7 +18,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-import ai, alerts, anime, analytics, daily, deck, gifs, grammar, grammar_quiz, home, it_japanese, items, kana, kanji, mistakes, retention, rewards, romaji, userdb, vocab
+import ai, alerts, anime, analytics, backup, daily, deck, gifs, grammar, grammar_quiz, home, it_japanese, items, kana, kanji, mistakes, retention, rewards, romaji, userdb, vocab
 import logging
 log = logging.getLogger("api")
 from auth import current_user, DEV_MODE
@@ -1384,7 +1384,15 @@ async def run_reminders(request: Request, key: Optional[str] = None):
         posted = await channel_posts.run(app_.bot)
     except Exception as e:
         alerts.report("channel post", e, detail="is the bot an admin of the channel, allowed to post?")
-    return {"ok": True, "sent": sent, "failed": failed, "channel_post": posted}
+    saved = await asyncio.to_thread(backup.run, backup.SPARE_AFTER)      # only if the daily cron didn't
+    return {"ok": True, "sent": sent, "failed": failed, "channel_post": posted, "backup": saved}
+
+
+@app.get("/backup/run")
+def run_backup(request: Request, key: Optional[str] = None):
+    """Vercel cron, once a day: everyone's progress as a file in the owner's chat (backup.py)."""
+    _check_key(key, request)
+    return {"backup": backup.run(backup.CRON_AFTER)}
 
 
 @app.get("/channel-posts/run")

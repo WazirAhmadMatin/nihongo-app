@@ -7,6 +7,10 @@
       "schedule": "17 3 * * *"
     },
     {
+      "path": "/backup/run",
+      "schedule": "30 18 * * *"
+    },
+    {
       "path": "/channel-posts/run",
       "schedule": "5 2 * * *"
     },
