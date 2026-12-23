@@ -1,6 +1,6 @@
 // The grammar course (backend/grammar.py): lessons of a few points each. A lesson shows every point,
-// then asks one question about each; a missed one comes back at the end. A lesson with practice is
-// worked out instead (grammar/Play.jsx), or read and heard on one page per point (grammar/Page.jsx). Finished points join the reviews.
+// then asks one question about each; a missed one comes back at the end. A lesson with practice goes
+// in three short screens per point instead (grammar/Page.jsx). Finished points join the reviews.
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { api } from '../api'
 import { useT } from '../i18n'
@@ -15,8 +15,7 @@ import LoadError from '../LoadError'
 import QuizQuestionButton from '../quiz/QuizQuestionButton'
 import Jp from '../grammar/Jp'
 import Point, { ExtraDot, PointRow } from '../grammar/Point'
-import Play, { forgetPlace } from '../grammar/Play'
-import Page from '../grammar/Page'
+import Page, { forgetPlace } from '../grammar/Page'
 import Letter from '../grammar/Letter'
 import { Deck } from '../grammar/Teach'
 import { GS, titleOf } from '../grammar/strings'
@@ -157,7 +156,6 @@ function Lesson({ id, onNext, onLeave, onSaved, leaveLabel }) {
     </div>
   )
   if (L.paged) return <Page id={id} points={L.points} onStarted={() => setPlayed(true)} onEnd={save} />
-  if (L.played) return <Play id={id} points={L.points} onStarted={() => setPlayed(true)} onEnd={save} />
   if (phase === 'quiz') return <Check points={L.points} onEnd={save} />
 
   const n = L.points.length, p = L.points[i]

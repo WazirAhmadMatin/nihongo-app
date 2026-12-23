@@ -2,7 +2,8 @@
 // at a time (they are read aloud and move on by themselves), then one question on what a new sentence means.
 // Each screen has one thing to look at and one big button, and answers to the finger: the grammar is dropped into
 // the sentence, a tapped word shows its meaning, example cards are swiped. A right answer goes on by itself.
-// Content: "map" and "ask" lines in data/grammar/practice.txt. onEnd({ right, missed }) as in Play.jsx.
+// Content: data/grammar/practice.txt. onEnd({ right, missed }): how the question of each point went at the first try.
+// The place in the lesson is kept on this phone, so a long lesson can be left and taken up again at the same point.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { m as motion } from 'motion/react'
 import { useT } from '../i18n'
@@ -13,7 +14,6 @@ import { shuffle } from '../kana/quiz'
 import Cards from './Cards'
 import Jp from './Jp'
 import { Pattern } from './Point'
-import { keepPlace, savedPlace } from './Play'
 import { Mixed, Phrases, haptic, own } from './Teach'
 import { GS, meaning } from './strings'
 import { useVoice } from './voice'
@@ -22,6 +22,20 @@ import './page.css'
 const TURN = 1500                                           // ms to enjoy a right answer before the lesson goes on
 const SCREENS = 3
 const dirOf = lang => (lang === 'fa' ? 'rtl' : 'ltr')
+
+const placeKey = id => `grammarPlay:${id}`
+function savedPlace(id, points) {
+  try {
+    const x = JSON.parse(localStorage.getItem(placeKey(id)))
+    const ids = [...x.right, ...x.missed]
+    const fits = x.i > 0 && x.i < points.length && ids.length === x.i && points.slice(0, x.i).every(p => ids.includes(p.id))
+    return fits ? x : null
+  } catch { return null }
+}
+function keepPlace(id, i, score) {
+  try { localStorage.setItem(placeKey(id), JSON.stringify({ i, ...score })) } catch { /* storage off */ }
+}
+export function forgetPlace(id) { try { localStorage.removeItem(placeKey(id)) } catch { /* storage off */ } }
 
 export default function Page({ id: lesson, points, onEnd, onStarted }) {
   const { ratio } = useT()

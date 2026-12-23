@@ -20,13 +20,25 @@ import re
 import sqlite3
 import sys
 
-from build_practice import line, source
+from build_practice import line
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
 SRC = os.path.join(ROOT, "data", "grammar", "examples")
 OUT = os.path.join(ROOT, "backend", "data", "grammar_examples.json")
 LEAST = 8
+
+
+def source(name: str, en: str = "", fa: str = "") -> dict:
+    site, _, rest = name.partition(" ")
+    if site == "tatoeba":
+        n, _, author = rest.partition(" ")
+        if not n.isdigit() or not author:
+            raise ValueError("a Tatoeba source is: tatoeba number author")
+        return {"site": site, "id": int(n), "author": author}
+    if site == "aozora" and rest and en and fa:
+        return {"site": site, "jp": rest, "en": en, "fa": fa}
+    raise ValueError(f"unknown source {name!r}")
 
 
 def kanji_cost() -> dict:

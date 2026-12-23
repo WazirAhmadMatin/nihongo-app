@@ -173,9 +173,7 @@ def test_the_practice_matches_its_source():
     assert set(points) <= set(grammar.BY_ID)
     text = json.dumps(points, ensure_ascii=False)
     assert not any(bad in text for bad in ("شفاخانه", "جاپان", "افغانستان", "ي", "ك"))
-    built = [p["build"]["source"].get("id") for p in points.values() if "build" in p]
-    seen = [x["source"].get("id") for xs in grammar.EXAMPLES.values() for x in xs]
-    ids = [i for i in built + seen if i]
+    ids = [i for xs in grammar.EXAMPLES.values() for x in xs for i in [x["source"].get("id")] if i]
     assert len(set(ids)) == len(ids)                                        # no real sentence twice
 
 
@@ -195,20 +193,13 @@ def test_every_point_has_eight_examples_from_easy_to_hard():
     assert not any(bad in text for bad in ("شفاخانه", "جاپان", "افغانستان", "ي", "ك"))
 
 
-def test_a_lesson_is_worked_out_when_all_its_points_have_practice(client, user):
-    _, h = user
-    get = lambda i: client.get(f"/grammar/lessons/{i}", headers=h).json()
-    L = get("N5-07")
-    assert L["played"] and all(p["practice"]["forms"] for p in L["points"])
-    plain = get(next(L for L in grammar.LESSONS if not grammar._played(L))["id"])
-    assert plain["played"] is False and plain["points"][0]["practice"] is None
-    assert _finish(client, h, grammar.LESSON["N5-07"], missed=1).json()["added"] == len(L["points"])
-
-
 def test_a_page_lesson_lays_a_sentence_over_both_languages_and_can_be_heard(client, user):
     _, h = user
-    L = client.get("/grammar/lessons/N5-01", headers=h).json()
-    assert L["paged"] and not client.get("/grammar/lessons/N5-07", headers=h).json()["paged"]
+    get = lambda i: client.get(f"/grammar/lessons/{i}", headers=h).json()
+    assert all(grammar._paged(L) for L in grammar.LESSONS if L["level"] == "N5")
+    plain = get(next(L for L in grammar.LESSONS if not grammar._paged(L))["id"])
+    assert not plain["paged"] and plain["points"][0]["practice"] is None
+    L = get("N5-07")
     folder = os.path.join(os.path.dirname(grammar.HERE), "frontend", "public", "grammar_audio")
     clips = set(json.load(open(os.path.join(folder, "clips.json"), encoding="utf-8")))
     assert clips == set(grammar.spoken()) == {f[:-4] for f in os.listdir(folder) if f.endswith(".m4a")}
