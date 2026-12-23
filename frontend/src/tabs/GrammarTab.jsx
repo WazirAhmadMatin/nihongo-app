@@ -19,6 +19,7 @@ import Point, { ExtraDot, PointRow } from '../grammar/Point'
 import Page from '../grammar/Page'
 import Compare from '../grammar/Compare'
 import Case from '../grammar/Case'
+import Novel from '../grammar/Novel'
 import { forgetPlace } from '../grammar/place'
 import Letter from '../grammar/Letter'
 import { Deck } from '../grammar/Teach'
@@ -57,7 +58,7 @@ export default function GrammarTab({ onHome }) {
   return <div className="screen grammar-screen">{body}</div>
 }
 
-// ── The lessons, level by level: a letter or a case where the level has one (grammar/Letter.jsx, Case.jsx), else a list ───────────────────────────────────────────────
+// ── The lessons, level by level: a letter or a case where the level has one (grammar/Letter.jsx, Case.jsx, Novel.jsx), else a list ───────────────────────────────────────────────
 function Course({ o, go, last }) {
   const [s, lang] = useS()
   const { num } = useT()
@@ -73,7 +74,8 @@ function Course({ o, go, last }) {
       {!L.open && <Icon name="lock" size={14} />} {L.level}</button>)}
   </div>
   if (cur.letter && cur.open) return <>{levels}<Letter key={level} level={cur} go={go} /></>
-  if (cur.case && cur.open) return <>{levels}<Case key={level} level={cur} go={go} /></>
+  const Story = cur.case?.look === 'novel' ? Novel : Case
+  if (cur.case && cur.open) return <>{levels}<Story key={level} level={cur} go={go} /></>
   return (
     <div className="a-home">
       <section className="a-hero g-hero">
@@ -161,7 +163,7 @@ function Lesson({ id, onNext, onLeave, onClue, onSaved, leaveLabel }) {
       <button className={result.next && !L.pairs ? 'btn-text' : 'btn'} onClick={L.pairs ? onClue : onLeave}>{L.pairs ? s.readClue : leaveLabel}</button>
     </div>
   )
-  if (L.pairs) return <Compare id={id} pairs={L.pairs} points={L.points} onStarted={() => setPlayed(true)} onEnd={save} />
+  if (L.pairs) return <Compare id={id} look={L.look} pairs={L.pairs} points={L.points} onStarted={() => setPlayed(true)} onEnd={save} />
   if (L.paged) return <Page id={id} points={L.points} onStarted={() => setPlayed(true)} onEnd={save} />
   if (phase === 'quiz') return <Check points={L.points} onEnd={save} />
 

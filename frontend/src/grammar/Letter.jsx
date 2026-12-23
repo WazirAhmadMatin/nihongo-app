@@ -51,7 +51,7 @@ export default function Letter({ level, go }) {
         {known && <div className="lt-about">
           <p dir={lang === 'fa' ? 'rtl' : 'ltr'}>{lang === 'fa' ? part.fa : part.en}</p>
           {voice.can && <button type="button" className={`icon-btn ${voice.now === 0 ? 'is-on' : ''}`} aria-label={s.hear}
-            onClick={() => { haptic('tap'); voice.play([{ jp: part.segs.map(x => x[0]).join('') }]) }}><Icon name="sound" size={20} /></button>}
+            onClick={() => { haptic('tap'); voice.play([{ snd: part.snd, jp: part.segs.map(x => x[0]).join('') }]) }}><Icon name="sound" size={20} /></button>}
         </div>}
         {here && (at === here || fresh.includes(at)) ? <button className="btn" onClick={() => go(here)}>{s.startNo(num(noOf(here)))}</button>
           : <button className={known ? 'btn-plain' : 'btn'} onClick={() => go(at)}>{(known ? s.againNo : s.startNo)(num(noOf(at)))}</button>}

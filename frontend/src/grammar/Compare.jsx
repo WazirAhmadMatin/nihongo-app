@@ -15,6 +15,7 @@ import { GS } from './strings'
 import { useVoice } from './voice'
 import './page.css'
 import './case.css'
+import './novel.css'
 
 const dirOf = lang => (lang === 'fa' ? 'rtl' : 'ltr')
 // The pattern as it stands in its sentence. Parts that stand apart are shown with 〜 between them.
@@ -29,7 +30,7 @@ const wordOf = x => {
 }
 const Line = ({ line, blank }) => line.map((segs, i) => <span key={i} className="p-phrase"><Jp segs={segs} blank={blank} /></span>)
 
-export default function Compare({ id, pairs, points, onEnd, onStarted }) {
+export default function Compare({ id, look, pairs, points, onEnd, onStarted }) {
   const { ratio } = useT()
   const [from] = useState(() => savedPlace(id, pairs.map(p => p.map(x => x.id))))
   const [at, setAt] = useState({ i: from?.i || 0, screen: 0 })
@@ -54,7 +55,7 @@ export default function Compare({ id, pairs, points, onEnd, onStarted }) {
     voice.stop(); setAt({ i: i + 1, screen: 0 })
   }
   return (
-    <div className="k-lesson pg">
+    <div className={`k-lesson pg ${look ? `is-${look}` : ''}`}>
       <div className="k-lesson-top">
         <div className="k-segs">{pairs.map((x, j) =>
           <i key={j} className={j < i ? 'on' : j === i ? 'half' : ''} style={{ '--p': `${(100 * (screen + 1)) / (screens + 1)}%` }} />)}</div>

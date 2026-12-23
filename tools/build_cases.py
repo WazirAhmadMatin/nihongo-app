@@ -50,7 +50,9 @@ def parse(text: str, points: dict) -> dict:
                 L = out["lessons"][raw[2:].strip()] = {"pairs": []}
                 continue
             key, val = raw.split(": ", 1)
-            if key in ("title", "about"):
+            if key == "look":
+                out[key] = val
+            elif key in ("title", "about"):
                 out[key] = two(val)
             elif key == "who":
                 jp, en, fa = val.split(" | ")

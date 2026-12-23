@@ -2,7 +2,7 @@
 name: Try ZONOS3-Mini
 on:
   push: { branches: ["claude/project-thread-e63600"], paths: [".github/workflows/try-zonos.yml"] }
-permissions: { contents: read }
+permissions: { contents: write }
 jobs:
   try:
     runs-on: ubuntu-latest
@@ -35,5 +35,7 @@ jobs:
           T
           done
           for f in /tmp/out/*.wav; do ffmpeg -v error -y -i $f -af loudnorm=I=-18:TP=-1.5 -ar 44100 -c:a aac -b:a 64k ${f%.wav}.m4a; done
-      - uses: actions/upload-artifact@v4
-        with: { name: zonos, path: /tmp/out/*.m4a }
+      - run: |
+          cd r && git config user.name voices-bot && git config user.email voices-bot@users.noreply.github.com
+          git checkout --orphan voices-samples-zonos && git rm -rfq --cached . && mkdir zonos && cp /tmp/out/*.m4a zonos/
+          git add zonos && git commit -qm "ZONOS3-Mini samples" && git push -qf origin voices-samples-zonos

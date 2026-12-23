@@ -13,7 +13,9 @@ Finishing a lesson puts its points in the one review deck (deck.py), first seen 
 import hashlib
 import json
 import os
+import re
 import sqlite3
+from difflib import SequenceMatcher
 from typing import Optional
 
 import it_japanese
@@ -130,6 +132,38 @@ def spoken() -> dict:
     return {clip_id(text_of(segs)): segs for segs in said}
 
 
+def _sentences(segs: list) -> list:
+    """A part of a letter or a case, cut into its sentences"""
+    out = [[]]
+    for text, reading, _ in segs:
+        start = 0
+        for i, c in enumerate(text):
+            if c == "。":
+                out[-1].append([text[start:i + 1], reading, 0])
+                out.append([])
+                start = i + 1
+        if text[start:]:
+            out[-1].append([text[start:], reading, 0])
+    if len(out) > 1 and text_of(out[-1]) in ("", "」", "』"):
+        out[-2] += out.pop()
+    return out
+
+
+def told() -> dict:
+    """{clip: its sentences, as segments} of the letters and the cases: each part read by the narrator"""
+    parts = [x["segs"] for v in LETTERS.values() for x in v["parts"].values()]
+    parts += [x["segs"] for v in CASES.values() for x in v["lessons"].values()]
+    return {clip_id(text_of(segs)): _sentences(segs) for segs in parts}
+
+
+def _heard(parts: dict) -> dict:
+    return {i: {**{k: v for k, v in x.items() if k != "pairs"}, "snd": clip_id(text_of(x["segs"]))} for i, x in parts.items()}
+
+
+def _letter(letter: Optional[dict]) -> Optional[dict]:
+    return letter and {**letter, "parts": _heard(letter["parts"])}
+
+
 def _voiced(p: dict) -> dict:
     """A point of a page lesson, its sentences with their clips"""
     m = p["practice"]["map"]
@@ -143,9 +177,22 @@ def _pairs(pairs: list) -> list:
     return [[{**x, "see": voiced(x["see"]), "try": voiced(x["try"])} for x in pair] for pair in pairs]
 
 
+def _tab_first(x: dict) -> list:
+    """The examples of a point, for its tab in a case lesson. Many points have two forms (くらい / ほど) and the tab shows one:
+    its own sentences come first, the ones with the other form after them, marked."""
+    forms = [re.sub(r"\(.*?\)|〜|[a-z]+", "", form).strip() for form in BY_ID[x["id"]]["pattern"].split(" / ")]
+
+    def form(segs):
+        said = ["".join(s[k] or s[0] for s in segs if s[2]) for k in (0, 1)]        # as written, as read
+        return max(range(len(forms)), key=lambda i: (max(SequenceMatcher(None, m, forms[i], autojunk=False).ratio() for m in said), -i))
+    tab = form([s for phrase in x["see"]["line"] for s in phrase])
+    items = [{**e, "snd": clip_id(e["jp"]), "other": form(e["segs"]) != tab} for e in BY_ID[x["id"]]["examples"]]
+    return sorted(items, key=lambda e: e["other"])
+
+
 def _case(case: Optional[dict]) -> Optional[dict]:
     """A case for its board: who is suspected, and the clue of each lesson"""
-    return case and {**case, "lessons": {i: {k: v for k, v in L.items() if k != "pairs"} for i, L in case["lessons"].items()}}
+    return case and {**case, "lessons": _heard(case["lessons"])}
 
 
 def _next(best: dict, open_: list) -> Optional[dict]:
@@ -163,7 +210,7 @@ def overview(uid: int) -> dict:
     return {
         "next": nxt["id"] if nxt else None,
         "levels": [{
-            "level": lv, "open": lv in open_, "letter": LETTERS.get(lv), "case": _case(_cases(uid).get(lv)),
+            "level": lv, "open": lv in open_, "letter": _letter(LETTERS.get(lv)), "case": _case(_cases(uid).get(lv)),
             "lessons": [{"id": L["id"], "title_en": L["title_en"], "title_fa": L["title_fa"], "extra": L["extra"], "best": best.get(L["id"]),
                          "points": [{**_brief(BY_ID[i]), "state": states[i]["state"]} for i in L["points"]]}
                         for L in LESSONS if L["level"] == lv],
@@ -178,10 +225,11 @@ def lesson(uid: int, lesson_id: str) -> dict:
     states = userdb.item_states(uid, L["points"])
     points = [{**_full(BY_ID[i], states[i]), "practice": PRACTICE.get(i)} for i in L["points"]]
     paged = _paged(L)
-    clue = _cases(uid).get(L["level"], {}).get("lessons", {}).get(lesson_id)
+    case = _cases(uid).get(L["level"], {})
+    clue = case.get("lessons", {}).get(lesson_id)
     if clue:
-        return {**L, "paged": False, "pairs": _pairs(clue["pairs"]),
-                "points": [{**p, "examples": [{**x, "snd": clip_id(x["jp"])} for x in p["examples"]]} for p in points]}
+        shown = {x["id"]: _tab_first(x) for pair in clue["pairs"] for x in pair}
+        return {**L, "paged": False, "look": case.get("look"), "pairs": _pairs(clue["pairs"]), "points": [{**p, "examples": shown[p["id"]]} for p in points]}
     return {**L, "paged": paged, "points": [_voiced(p) for p in points] if paged else points}
 
 
