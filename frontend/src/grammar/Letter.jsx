@@ -13,13 +13,13 @@ import './letter.css'
 
 const seen = {}                                             // {level: the parts written at the last visit}: a new one writes itself in
 
-export default function Letter({ level, next, go }) {
+export default function Letter({ level, go }) {
   const { lang, num } = useT()
   const s = GS[lang] || GS.en
   const { letter, lessons } = level
   const written = lessons.filter(L => L.best != null).map(L => L.id)
   const [fresh, setFresh] = useState([])                     // parts learned since the last visit
-  const here = lessons.some(L => L.id === next) ? next : null
+  const here = lessons.find(L => L.best == null)?.id        // the lesson to do next
   const [at, setAt] = useState(here || lessons[0].id)       // the part at the foot of the screen
   const voice = useVoice()
   const paper = useRef(null)
@@ -45,7 +45,7 @@ export default function Letter({ level, next, go }) {
       </header>
       <div className="lt-paper" ref={paper}>
         {lessons.map((x, i) => <Part key={x.id} lesson={x} no={i + 1} segs={letter.parts[x.id].segs} on={x.id === at} fresh={fresh.includes(x.id)}
-          look={written.includes(x.id) ? 'known' : x.id === next ? 'next' : 'faint'} onPick={() => pick(x.id)} />)}
+          look={written.includes(x.id) ? 'known' : x.id === here ? 'next' : 'faint'} onPick={() => pick(x.id)} />)}
       </div>
       <div className="k-actionbar lt-foot">
         {known && <div className="lt-about">

@@ -67,7 +67,7 @@ function Course({ o, go }) {
     {o.levels.map(L => <button key={L.level} aria-pressed={L.level === level} onClick={() => setLevel(L.level)}>
       {!L.open && <Icon name="lock" size={14} />} {L.level}</button>)}
   </div>
-  if (cur.letter && cur.open) return <>{levels}<Letter key={level} level={cur} next={o.next} go={go} /></>
+  if (cur.letter && cur.open) return <>{levels}<Letter key={level} level={cur} go={go} /></>
   return (
     <div className="a-home">
       <section className="a-hero g-hero">
