@@ -56,7 +56,7 @@ def fit(lp, ph: list) -> float:
 
 
 def judge(segs: list, x: np.ndarray, rate: int, doubt_at: float = 3.0, pad: float = 0.5) -> dict:
-    """{heard, off: how far from our reading (0 = the same), doubt: {segment: [text, our phonemes, heard, how much better]}}"""
+    """{heard, extra: phonemes after the end, off: how far from our reading (0 = the same), doubt: {segment: [text, our phonemes, heard, how much better]}}"""
     y = F.resample(torch.from_numpy(np.array(x, np.float32)), rate, 16000)
     y = torch.nn.functional.pad(y, (int(16000 * pad), int(16000 * pad)))            # without silence before it, the first word gets lost
     with torch.inference_mode():
@@ -68,14 +68,16 @@ def judge(segs: list, x: np.ndarray, rate: int, doubt_at: float = 3.0, pad: floa
     said = [same.get(NAMES[i], NAMES[i]) for i, before in zip(best, [-1, *best]) if i != before and i not in (0, 1, 2, 3)]
     said = [p for p in said if p not in ("pau", "sil")]
     ours, owner = [], []
+    after = [flat(s[0]) for s in segs[1:]] + [""]
+    before = [""] + [flat(s[0]) for s in segs]
     for n, (t, r, *_) in enumerate(segs):
-        ph = phones(flat(r or t))
+        ph = ["y", "u"] if (t, r) == ("言", "い") and after[n].startswith("う") else phones(flat(r or t))          # 言う sounds like ゆう
         ours += ph
         owner += [n] * len(ph)
     ops = [op for op in SequenceMatcher(None, alike(ours), alike(said), autojunk=False).get_opcodes() if op[0] != "equal"]
     base, doubt = fit(lp, ours), {}
     for n, (t, r, *_) in enumerate(segs):
-        if not (r and KANJI.search(t)) or n not in owner:
+        if not (r and KANJI.search(t)) or n not in owner or before[n][-1:].isdigit():       # a bare number before it is heard as part of it
             continue
         i, j = owner.index(n), len(owner) - owner[::-1].index(n)
         there = [(a, b, c, d) for _, a, b, c, d in ops if (a < j and b > i) or i <= a == b <= j]
@@ -86,4 +88,5 @@ def judge(segs: list, x: np.ndarray, rate: int, doubt_at: float = 3.0, pad: floa
             if gain > doubt_at:
                 doubt[n] = [t, " ".join(ours[a:b]), " ".join(said[max(0, c):d]), round(gain, 1)]
     wrong = sum(max(b - a, d - c) for _, a, b, c, d in ops)
-    return {"heard": " ".join(said), "off": round(wrong / max(1, len(ours)), 3), "fit": round(base / max(1, len(ours)), 2), "doubt": doubt}
+    extra = max([d - c for op, a, b, c, d in ops if a == b == len(ours)] or [0])         # words the voice made up after the end
+    return {"heard": " ".join(said), "extra": extra, "off": round(wrong / max(1, len(ours)), 3), "fit": round(base / max(1, len(ours)), 2), "doubt": doubt}

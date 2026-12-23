@@ -41,14 +41,6 @@ jobs:
           cmake --build build -j4 2>&1 | tail -2
           hf download Zyphra/ZONOS3-Mini gguf/backbone-ptq.gguf gguf/zac-keep2.gguf gguf/zac.gguf --local-dir .
           rm -rf ../../third_party/zyphra-textnorm/target
-      - run: |                                 # TRIAL
-          sudo apt-get update -q && sudo apt-get install -yq ffmpeg
-          cd z/servers/ggml && pip install -q huggingface_hub && hf download Zyphra/ZONOS3-Mini gguf/spk-encoder.gguf --local-dir /tmp/enc
-          for c in g4ad59c0551 gf9c1d5846f; do curl -sfL https://raw.githubusercontent.com/$GITHUB_REPOSITORY/voices-samples-fu/voice-samples-fu/koharune-ami-clear/$c.m4a -o /tmp/$c.m4a; done
-          ffmpeg -v error -i /tmp/g4ad59c0551.m4a -i /tmp/gf9c1d5846f.m4a -filter_complex "[0:a][1:a]concat=n=2:v=0:a=1" /tmp/man.wav
-          mkdir -p /tmp/man && ./build/zonos3-cli gguf/backbone-ptq.gguf --zac gguf/zac.gguf --spk-encoder /tmp/enc/gguf/spk-encoder.gguf --tts "こんにちは。" /tmp/x.wav --clone /tmp/man.wav --save-speaker-embedding /tmp/man/zonos_man.npy --seed 1 | tail -2
-      - uses: actions/upload-artifact@v4      # TRIAL
-        with: { name: man, path: /tmp/man }
 
   speak:
     needs: ready
@@ -65,10 +57,6 @@ jobs:
           sudo apt-get update -q && sudo apt-get install -yq ffmpeg
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install -q transformers -r backend/requirements.txt
-      - uses: actions/download-artifact@v4    # TRIAL
-        with: { name: man, path: tools/voices }
-      - run: |                                 # TRIAL
-          mkdir /tmp/other && for c in ${{ needs.ready.outputs.ids }}; do curl -sfL https://raw.githubusercontent.com/$GITHUB_REPOSITORY/voices-natural/frontend/public/grammar_audio/$c.m4a -o /tmp/other/$c.m4a || true; done; ls /tmp/other | wc -l
       - name: Speak
         env: { IDS: "${{ needs.ready.outputs.ids }}" }
         run: |
@@ -76,7 +64,7 @@ jobs:
           for i in $(seq 60); do curl -sf http://127.0.0.1:1919/v2/capabilities -o /dev/null && break; sleep 2; done
           tail -5 /tmp/server.log
           tr ' ' '\n' <<< "$IDS" > /tmp/ids.txt
-          python tools/build_voices_zonos.py --out /tmp/clips --part "${{ matrix.part }}/${{ strategy.job-total }}" --compare /tmp/other --ids "${IDS:+/tmp/ids.txt}" || { tail -20 /tmp/server.log; exit 1; }
+          python tools/build_voices_zonos.py --out /tmp/clips --part "${{ matrix.part }}/${{ strategy.job-total }}" --ids "${IDS:+/tmp/ids.txt}" || { tail -20 /tmp/server.log; exit 1; }
       - uses: actions/upload-artifact@v4
         with: { name: "clips-${{ matrix.part }}", path: /tmp/clips, retention-days: 3 }
 
@@ -103,8 +91,6 @@ jobs:
                   old.update(json.load(open(f)))
               elif f.endswith("report.json"):
                   report.update(json.load(open(f)))
-              elif f.endswith(".npy"):
-                  shutil.copy(f, "tools/voices")
               else:
                   shutil.copy(f, out)
           clips = sorted(f[:-4] for f in os.listdir(out) if f.endswith(".m4a"))
@@ -116,6 +102,6 @@ jobs:
           git config user.name "voices-bot"
           git config user.email "voices-bot@users.noreply.github.com"
           git checkout -qB "$BRANCH"
-          git add -A "$OUT" zonos-report.json tools/voices
+          git add -A "$OUT" zonos-report.json
           git commit -qm "Grammar clips (ZONOS3-Mini)"
           git push -qf origin "$BRANCH"
