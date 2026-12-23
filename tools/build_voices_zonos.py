@@ -145,6 +145,8 @@ def main():
     report, voices, start = {}, {}, time.time()
     for m, (clip, (role, other, part)) in enumerate(todo, 1):
         done = [sentence(segs, role, other) for segs in part]
+        if len({r["takes"][r["kept"]]["role"] for _, r in done}) > 1:   # the other voice took over halfway: it says all of it
+            done = [sentence(segs, other) for segs in part]
         gap = np.zeros(int(SR * 0.35), np.float32)
         save(np.concatenate([x for i, (sound_, _) in enumerate(done) for x in ((gap, sound_) if i else (sound_,))]), clip)
         report[clip], voices[clip] = [r for _, r in done], sorted({CREDIT[r["takes"][r["kept"]]["role"]] for _, r in done})
