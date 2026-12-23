@@ -760,15 +760,15 @@ def latest_wrong(user_id: int, ids: list) -> set:
         return {i for i, ok in _latest(c, user_id, ids).items() if not ok}
 
 
-def new_words(user_id: int, user: dict) -> list[dict]:
-    """The new words still to learn today, at the user's level (the review deck itself: deck.py)"""
+def new_words(user_id: int, user: dict, per_day: int) -> list[dict]:
+    """The new words still to learn today, at the user's level. per_day: today's pace (deck.new_pace)"""
     day = today(user).isoformat()
     with conn() as c:
         row = c.execute("SELECT new_words FROM activity WHERE user_id=? AND day=?", (user_id, day)).fetchone()
         # words already waiting as cards but never studied (missed in a quiz, added by hand) are new words too
         waiting = c.execute("SELECT COUNT(*) FROM cards WHERE user_id=? AND kind='word' AND due<=? AND reps=0 "
                             "AND lapses=0 AND last_review IS NULL", (user_id, day)).fetchone()[0]
-        left = max(0, (user["new_per_day"] or 0) - ((row[0] if row else 0) or 0) - waiting)
+        left = max(0, per_day - ((row[0] if row else 0) or 0) - waiting)
         if not left:
             return []
         known = {r[0] for r in c.execute("SELECT word_id FROM cards WHERE user_id=?", (user_id,))}

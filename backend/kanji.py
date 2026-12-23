@@ -224,7 +224,9 @@ def overview(uid: int) -> dict:
         lessons_today = _counter(c, uid, f"kanji_lessons:{day.isoformat()}")
         tests = {r[0].split(":", 1)[1]: r[1] for r in c.execute(
             "SELECT key, value FROM counters WHERE user_id=? AND key LIKE ?", (uid, "kanji_test:%"))}
-    due = _due_count(cards, day)
+    waiting = _due_count(cards, day)
+    import deck                                             # it needs this module
+    due = min(waiting, deck.queue(uid, limit=0)["kinds"].get("kanji", 0))      # in today's share of the deck
     learned = len(cards)
     mastered = sum(1 for x in cards.values() if x["mastered"])
     locked = sum(1 for x in cards.values() if x["locked"])
@@ -235,7 +237,7 @@ def overview(uid: int) -> dict:
         per_day = plan / (LESSON_WEEKS * 7)
         pace = {"day": days + 1, "expected": expected, "ahead_days": round((learned - expected) / per_day),
                 "weeks_total": 26, "lesson_weeks": LESSON_WEEKS}
-    blocked = "backlog" if due > BACKLOG else "today" if lessons_today >= MAX_LESSONS_DAY else None
+    blocked = "backlog" if waiting > BACKLOG else "today" if lessons_today >= MAX_LESSONS_DAY else None
     nxt = [ch for ch in ORDER if ch not in cards][:LESSON_SIZE]
     levels = []
     for lv in LEVELS:
@@ -246,7 +248,7 @@ def overview(uid: int) -> dict:
     states = "".join("0123"[["new", "learning", "mastered", "locked"].index(state_of(cards.get(ch)))] for ch in ORDER)
     milestone = (learned // 100) * 100
     return {"plan": plan or None, "plans": PLANS, "pace": pace, "learned": learned, "mastered": mastered,
-            "locked": locked, "due": due, "lessons_today": lessons_today, "lesson_blocked": blocked,
+            "locked": locked, "due": due, "waiting": waiting, "lessons_today": lessons_today, "lesson_blocked": blocked,
             "next": [{"kanji": ch, "kw": K[ch]["kw"], "fa": K[ch]["fa"], "unit": K[ch].get("unit")} for ch in nxt],
             "levels": levels, "order": "".join(ORDER), "states": states,
             "lv": "".join({"Other": "0"}.get(K[ch]["lv"], K[ch]["lv"][-1:]) for ch in ORDER), "total": len(ORDER),
@@ -261,7 +263,7 @@ def overview(uid: int) -> dict:
 def lesson(uid: int) -> dict:
     o = overview(uid)
     if o["lesson_blocked"]:
-        return {"blocked": o["lesson_blocked"], "due": o["due"], "kanji": []}
+        return {"blocked": o["lesson_blocked"], "due": o["waiting"], "kanji": []}
     new = [{**info(x["kanji"]), "check": _q_meaning(x["kanji"], 3)} for x in o["next"]]
     return {"blocked": None, "kanji": new, "quiz": _lesson_quiz([x["kanji"] for x in o["next"]])}
 

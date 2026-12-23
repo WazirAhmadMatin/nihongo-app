@@ -106,3 +106,39 @@ def test_bot_leaves_the_alphabet_question_to_the_app(client, locked_user):
     assert client.post("/telegram/webhook", json=cb, headers=hook()).json()["ok"]
     assert kana.status(uid)["choice"] == "no"
     assert userdb.get_user(uid)
+
+
+def test_the_course_leaves_when_kana_is_read(client, locked_user):
+    """Beginners keep the course and its letter reviews; whoever reads kana is not offered it any more"""
+    import userdb
+    import vocab
+    uid, h = locked_user
+    me = lambda: client.get("/me", headers=h).json()["kana"]
+    client.post("/kana/choice", json={"choice": "yes"}, headers=h)
+    client.post("/kana/finish", json={"lesson": "H1", "correct": 5, "total": 5, "right": list("あいうえお")}, headers=h)
+    with userdb.conn() as c:
+        c.execute("UPDATE cards SET due='2000-01-01' WHERE user_id=?", (uid,))
+    k = me()
+    assert k["first"] and not k["reads"] and k["due"] == 5
+    # put off: still offered at N5, until the words known show that kana is read
+    client.post("/kana/choice", json={"choice": "later"}, headers=h)
+    assert not me()["reads"] and me()["due"] == 0
+    n5 = [w["id"] for w in vocab.WORDS if w["level"] == "N5"]
+    for w in n5[:100]:
+        userdb.record_quiz(uid, w, True)
+    assert me()["reads"] and client.get("/learn", headers=h).json()["kana"]["finished"]
+    # on the course by choice: it stays, whatever they know, until N4 opens
+    client.post("/kana/choice", json={"choice": "yes"}, headers=h)
+    assert me()["first"] and not me()["reads"]
+    userdb.pass_level_test(uid, "N4")
+    k = me()
+    assert k["reads"] and not k["first"] and k["cards"] == 5 and k["done"] == 1       # nothing is deleted
+
+
+def test_i_can_read_kana(client, locked_user):
+    uid, h = locked_user
+    me = lambda: client.get("/me", headers=h).json()["kana"]
+    client.post("/kana/choice", json={"choice": "no"}, headers=h)
+    assert me()["reads"] and not me()["first"]
+    client.post("/kana/finish", json={"lesson": "H1", "correct": 5, "total": 5, "right": ["あ"]}, headers=h)
+    assert not me()["reads"]                               # started the course after all: it is listed again

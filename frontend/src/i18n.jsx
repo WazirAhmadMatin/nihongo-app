@@ -214,7 +214,8 @@ const STR = {
 
     // settings
     myLevel: 'My level', myLevelSub: 'New words come from this level',
-    perDay: 'New words per day', aDay: 'a day', examDate: 'JLPT date',
+    perDay: 'New words per day', aDay: 'a day', perDayNote: n => `Reviews follow this number: up to ${n} cards a day. When more are waiting, the rest move to the next days and new words slow down.`,
+    kanaAgain: 'The alphabet course, any time you want it', examDate: 'JLPT date',
     displayName: 'Display name', hidden: 'Hidden',
     rankingNote: 'Leave it empty to stay out of the ranking.',
     saved: 'Saved',
@@ -420,7 +421,8 @@ const STR = {
     statsFailed: e => `پیشرفت شما بارگذاری نشد: ${e}`,
 
     myLevel: 'سطح من', myLevelSub: 'واژه‌های تازه از این سطح می‌آیند',
-    perDay: 'واژهٔ تازه در روز', aDay: 'در روز', examDate: 'تاریخ آزمون JLPT',
+    perDay: 'واژهٔ تازه در روز', aDay: 'در روز', perDayNote: n => `تعداد مرورها هم به این عدد بستگی دارد: روزی حداکثر ${n} کارت. اگر کارت‌ها بیشتر باشند، بقیه برای روزهای بعد می‌ماند و واژهٔ تازهٔ کمتری می‌آید.`,
+    kanaAgain: 'دورهٔ الفبا، هر وقت که خواستید', examDate: 'تاریخ آزمون JLPT',
     displayName: 'نام نمایشی', hidden: 'پنهان',
     rankingNote: 'اگر خالی بماند، در رتبه‌بندی دیده نمی‌شوید.',
     saved: 'ذخیره شد',
