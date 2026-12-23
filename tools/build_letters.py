@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "..", "data", "grammar", "letters")
 DATA = os.path.join(HERE, "..", "backend", "data")
 KANJI = r"[\u4e00-\u9fff々]"
-TOKEN = re.compile(rf"\{{([^{{}}:]+):(\d)\}}(?:\[([ぁ-んー]+)\])?|({KANJI}+)\[([ぁ-んー]+)\]|([^\[\]{{}}])")
+TOKEN = re.compile(rf"\{{([^{{}}:]+):(\d+)\}}(?:\[([ぁ-んー]+)\])?|({KANJI}+)\[([ぁ-んー]+)\]|([^\[\]{{}}])")
 
 
 def segments(text: str, points: list) -> list:
