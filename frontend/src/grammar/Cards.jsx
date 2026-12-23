@@ -17,6 +17,13 @@ const CARD = {
   here: { x: 0, rotate: 0, opacity: 1 },
   gone: side => ({ x: side * -260, rotate: side * -5, opacity: 0 }),
 }
+const Sentence = ({ x, lang }) => <>
+  <div className="pg-line">
+    <Jp segs={x.segs} />
+    <p className="pg-said" dir={lang === 'fa' ? 'rtl' : 'ltr'}>{own(x, lang)}</p>
+  </div>
+  <Source x={x.source} />
+</>
 export default function Cards({ items, voice, onLast }) {
   const { lang, ratio } = useT()
   const s = GS[lang] || GS.en
@@ -44,17 +51,15 @@ export default function Cards({ items, voice, onLast }) {
     <div className={`pg-cards ${now != null ? 'is-now' : ''}`}>
       <div className="pg-steps" role="img" aria-label={ratio(k + 1, items.length)}>{items.map((_, i) => <i key={i} className={i <= k ? 'is-on' : ''} />)}</div>
       <div className="pg-stack">
+        {/* every sentence, unseen and in one place: the card is as tall as the longest, so the buttons never move */}
+        {items.map((x, i) => <div key={i} className="pg-one pg-room" aria-hidden="true"><Sentence x={x} lang={lang} /></div>)}
         <AnimatePresence initial={false} custom={side} mode="popLayout">
           <motion.section key={k} className="pg-one" aria-live="polite" custom={side} variants={CARD}
             initial="from" animate="here" exit="gone" transition={{ type: 'spring', stiffness: 380, damping: 34 }}
             drag="x" dragSnapToOrigin dragElastic={.8} dragConstraints={{ left: 0, right: 0 }}
             onPointerDown={() => { dragged.current = false }} onDragStart={() => { dragged.current = true }} onDragEnd={dropped}
             onClick={ev => { if (can && !dragged.current && !ev.target.closest('a')) { haptic('tap'); read(k, now != null ? items.length - 1 : k) } }}>
-            <div className="pg-line">
-              <Jp segs={e.segs} />
-              <p className="pg-said" dir={lang === 'fa' ? 'rtl' : 'ltr'}>{own(e, lang)}</p>
-            </div>
-            <Source x={e.source} />
+            <Sentence x={e} lang={lang} />
           </motion.section>
         </AnimatePresence>
       </div>

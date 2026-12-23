@@ -38,7 +38,9 @@ kana course, kanji section, IT Japanese). Users must join the channel @NihongoLa
 - Never commit to `main` and never force-push it. Branch from `main` → PR → wait for CI → squash-merge.
   The owner has given standing permission to squash-merge once CI is green; no need to ask.
 - Run the tests on both SQLite and Postgres before merging (CI runs both; both must pass).
-- Batch changes into few merges: Vercel's free plan allows ~100 deploys a day, and only `main` is built.
+- Batch changes into few merges: Vercel's free plan allows ~100 deploys a day, a merge uses two (frontend, backend),
+  and only `main` is built. Work on `claude/` branches: `git.deploymentEnabled` keeps them out of the count, while a push
+  to another branch uses two as well, even though `ignoreCommand` cancels it.
 - Stay strictly on free plans. Never upgrade or add a paid service.
 - Never put secrets in GitHub (tokens, `DATABASE_URL`, `CRON_SECRET`, API keys). They live in Vercel env vars.
 - Never set `DEV_MODE=1` in production (it turns off Telegram login checks).
