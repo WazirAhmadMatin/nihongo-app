@@ -1,6 +1,6 @@
 // Me: the last week, then the only three things to keep (streak, hearts, medals), the road to the next
 // level, this week's ranking and the calendar. Settings opens from the gear; the medal shelf is a page of its own.
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useLayoutEffect } from 'react'
 import { api } from '../api'
 import { useT, localDay } from '../i18n'
 import Icon from '../Icon'
@@ -10,6 +10,7 @@ import { Art } from '../art'
 import LevelPath from '../badges/LevelPath'
 import { visit } from '../visit'
 import Loading from '../Loading'
+import LoadError from '../LoadError'
 import { wordLink } from '../lookup'
 import CatSprite from '../CatSprite'
 import SoundToggle from '../SoundToggle'
@@ -134,16 +135,18 @@ export default function MeTab({ onOpen, onStartQuiz }) {
   const [err, setErr] = useState(null)
   const open = useOpenLevels()
   const { me, reload } = useMe()
-  const { t, num, lang, serverMsg } = useT()
+  const { t, num, lang } = useT()
   const [medals, setMedals] = useState(() => visit.meView === 'medals')      // the medal shelf, a page of its own
-  const show = on => { setMedals(on); visit.meView = on ? 'medals' : null; window.scrollTo(0, 0) }
+  const show = on => { setMedals(on); visit.meView = on ? 'medals' : null }
+  useLayoutEffect(() => { window.scrollTo(0, 0) }, [medals])     // each page starts at its top
   useBack(() => show(false), medals)
 
   async function load() {
+    setErr(null)
     try {
       const [a, b, c] = await Promise.all([api.stats(), api.leaderboard(), api.badges().catch(() => null)])
       setS(a); setLb(b); setBd(c)
-    } catch (e) { setErr(serverMsg(e.message)) }
+    } catch (e) { setErr(e.message) }
   }
   useEffect(() => { load() }, [])
 
@@ -158,7 +161,7 @@ export default function MeTab({ onOpen, onStartQuiz }) {
     setJoining(false)
   }
 
-  if (err) return <div className="empty">{t('statsFailed', err)}</div>
+  if (err) return <LoadError message={err} say={m => t('statsFailed', m)} onRetry={load} />
   if (!s)  return <Loading className="empty" text={t('loading')} />
   if (medals) return (
     <div className="screen">{bd ? <BadgeShelf data={bd} onStartQuiz={onStartQuiz} /> : <Loading className="empty" size={90} text={t('loading')} />}</div>

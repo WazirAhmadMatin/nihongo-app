@@ -76,7 +76,7 @@ function WordBack({ item, roma }) {
       </div>
       {w.example_jp && (
         <>
-          <p className="example-jp ex-line tango-ex" dir="ltr"><Example text={`「${w.example_jp}」`} target={w.example_target} />
+          <p className="example-jp ex-line tango-ex" dir="ltr"><Example text={w.example_jp.startsWith('「') ? w.example_jp : `「${w.example_jp}」`} target={w.example_target} />
             {roma && w.example_romaji && <span className="roma">{w.example_romaji}</span>}</p>
           <p className="example-en" dir="auto">{exampleOf(w, lang)}</p>
         </>

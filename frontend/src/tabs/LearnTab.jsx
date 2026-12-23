@@ -9,6 +9,7 @@ import { AS } from '../kana/strings'
 import { LS } from '../home/strings'
 import CatSprite from '../CatSprite'
 import Icon from '../Icon'
+import LoadError from '../LoadError'
 import TabHead from '../TabHead'
 import Press from '../motion/Press'
 
@@ -31,7 +32,9 @@ export default function LearnTab({ onOpen }) {
   const { me } = useMe()
   const s = LS[lang]
   const [road, setRoad] = useState(null)
-  useEffect(() => { api.learn().then(setRoad).catch(() => {}) }, [])
+  const [err, setErr] = useState(null)
+  const load = () => { setErr(null); api.learn().then(setRoad).catch(e => setErr(e.message)) }
+  useEffect(load, [])
   const next = me && nextLesson(me, s, lang)
   const courses = [
     { id: 'grammar', glyph: '文', name: s.grammar, n: road?.grammar, have: road?.grammar.done, sub: r => s.lessons(r.grammar.level, num(r.grammar.done), num(r.grammar.total)) },
@@ -53,6 +56,7 @@ export default function LearnTab({ onOpen }) {
           <Press className="btn" onClick={() => onOpen(next.go[0], null, next.go[1])}>{s.go}</Press>
         </section>
       )}
+      {err && <LoadError message={err} onRetry={load} />}
       <h2 className="group-title">{s.all}</h2>
       {courses.map(c => (
         <button key={c.id} type="button" className={`course is-${c.id}`} onClick={() => onOpen(c.id)}>

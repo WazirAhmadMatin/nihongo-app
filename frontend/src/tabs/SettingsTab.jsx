@@ -6,6 +6,7 @@ import { useT, LANGS, inputDir, localDay } from '../i18n'
 import { Art } from '../art'
 import { Switch, LevelChips, CountDial } from '../quiz/controls'
 import Loading from '../Loading'
+import LoadError from '../LoadError'
 
 const PER_DAY = [0, 5, 10, 15, 20, 30, 50]
 
@@ -20,9 +21,11 @@ export default function SettingsTab({ onSaved }) {
   const open = useOpenLevels()
   const lastName = useRef(null)
 
-  useEffect(() => {
-    api.me().then(d => { setU(d.user); lastName.current = d.user.public_name || '' }).catch(e => setErr(serverMsg(e.message)))
-  }, [])
+  const load = () => {
+    setErr(null)
+    api.me().then(d => { setU(d.user); lastName.current = d.user.public_name || '' }).catch(e => setErr(e.message))
+  }
+  useEffect(load, [])
   useEffect(() => {                                   // the note fades after a moment
     if (!saved) return
     const id = setTimeout(() => setSaved(0), 1600)
@@ -46,7 +49,7 @@ export default function SettingsTab({ onSaved }) {
     save(u)
   }
 
-  if (err) return <div className="empty">{t('settingsFailed', err)}</div>
+  if (err) return <LoadError message={err} say={m => t('settingsFailed', m)} onRetry={load} />
   if (!u)  return <Loading className="empty" text={t('loading')} />
 
   // the open levels and the next locked one (tap it to see how it opens), as in the quiz's options
