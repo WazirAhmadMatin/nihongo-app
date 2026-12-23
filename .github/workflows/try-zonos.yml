@@ -1,0 +1,34 @@
+# A one-time trial: the same sentences in ZONOS3-Mini on a free runner. Deleted once a voice is chosen.
+name: Try ZONOS3-Mini
+on:
+  push: { branches: ["claude/project-thread-e63600"], paths: [".github/workflows/try-zonos.yml"] }
+permissions: { contents: read }
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg && pip install -q huggingface_hub && nproc
+      - run: |
+          git clone -q --depth 1 https://github.com/Zyphra/ZONOS3-Mini z && cd z
+          git submodule update --init --depth 1 servers/ggml/ggml third_party/zyphra-textnorm
+          cd servers/ggml && cmake -B build -DCMAKE_BUILD_TYPE=Release >/dev/null && cmake --build build -j4 2>&1 | tail -5
+          hf download Zyphra/ZONOS3-Mini gguf/backbone-ptq.gguf gguf/zac-keep2.gguf gguf/zac.gguf gguf/spk-encoder.gguf --local-dir .
+      - run: |
+          cd z/servers/ggml && mkdir /tmp/out && ls ../../assets/default_voices ../../assets/default_voices/Japanese
+          ./build/zonos3-cli --help 2>&1 | grep -i lang || true
+          for v in ../../assets/default_voices/Japanese/*.embedding.npy; do
+            n=0
+            while read -r t; do n=$((n+1)); o=/tmp/out/$(basename "$v" .embedding.npy)-$n
+              /usr/bin/time -f "%es $o" ./build/zonos3-cli gguf/backbone-ptq.gguf --zac gguf/zac.gguf --tts "$t" $o.wav --speaker-embedding "$v" --seed 1 2>&1 | tail -2
+            done <<'T'
+          何でも金で買えると思うのは、間違いというものだ。
+          雨がやんだとみるや、子どもたちは外へ飛び出した。
+          彼は金に困り、家まで売る始末だ。
+          トムに金を貸すなんて、お前もうかつなことしたもんだな。
+          何でもかねで買えると思うのは、間違いというものだ。
+          T
+          done
+          for f in /tmp/out/*.wav; do ffmpeg -v error -y -i $f -af loudnorm=I=-18:TP=-1.5 -ar 44100 -c:a aac -b:a 64k ${f%.wav}.m4a; done
+      - uses: actions/upload-artifact@v4
+        with: { name: zonos, path: /tmp/out/*.m4a }
