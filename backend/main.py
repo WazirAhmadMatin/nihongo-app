@@ -9,14 +9,14 @@ Login:      Telegram Mini App initData, verified in auth.py
 import asyncio, hashlib, hmac, os, random, re
 from contextlib import asynccontextmanager
 from collections import defaultdict
-from typing import Optional
+from typing import Literal, Optional
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-import ai, alerts, anime, analytics, daily, deck, gifs, grammar, grammar_quiz, home, it_japanese, items, kana, kanji, retention, rewards, romaji, userdb, vocab
+import ai, alerts, anime, analytics, daily, deck, gifs, grammar, grammar_quiz, home, it_japanese, items, kana, kanji, mistakes, retention, rewards, romaji, userdb, vocab
 import logging
 log = logging.getLogger("api")
 from auth import current_user, DEV_MODE
@@ -500,10 +500,10 @@ def put_settings(req: SettingsRequest, uid: int = Depends(me)):
 
 # ── Spaced repetition ──────────────────────────────────────────────────────────
 @app.get("/deck")
-def review_deck(limit: int = 30, kinds: Optional[str] = None, uid: int = Depends(me)):
-    """Today's review deck: words, IT words, kanji, kana and grammar that are due, then today's new words (deck.py).
-    kinds=kana: only the letters, for a learner still on the alphabet course."""
-    return deck.queue(uid, limit=max(1, min(limit, 100)), only=kinds.split(",") if kinds else None)
+def review_deck(limit: int = 30, kinds: Optional[str] = None, more: bool = False, uid: int = Depends(me)):
+    """Today's review deck: today's share of the words, IT words, kanji and grammar due, then new words (deck.py).
+    kinds=kana: only the letters, for a learner still on the alphabet course. more=1: cards beyond today's share."""
+    return deck.queue(uid, limit=max(1, min(limit, 100)), only=kinds.split(",") if kinds else None, more=more)
 
 
 @app.get("/review/queue")
@@ -762,6 +762,7 @@ def kanji_quiz_answer(req: KanjiQuizAnswerRequest, uid: int = Depends(me)):
     """A kanji quiz answer: a wrong one costs a heart, like the word quizzes."""
     h = userdb.hearts(uid) if req.correct else userdb.change_hearts(uid, -1)
     if not req.correct and req.kanji in kanji.K:
+        mistakes.quiz_miss(uid, req.kanji)
         userdb.comes_back(uid, items.kanji_id(req.kanji), add=False)      # only kanji already learned
     return {"hearts": h}
 
@@ -1218,7 +1219,7 @@ def road(uid: int) -> dict:
     k = kana.status(uid)
     return {"level": cur, "next": lv["next"],
             "kana": {"done": k["done"], "total": k["total"],
-                     "finished": k["finished"] or k["choice"] == "no"},   # "no" = can read kana already
+                     "finished": k["reads"]},                             # or never needed: it leaves the lists
             "words": {"known": known, "total": len(filter_words(cur))},
             "kanji": kanji.level_count(uid, cur), "grammar": grammar.level_count(uid, cur)}
 
@@ -1291,7 +1292,7 @@ def due_reminders(user: dict) -> list[tuple[str, dict]]:
             w = home.word_of_day(uid, user)
             out.append(("daily", {"m": home.minutes_of(user.get("new_per_day")), "word": w["kanji"]}))
         evening = now >= (user.get("reminder_time") or "20:00")
-        if evening and kanji.due_count(uid) and rewards._once(c, uid, f"msg:kanji:{day}"):
+        if evening and kanji.due_count(uid) and deck.queue(uid, limit=0)["due"] and rewards._once(c, uid, f"msg:kanji:{day}"):
             # kanji are waiting: say what the whole deck holds, but never as a second message
             if not any(k in ("risk", "last_call", "daily") for k, _ in out):
                 q = deck.queue(uid, limit=0)
@@ -1414,6 +1415,29 @@ def share_progress(uid: int = Depends(me)):
     if not sent:
         raise HTTPException(503, "Couldn't send the picture. Try again in a minute.")
     return {"ok": True, "words": words, "days": days}
+
+
+@app.get("/mistakes")
+def repeated_mistakes(uid: int = Depends(me)):
+    """How many words and kanji this learner keeps getting wrong (the PDF buttons in Words)."""
+    found = mistakes.repeated(uid)
+    return {"words": len(found["words"]), "kanji": len(found["kanji"]), "least": mistakes.LEAST}
+
+
+@app.post("/mistakes/pdf")
+def mistakes_pdf(part: Literal["words", "kanji"], uid: int = Depends(me)):
+    """The repeated mistakes with their meanings as a PDF, words or kanji: the bot sends it to the learner's own chat."""
+    found = mistakes.repeated(uid)[part]
+    if not found:
+        raise HTTPException(404, "No repeated mistakes yet.")
+    try:
+        sent = mistakes.send(uid, part, found)
+    except OSError as e:                             # Telegram didn't take it (a blocked bot, no network)
+        log.warning("mistakes pdf not sent: %s", e)
+        sent = False
+    if not sent:
+        raise HTTPException(503, "Couldn't send the PDF. Open the bot's chat, press Start and try again.")
+    return {"ok": True, "count": len(found)}
 
 
 @app.get("/bot/info")

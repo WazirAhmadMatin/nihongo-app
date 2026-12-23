@@ -67,7 +67,7 @@ function StreakKept({ streak, s, num }) {
 }
 
 // Today's path: the parts of the app as one line of stops, each using what the last one taught:
-// the word of the day with the cat tutor → the review deck (words, kanji, letters and grammar together)
+// the word of the day with the cat tutor → the review deck (words, kanji and grammar together)
 // → the day's kanji lesson and grammar lesson (each once its course is started) → a quiz on the words
 // met today. Bonus stops (anime, the first kanji or grammar lesson) don't count toward the day.
 // What to do next is never a guess; the quiz opens once the cards are done.
@@ -312,7 +312,7 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
       {kana?.first ? (
         <>
           <Press className="btn today-go is-top" onClick={() => onOpen('kana')}>{AS[lang].homeGo}</Press>
-          {today?.kinds?.kana > 0 && <button className="btn-plain" onClick={() => onOpen('review')}>{RS[lang].letters(num(today.kinds.kana))}</button>}
+          {kana.due > 0 && <button className="btn-plain" onClick={() => onOpen('review')}>{RS[lang].letters(num(kana.due))}</button>}
           <h2 className="group-title">{s.nextTitle}</h2>
           <AlphabetCard status={kana} onGo={() => onOpen('kana')} />
         </>

@@ -7,7 +7,8 @@ Progress lives in counters:
   kana:choice      1 yes · 2 no (I can read kana) · 3 later (asked, put off)
   kana:l:<lesson>  best score in % (a lesson is done at LEARN_PASS; checkpoints and tests at PASS)
   kana:m:<kana>    how often a kana was missed lately (weak kana for practice; goes down when right)
-A lesson's letters also become cards of the one review deck (ids like A:あ, see items.py and deck.py).
+A lesson's letters also become cards (ids like A:あ, see items.py). They are reviewed apart from the shared
+deck, and only while the course comes first: someone reading words practises the letters by reading.
 """
 import json
 import os
@@ -24,6 +25,7 @@ BY_KANA = {it["k"]: {**it, "script": L["script"]} for L in LESSONS for it in L["
 ITEMS = set(BY_KANA)
 PASS = 80                                   # % for checkpoints and final tests
 LEARN_PASS = 50                             # % for a lesson's own quiz (missed kana come back in practice)
+READS_AT = 100                              # words known that show a learner reads kana
 CHOICES = {"yes": 1, "no": 2, "later": 3}
 PAW = {"learn": 3, "marks": 3, "combo": 3, "extra": 3, "check": 5, "test": 15}
 
@@ -34,13 +36,13 @@ BOT = {
                    "short lessons with sound, stroke order, example words and quizzes, in English and Persian. "
                    "It takes about two weeks at 10 minutes a day."),
            "yes": "✅ Yes, teach me the alphabet", "no": "I can already read kana",
-           "no_ok": "Great! Everything is open for you. You can still find the alphabet course on the Home screen."},
+           "no_ok": "Great! Everything is open for you. You can still find the alphabet course in Settings."},
     "fa": {"ask": ("🔤 <b>حروف ژاپنی را می‌توانید بخوانید؟</b>\n\n"
                    "ژاپنی دو الفبا دارد: هیراگانا و کاتاکانا. اگر تازه شروع کرده‌اید، اول این‌ها را یاد بگیرید: "
                    "درس‌های کوتاه با صدا، ترتیب نوشتن، واژهٔ نمونه و آزمونک، به فارسی و انگلیسی. "
                    "با روزی ۱۰ دقیقه حدود دو هفته طول می‌کشد."),
            "yes": "✅ نه، از الفبا شروع کنیم", "no": "بله، کانا را بلدم",
-           "no_ok": "عالی! همهٔ بخش‌ها برایتان باز است. دورهٔ الفبا همچنان در صفحهٔ اصلی هست."},
+           "no_ok": "عالی! همهٔ بخش‌ها برایتان باز است. دورهٔ الفبا همچنان در «تنظیمات» هست."},
 }
 
 
@@ -71,6 +73,20 @@ def _studied(c, uid) -> bool:
     return bool(c.execute("SELECT 1 FROM cards WHERE user_id=? AND kind<>'kana' LIMIT 1", (uid,)).fetchone())
 
 
+def _reads(uid: int, choice, started: bool) -> bool:
+    """Can this learner read kana without having finished the course? Yes with N4 open, or if they said so
+    (and didn't start the course after all), or with READS_AT words known. N5 alone says nothing: everybody
+    starts there."""
+    if "N4" in ((userdb.get_user(uid) or {}).get("unlocked") or "").split(","):
+        return True
+    if choice == CHOICES["yes"]:                                  # on the course: it stays until it is finished
+        return False
+    if choice == CHOICES["no"] and not started:
+        return True
+    with conn() as c:
+        return sum(userdb.known_per_level(c, uid).values()) >= READS_AT
+
+
 def status(uid: int) -> dict:
     """What Home needs: ask the question? keep the course first? where is the learner?"""
     with conn() as c:
@@ -81,9 +97,15 @@ def status(uid: int) -> dict:
     done = _done(rows)
     nxt = next((L for L in LESSONS if L["id"] not in done), None)
     finished = "HT" in done and "KT" in done
+    reads = finished or _reads(uid, choice, bool(done))
+    first = choice == 1 and not reads                             # the course comes before the rest
+    due = 0
+    if first and cards:
+        import deck                                               # it needs this module
+        due = deck.queue(uid, limit=0, only=["kana"])["due"]
     return {"ask": ask, "choice": {v: k for k, v in CHOICES.items()}.get(choice),
-            "first": choice == 1 and not finished,                # the course comes before the rest
-            "cards": cards,                                       # letters in the review deck
+            "first": first, "reads": reads,                       # reads: no need to offer the course any more
+            "cards": cards, "due": due,           # letters with a card, and those to review today
             "done": len(done), "total": len(LESSONS), "finished": finished,
             "hira": "HT" in done, "next": nxt and {"id": nxt["id"], "title": nxt["title"], "script": nxt["script"],
                                                     "kind": nxt["kind"]}}
