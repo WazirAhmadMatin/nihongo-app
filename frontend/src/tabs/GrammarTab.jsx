@@ -19,6 +19,7 @@ import Point, { ExtraDot, PointRow } from '../grammar/Point'
 import Page, { forgetPlace } from '../grammar/Page'
 import Letter from '../grammar/Letter'
 import { Deck } from '../grammar/Teach'
+import { lessonAhead, openLesson } from '../grammar/ahead'
 import { GS, titleOf } from '../grammar/strings'
 import { shuffle } from '../kana/quiz'
 import '../kanji/kanji.css'
@@ -37,6 +38,7 @@ export default function GrammarTab({ onHome }) {
   const fromPath = useRef(visit.from !== 'learn' && visit.grammarStart)   // opened from today's path: back leads there
   const { data: o, err, load } = useSaved('/grammar', api.grammar, { current: true })
   const [lesson, setLesson] = useState(visit.grammarStart || null)
+  useEffect(() => { if (!lesson) lessonAhead(o?.next) }, [lesson, o?.next])
   const go = id => { setLesson(id); window.scrollTo(0, 0) }
   const leave = () => { if (fromPath.current) onHome(); else { go(null); load() } }
   useBack(() => confirmLeave(leave), !!lesson)
@@ -124,7 +126,7 @@ function Lesson({ id, onNext, onLeave, onSaved, leaveLabel }) {
   const [score, setScore] = useState(null)
   const [result, setResult] = useState(null)
   const [played, setPlayed] = useState(false)              // a played lesson is under way
-  const load = () => { setErr(null); api.grammarLesson(id).then(setL).catch(e => setErr(e.message)) }
+  const load = () => { setErr(null); openLesson(id).then(setL).catch(e => setErr(e.message)) }
   useEffect(load, [id])  // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(warmFireworks, [])
   useEffect(() => { window.scrollTo(0, 0) }, [i, deck, phase])
@@ -134,7 +136,7 @@ function Lesson({ id, onNext, onLeave, onSaved, leaveLabel }) {
   function save(sc) {
     setScore(sc); setPhase('saving')
     api.grammarFinish(id, sc.right, sc.missed)
-      .then(r => { forgetPlace(id); setResult(r); setPhase('done'); haptic('success'); onSaved() })
+      .then(r => { forgetPlace(id); setResult(r); lessonAhead(r.next?.id); setPhase('done'); haptic('success'); onSaved() })
       .catch(() => setPhase('failed'))
   }
   if (err) return <><LoadError message={err} onRetry={load} /><p className="k-center"><button className="btn-text" onClick={onLeave}>{leaveLabel}</button></p></>
