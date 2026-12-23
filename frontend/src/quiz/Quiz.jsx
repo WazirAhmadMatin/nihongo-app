@@ -18,7 +18,7 @@ import { music } from '../music'
 import Loading from '../Loading'
 import CatSprite, { preloadSprites } from '../CatSprite'
 
-export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset = null, onHome }) {
+export default function Quiz({ defaultLevel = 'N5', presetMissed = false, preset = null, onHome }) {
   const open = useOpenLevels()
   // Start from the last quiz's settings when there are some (the level of the user, if new);
   // a level that is locked now goes back to the user's own
@@ -30,6 +30,10 @@ export default function Quiz({ defaultLevel = 'N4', presetMissed = false, preset
     return last || { mode: 'meaning', level: defaultLevel, topic: null, missed: presetMissed, count: 10, retry: false, timeLimit: 20 }
   })
   const [phase,    setPhase]    = useState('setup')        // setup | question | end
+  // Opened before the user's data was in (a slow start): take their own level once it is known
+  useEffect(() => {
+    if (phase === 'setup' && !preset && !loadLast()) setSettings(x => ({ ...x, level: defaultLevel }))
+  }, [defaultLevel])   // eslint-disable-line react-hooks/exhaustive-deps
   const [question, setQuestion] = useState(null)
   const [progress, setProgress] = useState({ done: 0, total: 0, correct: 0 })
   const [summary,  setSummary]  = useState(null)
