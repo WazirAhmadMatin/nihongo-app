@@ -175,9 +175,12 @@ export default function QuizQuestion({ question, onAnswer, onNext, retry }) {
   const roma = useRomaji(question.level)
   useEffect(() => () => clearTimeout(timer.current), [])   // stopped mid-question: don't move on
   const go = useRef(null)
-  // Continue: in view and focused, so Enter (or a tap) moves on
+  const said = useRef(null)
+  // Continue is focused and the explanation comes into view, so Enter (or a tap) moves on
   useEffect(() => {
-    if (go.current) { go.current.focus({ preventScroll: true }); go.current.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) }
+    if (!go.current) return
+    go.current.focus({ preventScroll: true })
+    said.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })       // the button is always there: bring the answer above it
   }, [solved])
 
   const whyOf = choice => result?.choices?.find(c => c.text === choice)?.why
@@ -281,11 +284,11 @@ export default function QuizQuestion({ question, onAnswer, onNext, retry }) {
             onClick={handleClick} disabled={solved || busy || tried.includes(c)} />
         ))}
       </div>
-      {feedback && <p className={`feedback ${solved && result.correct ? 'is-ok' : 'is-no'}`} role="status">
+      {feedback && <p ref={said} className={`feedback ${solved && result.correct ? 'is-ok' : 'is-no'}`} role="status">
         {solved && <CatSprite key={question.card_number} name={result.correct ? 'jump' : 'oops'} once size={result.correct ? 52 : 64} className="feedback-cat" />}
         <span>{feedback}</span></p>}
       {waiting && !result.timed_out && picked && picked !== result.answer && <AskWhy key={question.card_number} question={question} picked={picked} />}
-      {waiting && <button ref={go} className="btn quiz-continue" onClick={onNext}>{t('continue')}</button>}
+      {waiting && <div className="quiz-bar"><button ref={go} className="btn quiz-continue" onClick={onNext}>{t('continue')}</button></div>}
     </>
   )
 }

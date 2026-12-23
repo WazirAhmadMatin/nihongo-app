@@ -102,9 +102,10 @@ function stopText(x, s, me, num, lang) {
   }
 }
 
-// Today's card (the look of Matin's chosen board, Dec 18): "Today's path · 2/4" with a bar, the stops
+// Today's card (the look of Matin's chosen board, Dec 18): "Today's path · 2/4" with a bar, the one
+// Continue button, the stops
 // as cards on one line (done ✓, the current one lit with the cat peeking, bonus stops),
-// the one Continue button that stays above the tab bar, then the first week's promise
+// the first week's promise
 // (or, after that week, what you know). Each stop opens its step too.
 function TodayCard({ me, steps, bonus, onStep, onStart, startLabel, startSub, startCount, extra }) {
   const { lang, num, ratio } = useT()
@@ -120,6 +121,11 @@ function TodayCard({ me, steps, bonus, onStep, onStart, startLabel, startSub, st
         <b>{s.planTitle} · {ratio(done, steps.length)}</b>
         <span className="path-bar" aria-hidden="true"><i style={{ width: `${(100 * done) / steps.length}%` }} /></span>
       </div>
+      <Press className="btn today-go" onClick={onStart}>
+        <span className="today-go-main">{startLabel}{startCount > 0 && <span className="count">{num(startCount)}</span>}
+          <Icon name="chev" size={18} className="today-go-arrow" /></span>
+        {startSub && <small className="today-go-sub" dir="auto">{startSub}</small>}
+      </Press>
       <ol className="path">
         {stops.map((x, i) => {
           const [title, sub] = stopText(x, s, me, num, lang)
@@ -141,11 +147,6 @@ function TodayCard({ me, steps, bonus, onStep, onStart, startLabel, startSub, st
           )
         })}
       </ol>
-      <Press className="btn today-go" onClick={onStart}>
-        <span className="today-go-main">{startLabel}{startCount > 0 && <span className="count">{num(startCount)}</span>}
-          <Icon name="chev" size={18} className="today-go-arrow" /></span>
-        {startSub && <small className="today-go-sub" dir="auto">{startSub}</small>}
-      </Press>
       {p ? <PromiseLine p={p} /> : home && (
         <p className="today-know">{home.kanji ? s.knowLine(num(home.known), num(home.kanji)) : home.known ? s.knowWords(num(home.known)) : s.knowFirst}</p>
       )}

@@ -14,7 +14,7 @@ import TownMap from '../kanji/TownMap'
 import WordVoice from '../WordVoice'
 import { stopAllSounds } from '../sounds'
 import { HeartRow } from '../quiz/Hearts'
-import { Confetti } from '../quiz/Reveal'
+import BigWin, { warmFireworks } from '../fx/BigWin'
 import { StrokeAnimator, TracePad } from '../kanji/Strokes'
 import Question, { Mark } from '../kanji/Question'
 import { KS } from '../kanji/strings'
@@ -22,6 +22,7 @@ import '../kanji/kanji.css'
 import { visit } from '../visit'
 import { wordLink } from '../lookup'
 import Loading from '../Loading'
+import LoadError from '../LoadError'
 import CatSprite from '../CatSprite'
 
 // Opened from Home's daily path, "back" leads to Today (the next stop), not the Kanji front page
@@ -85,7 +86,7 @@ export default function KanjiTab() {
   useBack(() => (page ? setPages(p => p.slice(0, -1)) : confirmLeave(home)), !!page || view.name !== 'home')
 
   let body
-  if (err) body = <div className="empty"><CatSprite name="cable" size={120} />{err}</div>
+  if (err && !o) body = <LoadError message={err} onRetry={() => { setErr(null); load() }} />
   else if (!o) body = <Loading className="loading jp" text={s.loading} />
   else if (view.name === 'lesson') body = <Lesson onDone={home} onOpen={setPage} />
   else if (view.name === 'quiz') body = <QuizRun key={view.round || 0} {...view} onDone={home} onOpen={setPage}
@@ -120,10 +121,13 @@ function Home({ o, setO, go, onOpen }) {
   const pickPane = p => { setPane(p); visit.kanjiPane = p }
   const [mapMode, setMapMode] = useState('town')
   const plan = o.plan
-  const goal = plan || 700
+  const goal = plan || 600
+  const { t } = useT()
+  const failed = () => alert(t('noConnection'))
   const [goals, setGoals] = useState(false)       // the goal list stays folded: start first, choose later
 
-  if (!plan) return (
+  // (someone whose first lesson started from Today or Learn never picked a goal: they are past this page)
+  if (!plan && !o.learned) return (
     <div className="k-home">
       <h1 className="it-title jp" lang="ja">漢字</h1>
       <ol className="k-how">
@@ -135,7 +139,7 @@ function Home({ o, setO, go, onOpen }) {
         ))}
       </ol>
       {/* a beginner starts at once on the steady plan; the goal can change any time (600 / 700 switch) */}
-      <button className="btn k-first" onClick={() => api.kanjiPlan(600).then(r => { setO(r); go({ name: 'lesson' }) })}>
+      <button className="btn k-first" onClick={() => api.kanjiPlan(600).then(r => { setO(r); go({ name: 'lesson' }) }, failed)}>
         {s.startFirst} <span className="jp" lang="ja">日 月 木 山 川</span>
       </button>
       <p className="k-note">{s.startFirstNote}</p>
@@ -144,7 +148,7 @@ function Home({ o, setO, go, onOpen }) {
       <h2 className="group-title">{s.pickPlan}</h2>
       <div className="k-plans">
         {[600, 700].map(p => (
-          <button key={p} className="step k-plan" onClick={() => api.kanjiPlan(p).then(setO)}>
+          <button key={p} className="step k-plan" onClick={() => api.kanjiPlan(p).then(setO, failed)}>
             <span className="step-dot k-plan-dot">{num(p)}</span>
             <span className="step-text"><b>{s[`plan${p}`]}</b><span>{s[`plan${p}Sub`]}</span></span>
             <Icon name="chev" size={18} className="step-chev" />
@@ -196,8 +200,8 @@ function Home({ o, setO, go, onOpen }) {
         </div>
         {o.pace && <p className="k-pace">{s.ahead(o.pace.ahead_days)}</p>}
         <div className="k-plan-switch" role="radiogroup" aria-label={s.pickPlan}>
-          {[600, 700].map(p => <button key={p} role="radio" aria-checked={plan === p} className={plan === p ? 'is-on' : ''}
-            onClick={() => api.kanjiPlan(p).then(setO)}>{num(p)}</button>)}
+          {[600, 700].map(p => <button key={p} role="radio" aria-checked={goal === p} className={goal === p ? 'is-on' : ''}
+            onClick={() => api.kanjiPlan(p).then(setO, failed)}>{num(p)}</button>)}
         </div>
       </section>
 
@@ -640,6 +644,7 @@ function Lesson({ onDone, onOpen }) {
   useLeaveGuard(i >= 0 && phase !== 'done' && !err, s.leaveLesson)
   useEffect(() => { api.kanjiLesson().then(setLes).catch(e => setErr(e.message)) }, [])
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'smooth' }) }, [i, step, phase, recallOf])
+  useEffect(warmFireworks, [])
   useEffect(() => stopAllSounds, [i, step, phase, recallOf])   // a slow clip never plays on the next step
   useEffect(() => { if (phase === 'done') haptic('success') }, [phase])
 
@@ -687,7 +692,7 @@ function Lesson({ onDone, onOpen }) {
 
   if (phase === 'done') return (
     <div className="k-done k-done-lesson">
-      <Confetti />
+      <BigWin />
       <CatSprite name="dance" size={130} />
       <h2 className="it-title">{s.lessonDone}</h2>
       <p className="k-eyebrow">{s.recap}</p>

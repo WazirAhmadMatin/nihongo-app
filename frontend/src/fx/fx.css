@@ -1,0 +1,9 @@
+/* Fireworks over a win. They never catch a tap: every button works underneath. */
+.fireworks { position: fixed; inset: 0; z-index: 20; pointer-events: none; overflow: hidden; }
+.fireworks canvas { position: absolute; inset: 0; display: block; }
+/* Dark theme: only the light is added, so the result stays readable the whole time */
+[data-theme="dark"] .fireworks { mix-blend-mode: screen; }
+/* Light theme: light needs a dark sky, so night falls for a moment and then clears */
+:root:not([data-theme="dark"]) .fireworks { opacity: 0; }
+:root:not([data-theme="dark"]) .fireworks.is-on { animation: night-falls 3.2s ease-in-out both; }
+@keyframes night-falls { 0% { opacity: 0 } 10%, 62% { opacity: .94 } 100% { opacity: 0 } }

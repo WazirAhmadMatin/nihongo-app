@@ -29,7 +29,7 @@ export default function Guide({ onClose }) {
     try { localStorage.setItem(KEY, '1') } catch { /* storage off */ }
     onClose()
   }
-  useBack(() => (i > 0 ? setI(i - 1) : close()))     // Telegram's back: the card before, then closed
+  useBack(() => (i > 0 ? setI(i - 1) : close()), true, { over: true })     // Telegram's back: the card before, then closed
   useEffect(() => { btn.current?.focus() }, [i])
   useEffect(() => {
     const key = e => { if (e.key === 'Escape') close() }

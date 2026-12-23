@@ -249,7 +249,7 @@ export function WheelSheetRow({ title, values, value, onChange, label, done }) {
 
 // A bottom sheet on <body> (a screen's slide-in would trap a fixed sheet). Telegram's back and Esc close it.
 export function Sheet({ title, onClose, footer, className = '', children }) {
-  useBack(onClose)
+  useBack(onClose, true, { over: true })
   useEffect(() => {
     const k = e => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k)
