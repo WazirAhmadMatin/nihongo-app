@@ -15,6 +15,7 @@ import Cards from './Cards'
 import Jp from './Jp'
 import { Pattern } from './Point'
 import { Mixed, Phrases, haptic, own } from './Teach'
+import { keepPlace, savedPlace } from './place'
 import { GS, meaning } from './strings'
 import { useVoice } from './voice'
 import './page.css'
@@ -23,23 +24,9 @@ const TURN = 1500                                           // ms to enjoy a rig
 const SCREENS = 3
 const dirOf = lang => (lang === 'fa' ? 'rtl' : 'ltr')
 
-const placeKey = id => `grammarPlay:${id}`
-function savedPlace(id, points) {
-  try {
-    const x = JSON.parse(localStorage.getItem(placeKey(id)))
-    const ids = [...x.right, ...x.missed]
-    const fits = x.i > 0 && x.i < points.length && ids.length === x.i && points.slice(0, x.i).every(p => ids.includes(p.id))
-    return fits ? x : null
-  } catch { return null }
-}
-function keepPlace(id, i, score) {
-  try { localStorage.setItem(placeKey(id), JSON.stringify({ i, ...score })) } catch { /* storage off */ }
-}
-export function forgetPlace(id) { try { localStorage.removeItem(placeKey(id)) } catch { /* storage off */ } }
-
 export default function Page({ id: lesson, points, onEnd, onStarted }) {
   const { ratio } = useT()
-  const [from] = useState(() => savedPlace(lesson, points))
+  const [from] = useState(() => savedPlace(lesson, points.map(x => [x.id])))
   const [at, setAt] = useState({ i: from?.i || 0, screen: 0 })
   const score = useRef({ right: from?.right || [], missed: from?.missed || [] })
   const voice = useVoice()

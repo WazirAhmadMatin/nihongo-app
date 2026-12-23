@@ -4,7 +4,8 @@ Content comes from backend/data/grammar.sqlite, built from data/grammar/ (see to
 nothing here is written to it. A lesson whose points all have practice (data/grammar/practice.txt)
 teaches each one (rule, forms, sentences from easy to hard) and only then asks. When every point also has a
 "map" (a sentence laid over the learner's language), the lesson is three short screens per point: rule, sentences to hear, one
-question on the meaning. A learner's place is kept in `counters`:
+question on the meaning. From N3 up a level can be a case (data/grammar/cases): its lessons compare points that look
+alike and each gives a clue. On trial: only the owner sees cases (`_cases`). A learner's place is kept in `counters`:
   grammar:l:<lesson>  best score in % of that lesson's questions (the row means the lesson is done)
   grammar_day         the last day a grammar lesson was finished (ordinal)
 Finishing a lesson puts its points in the one review deck (deck.py), first seen again tomorrow.
@@ -15,6 +16,7 @@ import os
 import sqlite3
 from typing import Optional
 
+import it_japanese
 import userdb
 from userdb import conn
 
@@ -26,6 +28,8 @@ with open(os.path.join(HERE, "data", "grammar_examples.json"), encoding="utf-8")
     EXAMPLES = json.load(_f)                   # {point: sentences from easy to hard, step 0–2} (tools/build_examples.py)
 with open(os.path.join(HERE, "data", "grammar_letters.json"), encoding="utf-8") as _f:
     LETTERS = json.load(_f)                    # {level: its lessons as one letter, a part each} (tools/build_letters.py)
+with open(os.path.join(HERE, "data", "grammar_cases.json"), encoding="utf-8") as _f:
+    CASES = json.load(_f)                      # {level: a mystery, a clue and pairs to compare per lesson} (tools/build_cases.py)
 PAW = 5                                      # paw points for a lesson, once
 
 
@@ -77,7 +81,11 @@ def open_levels(uid: int, levels: Optional[dict] = None) -> list[str]:
     """The course's first level is open to everyone (there is no easier grammar to do first);
     the others open with the level itself."""
     unlocked = (levels or userdb.levels(uid))["unlocked"]
-    return [lv for lv in LEVELS if lv in unlocked or lv == LEVELS[0]]
+    return [lv for lv in LEVELS if lv in unlocked or lv == LEVELS[0] or lv in _cases(uid)]
+
+
+def _cases(uid: int) -> dict:
+    return CASES if it_japanese.allowed(uid) else {}
 
 
 def _best(c, uid: int) -> dict:
@@ -110,6 +118,10 @@ def spoken() -> dict:
     """{clip: sentence} of every sentence a page lesson can play (tools/build_voices_sbv2.py --levels grammar)"""
     ids = [i for L in LESSONS if _paged(L) for i in L["points"]]
     texts = [t for i in ids for t in [map_text(PRACTICE[i]["map"]), *(x["jp"] for x in BY_ID[i]["examples"])]]
+    for case in CASES.values():
+        for pair in (pair for L in case["lessons"].values() for pair in L["pairs"]):
+            for x in pair:
+                texts += [x["see"]["jp"], x["try"]["jp"], *(e["jp"] for e in BY_ID[x["id"]]["examples"])]
     return {clip_id(t): t for t in texts}
 
 
@@ -118,6 +130,17 @@ def _voiced(p: dict) -> dict:
     m = p["practice"]["map"]
     return {**p, "examples": [{**x, "snd": clip_id(x["jp"])} for x in p["examples"]],
             "practice": {**p["practice"], "map": {**m, "jp": map_text(m), "snd": clip_id(map_text(m))}}}
+
+
+def _pairs(pairs: list) -> list:
+    """The pairs of a case lesson, their sentences with their clips"""
+    voiced = lambda s: {**s, "snd": clip_id(s["jp"])}
+    return [[{**x, "see": voiced(x["see"]), "try": voiced(x["try"])} for x in pair] for pair in pairs]
+
+
+def _case(case: Optional[dict]) -> Optional[dict]:
+    """A case for its board: who is suspected, and the clue of each lesson"""
+    return case and {**case, "lessons": {i: {k: v for k, v in L.items() if k != "pairs"} for i, L in case["lessons"].items()}}
 
 
 def _next(best: dict, open_: list) -> Optional[dict]:
@@ -135,7 +158,7 @@ def overview(uid: int) -> dict:
     return {
         "next": nxt["id"] if nxt else None,
         "levels": [{
-            "level": lv, "open": lv in open_, "letter": LETTERS.get(lv),
+            "level": lv, "open": lv in open_, "letter": LETTERS.get(lv), "case": _case(_cases(uid).get(lv)),
             "lessons": [{"id": L["id"], "title_en": L["title_en"], "title_fa": L["title_fa"], "extra": L["extra"], "best": best.get(L["id"]),
                          "points": [{**_brief(BY_ID[i]), "state": states[i]["state"]} for i in L["points"]]}
                         for L in LESSONS if L["level"] == lv],
@@ -150,6 +173,10 @@ def lesson(uid: int, lesson_id: str) -> dict:
     states = userdb.item_states(uid, L["points"])
     points = [{**_full(BY_ID[i], states[i]), "practice": PRACTICE.get(i)} for i in L["points"]]
     paged = _paged(L)
+    clue = _cases(uid).get(L["level"], {}).get("lessons", {}).get(lesson_id)
+    if clue:
+        return {**L, "paged": False, "pairs": _pairs(clue["pairs"]),
+                "points": [{**p, "examples": [{**x, "snd": clip_id(x["jp"])} for x in p["examples"]]} for p in points]}
     return {**L, "paged": paged, "points": [_voiced(p) for p in points] if paged else points}
 
 
