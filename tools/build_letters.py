@@ -6,6 +6,7 @@ the plain list. All wording is ours.
 
 Format:
     title: English | Persian
+    about: English | Persian, who writes and how the letter works, shown under the title
     # N5-01
     the part in Japanese: 学生[がくせい] is furigana, {じゃありません:2} the grammar of the lesson's second point.
         Grammar with furigana: {方:2}[かた]
@@ -61,7 +62,9 @@ def main():
         level = os.path.basename(path)[:-4]
         with open(path, encoding="utf-8") as f:
             head, *blocks = re.split(r"^# ", f.read(), flags=re.M)
-        en, fa = head.strip().removeprefix("title: ").split(" | ")
+        title, about = head.strip().split("\n")
+        en, fa = title.removeprefix("title: ").split(" | ")
+        about_en, about_fa = about.removeprefix("about: ").split(" | ")
         parts = {}
         for block in blocks:
             lesson, jp, en_, fa_ = block.strip().split("\n")
@@ -75,7 +78,7 @@ def main():
         lessons = [x for x in points if x.startswith(level + "-")]
         if list(parts) != lessons:
             bad.append(f"{level}: the parts are not its lessons, in order: {set(lessons) ^ set(parts)}")
-        out[level] = {"title_en": en, "title_fa": fa, "parts": parts}
+        out[level] = {"title_en": en, "title_fa": fa, "about_en": about_en, "about_fa": about_fa, "parts": parts}
     if bad:
         sys.exit("\n".join(bad))
     with open(os.path.join(DATA, "grammar_letters.json"), "w", encoding="utf-8") as f:

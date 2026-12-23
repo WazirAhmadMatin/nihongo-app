@@ -94,12 +94,8 @@ def _full(p: dict, state: dict) -> dict:
     return {**{k: v for k, v in p.items() if k != "links"}, "me": state, "links": [_brief(BY_ID[i]) for i in p["links"]]}
 
 
-def _played(L: dict) -> bool:
-    return all(i in PRACTICE for i in L["points"])
-
-
 def _paged(L: dict) -> bool:
-    return all("map" in PRACTICE.get(i, {}) for i in L["points"])
+    return all(i in PRACTICE for i in L["points"])
 
 
 def clip_id(jp: str) -> str:
@@ -155,7 +151,7 @@ def lesson(uid: int, lesson_id: str) -> dict:
     states = userdb.item_states(uid, L["points"])
     points = [{**_full(BY_ID[i], states[i]), "practice": PRACTICE.get(i)} for i in L["points"]]
     paged = _paged(L)
-    return {**L, "played": _played(L), "paged": paged, "points": [_voiced(p) for p in points] if paged else points}
+    return {**L, "paged": paged, "points": [_voiced(p) for p in points] if paged else points}
 
 
 def point(uid: int, point_id: str) -> dict:

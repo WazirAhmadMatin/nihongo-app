@@ -33,5 +33,5 @@
 .lt .lt-foot { --tabs: calc(88px + env(safe-area-inset-bottom)); bottom: var(--tabs); z-index: 3; gap: 10px; margin: 0; padding: 0 0 4px; background: var(--bg); box-shadow: 0 -14px 18px var(--bg); }
 .lt-foot::after { content: ''; position: absolute; inset: 100% 0 auto; height: var(--tabs); background: var(--bg); }        /* nothing shows through around the tabs */
 .lt-about { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 4px; }
-.lt-about p { max-height: 92px; margin: 0; overflow-y: auto; color: var(--hint); font-size: 14.5px; line-height: 1.55; }
+.lt-about p { max-height: 101px; margin: 0; overflow-y: auto; color: var(--hint); font-size: 14.5px; line-height: 1.55; }
 .lt-about .icon-btn { flex: none; } .lt-about .icon-btn.is-on { background: var(--accent); color: var(--accent-text); }

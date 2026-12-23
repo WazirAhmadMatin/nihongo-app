@@ -1,75 +1,14 @@
-/* Grammar lessons with practice (Teach.jsx, Play.jsx): learn first, then the questions. */
-.p-title { margin: 8px 0 14px; font: 700 21px/1.4 var(--display); text-align: center; }
-
+/* Pieces of the grammar lessons (Teach.jsx) */
 .p-phrase { display: inline-block; white-space: nowrap; }
-
-/* ── Learn: one small thing to do on each screen (Teach.jsx) ── */
 .p-card { position: relative; margin: 14px 0; padding: 22px 14px 18px; border-radius: 20px; background: var(--surface); border: 1px solid var(--edge-soft); text-align: center; }
-.p-card p { margin: 0; font-size: clamp(25px, 8.4vw, 34px); font-weight: 600; line-height: 1.75; }
 .p-card small { display: block; margin-top: 4px; color: var(--hint); font: 500 17px/1.6 var(--ui); }
 [lang="fa"] .p-card small { font-family: var(--fa); }
-.p-card.is-on small { color: var(--accent); font-weight: 700; }
-.p-card.is-on { border-color: var(--accent); }
-.p-card.is-long { display: grid; align-content: center; min-height: 176px; } .p-card.is-long p { font-size: clamp(22px, 7vw, 29px); }
-.p-card.is-long .p-phrase { white-space: normal; }
-.p-card-in { animation: p-in .22s ease-out; }
-.is-on .p-card-in mark { display: inline-block; animation: p-drop .42s cubic-bezier(.2, 1.6, .4, 1) both; }
 @keyframes p-in { from { opacity: 0; } }
-@keyframes p-drop { from { opacity: 0; transform: translateY(46px) scale(.8); } }
-.p-drop { display: grid; justify-items: center; gap: 8px; }
-.p-drop p, .p-hint { margin: 0; color: var(--hint); font-size: 15px; line-height: 1.6; text-align: center; }
-.p-tile.p-grammar { min-height: 58px; padding: 6px 22px; background: var(--sun-soft); border-color: var(--sun); font-size: 25px; font-weight: 700; }
-.p-grammar[aria-pressed="false"] { animation: p-call 1.8s ease-in-out infinite; }
-.p-tile.p-grammar[aria-pressed="true"] { border-bottom-width: 1px; opacity: .7; }
-@keyframes p-call { 50% { transform: translateY(-5px); } }
-.p-dots { display: flex; gap: 6px; justify-content: center; margin: 16px 0; }
-.p-dots i { width: 9px; height: 9px; border-radius: 5px; background: var(--edge); } .p-dots i.on { background: var(--accent); }
-.p-told { margin-top: 18px; scroll-margin-bottom: 96px; animation: p-in .4s ease-out; }
-.p-told h2 { margin: 0 0 6px; font: 700 15px/1.5 var(--display); }
-.p-arrow { color: var(--accent); font: 700 22px var(--ui); }
-.p-rule { margin: 0 0 10px; padding: 12px; border-radius: var(--r-md); background: var(--accent-soft); font-size: clamp(19px, 6.4vw, 25px); font-weight: 600; line-height: 1.8; text-align: center; }
-.p-rule s { color: var(--danger); text-decoration-thickness: 3px; }
-.p-rule-text { margin: 0; font-size: 16px; line-height: 1.75; text-align: center; }
 .p-more { display: block; margin: 8px auto 0; }
-.p-picks { display: grid; gap: 8px; margin: 10px 0 0; }
-.p-picks button { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; padding: 8px 14px; border-radius: 14px;
-  background: var(--surface); color: var(--text); border: 1px solid var(--edge); font: 600 15.5px/1.5 var(--ui); text-align: start; }
-[lang="fa"] .p-picks button { font-family: var(--fa); }
-.p-picks button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
-.p-picks .icon { flex: none; color: var(--ok); }
-.p-fix p { display: flex; align-items: center; justify-content: center; gap: 10px; direction: ltr; font-size: clamp(21px, 6.6vw, 28px); }
-.p-fix .p-phrase { white-space: normal; } .p-fix .icon { flex: none; }
-.p-fix .is-no { color: var(--danger); } .p-fix .is-ok { color: var(--ok); animation: p-drop .42s cubic-bezier(.2, 1.6, .4, 1) both; }
-.p-fix.is-fixed .is-no { font-size: 19px; text-decoration: line-through; opacity: .75; }
-.p-fix:not(.is-fixed) { animation: p-shake .5s .25s; }
-@keyframes p-shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
 .p-deck-top { display: flex; align-items: center; justify-content: space-between; width: 100%; }
 .p-sentence { display: grid; gap: 10px; justify-items: center; padding-top: 12px; animation: p-in .25s ease-out; }
 .p-sentence > p { width: 100%; font-size: clamp(21px, 6.2vw, 27px); line-height: 2; text-align: center; }
 .p-sentence small { margin: 0; min-height: 50px; color: var(--text); animation: p-in .25s ease-out; }
 .p-cover { min-height: 50px; padding: 8px 18px; border-radius: 14px; border: 2px dashed var(--edge); background: var(--sunken); color: var(--hint); font: 600 15px/1.5 var(--ui); }
 [lang="fa"] .p-cover { font-family: var(--fa); }
-@media (prefers-reduced-motion: reduce) { .p-card, .p-card-in, .p-card mark, .p-card p, .p-grammar, .p-told, .p-sentence small { animation: none !important; } }
-
-.p-tried { margin: 14px 0; font: 700 19px/1.5 var(--display); text-align: center; }
-.p-tried .ok { color: var(--ok); } .p-tried .no { color: var(--danger); }
-
-/* ── Build the line ── */
-.p-goal { margin: 2px 0 12px; font: 700 19px/1.5 var(--display); text-align: center; }
-.p-line { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; justify-content: center; min-height: 82px; padding: 10px 4px; border-radius: 16px;
-  border: 2px dashed var(--edge); background: var(--sunken); }
-.p-line.is-right { border: 2px solid var(--ok); background: var(--mint-soft); }
-.p-line.is-wrong { border: 2px solid var(--danger); background: var(--sakura-soft); }
-.p-line-hint { color: var(--hint); font-size: 14.5px; }
-.p-bank { display: flex; flex-wrap: wrap; gap: 9px; justify-content: center; margin: 16px 0; }
-.p-tile { min-width: 40px; min-height: 50px; padding: 3px 9px; border-radius: 12px; background: var(--surface); color: var(--text);
-  border: 1px solid var(--edge); border-bottom-width: 4px; font-size: 18px; transition: transform .08s; }
-.p-tile .g-jp { line-height: 1.8; white-space: nowrap; }
-.p-tile:active:not(:disabled) { transform: scale(.95); }
-.p-tile.is-used { background: var(--sunken); border: 1px solid var(--edge-soft); }
-.p-tile.is-used > * { visibility: hidden; }
-.p-tile.is-bad { background: var(--danger); border-color: var(--danger); color: #fff; }
-.p-tile.is-bad rt { color: #fff; }
-.p-feedback { margin: 12px 0 0; padding: 10px 14px; text-align: start; }
-.p-feedback b { display: block; font-size: 17px; }
-.p-feedback span { line-height: 1.6; }
+@media (prefers-reduced-motion: reduce) { .p-sentence, .p-sentence small { animation: none; } }
