@@ -108,11 +108,12 @@ def _paged(L: dict) -> bool:
 
 
 TAKE = "2:"             # the recording: phones keep a clip for a month, so when all are recorded again they get new names
+TAKE_TOLD = "3:"        # the same for the letters and the cases
 
 
-def clip_id(jp: str) -> str:
+def clip_id(jp: str, take: str = TAKE) -> str:
     """The clip of a sentence (frontend/public/grammar_audio). A sentence that is changed gets a new clip."""
-    return "g" + hashlib.sha1((TAKE + jp).encode()).hexdigest()[:10]
+    return "g" + hashlib.sha1((take + jp).encode()).hexdigest()[:10]
 
 
 def text_of(segs: list) -> str:
@@ -148,7 +149,8 @@ def _sentences(segs: list) -> list:
         if text[start:]:
             out[-1].append([text[start:], reading, 0])
     if len(out) > 1 and text_of(out[-1]) in ("", "」", "』"):
-        out[-2] += out.pop()
+        end = out.pop()                 # popped first: "out[-2] += out.pop()" writes over the sentence before
+        out[-1] += end
     return out
 
 
@@ -156,11 +158,11 @@ def told() -> dict:
     """{clip: its sentences, as segments} of the letters and the cases: each part read by the narrator"""
     parts = [x["segs"] for v in LETTERS.values() for x in v["parts"].values()]
     parts += [x["segs"] for v in CASES.values() for x in v["lessons"].values()]
-    return {clip_id(text_of(segs)): _sentences(segs) for segs in parts}
+    return {clip_id(text_of(segs), TAKE_TOLD): _sentences(segs) for segs in parts}
 
 
 def _heard(parts: dict) -> dict:
-    return {i: {**{k: v for k, v in x.items() if k != "pairs"}, "snd": clip_id(text_of(x["segs"]))} for i, x in parts.items()}
+    return {i: {**{k: v for k, v in x.items() if k != "pairs"}, "snd": clip_id(text_of(x["segs"]), TAKE_TOLD)} for i, x in parts.items()}
 
 
 def _letter(letter: Optional[dict]) -> Optional[dict]:
