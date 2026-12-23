@@ -1,5 +1,5 @@
 // Home: the study-buddy cat with today's plan, streak and hearts. Courses are in Learn.
-import { useT, meaningOf } from '../i18n'
+import { useT, textDir, meaningOf } from '../i18n'
 import { Art, sceneFor } from '../art'
 import CatSprite from '../CatSprite'
 import Icon from '../Icon'
@@ -126,7 +126,7 @@ function TodayCard({ me, steps, bonus, onStep, onStart, startLabel, startSub, st
       <Press className="btn today-go" onClick={onStart}>
         <span className="today-go-main">{startLabel}{startCount > 0 && <span className="count">{num(startCount)}</span>}
           <Icon name="chev" size={18} className="today-go-arrow" /></span>
-        {startSub && <small className="today-go-sub" dir="auto">{startSub}</small>}
+        {startSub && <small className="today-go-sub" dir={textDir(startSub)}>{startSub}</small>}
       </Press>
       <ol className="path">
         {stops.map((x, i) => {

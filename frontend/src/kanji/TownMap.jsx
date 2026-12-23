@@ -234,7 +234,7 @@ export default function TownMap({ o, s, onOpen, go, onPractice, onAll, tools }) 
 
       {cta && (
         <button className={`btn kt-go ${cta.quiet ? 'is-quiet' : ''}`} onClick={cta.act}>
-          <span>{cta.label}{cta.ch && <span className="jp" lang="ja"> {cta.ch}</span>}</span>
+          <span>{cta.label}{cta.ch && <>{' '}<span className="jp" lang="ja">{cta.ch}</span></>}</span>
           <Icon name="chev" size={20} className="kt-go-chev" />
         </button>
       )}

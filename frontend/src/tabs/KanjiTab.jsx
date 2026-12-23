@@ -953,6 +953,7 @@ function QuizRun({ section, scope, count, timed, speed, practice: forced, onDone
   const [i, setI] = useState(0)
   const [right, setRight] = useState(0)
   const [hearts, setHearts] = useState(null)
+  const [answered, setAnswered] = useState(-1)       // the last question answered
   const [end, setEnd] = useState(null)
   const [left, setLeft] = useState(speed ? 60 : timed ? count * 45 : null)
   const [err, setErr] = useState(null)
@@ -1004,17 +1005,19 @@ function QuizRun({ section, scope, count, timed, speed, practice: forced, onDone
           {speed && <span className="k-score">✓ {num(right)}</span>}
           {hearts && !practice && <HeartRow hearts={hearts.hearts} max={hearts.max} small />}</>} />
       {outOfHearts ? (
-        <div className="empty">{s.noHearts}<button className="btn" onClick={finish}>{s.continue}</button></div>
+        <div className="empty">{s.noHearts}<button className="btn" onClick={answeredN.current ? finish : onDone}>{s.continue}</button></div>
       ) : (
         <Question key={i} q={q} s={s} lang={lang} auto={!!speed}
           onAnswer={ok => {
+            setAnswered(i)
             answeredN.current += 1
             if (ok) { rightN.current += 1; setRight(r => r + 1) }
             if (!practice) api.kanjiAnswer(ok, q.kanji).then(r => setHearts(r.hearts)).catch(() => {})
           }}
           onNext={() => { if (i < qs.length - 1) setI(i + 1); else finish() }} />
       )}
-      {!speed && q.type !== 'match' && <button className="btn-text k-open" onClick={() => onOpen(q.kanji)}>{q.kanji} {arrow}</button>}
+      {/* only once answered: the kanji, and its page, give the answer away */}
+      {!speed && q.type !== 'match' && answered === i && <button className="btn-text k-open" onClick={() => onOpen(q.kanji)}>{q.kanji} {arrow}</button>}
     </div>
   )
 }

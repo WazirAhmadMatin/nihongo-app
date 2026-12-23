@@ -59,10 +59,11 @@ const STR = {
     guide_hearts: ['Quizzes use hearts', 'You get 10 hearts a day. A wrong answer costs 1 (never on a word you meet for the first time), and the quiz always runs to the end. You need at least 1 heart to start a quiz, and every 10 reviews earn one back.'],
     guide_levels: ['Open the next level', 'Each level, from N5 to N1, has 4 medals. Earn 3 of them to open the next level, or skip ahead by passing its jump-ahead test. Your medals are in the Me tab.'],
     heartEarned: 'Your reviews earned a heart',
+    notFound: 'This page isn\'t available.',
     wv_all: 'All', wv_fix: 'To fix', wv_mine: 'My own', reviewN: n => `Review ${enPlural(n, 'card')}`,
     weekTitle: 'Your week', weekSub: 'the last 7 days', weekEmpty: 'Nothing in the last 7 days. One short review starts it.',
     weekDays: n => (n === '1' ? 'day studied' : 'days studied'), weekNew: n => (n === '1' ? 'new word' : 'new words'), weekRight: 'right', weekHard: 'Hardest:',
-    heartsL: 'hearts', medalsL: 'medals', bestN: n => `best: ${n}`, allMedals: 'See all my medals',
+    heartsL: n => (n === '1' ? 'heart' : 'hearts'), medalsL: n => (n === '1' ? 'medal' : 'medals'), bestN: n => `best: ${n}`, allMedals: 'See all my medals',
     weekRank: "This week's ranking", rankAll: 'See everyone', rankLess: 'Show less',
     journey: 'Your level journey',
     roadTitle: lv => `Road to ${lv}`, roadAll: 'Every level is open', roadKana: 'Kana', roadWords: lv => `${lv} words`, roadKanji: lv => `${lv} kanji`,
@@ -280,10 +281,11 @@ const STR = {
     guide_hearts: ['آزمونک با قلب', 'هر روز ۱۰ قلب دارید. هر پاسخ نادرست یکی کم می‌کند (به‌جز واژه‌ای که بار اول می‌بینید) و آزمونک تا آخر ادامه دارد. برای شروع آزمونک دست‌کم یک قلب لازم است و هر ۱۰ مرور یکی برمی‌گرداند.'],
     guide_levels: ['سطح بعدی را باز کنید', 'هر سطح، از N5 تا N1، ۴ مدال دارد. با ۳ مدال سطح بعدی باز می‌شود، یا می‌توانید با قبولی در آزمون تعیین سطح جلو بروید. مدال‌هایتان در بخش «من» است.'],
     heartEarned: 'مرورهایتان یک قلب آورد',
+    notFound: 'این صفحه در دسترس نیست.',
     wv_all: 'همه', wv_fix: 'اشتباه‌ها', wv_mine: 'مال من', reviewN: n => `مرور ${n} کارت`,
     weekTitle: 'هفتهٔ شما', weekSub: '۷ روز گذشته', weekEmpty: 'در این ۷ روز چیزی نخوانده‌اید. با یک مرور کوتاه شروع کنید.',
     weekDays: () => 'روز مطالعه', weekNew: () => 'واژهٔ تازه', weekRight: 'پاسخ درست', weekHard: 'سخت‌ترین‌ها:',
-    heartsL: 'قلب', medalsL: 'مدال', bestN: n => `بهترین: ${n}`, allMedals: 'دیدن همهٔ مدال‌هایم',
+    heartsL: () => 'قلب', medalsL: () => 'مدال', bestN: n => `بهترین: ${n}`, allMedals: 'دیدن همهٔ مدال‌هایم',
     weekRank: 'رتبه‌بندی این هفته', rankAll: 'دیدن همه', rankLess: 'نمایش کمتر',
     journey: 'مسیر سطح‌های شما',
     roadTitle: lv => `مسیر رسیدن به ${lv}`, roadAll: 'همهٔ سطح‌ها باز است', roadKana: 'کانا', roadWords: lv => `واژه‌های ${lv}`, roadKanji: lv => `کانجی‌های ${lv}`,
@@ -496,14 +498,18 @@ export function exampleOf(w, lang) { return lang === 'fa' ? (w.example_fa || w.e
 // A word topic's name; custom words and older saved quizzes may have no Persian one
 export function topicOf(x, lang) { return lang === 'fa' ? (x.topic_fa || x.topic_ja) : x.topic_en }
 
-// A day (2027-07-04) as the reader writes dates: the Persian calendar in Persian
+// A day (2027-07-04) as the reader writes dates: July 4, 2027, or the Persian calendar in Persian
 export function localDay(iso, lang) {
-  return lang === 'fa' ? new Date(iso + 'T00:00:00').toLocaleDateString('fa-IR', { day: 'numeric', month: 'long', year: 'numeric' }) : iso
+  return new Date(iso + 'T00:00:00').toLocaleDateString(lang === 'fa' ? 'fa-IR' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' })
 }
 
 // For inputs: dir="auto" reads an empty box as left-to-right, which sends a Persian placeholder to
 // the wrong side. Empty: follow the page.
 export const inputDir = value => (value ? 'auto' : undefined)
+
+// For text that mixes languages: dir="auto" goes by the first letter, so a Persian sentence that opens
+// with a Japanese word would run left to right. Any Persian in it: right to left.
+export const textDir = text => (/[\u0600-\u06ff]/.test(text || '') ? 'rtl' : 'auto')
 
 // Puts the page in the language's direction and font
 export function useDocumentLang(lang) {

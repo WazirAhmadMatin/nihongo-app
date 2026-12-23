@@ -1,7 +1,7 @@
 import CatSprite from '../CatSprite'
 import { useState, useEffect, useRef } from 'react'
 import { Example, LevelTag, wordSize, useRomaji } from '../levels'
-import { useT, meaningOf, exampleOf, topicOf } from '../i18n'
+import { useT, meaningOf, exampleOf, topicOf, textDir } from '../i18n'
 import QuizQuestionButton from './QuizQuestionButton'
 import { music } from '../music'
 import { api } from '../api'
@@ -31,7 +31,8 @@ function AskWhy({ question, picked }) {
   }
   if (state === 'idle') return <button className="btn-text quiz-why" onClick={ask}>{t('whyBtn')}</button>
   if (state === 'busy') return <p className="quiz-why-text is-busy" role="status">{t('whyThinking')}</p>
-  return <p className="quiz-why-text" dir="auto" role="status">{state === 'done' ? text : t('whyNone')}</p>
+  const say = state === 'done' ? text : t('whyNone')
+  return <p className="quiz-why-text" dir={textDir(say)} role="status">{say}</p>
 }
 
 const JP_CHOICES = new Set(['reverse', 'reading', 'cloze', 'grammar'])

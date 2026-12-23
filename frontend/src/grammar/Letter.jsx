@@ -69,6 +69,7 @@ function Part({ lesson, no, segs, look, on, fresh, onPick }) {
     e.stopPropagation(); haptic('tap')
     lookUp({ kind: 'grammar', id, label: patternOf(point(id), lang) })
   }
+  // the grammar is a span, not a button: a button is one block to the line breaker, so a line could open with 。
   return (
     <section className={`lt-part is-${look} ${on ? 'is-on' : ''} ${fresh ? 'is-fresh' : ''}`} data-part={lesson.id} onClick={onPick}>
       <button type="button" className="lt-head" aria-pressed={on}>
@@ -78,7 +79,8 @@ function Part({ lesson, no, segs, look, on, fresh, onPick }) {
       </button>
       <p className="jp" lang="ja" dir="ltr" aria-hidden={look === 'faint' || undefined}>
         {segs.map((x, i) => (!x[2] || look === 'faint' ? text(x, i)
-          : look === 'known' ? <button key={i} type="button" className="lt-g" style={{ '--i': i }} onClick={e => { onPick(); open(e, x[2]) }}>{text(x, i)}</button>
+          : look === 'known' ? <span key={i} role="button" tabIndex={0} className="lt-g" style={{ '--i': i }} onClick={e => { onPick(); open(e, x[2]) }}
+            onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPick(); open(e, x[2]) } }}>{text(x, i)}</span>
             : <span key={i} className="lt-gap" role="img" aria-label={s.gap}><span aria-hidden="true">{text(x, i)}</span></span>))}
       </p>
     </section>

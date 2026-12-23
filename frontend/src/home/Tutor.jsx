@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { m, AnimatePresence } from 'motion/react'
-import { useT, meaningOf, exampleOf, inputDir } from '../i18n'
+import { useT, meaningOf, exampleOf, inputDir, textDir } from '../i18n'
 import { Example } from '../levels'
 import { api } from '../api'
 import { Art } from '../art'
@@ -203,7 +203,7 @@ export default function Tutor({ word, onClose: close, onReview: review, onDone, 
               ? <span className="tutor-avatar"><Art id="cat_face" size={34} /></span> : x.who === 'cat' && <span className="tutor-avatar is-blank" />}
             {x.card ? <WordCard w={w} s={s} lang={lang} />
               : x.sentence ? <Sentence w={w} s={s} lang={lang} />
-              : <p className="tutor-bubble" dir="auto">{x.text}</p>}
+              : <p className="tutor-bubble" dir={textDir(x.text)}>{x.text}</p>}
           </m.div>
         ))}
         {typing && <div className="tutor-row is-cat"><span className="tutor-avatar"><Art id="cat_face" size={34} /></span>
