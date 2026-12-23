@@ -10,6 +10,8 @@ export const RS = {
     inCards: 'in your cards', missed: 'You missed this last time',
     again: 'You will see it again in a moment.', next: 'Next',
     letters: n => `Review ${n} letters`, lettersDone: 'New letters join your reviews after each lesson.',
+    later: (n, shown) => `${shown} more ${n === 1 ? 'card' : 'cards'} can wait. The most urgent come first over the next days.`,
+    goOn: n => `Review ${n} more now`, dayDone: "Today's reviews are done.",
     saving: 'Saving…',
   },
   fa: {
@@ -22,6 +24,8 @@ export const RS = {
     inCards: 'در کارت‌های شما', missed: 'دفعهٔ قبل اشتباه جواب دادید',
     again: 'کمی بعد دوباره آن را می‌بینید.', next: 'بعدی',
     letters: n => `مرور ${n} حرف`, lettersDone: 'بعد از هر درس، حرف‌های تازه به مرورهایتان اضافه می‌شوند.',
+    later: (n, shown) => `${shown} کارت دیگر می‌تواند برای روزهای بعد بماند. فوری‌ترین‌ها زودتر می‌آیند.`,
+    goOn: n => `مرور ${n} کارت دیگر، همین حالا`, dayDone: 'مرورهای امروز تمام شد.',
     saving: 'در حال ذخیره…',
   },
 }

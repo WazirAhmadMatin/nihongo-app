@@ -48,8 +48,8 @@ def test_onboard(client, user):
     assert client.post("/onboard", json={"goal": "N9"}, headers=h).status_code == 400
 
 
-def test_onboard_kana_goal_puts_the_alphabet_first(client, user):
-    _, h = user
+def test_onboard_kana_goal_puts_the_alphabet_first(client, locked_user):
+    _, h = locked_user
     client.post("/onboard", json={"goal": "kana", "minutes": 10}, headers=h)
     d = client.get("/me", headers=h).json()
     assert d["kana"]["first"] and d["home"]["goal"] == "kana"

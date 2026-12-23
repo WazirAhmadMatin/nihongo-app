@@ -17,7 +17,7 @@ const lesson = intent => ({ ...intent, from: 'learn' })
 
 function nextLesson(me, s, lang) {
   const { kana, grammar: g, kanji: k } = me
-  const inKana = kana?.next && !kana.finished && (kana.first || kana.choice === 'yes')
+  const inKana = kana?.next && kana.first
   const grammar = g?.next && { sprite: 'books', title: titleOf(g.next, lang), sub: `${s.grammar} · ${g.next.level}`, go: ['grammar', lesson({ grammarStart: g.next.id })] }
   const kanji = k?.lesson_open && { sprite: 'desk', title: s.kanjiNext, chars: k.next, sub: s.kanji, go: ['kanji', lesson({ kanjiStart: 'lesson' })] }
   if (inKana) return { sprite: 'wave', title: kana.next.title[lang], sub: s.kana, go: ['kana'] }
@@ -36,10 +36,11 @@ export default function LearnTab({ onOpen }) {
   const courses = [
     { id: 'grammar', glyph: '文', name: s.grammar, n: road?.grammar, have: road?.grammar.done, sub: r => s.lessons(r.grammar.level, num(r.grammar.done), num(r.grammar.total)) },
     { id: 'kanji', glyph: '漢', name: s.kanji, n: road?.kanji, have: road?.kanji.learned, sub: r => s.kanjiOf(r.level, num(r.kanji.learned), num(r.kanji.total)) },
-    { id: 'kana', glyph: 'あ', name: s.kana, n: road?.kana, have: road?.kana.done, done: road?.kana.finished, sub: r => (r.kana.finished ? s.finished : s.lessonsOf(num(r.kana.done), num(r.kana.total))) },
+    { id: 'kana', glyph: 'あ', name: s.kana, n: road?.kana, have: road?.kana.done, sub: r => s.lessonsOf(num(r.kana.done), num(r.kana.total)) },
     { id: 'review', glyph: '語', name: s.words, n: road?.words, have: road?.words.known, sub: r => s.wordsOf(r.level, num(r.words.known), num(r.words.total)) },
   ]
   if (me?.kana?.first) courses.unshift(...courses.splice(2, 1))        // still on the alphabet: it comes first
+  else if (me?.kana?.reads) courses.splice(2, 1)                       // reads kana: the course moves to Settings
   return (
     <div className="screen learn">
       <TabHead title={s.title} />

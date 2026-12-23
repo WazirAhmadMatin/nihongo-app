@@ -23,9 +23,10 @@ def steps(word_done: bool, q: dict, quizzes: int, kanji_step: dict, grammar_step
     out = [{"id": "word", "done": word_done},
            {"id": "cards", "done": todo == 0, "n": todo, "missed": q["missed"]}]
     if kanji_step["started"]:
-        # kanji still due are in the deck: the lesson opens after them
+        # kanji in today's deck come first: the lesson opens after them
+        due = q["kinds"].get("kanji", 0)
         lesson = kanji_step["lesson_open"] and not kanji_step["lessons_today"]
-        out.append({"id": "kanji", "done": not kanji_step["due"] and not lesson, "locked": kanji_step["due"] > 0,
+        out.append({"id": "kanji", "done": not due and not lesson, "locked": due > 0,
                     "next": kanji_step["next"] if lesson else ""})
     if grammar_step["started"] and (grammar_step["next"] or grammar_step["today"]):
         out.append({"id": "grammar", "done": grammar_step["today"], "lesson": grammar_step["next"]})

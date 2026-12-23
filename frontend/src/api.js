@@ -96,8 +96,8 @@ export const api = {
   quizExplain: (body)   => post('/quiz/explain', body),
 
   // spaced repetition
-  // the one deck: words, IT words, kanji and kana (kinds: only these, e.g. 'kana')
-  deck:        (limit = 30, kinds = null) => get(`/deck?limit=${limit}${kinds ? `&kinds=${kinds}` : ''}`),
+  // the one deck: words, IT words, kanji, grammar (kinds: only these, e.g. 'kana'; more: past today's share)
+  deck:        (limit = 30, kinds = null, more = false) => get(`/deck?limit=${limit}${kinds ? `&kinds=${kinds}` : ''}${more ? '&more=1' : ''}`),
   // grade 0-3 from the buttons, or a kanji's own checks as results
   grade:       (word_id, grade, results = null) => post('/review/grade', { word_id, grade, results }),
   addReview:   (word_id, tomorrow = false) => post('/review/add', { word_id, tomorrow }),
