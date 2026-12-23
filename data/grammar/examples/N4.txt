@@ -7,11 +7,11 @@
 私[わたし]はいつもイタリアとアフリカを行[い]き来[き]し{ている}。 | I'm always travelling back and forth between Italy and Africa. | همیشه بین ایتالیا و آفریقا در رفت‌وآمدم. | tatoeba 1615616 Meow, Yanahma
 # G-N4-002
 もう開[あ]い{てる}？ | Is it open yet? | باز شده؟ | tatoeba 8714272 bunbuku, CK
-ずっとここに住[す]ん{でいます}。 | I've lived here all my life. | تمام عمرم اینجا زندگی کرده‌ام. | tatoeba 12167630 small_snow, CK
-どこに住[す]ん{でいる}んですか。 | Where are you living? | کجا زندگی می‌کنید؟ | tatoeba 200923 bunbuku, CK
-長[なが]い間[あいだ]、ここに住[す]ん{でる}の？ | Have you lived here long? | خیلی وقت است اینجا زندگی می‌کنی؟ | tatoeba 11569570 small_snow, CK
-たくさんの人[ひと]がそこに住[す]ん{でいました}。 | Many people lived there. | آدم‌های زیادی آنجا زندگی می‌کردند. | tatoeba 9932181 small_snow, CK
-サンタクロースは、フィンランドに住[す]ん{でる}のよ。 | Santa Claus lives in Finland. | بابانوئل در فنلاند زندگی می‌کند. | tatoeba 10574466 small_snow, Silja
+お皿[さら]が汚[よご]れ{ています}。 | The plate is dirty. | بشقاب کثیف است. | tatoeba 2730929 tommy_san, Hybrid
+暖房[だんぼう]が壊[こわ]れ{ています}。 | The heater is broken. | بخاری خراب است. | tatoeba 127292 bunbuku, CK
+玄関[げんかん]の電気[でんき]がつい{てる}よ。 | The porch light is on. | چراغ جلوی در روشن است. | tatoeba 13885246 small_snow, ddnktr
+靴下[くつした]に穴[あな]が開[あ]い{ている}よ。 | There is a hole in your sock. | جورابت سوراخ است. | tatoeba 179233 bunbuku, Zifre
+冷蔵庫[れいぞうこ]に牛乳[ぎゅうにゅう]が入[はい]っ{てる}よ。 | There is milk in the refrigerator. | توی یخچال شیر هست. | tatoeba 10276719 small_snow, CC
 # G-N4-003
 車[くるま]は用意[ようい]し{てあります}。 | The car is ready. | ماشین آماده است. | tatoeba 650763 arihato, CK
 予約[よやく]し{てある}。 | I have a reservation. | رزرو کرده‌ام. | tatoeba 78990 KK_kaku_, CK
@@ -97,12 +97,12 @@
 英語[えいご]じゃなくてフランス語[ご]を勉強[べんきょう]する{ことにした}よ。 | I've decided to study French instead of English. | تصمیم گرفتم به‌جای انگلیسی فرانسوی بخوانم. | tatoeba 8547288 small_snow, CK
 高価[こうか]なものはいつもクレジットで買[か]う{ことにし}ている。 | I always buy expensive items on credit. | چیزهای گران را همیشه با کارت اعتباری می‌خرم. | tatoeba 173229 bunbuku, CK
 # G-N4-015
-面倒[めんどう]な{ことになる}よ。 | You'll get into trouble. | توی دردسر می‌افتی. | tatoeba 80195 bunbuku, CK
 私[わたし]は今夜[こんや]話[はな]す{ことになって}いる。 | I'm due to speak tonight. | قرار است امشب من صحبت کنم. | tatoeba 156898 bunbuku, CK
 いつ船[ふね]が出[で]る{ことになっ}てるの？ | When is the ship leaving? | قرار است کشتی کی حرکت کند؟ | tatoeba 4836737 Ako, ddnktr
+来週[らいしゅう]東京[とうきょう]に行[い]く{ことになっています}。 | I am supposed to go to Tokyo next week. | قرار است هفتهٔ آینده به توکیو بروم. | tatoeba 78617 mookeee, CN
 そこに行[い]くには、かなり歩[ある]く{ことになる}よ。 | You have to walk a long way to get there. | برای رسیدن به آنجا باید خیلی پیاده بروی. | tatoeba 9780631 bunbuku, CK
-どうしてそんな{ことになった}の？ | How did that happen? | چرا این‌طور شد؟ | tatoeba 11294717 small_snow, CK
-こんな{ことになる}なんて、思[おも]ってもみなかった。 | I never thought it would happen. | اصلاً فکرش را هم نمی‌کردم این‌طور بشود. | tatoeba 10541587 small_snow, CK
+私[わたし]たちは六月[ろくがつ]に結婚[けっこん]する{ことになっています}。 | We are to get married in June. | قرار است ماه ژوئن ازدواج کنیم. | tatoeba 166667 small_snow, CN
+車[くるま]が故障[こしょう]したため、歩[ある]いていく{ことになった}。 | The car broke down, so they had to walk. | ماشین خراب شد، برای همین قرار شد پیاده بروند. | tatoeba 10309067 bunbuku, CK
 # G-N4-016
 勉強[べんきょう]する{ために}来[き]てます。 | I come here to study. | برای درس خواندن آمده‌ام. | tatoeba 11118152 small_snow, carlosalberto
 勝[か]つ{ために}ここにいる。 | We're here to win. | اینجاییم که ببریم. | tatoeba 11299803 small_snow, CK
@@ -188,12 +188,12 @@
 このパンはオーブンから出[だ]してき{たばかり}です。 | This bread is fresh from the oven. | این نان تازه از فر درآمده. | tatoeba 3420087 e4zh1nmcz, CK
 もし食事[しょくじ]し{たばかり}なら泳[およ]がない方[ほう]がいいですよ。 | You'd better not swim if you've just eaten. | اگر تازه غذا خورده‌اید، بهتر است شنا نکنید. | tatoeba 193589 bunbuku, CK
 # G-N4-028
-{一[いち]日[にち]中[じゅう]}、雨[あめ]だった。 | It rained all day. | تمام روز باران می‌آمد. | tatoeba 11796810 bunbuku, Prophete
 {午前[ごぜん]中[ちゅう]に}電話[でんわ]しますね。 | I'll call you in the morning. | پیش از ظهر زنگ می‌زنم. | tatoeba 9032500 bunbuku, CK
-{一年中[いちねんじゅう]}雨[あめ]が多[おお]い。 | There's lots of rain all year. | تمام سال باران زیاد است. | tatoeba 190223 KK_kaku_, CK
 {今日[きょう]中[じゅう]に}これをやっとかなきゃ。 | I have to get this done today. | باید تا آخر امروز این را انجام بدهم. | tatoeba 11029466 small_snow, CK
+できれば{今日[きょう]中[じゅう]に}お願[ねが]いします。 | Please do that today if possible. | اگر می‌شود، لطفاً تا آخر امروز انجامش بدهید. | tatoeba 13847504 bunbuku, CK
 これからは、{午前[ごぜん]中[ちゅう]に}勉強[べんきょう]しようよ。 | From now on, let's study in the morning. | بیا از این به بعد پیش از ظهر درس بخوانیم. | tatoeba 10580043 small_snow, CK
-私[わたし]たちは{夏休[なつやす]み中[じゅう]}、ずっとそこでキャンプをした。 | We camped there through summer vacation. | تمام تعطیلات تابستان آنجا چادر زده بودیم. | tatoeba 166025 bunbuku, CK
+この調子[ちょうし]じゃ{今週[こんしゅう]中[ちゅう]に}終[お]わりそうにないね。 | At this rate, we're not likely to be done before the end of the week. | با این وضع، بعید است تا آخر این هفته تمام شود. | tatoeba 3808439 tommy_san, Dejo
+{夏休[なつやす]み中[ちゅう]に}アメリカへ行[い]こうと思[おも]っています。 | I'm thinking of going to the States during the summer vacation. | قصد دارم در طول تعطیلات تابستان به آمریکا بروم. | tatoeba 187160 small_snow, CK
 # G-N4-029
 ちょうど雨[あめ]も止[や]んだ{し}、行[い]けるね。 | The rain has just stopped. We can go. | باران هم که بند آمده، می‌توانیم برویم. | tatoeba 11924395 small_snow, sundown
 何[なに]も聞[き]こえない{し}、見[み]えない{し}。 | I can't hear or see anything. | نه چیزی می‌شنوم، نه چیزی می‌بینم. | tatoeba 11052849 small_snow, CK
