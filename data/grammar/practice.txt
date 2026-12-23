@@ -132,6 +132,14 @@ mistake: これ本[ほん]は | この本[ほん]は | これ stands alone. Befo
 build: これ / と / それ / が / 欲[ほ]しいです | I want this one and that one. | این و آن را می‌خواهم. | tatoeba 10983119 small_snow, CK
 also: それ / と / これ / が / 欲[ほ]しいです
 extra: この | この needs a noun after it. これ stands alone. | بعد از この باید اسم بیاید، ولی これ تنها می‌آید.
+map: {これ} | は | 水[みず] | です
+map-en: 1 This | 4 is | 3 water.
+map-fa: 1 این | 3 آب | 4 است.
+tag-en: 2 topic
+tag-fa: 2 موضوع
+ask: {あれ}は/駅[えき]です
+ask-en: That over there is the station | This here is the station | Which one is the station?
+ask-fa: آن که دورتر است ایستگاه است | این که اینجاست ایستگاه است | کدام یکی ایستگاه است؟
 
 # G-N5-007
 pair: これ | this | این | {この}本[ほん] | this book | این کتاب
@@ -149,6 +157,14 @@ form: どの本[ほん] | which book? | کدام کتاب؟
 mistake: このはりんごです | これはりんごです | この always needs a noun right after it. | بعد از この حتماً باید اسم بیاید.
 build: この / ジャケット / が / 欲[ほ]しいです | I want this jacket. | این کت را می‌خواهم. | tatoeba 7551825 Kitsuneko, CK
 extra: これ | これ stands alone. Before a noun you need この. | これ تنها می‌آید. قبل از اسم この لازم است.
+map: {この} | 本[ほん] | は | 安[やす]い | です
+map-en: 1 This | 2 book | 5 is | 4 cheap.
+map-fa: 1 این | 2 کتاب | 4 ارزان | 5 است.
+tag-en: 3 topic
+tag-fa: 3 موضوع
+ask: {その}かばんは/高[たか]いです
+ask-en: That bag near you is expensive | This bag near me is expensive | Which bag is expensive?
+ask-fa: آن کیف که نزدیک شماست گران است | این کیف که نزدیک من است گران است | کدام کیف گران است؟
 
 # G-N5-008
 pair: これ | this | این | {ここ} | here | اینجا
@@ -167,6 +183,14 @@ mistake: あこ | あそこ | ここ and そこ, but the far one is あそこ. |
 build: ここ / で / テレビ / を / 見[み]ましょう | Let's watch TV here. | بیایید اینجا تلویزیون ببینیم. | tatoeba 224651 bunbuku, CK
 also: テレビ / を / ここ / で / 見[み]ましょう
 extra: に | Where you do something takes で, not に. | جای انجام کار で می‌گیرد، نه に.
+map: 駅[えき] | は | {ここ} | です
+map-en: 1 The station | 4 is | 3 here.
+map-fa: 1 ایستگاه | 3 اینجا | 4 است.
+tag-en: 2 topic
+tag-fa: 2 موضوع
+ask: 学校[がっこう]は/{あそこ}です
+ask-en: The school is over there | The school is here | Where is the school?
+ask-fa: مدرسه آن طرف است | مدرسه اینجاست | مدرسه کجاست؟
 
 # G-N5-009
 pair: ここです | It's here | اینجاست | {どこ}ですか | Where is it? | کجاست؟
@@ -184,6 +208,14 @@ form: いくら | how much (money) | چند (قیمت)
 mistake: どこはパーティーですか | パーティーはどこですか | は never follows a question word. | は هیچ وقت بعد از کلمهٔ پرسشی نمی‌آید.
 build: このＴシャツ / は / いくら / ですか | How much is this T-shirt? | این تی‌شرت چند است؟ | tatoeba 224043 small_snow, CK
 extra: だれ | だれ asks about a person. For a price, ask いくら. | だれ دربارهٔ شخص می‌پرسد. برای قیمت می‌پرسیم いくら.
+map: これ | は | {いくら} | です | か
+map-en: 3 How much | 4 is | 1 this | 5 ?
+map-fa: 1 این | 3 چند | 4 است | 5 ؟
+tag-en: 2 topic
+tag-fa: 2 موضوع
+ask: コーヒーと/水[みず]と、/{どちら}が/いいですか
+ask-en: Which is better, coffee or water? | How much are the coffee and the water? | Where are the coffee and the water?
+ask-fa: قهوه بهتر است یا آب؟ | قهوه و آب چند است؟ | قهوه و آب کجاست؟
 
 # G-N5-010
 pair: 食[た]べます | eat | می‌خورم | 食[た]べ{ません} | don't eat | نمی‌خورم
@@ -202,6 +234,14 @@ mistake: きのう食[た]べます | きのう食[た]べました | Yesterday 
 build: 母[はは] / は / 毎朝[まいあさ] / 早[はや]く / 起[お]きます | My mother gets up early every morning. | مادرم هر روز صبح زود بیدار می‌شود. | tatoeba 11524865 bunbuku, CK
 also: 毎朝[まいあさ] / 母[はは] / は / 早[はや]く / 起[お]きます
 extra: 起[お]きました | ました is the past. A habit takes ます. | ました گذشته است. برای عادت ます می‌آید.
+map: 毎日[まいにち] | パン | を | 食[た]べ | {ます}
+map-en: 4 I eat | 2 bread | 1 every day.
+map-fa: 1 هر روز | 2 نان | 4 می‌خورم.
+tag-en: 3 object | 5 now or usually, polite
+tag-fa: 3 را (مفعول) | 5 زمان حال، مؤدبانه
+ask: きのう/肉[にく]を/食[た]べ{ませんでした}
+ask-en: I didn't eat meat yesterday | I ate meat yesterday | I don't eat meat
+ask-fa: دیروز گوشت نخوردم | دیروز گوشت خوردم | گوشت نمی‌خورم
 
 # G-N5-011
 pair: 本[ほん]＋読[よ]みます | book + read | کتاب + می‌خوانم | 本[ほん]{を}/読[よ]みます | I read a book | کتاب می‌خوانم
@@ -218,6 +258,14 @@ mistake: 水[みず]お飲[の]みます | 水[みず]を飲[の]みます | を
 build: 毎日[まいにち] / パン / を / 食[た]べます | I eat bread every day. | هر روز نان می‌خورم. | tatoeba 11594632 small_snow, CK
 also: パン / を / 毎日[まいにち] / 食[た]べます
 extra: に | に doesn't mark what you eat. That is を. | چیزی که می‌خورید に نمی‌گیرد، を می‌گیرد.
+map: 私[わたし] | は | 本[ほん] | {を} | 読[よ]みます
+map-en: 1 I | 5 read | 3 a book.
+map-fa: 1 من | 3 کتاب | 5 می‌خوانم.
+tag-en: 2 topic | 4 object
+tag-fa: 2 موضوع | 4 را (مفعول)
+ask: 父[ちち]は/車[くるま]{を}/買[か]いました
+ask-en: My father bought a car | My father came by car | My father has a car
+ask-fa: پدرم ماشین خرید | پدرم با ماشین آمد | پدرم ماشین دارد
 
 # G-N5-012
 pair: 七時[しちじ] | seven o'clock | ساعت هفت | 七時[しちじ]{に}/起[お]きます | I get up at seven | ساعت هفت بیدار می‌شوم
@@ -235,6 +283,13 @@ mistake: あしたに行[い]きます | あした行[い]きます | あした,
 build: 毎日[まいにち] / 何[なん]時[じ] / に / 起[お]きます / か | What time do you get up every day? | هر روز ساعت چند بیدار می‌شوید؟ | tatoeba 81297 bunbuku, CK
 also: 何[なん]時[じ] / に / 毎日[まいにち] / 起[お]きます / か
 extra: を | A clock time takes に, not を. | ساعت に می‌گیرد، نه を.
+map: 七時[しちじ] | {に} | 起[お]きます
+map-en: 3 I get up | 2 at | 1 seven.
+map-fa: 1 ساعت هفت | 3 بیدار می‌شوم.
+tag-fa: 2 زمان
+ask: 日曜日[にちようび]{に}/友[とも]だちに/会[あ]います
+ask-en: I'll meet a friend on Sunday | I'll meet friends until Sunday | I'll be free from Sunday
+ask-fa: یکشنبه دوستم را می‌بینم | تا یکشنبه دوستانم را می‌بینم | از یکشنبه وقتم آزاد است
 
 # G-N5-013
 pair: 九時[くじ]・五時[ごじ] | nine, five | نُه، پنج | 九時[くじ]{から}/五時[ごじ]{まで} | from nine to five | از نُه تا پنج
@@ -251,6 +306,12 @@ form: 何時[なんじ]まで | until what time? | تا ساعت چند؟
 mistake: から一時[いちじ] | 一時[いちじ]から | から and まで come after the time, not before it. | から و まで بعد از زمان می‌آیند، نه قبل از آن.
 build: 月曜日[げつようび] / から / 土曜日[どようび] / まで / 仕事[しごと]です | I work from Monday through Saturday. | از دوشنبه تا شنبه سر کار هستم. | tatoeba 10680241 small_snow, Ricardo14
 extra: に | に is one moment. A stretch of time is から…まで. | に یک زمان مشخص است. برای یک بازه から…まで می‌آید.
+map: 九時[くじ] | {から} | 五時[ごじ] | {まで} | 働[はたら]きます
+map-en: 5 I work | 2 from | 1 nine | 4 to | 3 five.
+map-fa: 2 از | 1 نه | 4 تا | 3 پنج | 5 کار می‌کنم.
+ask: 家[いえ]{から}/駅[えき]{まで}/歩[ある]きます
+ask-en: I walk from home to the station | I walk home from the station | I walk to a house near the station
+ask-fa: از خانه تا ایستگاه پیاده می‌روم | از ایستگاه تا خانه پیاده می‌روم | تا خانه‌ای نزدیک ایستگاه پیاده می‌روم
 
 # G-N5-014
 pair: 京都[きょうと] | Kyoto | کیوتو | 京都[きょうと]{へ}/行[い]きます | I go to Kyoto | به کیوتو می‌روم
@@ -268,6 +329,12 @@ mistake: 海[うみ]を行[い]きます | 海[うみ]へ行[い]きます | を
 build: 来年[らいねん] / 外国[がいこく] / へ / 行[い]きます | I will go abroad next year. | سال آینده به خارج می‌روم. | tatoeba 152388 KK_kaku_, CK
 also: 外国[がいこく] / へ / 来年[らいねん] / 行[い]きます
 extra: を | The place you are going to takes へ or に, not を. | مقصد へ یا に می‌گیرد، نه を.
+map: 明日[あした] | 京都[きょうと] | {へ} | 行[い]きます
+map-en: 4 I'm going | 3 to | 2 Kyoto | 1 tomorrow.
+map-fa: 1 فردا | 3 به | 2 کیوتو | 4 می‌روم.
+ask: 父[ちち]は/会社[かいしゃ]{へ}/行[い]きました
+ask-en: My father went to the office | My father came from the office | My father works at the office
+ask-fa: پدرم به شرکت رفت | پدرم از شرکت آمد | پدرم در شرکت کار می‌کند
 
 # G-N5-015
 pair: 食[た]べます | eat | می‌خورم | 食[た]べ{に/行[い]きます} | go to eat | می‌روم غذا بخورم
@@ -284,6 +351,14 @@ form: 買[か]い物[もの]に行[い]きます | go shopping | می‌روم �
 mistake: 食[た]べますに行[い]きます | 食[た]べに行[い]きます | ます always goes away before に. | قبل از に، همیشه ます حذف می‌شود.
 build: 映画[えいが] / を / 見[み] / に / 行[い]きません / か | How about going to the movies? | می‌آیید برویم سینما فیلم ببینیم؟ | tatoeba 189297 bunbuku, CK
 extra: 見[み]る | Before に行く, 見ます loses its ます: 見に. | قبل از に行く، ますِ فعل می‌افتد: 見に.
+map: 魚[さかな] | を | 買[か]い | {に} | 行[い]きます
+map-en: 5 I'm going | 4 to | 3 buy | 1 fish.
+map-fa: 5 می‌روم | 1 ماهی | 3 بخرم.
+tag-en: 2 object
+tag-fa: 2 را (مفعول) | 4 برای
+ask: 日本[にほん]へ/遊[あそ]び{に}/来[き]ました
+ask-en: I came to Japan to have fun | I had fun and left Japan | I want to go to Japan
+ask-fa: برای تفریح به ژاپن آمدم | تفریح کردم و از ژاپن رفتم | می‌خواهم به ژاپن بروم
 
 # G-N5-016
 pair: 本[ほん] | book | کتاب | 本[ほん]{が/あります} | There is a book | کتابی هست
@@ -301,6 +376,14 @@ mistake: ねこがあります | ねこがいます | A cat is alive, so いま�
 build: 木[き] / の / 下[した] / に / ベンチ / が / あります | There is a bench under the tree. | زیر درخت یک نیمکت هست. | tatoeba 80128 small_snow, adjusting
 also: ベンチ / が / 木[き] / の / 下[した] / に / あります
 extra: います | います is for people and animals. A bench takes あります. | います برای آدم و حیوان است. نیمکت あります می‌گیرد.
+map: 部屋[へや] | {に} | ねこ | が | {います}
+map-en: 5 There is | 3 a cat | 2 in | 1 the room.
+map-fa: 2 در | 1 اتاق | 3 گربه‌ای | 5 هست.
+tag-en: 4 subject
+tag-fa: 4 فاعل
+ask: 駅[えき]の前[まえ]{に}/銀行[ぎんこう]が/{あります}
+ask-en: There is a bank in front of the station | There is a bank behind the station | I go to the bank in front of the station
+ask-fa: روبه‌روی ایستگاه یک بانک هست | پشت ایستگاه یک بانک هست | به بانکِ روبه‌روی ایستگاه می‌روم
 
 # G-N5-017
 pair: 家[いえ]＋食[た]べます | home + eat | خانه + می‌خورم | 家[いえ]{で}/食[た]べます | I eat at home | در خانه غذا می‌خورم
@@ -318,6 +401,14 @@ build: 私[わたし]たち / は / 学校[がっこう] / で / 英語[えい�
 also: 私[わたし]たち / は / 英語[えいご] / を / 学校[がっこう] / で / 習[なら]います
 also: 学校[がっこう] / で / 私[わたし]たち / は / 英語[えいご] / を / 習[なら]います
 extra: に | に is where something is. Where you do something is で. | に جای بودن را نشان می‌دهد. جای انجام کار で می‌گیرد.
+map: 図書館[としょかん] | {で} | 本[ほん] | を | 読[よ]みます
+map-en: 5 I read | 3 a book | 2 in | 1 the library.
+map-fa: 2 در | 1 کتابخانه | 3 کتاب | 5 می‌خوانم.
+tag-en: 4 object
+tag-fa: 4 را (مفعول)
+ask: 公園[こうえん]{で}/昼[ひる]ご飯[はん]を/食[た]べました
+ask-en: I had lunch in the park | I went to the park after lunch | I bought lunch for the park
+ask-fa: ناهار را در پارک خوردم | بعد از ناهار به پارک رفتم | برای پارک ناهار خریدم
 
 # G-N5-018
 pair: バス＋行[い]きます | bus + go | اتوبوس + می‌روم | バス{で}/行[い]きます | I go by bus | با اتوبوس می‌روم
@@ -335,6 +426,12 @@ build: 父[ちち] / は / 車[くるま] / で / 仕事[しごと] / に / 行[
 also: 父[ちち] / は / 仕事[しごと] / に / 車[くるま] / で / 行[い]きます
 also: 車[くるま] / で / 父[ちち] / は / 仕事[しごと] / に / 行[い]きます
 extra: を | The tool or the vehicle takes で, not を. | وسیله で می‌گیرد، نه を.
+map: 電車[でんしゃ] | {で} | 会社[かいしゃ] | へ | 行[い]きます
+map-en: 5 I go | 4 to | 3 work | 2 by | 1 train.
+map-fa: 2 با | 1 قطار | 4 به | 3 شرکت | 5 می‌روم.
+ask: 日本語[にほんご]{で}/手紙[てがみ]を/書[か]きました
+ask-en: I wrote a letter in Japanese | I wrote a letter to Japan | I read a letter from Japan
+ask-fa: به ژاپنی نامه نوشتم | به ژاپن نامه نوشتم | نامه‌ای از ژاپن خواندم
 
 # G-N5-019
 pair: 友[とも]だち | friend | دوست | 友[とも]だち{と}/話[はな]します | I talk with a friend | با دوستم حرف می‌زنم
@@ -352,6 +449,12 @@ mistake: ひとりと行[い]きます | ひとりで行[い]きます | Alone i
 build: 明日[あした] / 誰[だれ] / と / 会[あ]います / か | Who will you see tomorrow? | فردا با چه کسی قرار دارید؟ | tatoeba 10917202 Kaede, CK
 also: 誰[だれ] / と / 明日[あした] / 会[あ]います / か
 extra: を | 会う never takes を. With a person it takes と or に. | 会う هیچ‌وقت を نمی‌گیرد. برای شخص と یا に می‌آید.
+map: 友[とも]だち | {と} | 海[うみ] | へ | 行[い]きました
+map-en: 5 I went | 4 to | 3 the sea | 2 with | 1 a friend.
+map-fa: 2 با | 1 دوستم | 4 به | 3 دریا | 5 رفتم.
+ask: 母[はは]{と}/料理[りょうり]を/作[つく]りました
+ask-en: I cooked with my mother | I cooked for my mother | My mother cooked for me
+ask-fa: با مادرم آشپزی کردم | برای مادرم آشپزی کردم | مادرم برای من آشپزی کرد
 
 # G-N5-020
 pair: 道[みち]＋歩[ある]きます | street + walk | خیابان + راه می‌روم | 道[みち]{を}/歩[ある]きます | I walk along the street | در خیابان راه می‌روم
@@ -369,6 +472,12 @@ mistake: 道[みち]に歩[ある]きます | 道[みち]を歩[ある]きます
 build: 七[しち]時[じ] / に / 家[いえ] / を / 出[で]ます | I leave home at seven o'clock. | ساعت هفت از خانه بیرون می‌آیم. | tatoeba 10982398 small_snow, Winter
 also: 家[いえ] / を / 七[しち]時[じ] / に / 出[で]ます
 extra: で | で is where you do something. The place you leave takes を. | で جای انجام کار است. جایی که ترک می‌کنید を می‌گیرد.
+map: 公園[こうえん] | {を} | 歩[ある]きます
+map-en: 3 I walk | 2 through | 1 the park.
+map-fa: 2 در | 1 پارک | 3 قدم می‌زنم.
+ask: 八時[はちじ]に/家[いえ]{を}/出[で]ます
+ask-en: I leave home at eight | I get home at eight | I am at home until eight
+ask-fa: ساعت هشت از خانه بیرون می‌روم | ساعت هشت به خانه می‌رسم | تا ساعت هشت در خانه هستم
 
 # G-N5-021
 pair: だれ | who | چه کسی | だれ{が}/来[き]ますか | Who is coming? | چه کسی می‌آید؟
@@ -386,6 +495,14 @@ mistake: だれは食[た]べましたか | だれが食[た]べましたか | A
 build: 何[なに] / が / そこ / に / あります / か | What is over there? | آنجا چه چیزی هست؟ | tatoeba 188095 bunbuku, CK
 also: そこ / に / 何[なに] / が / あります / か
 extra: を | あります takes が for the thing that is there, not を. | با あります، چیزی که وجود دارد が می‌گیرد، نه を.
+map: だれ | {が} | 来[き]ました | か
+map-en: 1 Who | 3 came | 4 ?
+map-fa: 1 چه کسی | 3 آمد | 4 ؟
+tag-en: 2 the one who did it
+tag-fa: 2 فاعل
+ask: 「だれ{が}/この本[ほん]を/買[か]いましたか」/「私[わたし]{が}/買[か]いました」
+ask-en: “Who bought this book?” “I did.” | “What did you buy?” “This book.” | “Whose book is this?” “It's mine.”
+ask-fa: «چه کسی این کتاب را خرید؟» «من خریدم.» | «چه خریدید؟» «این کتاب را.» | «این کتاب مال کیست؟» «مال من است.»
 
 # G-N5-022
 pair: 肉[にく]を/食[た]べません | I don't eat meat | گوشت نمی‌خورم | 肉[にく]{は}/食[た]べません | Meat, I don't eat (but other things, yes) | گوشت نمی‌خورم (ولی چیزهای دیگر چرا)
@@ -401,6 +518,14 @@ form: 野菜[やさい]は食[た]べません | Vegetables, no | سبزیجات
 mistake: 野菜[やさい]をは | 野菜[やさい]は | は pushes を out. They never stand together. | با آمدن は، حرف を حذف می‌شود و کنار هم نمی‌آیند.
 build: 朝[あさ]は / 雨[あめ]でしたが、 / 今[いま]は / 晴[は]れています | It was raining this morning, but now it's sunny. | صبح باران می‌آمد، ولی الان آفتابی است. | tatoeba 10984944 small_snow, CK
 extra: 今[いま]を | Two things set against each other both take は. | دو چیزی که مقابل هم قرار می‌گیرند، هر دو は می‌گیرند.
+map: 肉[にく] | {は} | 食[た]べます | が、 | 魚[さかな] | {は} | 食[た]べません
+map-en: 3 I eat | 1 meat, | 4 but | 7 I don't eat | 5 fish.
+map-fa: 1 گوشت | 3 می‌خورم، | 4 ولی | 5 ماهی | 7 نمی‌خورم.
+tag-en: 2 this one, yes | 6 that one, no
+tag-fa: 2 این یکی بله | 6 آن یکی نه
+ask: 犬[いぬ]{は}/いますが、/ねこ{は}/いません
+ask-en: I have a dog but not a cat | I have a dog and a cat | I have a cat but not a dog
+ask-fa: سگ دارم، ولی گربه ندارم | هم سگ دارم، هم گربه | گربه دارم، ولی سگ ندارم
 
 # G-N5-023
 pair: 日本[にほん]に | in Japan | در ژاپن | 日本[にほん]{にも} | in Japan too | در ژاپن هم
@@ -417,6 +542,14 @@ form: 家[いえ]では | at home (but not elsewhere) | در خانه (ولی ن
 mistake: 日本[にほん]もに | 日本[にほん]にも | に stays next to the noun. も comes last. | に به اسم می‌چسبد و も بعد از آن می‌آید.
 build: 大学[だいがく] / に / は / 食堂[しょくどう] / が / あります | The university has a cafeteria. | دانشگاه غذاخوری دارد. | tatoeba 13083038 small_snow, shekitten
 extra: を | あります takes が for the thing that is there, not を. | با あります، چیزی که وجود دارد が می‌گیرد، نه を.
+map: この | 町[まち] | {には} | 駅[えき] | が | あります
+map-en: 6 There is | 4 a station | 3 in | 1 this | 2 town.
+map-fa: 3 در | 1 این | 2 شهر | 4 ایستگاهی | 6 هست.
+tag-en: 5 subject
+tag-fa: 5 فاعل
+ask: 私[わたし]は/京都[きょうと]{にも}/行[い]きました
+ask-en: I went to Kyoto too | I went only to Kyoto | I didn't go to Kyoto
+ask-fa: به کیوتو هم رفتم | فقط به کیوتو رفتم | به کیوتو نرفتم
 
 # G-N5-024
 pair: パン＋たまご | bread + egg | نان + تخم‌مرغ | パン{と}たまご | bread and eggs | نان و تخم‌مرغ
@@ -434,6 +567,14 @@ mistake: 食[た]べますと飲[の]みます | 食[た]べて、飲[の]みま
 build: 姉[あね] / と / 弟[おとうと] / が / います | I have a sister and a brother. | یک خواهر بزرگ‌تر و یک برادر کوچک‌تر دارم. | tatoeba 11047968 small_snow, CK
 also: 弟[おとうと] / と / 姉[あね] / が / います
 extra: あります | People take います, not あります. | آدم‌ها います می‌گیرند، نه あります.
+map: パン | {と} | 卵[たまご] | を | 買[か]いました
+map-en: 5 I bought | 1 bread | 2 and | 3 eggs.
+map-fa: 1 نان | 2 و | 3 تخم‌مرغ | 5 خریدم.
+tag-en: 4 object
+tag-fa: 4 را (مفعول)
+ask: かばんに/本[ほん]{や}/ペンが/あります
+ask-en: There are books, pens and other things in the bag | There are only a book and a pen in the bag | There is a book or a pen in the bag
+ask-fa: در کیف کتاب و خودکار و چیزهای دیگر هست | در کیف فقط کتاب و خودکار هست | در کیف یا کتاب هست یا خودکار
 
 # G-N5-025
 pair: バス・電車[でんしゃ] | bus, train | اتوبوس، قطار | バス{か}電車[でんしゃ] | bus or train | اتوبوس یا قطار
@@ -450,6 +591,13 @@ mistake: 魚[さかな]またラーメン | 魚[さかな]かラーメン | ま�
 build: 紅茶[こうちゃ] / か / コーヒー / を / お願[ねが]いします | I'd like to drink some tea or coffee. | لطفاً چای یا قهوه بدهید. | tatoeba 9547057 bunbuku, CK
 also: コーヒー / か / 紅茶[こうちゃ] / を / お願[ねが]いします
 extra: と | と is “and”: you would get both. “Or” is か. | と یعنی «و»، یعنی هر دو را می‌خواهید. «یا» می‌شود か.
+map: 土曜日[どようび] | {か} | 日曜日[にちようび] | に | 行[い]きます
+map-en: 5 I'll go | 4 on | 1 Saturday | 2 or | 3 Sunday.
+map-fa: 1 شنبه | 2 یا | 3 یکشنبه | 5 می‌روم.
+tag-fa: 4 زمان
+ask: バス{か}/電車[でんしゃ]で/行[い]きます
+ask-en: I'll go by bus or by train | I'll go by bus and then by train | I'll go by bus, not by train
+ask-fa: با اتوبوس یا قطار می‌روم | با اتوبوس و بعد با قطار می‌روم | با اتوبوس می‌روم، نه با قطار
 
 # G-N5-026
 pair: 高[たか]いです | It's expensive | گران است | 高[たか]{くない}です | It isn't expensive | گران نیست
@@ -467,6 +615,14 @@ form: 辛[から]くなかったです | wasn't spicy | تند نبود
 mistake: 辛[から]いじゃありません | 辛[から]くないです | じゃありません is for nouns. い-words take くない. | じゃありません برای اسم‌هاست. صفت‌های い با くない می‌آیند.
 build: 冬休[ふゆやす]み / は / 楽[たの]しかった / です / か | Did you enjoy your winter holidays? | تعطیلات زمستان خوش گذشت؟ | tatoeba 124340 bunbuku, CK
 extra: 楽[たの]しい | The holidays are over, so い becomes かった. | تعطیلات تمام شده، پس い می‌شود かった.
+map: この | 本[ほん] | は | 高[たか] | {くない} | です
+map-en: 1 This | 2 book | 6 is | 5 not | 4 expensive.
+map-fa: 1 این | 2 کتاب | 4 گران | 5 نیست.
+tag-en: 3 topic
+tag-fa: 3 موضوع | 6 مؤدبانه
+ask: きのうは/寒[さむ]{かった}です
+ask-en: It was cold yesterday | It wasn't cold yesterday | It will be cold tomorrow
+ask-fa: دیروز هوا سرد بود | دیروز هوا سرد نبود | فردا هوا سرد می‌شود
 
 # G-N5-027
 pair: 静[しず]か＋町[まち] | quiet + town | آرام + شهر | 静[しず]か{な}町[まち] | a quiet town | شهرِ آرام
@@ -483,6 +639,14 @@ form: 村[むら]は静[しず]かです | The village is quiet (no な) | رو�
 mistake: 小[ちい]さいな村[むら] | 小[ちい]さい村[むら] | い-words never take な. | صفت‌های い هیچ وقت な نمی‌گیرند.
 build: ここ / は / とても / にぎやか / な / 所[ところ] / です | This is a very lively place. | اینجا جای خیلی شلوغ و پرجنب‌وجوشی است. | tatoeba 10901899 small_snow, CK
 extra: の | にぎやか is a な-adjective, so it takes な before a noun. | にぎやか صفت な است، پس قبل از اسم な می‌گیرد.
+map: ここ | は | 静[しず]か | {な} | 町[まち] | です
+map-en: 1 This | 6 is | 3 a quiet | 5 town.
+map-fa: 1 اینجا | 5 شهرِ | 3 آرامی | 6 است.
+tag-en: 2 topic | 4 joins the word to the noun
+tag-fa: 2 موضوع | 4 صفت را به اسم وصل می‌کند
+ask: きれい{な}/花[はな]を/買[か]いました
+ask-en: I bought pretty flowers | The flowers I saw were pretty | I bought flowers for a pretty room
+ask-fa: گل‌های قشنگی خریدم | گل‌هایی که دیدم قشنگ بودند | برای اتاقی قشنگ گل خریدم
 
 # G-N5-028
 pair: 静[しず]か | quiet | آرام | 静[しず]か{に}/話[はな]します | speak quietly | آرام حرف می‌زنم
@@ -500,6 +664,14 @@ mistake: 早[はや]いに起[お]きます | 早[はや]く起[お]きます | 
 build: マイク / は / 日本語[にほんご] / を / 上手[じょうず]に / 話[はな]します | Mike speaks good Japanese. | مایک خوب ژاپنی حرف می‌زند. | tatoeba 8555412 e4zh1nmcz, CN
 also: マイク / は / 上手[じょうず]に / 日本語[にほんご] / を / 話[はな]します
 extra: 上手[じょうず] | Before a verb, 上手 needs に. | قبل از فعل، 上手 به に نیاز دارد.
+map: 今日[きょう] | は | 早[はや] | {く} | 起[お]きました
+map-en: 5 I got up | 3 early | 1 today.
+map-fa: 1 امروز | 3 زود | 5 بیدار شدم.
+tag-en: 2 topic | 4 says how it was done
+tag-fa: 2 موضوع | 4 چطور انجام شد
+ask: 部屋[へや]で/静[しず]か{に}/本[ほん]を/読[よ]みます
+ask-en: I read quietly in my room | I read in a quiet room | My room is quiet when I read
+ask-fa: در اتاقم آرام و بی‌صدا کتاب می‌خوانم | در اتاقی آرام کتاب می‌خوانم | وقتی کتاب می‌خوانم، اتاقم آرام است
 
 # G-N5-029
 pair: 赤[あか]いかさ | a red umbrella | چترِ قرمز | 赤[あか]い{の} | the red one | قرمزه
@@ -516,6 +688,14 @@ form: わたしの | mine | مالِ من
 mistake: 小[ちい]さいのかさ | 小[ちい]さいかさ | の replaces the noun. Don't use both. | の جای اسم را می‌گیرد. هر دو را با هم نیاورید.
 build: もう少[すこ]し / 小[ちい]さい / の / は / あります / か | Do you have one a little smaller? | یک کم کوچک‌ترش را دارید؟ | tatoeba 194094 small_snow, CK
 extra: な | い-adjectives take の directly: 小さいの. | صفت‌های い مستقیم の می‌گیرند: 小さいの.
+map: 赤[あか]い | {の} | を | ください
+map-en: 4 Please give me | 1 the red | 2 one.
+map-fa: 2 آن یکی را که | 1 قرمز است | 4 لطفاً بدهید.
+tag-en: 3 object
+tag-fa: 3 را (مفعول)
+ask: もっと/小[ちい]さい{の}は/ありますか
+ask-en: Do you have a smaller one? | Do you have something small to eat? | Is this one too small?
+ask-fa: کوچک‌ترش را دارید؟ | یک خوراکی کوچک دارید؟ | این یکی زیادی کوچک است؟
 
 # G-N5-030
 pair: わたし＋/魚[さかな]＋/好[す]き | I + fish + like | من + ماهی + دوست داشتن | わたし{は}/魚[さかな]{が}/好[す]きです | I like fish | من ماهی دوست دارم
@@ -532,6 +712,14 @@ form: 日本語[にほんご]がわかります | I understand Japanese | ژاپ
 mistake: 魚[さかな]を好[す]きです | 魚[さかな]が好[す]きです | 好き describes, it isn't an action. So が, not を. | 好き صفت است، نه فعل؛ پس が می‌آید، نه を.
 build: この国[くに] / は / 雨[あめ] / が / 少[すく]ないです | Rain is scarce in this country. | در این کشور باران کم می‌بارد. | tatoeba 10177319 small_snow, CK
 extra: を | 少ない only describes, so what it describes takes が. | 少ない فقط توصیف می‌کند، پس چیزی که توصیف می‌شود が می‌گیرد.
+map: 兄[あに] | {は} | 背[せ] | {が} | 高[たか]い | です
+map-en: 1 My older brother | 6 is | 5 tall.
+map-fa: 1 برادر بزرگم | 3 قدش | 5 بلند | 6 است.
+tag-en: 2 who we talk about | 3 height | 4 the part we describe
+tag-fa: 2 دربارهٔ چه کسی | 4 بخشی که توصیف می‌شود
+ask: 妹[いもうと]{は}/目[め]{が}/大[おお]きいです
+ask-en: My younger sister has big eyes | My younger sister has big shoes | My younger sister is looking at something big
+ask-fa: خواهر کوچکم چشم‌های درشتی دارد | خواهر کوچکم کفش‌های بزرگی دارد | خواهر کوچکم به چیز بزرگی نگاه می‌کند
 
 # G-N5-031
 pair: 水[みず] | water | آب | 水[みず]{がほしい}です | I want water | آب می‌خواهم
@@ -548,6 +736,14 @@ form: 魚[さかな]がほしかったです | I wanted a fish | ماهی می�
 mistake: 食[た]べるがほしいです | 食[た]べたいです | ほしい is for things. To want to do something, use たい. | ほしい برای چیزهاست. برای «خواستنِ انجام کاری»، たい بگویید.
 build: 何[なに]か / 飲[の]み物[もの] / が / ほしい / のですが | I'd like something to drink. | یک نوشیدنی می‌خواستم. | tatoeba 188055 bunbuku, human600
 extra: を | The thing you want takes が with ほしい. | با ほしい، چیزی که می‌خواهید が می‌گیرد.
+map: 新[あたら]しい | 車[くるま] | {が} | {ほしい} | です
+map-en: 4 I want | 1 a new | 2 car.
+map-fa: 2 ماشینِ | 1 نو | 4 می‌خواهم.
+tag-en: 3 marks what you want | 5 polite
+tag-fa: 3 چیزی که می‌خواهید | 5 مؤدبانه
+ask: 冷[つめ]たい/水[みず]{がほしい}です
+ask-en: I want cold water | The cold water is good | I have cold water
+ask-fa: آب خنک می‌خواهم | آب خنک خوب است | آب خنک دارم
 
 # G-N5-032
 pair: 食[た]べます | eat | می‌خورم | 食[た]べ{たい}です | I want to eat | می‌خواهم بخورم
@@ -565,6 +761,14 @@ form: 食[た]べたい！ | I want to eat! (to friends) | می‌خوام بخ�
 mistake: 食[た]べたいますか | 食[た]べたいですか | たい works like an い-word: it takes です, not ます. | たい مثل صفت い است و با です می‌آید، نه ます.
 build: 日本[にほん]の / 音楽[おんがく] / を / 聞[き]きたい / です | I want to listen to Japanese music. | می‌خواهم موسیقی ژاپنی گوش بدهم. | tatoeba 10901845 small_snow, CK
 extra: 聞[き]きます | 聞きます says you do it. To say you want to, change ます to たい. | 聞きます یعنی گوش می‌دهم. برای «می‌خواهم» ます را به たい تبدیل کنید.
+map: 日本[にほん] | へ | 行[い]き | {たい} | です
+map-en: 4 I want to | 3 go | 2 to | 1 Japan.
+map-fa: 4 می‌خواهم | 2 به | 1 ژاپن | 3 بروم.
+tag-en: 5 polite
+tag-fa: 5 مؤدبانه
+ask: この映画[えいが]を/見[み]{たい}です
+ask-en: I want to see this film | I saw this film | I like this film
+ask-fa: می‌خواهم این فیلم را ببینم | این فیلم را دیدم | از این فیلم خوشم می‌آید
 
 # G-N5-033
 pair: 見[み]ます | watch | می‌بینم | 見[み]{ませんか} | Would you like to watch? | دوست دارید ببینیم؟
@@ -582,6 +786,14 @@ form: すみません、ちょっと… | Sorry, it's a bit… (a kind no) | ب�
 mistake: 行[い]きますか | 行[い]きませんか | 行きますか only asks about a plan. To invite, use ませんか. | با 行きますか فقط برنامه‌اش را می‌پرسید. برای دعوت، ませんか بگویید.
 build: 今日[きょう]の / 午後[ごご] / テニス / を / しません / か | Would you like to play tennis this afternoon? | امروز بعدازظهر تنیس بازی کنیم؟ | tatoeba 171942 KK_kaku_, CK
 extra: しました | しました is about the past. An invitation is ませんか. | しました دربارهٔ گذشته است. دعوت با ませんか است.
+map: いっしょに | お茶[ちゃ] | を | 飲[の]み | {ませんか}
+map-en: 5 Would you like to | 4 drink | 2 tea | 1 together?
+map-fa: 5 نمی‌خواهید | 1 با هم | 2 چای | 4 بنوشیم؟
+tag-en: 3 object
+tag-fa: 3 را (مفعول)
+ask: 明日[あした]/海[うみ]へ/行[い]き{ませんか}
+ask-en: Won't you come to the sea with me tomorrow? | Didn't you go to the sea? | You mustn't go to the sea tomorrow
+ask-fa: نمی‌خواهید فردا با هم به دریا برویم؟ | به دریا نرفتید؟ | فردا نباید به دریا بروید
 
 # G-N5-034
 pair: 行[い]きます | go | می‌روم | 行[い]き{ましょう} | Let's go | بیایید برویم
@@ -599,6 +811,12 @@ form: 行[い]こう！ | Let's go! (to friends) | بزن بریم! (خودما�
 mistake: 行[い]くましょう | 行[い]きましょう | ましょう comes from the ます form: 行きます. | ましょう از شکل ます ساخته می‌شود: 行きます.
 build: ラーメン / を / 食[た]べ / に / 行[い]きましょう | Let's go for some ramen. | بیایید برویم رامن بخوریم. | tatoeba 9582956 small_snow, DJ_Saidez
 extra: 食[た]べる | Before に行く the verb loses its ます: 食べに. | قبل از に行く، ますِ فعل می‌افتد: 食べに.
+map: 少[すこ]し | 休[やす]み | {ましょう}
+map-en: 3 Let's | 2 rest | 1 a little.
+map-fa: 3 بیایید | 1 کمی | 2 استراحت کنیم.
+ask: 駅[えき]まで/歩[ある]き{ましょう}
+ask-en: Let's walk to the station | I walked to the station | I want to walk to the station
+ask-fa: بیایید تا ایستگاه پیاده برویم | تا ایستگاه پیاده رفتم | می‌خواهم تا ایستگاه پیاده بروم
 
 # G-N5-035
 pair: 水[みず] | water | آب | 水[みず]{をください} | Water, please | لطفاً آب بدهید
@@ -616,6 +834,12 @@ mistake: 二[ふた]つをお茶[ちゃ]ください | お茶[ちゃ]を二[ふ�
 build: もう少[すこ]し / パン / を / ください | Please give me some more bread. | لطفاً یک کم دیگر نان بدهید. | tatoeba 194130 small_snow, CK
 also: パン / を / もう少[すこ]し / ください
 extra: が | The thing you ask for takes を before ください. | قبل از ください، چیزی که می‌خواهید を می‌گیرد.
+map: 水[みず] | {をください}
+map-en: 2 Please give me | 1 some water.
+map-fa: 1 آب | 2 بدهید، لطفاً.
+ask: りんご{を}/三[みっ]つ{ください}
+ask-en: Three apples, please | I ate three apples | Do you have three apples?
+ask-fa: لطفاً سه تا سیب بدهید | سه تا سیب خوردم | سه تا سیب دارید؟
 
 # G-N5-036
 pair: 起[お]きます | get up | بیدار می‌شوم | 起[お]き{て}、/食[た]べます | get up and eat | بیدار می‌شوم و غذا می‌خورم
@@ -634,6 +858,14 @@ form: 書[か]きます → 書[か]いて・/行[い]きます → 行[い]っ�
 mistake: 食[た]べますて | 食[た]べて | ます goes away first. | اول ます حذف می‌شود.
 build: 冬[ふゆ]が / 終[お]わって、 / 春[はる]が / 来[き]ました | After winter came spring. | زمستان تمام شد و بهار آمد. | tatoeba 124385 small_snow, AlanF_US
 extra: 終[お]わった | To go on to the next action, use the て form. | برای وصل کردن به کار بعدی شکل て لازم است.
+map: 朝[あさ] | 起[お]き | {て、} | 水[みず] | を | 飲[の]みます
+map-en: 1 In the morning | 2 I get up | 3 and | 6 drink | 4 water.
+map-fa: 1 صبح | 2 بیدار می‌شوم | 3 و بعد | 4 آب | 6 می‌نوشم.
+tag-en: 5 object
+tag-fa: 5 را (مفعول)
+ask: 店[みせ]へ/行[い]っ{て}、/パンを/買[か]いました
+ask-en: I went to a shop and bought bread | I bought bread and went home | I went to a shop, but there was no bread
+ask-fa: به مغازه رفتم و نان خریدم | نان خریدم و به خانه رفتم | به مغازه رفتم، ولی نان نبود
 
 # G-N5-037
 pair: 食[た]べます | eat | می‌خورم | 食[た]べ{て/ください} | please eat | لطفاً بخورید
@@ -650,6 +882,13 @@ form: 待[ま]ってくださいませんか | Could you please wait? (more poli
 mistake: 待[ま]ちてください | 待[ま]ってください | ち, り and い become っ before て. | قبل از て، حرف‌های ち، り و い می‌شوند っ.
 build: この本[ほん] / を / 読[よ]んで / ください | Please read this book. | لطفاً این کتاب را بخوانید. | tatoeba 12749014 small_snow, MarlonX19
 extra: 読[よ]みて | 読みます becomes 読んで. み turns into ん. | 読みます می‌شود 読んで. حرف み به ん تبدیل می‌شود.
+map: 名前[なまえ] | を | 書[か]い | {てください}
+map-en: 4 Please | 3 write | 1 your name.
+map-fa: 4 لطفاً | 1 اسمتان | 2 را | 3 بنویسید.
+tag-en: 2 object
+ask: ここで/待[ま]っ{てください}
+ask-en: Please wait here | I'm waiting here | You can wait here
+ask-fa: لطفاً اینجا منتظر بمانید | اینجا منتظرم | می‌توانید اینجا منتظر بمانید
 
 # G-N5-038
 pair: 食[た]べます | eat | می‌خورم | 食[た]べ{ないで/ください} | please don't eat | لطفاً نخورید
@@ -667,6 +906,14 @@ form: 言[い]います → 言[い]わない | say (い → わ) | گفتن (�
 mistake: 食[た]べなくてください | 食[た]べないでください | It is ないで, not なくて. | درستش ないで است، نه なくて.
 build: それ / は / 飲[の]まない / で / ください | Don't drink that. | لطفاً آن را ننوشید. | tatoeba 2040869 bunbuku, CK
 extra: 飲[の]んで | 飲んでください asks someone to drink. “Don't” is 飲まないで. | 飲んでください یعنی بنوشید. «ننوشید» می‌شود 飲まないで.
+map: ここ | で | 食[た]べ | {ないでください}
+map-en: 4 Please don't | 3 eat | 1 here.
+map-fa: 4 لطفاً | 1 اینجا | 3 چیزی نخورید.
+tag-en: 2 place of the action
+tag-fa: 2 جای انجام کار
+ask: 窓[まど]を/開[あ]け{ないでください}
+ask-en: Please don't open the window | Please open the window | The window doesn't open
+ask-fa: لطفاً پنجره را باز نکنید | لطفاً پنجره را باز کنید | پنجره باز نمی‌شود
 
 # G-N5-039
 pair: 食[た]べます | eat | می‌خورم | 食[た]べ{て/います} | am eating | دارم می‌خورم
@@ -684,6 +931,14 @@ form: 食[た]べてる | am eating (spoken, to friends) | دارم می‌خو�
 mistake: 食[た]べています人[ひと] | 食[た]べている人[ひと] | Before a noun, use the plain form いる. | قبل از اسم، شکل ساده یعنی いる می‌آید.
 build: 鳥[とり] / が / 水[みず] / を / 飲[の]んで / います | The bird is drinking water. | پرنده دارد آب می‌خورد. | tatoeba 10961081 bunbuku, CK
 extra: あります | “Be doing” is て + います, never あります here. | «دارد انجام می‌دهد» می‌شود て + います، نه あります.
+map: 今[いま] | 本[ほん] | を | 読[よ]ん | {でいます}
+map-en: 5 I'm | 4 reading | 2 a book | 1 now.
+map-fa: 1 الان | 5 دارم | 2 کتاب | 4 می‌خوانم.
+tag-en: 3 object
+tag-fa: 3 را (مفعول)
+ask: 母[はは]は/今[いま]、/電話[でんわ]し{ています}
+ask-en: My mother is on the phone now | My mother phoned a moment ago | My mother wants to phone now
+ask-fa: مادرم الان دارد تلفنی حرف می‌زند | مادرم کمی پیش تلفن زد | مادرم الان می‌خواهد تلفن بزند
 
 # G-N5-040
 pair: 食[た]べます | eat | می‌خورم | 食[た]べ{ても/いいですか} | May I eat? | می‌توانم بخورم؟
@@ -700,6 +955,14 @@ form: 食[た]べてもいい？ | Can I eat? (to friends) | بخورم؟ (خو�
 mistake: 座[すわ]るもいいですか | 座[すわ]ってもいいですか | もいい follows the て form, not the dictionary form. | もいい بعد از شکل て می‌آید، نه شکل ساده.
 build: ラジオ / を / 借[か]りて / も / いいですか | Can I borrow your radio? | می‌توانم رادیویتان را قرض بگیرم؟ | tatoeba 192594 bunbuku, CK
 extra: 借[か]ります | Before も the verb is in the て form: 借りても. | قبل از も فعل به شکل て می‌آید: 借りても.
+map: 写真[しゃしん] | を | 撮[と]っ | {てもいいです} | か
+map-en: 4 May I | 3 take | 1 a photo | 5 ?
+map-fa: 4 اجازه دارم | 1 عکس | 3 بگیرم | 5 ؟
+tag-en: 2 object
+tag-fa: 2 را (مفعول)
+ask: もう/帰[かえ]っ{てもいいです}
+ask-en: You may go home now | You must go home now | You have already gone home
+ask-fa: دیگر می‌توانید به خانه بروید | دیگر باید به خانه بروید | دیگر به خانه رفته‌اید
 
 # G-N5-041
 pair: 入[はい]ります | go in | وارد می‌شوم | 入[はい]っ{ては/いけません} | must not go in | نباید وارد شوید
@@ -716,6 +979,14 @@ form: 食[た]べないでください | Please don't eat (softer) | لطفاً 
 mistake: 食[た]べてもいけません | 食[た]べてはいけません | ても goes with いい, ては with いけません. | ても با いい می‌آید و ては با いけません.
 build: そこ / へ / 行[い]って / は / いけません | Don't go there. | نباید به آنجا بروید. | tatoeba 213581 bunbuku, CK
 extra: も | ても goes with いいです, “may”. “Must not” is ては. | ても با いいです می‌آید، یعنی «اجازه دارید». «نباید» با ては است.
+map: ここ | で | 泳[およ]い | {ではいけません}
+map-en: 4 You must not | 3 swim | 1 here.
+map-fa: 1 اینجا | 4 نباید | 3 شنا کنید.
+tag-en: 2 place of the action
+tag-fa: 2 جای انجام کار
+ask: この部屋[へや]に/入[はい]っ{てはいけません}
+ask-en: You must not go into this room | You may go into this room | Nobody is in this room
+ask-fa: نباید وارد این اتاق شوید | می‌توانید وارد این اتاق شوید | هیچ‌کس در این اتاق نیست
 
 # G-N5-042
 pair: 食[た]べて | eat and … | می‌خورم و … | 食[た]べ{てから}、/行[い]きます | I'll go after I eat | بعد از خوردن می‌روم
@@ -731,6 +1002,13 @@ form: 洗[あら]ってから、食[た]べます | wash first, then eat | او�
 mistake: 洗[あら]ったから、食[た]べます | 洗[あら]ってから、食[た]べます | たから means “because I washed”. The order of actions is てから. | たから یعنی «چون شستم». برای ترتیب، てから درست است.
 build: 電話[でんわ] / を / して / から / 来[き]てください | Please call before you come. | لطفاً اول زنگ بزنید، بعد بیایید. | tatoeba 124665 small_snow, CK
 extra: した | For “after doing”, から needs the て form. したから is “because I did”. | برای «بعد از انجام»، قبل از から شکل て می‌آید. したから یعنی «چون انجام دادم».
+map: 手[て] | を | 洗[あら]っ | {てから、} | 食[た]べます
+map-en: 5 I eat | 4 after | 3 washing | 1 my hands.
+map-fa: 4 اول | 1 دست‌هایم | 2 را | 3 می‌شویم، | 5 بعد غذا می‌خورم.
+tag-en: 2 object
+ask: 宿題[しゅくだい]を/し{てから}、/遊[あそ]びます
+ask-en: I do my homework and then play | I play and then do my homework | I play and do no homework
+ask-fa: اول تکالیفم را انجام می‌دهم، بعد بازی می‌کنم | اول بازی می‌کنم، بعد تکالیفم را انجام می‌دهم | بازی می‌کنم و تکالیفم را انجام نمی‌دهم
 
 # G-N5-043
 pair: 食[た]べます | eat | می‌خورم | 食[た]べ{た/あとで} | after eating | بعد از خوردن
@@ -747,6 +1025,14 @@ form: またあとで | see you later | فعلاً، بعداً می‌بینم�
 mistake: 食[た]べるあとで | 食[た]べたあとで | “After” means it is finished, so the た form. | «بعد از» یعنی کار تمام شده، پس شکل た می‌آید.
 build: テレビ / を / 見[み]た / 後[あと]で / 宿題[しゅくだい]するよ | I'll do my homework after I watch television. | بعد از تماشای تلویزیون تکالیفم را انجام می‌دهم. | tatoeba 201964 bunbuku, CK
 extra: 見[み]る | Before 後で the verb is in the た form: 見た後で. 見る goes with 前に. | قبل از 後で فعل به شکل た می‌آید: 見た後で. اما 見る با 前に می‌آید.
+map: 仕事[しごと] | が | 終[お]わっ | {たあとで、} | 電話[でんわ]します
+map-en: 5 I'll phone | 4 after | 1 work | 3 ends.
+map-fa: 4 بعد از اینکه | 1 کارم | 3 تمام شد، | 5 تلفن می‌زنم.
+tag-en: 2 subject
+tag-fa: 2 فاعل
+ask: 映画[えいが]を/見[み]{たあとで}、/ご飯[はん]を/食[た]べました
+ask-en: We ate after we saw the film | We ate before we saw the film | We ate while we saw the film
+ask-fa: بعد از دیدن فیلم غذا خوردیم | پیش از دیدن فیلم غذا خوردیم | موقع دیدن فیلم غذا خوردیم
 
 # G-N5-044
 pair: 食[た]べる | eat | خوردن | 食[た]べる{まえに} | before eating | قبل از خوردن
@@ -763,6 +1049,14 @@ form: 一年[いちねん]まえに | a year ago (time, no の) | یک سال پ
 mistake: 寝[ね]たまえに | 寝[ね]るまえに | “Before” means it hasn't happened yet, so the dictionary form. | «قبل از» یعنی هنوز اتفاق نیفتاده، پس شکل ساده می‌آید.
 build: 来[く]る / 前[まえ] / に / 電話[でんわ]して / ください | Please call me before you come. | لطفاً قبل از آمدن به من زنگ بزنید. | tatoeba 9231680 bunbuku, CK
 extra: 来[き]た | Before 前に the verb is always in the dictionary form: 来る前に. | قبل از 前に فعل همیشه به شکل فرهنگ لغت می‌آید: 来る前に.
+map: 寝[ね]る | {まえに、} | 本[ほん] | を | 読[よ]みます
+map-en: 5 I read | 3 a book | 2 before | 1 going to bed.
+map-fa: 2 پیش از | 1 خوابیدن | 3 کتاب | 5 می‌خوانم.
+tag-en: 4 object
+tag-fa: 4 را (مفعول)
+ask: 家[いえ]を/出[で]る{まえに}、/電話[でんわ]してください
+ask-en: Please phone before you leave home | Please phone after you leave home | Please don't phone me at home
+ask-fa: لطفاً پیش از بیرون آمدن از خانه تلفن بزنید | لطفاً بعد از بیرون آمدن از خانه تلفن بزنید | لطفاً به خانه‌ام تلفن نزنید
 
 # G-N5-045
 pair: 食[た]べます | eat | می‌خورم | 食[た]べ{ながら}/話[はな]します | talk while eating | در حال غذا خوردن حرف می‌زنم
@@ -779,6 +1073,14 @@ mistake: 飲[の]んでながら | 飲[の]みながら | ながら follows the 
 build: 夫[おっと]は / 朝食[ちょうしょく]を / 食[た]べ / ながら / 新聞[しんぶん]を / 読[よ]みます | My husband reads the newspaper while eating breakfast. | شوهرم موقع خوردن صبحانه روزنامه می‌خواند. | tatoeba 1869104 bunbuku, CK
 also: 朝食[ちょうしょく]を / 食[た]べ / ながら / 夫[おっと]は / 新聞[しんぶん]を / 読[よ]みます
 extra: 食[た]べて | ながら takes the ます form without ます: 食べながら. | قبل از ながら فعل بدون ます می‌آید: 食べながら.
+map: 歌[うた]い | {ながら、} | 料理[りょうり] | を | します
+map-en: 3 I cook | 2 while | 1 singing.
+map-fa: 2 در حال | 1 آواز خواندن | 3 آشپزی | 5 می‌کنم.
+tag-en: 4 object | 5 do
+tag-fa: 4 را (مفعول)
+ask: お茶[ちゃ]を/飲[の]み{ながら}、/話[はな]しました
+ask-en: We talked over a cup of tea | We talked and then had tea | We talked about tea
+ask-fa: موقع چای خوردن حرف زدیم | حرف زدیم و بعد چای خوردیم | دربارهٔ چای حرف زدیم
 
 # G-N5-046
 pair: 食[た]べます・/飲[の]みます | eat, drink | می‌خورم، می‌نوشم | 食[た]べ{たり}/飲[の]ん{だり/します} | eat, drink and so on | می‌خورم، می‌نوشم و از این کارها
@@ -795,6 +1097,14 @@ mistake: 食[た]べたり寝[ね]たり。 | 食[た]べたり寝[ね]たりし
 build: 歌[うた]ったり / 踊[おど]ったり / しましょう | Let's sing and dance. | بیایید بخوانیم و برقصیم. | tatoeba 186788 bunbuku, CM
 also: 踊[おど]ったり / 歌[うた]ったり / しましょう
 extra: 踊[おど]って | Every action in the list takes たり. | همهٔ کارهای فهرست たり می‌گیرند.
+map: 本[ほん] | を | 読[よ]ん | {だり、} | 寝[ね] | {たりします}
+map-en: 6 I do things like | 3 reading | 1 books | 4 and | 5 sleeping.
+map-fa: 6 کارهایی می‌کنم مثل | 1 کتاب | 3 خواندن | 4 و | 5 خوابیدن.
+tag-en: 2 object
+tag-fa: 2 را (مفعول)
+ask: 日曜日[にちようび]は/泳[およ]い{だり}、/買[か]い物[もの]をし{たりします}
+ask-en: On Sundays I swim, go shopping and so on | On Sundays I swim first and then go shopping | On Sundays I go to buy things for swimming
+ask-fa: یکشنبه‌ها شنا و خرید و این‌جور کارها می‌کنم | یکشنبه‌ها اول شنا می‌کنم و بعد به خرید می‌روم | یکشنبه‌ها می‌روم وسایل شنا بخرم
 
 # G-N5-047
 pair: 暑[あつ]いです | it's hot | گرم است | 暑[あつ]いです{から}、/泳[およ]ぎます | It's hot, so I'll swim | گرم است، برای همین شنا می‌کنم
@@ -811,6 +1121,13 @@ form: 休[やす]みだから | because it's a day off (だ after a noun) | چو
 mistake: から寒[さむ]いです | 寒[さむ]いですから | から comes after the reason, not before it. | から بعد از دلیل می‌آید، نه قبل از آن.
 build: お金[かね] / が / ない / から、 / 何[なに]も / 買[か]えない | I can't buy anything because I don't have any money. | پول ندارم، برای همین نمی‌توانم چیزی بخرم. | tatoeba 12037802 small_snow, ddnktr
 extra: けど | けど is “but”. The reason takes から. | けど یعنی «ولی». دلیل から می‌گیرد.
+map: 寒[さむ]い | {から、} | 窓[まど] | を | 閉[し]めます
+map-en: 1 It's cold, | 2 so | 5 I'll close | 3 the window.
+map-fa: 1 هوا سرد است؛ | 2 برای همین | 3 پنجره | 4 را | 5 می‌بندم.
+tag-en: 4 object
+ask: 明日[あした]は/休[やす]みだ{から}、/海[うみ]へ/行[い]きます
+ask-en: Tomorrow is a day off, so I'm going to the sea | I'm going to the sea, so I'll take tomorrow off | Tomorrow is a day off, but I'm not going to the sea
+ask-fa: فردا تعطیل است، برای همین به دریا می‌روم | به دریا می‌روم، برای همین فردا مرخصی می‌گیرم | فردا تعطیل است، ولی به دریا نمی‌روم
 
 # G-N5-048
 pair: 小[ちい]さいです | it's small | کوچک است | 小[ちい]さいです{が}、/いいです | It's small, but good | کوچک است، ولی خوب است
@@ -828,6 +1145,12 @@ form: すみませんが、… | Excuse me, but … (before a request) | ببخ�
 mistake: 高[たか]いです。が、おいしいです | 高[たか]いですが、おいしいです | が belongs to the first sentence. To start a new one, use でも. | が به جملهٔ اول می‌چسبد. برای شروع جملهٔ تازه でも بگویید.
 build: カナダ人[じん] / ですが、 / オーストラリア / に / 住[す]んでます | I'm Canadian, but I live in Australia. | کانادایی هستم، ولی در استرالیا زندگی می‌کنم. | tatoeba 11616937 small_snow, shekitten
 extra: を | The place you live takes に, not を. | جایی که زندگی می‌کنید に می‌گیرد، نه を.
+map: 安[やす]いです | {が、} | おいしいです
+map-en: 1 It's cheap | 2 but | 3 it tastes good.
+map-fa: 1 ارزان است، | 2 ولی | 3 خوشمزه است.
+ask: 日本語[にほんご]は/難[むずか]しいです{が}、/好[す]きです
+ask-en: Japanese is hard, but I like it | Japanese is hard, so I don't like it | Japanese isn't hard, and I like it
+ask-fa: ژاپنی سخت است، ولی دوستش دارم | ژاپنی سخت است، برای همین دوستش ندارم | ژاپنی سخت نیست و دوستش دارم
 
 # G-N5-049
 pair: 大[おお]きい＋赤[あか]い | big + red | بزرگ + قرمز | 大[おお]き{くて}/赤[あか]いです | It's big and red | بزرگ و قرمز است
@@ -845,6 +1168,14 @@ form: 学生[がくせい] → 学生[がくせい]で | a student and … | د�
 mistake: 安[やす]いと、おいしいです | 安[やす]くて、おいしいです | と joins nouns only. Descriptions take くて or で. | と فقط اسم‌ها را وصل می‌کند. توصیف‌ها くて یا で می‌گیرند.
 build: この花[はな] / は / 赤[あか]くて、 / きれいです | These flowers are red and beautiful. | این گل، قرمز و زیباست. | tatoeba 10901873 small_snow, Winter
 extra: 赤[あか]い | To go on describing, い becomes くて. | برای ادامهٔ توصیف، い می‌شود くて.
+map: この | 店[みせ] | は | 安[やす] | {くて、} | おいしいです
+map-en: 1 This | 2 place | 4 is cheap | 5 and | 6 tasty.
+map-fa: 1 این | 2 رستوران | 4 ارزان | 5 و | 6 خوشمزه است.
+tag-en: 3 topic
+tag-fa: 3 موضوع
+ask: 兄[あに]は/親切[しんせつ]{で}、/おもしろいです
+ask-en: My older brother is kind and funny | My older brother is kind but boring | My older brother likes kind people
+ask-fa: برادر بزرگم مهربان و بامزه است | برادر بزرگم مهربان ولی خسته‌کننده است | برادر بزرگم آدم‌های مهربان را دوست دارد
 
 # G-N5-050
 pair: 行[い]きました | went | رفت | {もう}/行[い]きました | has already gone | دیگر رفته است
@@ -863,6 +1194,14 @@ build: 私[わたし] / は / もう / 昼食[ちゅうしょく] / を / 食[�
 also: 私[わたし] / は / 昼食[ちゅうしょく] / を / もう / 食[た]べました
 also: もう / 私[わたし] / は / 昼食[ちゅうしょく] / を / 食[た]べました
 extra: まだ | まだ is “still” or “not yet”. “Already” is もう. | まだ یعنی «هنوز». «قبلاً» می‌شود もう.
+map: 宿題[しゅくだい] | は | {もう} | 終[お]わりました
+map-en: 1 My homework | 4 is finished | 3 already.
+map-fa: 1 تکالیفم | 3 دیگر | 4 تمام شده است.
+tag-en: 2 topic
+tag-fa: 2 موضوع
+ask: お金[かね]は/{もう}/{ありません}
+ask-en: There is no money left | There is still some money | There was never any money
+ask-fa: دیگر پولی نمانده است | هنوز کمی پول هست | هیچ‌وقت پولی نبود
 
 # G-N5-051
 pair: 寝[ね]ています | is asleep | خواب است | {まだ}/寝[ね]ています | is still asleep | هنوز خواب است
@@ -880,6 +1219,14 @@ mistake: まだ食[た]べませんでした | まだ食[た]べていません 
 build: 父[ちち] / は / まだ / 帰[かえ]って / いません | My father isn't home yet. | پدرم هنوز به خانه برنگشته است. | tatoeba 84663 bunbuku, CK
 also: まだ / 父[ちち] / は / 帰[かえ]って / いません
 extra: もう | もう with a negative is “no longer”. “Not yet” is まだ. | もう با فعل منفی یعنی «دیگر نه». «هنوز نه» می‌شود まだ.
+map: 父[ちち] | は | {まだ} | 帰[かえ]っ | {ていません}
+map-en: 1 My father | 5 hasn't | 4 come home | 3 yet.
+map-fa: 1 پدرم | 3 هنوز | 4 به خانه | 5 نیامده است.
+tag-en: 2 topic
+tag-fa: 2 موضوع
+ask: 雨[あめ]が/{まだ}/降[ふ]っています
+ask-en: It is still raining | It has already stopped raining | It hasn't rained yet
+ask-fa: هنوز باران می‌بارد | باران دیگر بند آمده است | هنوز باران نباریده است
 
 # G-N5-052
 pair: 雨[あめ]です | it's raining | باران می‌آید | 雨[あめ]{でしょう} | it will probably rain | احتمالاً باران می‌آید
@@ -896,6 +1243,14 @@ form: きれいでしょう？ | It's pretty, right? (voice goes up) | قشنگ 
 mistake: 雨[あめ]が降[ふ]りますでしょう | 雨[あめ]が降[ふ]るでしょう | でしょう is already polite, so the verb stays plain. | خود でしょう مؤدبانه است، پس فعل ساده می‌ماند.
 build: 今夜[こんや] / は / 雨[あめ] / に / なる / でしょう | It will rain tonight. | امشب احتمالاً باران می‌آید. | tatoeba 9314701 small_snow, CK
 extra: です | です can't follow a verb like なる. でしょう can. | です بعد از فعلی مثل なる نمی‌آید، ولی でしょう می‌آید.
+map: 明日[あした] | は | 雨[あめ] | {でしょう}
+map-en: 4 It will probably | 3 rain | 1 tomorrow.
+map-fa: 1 فردا | 4 احتمالاً | 3 باران می‌بارد.
+tag-en: 2 topic
+tag-fa: 2 موضوع
+ask: 山[やま]の上[うえ]は/寒[さむ]い{でしょう}
+ask-en: It's probably cold on top of the mountain | It was cold on top of the mountain | It's never cold on top of the mountain
+ask-fa: بالای کوه احتمالاً سرد است | بالای کوه سرد بود | بالای کوه هیچ‌وقت سرد نیست
 
 # G-N5-053
 pair: 十分[じゅっぷん] | ten minutes | ده دقیقه | 十分[じゅっぷん]{ぐらい} | about ten minutes | حدود ده دقیقه
@@ -912,6 +1267,12 @@ form: 三時間[さんじかん]くらい | the same word, くらい | همان 
 mistake: 三時間[さんじかん]ごろ | 三時間[さんじかん]ぐらい | ごろ is for a point in time, not for how long. | ごろ برای یک لحظه است، نه برای مدت.
 build: 車[くるま] / で / どれ / くらい / かかります / か | How long does it take by car? | با ماشین چقدر طول می‌کشد؟ | tatoeba 149104 bunbuku, CK
 extra: ごろ | ごろ is for a point in time (三時ごろ). An amount takes くらい. | ごろ برای یک زمان مشخص است (三時ごろ). مقدار くらい می‌گیرد.
+map: 駅[えき] | まで | 十分[じゅっぷん] | {ぐらい} | です
+map-en: 5 It's | 4 about | 3 ten minutes | 2 to | 1 the station.
+map-fa: 2 تا | 1 ایستگاه | 4 حدود | 3 ده دقیقه | 5 است.
+ask: 毎日[まいにち]、/一時間[いちじかん]{ぐらい}/勉強[べんきょう]します
+ask-en: I study about an hour every day | I study at about one o'clock every day | I study only one hour a week
+ask-fa: هر روز حدود یک ساعت درس می‌خوانم | هر روز حدود ساعت یک درس می‌خوانم | فقط هفته‌ای یک ساعت درس می‌خوانم
 
 # G-N5-054
 pair: 七時[しちじ]に | at seven | ساعت هفت | 七時[しちじ]{ごろ} | around seven | حدود ساعت هفت
@@ -927,6 +1288,12 @@ form: いつごろ | about when? | حدوداً کِی؟
 mistake: 三時[さんじ]ごろ来[き]ます | 三時[さんじ]ごろ行[い]きます | Going to the other person's place? In Japanese you “go”: 行きます. | پیش طرف مقابل می‌روید؟ در ژاپنی نمی‌گویید «می‌آیم»؛ می‌گویید «می‌روم»: 行きます.
 build: 夕食[ゆうしょく] / は / 何[なん]時[じ] / ごろ / ですか | What time will dinner be served? | شام حدود چه ساعتی است؟ | tatoeba 79088 bunbuku, CK
 extra: を | There is no action on a thing here, so no を. | اینجا کاری روی چیزی انجام نمی‌شود، پس を لازم نیست.
+map: 八時[はちじ] | {ごろ} | 帰[かえ]ります
+map-en: 3 I'll be home | 2 at about | 1 eight.
+map-fa: 2 حدود | 1 ساعت هشت | 3 به خانه برمی‌گردم.
+ask: 三時[さんじ]{ごろ}/来[き]てください
+ask-en: Please come at about three | Please come for about three hours | Please come before three
+ask-fa: لطفاً حدود ساعت سه بیایید | لطفاً برای حدود سه ساعت بیایید | لطفاً پیش از ساعت سه بیایید
 
 # G-N5-055
 pair: 水[みず] | water | آب | 水[みず]{だけ}/飲[の]みます | I drink only water | فقط آب می‌نوشم
@@ -943,6 +1310,12 @@ form: それだけですか | Is that all? | فقط همین؟
 mistake: だけ一[ひと]つ | 一[ひと]つだけ | “Only” comes first in English, but だけ comes after. | «فقط» اول می‌آید، ولی だけ بعد از کلمه.
 build: お水[みず] / だけ / で / けっこうです | Just water, please. | فقط آب کافی است. | tatoeba 227007 bunbuku, CK
 extra: しか | しか needs a negative after it. だけ doesn't. | بعد از しか فعل منفی لازم است، ولی بعد از だけ نه.
+map: 水[みず] | {だけ} | 飲[の]みました
+map-en: 3 I drank | 2 only | 1 water.
+map-fa: 2 فقط | 1 آب | 3 خوردم.
+ask: 日曜日[にちようび]{だけ}/休[やす]みです
+ask-en: Only Sunday is a day off | Every day but Sunday is a day off | Sunday is a day off too
+ask-fa: فقط یکشنبه تعطیل است | همهٔ روزها جز یکشنبه تعطیل است | یکشنبه هم تعطیل است
 
 # G-N5-056
 pair: 食[た]べます | eat | می‌خورم | {あまり}/食[た]べ{ません} | don't eat much | زیاد نمی‌خورم
@@ -961,6 +1334,14 @@ mistake: あまり走[はし]ります | あまり走[はし]りません | あ�
 build: 今[いま] / あまり / お金[かね] / を / 持[も]って / いません | I don't have much money now. | الان پول زیادی ندارم. | tatoeba 172883 bunbuku, CK
 also: 今[いま] / お金[かね] / を / あまり / 持[も]って / いません
 extra: います | あまり needs a negative at the end. | با あまり، آخر جمله باید منفی باشد.
+map: 肉[にく] | は | {あまり} | 食[た]べ | {ません}
+map-en: 5 I don't | 4 eat | 3 much | 1 meat.
+map-fa: 1 گوشت | 3 زیاد | 4 نمی‌خورم.
+tag-en: 2 topic
+tag-fa: 2 موضوع | 5 منفی
+ask: この本[ほん]は/{あまり}/おもしろ{くないです}
+ask-en: This book isn't very interesting | This book is very interesting | This book isn't interesting at all
+ask-fa: این کتاب خیلی جالب نیست | این کتاب خیلی جالب است | این کتاب اصلاً جالب نیست
 
 # G-N5-057
 pair: 電車[でんしゃ]は/速[はや]いです | trains are fast | قطار سریع است | 電車[でんしゃ]は/バス{より}/速[はや]いです | trains are faster than buses | قطار از اتوبوس سریع‌تر است
@@ -978,6 +1359,14 @@ mistake: 海[うみ]より山[やま]がいいです | 山[やま]より海[う�
 build: その木[き] / の方[ほう] / が / 家[いえ] / より / 高[たか]い | The tree is taller than the house. | آن درخت بلندتر از خانه است. | tatoeba 10309194 small_snow, Hybrid
 also: 家[いえ] / より / その木[き] / の方[ほう] / が / 高[たか]い
 extra: から | “Than” is より, not から. | «از» در مقایسه می‌شود より، نه から.
+map: 電車[でんしゃ] | は | バス | {より} | 速[はや]いです
+map-en: 1 The train | 5 is faster | 4 than | 3 the bus.
+map-fa: 1 قطار | 4 از | 3 اتوبوس | 5 سریع‌تر است.
+tag-en: 2 topic
+tag-fa: 2 موضوع
+ask: ねこ{より}/犬[いぬ]{のほうが}/好[す]きです
+ask-en: I like dogs more than cats | I like cats more than dogs | I like cats and dogs the same
+ask-fa: سگ را بیشتر از گربه دوست دارم | گربه را بیشتر از سگ دوست دارم | گربه و سگ را به یک اندازه دوست دارم
 
 # G-N5-058
 pair: 高[たか]いです | it's high | بلند است | {いちばん}/高[たか]いです | it's the highest | از همه بلندتر است
@@ -994,6 +1383,14 @@ form: 何[なに]がいちばん好[す]きですか | What do you like best? | 
 mistake: 日本[にほん]にいちばん高[たか]い山[やま] | 日本[にほん]でいちばん高[たか]い山[やま] | The group you choose from takes で, not に. | گروهی که از آن انتخاب می‌کنید で می‌گیرد، نه に.
 build: 世界[せかい] / で / 一番[いちばん] / 長[なが]い / 川[かわ] / は / 何[なん]ですか | What's the longest river in the world? | طولانی‌ترین رود دنیا کدام است؟ | tatoeba 143455 small_snow, CK
 extra: より | より compares two things. “The most” is 一番. | より دو چیز را مقایسه می‌کند. «ترین» می‌شود 一番.
+map: 夏[なつ] | {が} | {いちばん} | 好[す]きです
+map-en: 4 I like | 1 summer | 3 best.
+map-fa: 1 تابستان را | 3 از همه بیشتر | 4 دوست دارم.
+tag-en: 2 this one, no other
+tag-fa: 2 همین یکی، نه چیز دیگر
+ask: この町[まち]で/この店[みせ]が/{いちばん}/安[やす]いです
+ask-en: This shop is the cheapest in town | This shop is cheaper than one other shop | This was the first cheap shop in town
+ask-fa: این مغازه ارزان‌ترین مغازهٔ این شهر است | این مغازه از یک مغازهٔ دیگر ارزان‌تر است | این اولین مغازهٔ ارزان این شهر بود
 
 # G-N5-059
 pair: 魚[さかな]を/買[か]いました | I bought a fish | ماهی خریدم | {買[か]った}/魚[さかな] | the fish I bought | ماهی‌ای که خریدم
@@ -1011,6 +1408,14 @@ form: 今[いま]読[よ]んでいる本[ほん] | the book I'm reading now | ک
 mistake: わたしは書[か]いた本[ほん] | わたしが書[か]いた本[ほん] | Inside the description, the doer takes が, never は. | داخل توصیف، انجام‌دهندهٔ کار が می‌گیرد، نه は.
 build: 日本語[にほんご] / が / できる / 人[ひと] / は / います / か | Does anyone know the Japanese language? | کسی هست که ژاپنی بلد باشد؟ | tatoeba 8534194 e4zh1nmcz, dryhay
 extra: できます | Before a noun, the verb is in the plain form: できる人. | قبل از اسم، فعل به شکل ساده می‌آید: できる人.
+map: 母[はは] | が | {作[つく]った} | ケーキ | を | 食[た]べました
+map-en: 6 I ate | 4 the cake | 1 my mother | 3 made.
+map-fa: 4 کیکی را که | 1 مادرم | 3 پخته بود | 6 خوردم.
+tag-en: 2 subject | 5 object
+tag-fa: 2 فاعل | 5 را (مفعول)
+ask: きのう/{買[か]った}/本[ほん]は/おもしろいです
+ask-en: The book I bought yesterday is interesting | I bought an interesting book for you yesterday | The book I read yesterday was interesting
+ask-fa: کتابی که دیروز خریدم جالب است | دیروز برایتان کتاب جالبی خریدم | کتابی که دیروز خواندم جالب بود
 
 # G-N5-060
 pair: 何[なに]か/食[た]べます | eat something | چیزی می‌خورم | {何[なに]も}/食[た]べません | eat nothing | هیچ چیز نمی‌خورم
@@ -1028,6 +1433,12 @@ mistake: 何[なに]もあります | 何[なに]もありません | 何も alw
 build: 何[なに]か / 飲[の]みもの / を / ください | Give me something to drink. | لطفاً یک نوشیدنی به من بدهید. | tatoeba 188056 bunbuku, CK
 also: 飲[の]みもの / を / 何[なに]か / ください
 extra: 何[なに]も | 何も is “nothing” and needs a negative. “Something” is 何か. | 何も یعنی «هیچ چیز» و فعل منفی می‌خواهد. «چیزی» می‌شود 何か.
+map: {何[なに]か} | 飲[の]みます | か
+map-en: 2 Will you drink | 1 something | 3 ?
+map-fa: 1 چیزی | 2 می‌نوشید | 3 ؟
+ask: きのうは/{どこにも}/行[い]き{ませんでした}
+ask-en: I didn't go anywhere yesterday | I went somewhere yesterday | Where did you go yesterday?
+ask-fa: دیروز هیچ‌جا نرفتم | دیروز به جایی رفتم | دیروز کجا رفتید؟
 
 # G-N5-061
 pair: 大[おお]きい | big | بزرگ | 大[おお]き{くします} | make it bigger | بزرگش می‌کنم
@@ -1044,6 +1455,13 @@ form: ラーメンにします | I'll have the ramen (choosing) | من رامن 
 mistake: 明[あか]るいにします | 明[あか]るくします | い-words take く, not に. | صفت‌های い حرف く می‌گیرند، نه に.
 build: ちょっと / 静[しず]か / に / して / ください | Be quiet for a moment. | لطفاً یک لحظه ساکت باشید. | tatoeba 1171907 bunbuku, CK
 extra: な | 静か takes な before a noun, but に before する. | 静か قبل از اسم な می‌گیرد، ولی قبل از する، に می‌گیرد.
+map: 部屋[へや] | を | 明[あか]る | {くします}
+map-en: 4 I'll make | 1 the room | 3 bright.
+map-fa: 1 اتاق | 2 را | 3 روشن | 4 می‌کنم.
+tag-en: 2 object
+ask: 私[わたし]は/コーヒー{にします}
+ask-en: I'll have coffee | I make coffee every day | I don't like coffee
+ask-fa: من قهوه می‌خورم | من هر روز قهوه درست می‌کنم | من قهوه دوست ندارم
 
 # G-N5-062
 pair: 泳[およ]ぎます | I swim | شنا می‌کنم | 泳[およ]ぐ{のが/好[す]きです} | I like swimming | شنا کردن را دوست دارم
@@ -1061,6 +1479,14 @@ form: 泳[およ]ぐのがきらいです | I hate swimming | از شنا کرد
 mistake: 泳[およ]ぐが好[す]きです | 泳[およ]ぐのが好[す]きです | A verb can't stand before が by itself. It needs の. | فعل به‌تنهایی قبل از が نمی‌آید و の لازم دارد.
 build: ケン / は / 泳[およ]ぐ / の / が / 上手[じょうず]です | Ken is good at swimming. | کن خوب شنا می‌کند. | tatoeba 225154 bunbuku, CN
 extra: 泳[およ]ぎます | Before の the verb takes the dictionary form: 泳ぐ. | قبل از の فعل به شکل فرهنگ لغت می‌آید: 泳ぐ.
+map: 私[わたし] | は | 歌[うた]う | {のが好[す]き} | です
+map-en: 1 I | 4 like | 3 singing.
+map-fa: 1 من | 3 آواز خواندن را | 4 دوست دارم.
+tag-en: 2 topic | 5 polite
+tag-fa: 2 موضوع | 5 مؤدبانه
+ask: 姉[あね]は/絵[え]をかく{のが上手[じょうず]}です
+ask-en: My older sister is good at drawing | My older sister has a good picture | My older sister wants to draw
+ask-fa: خواهر بزرگم خوب نقاشی می‌کشد | خواهر بزرگم نقاشی خوبی دارد | خواهر بزرگم می‌خواهد نقاشی بکشد
 
 # G-N5-063
 pair: 読[よ]みます | read | می‌خوانم | 読[よ]み{方[かた]} | how to read | طرز خواندن
@@ -1077,6 +1503,14 @@ form: 行[い]き方[かた]がわかりません | I don't know how to get ther
 mistake: 漢字[かんじ]を読[よ]み方[かた] | 漢字[かんじ]の読[よ]み方[かた] | 読み方 is a noun, so を changes to の. | چون 読み方 اسم است، を به の تبدیل می‌شود.
 build: エンジン / の / かけ方[かた] / を / 教[おし]えて / ください | Please tell me how to start the engine. | لطفاً طرز روشن کردن موتور را به من یاد بدهید. | tatoeba 227865 small_snow, CK
 extra: かけます | “How to” is かけ方. ます goes away before 方. | «طرز روشن کردن» می‌شود かけ方. قبل از 方، قسمت ます حذف می‌شود.
+map: この | 漢字[かんじ] | の | 読[よ]み | {方[かた]} | は | 何[なん]ですか
+map-en: 7 What is | 5 the way to | 4 read | 1 this | 2 kanji?
+map-fa: 5 طرزِ | 4 خواندنِ | 1 این | 2 کانجی | 7 چیست؟
+tag-en: 3 joins the two nouns | 6 topic
+tag-fa: 3 کسرهٔ اضافه | 6 موضوع
+ask: 駅[えき]までの/行[い]き{方[かた]}を/教[おし]えてください
+ask-en: Please tell me how to get to the station | Please tell me when you go to the station | Please go to the station with me
+ask-fa: لطفاً بگویید چطور باید به ایستگاه بروم | لطفاً بگویید کِی به ایستگاه می‌روید | لطفاً با من به ایستگاه بیایید
 
 # G-N5-064
 pair: 行[い]きます | I go | می‌روم | 行[い]った{ことが/あります} | I have been there | قبلاً رفته‌ام
@@ -1094,6 +1528,12 @@ form: 行[い]ったことがある | I have been (to friends) | قبلاً رف
 mistake: 昨日[きのう]食[た]べたことがあります | 昨日[きのう]食[た]べました | With a day like 昨日, just use the past. | با زمان مشخصی مثل 昨日 فقط گذشتهٔ ساده بگویید.
 build: 外国[がいこく] / へ / 行[い]った / こと / が / ありますか | Have you been abroad? | تا حالا به خارج از کشور رفته‌اید؟ | tatoeba 184801 small_snow, CK
 extra: 行[い]く | Experience needs the た form: 行った. | برای تجربه شکل た لازم است: 行った.
+map: 日本[にほん] | へ | 行[い]っ | {たことがあります}
+map-en: 4 I have | 3 been | 2 to | 1 Japan.
+map-fa: 4 قبلاً | 2 به | 1 ژاپن | 3 رفته‌ام.
+ask: すしを/食[た]べ{たことが}/{ありません}
+ask-en: I have never eaten sushi | I have eaten sushi before | I didn't eat sushi today
+ask-fa: تا حالا سوشی نخورده‌ام | قبلاً سوشی خورده‌ام | امروز سوشی نخوردم
 
 # G-N5-065
 pair: 休[やす]みます | rest | استراحت می‌کنید | 休[やす]んだ{ほうが/いいです} | you should rest | بهتر است استراحت کنید
@@ -1110,6 +1550,14 @@ form: 行[い]ったほうがいいよ | You should go (to friends) | بهتر �
 mistake: 行[い]かなかったほうがいいです | 行[い]かないほうがいいです | “Not” is always ない here, never なかった. | برای منفی همیشه ない می‌آید، نه なかった.
 build: すぐに / 行[い]った / 方[ほう] / が / いいですよ | You had better go at once. | بهتر است همین الان بروید. | tatoeba 214892 small_snow, CK
 extra: 行[い]って | Advice takes the た form: 行った. | در توصیه شکل た می‌آید: 行った.
+map: 早[はや]く | 寝[ね] | {たほうがいい} | ですよ
+map-en: 3 You should | 2 go to bed | 1 early.
+map-fa: 3 بهتر است | 1 زود | 2 بخوابید.
+tag-en: 4 polite, a tip for you
+tag-fa: 4 مؤدبانه، برای راهنمایی
+ask: 今日[きょう]は/泳[およ]が{ないほうがいいです}
+ask-en: You'd better not swim today | You'd better swim today | You can't swim well today
+ask-fa: بهتر است امروز شنا نکنید | بهتر است امروز شنا کنید | امروز نمی‌توانید خوب شنا کنید
 
 # G-N5-066
 pair: お茶[ちゃ] | tea | چای | お茶[ちゃ]{は/いかがですか} | Would you like some tea? | چای میل دارید؟
@@ -1127,6 +1575,14 @@ form: 旅行[りょこう]はどうでしたか | How was the trip? | سفر چ�
 mistake: 日曜日[にちようび]がどうですか | 日曜日[にちようび]はどうですか | What you ask about is the topic, so it takes は, not が. | چیزی که درباره‌اش می‌پرسید موضوع جمله است، پس は می‌گیرد، نه が.
 build: ニューヨーク / の / お天気[てんき] / は / どうですか | How's the weather in New York? | هوای نیویورک چطور است؟ | tatoeba 198724 small_snow, CN
 extra: を | You ask about the weather, so it takes は. | دربارهٔ هوا می‌پرسید، پس は می‌گیرد.
+map: 日曜日[にちようび] | {は} | {どうですか}
+map-en: 3 How about | 1 Sunday?
+map-fa: 1 یکشنبه | 3 چطور است؟
+tag-en: 2 topic
+tag-fa: 2 موضوع
+ask: 新[あたら]しい/仕事[しごと]{は}/{どうですか}
+ask-en: How is your new job? | Where is your new job? | Do you want a new job?
+ask-fa: کار جدیدتان چطور است؟ | کار جدیدتان کجاست؟ | کار جدید می‌خواهید؟
 
 # G-N5-067
 pair: 持[も]ちます | I carry it | می‌آورمش | 持[も]ち{ましょうか} | Shall I carry it? | می‌خواهید من بیاورمش؟
@@ -1144,6 +1600,13 @@ form: 持[も]とうか | Shall I carry it? (to friends) | می‌خواهی م�
 mistake: 持[も]ちますましょうか | 持[も]ちましょうか | ましょうか takes the place of ます. | ましょうか جای ます را می‌گیرد.
 build: タクシー / を / 呼[よ]び / ましょうか | Can I call you a cab? | می‌خواهید برایتان تاکسی بگیرم؟ | tatoeba 5348141 pekerappo, CK
 extra: 呼[よ]んで | Before ましょうか comes 呼び, the part before ます. | قبل از ましょうか شکل 呼び می‌آید، یعنی قسمت پیش از ます.
+map: 窓[まど] | を | 開[あ]け | {ましょうか}
+map-en: 4 Shall I | 3 open | 1 the window?
+map-fa: 4 می‌خواهید | 1 پنجره | 2 را | 3 باز کنم؟
+tag-en: 2 object
+ask: 荷物[にもつ]を/持[も]ち{ましょうか}
+ask-en: Shall I carry your bags? | Please carry my bags | Did you carry the bags?
+ask-fa: می‌خواهید وسایلتان را بیاورم؟ | لطفاً وسایلم را بیاورید | وسایل را آوردید؟
 
 # G-N5-068
 pair: 頭[あたま]が/痛[いた]いです | My head hurts | سرم درد می‌کند | 頭[あたま]が/痛[いた]い{ので} | because my head hurts | چون سرم درد می‌کند
@@ -1162,6 +1625,14 @@ mistake: 休[やす]みので | 休[やす]みなので | After a noun, な come
 build: 熱[ねつ] / が / ある / ので / 今日[きょう] / は / 休[やす]みます | I have a fever, so I'll take today off. | چون تب دارم، امروز مرخصی می‌گیرم. | tatoeba 10918592 small_snow, CK
 also: 今日[きょう] / は / 熱[ねつ] / が / ある / ので / 休[やす]みます
 extra: けど | けど means “but”. Here the fever is the reason. | けど یعنی «ولی». اینجا تب دلیل است.
+map: 頭[あたま] | が | 痛[いた]い | {ので、} | 帰[かえ]ります
+map-en: 1 My head | 3 hurts, | 4 so | 5 I'm going home.
+map-fa: 4 چون | 1 سرم | 3 درد می‌کند، | 5 به خانه می‌روم.
+tag-en: 2 subject
+tag-fa: 2 فاعل
+ask: バスが/来[こ]ない{ので}、/歩[ある]きます
+ask-en: The bus isn't coming, so I'll walk | The bus came, so I won't walk | I walked, so I missed the bus
+ask-fa: چون اتوبوس نمی‌آید، پیاده می‌روم | چون اتوبوس آمد، پیاده نمی‌روم | چون پیاده رفتم، به اتوبوس نرسیدم
 
 # G-N5-069
 pair: どこに/行[い]きますか | Where do you go? | کجا می‌روید؟ | どこに/行[い]く{んですか} | So where are you off to? | کجا دارید می‌روید؟
@@ -1179,6 +1650,14 @@ form: 行[い]くの？ | Are you going? (to friends) | داری می‌روی؟
 mistake: 行[い]きますんです | 行[い]くんです | Before んです comes the plain form, not ます. | قبل از んです شکل ساده می‌آید، نه ます.
 build: どこ / に / 行[い]く / んですか | Where're you going? | کجا دارید می‌روید؟ | tatoeba 11630866 small_snow, CK
 extra: 行[い]きます | んですか follows the plain form: 行く. | んですか بعد از شکل ساده می‌آید: 行く.
+map: 今日[きょう] | は | 用事[ようじ] | が | ある | {んです}
+map-en: 6 You see, | 5 I have | 3 something to do | 1 today.
+map-fa: 6 آخر، | 1 امروز | 3 کاری | 5 دارم.
+tag-en: 2 topic | 4 subject
+tag-fa: 2 موضوع | 4 فاعل
+ask: どうして/食[た]べない{んです}か
+ask-en: Why aren't you eating? | What aren't you eating? | When will you eat?
+ask-fa: چرا نمی‌خورید؟ | چه چیزی را نمی‌خورید؟ | کِی می‌خورید؟
 
 # G-N5-070
 pair: 寒[さむ]いです | It's cold | هوا سرد است | 寒[さむ]いです{ね} | It's cold, isn't it? | هوا سرد است، نه؟
@@ -1196,6 +1675,14 @@ form: 寒[さむ]いなあ | Oh, it's cold (to yourself) | وای، چه سرد 
 mistake: 私[わたし]は学生[がくせい]ですね | 私[わたし]は学生[がくせい]ですよ | The other person doesn't know this about you, so ね sounds strange. | طرف مقابل این را دربارهٔ شما نمی‌داند، پس ね عجیب است.
 build: あなたの / 名前[なまえ] / が / 出[で]ました / よ | Your name was mentioned. | اسم شما برده شد ها! | tatoeba 232999 small_snow, CK
 extra: か | か makes a question. Here you give news, so よ fits. | か جمله را پرسشی می‌کند. اینجا خبر می‌دهید، پس よ درست است.
+map: 今日[きょう] | は | 暑[あつ]いです | {ね}
+map-en: 3 It's hot | 1 today, | 4 isn't it?
+map-fa: 1 امروز | 3 هوا گرم است، | 4 نه؟
+tag-en: 2 topic
+tag-fa: 2 موضوع
+ask: この店[みせ]の/ケーキは/おいしいです{よ}
+ask-en: The cake here is good, you know (I'm telling you) | The cake here is good, isn't it? (you know it too) | Is the cake here good? (I don't know)
+ask-fa: کیک اینجا خوشمزه است‌ها! (به شما خبر می‌دهم) | کیک اینجا خوشمزه است، نه؟ (شما هم می‌دانید) | کیک اینجا خوشمزه است؟ (من نمی‌دانم)
 
 # G-N5-071
 pair: 高[たか]いです | It's expensive | گران است | 高[たか]いです{けど} | It's expensive, but … | گران است، ولی …
@@ -1212,6 +1699,14 @@ form: 高[たか]いです。しかし、おいしいです | It's expensive. Ho
 mistake: 高[たか]いでも、おいしいです | 高[たか]いけど、おいしいです | でも starts a new sentence. In the middle, use けど. | でも اول جملهٔ تازه می‌آید. وسط جمله けど بگویید.
 build: 少[すこ]し / わかる / けど / 話[はな]せない | I understand it a little, but I can't speak it. | کمی می‌فهمم، ولی نمی‌توانم حرف بزنم. | tatoeba 10163355 small_snow, sysko
 extra: から | から means “because”. You need “but”: けど. | から یعنی «چون». اینجا «ولی» لازم است: けど.
+map: 行[い]きたいです。 | {でも、} | 時間[じかん] | が | ありません
+map-en: 1 I want to go. | 2 But | 5 I have no | 3 time.
+map-fa: 1 می‌خواهم بروم. | 2 ولی | 3 وقت | 5 ندارم.
+tag-en: 4 subject
+tag-fa: 4 فاعل
+ask: 安[やす]い{けど}、/おいしくないです
+ask-en: It's cheap but not tasty | It's cheap and tasty | It isn't cheap but it is tasty
+ask-fa: ارزان است، ولی خوشمزه نیست | هم ارزان است، هم خوشمزه | ارزان نیست، ولی خوشمزه است
 
 # G-N5-072
 pair: 来[き]ました | You came | آمدید | {どうして}/来[き]ましたか | Why did you come? | چرا آمدید؟
@@ -1229,3 +1724,9 @@ form: なんで？ | Why? (to friends) | چرا؟ (خودمانی)
 mistake: どんなの本[ほん]ですか | どんな本[ほん]ですか | どんな goes straight before the noun, without の. | どんな بدون の مستقیم قبل از اسم می‌آید.
 build: 今日[きょう] / は / どんな / 天気[てんき] / ですか | How is the weather today? | امروز هوا چطور است؟ | tatoeba 171732 bunbuku, CK
 extra: どうして | どうして asks why. Before a noun you need どんな. | どうして یعنی «چرا». قبل از اسم どんな لازم است.
+map: {どうやって} | 学校[がっこう] | へ | 行[い]きます | か
+map-en: 1 How | 4 do you go | 3 to | 2 school | 5 ?
+map-fa: 1 چطور | 3 به | 2 مدرسه | 4 می‌روید | 5 ؟
+ask: {どんな}/本[ほん]が/好[す]きですか
+ask-en: What kind of books do you like? | Why do you like books? | Which book is yours?
+ask-fa: چه جور کتاب‌هایی را دوست دارید؟ | چرا کتاب دوست دارید؟ | کدام کتاب مال شماست؟
