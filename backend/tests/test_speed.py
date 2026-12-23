@@ -1,4 +1,6 @@
 """Each question to the database is a trip across the network: the screens must not ask one by one."""
+import os
+
 import pytest
 
 import userdb
