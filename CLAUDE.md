@@ -16,6 +16,8 @@ kana course, kanji section, IT Japanese). Users must join the channel @NihongoLa
 - The app has five tabs (`frontend/src/App.jsx`): Today, Learn (courses, `GET /learn`), Quiz, Words, Me; other screens
   belong to a tab (`TAB_OF`). Learners see only streak, hearts and medals (badges are called medals), plus the weekly
   ranking in Me. Paw points and cat ranks are still counted on the server but shown nowhere.
+- Repeated mistakes (`backend/mistakes.py`): words and kanji missed twice or more, sent by the bot as a PDF; the button is
+  in Words, "To fix". Its fonts and the picture cards' come from `tools/build_card_fonts.py`.
 - Channel posts open the app on their word or kanji (`?startapp=w_<id>` / `k_<hex>`) once the bot has a main Mini App.
 - Vocabulary: `backend/data/jlpt_vocab.sqlite` (read-only, shipped with the backend).
 - Voices: Style-Bert-VITS2 in GitHub Actions ("Voices (natural)" workflow, `voices-sbv2.yml`).

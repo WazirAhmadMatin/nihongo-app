@@ -33,6 +33,34 @@ function WordRow({ w, onDelete }) {
   )
 }
 
+// Words and kanji missed again and again: the bot sends them, with their meanings, as a PDF to your chat
+function MistakesPdf() {
+  const { t, serverMsg } = useT()
+  const [n, setN] = useState(null)
+  const [state, setState] = useState(null)        // null | 'busy' | 'sent'
+  const [err, setErr] = useState(null)
+  useEffect(() => { api.mistakes().then(setN).catch(() => {}) }, [])       // the list below shows its own load error
+  if (!n) return null
+  const what = [n.words && t('pdfWords', n.words), n.kanji && t('pdfKanji', n.kanji)].filter(Boolean).join(t('pdfAnd'))
+  if (!what) return <p className="note pdf-none">{t('pdfNone', n.least)}</p>
+  async function send() {
+    setState('busy'); setErr(null)
+    try { await api.mistakesPdf(); setState('sent') }
+    catch (e) { setErr(serverMsg(e.message)); setState(null) }
+  }
+  return (
+    <section className="pdf-card">
+      <b>{t('pdfTitle')}</b>
+      <p>{t('pdfSub', what, n.least)}</p>
+      {state === 'sent'
+        ? <p className="pdf-sent" role="status"><Icon name="check" size={18} /><span>{t('pdfSent')}</span>
+            <button className="btn-text" onClick={send}>{t('pdfAgain')}</button></p>
+        : <button className="btn-plain" onClick={send} disabled={state === 'busy'}><Icon name="send" size={18} />{t(state === 'busy' ? 'pdfSending' : 'pdfSend')}</button>}
+      {err && <p className="pdf-bad" role="alert">{err}</p>}
+    </section>
+  )
+}
+
 // Your own word, from class, work or anime: straight into the flashcards
 function AddWord({ onAdded }) {
   const { t, serverMsg } = useT()
@@ -109,6 +137,7 @@ export default function WordsTab({ onOpen, onQuizMissed }) {
             {VIEWS.map(v => <button key={v} role="tab" aria-selected={view === v} className="pt-tab" onClick={() => show(v)}>{t(`wv_${v}`)}</button>)}
           </div>
         )}
+        {view === 'fix' && !query && <MistakesPdf />}
         {err ? <div className="empty">{t('wordsFailed', err)}</div>
           : list == null ? <Loading className="empty" size={70} text={t('loading')} />
           : list.length === 0 ? <div className="empty-mini"><CatSprite name={view === 'fix' && !query ? 'lazy' : 'search'} size={84} />

@@ -16,7 +16,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-import ai, alerts, anime, analytics, daily, deck, gifs, grammar, grammar_quiz, home, it_japanese, items, kana, kanji, retention, rewards, romaji, userdb, vocab
+import ai, alerts, anime, analytics, daily, deck, gifs, grammar, grammar_quiz, home, it_japanese, items, kana, kanji, mistakes, retention, rewards, romaji, userdb, vocab
 import logging
 log = logging.getLogger("api")
 from auth import current_user, DEV_MODE
@@ -762,6 +762,7 @@ def kanji_quiz_answer(req: KanjiQuizAnswerRequest, uid: int = Depends(me)):
     """A kanji quiz answer: a wrong one costs a heart, like the word quizzes."""
     h = userdb.hearts(uid) if req.correct else userdb.change_hearts(uid, -1)
     if not req.correct and req.kanji in kanji.K:
+        mistakes.quiz_miss(uid, req.kanji)
         userdb.comes_back(uid, items.kanji_id(req.kanji), add=False)      # only kanji already learned
     return {"hearts": h}
 
@@ -1414,6 +1415,29 @@ def share_progress(uid: int = Depends(me)):
     if not sent:
         raise HTTPException(503, "Couldn't send the picture. Try again in a minute.")
     return {"ok": True, "words": words, "days": days}
+
+
+@app.get("/mistakes")
+def repeated_mistakes(uid: int = Depends(me)):
+    """How many words and kanji this learner keeps getting wrong (the PDF's button in Words)."""
+    found = mistakes.repeated(uid)
+    return {"words": len(found["words"]), "kanji": len(found["kanji"]), "least": mistakes.LEAST}
+
+
+@app.post("/mistakes/pdf")
+def mistakes_pdf(uid: int = Depends(me)):
+    """The repeated mistakes with their meanings as a PDF: the bot sends it to the learner's own chat."""
+    found = mistakes.repeated(uid)
+    if not found["words"] and not found["kanji"]:
+        raise HTTPException(404, "No repeated mistakes yet.")
+    try:
+        sent = mistakes.send(uid, found)
+    except OSError as e:                             # Telegram didn't take it (a blocked bot, no network)
+        log.warning("mistakes pdf not sent: %s", e)
+        sent = False
+    if not sent:
+        raise HTTPException(503, "Couldn't send the PDF. Open the bot's chat, press Start and try again.")
+    return {"ok": True, "words": len(found["words"]), "kanji": len(found["kanji"])}
 
 
 @app.get("/bot/info")

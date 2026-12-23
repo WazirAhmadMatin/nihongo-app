@@ -55,7 +55,15 @@ def caption(lang: str, bot: str, words: int, days: int) -> str:
 
 
 def send_photo(chat_id: int, png: bytes, text: str) -> bool:
-    """Telegram sendPhoto with a multipart body (no extra libraries)."""
+    return _send("sendPhoto", "photo", chat_id, png, text, "progress.png", "image/png")
+
+
+def send_file(chat_id: int, pdf: bytes, text: str, name: str) -> bool:
+    return _send("sendDocument", "document", chat_id, pdf, text, name, "application/pdf")
+
+
+def _send(method: str, field: str, chat_id: int, data: bytes, text: str, name: str, mime: str) -> bool:
+    """A Telegram file message with a multipart body (no extra libraries)."""
     token = os.environ.get("BOT_TOKEN")
     if not token:
         return False
@@ -63,10 +71,10 @@ def send_photo(chat_id: int, png: bytes, text: str) -> bool:
     parts = []
     for k, v in (("chat_id", str(chat_id)), ("caption", text)):
         parts.append(f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode())
-    parts.append(f'--{b}\r\nContent-Disposition: form-data; name="photo"; filename="progress.png"\r\n'
-                 f'Content-Type: image/png\r\n\r\n'.encode() + png + b"\r\n")
+    parts.append(f'--{b}\r\nContent-Disposition: form-data; name="{field}"; filename="{name}"\r\n'
+                 f'Content-Type: {mime}\r\n\r\n'.encode() + data + b"\r\n")
     parts.append(f"--{b}--\r\n".encode())
-    req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendPhoto", data=b"".join(parts),
+    req = urllib.request.Request(f"https://api.telegram.org/bot{token}/{method}", data=b"".join(parts),
                                  headers={"Content-Type": f"multipart/form-data; boundary={b}"})
     with urllib.request.urlopen(req, timeout=20) as r:
         return bool(json.loads(r.read()).get("ok"))
