@@ -60,6 +60,7 @@ def judge(segs: list, x: np.ndarray, rate: int, doubt_at: float = 3.0) -> dict:
     y = F.resample(torch.from_numpy(np.array(x, np.float32)), rate, 16000)
     with torch.inference_mode():
         lp = _ear(y[None]).logits[0]
+    lp = lp.clone()                                                     # an inference tensor can't be changed
     lp[:, [VOCAB["i"], VOCAB["u"]]] = torch.logaddexp(lp[:, [VOCAB["i"], VOCAB["u"]]], lp[:, [VOCAB["I"], VOCAB["U"]]])      # voiceless i, u
     lp = lp.log_softmax(-1)
     best = lp.argmax(-1).tolist()

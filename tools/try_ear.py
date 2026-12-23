@@ -15,3 +15,4 @@ for k in open("tools/try_ids.txt").read().split():
     out[k] = r
 print(time.time() - t, len(out))
 json.dump(out, open("/tmp/ear.json", "w"), ensure_ascii=False)
+# again
