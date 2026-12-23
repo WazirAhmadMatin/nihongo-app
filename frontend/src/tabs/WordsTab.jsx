@@ -10,6 +10,7 @@ import { askConfirm } from '../hooks/useTelegram'
 import CatSprite from '../CatSprite'
 import Icon from '../Icon'
 import Loading from '../Loading'
+import LoadError from '../LoadError'
 import TabHead from '../TabHead'
 import Press from '../motion/Press'
 
@@ -71,6 +72,7 @@ export default function WordsTab({ onOpen, onQuizMissed }) {
   const [total, setTotal] = useState(0)
   const [err, setErr] = useState(null)
   const [more, setMore] = useState(false)
+  const [tries, setTries] = useState(0)
   const query = q.trim()
   const due = me?.today ? me.today.due + me.today.new : 0
   const show = v => { setView(v); visit.wordsView = v }
@@ -80,10 +82,10 @@ export default function WordsTab({ onOpen, onQuizMissed }) {
     setList(null); setErr(null)
     const id = setTimeout(() => {
       ask(view, query, 0).then(d => { if (live) { setList(d.words); setTotal(d.total) } })
-        .catch(e => { if (live) setErr(serverMsg(e.message)) })
+        .catch(e => { if (live) setErr(e.message) })
     }, query ? 250 : 0)
     return () => { live = false; clearTimeout(id) }
-  }, [view, query])
+  }, [view, query, tries])
 
   async function showMore() {
     setMore(true)
@@ -109,7 +111,7 @@ export default function WordsTab({ onOpen, onQuizMissed }) {
             {VIEWS.map(v => <button key={v} role="tab" aria-selected={view === v} className="pt-tab" onClick={() => show(v)}>{t(`wv_${v}`)}</button>)}
           </div>
         )}
-        {err ? <div className="empty">{t('wordsFailed', err)}</div>
+        {err ? <LoadError message={err} say={m => t('wordsFailed', m)} onRetry={() => setTries(n => n + 1)} />
           : list == null ? <Loading className="empty" size={70} text={t('loading')} />
           : list.length === 0 ? <div className="empty-mini"><CatSprite name={view === 'fix' && !query ? 'lazy' : 'search'} size={84} />
               <span>{query ? t('noResults') : view === 'fix' ? t('noMissedYet') : mine ? t('noMyWords') : t('noWordsYet')}</span></div>

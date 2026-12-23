@@ -244,7 +244,7 @@ export default function App() {
 
   // Telegram's own back button: one step back inside the screen first (a lesson back to its
   // section, a sheet closed, the step before in onboarding), then the tab it was opened from.
-  const depth = useBackDepth()
+  const { all: depth, page: inner } = useBackDepth()
   const back = useCallback(() => { if (!goBack()) root.current ? openRef.current(root.current) : goHome() }, [goHome])
   useEffect(() => {
     const bb = tg?.BackButton
@@ -269,9 +269,9 @@ export default function App() {
     ) : (
     <div className="app">
       {path && (
-        <header className={`topbar ${isTab(path) && !depth ? 'is-tab' : ''}`}>   {/* a tab has its own big title; this bar shows inside a quiz */}
+        <header className={`topbar ${isTab(path) && !inner ? 'is-tab' : ''}`}>   {/* a tab has its own big title; this bar shows inside a quiz */}
           {/* Inside Telegram, its native back button is used instead */}
-          {inTelegram || (isTab(path) && !depth) ? <span />
+          {inTelegram || (isTab(path) && !inner) ? <span />
             : <button className="back" onClick={back}>{/* ‹ mirrors itself in Persian */}‹ {depth ? (lang === 'fa' ? 'بازگشت' : 'Back') : TAB_LABELS[lang][root.current || 'home']}</button>}
           <div className="topbar-title">{TITLES[lang][path]}</div>
           <div className="topbar-end"><SoundToggle className="icon-btn small" /></div>

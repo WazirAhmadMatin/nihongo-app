@@ -8,6 +8,7 @@ import { lookUp } from '../lookup'
 import { LevelTag } from '../levels'
 import Icon from '../Icon'
 import Loading from '../Loading'
+import LoadError from '../LoadError'
 import Cards from './Cards'
 import { GS, meaning, patternOf, titleOf } from './strings'
 import { useVoice } from './voice'
@@ -69,7 +70,8 @@ export function PointSheet({ id, onClose, prev }) {
   const s = GS[lang] || GS.en
   const [p, setP] = useState(null)
   const [err, setErr] = useState(null)
-  useEffect(() => { api.grammarPoint(id).then(setP).catch(e => setErr(e.message)) }, [id])
+  const load = () => { setErr(null); api.grammarPoint(id).then(setP).catch(e => setErr(e.message)) }
+  useEffect(load, [id])  // eslint-disable-line react-hooks/exhaustive-deps
   return createPortal(
     <div className="ws-back" onClick={onClose}>
       <div className="ws-sheet" onClick={e => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={p ? patternOf(p, lang) : s.title}>
@@ -81,7 +83,7 @@ export function PointSheet({ id, onClose, prev }) {
             {p && <><LevelTag level={p.level} /><span className={`g-state is-${p.me.state}`}>{s.state[p.me.state]}</span></>}
             <button className="icon-btn ws-close" onClick={onClose} aria-label={s.close}><Icon name="x" /></button>
           </div>
-          {err && <div className="empty">{err}</div>}
+          {err && <LoadError message={err} onRetry={load} />}
           {!p && !err && <Loading className="loading jp" size={90} text={s.loading} />}
           {p && <>
             <Point p={p} />

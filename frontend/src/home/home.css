@@ -113,7 +113,10 @@
   margin-bottom: 8px; padding: 9px 12px; border-radius: 16px; font-size: 13.5px; line-height: 1.35;
   background: var(--surface); border: 1px solid var(--edge-soft); box-shadow: 0 6px 18px -8px rgba(0, 0, 0, .35);
 }
-.town-talk .bubble::after { border-color: var(--edge-soft); border-width: 1px; bottom: -8px; }
+/* the tail points sideways, at the cat beside the bubble */
+.town-talk .bubble::after { width: 12px; height: 12px; bottom: 22px; inset-inline-start: -7px; transform: rotate(45deg);
+  border: solid var(--edge-soft); border-width: 0 0 1px 1px; }
+[dir=rtl] .town-talk .bubble::after { transform: rotate(45deg); border: solid var(--edge-soft); border-width: 1px 1px 0 0; }
 .town-talk .bubble b { font-size: 16px; }
 
 .wotd {
@@ -159,8 +162,6 @@ li.is-locked .path-stop { opacity: .55; cursor: default; }
 .ps-text small { color: var(--hint); font-size: 12.5px; }
 .ps-check { flex: none; color: var(--accent); }
 .ps-cat { position: absolute; inset-inline-end: 2px; bottom: 0; pointer-events: none; }
-/* Continue stays in reach above the tab bar while the path scrolls */
-.today-card .today-go { position: sticky; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 2; }
 .today-go-arrow { margin-inline-start: 2px; }
 [dir="rtl"] .today-go-arrow { transform: scaleX(-1); }
 .today-promise { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--hint); }
@@ -280,3 +281,15 @@ li.is-locked .path-stop { opacity: .55; cursor: default; }
 .share-btn { width: 100%; margin-top: 8px; }
 .share-note { color: var(--hint); font-size: 13.5px; text-align: center; margin: 8px 4px 0; }
 .share-note.is-bad { color: var(--danger); }
+
+/* short phones: a lower town and less air, so today's button shows without scrolling */
+@media (max-height: 700px) and (orientation: portrait) {
+  .home .town { height: 178px; min-height: 0; aspect-ratio: auto; }
+  .home .risk { padding-block: 6px; margin-block: 8px; }
+  .home .today-card { margin-top: 8px; padding: 12px; gap: 10px; }
+  .home .path-head { padding: 7px 12px 9px; gap: 5px; }
+}
+@media (max-height: 600px) and (orientation: portrait) {
+  .home .town { height: 146px; }
+  .home .town-signs { display: none; }        /* the cat's bubble would cover them */
+}

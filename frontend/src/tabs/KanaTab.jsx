@@ -6,7 +6,7 @@ import { useT } from '../i18n'
 import { useMe } from '../levels'
 import { useFocus, useLeaveGuard, useBack, confirmLeave } from '../hooks/useTelegram'
 import Icon from '../Icon'
-import { Confetti } from '../quiz/Reveal'
+import BigWin, { warmFireworks } from '../fx/BigWin'
 import QuizQuestionButton from '../quiz/QuizQuestionButton'
 import { StrokeAnimator, TracePad } from '../kanji/Strokes'
 import { AS } from '../kana/strings'
@@ -15,6 +15,7 @@ import { keyOf, lessonQuiz, lookQuiz, mixedQuiz, question, shuffle, wordSound } 
 import '../kanji/kanji.css'
 import '../kana/kana.css'
 import Loading from '../Loading'
+import LoadError from '../LoadError'
 import CatSprite from '../CatSprite'
 
 const useS = () => { const { lang } = useT(); return [AS[lang] || AS.en, lang] }
@@ -73,7 +74,7 @@ export default function KanaTab({ onFinished }) {
   // Back from a lesson, practice round or the chart: the course's front page (asking first mid-lesson)
   useBack(() => confirmLeave(home), view.name !== 'home')
 
-  if (err) return <div className="screen"><div className="empty"><CatSprite name="cable" size={120} />{err}</div></div>
+  if (err && !o) return <LoadError message={err} onRetry={() => { setErr(null); load() }} />
   if (!o) return <div className="screen"><Loading className="loading jp" text={s.loading} /></div>
   const byId = Object.fromEntries(o.lessons.map(L => [L.id, L]))
   let body
@@ -134,7 +135,8 @@ function Home({ o, go, onChanged }) {
                 <span className="a-node-dot" aria-hidden="true">{isDone ? '✓' : L.kind === 'test' ? '★' : L.kind === 'check' ? '◆' : lessonNo(o, L, num)}</span>
                 <span className="a-node-text">
                   <b>{L.title[lang]}</b>
-                  <small className="jp" lang="ja">{L.items.length ? L.items.slice(0, 8).map(it => it.k).join(' ') : ''}
+                  {/* "The K row: か き く け こ" already names its letters */}
+                  <small className="jp" lang="ja">{L.items.length && !L.title[lang].includes(L.items[0].k) ? L.items.slice(0, 8).map(it => it.k).join(' ') : ''}
                     {L.kind === 'check' || L.kind === 'test' ? (best != null ? percent(best) : '') : ''}</small>
                 </span>
                 <Icon name={state === 'locked' ? 'lock' : 'chev'} size={state === 'locked' ? 16 : 18} className="step-chev" />
@@ -201,8 +203,9 @@ function Lesson({ o, L, onDone, onNext, onAgain, onFinished }) {
   const items = L.items
   const stepsOf = j => (L.kind === 'learn' ? ['meet', ...(items[j].write ? ['write'] : []), ...(j > 0 ? ['recall'] : [])] : ['meet'])
   const steps = stepsOf(i)
-  useFocus(phase === 'learn' || phase === 'quiz')
+  useFocus(phase !== 'done')            // the cover too: the tab bar would lie over its Start button
   useLeaveGuard(phase === 'learn', s.leaveLesson)
+  useEffect(warmFireworks, [])
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'smooth' }) }, [i, step, phase])
   const quizItems = isTest ? itemsOf(o, L.from) : items
   useEffect(() => {
@@ -502,7 +505,7 @@ function Done({ L, r, o, onDone, onNext, onAgain, onFinished }) {
   const finishedAll = passed && onFinished && ((L.id === 'KT' && o.done.includes('HT')) || (L.id === 'HT' && o.done.includes('KT')))
   return (
     <div className="k-done a-done">
-      {passed && <Confetti />}
+      {passed && <BigWin />}
       <CatSprite name={passed ? 'dance' : 'oops'} once={!passed} size={140} />
       <h2 className="it-title">{passed ? (L.kind === 'test' ? s.testDone : L.kind === 'check' ? s.checkDone : s.done) : s.notYet}</h2>
       {r.total > 0 && <p className="k-done-score">{s.score(num(r.correct), num(r.total))}</p>}
