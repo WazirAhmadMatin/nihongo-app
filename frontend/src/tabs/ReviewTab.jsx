@@ -234,7 +234,7 @@ export default function ReviewTab({ onDone, onQuiz, kinds = null }) {
       </div>
       {onQuiz && <Press className="btn" onClick={onQuiz}>{t('stepQuizNext')}</Press>}
       <Press className={onQuiz ? 'btn-plain' : 'btn'} onClick={onDone}>{t('backHome')}</Press>
-      {later > 0 && <button className="btn-text" style={{ alignSelf: 'center' }} onClick={() => fetchMore(true, true)}>{rs.goOn(num(Math.min(MORE, later)))}</button>}
+      {later > 0 && <button className="btn-text" style={{ display: 'block', margin: '10px auto 0' }} onClick={() => fetchMore(true, true)}>{rs.goOn(num(Math.min(MORE, later)))}</button>}
     </div>
   )
 
