@@ -51,6 +51,8 @@ li.g-extra { display: flex; position: relative; padding: 12px 4px 4px; backgroun
 .g-source { color: var(--hint); font: 500 12.5px/1.6 var(--ui); font-style: normal; }
 a.g-source { text-decoration: underline; text-underline-offset: 3px; }
 
+.g-jp { word-break: keep-all; overflow-wrap: anywhere; }
+.g-kept { white-space: nowrap; } .g-kept mark { white-space: normal; }
 .g-jp rt { font-size: .5em; color: var(--hint); font-family: var(--ui); }
 .g-jp mark { background: var(--sun-soft); color: inherit; border-radius: 6px; padding: 1px 3px; }
 .g-blank { display: inline-block; width: 3.2em; height: 1.1em; margin: 0 4px; vertical-align: -.15em; border-radius: 6px; background: var(--sunken);

@@ -4,8 +4,9 @@ of 59 kB and two more servers. Ours follows how the app teaches: one file with t
 learners meet them (N5 words, the grammar letters, N4 …), SIZE to a file. A phone fetches only the files a screen needs.
 Covered: every character of the app's content and JIS level 1; a rarer one shows in the phone's own font.
 Run it again only when new content brings kanji outside of that (it says how many it covers).
-Usage: python tools/build_app_fonts.py <folder with KleeOne-Regular.ttf and KleeOne-SemiBold.ttf>
-Font: https://github.com/fontworks-fonts/Klee (SIL Open Font License 1.1, frontend/src/fonts/OFL.txt). Needs fonttools, brotli.
+Usage: python tools/build_app_fonts.py <folder with KleeOne-Regular.ttf, KleeOne-SemiBold.ttf and ShipporiMincho-SemiBold.ttf>
+Fonts: https://github.com/fontworks-fonts/Klee and https://github.com/fontdasu/ShipporiMincho (both SIL Open Font License 1.1,
+frontend/src/fonts/OFL.txt). Needs fonttools, brotli.
 """
 import glob, json, os, re, sys
 from fontTools import subset
@@ -41,9 +42,26 @@ def ranges(chars) -> str:
     return ",".join(f"U+{a:X}" + (f"-{b:X}" if b > a else "") for a, b in out)
 
 
-for old in glob.glob(os.path.join(OUT, "klee-*.woff2")):
+def cut(source: str, chars, file: str, features=()) -> int:
+    """Only these characters of the font, as fonts/<file>.woff2. Returns its size."""
+    font = TTFont(source)
+    s = subset.Subsetter(subset.Options(hinting=False, layout_features=["kern", "liga", "ccmp", "mark", "mkmk", *features]))
+    s.populate(text="".join(chars))
+    s.subset(font)
+    font.flavor = "woff2"
+    path = os.path.join(OUT, file + ".woff2")
+    font.save(path)
+    return os.path.getsize(path)
+
+
+def rule(family: str, weight: int, file: str, chars) -> str:
+    return (f"@font-face{{font-family:'{family}';font-weight:{weight};font-display:swap;"
+            f"src:url('./{file}.woff2') format('woff2');unicode-range:{ranges(chars)}}}")
+
+
+for old in glob.glob(os.path.join(OUT, "*.woff2")):
     os.remove(old)
-total, css = 0, {"kana": [], "kanji": []}
+total, css = 0, {"kana": [], "kanji": [], "novel": []}
 for style, weight in (("Regular", 400), ("SemiBold", 600)):
     source = os.path.join(sys.argv[1], f"KleeOne-{style}.ttf")
     has = {chr(c) for c in TTFont(source).getBestCmap()}
@@ -51,18 +69,18 @@ for style, weight in (("Regular", 400), ("SemiBold", 600)):
     signs = {c for c in used & has if not KANJI.match(c)} - kana     # arrows, circled numbers, wide letters …
     files = [("kana", kana & has), ("signs", signs)] + [(f"{n // SIZE + 1:02}", set(known[n:n + SIZE])) for n in range(0, len(known), SIZE)]
     for name, chars in files:
-        font = TTFont(source)
-        s = subset.Subsetter(subset.Options(hinting=False, layout_features=["kern", "liga", "ccmp", "mark", "mkmk"]))
-        s.populate(text="".join(chars))
-        s.subset(font)
-        font.flavor = "woff2"
-        path = os.path.join(OUT, f"klee-{name}-{weight}.woff2")
-        font.save(path)
-        total += os.path.getsize(path)
-        css["kana" if name == "kana" else "kanji"].append(
-            f"@font-face{{font-family:'Klee App';font-weight:{weight};font-display:swap;"
-            f"src:url('./klee-{name}-{weight}.woff2') format('woff2');unicode-range:{ranges(chars)}}}")
+        total += cut(source, chars, f"klee-{name}-{weight}")
+        css["kana" if name == "kana" else "kanji"].append(rule("Klee App", weight, f"klee-{name}-{weight}", chars))
     print(weight, len(known), "kanji of", len(order), "in", len(files) - 2, "files")
+
+# The N1 lessons are pages of a novel (grammar/Novel.jsx), in a book's typeface: kana, the kanji of the story, then those of its lessons
+source = os.path.join(sys.argv[1], "ShipporiMincho-SemiBold.ttf")
+has, story = {chr(c) for c in TTFont(source).getBestCmap()}, grammar.CASES["N1"]
+in_story = set(kanji([[L["segs"], L["note"]] for L in story["lessons"].values()] + story["who"])) & has
+in_lessons = set(kanji([story, [p for p in grammar.BY_ID.values() if p["level"] == "N1"]])) & has - in_story
+for name, chars in (("kana", kana & has), ("story", in_story), ("lessons", in_lessons)):
+    total += cut(source, chars, f"mincho-{name}", ("vert", "vrt2"))      # the shapes of 、。「」ー from top to bottom
+    css["novel"].append(rule("Novel", 600, f"mincho-{name}", chars))
 for name, rules in css.items():
     with open(os.path.join(OUT, f"{name}.css"), "w", encoding="utf-8") as f:
         f.write("/* Written by tools/build_app_fonts.py */\n" + "\n".join(rules) + "\n")

@@ -82,7 +82,7 @@ function Clue({ L, no, clue, look, open, on, voice, onTap }) {
         <div className="cs-mine">
           <p dir={lang === 'fa' ? 'rtl' : 'ltr'}>{own(clue, lang)}</p>
           {voice.can && <button type="button" className={`icon-btn ${voice.now === 0 ? 'is-on' : ''}`} aria-label={s.hear}
-            onClick={() => { haptic('tap'); voice.play([{ jp: clue.segs.map(x => x[0]).join('') }]) }}><Icon name="sound" size={20} /></button>}
+            onClick={() => { haptic('tap'); voice.play([{ snd: clue.snd, jp: clue.segs.map(x => x[0]).join('') }]) }}><Icon name="sound" size={20} /></button>}
         </div>
       </>}
     </article>

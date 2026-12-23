@@ -202,7 +202,7 @@ def test_a_page_lesson_lays_a_sentence_over_both_languages_and_can_be_heard(clie
     L = get("N5-07")
     folder = os.path.join(os.path.dirname(grammar.HERE), "frontend", "public", "grammar_audio")
     clips = set(json.load(open(os.path.join(folder, "clips.json"), encoding="utf-8")))
-    assert clips == set(grammar.spoken()) == {f[:-4] for f in os.listdir(folder) if f.endswith(".m4a")}
+    assert clips == set(grammar.spoken()) | set(grammar.told()) == {f[:-4] for f in os.listdir(folder) if f.endswith(".m4a")}
     for p in L["points"]:
         assert len(p["practice"]["ask"]["en"]) == len(p["practice"]["ask"]["fa"]) == 3
         assert len(p["examples"]) >= 8 and {x["snd"] for x in [p["practice"]["map"], *p["examples"]]} <= clips
@@ -217,7 +217,7 @@ def test_the_lessons_of_n5_and_n4_are_letters_with_every_point_in_them(client, u
         assert letter["about_en"] and letter["about_fa"] and list(letter["parts"]) == [L["id"] for L in lessons]
         for L in lessons:
             part = letter["parts"][L["id"]]
-            assert part["en"] and part["fa"] and {p["id"] for p in L["points"]} == {s[2] for s in part["segs"]} - {""}
+            assert part["snd"] in grammar.told() and part["en"] and part["fa"] and {p["id"] for p in L["points"]} == {s[2] for s in part["segs"]} - {""}
 
 
 def test_a_case_is_for_the_owner_only_and_its_lesson_compares_every_point(client, user, monkeypatch):
@@ -233,6 +233,9 @@ def test_a_case_is_for_the_owner_only_and_its_lesson_compares_every_point(client
     assert level["open"] and "pairs" not in clue and {s[2] for s in clue["segs"]} - {""} == set(ids)
     L = get("/lessons/N3-01").json()
     assert sorted(x["id"] for pair in L["pairs"] for x in pair) == sorted(ids)
+    assert clue["snd"] in grammar.told()
     assert all(x[k]["snd"] in grammar.spoken() for pair in L["pairs"] for x in pair for k in ("see", "try"))
+    degree = next(p for p in get("/lessons/N3-05").json()["points"] if p["id"] == "G-N3-029")["examples"]              # くらい / ほど: the tab says くらい, so its own sentences come first
+    assert [x["other"] for x in degree] == [False] * 4 + [True] * 4 and "ほど" not in "".join(x["jp"] for x in degree[:4])
     r = client.post("/grammar/lessons/N3-01/finish", headers=h, json={"right": ids, "missed": []})
     assert r.status_code == 200 and n3()["lessons"][0]["best"] is not None

@@ -19,6 +19,7 @@ const CARD = {
 }
 const Sentence = ({ x, lang }) => <>
   <div className="pg-line">
+    {x.other && <small className="pg-other">{(GS[lang] || GS.en).otherForm} <Jp segs={x.segs.filter(s => s[2]).map(([a, b]) => [a, b, 0])} /></small>}
     <Jp segs={x.segs} />
     <p className="pg-said" dir={lang === 'fa' ? 'rtl' : 'ltr'}>{own(x, lang)}</p>
   </div>

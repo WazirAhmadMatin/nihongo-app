@@ -554,7 +554,7 @@
 # G-N1-080
 ここにいてもらっ{ても差[さ]し支[つか]えありません}。 | You may stay here if you want to. | می‌توانید اینجا بمانید، اشکالی ندارد. | tatoeba 1169628 bunbuku, CK
 {差[さ]し支[つか]えなければ}同行[どうこう]したいのですが。 | I'd like to come along if you don't mind. | اگر اشکالی ندارد، می‌خواهم همراهتان بیایم. | tatoeba 2056709 bunbuku, CK
-彼[かれ]は二[に]十[じゅう]世紀[せいき]最高[さいこう]のピアニストだと言[い]って{差[さ]し支[つか]えない}でしょう。 | It may safely be said that he is the greatest pianist of the twentieth century. | اگر بگوییم او بزرگ‌ترین پیانیست قرن بیستم است، بیراه نگفته‌ایم. | tatoeba 107125 arnab, sundown
+彼[かれ]は二十世紀[にじゅっせいき]最高[さいこう]のピアニストだと言[い]って{差[さ]し支[つか]えない}でしょう。 | It may safely be said that he is the greatest pianist of the twentieth century. | اگر بگوییم او بزرگ‌ترین پیانیست قرن بیستم است، بیراه نگفته‌ایم. | tatoeba 107125 arnab, sundown
 ここに車[くるま]を止[と]め{ても差[さ]し支[つか]えない}ですか。 | Is it all right to park here? | اشکالی ندارد اینجا پارک کنم؟ | own
 この資料[しりょう]は、コピーし{ても差[さ]し支[つか]えありません}。 | There is no objection to copying these documents. | کپی گرفتن از این مدارک اشکالی ندارد. | own
 手術[しゅじゅつ]の次[つぎ]の日[ひ]から、歩[ある]い{ても差[さ]し支[つか]えない}そうだ。 | They say it is all right to walk from the day after the operation. | می‌گویند از فردای عمل راه رفتن اشکالی ندارد. | own

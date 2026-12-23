@@ -1,5 +1,6 @@
 title: The last chapter | فصل آخر
-about: A great writer has finished his last novel, and its last chapter disappears from his desk. Each lesson gives you one clue. Read them all and find out who took it, and why. | نویسنده‌ای بزرگ آخرین رمانش را تمام کرده و فصل آخر آن از روی میزش ناپدید می‌شود. هر درس یک سرنخ به شما می‌دهد. همه را بخوانید و بفهمید چه کسی آن را برداشته و چرا.
+look: novel
+about: A novel about a lost chapter. Each lesson you finish writes its next page. Who took the chapter, and why? | رمانی دربارهٔ یک فصل گم‌شده. با هر درسی که تمام می‌کنید، صفحهٔ بعدی رمان نوشته می‌شود. چه کسی آن فصل را برداشته و چرا؟
 who: 編集者[へんしゅうしゃ] | The editor | ویراستار
 who: 娘[むすめ] | The daughter | دختر نویسنده
 who: 弟子[でし] | The apprentice | شاگرد

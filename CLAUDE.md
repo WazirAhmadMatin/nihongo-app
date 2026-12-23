@@ -35,6 +35,10 @@ kana course, kanji section, IT Japanese). Users must join the channel @NihongoLa
 - Vocabulary: `backend/data/jlpt_vocab.sqlite` (read-only, shipped with the backend).
 - Voices: Style-Bert-VITS2 in GitHub Actions ("Voices (natural)" workflow, `voices-sbv2.yml`).
   Cast: 小春音アミ よふかし (narrator), ささやきB (second woman), JVNV M1 (man), tune=calm.
+  Grammar clips (owner's choice, Dec 23): ZONOS3-Mini, man (a clone of fumifumi) and woman in turn, "Grammar voices (ZONOS3)" workflow
+  (`voices-zonos.yml`, `tools/build_voices_zonos.py`). It can't be told a kanji's reading and may add words, so `tools/voice_ear.py`
+  listens to every take and compares it with our furigana. To record all again, raise `TAKE` in `backend/grammar.py`; `ids` for some.
+  The Style-Bert voices follow the furigana through `tools/voice_readings.py`; their tune "calm" goes through a vocoder that sounds robotic.
 - Backup: `backend/backup.py` sends every table (from `userdb.SCHEMA`, caches left out) as a file to the owner's chat once a
   day; `tools/restore_backup.py` puts one into a new, empty database. Never commit such a file.
 
@@ -49,7 +53,7 @@ kana course, kanji section, IT Japanese). Users must join the channel @NihongoLa
   `data/grammar/practice.txt` (per point: the rule, one sentence laid over both languages, one question on meaning; a lesson with all its points here gets the three short screens) → `tools/build_practice.py`;
   `data/grammar/examples/` (at least 8 per point, easy to hard, real sentences with their source) → `tools/build_examples.py`, after build_grammar;
   `data/grammar/letters/<level>.txt` (the level's lessons as one letter, every point in it) → `tools/build_letters.py`;
-  `data/grammar/cases/<level>.txt` (N3 up, on trial, owner only: a level as a mystery, each lesson compares its points in pairs and gives a clue) → `tools/build_cases.py`;
+  `data/grammar/cases/<level>.txt` (N3 up, on trial, owner only: a level as a mystery, each lesson compares its points in pairs and gives a clue; N1 is `look: novel`, pages of a book in vertical text, `Novel.jsx`) → `tools/build_cases.py`;
   `data/kanji/content.tsv` → `tools/build_kanji_learn.py`; `data/persian*/` → `tools/load_persian.py`.
 
 ## Workflow (standing rules from the owner)
