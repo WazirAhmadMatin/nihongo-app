@@ -56,7 +56,7 @@ def fit(lp, ph: list) -> float:
 
 
 def judge(segs: list, x: np.ndarray, rate: int, doubt_at: float = 3.0, pad: float = 0.5) -> dict:
-    """{heard, extra: phonemes after the end, end: when the last of our phonemes starts (seconds), off: how far from our reading (0 = the same), doubt: {segment: [text, our phonemes, heard, how much better]}}"""
+    """{heard, at: when each phoneme starts (seconds), extra: phonemes after the end, end: when the last of our phonemes starts (seconds), off: how far from our reading (0 = the same), wrong: the same in phonemes, doubt: {segment: [text, our phonemes, heard, how much better]}}"""
     y = F.resample(torch.from_numpy(np.array(x, np.float32)), rate, 16000)
     y = torch.nn.functional.pad(y, (int(16000 * pad), int(16000 * pad)))            # without silence before it, the first word gets lost
     with torch.inference_mode():
@@ -90,4 +90,4 @@ def judge(segs: list, x: np.ndarray, rate: int, doubt_at: float = 3.0, pad: floa
     wrong = sum(max(b - a, d - c) for _, a, b, c, d in ops)
     extra = max([d - c for op, a, b, c, d in ops if a == b == len(ours)] or [0])         # words the voice made up after the end
     end = when[len(said) - extra - 1] * len(y) / len(lp) / 16000 - pad if len(said) > extra else 0                    # where our sentence is over
-    return {"heard": " ".join(said), "extra": extra, "end": round(end, 2), "off": round(wrong / max(1, len(ours)), 3), "fit": round(base / max(1, len(ours)), 2), "doubt": doubt}
+    return {"heard": " ".join(said), "at": [round(i * len(y) / len(lp) / 16000 - pad, 2) for i in when], "extra": extra, "end": round(end, 2), "off": round(wrong / max(1, len(ours)), 3), "wrong": wrong, "fit": round(base / max(1, len(ours)), 2), "doubt": doubt}

@@ -41,12 +41,13 @@ def tens(s):
     return DIGIT.get(s[0], "") + "じゅっ" + ("ぷん" if s.endswith("分") else "")
 
 
-def around(segs):
+def around(segs, rules=AROUND):
     """[[text, reading]] with the readings of AROUND"""
     text = "".join(s for s, _ in segs)
-    for pat, reading in AROUND:
+    for pat, reading in rules:
         for m in pat.finditer(text):
             a, b = m.span(1)
+            said = reading(m[1]) if callable(reading) else reading or tens(m[1])
             out, pos = [], 0
             for s, r in segs:
                 x, y = pos, pos + len(s)
@@ -55,7 +56,7 @@ def around(segs):
                     out.append([s, r])
                     continue
                 assert not r or (x >= a and y <= b), f"{text}: {s} is wider than {m[1]}"
-                out += [[t, k] for t, k in ((s[:max(0, a - x)], ""), (m[1], reading or tens(m[1])) if x <= a else ("", ""),
+                out += [[t, k] for t, k in ((s[:max(0, a - x)], ""), (m[1], said) if x <= a else ("", ""),
                                             (s[b - x:] if y > b else "", "")) if t]
             segs = out
     return segs
@@ -77,7 +78,7 @@ def align(surface, reading):
     return [(p, g if KANJI.match(p) else "") for p, g in zip(parts, m.groups())]
 
 
-def ruby(text, fix=FIX):
+def ruby(text, fix=FIX, rules=AROUND):
     out = []
     i = 0
     toks = list(TAGGER(text))
@@ -105,7 +106,7 @@ def ruby(text, fix=FIX):
     if pos < len(text):
         segs.append([text[pos:], ""])
     merged = []
-    for s, r in around(segs):
+    for s, r in around(segs, rules):
         if merged and not r and not merged[-1][1]:
             merged[-1][0] += s
         else:
