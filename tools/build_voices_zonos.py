@@ -107,10 +107,10 @@ def sentence(segs: list, role: str, other: str = "", tries: int = 24):
             shorter = cut(x, j["end"])
             if len(shorter) < len(x):
                 x, j = shorter, {**judge(segs, shorter, SR), "cut": True}
-        doubt = j.pop("doubt")
+        doubt, _ = j.pop("doubt"), j.pop("at")
         takes.append((sum(min(20, d[3]) for d in doubt.values()) + 5 * j["extra"] + 60 * max(0, j["off"] - 0.03), x,
                       {"text": text, **j, "doubt": list(doubt.values()), "role": role}))
-        if not doubt and not j["extra"] and j["off"] <= 0.06:
+        if not doubt and not j["extra"] and (j["off"] <= 0.06 or j["wrong"] == 1 and j["off"] <= 0.08):         # one sound in a short sentence is the ear's own mistake
             break
         kana |= set(doubt)
     best = min(range(len(takes)), key=lambda i: takes[i][0])
