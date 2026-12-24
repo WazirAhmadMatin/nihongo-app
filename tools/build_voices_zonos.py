@@ -130,10 +130,11 @@ def alone(segs: list, role: str, example: list = (), tries: int = 14):
     """A word or phrase on its own, and the sentence that follows it. ZONOS3 goes on talking after one word, so it is said before the sentence, or
     three times in a row, and cut out at the pause. (the word's take, the sentence's take or None): (sound, report) each"""
     kana = "".join(r or t for t, r, *_ in segs)
+    tries = 40 if args.ids else tries                                   # these were hard the last time
     may = accents("".join(t for t, *_ in segs).strip("。、！？"), kana)
     words, after, spelled = [], None, set()
     for n in range(1, tries + 1):
-        line = [*segs, *example] if example and after is None and n <= 3 else segs * 3
+        line = [*segs, *example] if example and (after is None and n <= 3 or n > 6 and n % 2) else segs * 3
         text = written(line, spelled if line[len(segs):] == list(example) else {i for i in range(len(line)) if spelled or n % 4 == 0}, kata if n % 3 == 0 else hira)
         x = speak(text, role, n)
         j = judge(line, x, SR)
@@ -147,7 +148,7 @@ def alone(segs: list, role: str, example: list = (), tries: int = 14):
             z[-fade:] *= np.linspace(1, 0, fade)
             z = np.concatenate([z, np.zeros(max(0, int(SR * (0.2 - min(0.12, (nxt - b) / 2)))), np.float32)])
             words.append((tune, z, {"text": text, "heard": " ".join(phones(kana)), "tune": round(tune, 2), "off": 0, "extra": 0, "doubt": [], "role": role}))
-        if len(line) > len(segs) and line[len(segs):] == list(example) and found:
+        if after is None and line[len(segs):] == list(example) and found:
             rest = x[int((found[0][2] + found[0][3]) / 2 * SR):]
             k = judge(example, rest, SR)
             doubt, _ = k.pop("doubt"), k.pop("at")

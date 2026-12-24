@@ -54,6 +54,30 @@ def off_tune(heights: np.ndarray, may: set) -> float:
     return float(min(cost[a] for a in may if a < len(cost)) - min(cost))
 
 
+HARD = {"g": "k", "b": "p", "d": "t"}
+
+
+def heard_as(ours: list, heard: list, at: list) -> list:
+    """Every place where the word is heard: [(when each of its phonemes starts, how many phonemes of what was heard it takes, from which)].
+    What the ear writes in more than one way counts as the same: めい as "mee" or "mei", バッグ as "bakku", a long vowel written once"""
+    out = []
+    for s in range(len(heard)):
+        k, when = s, []
+        for i, p in enumerate(ours):
+            h, before = heard[k] if k < len(heard) else "", ours[i - 1] if i else ""
+            if (h == p or before == "e" == p and h == "i" or before == "o" == p and h == "u" or before == "cl" and HARD.get(p) == h
+                    or {h, p} == {"r", "d"}):
+                when.append(at[k])
+                k += 1
+            elif i and p in "aiueo" and (p == before or before == "e" and p == "i") and (at[k] if k < len(at) else when[-1] + 1) - when[-1] >= 0.17:
+                when.append(when[-1] + 0.09)                            # one long vowel: long enough to be two
+            else:
+                break
+        if len(when) == len(ours):
+            out.append((when, k - s, s))
+    return out
+
+
 def cuts(x: np.ndarray, kana: str, may: set, heard: list, at: list, pause: float = 0.08) -> list:
     """Every time the word (kana) is said right in this sound (16000 a second) with a pause after it: [(off tune, from, to, where the next sound starts)] in seconds"""
     ours, parts = phones(kana), morae(kana)
@@ -67,13 +91,10 @@ def cuts(x: np.ndarray, kana: str, may: set, heard: list, at: list, pause: float
     on, voiced = loud > 0.03 * loud.max(), (f0 > 0) & (loud > 0.05 * loud.max())
     frame = lambda s: min(len(on), max(0, int(s * 200)))
     need, out = int(pause * 200), []
-    for s in range(len(heard) - len(ours) + 1):
-        if heard[s:s + len(ours)] != ours:
-            continue
-        when = at[s:s + len(ours)]
-        limit = frame(at[s + len(ours)]) if s + len(ours) < len(heard) else len(on)
+    for when, size, s in heard_as(ours, heard, at):
+        limit = frame(at[s + size]) if s + size < len(heard) else len(on)
         end = next((i for i in range(frame(when[-1]) + 4, limit) if not on[i:i + need].any() and (i + need <= limit or limit == len(on))), None)
-        if end is None:                                                 # it runs into the next word
+        if end is None or size < len(ours) and end / 200 - when[-1] < 0.05:         # it runs into the next word, or its long vowel is short
             continue
         after = next((i for i in range(end, len(on)) if on[i]), len(on))
         start = frame(when[0])
