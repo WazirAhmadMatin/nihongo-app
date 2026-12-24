@@ -167,6 +167,7 @@ export default function ReviewTab({ onDone, onQuiz, kinds = null }) {
     }).catch(e => {
       alert(serverMsg(e.message))
       setSession(s => ({ done: s.done - 1, again: s.again - (g === 0 ? 1 : 0) }))
+      setShown(false)                                    // the card in front may be open: this one starts closed
       setQueue(q => [item, ...q.filter(x => x.id !== id)])
     }).finally(() => { if (saving.current.get(id) === p) saving.current.delete(id) })
     saving.current.set(id, p)

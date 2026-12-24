@@ -12,6 +12,10 @@ export function authHeaders() {
   return dev ? { 'X-Dev-User': dev } : {}
 }
 
+// What a request fails with when the server can't be reached (i18n.jsx has its Persian)
+const OFFLINE = 'No connection. Check your internet and try again.'
+export const offline = e => e.message === OFFLINE
+
 const wait = ms => new Promise(r => setTimeout(r, ms))
 
 // Saves on their way to the server (answers, grades): a reload for a new version waits for them
@@ -78,9 +82,9 @@ async function send_(method, path, body) {
     }
   } catch {
     // The free server may be waking up: try a read once more before giving up
-    if (method !== 'GET') throw new Error('No connection. Check your internet and try again.')
+    if (method !== 'GET') throw new Error(OFFLINE)
     await wait(1500)
-    try { res = await send() } catch { throw new Error('No connection. Check your internet and try again.') }
+    try { res = await send() } catch { throw new Error(OFFLINE) }
   }
   if (!res.ok) {
     const err = await res.json().catch(() => ({ detail: 'Network error' }))

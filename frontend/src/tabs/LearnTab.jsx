@@ -49,6 +49,7 @@ export default function LearnTab({ onOpen }) {
     { id: 'kana', glyph: 'あ', name: s.kana, n: road?.kana, have: road?.kana.done, sub: r => s.lessonsOf(num(r.kana.done), num(r.kana.total)) },
     { id: 'review', glyph: '語', name: s.words, n: road?.words, have: road?.words.known, sub: r => s.wordsOf(r.level, num(r.words.known), num(r.words.total)) },
   ]
+  for (const c of courses) c.done = c.n?.total > 0 && c.have >= c.n.total
   if (me?.kana?.first) courses.unshift(...courses.splice(2, 1))        // still on the alphabet: it comes first
   else if (me?.kana?.reads) courses.splice(2, 1)                       // reads kana: the course moves to Settings
   return (
