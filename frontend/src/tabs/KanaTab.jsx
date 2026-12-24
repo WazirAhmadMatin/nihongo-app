@@ -17,6 +17,7 @@ import '../kanji/kanji.css'
 import '../kana/kana.css'
 import Loading from '../Loading'
 import LoadError from '../LoadError'
+import SaveFailed from '../SaveFailed'
 import CatSprite from '../CatSprite'
 
 const useS = () => { const { lang } = useT(); return [AS[lang] || AS.en, lang] }
@@ -191,7 +192,7 @@ function Lesson({ o, L, onDone, onNext, onAgain, onFinished }) {
     return new Set(seen.map(it => it.r)).size >= 4 ? seen : [...seen, ...allItems(o).filter(it => !it.rare)]
   }, [o, L, learnedItems])
   const isTest = L.kind === 'check' || L.kind === 'test'
-  const [phase, setPhase] = useState('cover')    // cover | learn | quiz | done
+  const [phase, setPhase] = useState('cover')    // cover | learn | quiz | failed | done
   const [i, setI] = useState(0)
   const [step, setStep] = useState(0)
   const [result, setResult] = useState(null)
@@ -200,7 +201,7 @@ function Lesson({ o, L, onDone, onNext, onAgain, onFinished }) {
   const stepsOf = j => (L.kind === 'learn' ? ['meet', ...(items[j].write ? ['write'] : []), ...(j > 0 ? ['recall'] : [])] : ['meet'])
   const steps = stepsOf(i)
   useFocus(phase !== 'done')            // the cover too: the tab bar would lie over its Start button
-  useLeaveGuard(phase === 'learn', s.leaveLesson)
+  useLeaveGuard(phase === 'learn' || phase === 'failed', s.leaveLesson)
   useEffect(warmFireworks, [])
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'smooth' }) }, [i, step, phase])
   const quizItems = isTest ? itemsOf(o, L.from) : items
@@ -218,11 +219,12 @@ function Lesson({ o, L, onDone, onNext, onAgain, onFinished }) {
   }, [o, L, pool, fa])  // eslint-disable-line react-hooks/exhaustive-deps
 
   function finish(r) {
+    setResult(r)
     api.kanaFinish(L.id, r.correct, r.total, r.missed, r.right).then(x => {
       setResult({ ...x, ...r }); setPhase('done'); haptic(x.passed ? 'success' : 'warning')
       const after = o.lessons[o.lessons.indexOf(L) + 1]
       if (after) preload(idsOf(after.items))                          // the next lesson, quietly
-    }).catch(() => { setResult({ ...r, passed: 100 * r.correct / r.total >= (isTest ? o.pass : o.learn_pass), offline: true }); setPhase('done') })
+    }).catch(() => setPhase('failed'))
   }
   function nextStep() {
     haptic('tick')
@@ -258,6 +260,7 @@ function Lesson({ o, L, onDone, onNext, onAgain, onFinished }) {
     )
   }
 
+  if (phase === 'failed') return <SaveFailed onRetry={() => finish(result)} />
   if (phase === 'done') return <Done L={L} r={result} o={o} onDone={onDone} onNext={onNext} onAgain={onAgain} onFinished={onFinished} />
   if (phase === 'quiz') return <QuizRun qs={quiz} title={isTest ? L.title[lang] : s.quiz} onEnd={finish} leave={isTest ? s.leaveTest : s.leaveLesson} />
 

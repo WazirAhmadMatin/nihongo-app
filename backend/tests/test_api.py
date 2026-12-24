@@ -154,3 +154,8 @@ def test_a_new_users_first_requests_can_arrive_together(client):
     finally:
         userdb.conn = real
     assert u["user_id"] == uid
+
+
+def test_deleting_a_word_with_a_broken_id(client, user):
+    r = client.delete("/mywords/Uabc", headers=user[1])
+    assert r.status_code < 500 and not r.json().get("deleted")

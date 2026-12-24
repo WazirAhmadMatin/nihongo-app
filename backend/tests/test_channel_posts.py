@@ -310,3 +310,37 @@ def test_christmas_look_only_in_december(monkeypatch):
             assert Image.open(io.BytesIO(postcard.render(w, "b", random.Random(seed), theme=theme))).size == (1080, 1350)
     festive = Image.open(io.BytesIO(postcard.render(w, "b", random.Random(1))))
     assert plain.tobytes() != festive.tobytes()
+
+
+def test_the_bot_tries_telegram_once_more(monkeypatch):
+    """Telegram not answering the first call of a cold server doesn't cost a channel post."""
+    import asyncio
+
+    import bot, main
+    from telegram.error import InvalidToken, TimedOut
+
+    class App:
+        def __init__(self, fails):
+            self.fails, self.calls = list(fails), 0
+
+        async def initialize(self):
+            self.calls += 1
+            if self.fails:
+                raise self.fails.pop(0)
+
+    def start(*fails):
+        app = App(fails)
+        monkeypatch.setattr(bot, "build_app", lambda polling=True: app)
+        monkeypatch.setattr(main, "_tg", {"app": None, "loop": None})
+        return app
+
+    app = start(TimedOut())
+    assert asyncio.run(main._bot_app()) is app and app.calls == 2
+    app = start(TimedOut(), TimedOut())
+    with pytest.raises(TimedOut):
+        asyncio.run(main._bot_app())
+    assert app.calls == 2 and main._tg["app"] is None          # not kept half-started
+    app = start(InvalidToken())                                # a wrong token won't get better
+    with pytest.raises(InvalidToken):
+        asyncio.run(main._bot_app())
+    assert app.calls == 1

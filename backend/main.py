@@ -1430,8 +1430,14 @@ async def _bot_app():
     loop = asyncio.get_running_loop()
     if _tg["app"] is None or _tg["loop"] is not loop:
         import bot
+        from telegram.error import NetworkError
         app_ = bot.build_app(polling=False)
-        await app_.initialize()
+        try:
+            await app_.initialize()
+        except NetworkError as e:        # one missed connection to Telegram shouldn't cost a channel post or a reply
+            log.warning("Telegram did not answer (%s): trying once more", type(e).__name__)
+            await asyncio.sleep(0.5)
+            await app_.initialize()
         _tg.update(app=app_, loop=loop)
     return _tg["app"]
 

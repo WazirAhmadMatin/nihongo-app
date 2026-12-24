@@ -785,7 +785,7 @@ def add_my_word(user_id: int, word: str, reading: str, meaning: str) -> dict:
 
 
 def delete_my_word(user_id: int, word_id: str) -> bool:
-    if not word_id.startswith("U"):
+    if not (word_id.startswith("U") and word_id[1:].isdigit()):
         return False
     with _lock, conn() as c:
         n = c.execute("DELETE FROM my_words WHERE id=? AND user_id=?",
