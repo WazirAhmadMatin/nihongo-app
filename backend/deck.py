@@ -124,7 +124,7 @@ def day_size(new_per_day: Optional[int]) -> int:
 
 def new_pace(new_per_day: Optional[int], pile: int) -> int:
     """New words today: the learner's own number, a third of it while more reviews wait than a day holds.
-    (A word is reviewed about 7 times in its first two months, so at a third the pile shrinks again.)"""
+    (A word is reviewed about 4 times in its first two months, so at a third the pile shrinks again.)"""
     n = new_per_day or 0
     return min(n, max(1, n // 3)) if pile > day_size(n) else n
 
@@ -202,11 +202,13 @@ def queue(uid: int, limit: int = 50, only: Optional[list] = None, more: bool = F
         things[w["id"]] = w
         out.append({"id": w["id"], "kind": "word", "interval": 0, "is_new": True})
     return {"due": len(rows), "new": len(new), "missed": len(missed), "done_today": done[0] if done else 0,
-            "later": waiting - (len(out) if more else len(rows)), "kinds": dict(Counter(r["kind"] for r in rows)), "items": _dress(uid, out, things, cards)}
+            "later": waiting - (len(out) if more else len(rows)), "kinds": dict(Counter(r["kind"] for r in rows)), "items": _dress(user, out, things, cards)}
 
 
-def _dress(uid: int, out: list, things: dict, cards: dict) -> list:
-    """Add each card's face and links; a linked item in the learner's cards is marked and comes first"""
+def _dress(user: dict, out: list, things: dict, cards: dict) -> list:
+    """Add each card's face, its links (one in the learner's cards is marked and comes first) and, for the four
+    buttons, "next": the days each would make it wait"""
+    uid, day = user["user_id"], userdb.today(user)
     links = {x["id"]: KINDS[x["kind"]].links(things[x["id"]]) for x in out}
     ids = list({ln["id"] for ls in links.values() for ln in ls})
     have = set()
@@ -219,7 +221,10 @@ def _dress(uid: int, out: list, things: dict, cards: dict) -> list:
         if x["kind"] == "kanji":                                # many words: the learner's own first
             ls.sort(key=lambda ln: not ln["in_cards"])
         x["links"] = ls[:LINKS_SHOWN]
-        x.update(KINDS[x["kind"]].face(things[x["id"]], cards.get(x["id"])))
+        card = cards.get(x["id"])
+        if not KINDS[x["kind"]].check:
+            x["next"] = userdb.waits(card, userdb.days_since(card, user, day))
+        x.update(KINDS[x["kind"]].face(things[x["id"]], card))
     return out
 
 
@@ -228,7 +233,7 @@ def one(uid: int, item_id: str) -> dict:
     kind = items.kind_of(item_id)
     with conn() as c:
         card = userdb._card(c, uid, item_id)
-    return _dress(uid, [{"id": item_id, "kind": kind, "interval": (card or {}).get("interval", 0), "is_new": False}],
+    return _dress(userdb.get_user(uid), [{"id": item_id, "kind": kind, "interval": (card or {}).get("interval", 0), "is_new": False}],
                   KINDS[kind].load(uid, [item_id]), {item_id: card})[0]
 
 

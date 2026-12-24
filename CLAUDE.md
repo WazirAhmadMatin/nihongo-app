@@ -12,6 +12,8 @@ kana course, kanji section, IT Japanese). Users must join the channel @NihongoLa
   (`deck.day_size`): the most urgent cards first, the rest wait and new words slow down. Ids say the kind
   (`backend/items.py`), all share `userdb.schedule` and the `cards` table; a new kind is one entry in
   `backend/deck.py` and one card face in `frontend/src/review/faces.jsx`.
+  The schedule is FSRS-6 with its standard weights at 90% (`backend/memory.py`, `stability`/`difficulty` in `cards`); cards from before
+  it are converted at their next grade from `ivl` and `ease`. The days on the buttons come from the server (`next`), never from the app.
 - The day: `backend/daily.py` works out today's path for Home and the bot's `/today`, and what the cat tutor knows
   about the learner. A wrong quiz or poll answer goes through `userdb.comes_back` (in the deck by tomorrow).
   Grammar questions in the quizzes: `backend/grammar_quiz.py`.

@@ -3,6 +3,7 @@ import os
 import sqlite3
 import subprocess
 import sys
+import time
 from datetime import timedelta
 
 import pytest
@@ -141,12 +142,13 @@ def test_every_kind_is_graded_on_the_same_schedule(client, user):
     client.post("/kanji/lesson/done", json={"kanji": ["日"]}, headers=h)
     client.post("/kana/finish", json={"lesson": "H1", "correct": 1, "total": 1, "right": ["あ"]}, headers=h)
     with userdb.conn() as c:
-        c.execute("UPDATE cards SET ivl=10, reps=3, ease=2.5, due='2000-01-01' WHERE user_id=?", (uid,))
+        c.execute("UPDATE cards SET ivl=10, reps=3, ease=2.5, stability=10, difficulty=5, last_review=?, added='1999-01-01', due='2000-01-01' "
+                  "WHERE user_id=?", (time.time() - 10 * 86400, uid))
     before = client.get("/me", headers=h).json()["today"]
     waits = [client.post("/review/grade", json=body, headers=h).json()["interval"] for body in (
         {"word_id": w, "grade": 2}, {"word_id": "A:あ", "grade": 2},
         {"word_id": "K:日", "results": {"meaning": True, "reading": True, "word": True, "write": True}})]
-    assert waits == [25, 25, 25]
+    assert waits[0] == waits[1] == waits[2] == 32
     after = client.get("/me", headers=h).json()["today"]
     assert after["done"] == before["done"] + 3 and _cards(uid)["K:日"]["mastered"]
     with userdb.conn() as c:                   # one answer log too
@@ -207,11 +209,11 @@ def test_kana_cards_follow_the_course(client, user):
     wait = lambda k: (_cards(uid)[f"A:{k}"]["due"], _cards(uid)[f"A:{k}"]["lapses"])
     fin = lambda **b: client.post("/kana/finish", json={"correct": 1, "total": 1, **b}, headers=h)
     fin(lesson="H1", missed=["あ"], right=["い"])
-    assert wait("あ")[0] == (day + timedelta(days=1)).isoformat() and wait("い")[0] == (day + timedelta(days=4)).isoformat()
+    assert wait("あ")[0] == (day + timedelta(days=1)).isoformat() and wait("い")[0] == (day + timedelta(days=2)).isoformat()
     # a test adds only what was missed; a right answer there on a card not due yet changes nothing
     fin(lesson="HT", missed=["ぬ"], right=["い", "か"])
     have = _cards(uid)
-    assert "A:ぬ" in have and "A:か" not in have and wait("い")[0] == (day + timedelta(days=4)).isoformat()
+    assert "A:ぬ" in have and "A:か" not in have and wait("い")[0] == (day + timedelta(days=2)).isoformat()
     # a grade in the deck keeps the course's weak letters up to date
     client.post("/review/grade", json={"word_id": "A:い", "grade": 0}, headers=h)
     assert "い" in client.get("/kana", headers=h).json()["weak"]
@@ -238,7 +240,7 @@ def test_a_new_kind_only_needs_an_entry(client, user, monkeypatch):
     x = next(x for x in client.get("/deck", headers=h).json()["items"] if x["kind"] == "grammar")
     assert x["grammar"]["pattern"] == "〜ながら" and x["seen"] == 0
     r = client.post("/review/grade", json={"word_id": point["id"], "grade": 3}, headers=h).json()
-    assert r["interval"] == 4 and "grammar" not in client.get("/me", headers=h).json()["today"]["kinds"]
+    assert r["interval"] == 8 and "grammar" not in client.get("/me", headers=h).json()["today"]["kinds"]
 
 
 # ── Old progress ──────────────────────────────────────────────────────────────
@@ -291,7 +293,7 @@ def test_old_it_words_keep_their_schedule_and_answers(client, user, monkeypatch)
         c.execute("INSERT INTO counters(user_id, key, value) VALUES (?,?,?)", (uid, "itword:IT-V-0001", int(old["id"][1:])))
         userdb._it_words_into_cards(c)
     have = _cards(uid)
-    assert old["id"] not in have and have["IT-V-0001"]["kind"] == "it" and have["IT-V-0001"]["ivl"] == 4
+    assert old["id"] not in have and have["IT-V-0001"]["kind"] == "it" and have["IT-V-0001"]["ivl"] == 8
     assert [w["id"] for w in userdb.my_words(uid)] == [mine["id"]] and mine["id"] in have
     r = client.get("/words/IT-V-0001", headers=h).json()["me"]
     assert r["state"] == "known" and r["answers"] == 1

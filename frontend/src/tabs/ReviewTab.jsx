@@ -14,8 +14,8 @@ import Loading from '../Loading'
 // The one review deck: today's share of the words, IT words, kanji and grammar due, then today's new words
 // (backend/deck.py). Every card has an id and a kind; the kind picks its face (review/faces.jsx).
 
-// Again / Hard / Good / Easy. `nextDays` mirrors the server's schedule so each
-// button can say roughly when the word comes back.
+// Again / Hard / Good / Easy. A card's `next` holds the days each would make it wait (userdb.waits), so each
+// button can say when the word comes back.
 const GRADES = [{ g: 0, cls: 'again' }, { g: 1, cls: 'hard' }, { g: 2, cls: 'good' }, { g: 3, cls: 'easy' }]
 
 // Swipe a shown card: right is Good, left is Again (the buttons still do all four)
@@ -52,15 +52,9 @@ function SwipeCard({ canSwipe, onSwipe, labels, children }) {
   )
 }
 
-function nextDays(interval, g, t) {
-  const ivl = interval || 0
-  if (g === 0) return t('nextToday')
-  let d
-  if (ivl < 1) d = g === 3 ? 4 : 1
-  else if (g === 1) d = Math.max(ivl * 1.2, ivl + 1)
-  else if (g === 2) d = Math.max(ivl * 2.5, ivl + 1)
-  else d = Math.max(ivl * 3.25, ivl + 2)
-  d = Math.round(d)
+function nextDays(d, t) {
+  if (d == null) return '\u00a0'                  // just missed: the server's answer brings the new days
+  if (d === 0) return t('nextToday')
   return d === 1 ? t('nextTomorrow') : d < 30 ? t('nextDays', d) : d < 365 ? t('nextMonths', Math.round(d / 30)) : t('nextYears', Math.round(d / 365))
 }
 
@@ -161,13 +155,14 @@ export default function ReviewTab({ onDone, onQuiz, kinds = null }) {
     setQueue(q => {
       const rest = q.slice(1)
       // "Again": see it once more a few cards later
-      if (g === 0) rest.splice(Math.min(rest.length, 4), 0, { ...item, is_new: false, missed: false, interval: 0 })
+      if (g === 0) rest.splice(Math.min(rest.length, 4), 0, { ...item, is_new: false, missed: false, next: null })
       return rest
     })
     // save in the background; if it fails, say so and put the card back
     const id = item.id
     graded.current.add(id)
     const p = (saving.current.get(id) || Promise.resolve()).then(() => api.grade(id, g)).then(r => {
+      if (r?.next) setQueue(q => q.map(x => (x.id === id ? { ...x, next: r.next } : x)))    // missed, so it is still here
       if (r?.heart_earned) { setHeartToast(n => n + 1); reload?.() }        // practice earned a heart back
     }).catch(e => {
       alert(serverMsg(e.message))
@@ -278,7 +273,7 @@ export default function ReviewTab({ onDone, onQuiz, kinds = null }) {
           {GRADES.map(b => (
             <m.button key={b.g} className={`grade ${b.cls}`} onClick={() => grade(b.g)}
               variants={gradeIn} whileTap={{ scale: 0.94, y: 3 }}>
-              {t('grades')[b.g]}<small>{nextDays(item.interval, b.g, t)}</small>
+              {t('grades')[b.g]}<small>{nextDays(item.next?.[b.g], t)}</small>
             </m.button>
           ))}
         </m.div>

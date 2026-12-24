@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo
 
 import boot
 import items
+import memory
 import vocab
 
 _BASE   = os.path.dirname(os.path.abspath(__file__))
@@ -77,6 +78,8 @@ CREATE TABLE IF NOT EXISTS cards (
     last_review {FLOAT},
     mastered    TEXT,
     locked      TEXT,
+    stability   {FLOAT},
+    difficulty  {FLOAT},
     PRIMARY KEY (user_id, word_id)
 );
 CREATE INDEX IF NOT EXISTS ix_cards_due ON cards(user_id, due);
@@ -518,7 +521,8 @@ def init():
                  ("unlocked", "TEXT DEFAULT ''"), ("romaji", "INTEGER DEFAULT 0"),
                  ("hearts", "INTEGER"), ("hearts_at", TYPES["FLOAT"]), ("hearts_day", "TEXT"),
                  ("member_at", TYPES["FLOAT"])),
-                 "cards": (("kind", "TEXT DEFAULT 'word'"), ("mastered", "TEXT"), ("locked", "TEXT"))}
+                 "cards": (("kind", "TEXT DEFAULT 'word'"), ("mastered", "TEXT"), ("locked", "TEXT"),
+                           ("stability", TYPES["FLOAT"]), ("difficulty", TYPES["FLOAT"]))}
         for table, cols in added.items():
             have = [] if IS_PG else [r[1] for r in c.execute(f"PRAGMA table_info({table})")]
             for col, typ in cols:
@@ -803,7 +807,8 @@ def get_word(user_id: int, word_id: str) -> Optional[dict]:
         return it_japanese.word(word_id) if it_japanese.allowed(user_id) else None
     return None
 
-# ── Spaced repetition (SM-2 style, grades 0 Again · 1 Hard · 2 Good · 3 Easy) ─
+# ── Spaced repetition (FSRS, see memory.py; grades 0 Again · 1 Hard · 2 Good · 3 Easy) ─
+# `ease` belongs to the schedule before FSRS: no longer changed, read only to convert a card.
 def _card_dict(row) -> dict:
     d = dict(row)
     d["interval"] = d.pop("ivl")
@@ -826,28 +831,46 @@ def add_card(user_id: int, word_id: str, days: int = 0) -> bool:
     return True
 
 
-def schedule(card: Optional[dict], grade: int) -> dict:
-    """Return the new card state after a grade. Pure function (easy to test)."""
-    c = dict(card or {"reps": 0, "interval": 0.0, "ease": 2.5, "lapses": 0})
-    ease, ivl = c["ease"], c["interval"]
+def _memory(card: dict) -> Optional[tuple]:
+    """(stability, difficulty) of a card. One last graded before FSRS (Dec 2026) has only its wait and ease yet:
+    they are converted here, and written as FSRS with its next grade."""
+    if card.get("stability") is not None:
+        return card["stability"], card["difficulty"]
+    return None if never_graded(card) else memory.from_sm2(card["interval"], card["ease"])
+
+
+def schedule(card: Optional[dict], grade: int, days: Optional[float] = None) -> dict:
+    """Return the new card state after a grade. Pure function (easy to test).
+    days: since the card was last seen (days_since); left out, as if reviewed right on its day."""
+    c = dict(card or {"reps": 0, "interval": 0.0, "ease": 2.5, "lapses": 0, "last_review": None})
+    s, d = memory.review(_memory(c), grade, c["interval"] if days is None else days)
+    c["stability"], c["difficulty"] = round(s, 4), round(d, 4)
     if grade == 0:
         c["lapses"] += 1 if c["reps"] > 0 else 0
-        c["ease"] = max(1.3, ease - 0.2)
         c["interval"] = 0.0
         c["reps"] = 0
         return c
-    if ivl < 1:                      # new or relearning
-        ivl = {1: 1.0, 2: 1.0, 3: 4.0}[grade]
-    elif grade == 1:
-        ivl, ease = max(ivl * 1.2, ivl + 1), ease - 0.15
-    elif grade == 2:
-        ivl = max(ivl * ease, ivl + 1)
-    else:
-        ivl, ease = max(ivl * ease * 1.3, ivl + 2), ease + 0.15
-    c["ease"] = round(min(max(ease, 1.3), 3.5), 3)
-    c["interval"] = round(min(ivl, 3650), 2)
+    c["interval"] = float(memory.interval(s))
     c["reps"] += 1
     return c
+
+
+def days_since(card: Optional[dict], user: dict, day: date) -> Optional[int]:
+    """Days since the card was last reviewed, or learned in a lesson. None: not known"""
+    if not card:
+        return None
+    if card.get("last_review"):
+        last = datetime.fromtimestamp(card["last_review"], ZoneInfo(user.get("tz") or DEFAULT_TZ)).date()
+    elif card.get("added"):
+        last = date.fromisoformat(card["added"])
+    else:
+        return None
+    return max(0, (day - last).days)
+
+
+def waits(card: Optional[dict], days: Optional[float]) -> list:
+    """The days until the card comes back after Again (0: today), Hard, Good and Easy: what the buttons say"""
+    return [round(schedule(card, g, days)["interval"]) for g in range(4)]
 
 
 def never_graded(card: Optional[dict]) -> bool:
@@ -856,15 +879,18 @@ def never_graded(card: Optional[dict]) -> bool:
 
 def save_card(c, user_id: int, item_id: str, card: dict, due: date, day: date, reviewed: bool = True):
     """Write a card's new state (from schedule()); a card seen for the first time is added"""
-    c.execute("""INSERT INTO cards(user_id, word_id, kind, reps, ivl, ease, due, lapses, added, last_review, mastered, locked)
-                 VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
+    c.execute("""INSERT INTO cards(user_id, word_id, kind, reps, ivl, ease, due, lapses, added, last_review, mastered, locked,
+                                   stability, difficulty)
+                 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
                  ON CONFLICT(user_id, word_id) DO UPDATE SET
                    reps=excluded.reps, ivl=excluded.ivl, ease=excluded.ease, due=excluded.due, lapses=excluded.lapses,
                    last_review=COALESCE(excluded.last_review, cards.last_review),
                    mastered=excluded.mastered, locked=excluded.locked,
+                   stability=excluded.stability, difficulty=excluded.difficulty,
                    added=COALESCE(cards.added, excluded.added)""",
               (user_id, item_id, items.kind_of(item_id), card["reps"], card["interval"], card["ease"], due.isoformat(),
-               card["lapses"], day.isoformat(), time.time() if reviewed else None, card.get("mastered"), card.get("locked")))
+               card["lapses"], day.isoformat(), time.time() if reviewed else None, card.get("mastered"), card.get("locked"),
+               card.get("stability"), card.get("difficulty")))
 
 
 def grade(user_id: int, word_id: str, g: int, marks: Optional[dict] = None) -> dict:
@@ -877,12 +903,12 @@ def grade(user_id: int, word_id: str, g: int, marks: Optional[dict] = None) -> d
     with _lock, conn() as c:
         old = _card(c, user_id, word_id)
         is_new = kind in items.VOCAB_KINDS and never_graded(old)       # counts toward the day's new words
-        new = {**schedule(old, g), **(marks or {})}
+        new = {**schedule(old, g, days_since(old, user, day)), **(marks or {})}
         due = day + timedelta(days=round(new["interval"]))
         save_card(c, user_id, word_id, new, due, day)
         _log(c, user_id, word_id, day, "srs" if kind == "word" else f"srs:{kind}", g, int(g > 0), is_new)
     return {"word_id": word_id, "interval": new["interval"], "due": due.isoformat(),
-            "again": g == 0, "is_new": is_new, "_old": old}
+            "again": g == 0, "is_new": is_new, "next": waits(new, 0), "_old": old}
 
 
 def _log(c, user_id, word_id, day, kind, grade_, correct, is_new=False):
@@ -900,7 +926,7 @@ def record_quiz(user_id: int, word_id: str, correct: bool, kind: str = "quiz"):
         _log(c, user_id, word_id, today(user), kind, None, int(correct))
 
 
-MISS_KEEPS = 0.4             # of the card's interval: a right answer the next day brings it back to about where it was
+MISS_KEEPS = 0.4             # of the card's interval and stability: it was known once, so a quiz miss is not a new start
 
 
 def comes_back(user_id: int, item_id: str, add: bool = True) -> bool:
@@ -915,8 +941,10 @@ def comes_back(user_id: int, item_id: str, add: bool = True) -> bool:
         card = _card(c, user_id, item_id)
         if card:
             if (card["due"] or "") > tomorrow:
-                c.execute("UPDATE cards SET due=?, ivl=? WHERE user_id=? AND word_id=?",
-                          (tomorrow, round(max(1.0, card["interval"] * MISS_KEEPS), 2), user_id, item_id))
+                s, d = _memory(card) or (None, None)
+                c.execute("UPDATE cards SET due=?, ivl=?, stability=?, difficulty=? WHERE user_id=? AND word_id=?",
+                          (tomorrow, round(max(1.0, card["interval"] * MISS_KEEPS), 2), s and s * MISS_KEEPS, d,
+                           user_id, item_id))
             return True
         if not add:
             return False

@@ -157,21 +157,22 @@ def _weak(c, uid: int, k: str, missed: bool):
         c.execute("UPDATE counters SET value=value-1 WHERE user_id=? AND key=? AND value>0", (uid, f"kana:m:{k}"))
 
 
-def _to_deck(c, uid: int, day, wrong: list, good: list, taught: set):
+def _to_deck(c, uid: int, user: dict, day, wrong: list, good: list, taught: set):
     """What a lesson, test or practice round means for the review cards. Letters the lesson taught get a
-    card: back in 4 days, or tomorrow if missed. A test or practice adds only what was missed (someone
+    card: back in 2 days, or tomorrow if missed. A test or practice adds only what was missed (someone
     who reads kana already gets no cards for it). A right answer on a card that is due reviews it."""
     if not wrong and not good:
         return
     have = {items.text_of(r["word_id"]): userdb._card_dict(r) for r in c.execute(
         "SELECT * FROM cards WHERE user_id=? AND kind='kana'", (uid,))}
+    ago = lambda k: userdb.days_since(have.get(k), user, day)
     for k in wrong:
-        userdb.save_card(c, uid, items.kana_id(k), userdb.schedule(have.get(k), 0), day + timedelta(days=1), day,
+        userdb.save_card(c, uid, items.kana_id(k), userdb.schedule(have.get(k), 0, ago(k)), day + timedelta(days=1), day,
                          reviewed=k in have)
     for k in good:
         card = have.get(k)
         if (card and card["due"] <= day.isoformat()) or (not card and k in taught):
-            new = userdb.schedule(card, 2 if card else 3)
+            new = userdb.schedule(card, 2, ago(k))
             userdb.save_card(c, uid, items.kana_id(k), new, day + timedelta(days=round(new["interval"])), day,
                              reviewed=bool(card))
 
@@ -206,7 +207,7 @@ def finish(uid: int, lesson_id: str, correct: int, total: int, missed: list, rig
             _weak(c, uid, k, True)
         for k in good:
             _weak(c, uid, k, False)
-        _to_deck(c, uid, day, wrong, good, taught={it["k"] for it in L["items"]} if L else set())
+        _to_deck(c, uid, user, day, wrong, good, taught={it["k"] for it in L["items"]} if L else set())
         # kana work keeps the streak going, like word and kanji reviews
         c.execute("""INSERT INTO activity(user_id, day, reviews, correct, new_words) VALUES (?,?,?,?,0)
                      ON CONFLICT(user_id, day) DO UPDATE SET reviews=activity.reviews+excluded.reviews,

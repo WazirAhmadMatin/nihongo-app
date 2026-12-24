@@ -40,11 +40,11 @@ def test_a_missed_card_moves_to_tomorrow_once(user):
     w = N5[0]["id"]
     userdb.grade(uid, w, 2)
     with userdb.conn() as c:
-        c.execute("UPDATE cards SET ivl=50, due=? WHERE user_id=?", (_day(uid, 50), uid))
+        c.execute("UPDATE cards SET ivl=50, stability=50, due=? WHERE user_id=?", (_day(uid, 50), uid))
     assert userdb.comes_back(uid, w) and userdb.comes_back(uid, w)
     card = _card(uid, w)
     assert card["due"] == _day(uid, 1) and card["interval"] == 20      # shortened once, not twice
-    assert userdb.schedule(card, 2)["interval"] == 50                  # right tomorrow: back where it was
+    assert 20 < userdb.schedule(card, 2, 10)["interval"] < userdb.schedule({**card, "stability": 50}, 2, 10)["interval"]
 
 
 def test_a_card_due_today_stays_today(user):
