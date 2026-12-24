@@ -54,6 +54,8 @@ def speak(text: str, role: str, seed: int) -> np.ndarray:
     """One take. """
     body = {"text": text, "language": "ja", "text_normalization": False, "stream": False, "format": "wav", "seed": seed + AGAIN,
             "speaker_embedding_base64": VOICE[role], "speaker_embedding_name": VOICES[role], "speaker_mode": "embedding", "decoder": "full_mr"}
+    if TOLD:                                                            # it can go on talking for half a minute: 15 frames a second, twice what the text needs
+        body["max_tokens"] = int(15 * (3 + sum(0.5 if c in "。、！？" else 0.5 if "一" <= c <= "鿿" else 0.25 for c in text)))
     q = urllib.request.Request(args.server + "/v2/generate", json.dumps(body).encode(), {"Content-Type": "application/json"})
     try:
         wav = urllib.request.urlopen(q, timeout=300).read()
