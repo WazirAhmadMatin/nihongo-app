@@ -69,6 +69,8 @@ def heard_as(ours: list, heard: list, at: list) -> list:
                     or {h, p} == {"r", "d"}):
                 when.append(at[k])
                 k += 1
+            elif p == "cl" and i in (0, len(ours) - 1):                 # っぱなし, うまっ: nothing to hear
+                when.append(when[-1] + 0.01 if i else at[k])
             elif i and p in "aiueo" and (p == before or before == "e" and p == "i") and (at[k] if k < len(at) else when[-1] + 1) - when[-1] >= 0.17:
                 when.append(when[-1] + 0.09)                            # one long vowel: long enough to be two
             else:
