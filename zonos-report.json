@@ -1,0 +1,1131 @@
+{
+"P-0001": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "まさか。まさか。まさか。",
+"heard": "m a s a k a",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "まさか。まさか。まさか。",
+"heard": "m a s a k a",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "まさか。まさか。まさか。",
+"heard": "m a s a k a",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "田中さん、会社を辞めるらしいよ。",
+"heard": "t a n a k a s a N k a i sh a o y a m e r u r a sh i i y o",
+"extra": 0,
+"end": 2.07,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "まさか！先月、昇進したばかりなのに。",
+"heard": "m a s a k a s e N g e ts u sh o o sh i N sh i t a b a k a r i n a n o n i",
+"extra": 0,
+"end": 3.54,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.06,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"P-0253": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "し、し。し、し。し、し。",
+"heard": "sh i sh i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "どうしてこの町が好きなんですか。",
+"heard": "d o o sh i t e k o n o m a ch i g a s u k i n a N d e s u k a",
+"extra": 0,
+"end": 1.89,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.09,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "静かだし、海も近いし、人も優しいし。",
+"heard": "sh i z u k a d a sh i u m i m o ch i k a i sh i h i t o m o y a s a sh i i sh i",
+"extra": 0,
+"end": 3.86,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.07,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"P-0364": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 9,
+"takes": [
+{
+"text": "おつ。おつ。おつ。",
+"heard": "o ts u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "今日のゲーム楽しかった。じゃあ寝るね。",
+"heard": "ky o o n o g e e m u t a n o sh i k a cl t a j a a n e r u n e",
+"extra": 0,
+"end": 2.62,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.01,
+"doubt": [],
+"role": "woman2"
+}
+]
+},
+{
+"kept": 10,
+"score": 0,
+"takes": [
+{
+"text": "おつ！",
+"heard": "a ts u i",
+"extra": 1,
+"end": 0.28,
+"off": 0.667,
+"wrong": 2,
+"fit": 4.02,
+"cut": true,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "おつ！",
+"heard": "a sh i k a j i y a s u",
+"extra": 0,
+"end": 3.05,
+"off": 3.333,
+"wrong": 10,
+"fit": 15.45,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "おつ！",
+"heard": "o ts u e",
+"extra": 1,
+"end": 0.24,
+"off": 0.333,
+"wrong": 1,
+"fit": 2.11,
+"cut": true,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "おつ！",
+"heard": "a sh i s o sh i y a",
+"extra": 0,
+"end": 2.63,
+"off": 2.667,
+"wrong": 8,
+"fit": 7.07,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "おつ！",
+"heard": "ch i e n m a sh i i k u s a i t e",
+"extra": 5,
+"end": 5.63,
+"off": 5.0,
+"wrong": 15,
+"fit": 20.04,
+"cut": true,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "おつ！",
+"heard": "a ts u s u",
+"extra": 2,
+"end": 0.28,
+"off": 1.0,
+"wrong": 3,
+"fit": 4.93,
+"cut": true,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "おつ！",
+"heard": "r a ts u m e e m a i m i y o",
+"extra": 10,
+"end": 2.31,
+"off": 4.0,
+"wrong": 12,
+"fit": 10.08,
+"cut": true,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "おつ！",
+"heard": "a cl ch i i y a s u",
+"extra": 0,
+"end": 1.8,
+"off": 2.667,
+"wrong": 8,
+"fit": 11.79,
+"cut": true,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "おつ！",
+"heard": "o a y y a y o s i y a m i y a",
+"extra": 0,
+"end": 4.26,
+"off": 4.667,
+"wrong": 14,
+"fit": 13.2,
+"cut": true,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "おつ！",
+"heard": "a ts u",
+"extra": 0,
+"end": 0.33,
+"off": 0.333,
+"wrong": 1,
+"fit": 1.64,
+"cut": true,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "おつ！",
+"heard": "o ts u",
+"extra": 0,
+"end": 0.29,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.11,
+"cut": true,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"P-0061": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "そんなことないです。そんなことないです。そんなことないです。",
+"heard": "s o N n a k o t o n a i d e s u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "そんなことないです。そんなことないです。そんなことないです。",
+"heard": "s o N n a k o t o n a i d e s u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "そんなことないです。そんなことないです。そんなことないです。",
+"heard": "s o N n a k o t o n a i d e s u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "日本語、本当に上手ですね。",
+"heard": "n i h o N g o h o N t o o n i j o o z u d e s u n e",
+"extra": 0,
+"end": 2.08,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.04,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0.1,
+"takes": [
+{
+"text": "いえいえ、そんなことないです。まだまだです。",
+"heard": "i e i e s o N n a k o t o n a i d e s u m a d a m a d a d e s u",
+"extra": 0,
+"end": 4.36,
+"off": 0.031,
+"wrong": 1,
+"fit": 0.39,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"P-0290": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "かどうか。かどうか。かどうか。",
+"heard": "k a d o o k a",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "かどうか。かどうか。かどうか。",
+"heard": "k a d o o k a",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "土曜の花見、一緒に行ける？",
+"heard": "d o y o o n o h a n a m i i cl sh o n i i k e r u",
+"extra": 0,
+"end": 2.27,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.01,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "行けるかどうか、まだわからない。",
+"heard": "i k e r u k a d o o k a m a d a w a k a r a n a i",
+"extra": 0,
+"end": 2.87,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.0,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"P-0422": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "なにそれ。なにそれ。なにそれ。",
+"heard": "n a n i s o r e",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "なにそれ。なにそれ。なにそれ。",
+"heard": "n a n i s o r e",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "見て、パイナップル味のラーメン。",
+"heard": "m i t e p a i n a cl p u r u a j i n o r a a m e N",
+"extra": 0,
+"end": 2.41,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.03,
+"doubt": [],
+"role": "woman2"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "なにそれ！食べてみたい。",
+"heard": "n a n i s o r e t a b e t e m i t a i",
+"extra": 0,
+"end": 2.65,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.0,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"P-0121": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "どっちでもいい。どっちでもいい。どっちでもいい。",
+"heard": "d o cl ch i d e m o i i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "どっちでもいい。どっちでもいい。どっちでもいい。",
+"heard": "d o cl ch i d e m o i i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "コーヒーと紅茶、どっちがいい？",
+"heard": "k o o h i i t o k o o ch a d o cl ch i g a i i",
+"extra": 0,
+"end": 2.09,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.02,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "どっちでもいいよ。ありがとう。",
+"heard": "d o cl ch i d e m o i i y o a r i g a t o o",
+"extra": 0,
+"end": 2.62,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.01,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"P-0301": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "つつある。つつある。つつある。",
+"heard": "ts u ts u a r u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "つつある。つつある。つつある。",
+"heard": "ts u ts u a r u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "つつある。つつある。つつある。",
+"heard": "ts u ts u a r u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "この町、最近変わりましたね。",
+"heard": "k o n o m a ch i s a i k i N k a w a r i m a sh i t a n e",
+"extra": 0,
+"end": 1.95,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.04,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 3,
+"score": 0,
+"takes": [
+{
+"text": "ええ、外国人観光客が増えつつありますね。",
+"heard": "e g a i k o k u j i N k a N k o o ky a k u g a f u e ts u ts u a r i m a s u n e",
+"extra": 0,
+"end": 4.04,
+"off": 0.05,
+"wrong": 2,
+"fit": 0.46,
+"doubt": [
+[
+"人",
+"n i N",
+"j i N",
+13.6
+]
+],
+"role": "woman"
+},
+{
+"text": "ええ、外国にん観光客が増えつつありますね。",
+"heard": "e g a i k o k u n i k a N k o o ky a k u g a f u e ts u ts u a r i m a s u n e",
+"extra": 0,
+"end": 3.94,
+"off": 0.05,
+"wrong": 2,
+"fit": 0.37,
+"doubt": [
+[
+"人",
+"n i N",
+"n i",
+9.9
+]
+],
+"role": "woman"
+},
+{
+"text": "ええ、外国ニン観光客が増えつつありますね。",
+"heard": "e e g a i k o k u m i N k a N k o o ky a k u g a f u e ts u ts u a r i m a s u n e",
+"extra": 0,
+"end": 3.85,
+"off": 0.025,
+"wrong": 1,
+"fit": 0.17,
+"doubt": [
+[
+"人",
+"n i N",
+"m i N",
+4.8
+]
+],
+"role": "woman"
+},
+{
+"text": "ええ、外国にん観光客が増えつつありますね。",
+"heard": "e e g a i k o k u n i k a N k o o ky a k u g a f u e ts u ts u a r i m a s u n e",
+"extra": 0,
+"end": 4.22,
+"off": 0.025,
+"wrong": 1,
+"fit": 0.1,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"P-0440": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "お疲れ。お疲れ。お疲れ。",
+"heard": "o ts u k a r e",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "お疲れ。お疲れ。お疲れ。",
+"heard": "o ts u k a r e",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "お疲れ。お疲れ。お疲れ。",
+"heard": "o ts u k a r e",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "お疲れ！今日のバイトどうだった？",
+"heard": "o ts u k a r e ky o o n o b a i t o d o o d a cl t a",
+"extra": 0,
+"end": 2.19,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.03,
+"doubt": [],
+"role": "woman2"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "忙しかった。",
+"heard": "i s o g a sh i k a cl t a",
+"extra": 0,
+"end": 0.97,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.0,
+"cut": true,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"P-0181": [
+{
+"kept": 0,
+"score": 0.4,
+"takes": [
+{
+"text": "ご親切にありがとうございます。",
+"heard": "g o cl sh i N s e ts u n i a r i g a t o o g o z a i m a s u",
+"extra": 0,
+"end": 2.53,
+"off": 0.036,
+"wrong": 1,
+"fit": 0.08,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "駅までの道、地図をかきましょうか。",
+"heard": "e k i m a d e n o m i ch i ch i z u o k a k i m a sh o o k a",
+"extra": 0,
+"end": 2.44,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.01,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0.4,
+"takes": [
+{
+"text": "ご親切にありがとうございます。",
+"heard": "g o cl sh i N s e ts u n i a r i g a t o o g o z a i m a s u",
+"extra": 0,
+"end": 2.53,
+"off": 0.036,
+"wrong": 1,
+"fit": 0.08,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"P-0340": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 3,
+"takes": [
+{
+"text": "リア充。リア充。リア充。",
+"heard": "r i a j u u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "リア充。リア充。リア充。",
+"heard": "r i a j u u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "週末は彼氏とキャンプなんだ。",
+"heard": "sh u u m a ts u w a k a r e sh i t o ky a N p u n a N d a",
+"extra": 0,
+"end": 2.25,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.56,
+"doubt": [],
+"role": "woman2"
+}
+]
+},
+{
+"kept": 1,
+"score": 1.2,
+"takes": [
+{
+"text": "リア充だね。うらやましい。",
+"heard": "b i y a j u u d a n e u r a y a m a sh i i",
+"extra": 0,
+"end": 3.45,
+"off": 0.1,
+"wrong": 2,
+"fit": 0.33,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "リア充だね。うらやましい。",
+"heard": "r i y a j u u d a n e u r a y a m a sh i i",
+"extra": 0,
+"end": 3.39,
+"off": 0.05,
+"wrong": 1,
+"fit": 0.1,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"P-0482": [
+{
+"kept": 0,
+"score": 1.9,
+"takes": [
+{
+"text": "まだ決めていません。",
+"heard": "m a d a k i m e t e i m a s e N",
+"extra": 0,
+"end": 2.05,
+"off": 0.062,
+"wrong": 1,
+"fit": 0.83,
+"cut": true,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0.4,
+"takes": [
+{
+"text": "夏休みはどこへ行くんですか。",
+"heard": "n a ts u y a s u m i w a d o k o e i k u N d e s u k a",
+"extra": 0,
+"end": 1.85,
+"off": 0.036,
+"wrong": 1,
+"fit": 0.79,
+"doubt": [],
+"role": "woman2"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "まだ決めていません。山か湖がいいですね。",
+"heard": "m a d a k i m e t e i m a s e N y a m a k a m i z u u m i g a i i d e s u n e",
+"extra": 0,
+"end": 3.96,
+"off": 0.026,
+"wrong": 1,
+"fit": 0.34,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"P-0241": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "かもしれません。かもしれません。かもしれません。",
+"heard": "k a m o sh i r e m a s e N",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "かもしれません。かもしれません。かもしれません。",
+"heard": "k a m o sh i r e m a s e N",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "今日、雨降るかな。",
+"heard": "ky o o a m e f u r u k a n a",
+"extra": 0,
+"end": 1.3,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.01,
+"doubt": [],
+"role": "woman2"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "降るかもしれないから、傘持っていったら？",
+"heard": "f u r u k a m o sh i r e n a i k a r a k a s a m o cl t e i cl t a r a",
+"extra": 0,
+"end": 3.45,
+"off": 0.029,
+"wrong": 1,
+"fit": 0.31,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"P-0352": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "腹ペコ。腹ペコ。腹ペコ。",
+"heard": "h a r a p e k o",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "腹ペコ。腹ペコ。腹ペコ。",
+"heard": "h a r a p e k o",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 1,
+"score": 1.2,
+"takes": [
+{
+"text": "部活終わった。腹ペコ！",
+"heard": "b u k a ts u o w a cl t a h a r a p e k o o",
+"extra": 1,
+"end": 2.12,
+"off": 0.05,
+"wrong": 1,
+"fit": 0.22,
+"cut": true,
+"doubt": [],
+"role": "woman2"
+},
+{
+"text": "部活終わった。腹ペコ！",
+"heard": "b u k a ts u o w a cl t a h a r a t e k o",
+"extra": 0,
+"end": 2.21,
+"off": 0.05,
+"wrong": 1,
+"fit": 0.38,
+"doubt": [],
+"role": "woman2"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "ラーメン食べて帰ろう。",
+"heard": "r a a m e N t a b e t e k a e r o o",
+"extra": 0,
+"end": 1.31,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.0,
+"cut": true,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"P-0500": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "何と読みますか。この駅の名前は、何と読みますか。",
+"heard": "n a N t o y o m i m a s u k a",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "何と読みますか。この駅の名前は、何と読みますか。",
+"heard": "n a N t o y o m i m a s u k a",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "何と読みますか。この駅の名前は、何と読みますか。",
+"heard": "k o n o e k i n o n a m a e w a n a N t o y o m i m a s u k a",
+"extra": 0,
+"end": 3.09,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.42,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "難しいですよね。「おかちまち」です。",
+"heard": "m u z u k a sh i i d e s u y o n e o k a ch i m a ch i d e s u",
+"extra": 0,
+"end": 2.46,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.06,
+"doubt": [],
+"role": "woman2"
+}
+]
+}
+]
+}
