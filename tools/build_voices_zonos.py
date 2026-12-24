@@ -130,6 +130,7 @@ def alone(segs: list, role: str, example: list = (), tries: int = 14):
     """A word or phrase on its own, and the sentence that follows it. ZONOS3 goes on talking after one word, so it is said before the sentence, or
     three times in a row, and cut out at the pause. (the word's take, the sentence's take or None): (sound, report) each"""
     kana = "".join(r or t for t, r, *_ in segs)
+    kana = re.sub("は([。、！？]*)$", r"わ\1", kana.replace("いう", "ゆう").replace("へも", "えも")) if re.search("いう|言う|へも|.は[。、！？]?$", "".join(t for t, *_ in segs)) else kana     # as it sounds
     tries = 40 if args.ids else tries                                   # these were hard the last time
     may = accents("".join(t for t, *_ in segs).strip("。、！？"), kana)
     words, after, spelled = [], None, set()

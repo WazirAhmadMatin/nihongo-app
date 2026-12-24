@@ -66,7 +66,7 @@ def heard_as(ours: list, heard: list, at: list) -> list:
         for i, p in enumerate(ours):
             h, before = heard[k] if k < len(heard) else "", ours[i - 1] if i else ""
             if (h == p or before == "e" == p and h == "i" or before == "o" == p and h == "u" or before == "cl" and HARD.get(p) == h
-                    or {h, p} == {"r", "d"}):
+                    or {h, p} in ({"r", "d"}, {"h", "w"})):                 # the particle は
                 when.append(at[k])
                 k += 1
             elif p == "cl" and i in (0, len(ours) - 1):                 # っぱなし, うまっ: nothing to hear
@@ -76,6 +76,7 @@ def heard_as(ours: list, heard: list, at: list) -> list:
             else:
                 break
         if len(when) == len(ours):
+            k += len(ours) > 4 and p in "aiueo" and heard[k:k + 1] == [p]        # セキュリティ: the last vowel drawn out a little
             out.append((when, k - s, s))
     return out
 
