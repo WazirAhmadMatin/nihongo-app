@@ -90,7 +90,7 @@ def test_a_lesson_from_start_to_deck(client, user):
     assert me["streak"]["studied_today"] and me["grammar"]["started"] and me["grammar"]["today"]
     # again: a better score is kept, a worse one isn't, and the points are paid once
     assert _finish(client, h).json() | {"next": None} == \
-        {"pct": 100, "correct": n, "total": n, "added": 0, "paw_earned": 0, "next": None}
+        {"pct": 100, "correct": n, "total": n, "added": 0, "paw_earned": 0, "next": None, "opened": None}
     _finish(client, h, missed=n)
     assert client.get("/grammar", headers=h).json()["levels"][0]["lessons"][0]["best"] == 100
     road = client.get("/stats", headers=h).json()["road"]["grammar"]
@@ -121,7 +121,7 @@ def test_the_first_level_is_open_to_all_and_the_rest_wait(client, locked_user):
 # ── Pages and cards ───────────────────────────────────────────────────────────
 def test_a_grammar_page_links_both_ways(client, user):
     _, h = user
-    p = next(p for p in grammar.BY_ID.values() if p["links"])
+    p = next(p for p in grammar.BY_ID.values() if p["links"] and p["level"] == "N3")
     page = client.get(f"/grammar/points/{p['id']}", headers=h).json()
     assert page["lesson"]["id"] == p["lesson_id"] and page["open"]
     for other in page["links"]:
@@ -220,12 +220,45 @@ def test_the_lessons_of_n5_and_n4_are_letters_with_every_point_in_them(client, u
             assert part["snd"] in grammar.told() and part["en"] and part["fa"] and {p["id"] for p in L["points"]} == {s[2] for s in part["segs"]} - {""}
 
 
-def test_a_case_is_for_the_owner_only_and_its_lesson_compares_every_point(client, user, monkeypatch):
+def _all_done(uid, level):
+    with userdb.conn() as c:
+        c.executemany("INSERT INTO counters(user_id, key, value) VALUES (?,?,100)", [(uid, f"grammar:l:{L['id']}") for L in grammar.LESSONS if L["level"] == level])
+
+
+def test_n3_is_open_to_all_and_finishing_a_level_opens_the_next(client, locked_user, monkeypatch):
+    uid, h = locked_user
+    levels = lambda: {x["level"]: x for x in client.get("/grammar", headers=h).json()["levels"]}
+    is_open = lambda: [lv for lv, x in levels().items() if x["open"]]
+    assert is_open() == ["N5", "N3"]
+    assert levels()["N3"]["case"] and levels()["N2"]["case"] is None and levels()["N2"]["after"] == "N3"          # a closed story isn't told
+    r = client.get("/grammar/lessons/N2-01", headers=h)
+    assert r.status_code == 403 and "Finish the grammar" in r.json()["detail"]
+    _all_done(uid, "N5")
+    assert client.get("/grammar", headers=h).json()["next"] is None                                             # N4 is closed: not sent past it to N3
+    last = [L for L in grammar.LESSONS if L["level"] == "N3"][-1]
+    _all_done(uid, "N3")
+    with userdb.conn() as c:
+        c.execute("DELETE FROM counters WHERE user_id=? AND key=?", (uid, f"grammar:l:{last['id']}"))
+    assert is_open() == ["N5", "N3"] and client.get("/grammar", headers=h).json()["next"] == last["id"]
+    r = _finish(client, h, last).json()
+    assert r["opened"] == "N2" and r["next"]["id"] == "N2-01" and is_open() == ["N5", "N3", "N2"]
+    assert _finish(client, h, last).json()["opened"] is None
+    _all_done(uid, "N2")
+    assert is_open() == ["N5", "N3", "N2", "N1"]
+
+
+def test_an_unlocked_word_level_does_not_open_n2_grammar_and_the_owner_sees_all(client, user, monkeypatch):
+    uid, h = user
+    is_open = lambda: [x["level"] for x in client.get("/grammar", headers=h).json()["levels"] if x["open"]]
+    assert is_open() == ["N5", "N4", "N3"]
+    monkeypatch.setenv("ADMIN_CHAT_ID", str(uid))
+    assert is_open() == ["N5", "N4", "N3", "N2", "N1"]
+
+
+def test_a_case_lesson_compares_every_point(client, user):
     uid, h = user
     get = lambda path: client.get(f"/grammar{path}", headers=h)
     n3 = lambda: next(x for x in get("").json()["levels"] if x["level"] == "N3")
-    assert n3()["case"] is None and "pairs" not in get("/lessons/N3-01").json()
-    monkeypatch.setenv("ADMIN_CHAT_ID", str(uid))
     level = n3()
     assert list(level["case"]["lessons"]) == [L["id"] for L in level["lessons"]]
     clue = level["case"]["lessons"]["N3-01"]

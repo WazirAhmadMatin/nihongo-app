@@ -266,6 +266,7 @@ def get_topics(level: str):
 
 
 LOCKED_MSG = "This level is locked. Earn 3 medals of the level before it, or pass its jump-ahead test, to open it."
+GRAMMAR_LOCKED_MSG = "These lessons are locked. Finish the grammar of the level before to open them."
 NO_HEARTS = "No hearts left. Review your cards to earn one, wait for the next heart, or come back tomorrow for all of them."
 
 
@@ -687,8 +688,8 @@ def grammar_lesson(lesson_id: str, uid: int = Depends(me)):
         return grammar.lesson(uid, lesson_id)
     except KeyError:
         raise HTTPException(404, "Lesson not found.")
-    except PermissionError:
-        raise HTTPException(403, LOCKED_MSG)
+    except PermissionError as e:
+        raise HTTPException(403, GRAMMAR_LOCKED_MSG if str(e) in grammar.AFTER else LOCKED_MSG)
 
 
 @app.post("/grammar/lessons/{lesson_id}/finish")
@@ -697,8 +698,8 @@ def grammar_finish(lesson_id: str, req: GrammarFinishRequest, uid: int = Depends
         return grammar.finish(uid, lesson_id, req.right, req.missed)
     except KeyError:
         raise HTTPException(404, "Lesson not found.")
-    except PermissionError:
-        raise HTTPException(403, LOCKED_MSG)
+    except PermissionError as e:
+        raise HTTPException(403, GRAMMAR_LOCKED_MSG if str(e) in grammar.AFTER else LOCKED_MSG)
     except ValueError as e:
         raise HTTPException(400, str(e))
 
