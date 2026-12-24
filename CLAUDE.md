@@ -8,7 +8,8 @@ kana course, kanji section, IT Japanese). Users must join the channel @NihongoLa
 - `frontend/`: React + Vite Mini App, deployed on Vercel.
 - User progress: Neon Postgres in production (`DATABASE_URL`), SQLite locally and in tests.
 - Reviews: one deck for words, IT words, kanji and grammar. Kana cards are reviewed apart, only during the alphabet
-  course; once `kana.status` says `reads`, the course also leaves Learn (it stays in Settings). A day has a size
+  course; a page's own button reviews only its kind (`/deck?kinds=kanji`, its part of today's share), so a button opens what it names;
+  once `kana.status` says `reads`, the course also leaves Learn (it stays in Settings). A day has a size
   (`deck.day_size`): the most urgent cards first, the rest wait and new words slow down. Ids say the kind
   (`backend/items.py`), all share `userdb.schedule` and the `cards` table; a new kind is one entry in
   `backend/deck.py` and one card face in `frontend/src/review/faces.jsx`.

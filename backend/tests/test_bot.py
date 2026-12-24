@@ -40,6 +40,24 @@ def test_commands_answer(client, user):
     assert str(uid) in myid[0]
 
 
+def _app_link(calls):
+    """The address behind the first button of the bot's last message"""
+    import json
+    marks = [p["reply_markup"] for _, p in calls if p.get("reply_markup")]
+    mark = json.loads(marks[-1]) if isinstance(marks[-1], str) else marks[-1]
+    return mark["inline_keyboard"][0][0]["web_app"]["url"]
+
+
+def test_start_buttons_open_what_they_say(client, user, monkeypatch):
+    uid, _ = user
+    assert _app_link(replies_to(client, update(120, "/today", uid))).endswith("#review")      # new words wait
+    monkeypatch.setattr(bot.deck, "queue", lambda *a, **k: {"due": 0, "new": 0, "missed": 0, "done_today": 9, "later": 0, "kinds": {}, "items": []})
+    assert "#" not in _app_link(replies_to(client, update(121, "/today", uid)))               # nothing to review: Today
+    # from a channel post through the bot's chat: the word itself
+    assert _app_link(replies_to(client, update(122, "/start w_N5-0001", uid))).endswith("#w_N5-0001")
+    assert "#" not in _app_link(replies_to(client, update(123, "/start channel", uid)))
+
+
 def test_bot_crash_alerts_admin_and_apologises(client, user, monkeypatch):
     uid, _ = user
     sent = []

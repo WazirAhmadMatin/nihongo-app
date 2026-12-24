@@ -113,7 +113,8 @@ export default function WordsTab({ onOpen, onQuizMissed, gated }) {
   const [more, setMore] = useState(false)
   const [tries, setTries] = useState(0)
   const query = q.trim()
-  const due = me?.today ? me.today.due + me.today.new : 0
+  const today = me?.today                                   // the words of today's deck: kanji and grammar have their own pages
+  const due = today ? (today.kinds?.word || 0) + (today.kinds?.it || 0) + today.new : 0
   const listOf = useRef()                         // the view and search the list belongs to
   listOf.current = `${view} ${query}`
   const show = v => { setView(v); visit.wordsView = v }
@@ -142,7 +143,7 @@ export default function WordsTab({ onOpen, onQuizMissed, gated }) {
   return (
     <div className="screen words-tab">
       <TabHead title={t('titles.words')} />
-      {!gated && <Press className={due ? 'btn' : 'btn-plain'} onClick={() => onOpen('review')}>
+      {!gated && <Press className={due ? 'btn' : 'btn-plain'} onClick={() => onOpen('review', null, { reviewKinds: 'word,it' })}>
         <Icon name="cards" size={20} />{due ? t('reviewN', due) : t('allCaughtUp')}</Press>}
       <section className="finder">
         <label className="finder-box">

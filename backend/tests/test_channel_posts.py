@@ -105,12 +105,22 @@ def test_one_post_per_slot(client, monkeypatch):
     bot = FakeBot()
     r = asyncio.run(cp.run(bot, at(11, 5)))
     assert r and r["slot"] == "2026-12-10@11" and bot.sent[0][0] == "photo" and bot.sent[0][1] == "@NihongoLandRN5"
-    assert "start=channel" in str(bot.sent[0][3]["reply_markup"])      # no main Mini App: through the bot's chat
+    assert "?start=" in str(bot.sent[0][3]["reply_markup"])            # no main Mini App: through the bot's chat
     before = len(bot.sent)
     assert asyncio.run(cp.run(bot, at(11, 35))) is None and len(bot.sent) == before     # same slot: nothing
     asyncio.run(cp.run(bot, at(23, 5)))
     photos = [s for s in bot.sent if s[0] == "photo"]
     assert len(photos) == 2                                                          # one post per slot
+
+
+def test_a_pause_ends_by_itself(client, monkeypatch):
+    monkeypatch.setenv("REQUIRED_CHANNEL", "@NihongoLandRN5")
+    bot = FakeBot()
+    for day, h in ((24, 11), (24, 23), (25, 2), (25, 5), (25, 8), (25, 11)):          # Thu 20:00 to Fri 20:00 in Japan
+        assert asyncio.run(cp.run(bot, at(h, 5, day=day))) is None
+    assert not bot.sent
+    r = asyncio.run(cp.run(bot, at(23, 5, day=25)))                                   # Sat 08:00 in Japan
+    assert r["slot"] == "2026-12-25@23" and bot.sent
 
 
 def test_a_failed_post_is_tried_again(client, monkeypatch):
@@ -312,3 +322,37 @@ def test_christmas_look_only_in_december(monkeypatch):
             assert Image.open(io.BytesIO(postcard.render(w, "b", random.Random(seed), theme=theme))).size == (1080, 1350)
     festive = Image.open(io.BytesIO(postcard.render(w, "b", random.Random(1))))
     assert plain.tobytes() != festive.tobytes()
+
+
+def test_the_bot_tries_telegram_once_more(monkeypatch):
+    """Telegram not answering the first call of a cold server doesn't cost a channel post."""
+    import asyncio
+
+    import bot, main
+    from telegram.error import InvalidToken, TimedOut
+
+    class App:
+        def __init__(self, fails):
+            self.fails, self.calls = list(fails), 0
+
+        async def initialize(self):
+            self.calls += 1
+            if self.fails:
+                raise self.fails.pop(0)
+
+    def start(*fails):
+        app = App(fails)
+        monkeypatch.setattr(bot, "build_app", lambda polling=True: app)
+        monkeypatch.setattr(main, "_tg", {"app": None, "loop": None})
+        return app
+
+    app = start(TimedOut())
+    assert asyncio.run(main._bot_app()) is app and app.calls == 2
+    app = start(TimedOut(), TimedOut())
+    with pytest.raises(TimedOut):
+        asyncio.run(main._bot_app())
+    assert app.calls == 2 and main._tg["app"] is None          # not kept half-started
+    app = start(InvalidToken())                                # a wrong token won't get better
+    with pytest.raises(InvalidToken):
+        asyncio.run(main._bot_app())
+    assert app.calls == 1

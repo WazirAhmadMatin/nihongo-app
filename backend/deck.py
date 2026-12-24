@@ -171,30 +171,34 @@ def queue(uid: int, limit: int = 50, only: Optional[list] = None, more: bool = F
     """Today's deck: today's share of what is due (what was answered wrong last time comes first and is
     marked "missed", then the most urgent), then new words up to the day's pace. "later": the cards due
     that wait for the next days.
-    only: just these kinds (a learner still on the alphabet reviews kana, with no new words yet).
+    only: just these kinds. Kinds of the shared deck show their part of today's share, so a button that says
+    "Review 17 kanji" opens those 17; kana has its own deck (no new words on the alphabet course).
     more: the learner is done and wants to go on: the cards that would wait, no new words."""
     user = userdb.get_user(uid) or userdb.ensure_user(uid)
     day = userdb.today(user)
     kinds = kinds_for(uid, only)
     if not kinds:
         return {"due": 0, "new": 0, "missed": 0, "done_today": 0, "later": 0, "kinds": {}, "items": []}
+    whole = kinds if set(kinds) & set(OWN_DECK) else kinds_for(uid)        # the deck whose share it is
     with conn() as c:
-        rows = [userdb._card_dict(r) for r in c.execute(*_due_read(uid, day, kinds))]
-        reviewed = _done_today(c, user, day, kinds if set(kinds) & set(OWN_DECK) else kinds_for(uid))
+        rows = [userdb._card_dict(r) for r in c.execute(*_due_read(uid, day, whole))]
+        reviewed = _done_today(c, user, day, whole)
         done = c.execute(userdb.DAY, (uid, day.isoformat())).fetchone()
     things = {}
-    for k in kinds:
+    for k in whole:
         ids = [r["word_id"] for r in rows if r["kind"] == k]
         if ids:
             things.update(KINDS[k].load(uid, ids))
     rows = [r for r in rows if r["word_id"] in things]         # e.g. a word taken out of the lists
     missed = userdb.latest_wrong(uid, [r["word_id"] for r in rows])
     rows.sort(key=lambda r: (r["word_id"] not in missed, -_urgency(r, day)))      # mistakes first
-    waiting = len(rows)
+    pile = len(rows)
+    waiting = sum(r["kind"] in kinds for r in rows)
     if not more:
         rows = rows[:max(0, day_size(user["new_per_day"]) - reviewed)]
+    rows = [r for r in rows if r["kind"] in kinds]
     missed &= {r["word_id"] for r in rows}
-    new = userdb.new_words(uid, user, new_pace(user["new_per_day"], waiting + reviewed)) if "word" in kinds and not more else []
+    new = userdb.new_words(uid, user, new_pace(user["new_per_day"], pile + reviewed)) if "word" in kinds and not more else []
     cards = {r["word_id"]: r for r in rows[:limit]}
     out = [{"id": r["word_id"], "kind": r["kind"], "interval": r["interval"], "missed": r["word_id"] in missed,
             "is_new": r["kind"] in items.VOCAB_KINDS and userdb.never_graded(r)} for r in rows[:limit]]

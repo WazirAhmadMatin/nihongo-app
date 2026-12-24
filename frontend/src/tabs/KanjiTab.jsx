@@ -23,7 +23,9 @@ import '../kanji/kanji.css'
 import { visit } from '../visit'
 import { wordLink } from '../lookup'
 import Loading from '../Loading'
+import ReviewTab from './ReviewTab'
 import LoadError from '../LoadError'
+import SaveFailed from '../SaveFailed'
 import CatSprite from '../CatSprite'
 
 // Opened from Home's daily path, "back" leads to Today (the next stop), not the Kanji front page
@@ -77,11 +79,13 @@ export default function KanjiTab() {
     if (fromPath.current) { fromPath.current = null; navigate(null); return }
     setView({ name: 'home' }); load(); window.scrollTo(0, 0)
   }
-  // kanji reviews are part of the one review deck (the Review tab)
-  const go = v => { if (v.name === 'review') { navigate('review'); return } setView(v); window.scrollTo(0, 0) }
+  const go = v => { setView(v); window.scrollTo(0, 0) }
   // Back: closes the kanji page first, then leaves a lesson, quiz or cards for the
   // section's front page (asking first while one is unfinished)
   useBack(() => (page ? setPages(p => p.slice(0, -1)) : confirmLeave(home)), !!page || view.name !== 'home')
+
+  // the kanji of today's review deck, and only those: the buttons here say how many
+  if (view.name === 'review') return <ReviewTab kinds="kanji" onDone={home} doneLabel={s.backHome} />
 
   let body
   // (a lesson or quiz opened from another screen doesn't wait for the section's front page)
@@ -488,7 +492,7 @@ export function KanjiPage({ ch, onClose, onOpen, onPractice, backTo, prev, onBac
   const [added, setAdded] = useState({})
   const box = useRef(null)
   useEffect(() => {
-    setD(null); setTab('all'); setMore(false); setTracing(false); setTraced(null)
+    setD(null); setErr(null); setTab('all'); setMore(false); setTracing(false); setTraced(null)
     api.kanjiDetail(ch).then(setD).catch(e => setErr(e.message))
     box.current?.scrollTo?.(0, 0)
   }, [ch])
@@ -633,7 +637,7 @@ function Lesson({ onDone, onOpen }) {
   const [i, setI] = useState(-1)         // which kanji (-1: the lesson's cover)
   const [step, setStep] = useState(0)
   const [dir, setDir] = useState(1)
-  const [phase, setPhase] = useState('learn')   // learn | quiz | done
+  const [phase, setPhase] = useState('learn')   // learn | quiz | failed | done
   const [qi, setQi] = useState(0)
   const [result, setResult] = useState(null)
   const [err, setErr] = useState(null)
@@ -641,20 +645,22 @@ function Lesson({ onDone, onOpen }) {
   const rq = useMemo(() => (les && recallOf != null ? recallQ(les.kanji, recallOf) : null), [les, recallOf])
   useFocus(phase !== 'done')
   useLeaveGuard(i >= 0 && phase !== 'done' && !err, s.leaveLesson)
-  useEffect(() => { api.kanjiLesson().then(setLes).catch(e => setErr(e.message)) }, [])
+  const load = () => { setErr(null); api.kanjiLesson().then(setLes).catch(e => setErr(e.message)) }
+  useEffect(load, [])
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'smooth' }) }, [i, step, phase, recallOf])
   useEffect(warmFireworks, [])
   useEffect(() => stopAllSounds, [i, step, phase, recallOf])   // a slow clip never plays on the next step
   useEffect(() => { if (phase === 'done') haptic('success') }, [phase])
 
-  if (err) return <div className="empty">{err}</div>
+  if (err) return <LoadError message={err} onRetry={load} />
+  if (phase === 'failed') return <SaveFailed onRetry={finish} />
   if (!les) return <Loading className="loading jp" text={s.loading} />
   if (les.blocked) return <div className="empty">{les.blocked === 'backlog' ? s.lessonBacklog(les.due) : s.lessonDoneToday}
     <button className="btn" onClick={onDone}>{s.backHome}</button></div>
 
   const items = les.kanji
   function finish() {
-    api.kanjiLessonDone(items.map(x => x.kanji)).then(r => { setResult(r); setPhase('done') }).catch(e => setErr(e.message))
+    api.kanjiLessonDone(les.kanji.map(x => x.kanji)).then(r => { setResult(r); setPhase('done') }).catch(() => setPhase('failed'))
   }
   const next = () => {
     setDir(1)
@@ -959,6 +965,8 @@ function QuizRun({ section, scope, count, timed, speed, practice: forced, onDone
   const [err, setErr] = useState(null)
   const answeredN = useRef(0)
   const rightN = useRef(0)
+  const saving = useRef(false)
+  const [failed, setFailed] = useState(false)        // the result couldn't be saved
   useFocus(!!qs && !end)
   useLeaveGuard(!!qs?.length && !end && !err, practice ? s.leavePractice : s.leaveQuiz)
   useEffect(() => {
@@ -976,9 +984,10 @@ function QuizRun({ section, scope, count, timed, speed, practice: forced, onDone
   }, [left, end, qs])            // eslint-disable-line react-hooks/exhaustive-deps
 
   function finish() {
-    if (end) return
+    if (end || saving.current) return
+    saving.current = true
     const n = Math.max(answeredN.current, 1)
-    api.kanjiFinish(section, scope, rightN.current, n).then(setEnd).catch(e => setErr(e.message))
+    api.kanjiFinish(section, scope, rightN.current, n).then(setEnd).catch(() => setFailed(true))
   }
 
   if (err) return <div className="empty">{err}<button className="btn" onClick={onDone}>{s.backHome}</button></div>
@@ -993,7 +1002,8 @@ function QuizRun({ section, scope, count, timed, speed, practice: forced, onDone
       <button className={practice ? 'btn-text' : 'btn'} onClick={onDone}>{s.backHome}</button>
     </div>
   )
-  const outOfHearts = !practice && hearts && hearts.hearts <= 0
+  if (failed) return <SaveFailed onRetry={() => { saving.current = false; setFailed(false); finish() }} />
+  const outOfHearts = !practice && hearts && hearts.hearts <= 0 && answered !== i      // the last answer is explained first
   const q = qs[i]
   const title = scope.startsWith('k:') ? scope.slice(2) : scope.startsWith('m') ? s.milestone(scope.slice(1))
     : s.prac[section] ? s.prac[section][0] : scope === 'weak' ? s.weakKanji

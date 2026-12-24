@@ -1,7 +1,7 @@
 // Quiz flow:  QuizSetup → QuizQuestion × N → QuizEnd
 // (component structure based on caike/React-QuizComponent)
 import { useState, useEffect, useRef } from 'react'
-import { api } from '../api'
+import { api, offline } from '../api'
 import QuizSetup, { loadLast } from './QuizSetup'
 import { useT } from '../i18n'
 import QuizQuestion from './QuizQuestion'
@@ -18,17 +18,21 @@ import { music } from '../music'
 import Loading from '../Loading'
 import CatSprite, { preloadSprites } from '../CatSprite'
 
+// A quiz with its own rules or its own words (streak rescue, level test, today's path, one word's quiz):
+// its settings are used once and never carried into the next quiz
+const oneOff = s => !!(s.rescue || s.trial || s.test || s.today || s.around || s.mode === 'grammar')
+
 export default function Quiz({ defaultLevel = 'N5', presetMissed = false, preset = null, onHome }) {
   const open = useOpenLevels()
   // Start from the last quiz's settings when there are some (the level of the user, if new);
   // a level that is locked now goes back to the user's own
-  const [settings, setSettings] = useState(() => {
-    if (preset) return preset
+  const ownSettings = () => {
     const last = presetMissed ? null : loadLast()
     if ((last?.level && !open.includes(last.level)) || (last && !last.level && open.length < 2))
       return { ...last, level: open.includes(defaultLevel) ? defaultLevel : open[open.length - 1], topic: null }
     return last || { mode: 'meaning', level: defaultLevel, topic: null, missed: presetMissed, count: 10, retry: false, timeLimit: 20 }
-  })
+  }
+  const [settings, setSettings] = useState(() => preset || ownSettings())
   const [phase,    setPhase]    = useState('setup')        // setup | question | end
   // Opened before the user's data was in (a slow start): take their own level once it is known
   useEffect(() => {
@@ -81,7 +85,7 @@ export default function Quiz({ defaultLevel = 'N5', presetMissed = false, preset
     try {
       const { mode, level, topic, missed, count, timeLimit } = s
       // a rescue challenge (or the daily path's quiz) doesn't replace your own last settings
-      if (!s.rescue && !s.trial && !s.test && !s.today && !s.around && s.mode !== 'grammar') try { localStorage.setItem('quizLast', JSON.stringify(s)) } catch { /* storage off */ }
+      if (!oneOff(s)) try { localStorage.setItem('quizLast', JSON.stringify(s)) } catch { /* storage off */ }
       // today's plan as it is now (the app's copy can be older than the flashcards just done)
       const [q, now] = await Promise.all([
         api.quizStart({ level, topic: missed ? null : topic, total: count, mode, missed_only: missed, time_limit: timeLimit, trial: !!s.trial, rescue: !!s.rescue, test: s.test || null, today: !!s.today, around: s.around || null }),
@@ -99,8 +103,11 @@ export default function Quiz({ defaultLevel = 'N5', presetMissed = false, preset
       setOutOfHearts(false)
     } catch (e) {
       if (/hearts/i.test(e.message)) { reload?.(); setPhase('nohearts') }
-      else if (/^No /.test(e.message)) { setEmpty(serverMsg(e.message)); setPhase('empty') }   // nothing to ask
-      else alert(serverMsg(e.message))
+      else if (/^No /.test(e.message) && !offline(e)) { setEmpty(serverMsg(e.message)); setPhase('empty') }   // nothing to ask
+      else {
+        alert(serverMsg(e.message))
+        if (phase === 'setup' && oneOff(s)) setSettings(ownSettings())      // the menu is what they see now
+      }
     }
     finally { setLoading(false); setAuto(false) }
   }
@@ -127,7 +134,7 @@ export default function Quiz({ defaultLevel = 'N5', presetMissed = false, preset
     if (failed.current) return
     failed.current = true
     alert(t('answerFailed'))
-    setPhase('setup')
+    toSetup()
   }
 
   async function next() {
@@ -137,42 +144,46 @@ export default function Quiz({ defaultLevel = 'N5', presetMissed = false, preset
     let r
     try { r = await pending.current } catch { return }          // answerFailed has said so
     if (failed.current) return
-    if (r.finished) {
-      setSummary(r.summary); setRewards(r.rewards || null); setTestResult(r.test || null); setPhase('end')
-      if (r.test?.passed) showBadges([{ id: 'levels_open', level: 1, lv: r.test.level, test: true }], 1200)
-      if (r.hearts) setHearts(r.hearts)
-      setOutOfHearts(!!r.out_of_hearts); reload?.()
-      if (!music.isOn()) api.event('silent_quiz')     // Silent Study
-    }
+    if (r.finished) results(r)
     else { setQuestion(r.next_card); window.scrollTo(0, 0) }
+  }
+
+  // the last answer is in: r is the server's reply to it
+  function results(r) {
+    setSummary(r.summary); setRewards(r.rewards || null); setTestResult(r.test || null); setPhase('end')
+    if (r.test?.passed) showBadges([{ id: 'levels_open', level: 1, lv: r.test.level, test: true }], 1200)
+    if (r.hearts) setHearts(r.hearts)
+    setOutOfHearts(!!r.out_of_hearts); reload?.()
+    if (!music.isOn()) api.event('silent_quiz')     // Silent Study
   }
 
   // Ending early still shows the results for the questions answered so far
   async function stop() {
-    await chain.current                                  // answers still on their way count first
+    const last = await chain.current                     // answers still on their way count first
+    if (failed.current) return                           // answerFailed has said so
+    if (last?.finished) return results(last)             // it was the last question: the quiz is over, not ended early
     const r = await api.quizStop().catch(() => null)
     setRewards(null)
     if (r?.summary?.total) { setSummary({ ...r.summary, stopped: true }); setPhase('end') }
-    else setPhase('setup')
+    else toSetup()
   }
 
-  // "Change settings": your own settings again (a rescue or Final Trial preset is a one-off)
-  function reset() {
-    if (settings.rescue || settings.trial || settings.test || settings.mode === 'grammar')
-      setSettings(loadLast() || { mode: 'meaning', level: defaultLevel, topic: null, missed: false, count: 10, retry: false, timeLimit: 20 })
+  // Back to the menu, with your own settings again after a one-off quiz
+  function toSetup() {
+    if (oneOff(settings)) setSettings(ownSettings())
     setPhase('setup')
   }
 
   if (phase === 'empty') return (
     <div className="screen"><div className="empty"><CatSprite name="search" size={150} />{empty}</div>
-      <button className="btn-plain" onClick={() => setPhase('setup')}>{t('otherQuizzes')}</button></div>
+      <button className="btn-plain" onClick={toSetup}>{t('otherQuizzes')}</button></div>
   )
-  if (phase === 'nohearts') return <div className="screen"><OutOfHearts hearts={hearts} onBack={() => setPhase('setup')} /></div>
+  if (phase === 'nohearts') return <div className="screen"><OutOfHearts hearts={hearts} onBack={toSetup} /></div>
   if (phase === 'setup' && auto) return <Loading text={t('starting')} />
   if (phase === 'setup') return <QuizSetup settings={settings} onChange={setSettings} onStart={start} loading={loading} hearts={hearts} />
   if (phase === 'end')   return <QuizEnd summary={summary} outOfHearts={outOfHearts ? hearts : null} hearts={hearts} level={settings.level}
                                   rewards={settings.rescue ? rewards : null} onAgain={start} onHome={onHome} trial={!!settings.trial || !!settings.test} test={testResult} planDone={lastStep.current && !summary?.stopped}
-                                  onRescueNext={() => start(rescuePreset(rewards.rescue, settings.level))} onReset={reset} />
+                                  onRescueNext={() => start(rescuePreset(rewards.rescue, settings.level))} onReset={toSetup} />
 
   return (
     <div className="screen">
