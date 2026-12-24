@@ -1,0 +1,327 @@
+{
+"N4-0882": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "髪。昨日、髪を短く切りました。",
+"heard": "k a m i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "髪。昨日、髪を短く切りました。",
+"heard": "k i n o o k a m i o m i j i k a k u k i r i m a sh i t a",
+"extra": 0,
+"end": 3.01,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.08,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N3-0976": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "リビング。家族はリビングでテレビを見ている。",
+"heard": "r i b i N g u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "リビング。家族はリビングでテレビを見ている。",
+"heard": "k a z o k u w a r i b i N g u d e t e r e b i o m i t e i r u",
+"extra": 0,
+"end": 2.32,
+"off": 0.032,
+"wrong": 1,
+"fit": 0.71,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N5-0341": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "電話。よるに母に電話します。",
+"heard": "d e N w a",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "電話。よるに母に電話します。",
+"heard": "y o r u n i h a h a n i d e N w a sh i m a s u",
+"extra": 0,
+"end": 2.02,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.07,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N3-0446": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 3,
+"takes": [
+{
+"text": "制服。この学校の制服はかわいいと評判だ。",
+"heard": "s e e f u k u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "制服。この学校の制服はかわいいと評判だ。",
+"heard": "k o n o g a cl k o o n o s e e f u k u w a k a w a i i t o hy o o b a N d a",
+"extra": 0,
+"end": 2.55,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.4,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N5-0939": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 4,
+"takes": [
+{
+"text": "き。き。き。",
+"heard": "k i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0.5,
+"takes": [
+{
+"text": "このつくえは木でできています。",
+"heard": "k o n o ts u k u e w a k i d e d e k i t e i m a s u",
+"extra": 0,
+"end": 3.45,
+"off": 0.038,
+"wrong": 1,
+"fit": 0.91,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N3-0062": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 3,
+"takes": [
+{
+"text": "腹。食べすぎて、腹が痛い。",
+"heard": "h a r a",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "腹。食べすぎて、腹が痛い。",
+"heard": "t a b e s u g i t e h a r a g a i t a i",
+"extra": 0,
+"end": 1.69,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.0,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N5-0159": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "そうです。これはあなたのかばんですか。",
+"heard": "s o o d e s u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "そうです。これはあなたのかばんですか。",
+"heard": "k o r e w a a n a t a n o k a b a N d e s u k a",
+"extra": 0,
+"end": 2.46,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.45,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 1,
+"score": 0,
+"takes": [
+{
+"text": "はい、そうです。",
+"heard": "s s ch i i i m s",
+"extra": 0,
+"end": 3.01,
+"off": 1.2,
+"wrong": 12,
+"fit": 2.48,
+"doubt": [],
+"role": "man"
+},
+{
+"text": "はい、そうです。",
+"heard": "h a i s o o d e s u",
+"extra": 0,
+"end": 1.03,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.27,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N2-1239": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 3,
+"takes": [
+{
+"text": "ゆうだち。夏の午後はよく夕立が降る。",
+"heard": "y u u d a ch i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+},
+{
+"text": "ユウダチ。夏の午後はよく夕立が降る。",
+"heard": "y u u d a ch i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "ユウダチ。夏の午後はよく夕立が降る。",
+"heard": "n a ts u n o g o g o w a y o k u y u u d a ch i g a f u r u",
+"extra": 0,
+"end": 2.1,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.35,
+"doubt": [],
+"role": "man"
+}
+]
+}
+]
+}
