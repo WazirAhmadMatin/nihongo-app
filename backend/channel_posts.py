@@ -19,6 +19,8 @@ import userdb
 import vocab
 from quizlib import make_choice_details
 
+# No posts for slots in this window (UTC): the owner's pause, Dec 24 to Sat Dec 26 08:00 in Japan, when they start again.
+PAUSE = (dt.datetime(2026, 12, 24, 9, tzinfo=dt.timezone.utc), dt.datetime(2026, 12, 25, 23, tzinfo=dt.timezone.utc))
 LATE = 2 * 3600                     # a run up to 2 hours after a slot still posts it
 LEVELS = (("N5", 0.30), ("N4", 0.25), ("N3", 0.20), ("N2", 0.15), ("N1", 0.10))   # every level, more of the early ones
 BY_ID = {w["id"]: w for w in vocab.WORDS}
@@ -444,7 +446,7 @@ async def run(bot, now: dt.datetime | None = None) -> dict | None:
     if not target():
         return None
     slot = due_slot(now or dt.datetime.now(dt.timezone.utc))
-    if not slot or not _claim(f"chanpost:{slot[0]}"):
+    if not slot or PAUSE[0] <= slot[2] < PAUSE[1] or not _claim(f"chanpost:{slot[0]}"):
         return None
     kind, look = plan(slot[2], slot[1])
     try:

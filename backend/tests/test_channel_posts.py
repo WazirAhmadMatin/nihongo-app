@@ -113,6 +113,16 @@ def test_one_post_per_slot(client, monkeypatch):
     assert len(photos) == 2                                                          # one post per slot
 
 
+def test_a_pause_ends_by_itself(client, monkeypatch):
+    monkeypatch.setenv("REQUIRED_CHANNEL", "@NihongoLandRN5")
+    bot = FakeBot()
+    for day, h in ((24, 11), (24, 23), (25, 2), (25, 5), (25, 8), (25, 11)):          # Thu 20:00 to Fri 20:00 in Japan
+        assert asyncio.run(cp.run(bot, at(h, 5, day=day))) is None
+    assert not bot.sent
+    r = asyncio.run(cp.run(bot, at(23, 5, day=25)))                                   # Sat 08:00 in Japan
+    assert r["slot"] == "2026-12-25@23" and bot.sent
+
+
 def test_a_failed_post_is_tried_again(client, monkeypatch):
     monkeypatch.setenv("REQUIRED_CHANNEL", "@NihongoLandRN5")
     with pytest.raises(RuntimeError):
