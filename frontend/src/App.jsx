@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react'
 import { m } from 'motion/react'
 import { useTelegram, confirmLeave, goBack, useBackDepth, hasLeaveGuard } from './hooks/useTelegram'
-import { resetVisit } from './visit'
+import { resetVisit, visit } from './visit'
 import './home/onboard.css'          // JoinGate's: styles stay in the first file so their order never changes
 import { api } from './api'
 import { saved } from './saved'
@@ -75,11 +75,14 @@ function initialLang() {
 // Bot buttons open the app at #review / #me; Telegram can also pass start_param
 const toPath = p => (PATHS.includes(p) ? p : OLD_PATHS[p] || null)
 const startParam = () => window.Telegram?.WebApp?.initDataUnsafe?.start_param || ''
-const initialPath = () => toPath((window.location.hash || '').slice(1) || startParam())
+// Telegram adds its own data behind the name: #review?tgWebAppData=…
+const hashName = () => window.location.hash.slice(1).split(/[?&]/)[0]
+const initialPath = () => toPath(hashName()) || toPath(startParam())
 
 // A channel post's "Open in the app": the page of its word (w_N5-0001) or kanji (k_65e5) opens over Today
+// (as the start parameter, or behind # when it came through the bot's chat)
 function startItem() {
-  const [, kind, id] = /^([wk])_([\w-]{1,40})$/.exec(startParam()) || []
+  const [, kind, id] = /^([wk])_([\w-]{1,40})$/.exec(startParam()) || /^([wk])_([\w-]{1,40})$/.exec(hashName()) || []
   if (kind === 'w') return { kind: 'word', id }
   const ch = kind === 'k' && /^[0-9a-f]{4,5}$/.test(id) ? String.fromCodePoint(parseInt(id, 16)) : ''
   return /^\p{Script=Han}$/u.test(ch) ? { kind: 'kanji', ch } : null
@@ -235,6 +238,7 @@ export default function App() {
     if (p === null) return goHome()
     if (p === path && !quizPreset && !intent) { goBack(); return }       // its own tab again: back to the section's front page
     confirmLeave(() => {
+      if (path === 'review') loadMe()                         // the counts on the next screen's buttons
       if (isTab(p)) root.current = null
       else if (isTab(path)) root.current = path
       resetVisit(intent)                                      // a new screen starts on its front page, options folded
@@ -256,7 +260,7 @@ export default function App() {
 
   // #review, #quiz … in the address also switch screens after start (links, the browser's back)
   useEffect(() => {
-    const onHash = () => { const p = window.location.hash.slice(1); openRef.current(toPath(p)) }
+    const onHash = () => openRef.current(toPath(hashName()))
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
@@ -273,7 +277,7 @@ export default function App() {
   }, [path, depth, tg, back])
 
   // still on the alphabet: the review tab opens for the letters learned so far, words wait
-  const letters = !!me?.kana?.first && !gateOff && path === 'review' && me.kana.cards > 0
+  const letters = !!me?.kana?.first && !gateOff && path === 'review' && me.kana.cards > 0 && !visit.reviewKinds
   const gated = !!me?.kana?.first && !gateOff && !letters
 
   if (!ready) return <Loading className="loading jp" text="読み込み中…" />
@@ -304,7 +308,7 @@ export default function App() {
         ) : <Suspense fallback={<Loading className="loading jp" text="読み込み中…" />}>
         {path === null       && <HomeScreen me={me} error={error} onOpen={open} onReload={loadMe}
                                   onRescue={(p, where) => where ? open(where) : open('quiz', { ...p, n: Date.now() })} />}
-        {path === 'review'   && <ReviewTab onDone={goHome} onQuiz={letters ? null : () => open('quiz')} kinds={letters ? 'kana' : null} />}
+        {path === 'review'   && <ReviewTab onDone={goHome} onQuiz={letters ? null : () => open('quiz')} kinds={letters ? 'kana' : visit.reviewKinds || null} />}
         {path === 'quiz'     && <QuizTab key={missed ? 'missed' : preset ? `rescue-${preset.n}` : 'all'} defaultLevel={me?.user?.level || 'N5'}
                                   presetMissed={missed} preset={preset} onHome={goHome} />}
         {path === 'learn'    && <LearnTab onOpen={open} />}

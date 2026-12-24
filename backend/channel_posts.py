@@ -357,7 +357,7 @@ async def post(bot, kind: str = "word", look: str = "day") -> str:
     def learn(item: str = "channel"):
         """Straight into the app, on the page of the word or kanji in the post; through the bot's chat
         while the bot has no main Mini App (@BotFather, Bot Settings, Configure Mini App)."""
-        url = f"https://t.me/{me}?startapp={item}" if direct else f"https://t.me/{me}?start=channel"
+        url = f"https://t.me/{me}?startapp={item}" if direct else f"https://t.me/{me}?start={item}"
         return InlineKeyboardMarkup([[InlineKeyboardButton("🐱 Open in the app", url=url)]])
 
     async def photo(make, text, fallback, speak=None, phrase=None, item="channel"):

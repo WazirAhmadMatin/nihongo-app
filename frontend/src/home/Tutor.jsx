@@ -148,7 +148,7 @@ export default function Tutor({ word, onClose: close, onReview: review, onDone, 
   function start() {
     if (w.done) say([{ text: s.seenToday(w.kanji) }, { card: true }], () => setOptions([
       reply(s.again, () => say([{ text: s.useIt(w.kanji) }], menu)),
-      { label: s.startReview, go: onReview },
+      { label: nextLabel || s.startReview, go: onReview },
     ]))
     else say([{ text: s.hello }, { card: true }, { text: s.useIt(w.kanji) }], menu)
   }

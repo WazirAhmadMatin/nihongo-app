@@ -14,7 +14,7 @@
          colours, else the system setting -->
     <script>
       try {
-        var tp = new URLSearchParams(location.hash.slice(1)).get('tgWebAppThemeParams')
+        var tp = new URLSearchParams(location.hash.replace(/^#([^?=&]*\?)?/, '')).get('tgWebAppThemeParams')
         var bg = tp && JSON.parse(tp).bg_color, dark
         if (bg) { var n = parseInt(bg.slice(1), 16); dark = ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 < 128 }
         else dark = matchMedia('(prefers-color-scheme: dark)').matches
@@ -25,7 +25,7 @@
          Telegram puts its signed login in the address; without it the app asks later, as usual -->
     <script>
       try {
-        var login = new URLSearchParams(location.hash.slice(1)).get('tgWebAppData')
+        var login = new URLSearchParams(location.hash.replace(/^#([^?=&]*\?)?/, '')).get('tgWebAppData')
         if (login) window.earlyMe = { login: login, answer: fetch(__API__ + '/me', { headers: { 'X-Telegram-Init-Data': login } }) }
         if (login) window.earlyMe.answer.catch(function () {})
       } catch (e) { /* the app asks itself */ }

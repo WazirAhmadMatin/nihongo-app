@@ -247,14 +247,15 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
     api.kanaChoice(c).then(onReload).catch(() => {})
     if (c === 'yes') onOpen('kana')
   }
+  // "Continue the alphabet" and the card that names the next lesson: straight into it
+  const goKana = () => onOpen('kana', null, kana?.next ? { kanaStart: kana.next.id } : null)
   // Open one stop of today's path
   function step(x) {
     if (x.id === 'word') setTutor(true)
     else if (x.id === 'cards') onOpen('review')
-    else if (x.id === 'kanji') onOpen('kanji', null, { kanjiStart: 'lesson' })
+    else if (x.id === 'kanji' || x.id === 'firstKanji') onOpen('kanji', null, x.done ? null : { kanjiStart: 'lesson' })
     else if (x.id === 'quiz') onOpen('quiz', { ...TODAY_QUIZ, n: Date.now() })
     else if (x.id === 'anime') lookUp({ kind: 'word', id: home.word.id, label: home.word.kanji })
-    else if (x.id === 'firstKanji') onOpen('kanji')
     else if (x.id === 'grammar' || x.id === 'firstGrammar') onOpen('grammar', null, x.done ? null : { grammarStart: x.lesson.id })
   }
 
@@ -269,6 +270,8 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
   // The cat's moment follows the day: morning stretch, lunch, study, tea, sleep; all done; offline
   const scene = sceneFor(new Date().getHours(), { done: allDone, error: !!error })
   const word = home?.word
+  // where the cat tutor's button leads: the first stop after the word (today's word done or not)
+  const after = steps.find(x => !x.done && !x.locked && x.id !== 'word') || { id: 'quiz' }
 
   return (
     <div className="screen home">
@@ -313,10 +316,10 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
 
       {kana?.first ? (
         <>
-          <Press className="btn today-go is-top" onClick={() => onOpen('kana')}>{AS[lang].homeGo}</Press>
+          <Press className="btn today-go is-top" onClick={goKana}>{AS[lang].homeGo}</Press>
           {kana.due > 0 && <button className="btn-plain" onClick={() => onOpen('review')}>{RS[lang].letters(num(kana.due))}</button>}
           <h2 className="group-title">{s.nextTitle}</h2>
-          <AlphabetCard status={kana} onGo={() => onOpen('kana')} />
+          <AlphabetCard status={kana} onGo={goKana} />
         </>
       ) : steps.length > 0 && (
         <TodayCard me={me} steps={steps} bonus={bonus} onStep={step}
@@ -337,8 +340,8 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
       )}
 
       {tutor && word && <Suspense fallback={null}><Tutor word={word} onClose={() => setTutor(false)} onDone={onReload}
-        nextLabel={todo > 0 ? s.tutorNextCards : s.tutorNextQuiz}
-        onReview={() => { setTutor(false); todo > 0 ? onOpen('review') : step(steps.find(x => !x.done && x.id !== 'word') || { id: 'quiz' }) }} /></Suspense>}
+        nextLabel={{ cards: s.tutorNextCards, kanji: s.goKanjiLesson, grammar: s.goGrammar }[after.id] || s.tutorNextQuiz}
+        onReview={() => { setTutor(false); step(after) }} /></Suspense>}
     </div>
   )
 }

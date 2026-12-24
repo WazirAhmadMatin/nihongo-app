@@ -105,7 +105,7 @@ def test_one_post_per_slot(client, monkeypatch):
     bot = FakeBot()
     r = asyncio.run(cp.run(bot, at(11, 5)))
     assert r and r["slot"] == "2026-12-10@11" and bot.sent[0][0] == "photo" and bot.sent[0][1] == "@NihongoLandRN5"
-    assert "start=channel" in str(bot.sent[0][3]["reply_markup"])      # no main Mini App: through the bot's chat
+    assert "?start=" in str(bot.sent[0][3]["reply_markup"])            # no main Mini App: through the bot's chat
     before = len(bot.sent)
     assert asyncio.run(cp.run(bot, at(11, 35))) is None and len(bot.sent) == before     # same slot: nothing
     asyncio.run(cp.run(bot, at(23, 5)))
