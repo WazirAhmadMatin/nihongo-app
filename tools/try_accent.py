@@ -11,12 +11,13 @@ for i in ids:
         b = subprocess.run(["ffmpeg", "-v", "error", "-i", f"{old}/{i}.ogg", "-t", str(split[i]), "-f", "s16le", "-ar", "44100", "-ac", "1", "-"], capture_output=True).stdout
         x = np.frombuffer(b, np.int16).astype(np.float32) / 32768
         rep[i + "_old"] = G["judge"](segs, x, 44100); G["save"](x, i + "_old")
+    said = segs[:-1]; example = [x for r, l in W[i][0][1:] for x in l]
+    lines = {"example": said + [["。", ""]] + example, "three": (said + [["。", ""]]) * 3, "carrier": [["次", "つぎ"], ["の", ""], ["言葉", "ことば"], ["は、", ""]] + said + [["。", ""]]}
     for role in ("man", "woman"):
-        for v, end in (("maru", "。"), ("ten", "、"), ("none", "")):
+        for v, l in lines.items():
             for s in (1, 2):
-                t = G["written"](segs[:-1]) + end
-                x = G["speak"](t, role, s); name = f"{i}_{role}_{v}_{s}"
-                rep[name] = G["judge"](segs, x, 44100); G["save"](x, name)
+                x = G["speak"](G["written"](l), role, s); name = f"{i}_{role}_{v}_{s}"
+                rep[name] = G["judge"](l, x, 44100); G["save"](x, name)
     print(i, flush=True)
 json.dump({"voices": 1}, open(a.out + "/voices.json", "w"))
 json.dump(rep, open(a.out + "/report.json", "w"), ensure_ascii=False)
