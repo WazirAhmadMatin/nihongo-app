@@ -48,7 +48,7 @@ jobs:
       - run: |
           sudo apt-get update -q && sudo apt-get install -yq ffmpeg
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install -q transformers fugashi unidic-lite -r backend/requirements.txt
+          pip install -q transformers fugashi unidic-lite pyopenjtalk-plus pyworld 'setuptools<81' -r backend/requirements.txt
       - name: Speak
         env: { IDS: "${{ inputs.ids }}" }
         run: |
@@ -56,7 +56,7 @@ jobs:
           for i in $(seq 60); do curl -sf http://127.0.0.1:1919/v2/capabilities -o /dev/null && break; sleep 2; done
           tail -5 /tmp/server.log
           tr ' ' '\n' <<< "$IDS" > /tmp/ids.txt
-          python tools/try_accent.py --out /tmp/clips --part "${{ matrix.part }}/${{ strategy.job-total }}" --ids /tmp/ids.txt || { tail -20 /tmp/server.log; exit 1; }
+          python tools/build_voices_zonos.py --what "${{ inputs.what }}" --out /tmp/clips --part "${{ matrix.part }}/${{ strategy.job-total }}" --ids "${IDS:+/tmp/ids.txt}" || { tail -20 /tmp/server.log; exit 1; }
       - uses: actions/upload-artifact@v4
         with: { name: "clips-${{ matrix.part }}", path: /tmp/clips, retention-days: 3 }
 
