@@ -222,7 +222,8 @@ def test_the_lessons_of_n5_and_n4_are_letters_with_every_point_in_them(client, u
 
 def _all_done(uid, level):
     with userdb.conn() as c:
-        c.executemany("INSERT INTO counters(user_id, key, value) VALUES (?,?,100)", [(uid, f"grammar:l:{L['id']}") for L in grammar.LESSONS if L["level"] == level])
+        for L in (L for L in grammar.LESSONS if L["level"] == level):
+            c.execute("INSERT INTO counters(user_id, key, value) VALUES (?,?,100)", (uid, f"grammar:l:{L['id']}"))
 
 
 def test_n3_is_open_to_all_and_finishing_a_level_opens_the_next(client, locked_user, monkeypatch):
