@@ -61,7 +61,7 @@ function remembered(key, dflt) {
   return [v, set]
 }
 
-// Clips of the course (made by tools/build_voices_sbv2.py --levels it); missing list = no audio yet
+// Clips of the course (made by tools/build_voices_zonos.py --what it); missing list = no audio yet
 let clipList = null
 function useClips() {
   const [c, setC] = useState(clipList)
@@ -86,7 +86,7 @@ function usePlayer() {
     const a = audio.current
     a.onended = () => setTimeout(next, 250)
     a.onerror = () => next()
-    a.src = `/it_audio/${id}.m4a`
+    a.src = `/it_audio/${id}.m4a?v=2`                       // raise it when all are recorded again: phones keep a clip for a day
     setPlaying(id)
     a.play().catch(() => setPlaying(null))
   }

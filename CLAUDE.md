@@ -35,9 +35,10 @@ kana course, kanji section, IT Japanese). Users must join the channel @NihongoLa
 - Vocabulary: `backend/data/jlpt_vocab.sqlite` (read-only, shipped with the backend).
 - Voices: Style-Bert-VITS2 in GitHub Actions ("Voices (natural)" workflow, `voices-sbv2.yml`).
   Cast: 小春音アミ よふかし (narrator), ささやきB (second woman), JVNV M1 (man), tune=calm.
-  Grammar clips (owner's choice, Dec 23): ZONOS3-Mini, man (a clone of fumifumi) and woman in turn, "Grammar voices (ZONOS3)" workflow
+  Grammar and IT clips (owner's choice, Dec 23): ZONOS3-Mini, man (a clone of fumifumi) and woman in turn (IT dialogues: a second woman too), "Grammar and IT voices (ZONOS3)" workflow
   (`voices-zonos.yml`, `tools/build_voices_zonos.py`). It can't be told a kanji's reading and may add words, so `tools/voice_ear.py`
-  listens to every take and compares it with our furigana. To record all again, raise `TAKE` in `backend/grammar.py`; `ids` for some.
+  listens to every take and compares it with our furigana. To record all again, raise `TAKE` in `backend/grammar.py` (letters and cases: `TAKE_TOLD`) (IT: `?v=` in `ITTab.jsx`); `ids` for some.
+  The IT furigana comes from `tools/it_furigana.py`; a reading that depends on its neighbours goes in `AROUND` there.
   The Style-Bert voices follow the furigana through `tools/voice_readings.py`; their tune "calm" goes through a vocoder that sounds robotic.
 - Backup: `backend/backup.py` sends every table (from `userdb.SCHEMA`, caches left out) as a file to the owner's chat once a
   day; `tools/restore_backup.py` puts one into a new, empty database. Never commit such a file.

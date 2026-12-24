@@ -1,9 +1,9 @@
-"""The grammar clips in ZONOS3-Mini (owner's choice, Dec 23 2026), run by the "Grammar voices (ZONOS3)" workflow.
+"""The clips of the grammar lessons and of the IT course in ZONOS3-Mini (owner's choice, Dec 23 2026), run by the "Grammar and IT voices (ZONOS3)" workflow.
 
 ZONOS3 has no switch for the reading of a kanji (金 as かね or きん). So every take is listened to (voice_ear.py) and compared with
 our furigana. A word that sounds different is written in kana for the next take, a sentence with words of its own is said again; the best
 take is kept.
-  python tools/build_voices_zonos.py --server http://127.0.0.1:1919 --part 0/18
+  python tools/build_voices_zonos.py --server http://127.0.0.1:1919 --part 0/18 [--what it]
 report.json: per clip the take that was kept, what was heard, and the words still in doubt.
 """
 import argparse
@@ -22,26 +22,31 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "..", "backend")]
 import grammar                                                          # noqa: E402
+from voice_cast import it_lines                                         # noqa: E402
 from voice_ear import judge                                             # noqa: E402
 from voice_readings import kata                                         # noqa: E402
 
 p = argparse.ArgumentParser()
 p.add_argument("--server", default="http://127.0.0.1:1919")
-p.add_argument("--out", default=os.path.join(HERE, "..", "frontend", "public", "grammar_audio"))
+p.add_argument("--what", default="grammar", choices=("grammar", "it"))
+p.add_argument("--out", default="", help="empty: the folder the app plays from")
 p.add_argument("--part", default="0/1")
 p.add_argument("--ids", default="", help="a file with clip ids (empty = all)")
 args = p.parse_args()
+args.out = args.out or os.path.join(HERE, "..", "frontend", "public", args.what + "_audio")
 
 SR = 44100
-VOICES = {"man": "zonos_man.npy", "woman": "zonos_woman.npy"}           # tools/voices: fumifumi (ACML 1.0) and ZONOS3's own Sakura
-CREDIT = {"man": "ZONOS3-Mini: fumifumi", "woman": "ZONOS3-Mini: Sakura"}
+VOICES = {"man": "zonos_man.npy", "woman": "zonos_woman.npy", "woman2": "zonos_woman2.npy"}    # tools/voices: fumifumi (ACML 1.0), ZONOS3's own Sakura and Ginevra
+CREDIT = {"man": "ZONOS3-Mini: fumifumi", "woman": "ZONOS3-Mini: Sakura", "woman2": "ZONOS3-Mini: Ginevra"}
 VOICE = {r: base64.b64encode(open(os.path.join(HERE, "voices", f), "rb").read()).decode() for r, f in VOICES.items()}
+AGAIN = 100 * int(os.getenv("GITHUB_RUN_NUMBER", 1)) if args.ids else 0  # a clip asked for by name gets other takes than the last time
 hira = lambda s: "".join(chr(ord(c) - 96) if "ァ" <= c <= "ヶ" else c for c in s)
 
 
 # ---- speaking ----
 def speak(text: str, role: str, seed: int) -> np.ndarray:
-    body = {"text": text, "language": "ja", "text_normalization": False, "stream": False, "format": "wav", "seed": seed,
+    """One take. """
+    body = {"text": text, "language": "ja", "text_normalization": False, "stream": False, "format": "wav", "seed": seed + AGAIN,
             "speaker_embedding_base64": VOICE[role], "speaker_embedding_name": VOICES[role], "speaker_mode": "embedding", "decoder": "full_mr"}
     q = urllib.request.Request(args.server + "/v2/generate", json.dumps(body).encode(), {"Content-Type": "application/json"})
     try:
@@ -71,12 +76,13 @@ def cut(x: np.ndarray, end: float) -> np.ndarray:
 
 
 def halves(segs: list) -> list:
-    """A long sentence as two, at the comma nearest to its middle"""
+    """Two sentences as two, a long one too: at the end of a sentence, or else the comma, nearest to the middle"""
     size = len(grammar.text_of(segs))
+    ends = [i for i, s in enumerate(segs[:-1], 1) if s[0][-1:] in "。！？"]
     commas = [i for i, s in enumerate(segs[:-1], 1) if s[0].endswith("、")]
-    if size < 35 or not commas:
+    if not ends and (size < 35 or not commas):
         return [segs]
-    i = min(commas, key=lambda i: abs(len(grammar.text_of(segs[:i])) - size / 2))
+    i = min(ends or commas, key=lambda i: abs(len(grammar.text_of(segs[:i])) - size / 2))
     return [segs[:i], segs[i:]]
 
 
@@ -115,18 +121,32 @@ def save(pcm: np.ndarray, clip: str):
                     "-movflags", "+faststart", os.path.join(args.out, f"{clip}.m4a")], input=pcm.tobytes(), check=True)
 
 
+def wanted() -> dict:
+    """{clip: (voice, the voice that takes over when this one can't say it, its sentences)}"""
+    turns = (("woman", "man"), ("man", "woman"))
+    if args.what == "it":                                               # a word and its example in one voice; in a dialogue everyone keeps their own
+        cast, n, out, lines = {"main": "woman", "man": "man", "woman2": "woman2"}, 0, {}, it_lines()
+        for i, (who, segs) in lines.items():
+            n += not who and not i.endswith("-x")
+            alone = who == "main" and i.startswith("IT-E") and "woman2" not in {lines.get(f"{i[:9]}-{k}", ("",))[0] for k in range(4)}
+            out[i] = (cast[who], "woman2" if alone else "", [segs]) if who else (*turns[n % 2], [segs])         # two lines that stand alone: either woman
+        return out
+    out = {i: (*turns[n % 2], [segs]) for n, (i, segs) in enumerate(grammar.spoken().items())}
+    return out | {i: ("woman", "", part) for i, part in grammar.told().items()}         # letters and cases: one narrator
+
+
 def main():
-    want = {i: ("man" if n % 2 else "woman", [segs]) for n, (i, segs) in enumerate(grammar.spoken().items())}
-    want.update({i: ("woman", part) for i, part in grammar.told().items()})             # letters and cases: one narrator
-    if args.ids:
-        want = {i: want[i] for i in open(args.ids).read().split() if i in want}
-    tales = grammar.told()                                              # a letter keeps its narrator
+    want = wanted()
+    if args.ids:                                                        # what didn't come out well in one go is said sentence by sentence
+        want = {i: (*want[i][:2], [s for segs in want[i][2] for s in grammar._sentences(segs)]) for i in open(args.ids).read().split() if i in want}
     k, n = map(int, args.part.split("/"))
     todo = list(want.items())[k::n]
     os.makedirs(args.out, exist_ok=True)
     report, voices, start = {}, {}, time.time()
-    for m, (clip, (role, part)) in enumerate(todo, 1):
-        done = [sentence(segs, role, "" if clip in tales else "man" if role == "woman" else "woman") for segs in part]
+    for m, (clip, (role, other, part)) in enumerate(todo, 1):
+        done = [sentence(segs, role, other) for segs in part]
+        if len({r["takes"][r["kept"]]["role"] for _, r in done}) > 1:   # the other voice took over halfway: it says all of it
+            done = [sentence(segs, other) for segs in part]
         gap = np.zeros(int(SR * 0.35), np.float32)
         save(np.concatenate([x for i, (sound_, _) in enumerate(done) for x in ((gap, sound_) if i else (sound_,))]), clip)
         report[clip], voices[clip] = [r for _, r in done], sorted({CREDIT[r["takes"][r["kept"]]["role"]] for _, r in done})

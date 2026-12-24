@@ -1,16 +1,19 @@
-# The grammar clips in ZONOS3-Mini, on free runners. Every take is listened to and compared with our furigana (tools/build_voices_zonos.py).
-name: Grammar voices (ZONOS3)
+# The clips of the grammar lessons, or of the IT course, in ZONOS3-Mini, on free runners. Every take is listened to and compared with our furigana (tools/build_voices_zonos.py).
+name: Grammar and IT voices (ZONOS3)
 on:
   workflow_dispatch:
     inputs:
+      what:   { description: "grammar or it", default: "grammar" }
       parts:  { description: "How many machines share the work (at most 20)", default: "18" }
       ids:    { description: "Only these clips, separated by spaces (empty = all)", default: "" }
       branch: { description: "Branch to push the clips to", default: "voices-zonos" }
-permissions: { contents: write }
+      run:    { description: "Record nothing, only join the clips of this earlier run (its number; they are kept 3 days)", default: "" }
+permissions: { contents: write, actions: read }
 env:
   ZONOS: 77a3bafdeb2eb2b99d1c15d2bf3339b6062bfc74
 jobs:
   ready:                                      # the program and the models, once for all machines
+    if: inputs.run == ''
     runs-on: ubuntu-latest
     timeout-minutes: 40
     outputs: { parts: "${{ steps.plan.outputs.parts }}" }
@@ -53,18 +56,19 @@ jobs:
           for i in $(seq 60); do curl -sf http://127.0.0.1:1919/v2/capabilities -o /dev/null && break; sleep 2; done
           tail -5 /tmp/server.log
           tr ' ' '\n' <<< "$IDS" > /tmp/ids.txt
-          python tools/build_voices_zonos.py --out /tmp/clips --part "${{ matrix.part }}/${{ strategy.job-total }}" --ids "${IDS:+/tmp/ids.txt}" || { tail -20 /tmp/server.log; exit 1; }
+          python tools/build_voices_zonos.py --what "${{ inputs.what }}" --out /tmp/clips --part "${{ matrix.part }}/${{ strategy.job-total }}" --ids "${IDS:+/tmp/ids.txt}" || { tail -20 /tmp/server.log; exit 1; }
       - uses: actions/upload-artifact@v4
         with: { name: "clips-${{ matrix.part }}", path: /tmp/clips, retention-days: 3 }
 
   join:                                       # the clips of all machines as one commit; asked for by name, they join the ones we have
     needs: speak
+    if: ${{ !cancelled() && (inputs.run != '' || needs.speak.result == 'success') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        with: { path: /tmp/parts }
-      - env: { OUT: frontend/public/grammar_audio, IDS: "${{ inputs.ids }}", BRANCH: "${{ inputs.branch }}" }
+        with: { path: /tmp/parts, run-id: "${{ inputs.run || github.run_id }}", github-token: "${{ github.token }}" }
+      - env: { OUT: "frontend/public/${{ inputs.what }}_audio", IDS: "${{ inputs.ids }}", BRANCH: "${{ inputs.branch }}" }
         run: |
           python3 - <<'P'
           import glob, json, os, shutil
@@ -90,7 +94,8 @@ jobs:
           P
           git config user.name "voices-bot"
           git config user.email "voices-bot@users.noreply.github.com"
-          git checkout -qB "$BRANCH"
+          git fetch -q --depth 1 origin main                     # main and the clips, nothing else: the bot may not push a changed workflow
+          git checkout -qB "$BRANCH" && git reset -q FETCH_HEAD
           git add -A "$OUT" zonos-report.json
-          git commit -qm "Grammar clips (ZONOS3-Mini)"
+          git commit -qm "Clips of ${{ inputs.what }} (ZONOS3-Mini)"
           git push -qf origin "$BRANCH"

@@ -239,3 +239,10 @@ def test_a_case_is_for_the_owner_only_and_its_lesson_compares_every_point(client
     assert [x["other"] for x in degree] == [False] * 4 + [True] * 4 and "ほど" not in "".join(x["jp"] for x in degree[:4])
     r = client.post("/grammar/lessons/N3-01/finish", headers=h, json={"right": ids, "missed": []})
     assert r.status_code == 200 and n3()["lessons"][0]["best"] is not None
+
+
+def test_a_letter_is_read_aloud_whole():
+    """The sentences the narrator says are the text on the page: none left out, none twice"""
+    parts = [x["segs"] for of, k in ((grammar.LETTERS, "parts"), (grammar.CASES, "lessons")) for v in of.values() for x in v[k].values()]
+    told = grammar.told()
+    assert parts and all("".join(map(grammar.text_of, told[grammar.clip_id(grammar.text_of(p), grammar.TAKE_TOLD)])) == grammar.text_of(p) for p in parts)

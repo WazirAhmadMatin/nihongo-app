@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "backend"))
 sys.path.insert(0, HERE)
 import channel_posts as cp
 import voice_readings
-from voice_cast import clean, parts
+from voice_cast import clean, it_lines, parts
 
 a = argparse.ArgumentParser()
 a.add_argument("--main", default="jvnv-F1-jp")
@@ -201,21 +201,7 @@ def build(w):
 
 def it_clips():
     """--levels it: one short clip per line of the IT course, for the app (AAC .m4a plays everywhere)."""
-    d = json.load(open(os.path.join(HERE, "..", "backend", "data", "it_japanese.json"), encoding="utf-8"))
-    out = []
-    speak = lambda t: re.sub(r"[〇○]+", "なになに", t)
-    for v in d["vocab"]:
-        out.append((v["id"], [(clean(v["reading"]) + "。", "main", 0.92)]))
-        out.append((v["id"] + "-x", [(v["example"], "main", 1.0)]))
-    for e in d["expressions"]:
-        if "〜" not in e["phrase"].strip("〜"):
-            out.append((e["id"], [(e["phrase"].strip("〜") + "。", "main", 0.9)]))
-        for i, ln in enumerate(e["dialogue"]):
-            out.append((f"{e['id']}-{i}", [(speak(ln["jp"]), ln["who"], 1.0)]))
-    for m in d["missions"]:
-        for i, ln in enumerate(m["dialogue"]):
-            out.append((f"{m['id']}-{i}", [(speak(ln["jp"]), ln["who"], 1.0)]))
-    return out
+    return [(i, [("".join(t for t, _ in segs), who or "main", 1.0 if who or i.endswith("-x") else 0.92, segs)]) for i, (who, segs) in it_lines().items()]
 
 
 def kana_clips():
