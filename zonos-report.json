@@ -1,0 +1,4243 @@
+{
+"N5-0925": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 2,
+"takes": [
+{
+"text": "あめ。雨がふっています。",
+"heard": "a m e",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "あめ。雨がふっています。",
+"heard": "a m e g a f u cl t e i m a s u",
+"extra": 0,
+"end": 1.49,
+"off": 0.067,
+"wrong": 1,
+"fit": 1.21,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N5-0591": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 4,
+"takes": [
+{
+"text": "がくせい。がくせい。がくせい。",
+"heard": "g a k u s e e",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "わたしは大学の学生です。",
+"heard": "w a t a sh i w a d a i g a k u n o g a k u s e e d e s u",
+"extra": 0,
+"end": 2.55,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.42,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N5-0775": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 3,
+"takes": [
+{
+"text": "手。手をあらってください。",
+"heard": "t e",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "手。手をあらってください。",
+"heard": "t e o a r a cl t e k u d a s a i",
+"extra": 0,
+"end": 2.18,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.03,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N5-0016": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 3,
+"takes": [
+{
+"text": "いいえ。すみません。",
+"heard": "i i e",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "いいえ。すみません。",
+"heard": "s u m i m a s e N",
+"extra": 0,
+"end": 1.13,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 1.7,
+"takes": [
+{
+"text": "いいえ、だいじょうぶですよ。",
+"heard": "i e d a i j o o b u d e s u y o",
+"extra": 0,
+"end": 1.84,
+"off": 0.059,
+"wrong": 1,
+"fit": 0.28,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N3-2084": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 4,
+"takes": [
+{
+"text": "きんいろ。きんいろ。きんいろ。",
+"heard": "k i N i r o",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+},
+{
+"text": "きんいろ。きんいろ。きんいろ。",
+"heard": "k i N i r o",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+},
+{
+"text": "きんいろ。きんいろ。きんいろ。",
+"heard": "k i N i r o",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "優勝したチームに金色のトロフィーが渡された。",
+"heard": "y u u sh o o sh i t a ch i i m u n i k i N i r o n o t o r o f i i g a w a t a s a r e t a",
+"extra": 0,
+"end": 3.05,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.02,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N2-2110": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 10,
+"takes": [
+{
+"text": "しそん。しそん。しそん。",
+"heard": "sh i s o N",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "この技術を子孫に伝えたい。",
+"heard": "k o n o g i j u ts u o sh i s o N n i ts u t a e t a i",
+"extra": 0,
+"end": 3.21,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.05,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N3-0032": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "バイキング。ホテルの朝食はバイキングだった。",
+"heard": "b a i k i N g u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "バイキング。ホテルの朝食はバイキングだった。",
+"heard": "h o t e r u n o ch o o sh o k u w a b a i k i N g u d a cl t a",
+"extra": 0,
+"end": 2.03,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.34,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N1-2115": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 3,
+"takes": [
+{
+"text": "ぜんてい。全員が参加することを前提に計画を立てた。",
+"heard": "z e N t e e",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "全員が参加することを前提に計画を立てた。",
+"heard": "z e N i N g a s a N k a s u r u k o t o o z e N t e e n i k e e k a k u o t a t e t a",
+"extra": 0,
+"end": 3.99,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.01,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N5-0482": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 4,
+"takes": [
+{
+"text": "はな。はな。はな。",
+"heard": "h a n a",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+},
+{
+"text": "はな。はな。はな。",
+"heard": "h a n a",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "ははに花をあげました。",
+"heard": "h a h a n i h a n a o a g e m a sh i t a",
+"extra": 0,
+"end": 1.45,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.04,
+"cut": true,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N5-0537": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "先生。山田さんは日本語の先生です。",
+"heard": "s e N s e e",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "先生。山田さんは日本語の先生です。",
+"heard": "y a m a d a s a N w a n i h o N g o n o s e N s e e d e s u",
+"extra": 0,
+"end": 3.12,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.36,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N5-0769": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 3,
+"takes": [
+{
+"text": "目。ねこの目は青いです。",
+"heard": "m e",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "目。ねこの目は青いです。",
+"heard": "n e e k o n o m e w a a o i d e s u",
+"extra": 0,
+"end": 2.44,
+"off": 0.059,
+"wrong": 1,
+"fit": 0.91,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N5-0021": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "いえ。てつだいましょうか。",
+"heard": "i e",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "いえ。てつだいましょうか。",
+"heard": "t e ts u d a i m a sh o o k a",
+"extra": 0,
+"end": 1.29,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "いえ、だいじょうぶです。",
+"heard": "i e d a i j o o b u d e s u",
+"extra": 0,
+"end": 1.95,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.07,
+"cut": true,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N1-2389": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 2,
+"takes": [
+{
+"text": "ふしん。駅で不審な荷物が見つかった。",
+"heard": "f u sh i N",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "ふしん。駅で不審な荷物が見つかった。",
+"heard": "e k i d e f u sh i N n a n i m o ts u g a m i ts u k a cl t a",
+"extra": 0,
+"end": 2.45,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.07,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N5-0249": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "来る。あした友だちがうちに来ます。",
+"heard": "k u r u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "来る。あした友だちがうちに来ます。",
+"heard": "a sh i t a t o m o d a ch i g a u ch i n i k i m a s u",
+"extra": 0,
+"end": 2.52,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.1,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N2-1710": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "望む。両親は私が日本で成功することを望んでいる。",
+"heard": "n o z o m u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "望む。両親は私が日本で成功することを望んでいる。",
+"heard": "ry o o sh i N w a w a t a sh i g a n i h o N d e s e e k o o s u r u k o t o o n o z o N d e i r u",
+"extra": 0,
+"end": 4.55,
+"off": 0.021,
+"wrong": 1,
+"fit": 0.45,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N1-0042": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "終始。会議は終始なごやかな雰囲気だった。",
+"heard": "sh u u sh i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "終始。会議は終始なごやかな雰囲気だった。",
+"heard": "k a i g i w a sh u u sh i n a g o y a k a n a f u N i k i d a cl t a",
+"extra": 0,
+"end": 2.43,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.46,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N5-0251": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 2,
+"takes": [
+{
+"text": "かえる。六時にうちへ帰ります。",
+"heard": "k a e r u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "かえる。六時にうちへ帰ります。",
+"heard": "r o k u j i n i u ch i e k a e r i m a s u",
+"extra": 0,
+"end": 2.23,
+"off": 0.045,
+"wrong": 1,
+"fit": 0.49,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N4-0703": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "日。雨の日は家で映画を見ます。",
+"heard": "h i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "日。雨の日は家で映画を見ます。",
+"heard": "a m e n o h i w a i e d e e e g a o m i m a s u",
+"extra": 0,
+"end": 1.83,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.46,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N1-1234": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 3,
+"takes": [
+{
+"text": "安否。地震の後、家族の安否を確認した。",
+"heard": "a N p i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "安否。地震の後、家族の安否を確認した。",
+"heard": "j i sh i N n o a t o k a z o k u n o a N p i o k a k u n i N sh i t a",
+"extra": 0,
+"end": 2.72,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.04,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N4-0063": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "遅くまで。昨日は遅くまで勉強していたので、とても眠いです。",
+"heard": "o s o k u m a d e",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "遅くまで。昨日は遅くまで勉強していたので、とても眠いです。",
+"heard": "k i n o o w a o s o k u m a d e b e N ky o o sh i t e i t a n o d e t o t e m o n e m u i d e s u",
+"extra": 0,
+"end": 3.5,
+"off": 0.021,
+"wrong": 1,
+"fit": 0.61,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N3-1634": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 3,
+"takes": [
+{
+"text": "夫婦。隣の夫婦はいつも仲がいい。",
+"heard": "f u u f u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "夫婦。隣の夫婦はいつも仲がいい。",
+"heard": "t o n a r i n o f u u f u w a i ts u m o n a k a g a i i",
+"extra": 0,
+"end": 2.25,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.37,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N1-0359": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "絡む。コードが絡んで、ほどけない。",
+"heard": "k a r a m u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "絡む。コードが絡んで、ほどけない。",
+"heard": "k o o d o g a k a r a N d e h a d o k e n a i",
+"extra": 0,
+"end": 2.36,
+"off": 0.043,
+"wrong": 1,
+"fit": 0.05,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N1-1675": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 3,
+"takes": [
+{
+"text": "リストラ。不景気で会社はリストラを行った。",
+"heard": "r i s u t o r a",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "リストラ。不景気で会社はリストラを行った。",
+"heard": "r i s u t o r a",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "リストラ。不景気で会社はリストラを行った。",
+"heard": "r i s u t o r a",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 1,
+"score": 0,
+"takes": [
+{
+"text": "不景気で会社はリストラを行った。",
+"heard": "o z e N k i d e k a i sh a d a cl sh i o s u t e y o",
+"extra": 0,
+"end": 2.83,
+"off": 0.636,
+"wrong": 21,
+"fit": 4.59,
+"doubt": [
+[
+"不",
+"f u k",
+"o z",
+23.7
+],
+[
+"景気",
+"f u k e e k i",
+"o z e N k i",
+34.4
+],
+[
+"行",
+"r a o o k o n a cl t a",
+"",
+81.6
+]
+],
+"role": "woman"
+},
+{
+"text": "ふけいきで会社はリストラをおこなった。",
+"heard": "f u k e e k i d e k a i sh a w a i s u t o r a o o k o n a cl t a",
+"extra": 0,
+"end": 3.19,
+"off": 0.03,
+"wrong": 1,
+"fit": 0.63,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N3-1294": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 2,
+"takes": [
+{
+"text": "ぜん。この本は全三巻です。",
+"heard": "z e N",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "ぜん。この本は全三巻です。",
+"heard": "k o n o h o N w a z e N s a N k a N d e s u",
+"extra": 0,
+"end": 1.68,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.54,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N4-0165": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "変える。部屋の家具の場所を変えてみました。",
+"heard": "k a e r u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "変える。部屋の家具の場所を変えてみました。",
+"heard": "h e y a n o k a g u n o b a sh o o k a e t e m i m a sh i t a",
+"extra": 0,
+"end": 2.0,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.05,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N5-0527": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 2,
+"takes": [
+{
+"text": "ひと。あの人はわたしの先生です。",
+"heard": "h i t o",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "ひと。あの人はわたしの先生です。",
+"heard": "a n o h i t o w a w a t a sh i n o s e N s e e d e s u",
+"extra": 0,
+"end": 2.53,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.44,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N3-0947": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "立ち止まる。名前を呼ばれて、思わず立ち止まった。",
+"heard": "t a ch i d o m a r u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "立ち止まる。名前を呼ばれて、思わず立ち止まった。",
+"heard": "n a m a e o y o b a r e t e o m o w a z u t a ch i d o m a cl t a",
+"extra": 0,
+"end": 2.9,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.0,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N5-0216": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 2,
+"takes": [
+{
+"text": "もくようび。木曜日にともだちと会います。",
+"heard": "m o k u y o o b i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "もくようび。木曜日にともだちと会います。",
+"heard": "m o k u y o o b i n i t o m o d a ch i t o a i m a s u",
+"extra": 0,
+"end": 1.79,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.05,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N3-0319": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "貯める。旅行のためにお金を貯めている。",
+"heard": "t a m e r u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "貯める。旅行のためにお金を貯めている。",
+"heard": "ry o k o o n o t a m e n i o k a n e o t a m e t e i r u",
+"extra": 0,
+"end": 2.97,
+"off": 0.036,
+"wrong": 1,
+"fit": 0.34,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N2-2193": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "天皇。天皇が新年のあいさつをされた。",
+"heard": "t e N n o o",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "天皇。天皇が新年のあいさつをされた。",
+"heard": "t e N n o o g a sh i N n e N n o a i s a ts u o s a r e t a",
+"extra": 0,
+"end": 2.15,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.0,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N2-2044": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 2,
+"takes": [
+{
+"text": "ジャーナリスト。彼はジャーナリストとして世界中を取材している。",
+"heard": "j a a n a r i s u t o",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "ジャーナリスト。彼はジャーナリストとして世界中を取材している。",
+"heard": "j a a n a r i s u t o",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "ジャーナリスト。彼はジャーナリストとして世界中を取材している。",
+"heard": "k a r e w a j a a n a r i s u t o t o sh i t e s e k a i j u u o sh u z a i sh i t e i r u",
+"extra": 0,
+"end": 4.47,
+"off": 0.023,
+"wrong": 1,
+"fit": 0.69,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N2-0097": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 2,
+"takes": [
+{
+"text": "こんだて。母は一週間分の献立を考えている。",
+"heard": "k o N d a t e",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "こんだて。母は一週間分の献立を考えている。",
+"heard": "h a h a w a i cl sh u u k a N b u N n o k o N d a t e o k a N g a e t e i r u",
+"extra": 0,
+"end": 2.68,
+"off": 0.026,
+"wrong": 1,
+"fit": 0.66,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N5-0248": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 2,
+"takes": [
+{
+"text": "にほん。日本はなつがあついです。",
+"heard": "n i h o N",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "にほん。日本はなつがあついです。",
+"heard": "n i h o N w a n a ts u g a a ts u i d e s u",
+"extra": 0,
+"end": 1.54,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.54,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N5-0772": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 3,
+"takes": [
+{
+"text": "くち。口をあけてください。",
+"heard": "k u ch i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+},
+{
+"text": "クチ。口をあけてください。",
+"heard": "k u ch i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "クチ。口をあけてください。",
+"heard": "k u ch i o a k e t e k u d a s a i",
+"extra": 0,
+"end": 1.35,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.06,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N5-0003": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "こちらこそ。よろしくおねがいします。",
+"heard": "k o ch i r a k o s o",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "こちらこそ。よろしくおねがいします。",
+"heard": "y o r o sh i k u o n e g a i sh i m a s u",
+"extra": 0,
+"end": 1.61,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.07,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "こちらこそ、よろしく。",
+"heard": "k o ch i r a k o s o y o r o sh i k u",
+"extra": 0,
+"end": 1.62,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.03,
+"cut": true,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N1-1052": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 3,
+"takes": [
+{
+"text": "愛らしい。子猫の寝顔は本当に愛らしい。",
+"heard": "a i r a sh i i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+},
+{
+"text": "アイらしい。子猫の寝顔は本当に愛らしい。",
+"heard": "a i r a sh i i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "アイらしい。子猫の寝顔は本当に愛らしい。",
+"heard": "k o n e k o n o n e g a o w a h o N t o o n i a i r a sh i i",
+"extra": 0,
+"end": 2.32,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.33,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N1-1936": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "経過。手術後の経過は順調だ。",
+"heard": "k e e k a",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "経過。手術後の経過は順調だ。",
+"heard": "sh u j u ts u g o n o k e e k a w a j u N ch o o d a",
+"extra": 0,
+"end": 1.74,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.39,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N1-0649": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 2,
+"takes": [
+{
+"text": "しっと。彼は友人の成功に嫉妬した。",
+"heard": "sh i cl t o",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "しっと。彼は友人の成功に嫉妬した。",
+"heard": "k a r e w a y u u j i N n o s e e k o o n i sh i cl t o sh i t a",
+"extra": 0,
+"end": 2.68,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.38,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N2-1471": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "呼び出す。授業の後、先生に職員室に呼び出された。",
+"heard": "y o b i d a s u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "呼び出す。授業の後、先生に職員室に呼び出された。",
+"heard": "j u gy o o n o a t o s e N s e e n i sh o k u i N sh i ts u n i y o b i d a s a r e t a",
+"extra": 0,
+"end": 3.07,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.03,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N3-0576": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "神。昔の人は山に神がいると信じていた。",
+"heard": "k a m i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "神。昔の人は山に神がいると信じていた。",
+"heard": "m u k a sh i n o h i t o w a y a m a n i k a m i g a i r u t o sh i N j i t e i t a",
+"extra": 0,
+"end": 2.65,
+"off": 0.024,
+"wrong": 1,
+"fit": 0.55,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N5-0220": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 3,
+"takes": [
+{
+"text": "先週。先週、きょうとへ行きました。",
+"heard": "s e N sh u u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 1,
+"score": 0.9,
+"takes": [
+{
+"text": "先週、きょうとへ行きました。",
+"heard": "s e N sh u u ky o o t o e k i m a sh i t a",
+"extra": 0,
+"end": 1.95,
+"off": 0.091,
+"wrong": 2,
+"fit": 0.8,
+"doubt": [
+[
+"行",
+"i",
+"",
+6.5
+]
+],
+"role": "man"
+},
+{
+"text": "先週、きょうとへいきました。",
+"heard": "s e N sh u u ky o o t o h e e k i m a sh i t a",
+"extra": 0,
+"end": 1.63,
+"off": 0.045,
+"wrong": 1,
+"fit": 0.16,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N4-0614": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 4,
+"takes": [
+{
+"text": "ひ。ひ。ひ。",
+"heard": "h i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "料理が終わったら、ガスの火を消してください。",
+"heard": "ry o o r i g a o w a cl t a r a g a s u n o h i o k e sh i t e k u d a s a i",
+"extra": 0,
+"end": 3.93,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.04,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N5-0136": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "そうですか。わたしはらいげつくにへかえります。",
+"heard": "s o o d e s u k a",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "そうですか。わたしはらいげつくにへかえります。",
+"heard": "w a t a sh i w a r a i g e ts u k u n i h e k a e r i m a s u",
+"extra": 0,
+"end": 2.57,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.53,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "そうですか。",
+"heard": "s o o d e s u k a",
+"extra": 0,
+"end": 0.63,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.11,
+"cut": true,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N3-1674": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "感想。映画を見た感想を書いてください。",
+"heard": "k a N s o o",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "感想。映画を見た感想を書いてください。",
+"heard": "e e g a o m i t a k a N s o o o k a i t e k u d a s a i",
+"extra": 0,
+"end": 2.03,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.0,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N4-0039": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 4,
+"takes": [
+{
+"text": "やる。やる。やる。",
+"heard": "y a r u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+},
+{
+"text": "やる。やる。やる。",
+"heard": "y a r u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "宿題はもうやった？",
+"heard": "sh u k u d a i w a m o o y a cl t a",
+"extra": 0,
+"end": 1.99,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.64,
+"cut": true,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N5-0588": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 3,
+"takes": [
+{
+"text": "何人。何人かぞくですか。",
+"heard": "n a N n i N",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "何人。何人かぞくですか。",
+"heard": "n a N n i N k a z o k u d e s u k a",
+"extra": 0,
+"end": 1.48,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.08,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N3-1642": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "世の中。世の中にはいろいろな人がいる。",
+"heard": "y o n o n a k a",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "世の中。世の中にはいろいろな人がいる。",
+"heard": "y o n o n a k a n i w a i r o i r o n a h i t o g a i r u",
+"extra": 0,
+"end": 1.86,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.35,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N4-0882": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "髪。昨日、髪を短く切りました。",
+"heard": "k a m i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "髪。昨日、髪を短く切りました。",
+"heard": "k i n o o k a m i o m i j i k a k u k i r i m a sh i t a",
+"extra": 0,
+"end": 2.87,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.05,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N5-0341": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "電話。よるに母に電話します。",
+"heard": "d e N w a",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "電話。よるに母に電話します。",
+"heard": "y o r u n i h a h a n i d e N w a sh i m a s u",
+"extra": 0,
+"end": 2.25,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.04,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N5-0939": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 3,
+"takes": [
+{
+"text": "き。このつくえは木でできています。",
+"heard": "k i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "キ。このつくえは木でできています。",
+"heard": "k i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "キ。このつくえは木でできています。",
+"heard": "k o n o ts u k u e w a k i d e d e k i t e i m a s u",
+"extra": 0,
+"end": 2.73,
+"off": 0.038,
+"wrong": 1,
+"fit": 1.09,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N5-0159": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "そうです。これはあなたのかばんですか。",
+"heard": "s o o d e s u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "そうです。これはあなたのかばんですか。",
+"heard": "k o r e w a a n a t a n o k a b a N d e s u k a",
+"extra": 0,
+"end": 2.59,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.55,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 2,
+"score": 0,
+"takes": [
+{
+"text": "はい、そうです。",
+"heard": "i k s a ch i n o m a t a n a r e t e i m a s u",
+"extra": 0,
+"end": 4.03,
+"off": 1.7,
+"wrong": 17,
+"fit": 4.52,
+"doubt": [],
+"role": "man"
+},
+{
+"text": "はい、そうです。",
+"heard": "o o u",
+"extra": 0,
+"end": 1.23,
+"off": 0.7,
+"wrong": 7,
+"fit": 0.88,
+"doubt": [],
+"role": "man"
+},
+{
+"text": "はい、そうです。",
+"heard": "h a i s o o d e s u",
+"extra": 0,
+"end": 0.81,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.07,
+"cut": true,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N3-0976": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "リビング。家族はリビングでテレビを見ている。",
+"heard": "r i b i N g u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "リビング。家族はリビングでテレビを見ている。",
+"heard": "k a z o k u w a r i b i N g u d e t e r e b i o m i t e i r u",
+"extra": 0,
+"end": 2.3,
+"off": 0.032,
+"wrong": 1,
+"fit": 0.86,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N3-0446": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "制服。この学校の制服はかわいいと評判だ。",
+"heard": "s e e f u k u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "制服。この学校の制服はかわいいと評判だ。",
+"heard": "k o n o g a cl k o o n o s e e f u k u w a k a w a i i t o hy o o b a N d a",
+"extra": 0,
+"end": 2.68,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.29,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N3-0062": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 4,
+"takes": [
+{
+"text": "はら。はら。はら。",
+"heard": "h a r a",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+},
+{
+"text": "はら。はら。はら。",
+"heard": "h a r a",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+},
+{
+"text": "はら。はら。はら。",
+"heard": "h a r a",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 1,
+"score": 0,
+"takes": [
+{
+"text": "食べすぎて、腹が痛い。",
+"heard": "t a b e s u g i t e h a r a g a i t a i m a s u",
+"extra": 4,
+"end": 1.79,
+"off": 0.2,
+"wrong": 4,
+"fit": 1.99,
+"cut": true,
+"doubt": [],
+"role": "man"
+},
+{
+"text": "食べすぎて、腹が痛い。",
+"heard": "t a b e s u g i t e h a r a g a i t a i",
+"extra": 0,
+"end": 2.14,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.0,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N2-1239": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 4,
+"takes": [
+{
+"text": "ゆうだち。ゆうだち。ゆうだち。",
+"heard": "y u u d a ch i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+},
+{
+"text": "ゆうだち。ゆうだち。ゆうだち。",
+"heard": "y u u d a ch i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+},
+{
+"text": "ゆうだち。ゆうだち。ゆうだち。",
+"heard": "y u u d a ch i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+},
+{
+"text": "ゆうだち。ゆうだち。ゆうだち。",
+"heard": "y u u d a ch i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "夏の午後はよく夕立が降る。",
+"heard": "n a ts u n o g o g o w a y o k u y u u d a ch i g a f u r u",
+"extra": 0,
+"end": 2.14,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.35,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N4-0600": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "石。川で丸い石を拾いました。",
+"heard": "i sh i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "石。川で丸い石を拾いました。",
+"heard": "k a w a d e m a r u i i sh i o h i r o i m a sh i t a",
+"extra": 0,
+"end": 2.55,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.03,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N4-1026": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 2,
+"takes": [
+{
+"text": "こころ。この手紙は心をこめて書きました。",
+"heard": "k o k o r o",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "こころ。この手紙は心をこめて書きました。",
+"heard": "k o n o t e g a m i w a k o k o r o o k o m e t e k a k i m a sh i t a",
+"extra": 0,
+"end": 3.41,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.4,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N5-0086": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 2,
+"takes": [
+{
+"text": "ゼロ。テストで零点をとりました。",
+"heard": "z e r o",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "ゼロ。テストで零点をとりました。",
+"heard": "t e s u t o d e r e e t e N o t o r i m a sh i t a",
+"extra": 0,
+"end": 1.75,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.06,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N5-0284": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 2,
+"takes": [
+{
+"text": "そうですね。さむいですね。",
+"heard": "s o o d e s u n e",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "そうですね。さむいですね。",
+"heard": "s o o d e s u n e",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "そうですね。さむいですね。",
+"heard": "s a m u i d e s u n e",
+"extra": 0,
+"end": 1.26,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.09,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "そうですね。",
+"heard": "s o o d e s u n e",
+"extra": 0,
+"end": 0.63,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.08,
+"cut": true,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N1-1069": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "狩り。昔の人は狩りをして暮らしていた。",
+"heard": "k a r i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "狩り。昔の人は狩りをして暮らしていた。",
+"heard": "m u k a sh i n o h i t o w a k a r i o sh i t e k u r a sh i t e i t a",
+"extra": 0,
+"end": 2.98,
+"off": 0.029,
+"wrong": 1,
+"fit": 0.73,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N5-0702": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 3,
+"takes": [
+{
+"text": "ごしゅじん。ごしゅじんはお元気ですか。",
+"heard": "g o sh u j i N",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "ごしゅじん。ごしゅじんはお元気ですか。",
+"heard": "g o sh u j i N w a o g e N k i d e s u k a",
+"extra": 0,
+"end": 1.71,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.53,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N1-1473": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 2,
+"takes": [
+{
+"text": "いへん。機械に異変があったら、すぐ止めてください。",
+"heard": "i h e N",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "いへん。機械に異変があったら、すぐ止めてください。",
+"heard": "k i k a i n i i h e N g a a cl t a r a s u g u t o m e t e k u d a s a i",
+"extra": 0,
+"end": 3.5,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.0,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N5-0470": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 2,
+"takes": [
+{
+"text": "おもい。にもつがおもいです。",
+"heard": "o m o i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "おもい。にもつがおもいです。",
+"heard": "n i m o ts u g a o m o i d e s u",
+"extra": 0,
+"end": 1.21,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.07,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N3-1780": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 2,
+"takes": [
+{
+"text": "いし。医師の説明をよく聞いてください。",
+"heard": "i sh i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "いし。医師の説明をよく聞いてください。",
+"heard": "i sh i n o s e ts u m e e o y o k u k i i t e k u d a s a i",
+"extra": 0,
+"end": 2.29,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.03,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N5-0706": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 2,
+"takes": [
+{
+"text": "おとこ。このクラスは男が十人です。",
+"heard": "o t o k o",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "おとこ。このクラスは男が十人です。",
+"heard": "k o n o k u r a s u w a o t o k o g a j u u n i N d e s u",
+"extra": 0,
+"end": 2.02,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.38,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N5-0053": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 3,
+"takes": [
+{
+"text": "いちじ。ひるやすみは一時までです。",
+"heard": "i ch i j i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "いちじ。ひるやすみは一時までです。",
+"heard": "i ch i j i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "イチジ。ひるやすみは一時までです。",
+"heard": "i ch i j i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "ひるやすみは一時までです。",
+"heard": "h i r u y a s u m i w a i ch i j i m a d e d e s u",
+"extra": 0,
+"end": 3.62,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.46,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N3-1733": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 3,
+"takes": [
+{
+"text": "心臓。走ったら、心臓がどきどきした。",
+"heard": "sh i N z o o",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "心臓。走ったら、心臓がどきどきした。",
+"heard": "sh i N z o o",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "心臓。走ったら、心臓がどきどきした。",
+"heard": "sh i N z o o",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "心臓。走ったら、心臓がどきどきした。",
+"heard": "sh i N z o o",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "心臓。走ったら、心臓がどきどきした。",
+"heard": "sh i N z o o",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 1,
+"score": 0,
+"takes": [
+{
+"text": "走ったら、心臓がどきどきした。",
+"heard": "a sh i h a sh i cl t a r a sh i N z o o g a d o k i d o k i sh i t a",
+"extra": 0,
+"end": 4.41,
+"off": 0.103,
+"wrong": 3,
+"fit": 0.53,
+"doubt": [
+[
+"走",
+"h a sh i",
+"a sh i h a sh i",
+13.4
+]
+],
+"role": "woman"
+},
+{
+"text": "はしったら、心臓がどきどきした。",
+"heard": "h a sh i cl t a r a sh i N z o o g a d o k i d o k i sh i t a",
+"extra": 0,
+"end": 2.78,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.04,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N1-2228": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "漁船。港に漁船が戻ってきた。",
+"heard": "gy o s e N",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "漁船。港に漁船が戻ってきた。",
+"heard": "m i n a t o n i gy o s e N g a m o d o cl t e k i t a",
+"extra": 0,
+"end": 1.83,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.03,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N2-0657": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 2,
+"takes": [
+{
+"text": "めいじん。祖父は釣りの名人だ。",
+"heard": "m e e j i N",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "めいじん。祖父は釣りの名人だ。",
+"heard": "s o f u w a ts u r i n o m e e j i N d a",
+"extra": 0,
+"end": 1.63,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.64,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N3-1390": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "たたく。だれかがドアをたたいている。",
+"heard": "t a t a k u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "たたく。だれかがドアをたたいている。",
+"heard": "d a r e k a g a d o a o t a t a i t e i r u",
+"extra": 0,
+"end": 1.94,
+"off": 0.045,
+"wrong": 1,
+"fit": 0.65,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N2-0304": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 3,
+"takes": [
+{
+"text": "がら。このネクタイの柄はちょっと派手だ。",
+"heard": "g a r a",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 1,
+"score": 0,
+"takes": [
+{
+"text": "このネクタイの柄はちょっと派手だ。",
+"heard": "k o n o n e k u t a i n o g e r a w a ch o cl t o h a d e d a",
+"extra": 0,
+"end": 2.97,
+"off": 0.033,
+"wrong": 1,
+"fit": 0.58,
+"doubt": [
+[
+"柄",
+"g a r a",
+"g e r a",
+6.8
+]
+],
+"role": "woman"
+},
+{
+"text": "このネクタイのがらはちょっと派手だ。",
+"heard": "k o n o n e k u t a i n o g a r a w a ch o cl t o h a d e d a",
+"extra": 0,
+"end": 2.74,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.35,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N5-0080": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 3,
+"takes": [
+{
+"text": "今。今、ひまですか。",
+"heard": "i m a",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+},
+{
+"text": "イマ。今、ひまですか。",
+"heard": "i m a",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "イマ。今、ひまですか。",
+"heard": "i m a h i m a d e s u k a",
+"extra": 0,
+"end": 1.05,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.06,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N5-0244": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 2,
+"takes": [
+{
+"text": "やま。なつ休みに山へ行きます。",
+"heard": "y a m a",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "やま。なつ休みに山へ行きます。",
+"heard": "n a ts u y a s u m i n i y a m a e i k i m a s u",
+"extra": 0,
+"end": 1.8,
+"off": 0.04,
+"wrong": 1,
+"fit": 0.44,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N5-0075": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "よんじゅっぷん。テストは四十分です。",
+"heard": "y o N j u cl p u N",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "よんじゅっぷん。テストは四十分です。",
+"heard": "t e s u t o w a y o N j u u cl p u N d e s u",
+"extra": 0,
+"end": 2.39,
+"off": 0.048,
+"wrong": 1,
+"fit": 0.72,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N1-2281": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "軍。その国では軍が大きな力を持っている。",
+"heard": "g u N",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "軍。その国では軍が大きな力を持っている。",
+"heard": "s o n o k u n i d e w a g u N g a o o k i n a ch i k a r a o m o cl t e i r u",
+"extra": 0,
+"end": 3.72,
+"off": 0.026,
+"wrong": 1,
+"fit": 0.74,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N1-2370": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 3,
+"takes": [
+{
+"text": "しんじゅう。近松の作品には、恋人たちの心中を描いた悲劇が多い。",
+"heard": "sh i N j u u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 1,
+"score": 0,
+"takes": [
+{
+"text": "近松の作品には、恋人たちの心中を描いた悲劇が多い。",
+"heard": "ch i k a m a ts u n o s a k u h i N n i w a k o i b i t o t a ch i n o sh i N j u u o k a i t a h i g e k i g a o o i",
+"extra": 0,
+"end": 4.34,
+"off": 0.034,
+"wrong": 2,
+"fit": 0.5,
+"doubt": [
+[
+"描",
+"e g a",
+"k a",
+18.1
+]
+],
+"role": "man"
+},
+{
+"text": "近松の作品には、恋人たちの心中をえがいた悲劇が多い。",
+"heard": "ch i k a m a ts u n o s a k u h i N n i w a k o i b i t o t a ch i n o sh i N j u u o e g a i t a h i g e k i g a o o i",
+"extra": 0,
+"end": 4.65,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.19,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N5-0509": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "いそがしい。きょうはしごとでいそがしいです。",
+"heard": "i s o g a sh i i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "いそがしい。きょうはしごとでいそがしいです。",
+"heard": "ky o o w a sh i g o t o d e i s o g a sh i i d e s u",
+"extra": 0,
+"end": 2.43,
+"off": 0.04,
+"wrong": 1,
+"fit": 1.07,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N3-2061": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 2,
+"takes": [
+{
+"text": "そふ。祖父は昔、学校の先生だった。",
+"heard": "s o f u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "そふ。祖父は昔、学校の先生だった。",
+"heard": "s o f u w a m u k a sh i g a cl k o o n o s e N s e e d a cl t a",
+"extra": 0,
+"end": 3.2,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.34,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N3-0507": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 3,
+"takes": [
+{
+"text": "使用。館内でのスマホの使用はご遠慮ください。",
+"heard": "sh i y o o",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "館内でのスマホの使用はご遠慮ください。",
+"heard": "k a N n a i d e n o s u m a h o n o sh i y o o w a g o e N ry o k u d a s a i",
+"extra": 0,
+"end": 3.74,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.27,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N2-1044": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "居間。家族は居間でテレビを見ている。",
+"heard": "i m a",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "居間。家族は居間でテレビを見ている。",
+"heard": "k a z o k u w a i m a d e t e r e b i o m i t e i r u",
+"extra": 0,
+"end": 2.65,
+"off": 0.037,
+"wrong": 1,
+"fit": 0.95,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N5-0254": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "海。なつはよく海でおよぎます。",
+"heard": "u m i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "海。なつはよく海でおよぎます。",
+"heard": "n a ts u w a y o k u u m i d e o y o g i m a s u",
+"extra": 0,
+"end": 2.29,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.58,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N5-0374": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 2,
+"takes": [
+{
+"text": "すき。どんな食べ物が好きですか。",
+"heard": "s u k i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "すき。どんな食べ物が好きですか。",
+"heard": "d o N n a t a b e m o n o g a s u k i d e s u k a",
+"extra": 0,
+"end": 1.63,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.06,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N4-1126": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "親戚。お盆には親戚がみんな集まります。",
+"heard": "sh i N s e k i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "親戚。お盆には親戚がみんな集まります。",
+"heard": "o b o N n i w a sh i N s e k i g a m i N n a a ts u m a r i m a s u",
+"extra": 0,
+"end": 3.06,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.32,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N1-1169": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "至るところ。町の至るところに桜が咲いている。",
+"heard": "i t a r u t o k o r o",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "至るところ。町の至るところに桜が咲いている。",
+"heard": "m a ch i n o i t a r u t o k o r o n i s a k u r a g a s a i t e i r u",
+"extra": 0,
+"end": 3.45,
+"off": 0.029,
+"wrong": 1,
+"fit": 0.3,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N2-0136": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 3,
+"takes": [
+{
+"text": "熱する。フライパンを十分熱してから油を入れる。",
+"heard": "n e cl s u r u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "熱する。フライパンを十分熱してから油を入れる。",
+"heard": "n e cl s u r u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "熱する。フライパンを十分熱してから油を入れる。",
+"heard": "n e cl s u r u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "フライパンを十分熱してから油を入れる。",
+"heard": "f u r a i p a N o j u u b u N n e cl sh i t e k a r a a b u r a i r e r u",
+"extra": 0,
+"end": 3.57,
+"off": 0.027,
+"wrong": 1,
+"fit": 0.17,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N1-0511": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 2,
+"takes": [
+{
+"text": "せいめい。書類に姓名を正しく記入してください。",
+"heard": "s e e m e e",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "せいめい。書類に姓名を正しく記入してください。",
+"heard": "sh o r u i n i s e e m e e o t a d a sh i k u k i ny u u sh i t e k u d a s a i",
+"extra": 0,
+"end": 3.35,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.06,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N2-1069": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 4,
+"takes": [
+{
+"text": "げたばこ。げたばこ。げたばこ。",
+"heard": "g e t a b a k o",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+},
+{
+"text": "げたばこ。げたばこ。げたばこ。",
+"heard": "g e t a b a k o",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "靴は下駄箱に入れてください。",
+"heard": "k u ts u w a g e t a b a k o n i i r e t e k u d a s a i",
+"extra": 0,
+"end": 1.85,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.54,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N4-0108": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 2,
+"takes": [
+{
+"text": "せき。窓のそばの席が空いています。",
+"heard": "s e k i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "せき。窓のそばの席が空いています。",
+"heard": "m a d o n o s o b a n o s e k i g a a i t e i m a s u",
+"extra": 0,
+"end": 2.71,
+"off": 0.037,
+"wrong": 1,
+"fit": 0.62,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N5-0601": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 2,
+"takes": [
+{
+"text": "犬。犬とこうえんをさんぽします。",
+"heard": "i n u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "犬。犬とこうえんをさんぽします。",
+"heard": "i n u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "犬。犬とこうえんをさんぽします。",
+"heard": "i n u t o k o o e N o s a N p o sh i m a s u",
+"extra": 0,
+"end": 2.7,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.07,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N5-0500": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 4,
+"takes": [
+{
+"text": "しずか。しずか。しずか。",
+"heard": "sh i z u k a",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "としょかんはとても静かです。",
+"heard": "t o sh o k a N w a t o t e m o sh i z u k a d e s u",
+"extra": 0,
+"end": 1.73,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.6,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N2-1783": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 3,
+"takes": [
+{
+"text": "漁師。祖父はこの港で漁師をしていた。",
+"heard": "ry o o sh i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "漁師。祖父はこの港で漁師をしていた。",
+"heard": "s o f u w a k o n o m i n a t o d e ry o o sh i o sh i t e i t a",
+"extra": 0,
+"end": 2.06,
+"off": 0.032,
+"wrong": 1,
+"fit": 0.72,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N2-2228": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "南極。南極には一年中氷がある。",
+"heard": "n a N ky o k u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "南極。南極には一年中氷がある。",
+"heard": "n a N ky o k u n i w a i ch i n e N j u u k o o r i g a a r u",
+"extra": 0,
+"end": 3.28,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.34,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N1-1110": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 5,
+"takes": [
+{
+"text": "簡易。簡易。簡易。",
+"heard": "k a N i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+},
+{
+"text": "簡易。簡易。簡易。",
+"heard": "k a N i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+},
+{
+"text": "簡易。簡易。簡易。",
+"heard": "k a N i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "この料理は簡易な方法で作れる。",
+"heard": "k o n o ry o o r i w a k a N i n a h o o h o o d e ts u k u r e r u",
+"extra": 0,
+"end": 2.09,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.35,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N2-0654": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 2,
+"takes": [
+{
+"text": "けっかん。この車にはブレーキに欠陥があった。",
+"heard": "k e cl k a N",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "けっかん。この車にはブレーキに欠陥があった。",
+"heard": "k o n o k u r u m a n i w a b u r e e k i n i k e cl k a N g a a cl t a",
+"extra": 0,
+"end": 3.55,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.28,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N1-2241": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 2,
+"takes": [
+{
+"text": "かいかく。政府は教育の改革を進めている。",
+"heard": "k a i k a k u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "かいかく。政府は教育の改革を進めている。",
+"heard": "s e e f u w a ky o o i k u n o k a i k a k u o s u s u m e t e i r u",
+"extra": 0,
+"end": 3.11,
+"off": 0.029,
+"wrong": 1,
+"fit": 0.87,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N4-0586": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 3,
+"takes": [
+{
+"text": "厚い。この辞書はとても厚くて重いです。",
+"heard": "a ts u i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "厚い。この辞書はとても厚くて重いです。",
+"heard": "a ts u i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "厚い。この辞書はとても厚くて重いです。",
+"heard": "a ts u i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "厚い。この辞書はとても厚くて重いです。",
+"heard": "k o n o j i sh o w a t o t e m o a ts u k u t e o m o i d e s u",
+"extra": 0,
+"end": 3.07,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.57,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N4-0485": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 2,
+"takes": [
+{
+"text": "つき。月に一度、家族に手紙を書きます。",
+"heard": "ts u k i",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "つき。月に一度、家族に手紙を書きます。",
+"heard": "ts u k i n i i ch i d o k a z o k u n i t e g a m i o k a k i m a s u",
+"extra": 0,
+"end": 2.56,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.05,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N2-2163": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 1,
+"takes": [
+{
+"text": "憲法。憲法はその国の基本的な法律だ。",
+"heard": "k e N p o o",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "憲法。憲法はその国の基本的な法律だ。",
+"heard": "k e N p o o w a s o n o k u n i n o k i h o N t e k i n a h o o r i ts u d a",
+"extra": 0,
+"end": 2.6,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.28,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N1-1131": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 3,
+"takes": [
+{
+"text": "窮屈。この部屋は狭くて、窮屈だ。",
+"heard": "ky u u k u ts u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "この部屋は狭くて、窮屈だ。",
+"heard": "k o n o h e y a w a s e m a k u t e ky u u k u ts u d a",
+"extra": 0,
+"end": 2.28,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.45,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N3-0302": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 3,
+"takes": [
+{
+"text": "支払う。家賃は毎月末に支払う。",
+"heard": "sh i h a r a u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "支払う。家賃は毎月末に支払う。",
+"heard": "y a ch i N w a m a i ts u k i m a ts u n i sh i h a r a u",
+"extra": 0,
+"end": 2.06,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.42,
+"doubt": [],
+"role": "man"
+}
+]
+}
+],
+"N2-2072": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 3,
+"takes": [
+{
+"text": "きりつ。この学校は規律が厳しい。",
+"heard": "k i r i ts u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+},
+{
+"text": "キリツ。この学校は規律が厳しい。",
+"heard": "k i r i ts u",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "キリツ。この学校は規律が厳しい。",
+"heard": "k o n o g a cl k o o w a k i r i ts u g a k i b i sh i i",
+"extra": 0,
+"end": 3.11,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.38,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N1-0265": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 3,
+"takes": [
+{
+"text": "連携。大学と企業が連携して研究を進めている。",
+"heard": "r e N k e e",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "woman"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "連携。大学と企業が連携して研究を進めている。",
+"heard": "d a i g a k u t o k i gy o o g a r e N k e e sh i t e k e N ky u u s u s u m e t e i r u",
+"extra": 0,
+"end": 3.4,
+"off": 0.045,
+"wrong": 2,
+"fit": 0.29,
+"doubt": [],
+"role": "woman"
+}
+]
+}
+],
+"N4-0695": [
+{
+"kept": 0,
+"score": 0,
+"tune": 0.0,
+"tries": 2,
+"takes": [
+{
+"text": "はんぶん。ケーキを半分に切って、妹と食べました。",
+"heard": "h a N b u N",
+"tune": 0.0,
+"off": 0,
+"extra": 0,
+"doubt": [],
+"role": "man"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "はんぶん。ケーキを半分に切って、妹と食べました。",
+"heard": "k e e k i o h a N b u N n i k i cl t e i m o o t o t o t a b e m a sh i t a",
+"extra": 0,
+"end": 2.77,
+"off": 0.0,
+"wrong": 0,
+"fit": 0.02,
+"doubt": [],
+"role": "man"
+}
+]
+}
+]
+}
