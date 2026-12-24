@@ -12,8 +12,8 @@ Progress lives in the shared review cards (userdb `cards`, ids like K:日, see i
 
 Reviews are part of the one review deck (deck.py) and follow its schedule (userdb.schedule): all
 checks right counts as Good, a miss as Again. A kanji is *mastered* when a review with all checks
-(meaning, reading in a word, a word, and writing it) sends it 21 days away or more, and *locked in*
-when a later one sends it 60 days or more. A miss takes both back.
+(meaning, reading in a word, a word, and writing it), 21 days or more after its lesson, sends it 21 days
+away or more, and *locked in* when a later one sends it 60 days or more. A miss takes both back.
 """
 import json, os, random, re
 from datetime import date, datetime, timedelta
@@ -282,7 +282,7 @@ def finish_lesson(uid: int, chars: list[str]) -> dict:
         have = _cards(c, uid)
         for ch in chars:
             if ch not in have:                            # learned today: the first review is tomorrow
-                userdb.save_card(c, uid, items.kanji_id(ch), userdb.schedule(None, 2), day + timedelta(days=1), day,
+                userdb.save_card(c, uid, items.kanji_id(ch), {**userdb.schedule(None, 2), "interval": 1.0}, day + timedelta(days=1), day,
                                  reviewed=False)
                 added += 1
         if added:
@@ -306,15 +306,23 @@ def finish_lesson(uid: int, chars: list[str]) -> dict:
 
 
 # ── Reviews ───────────────────────────────────────────────────────────────────
+def _within_reach(card: dict) -> str | None:
+    """What this review can earn with writing: "mastered", "locked" or None. Mastered is for a review 21 days or
+    more after the lesson (what the app tells learners), whatever the schedule says before that. Worked out as if
+    on the card's day: the same answer when it is shown and when it is graded, even after midnight."""
+    ahead = userdb.schedule(card, 2)["interval"]
+    if not card["mastered"]:
+        old = not card["added"] or (date.fromisoformat(card["due"]) - date.fromisoformat(card["added"])).days >= MASTER_DAYS
+        return "mastered" if old and ahead >= MASTER_DAYS else None
+    return "locked" if ahead >= LOCK_DAYS and not card["locked"] else None
+
+
 def _asks_writing(ch: str, card: dict | None) -> bool:
     """Does this review also ask to write the kanji? The first one after a lesson or a miss, and the
     ones that would make it mastered or locked in."""
     if not K[ch]["has_strokes"]:
         return False
-    if not card or card["reps"] <= 1:
-        return True
-    ahead = userdb.schedule(card, 2)["interval"]
-    return (ahead >= MASTER_DAYS and not card["mastered"]) or (ahead >= LOCK_DAYS and not card["locked"])
+    return not card or card["reps"] <= 1 or bool(_within_reach(card))
 
 
 def review_item(ch: str, card: dict | None) -> dict:
@@ -341,11 +349,9 @@ def grade(uid: int, ch: str, results: dict) -> dict:
     marks, became = {"mastered": None, "locked": None}, None      # a miss: mastery has to be earned again
     if ok:
         marks = {k: card[k] for k in marks}
-        ahead, today = userdb.schedule(card, 2)["interval"], _today(uid).isoformat()
-        if wrote and ahead >= MASTER_DAYS and not marks["mastered"]:
-            marks["mastered"], became = today, "mastered"
-        elif wrote and ahead >= LOCK_DAYS and not marks["locked"]:
-            marks["locked"], became = today, "locked"
+        became = _within_reach(card) if wrote else None
+        if became:
+            marks[became] = _today(uid).isoformat()
     res = userdb.grade(uid, item_id, 2 if ok else 0, marks)
     return {**res, "kanji": ch, "passed": ok, "became": became}
 
