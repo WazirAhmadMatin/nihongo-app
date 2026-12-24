@@ -23,6 +23,7 @@ import '../kanji/kanji.css'
 import { visit } from '../visit'
 import { wordLink } from '../lookup'
 import Loading from '../Loading'
+import ReviewTab from './ReviewTab'
 import LoadError from '../LoadError'
 import SaveFailed from '../SaveFailed'
 import CatSprite from '../CatSprite'
@@ -78,11 +79,13 @@ export default function KanjiTab() {
     if (fromPath.current) { fromPath.current = null; navigate(null); return }
     setView({ name: 'home' }); load(); window.scrollTo(0, 0)
   }
-  // kanji reviews are part of the one review deck (the Review tab)
-  const go = v => { if (v.name === 'review') { navigate('review'); return } setView(v); window.scrollTo(0, 0) }
+  const go = v => { setView(v); window.scrollTo(0, 0) }
   // Back: closes the kanji page first, then leaves a lesson, quiz or cards for the
   // section's front page (asking first while one is unfinished)
   useBack(() => (page ? setPages(p => p.slice(0, -1)) : confirmLeave(home)), !!page || view.name !== 'home')
+
+  // the kanji of today's review deck, and only those: the buttons here say how many
+  if (view.name === 'review') return <ReviewTab kinds="kanji" onDone={home} doneLabel={s.backHome} />
 
   let body
   // (a lesson or quiz opened from another screen doesn't wait for the section's front page)

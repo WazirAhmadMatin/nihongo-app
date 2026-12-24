@@ -14,7 +14,7 @@ What it does
   • Personal words (/add), stats, leaderboard, settings
   • English or Persian (/language): every message follows the user's choice
 """
-import asyncio, html, logging, os, random, time
+import asyncio, html, logging, os, random, re, time
 from datetime import datetime
 from dotenv import load_dotenv
 from telegram import (BotCommand, InlineKeyboardButton, InlineKeyboardMarkup, MenuButtonWebApp,
@@ -44,6 +44,13 @@ COMMANDS = STR["en"]["commands"]
 # ── Helpers ────────────────────────────────────────────────────────────────────
 def open_app_button(user, text=None, path=""):
     return InlineKeyboardButton(text or tr(user, "open_app"), web_app=WebAppInfo(url=WEBAPP_URL + path))
+
+
+def study_path(user) -> str:
+    """Where a "start" button leads: the review while cards wait, else Today with its next step"""
+    st = kana.status(user["user_id"])
+    q = None if st["first"] else deck.queue(user["user_id"], limit=0)
+    return "#review" if (st["due"] if st["first"] else q["due"] + q["new"]) else ""
 
 
 def lang_buttons():
@@ -138,7 +145,9 @@ async def start(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     level), so the bot asks nothing more."""
     user = user_of(update)
     name = E(update.effective_user.first_name or "")
-    buttons = InlineKeyboardMarkup([[open_app_button(user, tr(user, "open_now"))], *lang_buttons().inline_keyboard])
+    # from a channel post (/start w_N5-0001): the button opens that word or kanji
+    item = ctx.args[0] if ctx.args and re.fullmatch(r"[wk]_[\w-]{1,40}", ctx.args[0], re.ASCII) else ""
+    buttons = InlineKeyboardMarkup([[open_app_button(user, tr(user, "open_now"), item and "#" + item)], *lang_buttons().inline_keyboard])
     card = dict(caption=tr(user, "welcome_card", name=name), parse_mode=ParseMode.HTML, reply_markup=buttons)
     base = WEBAPP_URL.rstrip("/")
     try:
@@ -171,8 +180,10 @@ async def language_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
 
 async def today_cmd(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     user = user_of(update)
+    path = study_path(user)
+    button = open_app_button(user, tr(user, "start_reviews") if path else None, path)
     await update.message.reply_text(today_text(user), parse_mode=ParseMode.HTML,
-                                    reply_markup=InlineKeyboardMarkup([[open_app_button(user, tr(user, "start_reviews"), "#review")]]))
+                                    reply_markup=InlineKeyboardMarkup([[button]]))
 
 
 def kanji_card(ch: str, user) -> str:

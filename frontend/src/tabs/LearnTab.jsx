@@ -23,7 +23,7 @@ function nextLesson(me, s, lang) {
   const inKana = kana?.next && kana.first
   const grammar = g?.next && { sprite: 'books', title: titleOf(g.next, lang), sub: `${s.grammar} · ${g.next.level}`, go: ['grammar', lesson({ grammarStart: g.next.id })] }
   const kanji = k?.lesson_open && { sprite: 'desk', title: s.kanjiNext, chars: k.next, sub: s.kanji, go: ['kanji', lesson({ kanjiStart: 'lesson' })] }
-  if (inKana) return { sprite: 'wave', title: kana.next.title[lang], sub: s.kana, go: ['kana'] }
+  if (inKana) return { sprite: 'wave', title: kana.next.title[lang], sub: s.kana, go: ['kana', lesson({ kanaStart: kana.next.id })] }
   if (grammar && !g.today) return grammar
   if (kanji && !k.lessons_today) return kanji
   return grammar || kanji || null
@@ -47,7 +47,7 @@ export default function LearnTab({ onOpen }) {
     { id: 'grammar', glyph: '文', name: s.grammar, n: road?.grammar, have: road?.grammar.done, sub: r => s.lessons(r.grammar.level, num(r.grammar.done), num(r.grammar.total)) },
     { id: 'kanji', glyph: '漢', name: s.kanji, n: road?.kanji, have: road?.kanji.learned, sub: r => s.kanjiOf(r.level, num(r.kanji.learned), num(r.kanji.total)) },
     { id: 'kana', glyph: 'あ', name: s.kana, n: road?.kana, have: road?.kana.done, sub: r => s.lessonsOf(num(r.kana.done), num(r.kana.total)) },
-    { id: 'review', glyph: '語', name: s.words, n: road?.words, have: road?.words.known, sub: r => s.wordsOf(r.level, num(r.words.known), num(r.words.total)) },
+    { id: 'review', intent: { reviewKinds: 'word,it' }, glyph: '語', name: s.words, n: road?.words, have: road?.words.known, sub: r => s.wordsOf(r.level, num(r.words.known), num(r.words.total)) },
   ]
   for (const c of courses) c.done = c.n?.total > 0 && c.have >= c.n.total
   if (me?.kana?.first) courses.unshift(...courses.splice(2, 1))        // still on the alphabet: it comes first
@@ -68,7 +68,7 @@ export default function LearnTab({ onOpen }) {
       {err && <LoadError message={err} onRetry={load} />}
       <h2 className="group-title">{s.all}</h2>
       {courses.map(c => (
-        <button key={c.id} type="button" className={`course is-${c.id}`} onClick={() => onOpen(c.id)}>
+        <button key={c.id} type="button" className={`course is-${c.id}`} onClick={() => onOpen(c.id, null, c.intent)}>
           <span className="course-glyph jp" lang="ja" aria-hidden="true">{c.glyph}</span>
           <span className="course-text">
             <b>{c.name}</b>

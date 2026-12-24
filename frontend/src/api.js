@@ -220,7 +220,7 @@ export const api = {
 let reported = 0
 // Only the screen name (#review), never Telegram's sign-in data that can sit in the address
 function screenName() {
-  const h = location.hash.slice(1)
+  const h = location.hash.slice(1).split(/[?&]/)[0]
   return /^[a-z]+$/.test(h) ? `#${h}` : ''
 }
 

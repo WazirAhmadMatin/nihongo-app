@@ -527,8 +527,9 @@ def put_settings(req: SettingsRequest, uid: int = Depends(me)):
 @app.get("/deck")
 def review_deck(limit: int = 30, kinds: Optional[str] = None, more: bool = False, uid: int = Depends(me)):
     """Today's review deck: today's share of the words, IT words, kanji and grammar due, then new words (deck.py).
-    kinds=kana: only the letters, for a learner still on the alphabet course. more=1: cards beyond today's share."""
-    if not kinds:
+    kinds=kanji: only the kanji of today's share; kinds=kana: only the letters, for a learner still on the
+    alphabet course. more=1: cards beyond today's share."""
+    if kinds != "kana":
         userdb.fetch_ahead(deck.reads(uid, userdb.get_user(uid)))
     return deck.queue(uid, limit=max(1, min(limit, 100)), only=kinds.split(",") if kinds else None, more=more)
 
@@ -1364,10 +1365,10 @@ async def run_reminders(request: Request, key: Optional[str] = None):
                     button = bot.open_app_button(user, tr(user, "daily_btn"))
                 elif kind == "risk":
                     text = tr(user, kind, n=v["n"]) + (tr(user, "risk_nap") if v["naps"] else "")
-                    button = bot.open_app_button(user, tr(user, "keep_streak"), "#review")
+                    button = bot.open_app_button(user, tr(user, "keep_streak"), bot.study_path(user))
                 else:
                     text = tr(user, kind, n=v["n"])
-                    button = bot.open_app_button(user, tr(user, "keep_streak"), "#review")
+                    button = bot.open_app_button(user, tr(user, "keep_streak"), bot.study_path(user))
                 if kind in ("risk", "last_call"):         # the cat, pointing at the clock: 勉強しよう!
                     await bot.send_sticker(app_.bot, user["chat_id"], "study")
                 await app_.bot.send_message(user["chat_id"], text, parse_mode=ParseMode.HTML,

@@ -5,6 +5,7 @@ import { api } from '../api'
 import { useSaved } from '../saved'
 import { useT } from '../i18n'
 import { useMe } from '../levels'
+import { visit } from '../visit'
 import { useFocus, useLeaveGuard, useBack, confirmLeave } from '../hooks/useTelegram'
 import Icon from '../Icon'
 import BigWin, { warmFireworks } from '../fx/BigWin'
@@ -60,7 +61,7 @@ export default function KanaTab({ onFinished }) {
   const [s] = useS()
   const { me, reload } = useMe()
   const { data: o, err, load } = useSaved('/kana', api.kana, { current: true })
-  const [view, setView] = useState({ name: 'home' })
+  const [view, setView] = useState(() => (visit.kanaStart ? { name: 'lesson', id: visit.kanaStart } : { name: 'home' }))
   useKanaAudio()
   useEffect(() => () => stop(), [])
   // opening the course from the bot's "teach me" button (or a link) answers the first question

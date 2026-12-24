@@ -58,8 +58,9 @@ function nextDays(d, t) {
   return d === 1 ? t('nextTomorrow') : d < 30 ? t('nextDays', d) : d < 365 ? t('nextMonths', Math.round(d / 30)) : t('nextYears', Math.round(d / 365))
 }
 
-// kinds: only these kinds ('kana' while the learner is still on the alphabet)
-export default function ReviewTab({ onDone, onQuiz, kinds = null }) {
+// kinds: what the button that opened it promised ('kana' while the learner is still on the alphabet, 'kanji' from the
+// Kanji page, 'word,it' from Words and the words course in Learn); none: the whole deck
+export default function ReviewTab({ onDone, onQuiz, kinds = null, doneLabel = null }) {
   const [queue,   setQueue]   = useState([])
   const [shown,   setShown]   = useState(false)
   const [turning, setTurning] = useState(false)
@@ -225,11 +226,11 @@ export default function ReviewTab({ onDone, onQuiz, kinds = null }) {
       <div className="empty">
         <CatSprite name={session.done ? 'dance' : 'lazy'} size={150} />
         <span className="jp">お疲れさまでした</span>
-        {session.done ? t('allDone', session.done, session.again || '') : later > 0 ? rs.dayDone : t('nothingDue')}
-        <br />{later > 0 ? rs.later(later, num(later)) : kinds === 'kana' ? rs.lettersDone : t('moreToday')}
+        {session.done || later > 0 ? rs.kindDone[kinds] || (session.done ? t('allDone', session.done, session.again || '') : rs.dayDone) : t('nothingDue')}
+        <br />{later > 0 ? rs.later(later, num(later)) : kinds === 'kana' ? rs.lettersDone : kinds === 'kanji' ? null : t('moreToday')}
       </div>
       {onQuiz && <Press className="btn" onClick={onQuiz}>{t('stepQuizNext')}</Press>}
-      <Press className={onQuiz ? 'btn-plain' : 'btn'} onClick={onDone}>{t('backHome')}</Press>
+      <Press className={onQuiz ? 'btn-plain' : 'btn'} onClick={onDone}>{doneLabel || t('backHome')}</Press>
       {later > 0 && <button className="btn-text" style={{ display: 'block', margin: '10px auto 0' }} onClick={() => fetchMore(true, true)}>{rs.goOn(num(Math.min(MORE, later)))}</button>}
     </div>
   )

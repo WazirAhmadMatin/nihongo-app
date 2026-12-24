@@ -96,6 +96,24 @@ def test_a_waiting_kanji_does_not_block_the_lesson(client, user):
     assert client.get("/kanji", headers=h).json()["due"] == 0
 
 
+@pytest.mark.parametrize("kinds", [["kanji"], ["word", "it"], ["grammar"]])
+def test_a_page_reviews_exactly_what_its_button_says(client, user, kinds):
+    """The Kanji page says "Review n kanji": those n open, no words, whatever else waits"""
+    uid, h = user
+    userdb.update_settings(uid, new_per_day=10, level="N5")
+    _put(uid, N5[:30] + ["K:" + ch for ch in kanji.ORDER[:30]], due_ago=5, ivl=2)
+    whole = client.get("/deck?limit=100", headers=h).json()
+    part = client.get(f"/deck?limit=100&kinds={','.join(kinds)}", headers=h).json()
+    old = [x["id"] for x in whole["items"] if x["kind"] in kinds]
+    assert [x["id"] for x in part["items"]] == old and {x["kind"] for x in part["items"]} <= set(kinds)
+    assert part["due"] == sum(whole["kinds"].get(k, 0) for k in kinds)
+    if kinds == ["kanji"]:
+        assert 0 < part["due"] < 30 and part["later"] == 30 - part["due"] and part["new"] == 0
+        assert client.get("/kanji", headers=h).json()["due"] == part["due"]
+        more = client.get("/deck?kinds=kanji&more=1&limit=100", headers=h).json()["items"]
+        assert len(more) == 30 and {x["kind"] for x in more} == {"kanji"}       # going on stays with the kanji
+
+
 def test_the_pile_shrinks_and_nobody_starves():
     """A learner who does each day's share: a pile of 300 is gone within weeks, with new words all the way"""
     n, cards, piles, new_total = 10, [{"reps": 2, "interval": 3.0, "ease": 2.5, "lapses": 0, "due": 0} for _ in range(300)], [], 0
