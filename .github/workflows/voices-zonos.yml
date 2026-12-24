@@ -1,10 +1,10 @@
-# The clips of the grammar lessons, or of the IT course, in ZONOS3-Mini, on free runners. Every take is listened to and compared with our furigana (tools/build_voices_zonos.py).
-name: Grammar and IT voices (ZONOS3)
+# The clips of the grammar lessons, the IT course, the words or the channel's phrases in ZONOS3-Mini, on free runners. Every take is listened to and compared with our furigana (tools/build_voices_zonos.py).
+name: Voices (ZONOS3)
 on:
   workflow_dispatch:
     inputs:
-      what:   { description: "grammar or it", default: "grammar" }
-      parts:  { description: "How many machines share the work (at most 20)", default: "18" }
+      what:   { description: "grammar, it, words or phrases", default: "grammar" }
+      parts:  { description: "How many machines share the work (18 at a time; words: 54)", default: "18" }
       ids:    { description: "Only these clips, separated by spaces (empty = all)", default: "" }
       branch: { description: "Branch to push the clips to", default: "voices-zonos" }
       run:    { description: "Record nothing, only join the clips of this earlier run (its number; they are kept 3 days)", default: "" }
@@ -38,7 +38,7 @@ jobs:
     needs: ready
     runs-on: ubuntu-latest
     timeout-minutes: 340
-    strategy: { fail-fast: false, matrix: { part: "${{ fromJSON(needs.ready.outputs.parts) }}" } }
+    strategy: { fail-fast: false, max-parallel: 18, matrix: { part: "${{ fromJSON(needs.ready.outputs.parts) }}" } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -48,7 +48,7 @@ jobs:
       - run: |
           sudo apt-get update -q && sudo apt-get install -yq ffmpeg
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install -q transformers -r backend/requirements.txt
+          pip install -q transformers fugashi unidic-lite -r backend/requirements.txt
       - name: Speak
         env: { IDS: "${{ inputs.ids }}" }
         run: |
@@ -68,27 +68,34 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { path: /tmp/parts, run-id: "${{ inputs.run || github.run_id }}", github-token: "${{ github.token }}" }
-      - env: { OUT: "frontend/public/${{ inputs.what }}_audio", IDS: "${{ inputs.ids }}", BRANCH: "${{ inputs.branch }}" }
+      - env: { OUT: "${{ inputs.what == 'words' && 'backend/data/audio' || inputs.what == 'phrases' && 'backend/data/phrase_audio' || format('frontend/public/{0}_audio', inputs.what) }}", IDS: "${{ inputs.ids }}", BRANCH: "${{ inputs.branch }}" }
         run: |
           python3 - <<'P'
           import glob, json, os, shutil
-          out, old = os.environ["OUT"], {}
+          out, old, split = os.environ["OUT"], {}, {}
+          app = out.startswith("frontend")                            # .m4a and a list of the clips; the others are .ogg
           if os.environ["IDS"]:
               old = json.load(open(f"{out}/voices.json"))
-          else:
-              shutil.rmtree(out, ignore_errors=True)
+              split = json.load(open(f"{out}/split.json")) if os.path.exists(f"{out}/split.json") else {}
+          elif os.path.isdir(out):
+              for f in os.listdir(out):
+                  if f != "README.txt":
+                      os.remove(f"{out}/{f}")
           os.makedirs(out, exist_ok=True)
           report = {}
           for f in sorted(glob.glob("/tmp/parts/*/*")):
               if f.endswith("voices.json"):
                   old.update(json.load(open(f)))
+              elif f.endswith("split.json"):
+                  split.update(json.load(open(f)))
               elif f.endswith("report.json"):
                   report.update(json.load(open(f)))
               else:
                   shutil.copy(f, out)
-          clips = sorted(f[:-4] for f in os.listdir(out) if f.endswith(".m4a"))
-          for name, data in (("clips", clips), ("voices", {k: old[k] for k in clips if k in old})):
-              json.dump(data, open(f"{out}/{name}.json", "w"), ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+          clips = sorted(f[:-4] for f in os.listdir(out) if f.endswith((".m4a", ".ogg")))
+          for name, data in (("clips", app and clips), ("split", {k: split[k] for k in clips if k in split}), ("voices", {k: old[k] for k in clips if k in old})):
+              if data:
+                  json.dump(data, open(f"{out}/{name}.json", "w"), ensure_ascii=False, sort_keys=True, separators=(",", ":"))
           json.dump(report, open("zonos-report.json", "w"), ensure_ascii=False, indent=0)
           print(len(clips), "clips")
           P
