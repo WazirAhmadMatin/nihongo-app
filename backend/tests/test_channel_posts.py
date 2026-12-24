@@ -169,9 +169,11 @@ def test_post_numbers_go_up(client):
 
 def test_every_recorded_clip_is_in_the_repo():
     import json, os
-    voices = json.load(open(os.path.join(cp.AUDIO, "voices.json"), encoding="utf-8"))
-    assert len(voices) >= 2000
-    assert all(os.path.exists(os.path.join(cp.AUDIO, i + ".ogg")) for i in voices)
+    for folder, ids in ((cp.AUDIO, {w["id"] for w in vocab.WORDS if w["example_jp"]}), (cp.PHRASE_AUDIO, {p["id"] for p in cp.phrases()})):
+        voices = json.load(open(os.path.join(folder, "voices.json"), encoding="utf-8"))
+        assert set(voices) == ids == {f[:-4] for f in os.listdir(folder) if f.endswith(".ogg")}
+    split = json.load(open(os.path.join(cp.AUDIO, "split.json"), encoding="utf-8"))
+    assert {w["id"] for w in vocab.WORDS if w["example_jp"]} == set(split)          # the app plays the word or its sentence alone
 
 
 def test_clips_come_from_the_repo_when_not_deployed(monkeypatch, tmp_path):

@@ -23,7 +23,7 @@ LATE = 2 * 3600                     # a run up to 2 hours after a slot still pos
 LEVELS = (("N5", 0.30), ("N4", 0.25), ("N3", 0.20), ("N2", 0.15), ("N1", 0.10))   # every level, more of the early ones
 BY_ID = {w["id"]: w for w in vocab.WORDS}
 DATA = os.path.join(os.path.dirname(__file__), "data")
-AUDIO = os.path.join(DATA, "audio")                  # tools/build_voices.py: the word, then its example
+AUDIO = os.path.join(DATA, "audio")                  # tools/build_voices_zonos.py --what words: the word, then its example
 # The clips aren't deployed with the server (too many): it fetches them from the public repo when it posts.
 AUDIO_URL = os.getenv("CHANNEL_AUDIO_URL", "https://raw.githubusercontent.com/WazirAhmadMatin/nihongo-app/main/backend/data/audio/")
 _kanji: dict | None = None
@@ -56,7 +56,7 @@ def voices_of(word_id: str, folder: str | None = None) -> list[str]:
         return []
 
 
-PHRASE_AUDIO = os.path.join(DATA, "phrase_audio")    # tools/build_voices_sbv2.py --phrases
+PHRASE_AUDIO = os.path.join(DATA, "phrase_audio")    # tools/build_voices_zonos.py --what phrases
 PHRASE_AUDIO_URL = AUDIO_URL.replace("/audio/", "/phrase_audio/")
 
 
