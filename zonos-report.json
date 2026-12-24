@@ -1,0 +1,36 @@
+{
+"IT-E-0219-0": [
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "進捗をご報告します。",
+"heard": "sh i N ch o k u o g o h o o k o k u sh i m a s u",
+"extra": 0,
+"end": 1.65,
+"off": 0.0,
+"fit": 0.09,
+"doubt": [],
+"role": "woman2"
+}
+]
+},
+{
+"kept": 0,
+"score": 0,
+"takes": [
+{
+"text": "設計は完了、実装が六割です。",
+"heard": "s e cl k e e w a k a N ry o o j i cl s o o g a r o k u w a r i d e s u",
+"extra": 0,
+"end": 2.89,
+"off": 0.0,
+"fit": 0.37,
+"doubt": [],
+"role": "woman2"
+}
+]
+}
+]
+}
