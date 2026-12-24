@@ -66,7 +66,8 @@ function Course({ o, go, last }) {
   const [level, setLevel] = useState((o.levels.find(L => L.case && L.lessons.some(x => x.id === last)) || nextLevel || o.levels[0]).level)
   const [open, setOpen] = useState(null)                   // the lesson whose points are unfolded
   const cur = o.levels.find(L => L.level === level)
-  const course = nextLevel || o.levels[o.levels.length - 1]  // the card on top is about the next lesson, whatever level is shown below
+  const before = o.levels.find(L => L.level === cur.after)?.lessons     // the lessons that open this level
+  const course = nextLevel || o.levels.findLast(L => L.lessons.some(x => x.best != null)) || o.levels[0]  // the card on top is about the next lesson, whatever level is shown below
   const done = course.lessons.filter(x => x.best != null).length
   const next = nextLevel?.lessons.find(x => x.id === o.next)
   const levels = o.levels.length > 1 && <div className="seg g-levels">
@@ -91,7 +92,7 @@ function Course({ o, go, last }) {
       </section>
 
       {levels}
-      {!cur.open && <p className="a-script-sub">{s.lockedLevel(level)}</p>}
+      {!cur.open && <p className="a-script-sub">{before ? s.lockedAfter(level, cur.after, num(before.filter(x => x.best != null).length), num(before.length)) : s.lockedLevel(level)}</p>}
 
       <ol className="a-path">
         {cur.lessons.map((L, i) => {
@@ -157,6 +158,7 @@ function Lesson({ id, onNext, onLeave, onClue, onSaved, leaveLabel }) {
       <CatSprite name="dance" size={140} />
       <h2 className="it-title">{s.done}</h2>
       <p className="g-score">{s.score(num(result.correct), num(result.total))}</p>
+      {result.opened && <p><b>{s.opened(result.opened)}</b></p>}
       {result.added > 0 && <p>{s.toDeck}</p>}
       <div className="g-rows">{L.points.map(p => <PointRow key={p.id} p={p} />)}</div>
       {result.next && !L.pairs && <button className="btn" onClick={() => onNext(result.next.id)}>{s.nextLesson}: {titleOf(result.next, lang)}</button>}

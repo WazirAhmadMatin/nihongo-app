@@ -5,7 +5,8 @@ nothing here is written to it. A lesson whose points all have practice (data/gra
 teaches each one (rule, forms, sentences from easy to hard) and only then asks. When every point also has a
 "map" (a sentence laid over the learner's language), the lesson is three short screens per point: rule, sentences to hear, one
 question on the meaning. From N3 up a level can be a case (data/grammar/cases): its lessons compare points that look
-alike and each gives a clue. On trial: only the owner sees cases (`_cases`). A learner's place is kept in `counters`:
+alike and each gives a clue. N3 is open to everyone; N2 and N1 open once every lesson of the level before is done (`AFTER`).
+A learner's place is kept in `counters`:
   grammar:l:<lesson>  best score in % of that lesson's questions (the row means the lesson is done)
   grammar_day         the last day a grammar lesson was finished (ordinal)
 Finishing a lesson puts its points in the one review deck (deck.py), first seen again tomorrow.
@@ -79,15 +80,18 @@ BY_WORD = _points_by_kanji_word()
 
 
 # ── What is open ──────────────────────────────────────────────────────────────
-def open_levels(uid: int, levels: Optional[dict] = None) -> list[str]:
-    """The course's first level is open to everyone (there is no easier grammar to do first);
-    the others open with the level itself."""
+FREE = {LEVELS[0], "N3"}                     # open to everyone (owner's choice, Dec 24 2026, for N3)
+AFTER = {"N2": "N3", "N1": "N2"}             # opened by finishing the grammar of another level
+
+
+def open_levels(uid: int, best: dict, levels: Optional[dict] = None) -> list[str]:
+    """best: the lessons done. The other levels open with the level itself. One already begun stays open; the owner sees all."""
+    if it_japanese.allowed(uid):
+        return LEVELS
     unlocked = (levels or userdb.levels(uid))["unlocked"]
-    return [lv for lv in LEVELS if lv in unlocked or lv == LEVELS[0] or lv in _cases(uid)]
-
-
-def _cases(uid: int) -> dict:
-    return CASES if it_japanese.allowed(uid) else {}
+    done = lambda lv: all(L["id"] in best for L in LESSONS if L["level"] == lv)
+    begun = {LESSON[i]["level"] for i in best if i in LESSON}
+    return [lv for lv in LEVELS if lv in FREE or lv in begun or (done(AFTER[lv]) if lv in AFTER else lv in unlocked)]
 
 
 def _best(c, uid: int) -> dict:
@@ -200,22 +204,27 @@ def _case(case: Optional[dict]) -> Optional[dict]:
     return case and {**case, "lessons": _heard(case["lessons"])}
 
 
-def _next(best: dict, open_: list) -> Optional[dict]:
-    return next((L for L in LESSONS if L["level"] in open_ and L["id"] not in best), None)
+def _next(best: dict, open_: list, after: Optional[dict] = None) -> Optional[dict]:
+    """The first lesson not done yet; after a lesson, first the rest of its level. N3 is open to all, but nobody is sent past a closed N4 to it."""
+    begun = {LESSON[i]["level"] for i in best if i in LESSON}
+    way = [lv for n, lv in enumerate(LEVELS) if lv in open_ and (lv not in FREE or lv in begun or set(LEVELS[:n]) <= set(open_))]
+    todo = [L for L in LESSONS if L["level"] in way and L["id"] not in best]
+    return next((L for L in todo if after and L["level"] == after["level"]), todo[0] if todo else None)
 
 
 # ── Screens ───────────────────────────────────────────────────────────────────
 def overview(uid: int) -> dict:
     """The course: each level with its lessons, the points in them and how well each is known"""
-    open_ = open_levels(uid)
     states = userdb.item_states(uid, list(BY_ID))
     with conn() as c:
         best = _best(c, uid)
+    open_ = open_levels(uid, best)
     nxt = _next(best, open_)
     return {
         "next": nxt["id"] if nxt else None,
         "levels": [{
-            "level": lv, "open": lv in open_, "letter": _letter(LETTERS.get(lv)), "case": _case(_cases(uid).get(lv)),
+            "level": lv, "open": lv in open_, "after": AFTER.get(lv), "letter": _letter(LETTERS.get(lv)),
+            "case": _case(CASES.get(lv)) if lv in open_ else None,
             "lessons": [{"id": L["id"], "title_en": L["title_en"], "title_fa": L["title_fa"], "extra": L["extra"], "best": best.get(L["id"]),
                          "points": [{**_brief(BY_ID[i]), "state": states[i]["state"]} for i in L["points"]]}
                         for L in LESSONS if L["level"] == lv],
@@ -225,12 +234,14 @@ def overview(uid: int) -> dict:
 def lesson(uid: int, lesson_id: str) -> dict:
     """KeyError: no such lesson. PermissionError: its level is not open yet."""
     L = LESSON[lesson_id]
-    if L["level"] not in open_levels(uid):
+    with conn() as c:
+        best = _best(c, uid)
+    if L["level"] not in open_levels(uid, best):
         raise PermissionError(L["level"])
     states = userdb.item_states(uid, L["points"])
     points = [{**_full(BY_ID[i], states[i]), "practice": PRACTICE.get(i)} for i in L["points"]]
     paged = _paged(L)
-    case = _cases(uid).get(L["level"], {})
+    case = CASES.get(L["level"], {})
     clue = case.get("lessons", {}).get(lesson_id)
     if clue:
         shown = {x["id"]: _tab_first(x) for pair in clue["pairs"] for x in pair}
@@ -242,9 +253,11 @@ def point(uid: int, point_id: str) -> dict:
     """One grammar page (any level: looking something up is always allowed)"""
     p = BY_ID[point_id]
     L = LESSON[p["lesson_id"]]
+    with conn() as c:
+        best = _best(c, uid)
     full = _full(p, userdb.item_states(uid, [point_id])[point_id])
     return {**full, "examples": [{**x, "snd": clip_id(x["jp"])} for x in full["examples"]],
-            "lesson": {k: L[k] for k in ("id", "title_en", "title_fa")}, "open": p["level"] in open_levels(uid)}
+            "lesson": {k: L[k] for k in ("id", "title_en", "title_fa")}, "open": p["level"] in open_levels(uid, best)}
 
 
 def with_word(w: dict) -> list:
@@ -259,7 +272,9 @@ def finish(uid: int, lesson_id: str, right: list, missed: list) -> dict:
     if right & missed or right | missed != set(L["points"]):
         raise ValueError("every point of the lesson, once")
     user = userdb.get_user(uid) or userdb.ensure_user(uid)
-    if L["level"] not in open_levels(uid):
+    with conn() as c:
+        before = open_levels(uid, _best(c, uid))
+    if L["level"] not in before:
         raise PermissionError(L["level"])
     day, total = userdb.today(user), len(L["points"])
     pct = round(100 * len(right) / total)
@@ -277,8 +292,11 @@ def finish(uid: int, lesson_id: str, right: list, missed: list) -> dict:
         paw = PAW if rewards._paw(c, uid, f"grammar:{lesson_id}", PAW) else 0
         best = _best(c, uid)
     added = sum(userdb.add_card(uid, i, days=1) for i in L["points"])
-    nxt = _next(best, open_levels(uid))
+    now = open_levels(uid, best)
+    opened = next((lv for lv in now if lv not in before), None)       # the level this lesson opened
+    nxt = _next(best, now, next(x for x in LESSONS if x["level"] == opened) if opened else L)
     return {"pct": pct, "correct": len(right), "total": total, "added": added, "paw_earned": paw,
+            "opened": opened,
             "next": {k: nxt[k] for k in ("id", "title_en", "title_fa")} if nxt else None}
 
 
@@ -289,7 +307,7 @@ def today_step(uid: int, levels: Optional[dict] = None) -> dict:
     with conn() as c:
         best = _best(c, uid)
         last = userdb.counters(c, uid).get("grammar_day")
-    nxt = _next(best, open_levels(uid, levels))
+    nxt = _next(best, open_levels(uid, best, levels))
     return {"started": bool(best), "today": last == day,
             "next": {k: nxt[k] for k in ("id", "level", "title_en", "title_fa")} if nxt else None}
 

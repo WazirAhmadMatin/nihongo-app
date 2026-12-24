@@ -450,6 +450,7 @@ const SERVER_FA = {
   'No grammar to ask yet. Finish a grammar lesson first.': 'هنوز نکته‌ای برای پرسیدن نیست. اول یک درس دستور زبان را تمام کنید.',
   'No missed words yet. Nice!': 'هنوز واژهٔ اشتباهی ندارید. آفرین!',
   'This level is locked. Earn 3 medals of the level before it, or pass its jump-ahead test, to open it.': 'این سطح قفل است. ۳ مدال سطح قبلی را بگیرید، یا در آزمون تعیین سطح آن قبول شوید، تا باز شود.',
+  'These lessons are locked. Finish the grammar of the level before to open them.': 'این درس‌ها قفل‌اند. اول دستور زبان سطح قبلی را تمام کنید تا باز شوند.',
   'You tried this test today. Come back tomorrow.': 'امروز این آزمون را داده‌اید. فردا برگردید.',
   'That level is already open.': 'این سطح قبلاً باز شده است.',
   'No hearts left. Review your cards to earn one, wait for the next heart, or come back tomorrow for all of them.': 'قلبی نمانده. با مرور کارت‌ها قلب بگیرید، منتظر قلب بعدی بمانید، یا فردا برگردید؛ همهٔ قلب‌ها دوباره پر می‌شود.',
