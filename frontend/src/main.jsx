@@ -1,4 +1,5 @@
 import './polyfills'
+import { scriptMissing } from './telegramFallback'
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { LazyMotion, MotionConfig } from 'motion/react'
@@ -19,8 +20,14 @@ tidy()
 // An old copy of the app asking for files a new deploy removed is not a bug (opening the
 // screen reloads the app, see update.js): don't report it. Never reload in the middle of a screen.
 window.addEventListener('error', e => {
-  if (!isStaleChunk(e.message)) reportError(e.message, `${e.filename}:${e.lineno}`)
+  if (!isStaleChunk(e.message)) reportError(e.message, e.filename ? `${e.filename}:${e.lineno}` : outside())
 })
+// "Script error." without a file: the browser hides errors of code that isn't ours (Telegram's script, or what
+// the Telegram app itself runs in the page). Say what is known about the phone instead.
+function outside() {
+  const tg = window.Telegram?.WebApp
+  return `not our code; Telegram's script ${scriptMissing ? 'missing' : `${tg?.platform} ${tg?.version}`}`
+}
 window.addEventListener('unhandledrejection', e => {
   if (!isStaleChunk(e.reason)) reportError(e.reason?.message || e.reason, 'promise')
 })

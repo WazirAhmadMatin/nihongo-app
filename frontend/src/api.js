@@ -216,8 +216,8 @@ export const api = {
   reset:       () => post('/reset'),
 }
 
-// Crashes on the phone are sent to the server, which alerts the admin (at most 3 per visit)
-let reported = 0
+// Crashes on the phone are sent to the server, which alerts the admin (at most 3 per visit, the same one once)
+const reported = new Set()
 // Only the screen name (#review), never Telegram's sign-in data that can sit in the address
 function screenName() {
   const h = location.hash.slice(1).split(/[?&]/)[0]
@@ -225,8 +225,8 @@ function screenName() {
 }
 
 export function reportError(message, where = '') {
-  if (reported >= 3) return
-  reported += 1
+  if (reported.size >= 3 || reported.has(String(message))) return
+  reported.add(String(message))
   fetch(`${BASE}/client-error`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ message: String(message).slice(0, 500), where: `${where} ${screenName()}`.slice(0, 300) }),
