@@ -5,7 +5,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useT } from '../i18n'
 import { wordLink } from '../lookup'
-import { canFireworks } from '../fx/capable'
+import { canLights } from '../fx/capable'
 import { sceneOf } from '../fx/season'
 import '../fx/fx.css'
 
@@ -136,7 +136,7 @@ function TownLight({ scene }) {
 
 export default function Town({ words = [], children }) {
   const { lang } = useT()
-  const [scene] = useState(() => (canFireworks() ? sceneOf() : null))      // the real season and hour, on strong phones
+  const [scene] = useState(() => (canLights() ? sceneOf() : null))      // the real season and hour, on strong phones
   const shown = words.slice(0, SLOTS.length)
   const slots = SLOTS.slice(0, Math.max(shown.length, 2))     // two empty signs wait for the first words
   const signs = useRef(null)

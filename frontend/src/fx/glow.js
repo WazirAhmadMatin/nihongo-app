@@ -2,13 +2,13 @@
 // the right one, sparks and hearts that rise, a light that follows each stroke of a kanji the learner writes, and the
 // waves of a voice around its button. Plain WebGL. All of them share one canvas over the elements they belong to
 // (a phone allows few WebGL canvases, and a shader is slow to compile the first time).
-// Loaded only on phones that pass canFireworks(), through spark.js.
+// Loaded only on phones that pass canLights(), through spark.js.
 
-import { strike } from './capable'
+import { pace, sharpness, strike } from './capable'
 
 const ROOM = 26                // px around the element for the glow
 const POINTS = 17              // of a stroke's line
-const SLOW_FRAME = 34          // ms on average: too slow, no more of these until the app is opened again
+const SLOW_FRAME = 50          // ms: too slow, no more of these until the app is opened again
 
 const VS = `
 attribute vec2 corner; uniform vec4 box; uniform vec2 page; varying vec2 at;
@@ -181,7 +181,7 @@ function lay(...els) {
   const rs = els.map(el => el.getBoundingClientRect()), { canvas, gl } = pane
   const r = { left: Math.min(...rs.map(r => r.left)), top: Math.min(...rs.map(r => r.top)) }
   r.width = Math.max(...rs.map(r => r.right)) - r.left; r.height = Math.max(...rs.map(r => r.bottom)) - r.top
-  const w = r.width + ROOM * 2, h = r.height + ROOM * 2, dpr = Math.min(window.devicePixelRatio || 1, 1.5)
+  const w = r.width + ROOM * 2, h = r.height + ROOM * 2, dpr = sharpness(1.5)
   if (pane.w !== w || pane.h !== h) {
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr)
     gl.viewport(0, 0, canvas.width, canvas.height)
@@ -217,16 +217,17 @@ export function drawAt(t) {
 
 function play() {
   if (pane.raf) return
-  let last = 0, frames = 0, spent = 0
+  const speed = pace(SLOW_FRAME, 40, 3)
+  let last = 0
   pane.t = 0
   const tick = now => {
     const ms = last ? now - last : 0
     last = now
-    if (frames++ > 2) spent += ms
+    speed.slow(ms)
     pane.t += Math.min(ms, 50) / 1000
     pane.lights = pane.lights.filter(l => pane.t < l.from + l.lasts)
     if (!pane.lights.length || document.hidden || !pane.els.every(el => el.isConnected)) {
-      if (frames > 12 && spent / (frames - 3) > SLOW_FRAME) { lost = true; strike() }
+      if (speed.wasSlow()) { lost = true; strike() }
       stop()
       return
     }

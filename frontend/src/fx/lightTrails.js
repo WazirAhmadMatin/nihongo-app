@@ -3,10 +3,12 @@
 // With the strokes of a kanji (KanjiVG) they write that one instead: a kanji the learner has just got right.
 // Plain WebGL, no library. The whole show is one fixed mesh in which every point knows when its light
 // passes; the shader only compares that with the clock, so a frame costs two small draws.
-// Loaded only on phones that pass canFireworks().
+// Loaded only on phones that pass canLights().
+
+import { pace, sharpness } from './capable'
 
 export const LENGTH = 5.2      // seconds
-const SLOW_FRAME = 34          // ms; an average above this over the first frames ends the show
+const SLOW_FRAME = 50          // ms; slower than this over the first frames ends the show
 const TAIL = 0.42              // seconds a climbing light's tail takes to fade
 const STAYS = 1e3              // the tail of a written stroke: it glows until the end
 const WIDE = 20, SLIM = 9      // px of glow on each side of a stroke, and of a tail (more would fold over itself in the turns)
@@ -287,7 +289,7 @@ export async function playLights(host, { dark = false, aim, strokes, power, onEn
   const canvas = document.createElement('canvas')
   let spot = aim?.()
   const lights = createLights(canvas, {
-    width: host.clientWidth, height: host.clientHeight, dpr: Math.min(window.devicePixelRatio || 1, 1.5), dark, aim: spot, strokes, power,
+    width: host.clientWidth, height: host.clientHeight, dpr: sharpness(1.5), dark, aim: spot, strokes, power,
   })
   let raf = 0, over = false
   function stop() {
@@ -301,15 +303,14 @@ export async function playLights(host, { dark = false, aim, strokes, power, onEn
   lights.draw(0)
   host.append(canvas)
 
-  let last = 0, frames = 0, spent = 0, t = 0
+  const speed = pace(SLOW_FRAME, 30)
+  let last = 0, frames = 0, t = 0
   const tick = at => {
     const ms = last ? at - last : 16
     last = at
     if (document.hidden) { stop(); return }
-    if (++frames > 6 && frames <= 36) {
-      spent += ms
-      if (frames === 36 && spent / 30 > SLOW_FRAME) { onSlow?.(); stop(); return }
-    }
+    frames++
+    if (speed.slow(ms)) { onSlow?.(); stop(); return }
     t += Math.min(ms, 50) / 1000
     if (t >= LENGTH) { stop(); return }
     if (aim && t < SETTLED && frames % 6 === 0) {        // the weekly rank can still arrive and push the picture down

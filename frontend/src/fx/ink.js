@@ -1,11 +1,11 @@
 // Ink, three times: a reviewed card whose paper dissolves while its words float off as ink (tabs/ReviewTab.jsx), a drop
 // that opens behind a tapped tab and is gone (App.jsx), and a word that comes up out of ink on its page. Plain WebGL; both share one canvas, one runs at a time.
-// Loaded only on phones that pass canFireworks(), through spark.js.
-import { strike } from './capable'
+// Loaded only on phones that pass canLights(), through spark.js.
+import { pace, sharpness, strike } from './capable'
 
 const ROOM = 34                // px around the card for the ink that leaves it
 const CARD = .6, DROP = .55, RISE = .8   // seconds
-const SLOW_FRAME = 34          // ms on average: too slow, no more ink until the app is opened again
+const SLOW_FRAME = 50          // ms: too slow, no more ink until the app is opened again
 
 const VS = 'attribute vec2 corner; varying vec2 uv; void main() { uv = corner; gl_Position = vec4(corner.x * 2. - 1., 1. - corner.y * 2., 0., 1.); }'
 const HEAD = `
@@ -126,13 +126,14 @@ function run(program, lasts, box, dpr, set, into = document.body) {
   const draw = k => { gl.uniform1f(clock, k); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4) }
   draw(0)
   into.append(canvas)
-  let last = 0, t = 0, frames = 0, spent = 0
+  const speed = pace(SLOW_FRAME, 40, 4)
+  let last = 0, t = 0
   const tick = now => {
     const ms = last ? now - last : 0
     last = now
-    if (frames++ > 3) spent += ms
+    speed.slow(ms)
     t += Math.min(ms, 34) / 1000                             // the next screen is being built meanwhile: a slow frame waits, not jumps
-    if (t >= lasts || document.hidden) { if (frames > 8 && spent / (frames - 4) > SLOW_FRAME * 1.5) { lost = true; strike() } stop(); return }
+    if (t >= lasts || document.hidden) { if (speed.wasSlow()) { lost = true; strike() } stop(); return }
     draw(t / lasts)
     pane.raf = requestAnimationFrame(tick)
   }
@@ -171,7 +172,7 @@ export function card(el, grade) {
   const { canvas, gl } = pane
   canvas.className = 'fx-ink is-card'
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, wordsOf(el, box, dpr))
-  run('card', CARD, box, Math.min(dpr, 1.5), (_, at) => {
+  run('card', CARD, box, sharpness(1.5), (_, at) => {
     const sheet = rgb(style.backgroundColor), ink = themed(grade === 0 ? '--coral' : grade === 1 ? '--sun' : '--accent')
     gl.uniform3fv(at('ink'), ink.map((c, i) => c * .7 + sheet[i] * .3))           // thinned: a missed card is no wound
     gl.uniform3fv(at('sheet'), sheet); gl.uniform4f(at('paper'), ROOM, ROOM, ROOM + r.width, ROOM + r.height)

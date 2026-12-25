@@ -1,9 +1,9 @@
 // The case board (grammar/Case.jsx) by lamplight: a warm lamp wanders over the cards, never far from the next clue,
 // and light runs along the red string to it. Only the part of the board on screen is drawn, 30 times a second at
 // most; it comes to rest after a while. One WebGL canvas draws two pictures: the string's light, which goes under
-// the cards, and the lamp's, which goes over them. Loaded only on phones that pass canFireworks().
+// the cards, and the lamp's, which goes over them. Loaded only on phones that pass canLights().
 import { onFinger } from './hand'
-import { strike } from './capable'
+import { pace, strike } from './capable'
 
 const RUNS = 25                // seconds until it rests; a touch or a scroll starts it again
 const FRAME = 1000 / 31
@@ -72,7 +72,8 @@ export function lightBoard(board) {
     return { canvas, to: canvas.getContext('2d') }
   })
   board.prepend(layers[0].canvas); board.append(layers[1].canvas)
-  let w = 0, h = 0, pw = 0, ph = 0, tall = 0, raf = 0, last = 0, t = 0, left = RUNS, frames = 0, spent = 0, seen = true, over_ = false
+  let w = 0, h = 0, pw = 0, ph = 0, tall = 0, raf = 0, last = 0, t = 0, left = RUNS, seen = true, over_ = false
+  const speed = pace(SLOW_FRAME, 40)
 
   function measure() {
     const o = board.getBoundingClientRect()
@@ -104,7 +105,7 @@ export function lightBoard(board) {
     const ms = last ? now - last : FRAME
     if (ms < FRAME - 4) return
     last = now
-    if (++frames > 6 && frames <= 46) { spent += ms; if (frames === 46 && spent / 40 > SLOW_FRAME) { strike(); end(); return } }
+    if (speed.slow(ms)) { strike(); end(); return }
     const s = Math.min(ms, 100) / 1000
     left -= s
     t += s * Math.min(1, Math.max(0, left / 2))

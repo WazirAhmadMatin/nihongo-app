@@ -1,9 +1,9 @@
 // The celebration on a finished lesson (fireworks) or a very good quiz (light trails that write a kanji), on strong phones;
 // the paper confetti everywhere else (and whenever the show can't start quickly).
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Confetti } from '../quiz/Reveal'
-import { canFireworks, markSlow } from './capable'
+import { canFireworks, canLights, markSlow, strike } from './capable'
 import './fx.css'
 
 const PATIENCE = 1800          // ms to wait for the download before confetti takes over
@@ -15,7 +15,7 @@ const SHOWS = {
 
 // Fetch the show ahead of time, so it starts at once when the last answer is in
 export function warmFireworks() { if (canFireworks()) SHOWS.fireworks().catch(() => {}) }
-export function warmLights() { if (canFireworks()) SHOWS.lights().catch(() => {}) }
+export function warmLights() { if (canLights()) SHOWS.lights().catch(() => {}) }
 
 // Where the lights go: 合 on the cat's picture, which has no text to cross out, and the medal at the top of the tree
 function aimAt() {
@@ -35,7 +35,7 @@ const strokesFor = ch => {
 
 // kanji: the one to write; streak: days in a row, more and brighter lights up to a month
 export default function BigWin({ count, show = 'fireworks', kanji, streak = 0 }) {
-  const [mode, setMode] = useState(() => (canFireworks() ? 'show' : 'paper'))
+  const [mode, setMode] = useState(() => ((show === 'lights' ? canLights() : canFireworks()) ? 'show' : 'paper'))
   const host = useRef(null)
   useEffect(() => {
     if (mode !== 'show') return
@@ -48,7 +48,7 @@ export default function BigWin({ count, show = 'fireworks', kanji, streak = 0 })
         aim: show === 'lights' ? aimAt : undefined, strokes: strokes || undefined, power: Math.min(1, streak / 30),
         dark: document.documentElement.dataset.theme === 'dark',
         onEnd: () => { if (!gone && started) setMode('done') },
-        onSlow: () => { markSlow(); started = false; paper() },
+        onSlow: () => { if (show === 'lights') strike(); else markSlow(); started = false; paper() },
       })
       if (gone) { stop(); return }
       started = true
@@ -57,6 +57,11 @@ export default function BigWin({ count, show = 'fireworks', kanji, streak = 0 })
     }).catch(paper)
     return () => { gone = true; clearTimeout(late); if (stop) { window.removeEventListener('pointerdown', stop); stop() } }
   }, [mode, show])
+  useLayoutEffect(() => {                                   // a new medal waits until the show is over (badges/BadgePopup.jsx)
+    if (mode !== 'show') return
+    document.body.classList.add('winning')
+    return () => document.body.classList.remove('winning')
+  }, [mode])
   if (mode === 'done') return null
   if (mode === 'paper') return <Confetti count={count} />
   // on the body, because blending only reaches what is painted in the same layer

@@ -10,7 +10,7 @@ import { haptic, own } from './Teach'
 import { GS, patternOf, titleOf } from './strings'
 import { useVoice } from './voice'
 import { useVoiceGlow } from '../fx/spark'
-import { canFireworks } from '../fx/capable'
+import { canLights } from '../fx/capable'
 import { useMist } from '../fx/useMist'
 import './letter.css'
 import './case.css'
@@ -37,7 +37,7 @@ export default function Case({ level, go }) {
   useEffect(() => { if (open) board.current.querySelector(`[data-clue="${open}"]`)?.scrollIntoView() }, [open])
   useMist(board, fresh, root => [...root.querySelectorAll(`[data-clue="${fresh}"].is-open`)].map(host => ({ host, settles: true })))
   useEffect(() => {                                         // a lamp over the board, on strong phones
-    if (!canFireworks()) return
+    if (!canLights()) return
     let gone = false, off
     import('../fx/board').then(m => { if (!gone && board.current) off = m.lightBoard(board.current) }).catch(() => {})
     return () => { gone = true; off?.() }

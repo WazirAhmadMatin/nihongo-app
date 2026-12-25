@@ -4,7 +4,7 @@
 // and the lantern swings when the phone leans.
 // One shader over the picture, 30 frames a second; it comes to rest after a while and when it can't be seen.
 import { onFinger, onTilt } from './hand'
-import { strike } from './capable'
+import { pace, strike } from './capable'
 
 const RUNS = 25                // seconds until it rests; a touch on the page starts it again
 const FRAME = 1000 / 31
@@ -165,7 +165,8 @@ export function lightTown(host, scene = {}) {
   const lantern = host.parentElement?.querySelector('.lanterns')
   const finger = [200, 150, 0]                       // in the drawing's own measure; the last number fades
   let lean = 0, swing = 0, speed = 0
-  let light, canvas, raf = 0, last = 0, t = 0, left = RUNS, seen = true, frames = 0, spent = 0, slow = false
+  let light, canvas, raf = 0, last = 0, t = 0, left = RUNS, seen = true, slow = false
+  const pulse = pace(SLOW_FRAME, 40)
   function stop() { cancelAnimationFrame(raf); raf = 0 }
   function start() { if (!raf && light && seen && !slow && !document.hidden && left > 0) { last = 0; raf = requestAnimationFrame(tick) } }
   function tick(now) {
@@ -173,10 +174,7 @@ export function lightTown(host, scene = {}) {
     const ms = last ? now - last : FRAME
     if (ms < FRAME - 4) return
     last = now
-    if (++frames > 4 && frames <= 44) {
-      spent += ms
-      if (frames === 44 && spent / 40 > SLOW_FRAME) { slow = true; strike(); clear(); return }
-    }
+    if (pulse.slow(ms)) { slow = true; strike(); clear(); return }
     const s = Math.min(ms, 100) / 1000
     left -= s
     t += s * Math.min(1, Math.max(0, left / 2))        // slows down to a rest instead of stopping short

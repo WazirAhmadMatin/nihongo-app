@@ -1,13 +1,13 @@
 // Text that is still ahead in the grammar course, as ink that drifts in water with a soft light passing behind it,
 // never clear enough to read: the faint parts of the letter (grammar/Letter.jsx, instead of a still blur) and the page
 // that waits on the novel's blank sheet (Novel.jsx). Text that has just opened settles out of such ink: the letter's
-// next part, a new clue (Case.jsx), a new page. Loaded only on phones that pass canFireworks(); the others keep the CSS blur.
+// next part, a new clue (Case.jsx), a new page. Loaded only on phones that pass canLights(); the others keep the CSS blur.
 //
 // The real letters are drawn once into a texture (from where the browser put them), the shader does the rest. All the
 // parts on screen are drawn in one WebGL canvas, one under the other, and each is then copied into its own small
 // canvas, so they scroll with the page.
 import { onFinger } from './hand'
-import { strike } from './capable'
+import { pace, strike } from './capable'
 
 const ROOM = 10                // px around the text for the blur
 const RUNS = 25                // seconds until it rests; a touch or a scroll starts it again
@@ -111,8 +111,9 @@ export function mist(root, texts) {
 
   const dpr = Math.min(window.devicePixelRatio || 1, 2)
   const parts = new Map()                                   // the part's element → { canvas, … }
-  let raf = 0, last = 0, t = Math.random() * 40, left = RUNS, frames = 0, spent = 0, over = false, width = root.clientWidth
+  let raf = 0, last = 0, t = Math.random() * 40, left = RUNS, over = false, width = root.clientWidth
 
+  const speed = pace(SLOW_FRAME, 40)
   const finger = { x: 0, y: 0, power: 0 }                    // on the screen
   function paint() {                                         // the theme's colours
     const css = getComputedStyle(document.documentElement), get = name => rgb(css.getPropertyValue(name).trim())
@@ -181,10 +182,7 @@ export function mist(root, texts) {
     const ms = last ? now - last : FRAME
     if (ms < FRAME - 4) return
     last = now
-    if (++frames > 6 && frames <= 46) {
-      spent += ms
-      if (frames === 46 && spent / 40 > SLOW_FRAME) { strike(); end(); return }          // the CSS blur comes back
-    }
+    if (speed.slow(ms)) { strike(); end(); return }          // the CSS blur comes back
     const s = Math.min(ms, 100) / 1000
     left -= s
     t += s * Math.min(1, Math.max(0, left / 2))

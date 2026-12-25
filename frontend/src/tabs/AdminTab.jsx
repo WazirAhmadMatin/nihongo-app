@@ -4,6 +4,7 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api'
 import Loading from '../Loading'
+import { forgive, lightsReport } from '../fx/capable'
 
 const pct = v => (v == null ? '–' : `${Math.round(v * 100)}%`)
 const short = d => { const [, m, day] = d.split('-'); return `${+m}/${+day}` }
@@ -13,11 +14,12 @@ export default function AdminTab() {
   const [err, setErr] = useState(null)
   const [group, setGroup] = useState('all')
   useEffect(() => { api.adminStats().then(setD).catch(e => setErr(e.message)) }, [])
-  if (err) return <div className="empty">{err}</div>
+  if (err) return <div className="screen admin"><Lights /><div className="empty">{err}</div></div>
   if (!d) return <Loading text="Loading…" />
   const s = d.survival
   return (
     <div className="screen admin">
+      <Lights />
       <div className="adm-tiles">
         <Tile k={d.users} label="users" />
         <Tile k={d.now.open_today} label="opened today" />
@@ -67,6 +69,18 @@ export default function AdminTab() {
         <Ranks pairs={d.now.taps} />
       </Card>
     </div>
+  )
+}
+
+// Does this very phone get the light effects, and if not, why
+function Lights() {
+  const [r, setR] = useState(lightsReport)
+  return (
+    <Card title="Light effects on this phone">
+      <p style={{ margin: 0 }}><b>{r.why ? 'Off' : 'On'}</b>{r.why ? `: ${r.why}` : r.fireworks ? ', fireworks too' : r.slow ? ', the 3D fireworks ran slowly and rest for a week' : ', without the 3D fireworks'}</p>
+      <p className="note" dir="ltr">{r.facts}</p>
+      {(r.slow || /slowly/.test(r.why)) && <button className="btn-plain" style={{ marginTop: 10 }} onClick={() => { forgive(); setR(lightsReport()) }}>Try them again</button>}
+    </Card>
   )
 }
 
