@@ -34,6 +34,7 @@ kana course, kanji section, IT Japanese). Users must join the channel @NihongoLa
   Klee One is served by the app in small files, kana first, then kanji in the order learners meet them
   (`frontend/src/fonts`, `tools/build_app_fonts.py`, run it again if content brings rarer kanji). What a tap will need is
   asked for early: `api.soon(path)` (dropped once something is learned), `fontsFor`, `grammar/ahead.js`.
+- telegram.org can be blocked where Telegram itself works: `frontend/src/telegramFallback.js` then signs in and runs the back button without Telegram's script.
 - Channel posts open the app on their word or kanji (`?startapp=w_<id>` / `k_<hex>`) once the bot has a main Mini App.
 - Vocabulary: `backend/data/jlpt_vocab.sqlite` (read-only, shipped with the backend).
 - Voices (owner's choice, Dec 23): ZONOS3-Mini, man (a clone of fumifumi) and woman in turn (a second woman in dialogues), "Voices (ZONOS3)" workflow

@@ -31,6 +31,12 @@
       } catch (e) { /* the app asks itself */ }
     </script>
     <link rel="preload" href="/cat-loading.webp" as="image" type="image/webp" />
+    <!-- The Telegram app calls these from its first moment on. Until its script below is here (or when it can't
+         load: src/telegramFallback.js) the calls would fail, as "Script error." alerts -->
+    <script>
+      window.Telegram = { WebView: { receiveEvent: function () {} } }
+      window.TelegramGameProxy = { receiveEvent: function () {} }
+    </script>
     <!-- defer: loads alongside the page and still runs before the app starts -->
     <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
   </head>
