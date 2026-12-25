@@ -58,6 +58,8 @@ function FlatMedal({ b, tier }) {
   )
 }
 
+const roundOn = () => ['focus', 'winning'].some(c => document.body.classList.contains(c))
+
 export default function BadgePopup() {
   const [queue, setQueue] = useState([])
   const { t, lang, num } = useT()
@@ -71,10 +73,10 @@ export default function BadgePopup() {
     return () => { deliver = null }
   }, [])
 
-  // Mid-quiz or mid-review the badges wait: they show as soon as the round is over
-  const [busy, setBusy] = useState(() => document.body.classList.contains('focus'))
+  // Mid-quiz or mid-review the badges wait: they show as soon as the round, and its fireworks or lights, are over
+  const [busy, setBusy] = useState(roundOn)
   useEffect(() => {
-    const watch = new MutationObserver(() => setBusy(document.body.classList.contains('focus')))
+    const watch = new MutationObserver(() => setBusy(roundOn()))
     watch.observe(document.body, { attributes: true, attributeFilter: ['class'] })
     return () => watch.disconnect()
   }, [])

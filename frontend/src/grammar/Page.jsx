@@ -18,6 +18,7 @@ import { Mixed, Phrases, haptic, own } from './Teach'
 import { keepPlace, savedPlace } from './place'
 import { GS, meaning } from './strings'
 import { useVoice } from './voice'
+import { useVoiceGlow } from '../fx/spark'
 import './page.css'
 
 const TURN = 1500                                           // ms to enjoy a right answer before the lesson goes on
@@ -70,6 +71,7 @@ export default function Page({ id: lesson, points, onEnd, onStarted }) {
 const SPRING = { type: 'spring', stiffness: 460, damping: 24 }
 
 function Rule({ p, voice, onDone }) {
+  const wave = useVoiceGlow(voice.now === 0)
   const { lang } = useT()
   const s = GS[lang] || GS.en
   const dir = dirOf(lang)
@@ -107,7 +109,7 @@ function Rule({ p, voice, onDone }) {
             <div className="pg-told-line">
               <p className="pg-said" dir={dir}>{said.map(([k, text], j) => <span key={j}>{j > 0 && !/^[’'?!؟,،]/.test(text) ? ' ' : ''}
                 <span className={open === k - 1 ? 'is-on' : ''}>{text}</span></span>)}</p>
-              {voice.can && <button type="button" className={`icon-btn small pg-hear ${voice.now === 0 ? 'is-on' : ''}`} aria-label={s.hear}
+              {voice.can && <button ref={wave} type="button" className={`icon-btn small pg-hear ${voice.now === 0 ? 'is-on' : ''}`} aria-label={s.hear}
                 onClick={() => { haptic('tap'); voice.play([map], 0) }}><Icon name="sound" size={18} /></button>}
             </div>
             <p className="pg-hint">{s.tapWords}</p>

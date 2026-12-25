@@ -9,6 +9,7 @@ import { ExtraDot } from './Point'
 import { haptic } from './Teach'
 import { GS, patternOf, titleOf } from './strings'
 import { useVoice } from './voice'
+import { useVoiceGlow } from '../fx/spark'
 import { useMist } from '../fx/useMist'
 import './letter.css'
 
@@ -23,6 +24,7 @@ export default function Letter({ level, go }) {
   const here = lessons.find(L => L.best == null)?.id        // the lesson to do next
   const [at, setAt] = useState(here || lessons[0].id)       // the part at the foot of the screen
   const voice = useVoice()
+  const wave = useVoiceGlow(voice.now === 0)
   const paper = useRef(null)
   useEffect(() => {                                         // runs again when the result of a lesson arrives
     const now = seen[level.level] ? written.filter(id => !seen[level.level].includes(id)) : []
@@ -59,7 +61,7 @@ export default function Letter({ level, go }) {
       <div className="k-actionbar lt-foot">
         {known && <div className="lt-about">
           <p dir={lang === 'fa' ? 'rtl' : 'ltr'}>{lang === 'fa' ? part.fa : part.en}</p>
-          {voice.can && <button type="button" className={`icon-btn ${voice.now === 0 ? 'is-on' : ''}`} aria-label={s.hear}
+          {voice.can && <button ref={wave} type="button" className={`icon-btn ${voice.now === 0 ? 'is-on' : ''}`} aria-label={s.hear}
             onClick={() => { haptic('tap'); voice.play([{ snd: part.snd, jp: part.segs.map(x => x[0]).join('') }]) }}><Icon name="sound" size={20} /></button>}
         </div>}
         {here && (at === here || fresh.includes(at)) ? <button className="btn" onClick={() => go(here)}>{s.startNo(num(noOf(here)))}</button>

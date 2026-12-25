@@ -1,14 +1,20 @@
 // Hearts: 10 a day; a wrong quiz answer costs one (see backend userdb.hearts).
 import CatSprite from '../CatSprite'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useT } from '../i18n'
 import { artUrl } from '../art'
 import { navigate } from '../hooks/useTelegram'
+import { glowRise } from '../fx/spark'
 
 export function HeartRow({ hearts, max = 10, small = false }) {
   const { t, num } = useT()
+  const had = useRef(hearts), box = useRef(null)
+  useEffect(() => {                         // the lost heart floats off
+    if (small && hearts < had.current) glowRise(box.current, { hearts: true, many: 1, big: 15, x: .25, wide: 4, high: 24, lasts: 1.6 })
+    had.current = hearts
+  }, [hearts, small])
   if (small) return (                       // in the quiz bar: one heart and the count
-    <span className="hearts is-small is-count" role="img" aria-label={t('heartsLeft', hearts, max)}>
+    <span ref={box} className="hearts is-small is-count" role="img" aria-label={t('heartsLeft', hearts, max)}>
       <img className={hearts > 0 ? 'h-on' : 'h-off'} alt="" src={artUrl(hearts > 0 ? 'icon_heart' : 'icon_heart_empty')}
         width={16} height={16} draggable={false} key={hearts} />
       <b>{num(hearts)}</b>

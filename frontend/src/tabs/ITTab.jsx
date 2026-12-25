@@ -7,6 +7,7 @@ import { api } from '../api'
 import { useT } from '../i18n'
 import AnimeButton from '../AnimeLines'
 import Icon from '../Icon'
+import { useVoiceGlow } from '../fx/spark'
 import { trackScreen } from '../track'
 import { onStopSounds } from '../sounds'
 import { useBack, useLeaveGuard, confirmLeave } from '../hooks/useTelegram'
@@ -118,10 +119,10 @@ function Jp({ segs, text, big = false }) {
 
 function PlayBtn({ id, label }) {
   const { clips, play, playing } = useView()
-  const s = useS()
+  const s = useS(), wave = useVoiceGlow(playing === id)
   if (!clips?.has(id)) return null
   return (
-    <button type="button" className={`it-play ${playing === id ? 'is-on' : ''}`} onClick={e => { e.stopPropagation(); play([id]) }}
+    <button ref={wave} type="button" className={`it-play ${playing === id ? 'is-on' : ''}`} onClick={e => { e.stopPropagation(); play([id]) }}
       aria-label={label || s.listen}><Icon name="sound" size={16} /></button>
   )
 }

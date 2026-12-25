@@ -10,6 +10,7 @@ import { m, AnimatePresence, useMotionValue, useTransform } from 'motion/react'
 import Press, { SPRING } from '../motion/Press'
 import CatSprite, { preloadSprites } from '../CatSprite'
 import Loading from '../Loading'
+import { inkCard, warmInk } from '../fx/spark'
 
 // The one review deck: today's share of the words, IT words, kanji and grammar due, then today's new words
 // (backend/deck.py). Every card has an id and a kind; the kind picks its face (review/faces.jsx).
@@ -28,7 +29,7 @@ const FLY = {
 const card = {
   enter: { opacity: 0, scale: 0.94, y: 14 },
   center: { opacity: 1, scale: 1, y: 0, transition: SPRING },
-  exit: g => ({ ...(FLY[g] || FLY[2]), opacity: 0, transition: { duration: 0.3, ease: [0.4, 0, 0.9, 0.6] } }),
+  exit: g => (g === 'ink' ? { opacity: 0, transition: { duration: 0 } } : { ...(FLY[g] || FLY[2]), opacity: 0, transition: { duration: 0.3, ease: [0.4, 0, 0.9, 0.6] } }),
 }
 const grades = { hidden: {}, shown: { transition: { staggerChildren: 0.035 } } }
 const gradeIn = { hidden: { opacity: 0, y: 10 }, shown: { opacity: 1, y: 0, transition: SPRING } }
@@ -106,7 +107,7 @@ export default function ReviewTab({ onDone, onQuiz, kinds = null, doneLabel = nu
     } finally { fetching.current = false; setLoading(false) }
   }, [])
 
-  useEffect(() => { fetchMore(true) }, [fetchMore])
+  useEffect(() => { fetchMore(true); warmInk() }, [fetchMore])
 
   const item = queue[0]
   const w = item?.word                            // words and IT words only
@@ -149,7 +150,8 @@ export default function ReviewTab({ onDone, onQuiz, kinds = null, doneLabel = nu
   function grade(g, bySwipe = false) {
     if (!item || !shown) return
     stopAllSounds()
-    lastGrade.current = g
+    // a swiped card flies on; after a button it dissolves into ink, on phones that can (fx/ink.js)
+    lastGrade.current = !bySwipe && inkCard(document.querySelector('.deck .tango'), g) ? 'ink' : g
     if (bySwipe && !swiped) { setSwiped(true); try { localStorage.setItem('swiped', '1') } catch { /* storage off */ } }
     window.Telegram?.WebApp?.HapticFeedback?.impactOccurred?.(g === 0 ? 'medium' : 'light')
     // move on now

@@ -15,6 +15,7 @@ import Loading from './Loading'
 import CatSprite from './CatSprite'
 import { navigate } from './hooks/useTelegram'
 import { PointRow } from './grammar/Point'
+import { useInkRise } from './fx/spark'
 import './word.css'
 
 const WS = {
@@ -61,6 +62,7 @@ export default function WordSheet({ id, onClose, prev }) {
   const [w, setW] = useState(null)
   const [err, setErr] = useState(null)
   const [adding, setAdding] = useState(null)            // null | 'busy' | 'done'
+  const risen = useInkRise(w?.kanji)
   useEffect(() => { api.word(id).then(setW).catch(e => setErr(e.message)) }, [id])
 
   async function add() {
@@ -90,7 +92,7 @@ export default function WordSheet({ id, onClose, prev }) {
         {w && <>
           <header className="ws-hero">
             {w.reading && w.reading !== w.kanji && <div className="ws-reading jp" lang="ja">{w.reading}</div>}
-            <div className="ws-word jp" lang="ja">{w.kanji}</div>
+            <div ref={risen} className="ws-word jp" lang="ja">{w.kanji}</div>
             <div className="ws-mean" dir="auto">{meaningOf(w, lang)}</div>
             <div className="ws-chips">
               <WordVoice word={w} label={s.listen} />

@@ -1,11 +1,14 @@
 // A win drawn with light: small lights climb a spiral with glowing tails, then six of them write 合
 // (合格, "passed") in its real stroke order and two more close the ring of an exam stamp around it.
+// With the strokes of a kanji (KanjiVG) they write that one instead: a kanji the learner has just got right.
 // Plain WebGL, no library. The whole show is one fixed mesh in which every point knows when its light
 // passes; the shader only compares that with the clock, so a frame costs two small draws.
-// Loaded only on phones that pass canFireworks().
+// Loaded only on phones that pass canLights().
+
+import { pace, sharpness } from './capable'
 
 export const LENGTH = 5.2      // seconds
-const SLOW_FRAME = 34          // ms; an average above this over the first frames ends the show
+const SLOW_FRAME = 50          // ms; slower than this over the first frames ends the show
 const TAIL = 0.42              // seconds a climbing light's tail takes to fade
 const STAYS = 1e3              // the tail of a written stroke: it glows until the end
 const WIDE = 20, SLIM = 9      // px of glow on each side of a stroke, and of a tail (more would fold over itself in the turns)
@@ -22,7 +25,19 @@ const SIGN = [
   [4, 2.66, .20, [[73, 61], [73, 96]]],
   [5, 2.84, .22, [[27, 91], [73, 91]]],
 ]
+const WRITING = [1.55, 1.6]    // the strokes of another kanji: the first starts at, all of them take
 const RING = [2.75, .75]       // starts at, takes
+
+// The strokes of a kanji (svg paths in a box of 109) as [light, starts at, takes, points]
+function strokesOf(paths) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'path'), n = paths.length
+  const gap = n > 1 ? WRITING[1] / (n - .2) : 0, takes = Math.min(.36, Math.max(.2, gap * 1.3))
+  return paths.map((d, i) => {
+    svg.setAttribute('d', d)
+    const len = svg.getTotalLength()
+    return [i % 6, WRITING[0] + i * gap, takes, Array.from({ length: 13 }, (_, j) => { const q = svg.getPointAtLength(len * j / 12); return [q.x / 1.09, q.y / 1.09] })]
+  })
+}
 
 const COLORS = {
   dark: [[.12, .83, .72], [1, .78, .25], [1, .36, .33]],            // teal, yellow, coral, as light
@@ -30,7 +45,7 @@ const COLORS = {
 }
 
 const LIGHTS = `
-uniform vec3 teal, sun, coral; uniform float now, paper;
+uniform vec3 teal, sun, coral; uniform float now, paper, power, dense;     // power: from the streak; dense: many strokes, so thinner ones
 vec3 hue(float height) {
   float at = abs(fract(height * .5 + now * .1) * 2. - 1.) * 2.;
   return at < 1. ? mix(teal, sun, smoothstep(.25, .8, at)) : mix(sun, coral, smoothstep(1.1, 1.8, at));
@@ -64,10 +79,10 @@ void main() {
   float left = exp(-age / life.z) * life.w;
   float fresh = exp(-age * 5.);                   // white-hot where the light has just been
   float edge = 1. - d / wide;
-  float thin = mix(2.3, 1.05, tail);     // a written stroke is bolder than a tail
+  float thin = mix(2.3 - dense, 1.05, tail);     // a written stroke is bolder than a tail
   vec3 color = mix(mix(sun, coral, smoothstep(.1, .9, age)), hue(height), tail);   // and cools to stamp red
   float core = exp(-d * d / (thin * thin * (1. + fresh))) * left * (1. - fade);
-  float glow = (.42 + .5 * fresh) * edge * edge / (1. + d * d / (18. + 160. * fade)) * left * (1. - fade * fade);
+  float glow = (.42 + .5 * fresh) * edge * edge / (1. + d * d / (18. - 12. * dense * (1. - tail) + 160. * fade)) * mix(1. - .45 * dense, power, tail) * left * (1. - fade * fade);
   gl_FragColor = shine(color, core, glow);
 }`
 const HEAD_VS = `
@@ -85,7 +100,7 @@ varying float strong, height; uniform float size;
 ${LIGHTS}
 void main() {
   float d = length(gl_PointCoord - .5) * size, edge = max(0., 1. - d * 2. / size);
-  gl_FragColor = shine(hue(height), exp(-d * d / 5.) * strong, .6 * edge * edge * edge / (1. + d * d / 60.) * strong);
+  gl_FragColor = shine(hue(height), exp(-d * d / 5.) * strong, .6 * power * edge * edge * edge / (1. + d * d / 60.) * strong);
 }`
 
 const mix = (a, b, k) => a + (b - a) * k
@@ -97,7 +112,7 @@ const bezier = (a, b, c, d, k) => {
 
 // Every path of the show, in px: { pts: [[x, y, second, strength]], tail }
 // `sign` and `star`: the points to write 合 on and to climb to, `room` the height free for the sign
-function choreograph(w, h, { sign: spot, star, room } = {}) {
+function choreograph(w, h, { sign: spot, star, room } = {}, strokes = SIGN, more = 0) {
   const size = Math.min(w * .54, h * .34, room ? room * .58 : Infinity), R = size * .8
   const cx = spot ? spot.x : w / 2, cy = Math.max(R + 8, Math.min(h - R - 8, spot ? spot.y : h * .36))
   const sign = ([x, y]) => [cx + (x - 50) / 100 * size, cy + (y - 52) / 100 * size]
@@ -119,15 +134,19 @@ function choreograph(w, h, { sign: spot, star, room } = {}) {
     const n = Math.max(2, Math.ceil((to - from) / step))
     return Array.from({ length: n + 1 }, (_, j) => f(mix(from, to, j / n)))
   }
+  const along = (pts, k) => {
+    const at = k * (pts.length - 1), i = Math.min(pts.length - 2, Math.floor(at)), a = pts[i], b = pts[i + 1]
+    return [mix(a[0], b[0], at - i), mix(a[1], b[1], at - i)]
+  }
   const LEAP = .42             // seconds from the spiral to the first point of a stroke
 
   // the lights that write
   const pens = {}
-  for (const [pen, from, takes, grid] of SIGN) {
+  for (const [pen, from, takes, grid] of strokes) {
     const pts = grid.map(sign)
     const stroke = t => {
       const k = ease((t - from) / takes)
-      const [x, y] = pts.length === 4 ? bezier(...pts, k) : [mix(pts[0][0], pts[1][0], k), mix(pts[0][1], pts[1][1], k)]
+      const [x, y] = pts.length === 4 ? bezier(...pts, k) : along(pts, k)
       return [x, y, t, 1]
     }
     const written = sampled(stroke, from, from + takes, 1 / 120)
@@ -161,7 +180,7 @@ function choreograph(w, h, { sign: spot, star, room } = {}) {
   }
 
   // the rest only climb
-  for (let i = 0; i < 22; i++) {
+  for (let i = 0; i < 22 + more; i++) {
     if ([1, 3, 5, 7, 9, 11, 13, 16].includes(i)) continue
     const way = sampled(climb(i), 0, 3).filter(p => p[3] > 0)
     paths.push({ pts: way, tail: TAIL })
@@ -204,7 +223,7 @@ function headAt(way, t) {
   return [mix(a[0], b[0], k), mix(a[1], b[1], k), mix(a[3], b[3], k)]
 }
 
-export function createLights(canvas, { width, height, dpr = 1, dark = false, aim }) {
+export function createLights(canvas, { width, height, dpr = 1, dark = false, aim, strokes, power = 0 }) {
   canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr)
   const gl = canvas.getContext('webgl', { alpha: !dark, antialias: false, depth: false, premultipliedAlpha: true, powerPreference: 'high-performance' })
   if (!gl) throw new Error('no WebGL')
@@ -221,6 +240,7 @@ export function createLights(canvas, { width, height, dpr = 1, dark = false, aim
     const [teal, sun, coral] = COLORS[dark ? 'dark' : 'light']
     gl.uniform3fv(at('teal'), teal); gl.uniform3fv(at('sun'), sun); gl.uniform3fv(at('coral'), coral)
     gl.uniform2f(at('page'), width, height); gl.uniform1f(at('paper'), dark ? 0 : 1)
+    gl.uniform1f(at('power'), 1 + power * .7); gl.uniform1f(at('dense'), Math.min(1, Math.max(0, ((strokes?.length || 6) - 6) / 8)))
     gl.uniform1f(at('dpr'), dpr); gl.uniform1f(at('size'), 64)
     return { p, now: at('now'), fade: at('fade') }
   }
@@ -228,7 +248,7 @@ export function createLights(canvas, { width, height, dpr = 1, dark = false, aim
   let heads, count, spots
   const lines = gl.createBuffer(), points = gl.createBuffer()
   const aimAt = spot => {
-    const show = choreograph(width, height, spot), strip = mesh(show.paths)
+    const show = choreograph(width, height, spot, strokes && strokesOf(strokes), Math.round(power * 16)), strip = mesh(show.paths)
     heads = show.heads; count = strip.length / 8; spots = new Float32Array(heads.length * 3)
     gl.bindBuffer(gl.ARRAY_BUFFER, lines); gl.bufferData(gl.ARRAY_BUFFER, strip, gl.STATIC_DRAW)
     gl.bindBuffer(gl.ARRAY_BUFFER, points); gl.bufferData(gl.ARRAY_BUFFER, spots.byteLength, gl.DYNAMIC_DRAW)
@@ -265,11 +285,11 @@ export function createLights(canvas, { width, height, dpr = 1, dark = false, aim
 }
 
 // The same promise as playFireworks: resolves to a function that ends the show
-export async function playLights(host, { dark = false, aim, onEnd, onSlow } = {}) {
+export async function playLights(host, { dark = false, aim, strokes, power, onEnd, onSlow } = {}) {
   const canvas = document.createElement('canvas')
   let spot = aim?.()
   const lights = createLights(canvas, {
-    width: host.clientWidth, height: host.clientHeight, dpr: Math.min(window.devicePixelRatio || 1, 1.5), dark, aim: spot,
+    width: host.clientWidth, height: host.clientHeight, dpr: sharpness(1.5), dark, aim: spot, strokes, power,
   })
   let raf = 0, over = false
   function stop() {
@@ -283,15 +303,14 @@ export async function playLights(host, { dark = false, aim, onEnd, onSlow } = {}
   lights.draw(0)
   host.append(canvas)
 
-  let last = 0, frames = 0, spent = 0, t = 0
+  const speed = pace(SLOW_FRAME, 30)
+  let last = 0, frames = 0, t = 0
   const tick = at => {
     const ms = last ? at - last : 16
     last = at
     if (document.hidden) { stop(); return }
-    if (++frames > 6 && frames <= 36) {
-      spent += ms
-      if (frames === 36 && spent / 30 > SLOW_FRAME) { onSlow?.(); stop(); return }
-    }
+    frames++
+    if (speed.slow(ms)) { onSlow?.(); stop(); return }
     t += Math.min(ms, 50) / 1000
     if (t >= LENGTH) { stop(); return }
     if (aim && t < SETTLED && frames % 6 === 0) {        // the weekly rank can still arrive and push the picture down

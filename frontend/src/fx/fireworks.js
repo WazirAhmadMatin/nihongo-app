@@ -4,8 +4,9 @@ import {
   HalfFloatType, Mesh, NoBlending, OrthographicCamera, PerspectiveCamera, PlaneGeometry, Scene, ShaderMaterial, Vector2, WebGLRenderer, WebGLRenderTarget,
 } from 'three'
 import { createFireworksBloomEffect } from './vendor/fireworksBloom'
+import { pace } from './capable'
 
-const SLOW_FRAME = 34          // ms; an average above this over the first frames ends the show
+const SLOW_FRAME = 45          // ms; slower than this over the first frames ends the show
 
 // Light can't show on a white page, so in the light theme the sparks are painted on it like ink:
 // how bright a spark is becomes how solid it is, and its colour is made deeper.
@@ -79,15 +80,13 @@ export async function playFireworks(host, { dark = false, onEnd, onSlow } = {}) 
   if (over || !host.isConnected) { stop(); return stop }
   host.append(renderer.domElement)
 
-  let last = 0, frames = 0, spent = 0
+  const speed = pace(SLOW_FRAME, 30)
+  let last = 0
   const tick = now => {
     const ms = last ? now - last : 16
     last = now
     if (document.hidden) { stop(); return }
-    if (++frames > 6 && frames <= 36) {
-      spent += ms
-      if (frames === 36 && spent / 30 > SLOW_FRAME) { onSlow?.(); stop(); return }
-    }
+    if (speed.slow(ms)) { onSlow?.(); stop(); return }
     fx.update(Math.min(ms, 50) / 1000)
     if (ink) ink.render(scene, camera)
     else renderer.render(scene, camera)

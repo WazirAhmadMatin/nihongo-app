@@ -1,8 +1,9 @@
 // The case board (grammar/Case.jsx) by lamplight: a warm lamp wanders over the cards, never far from the next clue,
 // and light runs along the red string to it. Only the part of the board on screen is drawn, 30 times a second at
 // most; it comes to rest after a while. One WebGL canvas draws two pictures: the string's light, which goes under
-// the cards, and the lamp's, which goes over them. Loaded only on phones that pass canFireworks().
-import { strike } from './capable'
+// the cards, and the lamp's, which goes over them. Loaded only on phones that pass canLights().
+import { onFinger } from './hand'
+import { pace, strike } from './capable'
 
 const RUNS = 25                // seconds until it rests; a touch or a scroll starts it again
 const FRAME = 1000 / 31
@@ -14,13 +15,14 @@ const VS = 'attribute vec2 corner; varying vec2 uv; void main() { uv = corner; g
 const FS = `
 precision highp float;
 varying vec2 uv;
-uniform vec2 size, pins[${PINS}]; uniform float top, now, count, over;
+uniform vec2 size, pins[${PINS}]; uniform float top, now, count, over; uniform vec3 hand;
 float rand(float n) { return fract(sin(n * 91.345) * 47453.545); }
 void main() {
   vec2 p = uv * size + vec2(0., top), next = pins[${PINS - 1}];
   vec3 c = vec3(0.);
   if (over > .5) {
     vec2 lamp = vec2(size.x * (.5 + .34 * sin(now * .37 + next.x)), next.y + 80. + sin(now * .53 + 1.) * 130.);
+    lamp = mix(lamp, hand.xy, hand.z);                      // held by the finger, then it swings back
     float d = length((p - lamp) * vec2(1., 1.15)), swing = .94 + .06 * sin(now * 5.1) * sin(now * 1.7);
     c = vec3(1., .74, .42) * (.4 * exp(-d * d / 21000.) + .1 * exp(-d * d / 90000.)) * swing;
     for (int i = 0; i < 9; i++) {                             // dust in the lamplight
@@ -61,7 +63,8 @@ export function lightBoard(board) {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW)
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0)
   const at = name => gl.getUniformLocation(program, name)
-  const size = at('size'), top = at('top'), clock = at('now'), count = at('count'), over = at('over'), pinsAt = at('pins')
+  const size = at('size'), top = at('top'), clock = at('now'), count = at('count'), over = at('over'), pinsAt = at('pins'), handAt = at('hand')
+  const finger = [0, 0, 0], hold = { x: 0, y: 0, power: 0 }  // where the lamp is held, and where the finger is
 
   const layers = ['', 'is-over'].map(name => {
     const canvas = document.createElement('canvas')
@@ -69,7 +72,8 @@ export function lightBoard(board) {
     return { canvas, to: canvas.getContext('2d') }
   })
   board.prepend(layers[0].canvas); board.append(layers[1].canvas)
-  let w = 0, h = 0, pw = 0, ph = 0, tall = 0, raf = 0, last = 0, t = 0, left = RUNS, frames = 0, spent = 0, seen = true, over_ = false
+  let w = 0, h = 0, pw = 0, ph = 0, tall = 0, raf = 0, last = 0, t = 0, left = RUNS, seen = true, over_ = false
+  const speed = pace(SLOW_FRAME, 40)
 
   function measure() {
     const o = board.getBoundingClientRect()
@@ -101,14 +105,25 @@ export function lightBoard(board) {
     const ms = last ? now - last : FRAME
     if (ms < FRAME - 4) return
     last = now
-    if (++frames > 6 && frames <= 46) { spent += ms; if (frames === 46 && spent / 40 > SLOW_FRAME) { strike(); end(); return } }
+    if (speed.slow(ms)) { strike(); end(); return }
     const s = Math.min(ms, 100) / 1000
     left -= s
     t += s * Math.min(1, Math.max(0, left / 2))
+    hold.power = Math.max(0, hold.power - s * .5)
+    const k = 1 - Math.exp(-s * 7), pull = Math.min(1, hold.power * 1.6)
+    finger[0] += (hold.x - finger[0]) * k; finger[1] += (hold.y - finger[1]) * k; finger[2] += (pull * .92 - finger[2]) * k
+    gl.uniform3fv(handAt, finger)
     draw()
     if (left <= 0) stop()
   }
   const wake = () => { left = RUNS; start() }
+  const offFinger = onFinger((x, y) => {
+    const r = board.getBoundingClientRect()
+    if (y < r.top || y > r.bottom) return
+    hold.x = x - r.left; hold.y = y - r.top; hold.power = 1
+    if (finger[2] < .05) { finger[0] = hold.x; finger[1] = hold.y }
+    wake()
+  })
   const visible = () => (document.hidden ? stop() : start())
   const eye = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) start(); else stop() })
   const wide = new ResizeObserver(() => { if (board.clientWidth !== w || board.clientHeight !== tall) { measure(); left = Math.max(left, 3); start() } })
@@ -116,7 +131,7 @@ export function lightBoard(board) {
     if (over_) return
     over_ = true; stop()
     layers.forEach(x => x.canvas.remove())
-    eye.disconnect(); wide.disconnect()
+    offFinger(); eye.disconnect(); wide.disconnect()
     document.removeEventListener('visibilitychange', visible)
     window.removeEventListener('pointerdown', wake); window.removeEventListener('scroll', wake)
     gl.getExtension('WEBGL_lose_context')?.loseContext()
