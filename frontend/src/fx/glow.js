@@ -91,9 +91,11 @@ function open() {
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW)
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0)
     gl.enable(gl.BLEND)
-    canvas.className = 'glow'
-    canvas.setAttribute('aria-hidden', 'true')
-    pane = { canvas, gl, programs, lights: [], raf: 0, el: null }
+    const room = document.createElement('div')               // cuts it at the edges of the page, which would otherwise shift sideways
+    room.className = 'glow'
+    room.setAttribute('aria-hidden', 'true')
+    room.append(canvas)
+    pane = { canvas, room, gl, programs, lights: [], raf: 0, el: null }
   } catch { lost = true }
   return pane
 }
@@ -103,7 +105,7 @@ function stop() {
   if (!pane) return
   cancelAnimationFrame(pane.raf)
   pane.raf = 0; pane.lights = []; pane.el = null
-  pane.canvas.remove()
+  pane.room.remove()
 }
 
 // Lay the canvas over the element (in the page, so it scrolls with it)
@@ -121,7 +123,7 @@ function lay(el) {
   })
   gl.clearColor(0, 0, 0, dark ? 1 : 0)
   gl.blendFunc(gl.ONE, dark ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA)
-  if (!canvas.isConnected) document.body.append(canvas)
+  if (!pane.room.isConnected) document.body.append(pane.room)
 }
 
 export function drawAt(t) {
