@@ -2,9 +2,11 @@
 // Words you got right lately hang in it as signs, so the town fills up as you learn.
 // Light theme is a sunny morning street with sakura; dark is the same street at night,
 // lanterns lit. The colours come from CSS (home.css), so one drawing serves both.
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useT } from '../i18n'
 import { wordLink } from '../lookup'
+import { canFireworks } from '../fx/capable'
+import '../fx/fx.css'
 
 // where signs hang (percent of the picture), nearest first
 const SLOTS = [
@@ -119,6 +121,18 @@ export function TownArt() {
   )
 }
 
+// Moving light over the drawing, on strong phones only; it waits until the page itself is ready
+function TownLight() {
+  const host = useRef(null)
+  useEffect(() => {
+    if (!canFireworks()) return
+    let gone = false, off
+    const later = setTimeout(() => import('../fx/townLight').then(m => { if (!gone) off = m.lightTown(host.current) }).catch(() => {}), 1200)
+    return () => { gone = true; clearTimeout(later); off?.() }
+  }, [])
+  return <div className="town-light" ref={host} aria-hidden="true" />
+}
+
 export default function Town({ words = [], children }) {
   const { lang } = useT()
   const shown = words.slice(0, SLOTS.length)
@@ -138,6 +152,7 @@ export default function Town({ words = [], children }) {
   return (
     <div className="town">
       <TownArt />
+      <TownLight />
       <div className="town-signs" ref={signs}>
         {slots.map((p, i) => {
           const w = shown[i]

@@ -22,6 +22,7 @@
 .lt-part rt { color: var(--hint); font: 500 .48em var(--ui); }
 .is-next > p { color: var(--hint); }
 .is-faint > p { max-height: 2.25em; overflow: hidden; color: var(--hint); filter: blur(4px); opacity: .4; user-select: none; -webkit-user-select: none; }
+.lt-part { position: relative; }        /* holds its drifting ink (fx/mist.js) */
 .lt-g { display: inline; margin: 0; padding: 0 1px; border: 0; background: linear-gradient(var(--accent), var(--accent)) 0 100% / 100% 2px no-repeat; color: inherit; font: inherit; line-height: inherit; cursor: pointer; }
 .lt-g:active { background-color: var(--accent-soft); }
 .lt-gap { margin: 0 2px; padding: 2px 0; border-radius: 6px 6px 0 0; background: var(--sun-soft); box-shadow: inset 0 -2.5px var(--sun); }
