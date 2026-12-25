@@ -262,7 +262,7 @@ export default function QuizEnd({ summary, rewards, onAgain, onReset, onRescueNe
 
   return (
     <div className={`screen reveal ${s.pct >= 60 ? 'is-win' : 'is-lose'}`}>
-      {s.pct >= 60 && (s.pct >= 80 ? <BigWin count={48} /> : <Confetti count={26} />)}
+      {s.pct >= 60 && (s.pct >= 80 ? <BigWin count={48} show="lights" /> : <Confetti count={26} />)}
       {s.total > 0 && <ResultTicket s={s} hearts={hearts} level={level} onShare={() => shareScore(s, t)} />}
       <div className="reveal-hero is-small">
         <ResultCat win={s.pct >= 60} mood={mood} />
