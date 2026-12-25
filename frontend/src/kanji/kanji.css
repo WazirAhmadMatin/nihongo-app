@@ -238,7 +238,7 @@
 .k-score { font-weight: 700; color: var(--ok); }
 .k-choices-big .choice .row-main { font-size: 30px; }
 .k-build { display: grid; gap: 16px; justify-items: center; }
-.k-build-slots { display: flex; gap: 8px; }
+.k-build-slots { display: flex; gap: 8px; border-radius: 12px; direction: ltr; }     /* a Japanese word, in Persian too */
 .k-slot { width: 58px; height: 58px; border-radius: 14px; border: 2px dashed var(--edge-soft); display: grid; place-items: center; font-size: 32px; }
 .k-slot.is-full { border-style: solid; border-color: var(--accent); background: var(--accent-soft); animation: k-rise .25s both; }
 .k-slot.is-shown { border-color: var(--danger); background: var(--sakura-soft); }

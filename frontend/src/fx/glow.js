@@ -10,9 +10,10 @@ const ROOM = 26                // px around the element for the glow
 const POINTS = 17              // of a stroke's line
 const SLOW_FRAME = 50          // ms: too slow, no more of these until the app is opened again
 
+// `place` must not be the name of a uniform below: Chrome on Android then refuses the whole program, a computer doesn't
 const VS = `
-attribute vec2 corner; uniform vec4 box; uniform vec2 page; varying vec2 at;
-void main() { at = mix(box.xy, box.zw, corner); gl_Position = vec4(at.x / page.x * 2. - 1., 1. - at.y / page.y * 2., 0., 1.); }`
+attribute vec2 place; uniform vec4 box; uniform vec2 page; varying vec2 at;
+void main() { at = mix(box.xy, box.zw, place); gl_Position = vec4(at.x / page.x * 2. - 1., 1. - at.y / page.y * 2., 0., 1.); }`
 
 // The same rule as in lightTrails.js: on a dark page light is added, on a white one it is painted like ink
 const HEAD = `
@@ -134,27 +135,29 @@ const ROSE = { dark: [[1, .36, .45], [1, .62, .7]], light: [[.93, .22, .36], [1,
 const isDark = () => document.documentElement.dataset.theme === 'dark'
 
 let pane = null                // the shared canvas and its programs
-let lost = false
+let lost = false, breaks = 0
+const faults = []              // what this phone refused, for the owner's page
 
 function open() {
   if (pane || lost) return pane
   const canvas = document.createElement('canvas')
   const gl = canvas.getContext('webgl', { alpha: true, antialias: false, depth: false, premultipliedAlpha: true })
-  if (!gl) { lost = true; return null }
-  canvas.addEventListener('webglcontextlost', () => { stop(); pane = null; lost = true })
-  const make = fs => {
+  if (!gl) { faults.push('no canvas'); lost = true; return null }
+  // a phone takes the canvas away while another app is open: the next tap makes a new one
+  canvas.addEventListener('webglcontextlost', () => { if (pane?.canvas === canvas) { stop(); pane = null } lost = ++breaks > 5 })
+  const make = (name, fs) => {
     const p = gl.createProgram()
     for (const [type, code] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, fs]]) {
       const s = gl.createShader(type)
       gl.shaderSource(s, code); gl.compileShader(s); gl.attachShader(p, s)
     }
-    gl.bindAttribLocation(p, 0, 'corner'); gl.linkProgram(p)
-    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) || 'shader')
+    gl.bindAttribLocation(p, 0, 'place'); gl.linkProgram(p)
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { if (!gl.isContextLost()) faults.push(`${name}: ${gl.getProgramInfoLog(p) || 'refused'}`); return null }       // the others still work
     const seen = {}
     return { p, at: name => (name in seen ? seen[name] : (seen[name] = gl.getUniformLocation(p, name))) }
   }
   try {
-    const programs = { around: make(AROUND), along: make(ALONG), voice: make(VOICE), stain: make(STAIN), rise: make(RISE) }
+    const programs = { around: make('around', AROUND), along: make('along', ALONG), voice: make('voice', VOICE), stain: make('stain', STAIN), rise: make('rise', RISE) }
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW)
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0)
@@ -164,10 +167,11 @@ function open() {
     room.setAttribute('aria-hidden', 'true')
     room.append(canvas)
     pane = { canvas, room, gl, programs, lights: [], raf: 0, els: [] }
-  } catch { lost = true }
+  } catch (e) { faults.push(e.message); lost = true }
   return pane
 }
 export const warm = () => { open() }
+export const trouble = () => { open(); return faults.join('; ') }
 
 function stop() {
   if (!pane) return
@@ -203,7 +207,7 @@ export function drawAt(t) {
   const { gl, programs, w, h, dark } = pane
   gl.clear(gl.COLOR_BUFFER_BIT)
   for (const { kind, from, box, set } of pane.lights) {
-    if (t < from) continue
+    if (t < from || !programs[kind]) continue
     const { p, at } = programs[kind]
     gl.useProgram(p)
     gl.uniform4fv(at('box'), box); gl.uniform2f(at('page'), w, h)
@@ -344,7 +348,7 @@ export function along(el, lines, whole) {
 
 // Waves around the button while its voice plays. Returns how to end them: they fade in a moment.
 export function voice(el) {
-  if (lost || !open()) return () => {}
+  if (lost || !open() || (pane.raf && pane.lights.some(l => l.kind !== 'voice'))) return () => {}       // the word is said right after the answer: its light goes first
   stop(); lay(el)
   const { w, h } = pane, style = getComputedStyle(el), corner = Math.min(parseFloat(style.borderTopLeftRadius) || 0, h / 2 - ROOM, w / 2 - ROOM)
   let ends = Infinity

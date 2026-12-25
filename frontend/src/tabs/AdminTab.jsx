@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { api } from '../api'
 import Loading from '../Loading'
 import { forgive, lightsReport } from '../fx/capable'
+import { lightsTrouble } from '../fx/spark'
 
 const pct = v => (v == null ? '–' : `${Math.round(v * 100)}%`)
 const short = d => { const [, m, day] = d.split('-'); return `${+m}/${+day}` }
@@ -75,10 +76,13 @@ export default function AdminTab() {
 // Does this very phone get the light effects, and if not, why
 function Lights() {
   const [r, setR] = useState(lightsReport)
+  const [bad, setBad] = useState('')
+  useEffect(() => { if (!r.why) lightsTrouble().then(setBad) }, [r])
   return (
     <Card title="Light effects on this phone">
       <p style={{ margin: 0 }}><b>{r.why ? 'Off' : 'On'}</b>{r.why ? `: ${r.why}` : r.fireworks ? ', fireworks too' : r.slow ? ', the 3D fireworks ran slowly and rest for a week' : ', without the 3D fireworks'}</p>
       <p className="note" dir="ltr">{r.facts}</p>
+      {bad && <p className="note" dir="ltr">This phone refused: {bad}</p>}
       {(r.slow || /slowly/.test(r.why)) && <button className="btn-plain" style={{ marginTop: 10 }} onClick={() => { forgive(); setR(lightsReport()) }}>Try them again</button>}
     </Card>
   )

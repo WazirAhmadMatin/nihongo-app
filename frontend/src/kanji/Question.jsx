@@ -1,9 +1,10 @@
 // One kanji question (any type from backend/kanji.py), answered here, then feedback.
 // onAnswer(correct) is called once; onNext() when the learner moves on.
 // auto: speed rounds move on by themselves a moment after the answer (no feedback card).
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useT, textDir } from '../i18n'
 import QuizQuestionButton from '../quiz/QuizQuestionButton'
+import { glowRight, glowWrong, warmGlow } from '../fx/spark'
 import { StrokeAnimator, TracePad } from './Strokes'
 
 export function Mark({ text, ch }) {
@@ -121,30 +122,32 @@ export default function Question({ q, s, lang, onAnswer, onNext, nextLabel, auto
 // Word builder: tap tiles in order; a wrong tile shakes and costs the round.
 function Builder({ q, s, onDone }) {
   const [got, setGot] = useState([])             // indexes of tiles used
+  const slots = useRef(null)
+  useEffect(warmGlow, [])
   const [bad, setBad] = useState(null)
   const [over, setOver] = useState(false)
-  function tap(i) {
+  function tap(i, tile) {
     if (over || got.includes(i)) return
     const want = q.target[got.length]
     if (q.tiles[i] !== want) {
-      setBad(i); setOver(true); onDone(false)
+      glowWrong(tile); setBad(i); setOver(true); onDone(false)
       return
     }
     const next = [...got, i]
     setGot(next)
     window.Telegram?.WebApp?.HapticFeedback?.impactOccurred?.('light')
-    if (next.length === q.target.length) { setOver(true); onDone(true) }
+    if (next.length === q.target.length) { glowRight(slots.current); setOver(true); onDone(true) }
   }
   const shown = over ? q.target : got.map(i => q.tiles[i])
   return (
     <div className="k-build">
-      <div className="k-build-slots jp" lang="ja">
+      <div ref={slots} className="k-build-slots jp" lang="ja">
         {q.target.map((_, i) => <span key={i} className={`k-slot ${shown[i] ? 'is-full' : ''} ${over && bad != null ? 'is-shown' : ''}`}>{shown[i] || ''}</span>)}
       </div>
       <div className="k-build-tiles jp" lang="ja">
         {q.tiles.map((t, i) => (
           <button key={i} className={`k-tile ${got.includes(i) ? 'is-used' : ''} ${bad === i ? 'is-bad' : ''}`}
-            disabled={over || got.includes(i)} onClick={() => tap(i)}>{t}</button>
+            disabled={over || got.includes(i)} onClick={e => tap(i, e.currentTarget)}>{t}</button>
         ))}
       </div>
       {!over && got.length > 0 && <button className="btn-text" onClick={() => setGot([])}>{s.again}</button>}
@@ -161,15 +164,16 @@ function Match({ q, lang, onDone }) {
   const [over, setOver] = useState(false)
   const left = useMemo(() => q.pairs.map(p => p.kanji), [q])
   const right = useMemo(() => q.order.map(k => q.pairs.find(p => p.kanji === k)), [q])
-  function tapRight(p) {
+  useEffect(warmGlow, [])
+  function tapRight(p, cell) {
     if (over || !sel || done.includes(p.kanji)) return
     if (p.kanji === sel) {
       const next = [...done, sel]
-      setDone(next); setSel(null)
+      setDone(next); setSel(null); glowRight(cell)
       window.Telegram?.WebApp?.HapticFeedback?.impactOccurred?.('light')
       if (next.length === left.length) { setOver(true); onDone(miss === 0) }
     } else {
-      setFlash(p.kanji); setTimeout(() => setFlash(null), 400)
+      glowWrong(cell); setFlash(p.kanji); setTimeout(() => setFlash(null), 400)
       const m = miss + 1
       setMiss(m); setSel(null)
       if (m >= 2) { setOver(true); setDone(left); onDone(false) }
@@ -183,7 +187,7 @@ function Match({ q, lang, onDone }) {
       </div>
       <div className="k-match-col">
         {right.map(p => <button key={p.kanji} className={`k-mcell k-mmean ${done.includes(p.kanji) ? 'is-done' : ''} ${flash === p.kanji ? 'is-bad' : ''}`}
-          dir="auto" disabled={over || done.includes(p.kanji)} onClick={() => tapRight(p)}>
+          dir="auto" disabled={over || done.includes(p.kanji)} onClick={e => tapRight(p, e.currentTarget)}>
           {lang === 'fa' ? p.fa : p.en}{over && <small className="jp" lang="ja"> {p.kanji}</small>}</button>)}
       </div>
     </div>

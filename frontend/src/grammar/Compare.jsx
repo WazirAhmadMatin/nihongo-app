@@ -6,6 +6,7 @@ import { m as motion } from 'motion/react'
 import { useT } from '../i18n'
 import { useBack } from '../hooks/useTelegram'
 import Icon from '../Icon'
+import { useAnswerLight } from '../fx/spark'
 import { shuffle } from '../kana/quiz'
 import Cards from './Cards'
 import Jp from './Jp'
@@ -111,6 +112,13 @@ function Examples({ look, pair, points, voice, onDone }) {
   </>
 }
 
+const LOOK = { idle: '', correct: 'is-ok', reveal: 'is-ok', wrong: 'is-no', off: 'is-off' }
+function Pick({ y, state, disabled, onClick }) {
+  const { ref, touch } = useAnswerLight(state), word = wordOf(y)
+  return <button ref={ref} type="button" disabled={disabled} onClick={e => { touch(e); onClick() }}
+    className={`${word.map(([a]) => a).join('').length > 6 ? 'is-long' : ''} ${LOOK[state]}`}><Jp segs={word} /></button>
+}
+
 function Try({ x, pair, voice, onPicked, onNext }) {
   const { lang } = useT()
   const s = GS[lang] || GS.en
@@ -134,8 +142,8 @@ function Try({ x, pair, voice, onPicked, onNext }) {
         <p className="cs-mean" dir={dir}>{own(x.try, lang)}</p>
       </motion.section>
       <div className={`cs-pick ${pair.length > 2 ? 'is-three' : ''}`} dir="ltr">
-        {pair.map(y => <button key={y.id} type="button" disabled={answered} onClick={() => pick(y)}
-          className={`${wordOf(y).map(([a]) => a).join('').length > 6 ? 'is-long' : ''} ${!answered ? '' : y.id === x.id ? 'is-ok' : y.id === picked ? 'is-no' : 'is-off'}`}><Jp segs={wordOf(y)} /></button>)}
+        {pair.map(y => <Pick key={y.id} y={y} disabled={answered} onClick={() => pick(y)}
+          state={!answered ? 'idle' : y.id === x.id ? (right ? 'correct' : 'reveal') : y.id === picked ? 'wrong' : 'off'} />)}
       </div>
       <div ref={why} className="pg-told cs-why" role="status">{answered && <>
         <b className={right ? 'ok' : 'no'}>{right ? s.right : s.wrong}</b>
