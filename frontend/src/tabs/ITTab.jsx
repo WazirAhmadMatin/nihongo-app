@@ -452,7 +452,7 @@ export default function ITTab() {
         <h1 className="it-title jp" lang="ja">しごとの日本語・IT</h1>
         <p className="it-sub">{s.lede}</p>
         <div className="progress" aria-hidden="true"><div style={{ width: `${100 * o.missions_done / total}%` }} /></div>
-        <p className="note">{s.done(num(o.missions_done), num(total))} · {s.counts(o.counts)}</p>
+        <p className="note">{s.done(num(o.missions_done), num(total))} · {s.counts(Object.fromEntries(Object.entries(o.counts).map(([k, n]) => [k, num(n)])))}</p>
         {first && <button className="btn it-go" onClick={() => open(first.id)}>
           {o.missions_done ? s.cont : s.begin} · {num(Number(first.id.slice(1)))}. <span className="jp" lang="ja">{first.title}</span></button>}
       </section>

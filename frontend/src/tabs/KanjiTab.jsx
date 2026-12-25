@@ -15,6 +15,7 @@ import TownMap from '../kanji/TownMap'
 import WordVoice from '../WordVoice'
 import { stopAllSounds } from '../sounds'
 import { HeartRow } from '../quiz/Hearts'
+import { useOpenLevels } from '../levels'
 import BigWin, { warmFireworks } from '../fx/BigWin'
 import { StrokeAnimator, TracePad } from '../kanji/Strokes'
 import Question, { Mark } from '../kanji/Question'
@@ -482,7 +483,8 @@ function MapGrid({ o, level, onOpen }) {
 // ── The kanji page (a sheet over the screen) ────────────────────────────────────
 export function KanjiPage({ ch, onClose, onOpen, onPractice, backTo, prev, onBack }) {
   const [s, lang] = useS()
-  const { num } = useT()
+  const { num, t: tr, serverMsg } = useT()
+  const openLevels = useOpenLevels()
   const [d, setD] = useState(null)
   const [err, setErr] = useState(null)
   const [tab, setTab] = useState('all')
@@ -579,8 +581,11 @@ export function KanjiPage({ ch, onClose, onOpen, onPractice, backTo, prev, onBac
                   <span className="k-w-mean" dir="auto">{meaningOf(w, lang)}</span>
                   <span className="lv" style={{ '--lv': `var(--${w.level})` }}>{w.level}</span>
                   <WordVoice word={w} label={s.listen} />
-                  <button className="chip" disabled={w.in_cards || added[w.id]} onClick={() => api.addReview(w.id).then(() => setAdded(a => ({ ...a, [w.id]: 1 }))).catch(() => {})}>
-                    {w.in_cards || added[w.id] ? s.inReview : s.addReview}</button>
+                  {/* a word of a level that isn't open yet can't be added: the button says so instead of doing nothing */}
+                  {w.in_cards || added[w.id] || openLevels.includes(w.level)
+                    ? <button className="chip" disabled={w.in_cards || added[w.id]} onClick={() => api.addReview(w.id).then(() => setAdded(a => ({ ...a, [w.id]: 1 }))).catch(e => alert(serverMsg(e.message)))}>
+                        {w.in_cards || added[w.id] ? s.inReview : s.addReview}</button>
+                    : <button className="chip" disabled>{tr('lockedLevel')}</button>}
                 </li>
               ))}
             </ul>
