@@ -203,7 +203,8 @@ class KanjiQuizFinishRequest(BaseModel):
     section: str
     scope: str
     correct: int
-    total: int
+    total: int                      # questions asked
+    answered: Optional[int] = None  # fewer when time or hearts ran out (None: an older app, all of them)
 
 
 class MyWordRequest(BaseModel):
@@ -798,7 +799,7 @@ def kanji_quiz_answer(req: KanjiQuizAnswerRequest, uid: int = Depends(me)):
 
 @app.post("/kanji/quiz/finish")
 def kanji_quiz_finish(req: KanjiQuizFinishRequest, uid: int = Depends(me)):
-    res = kanji.finish_quiz(uid, req.section, req.scope, req.correct, req.total)
+    res = kanji.finish_quiz(uid, req.section, req.scope, req.correct, req.total, req.answered)
     res["paw"] = rewards.paw_of(uid)
     return res
 
@@ -1070,6 +1071,7 @@ def quiz_start(req: QuizStartRequest, uid: int = Depends(me)):
     else:
         order = quiz_order(ids + points, history, total, req.missed_only, wrong)
     ids += points
+    total = min(total, len(order))            # few words to ask: a shorter quiz, not the same word again and again
     q = {"mode": req.mode, "lang": userdb.lang_of(userdb.get_user(uid)), "pool": ids, "total": total,
          "order": order, "time_limit": max(0, min(req.time_limit or 0, 300)),
          "done": 0, "correct": 0, "streak": 0, "seen": [], "history": [],

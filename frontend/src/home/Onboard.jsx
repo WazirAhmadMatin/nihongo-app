@@ -173,7 +173,7 @@ function MiniLesson({ onNext, kanaFirst }) {
       setPicked(c)
       setRight(r => ({ ...r, [w.id]: ok }))
       window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred?.(ok ? 'success' : 'error')
-      setTimeout(() => setI(i + 1), ok ? 700 : 1500)
+      setTimeout(() => { setPicked(null); setI(i + 1) }, ok ? 700 : 1500)      // together, or the next word shows its answer for a moment
     }
     return (
       <>

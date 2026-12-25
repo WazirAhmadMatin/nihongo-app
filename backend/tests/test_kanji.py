@@ -160,6 +160,28 @@ def test_quiz_answer_costs_a_heart_and_finish_records_level_test(client, user):
     assert [lv["test"] for lv in o["levels"] if lv["level"] == "N5"] == [85]
 
 
+def test_a_test_that_ends_early_counts_every_question(client, user):
+    """Time or hearts ran out after 10 of 20: ten right is half, not 100%"""
+    _, h = user
+    done = lambda **k: client.post("/kanji/quiz/finish", json={"section": "mixed", "scope": "N5", "total": 20, **k}, headers=h).json()
+    studied = lambda: sum(d["reviews"] for d in client.get("/stats", headers=h).json()["heatmap"])
+    r = done(correct=0, answered=0)                              # nothing answered: not a try, not study
+    assert r["pct"] == 0 and r["paw_earned"] == 0 and studied() == 0
+    tests = lambda: [lv["test"] for lv in client.get("/kanji", headers=h).json()["levels"] if lv["level"] == "N5"]
+    assert tests() == [None]
+    r = done(correct=10, answered=10)
+    assert (r["pct"], r["correct"], r["total"], r["test"]["passed"]) == (50, 10, 20, False)
+    assert studied() == 10 and tests() == [50]
+
+
+def test_a_wrong_scope_does_not_break_the_kanji_page(client, user):
+    _, h = user
+    for scope in ("m", "mzz", "m²"):
+        r = client.post("/kanji/quiz/finish", json={"section": "mixed", "scope": scope, "correct": 9, "total": 10}, headers=h)
+        assert r.status_code == 200 and r.json()["test"] is None
+    assert client.get("/kanji", headers=h).status_code == 200
+
+
 def test_unknown_quiz_and_empty_learned(client, user):
     _, h = user
     assert client.post("/kanji/quiz", json={"section": "nope"}, headers=h).status_code == 400

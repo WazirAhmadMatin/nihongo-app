@@ -154,8 +154,8 @@ function Lesson({ id, onNext, onLeave, onClue, onSaved, leaveLabel }) {
     <button className="btn" onClick={() => save(score)}>{s.retry}</button></div>
   if (phase === 'done') return (
     <div className="k-done">
-      <BigWin />
-      <CatSprite name="dance" size={140} />
+      {/* fireworks only when at least half was right: the rest comes back in the reviews */}
+      {result.correct * 2 >= result.total ? <><BigWin /><CatSprite name="dance" size={140} /></> : <CatSprite name="wave" size={140} />}
       <h2 className="it-title">{s.done}</h2>
       <p className="g-score">{s.score(num(result.correct), num(result.total))}</p>
       {result.opened && <p><b>{s.opened(result.opened)}</b></p>}

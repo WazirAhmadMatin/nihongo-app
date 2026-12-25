@@ -254,7 +254,7 @@ def overview(uid: int) -> dict:
             "levels": levels, "order": "".join(ORDER), "states": states,
             "lv": "".join({"Other": "0"}.get(K[ch]["lv"], K[ch]["lv"][-1:]) for ch in ORDER), "total": len(ORDER),
             "milestone": milestone if milestone and tests.get(f"m{milestone}") is None else None,
-            "milestones_passed": sorted(int(k[1:]) for k in tests if k.startswith("m") and tests[k] >= PASS_PCT),
+            "milestones_passed": sorted(int(k[1:]) for k in tests if k[0] == "m" and k[1:].isdecimal() and tests[k] >= PASS_PCT),
             "tests": tests, "units": UNITS, "week": _week(cards, day, user.get("tz") or userdb.DEFAULT_TZ),
             # the sky chart's labels: meaning and strokes of every kanji met so far, and the next lesson's
             "sky": {ch: [K[ch]["kw"], K[ch]["fa"], K[ch].get("s") or 0] for ch in [*cards, *nxt] if ch in K}}
@@ -689,19 +689,25 @@ def cards(uid: int, scope: str, count: int = 20) -> dict:
     return {"cards": out, "scope": scope}
 
 
-def finish_quiz(uid: int, section: str, scope: str, correct: int, total: int) -> dict:
+def finish_quiz(uid: int, section: str, scope: str, correct: int, total: int, answered: int | None = None) -> dict:
+    """total: the questions asked. answered: fewer when time or hearts ran out; the rest count as not right,
+    and only what was answered counts as study."""
     total = max(1, min(int(total), 40))
-    correct = max(0, min(int(correct), total))
+    answered = total if answered is None else max(0, min(int(answered), total))
+    correct = max(0, min(int(correct), answered))
     pct = round(100 * correct / total)
     day = _today(uid)
     test = None
     with conn() as c:
-        if section in ("mixed", "jlpt") and (scope in LEVELS or scope.startswith("m")) and total >= 10:
+        if section in ("mixed", "jlpt") and (scope in LEVELS or re.fullmatch(r"m[0-9]+", scope)) and total >= 10:
             key = f"kanji_test:{scope}"
             best = max(pct, _counter(c, uid, key, -1))
-            _set(c, uid, key, best)
+            if answered:                                     # nothing answered: not a try
+                _set(c, uid, key, best)
             test = {"scope": scope, "pct": pct, "best": best, "passed": pct >= PASS_PCT}
-        _study(c, uid, day, total, correct)
+        if not answered:
+            return {"pct": pct, "correct": 0, "total": total, "test": test, "paw_earned": 0}
+        _study(c, uid, day, answered, correct)
         import rewards
         paw = max(1, correct // 2)
         rewards._paw(c, uid, f"kanjiquiz:{day.isoformat()}:{_counter(c, uid, 'kanji_quizzes')}", paw)

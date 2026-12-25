@@ -48,3 +48,14 @@ def test_practice_now_quizzes_the_word_and_its_neighbours(client, user):
     assert q["quiz_total"] == 6 and w["id"] in order and len(set(order)) == 6
     near = [vocab.BY_ID[i] for i in order if i != w["id"]]
     assert any(set("明日") & set(x["kanji"]) for x in near)
+
+
+def test_a_quiz_never_asks_the_same_word_again_to_fill_up(client, user):
+    """Two mistakes to fix: a quiz of two questions, not ten"""
+    uid, h = user
+    import userdb
+    words = [w["id"] for w in _n5(2)]
+    for wid in words:
+        userdb.record_quiz(uid, wid, False, "quiz:meaning")
+    q = client.post("/quiz/start", json={"missed_only": True, "total": 10}, headers=h).json()
+    assert q["quiz_total"] == 2 and sorted(userdb.load_quiz(uid)["order"]) == sorted(words)
