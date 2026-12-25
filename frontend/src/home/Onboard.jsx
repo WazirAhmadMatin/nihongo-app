@@ -128,7 +128,8 @@ function GoalStep({ goal, setGoal, exam, setExam, onNext }) {
 }
 
 // The first lesson: meet three words (see, hear), then a 3-question check that can't go badly
-// (a miss shows the answer and moves on), then "you know N Japanese words".
+// (a miss shows the answer and moves on), then "you know N Japanese words". With none right there is
+// no score and no 合格 cat: just that the three words come back in the first review.
 function MiniLesson({ onNext, kanaFirst }) {
   const { lang, num } = useT()
   const s = OB[lang]
@@ -192,9 +193,9 @@ function MiniLesson({ onNext, kanaFirst }) {
   const n = Object.values(right).filter(Boolean).length
   return (
     <div className="first-won">
-      <h1 className="ob-title">{n === 3 ? s.perfect3 : s.gotN(num(n))}</h1>
-      <CatSprite name="dance" size={190} className="ob-cat" />
-      <p className="first-banner">{s.knowN(num(n || 1))}</p>
+      <h1 className="ob-title">{n === 3 ? s.perfect3 : n ? s.gotN(num(n)) : s.got0}</h1>
+      <CatSprite name={n ? 'dance' : 'wave'} size={190} className="ob-cat" />
+      <p className="first-banner">{n ? s.knowN(num(n)) : s.know0}</p>
       <button className="btn" onClick={() => onNext(right)}>{s.keepGoing}</button>
     </div>
   )
