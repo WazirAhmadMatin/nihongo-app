@@ -78,13 +78,14 @@ void main() {
 const rgb = css => { const c = document.createElement('canvas').getContext('2d'); c.fillStyle = css; return [1, 3, 5].map(i => parseInt(c.fillStyle.slice(i, i + 2), 16) / 255) }
 const themed = name => rgb(getComputedStyle(document.documentElement).getPropertyValue(name).trim())
 
-let pane = null, lost = false
+let pane = null, lost = false, breaks = 0, fault = ''
 function open() {
   if (pane || lost) return pane
   const canvas = document.createElement('canvas')
   const gl = canvas.getContext('webgl', { alpha: true, antialias: false, depth: false, premultipliedAlpha: true })
-  if (!gl) { lost = true; return null }
-  canvas.addEventListener('webglcontextlost', () => { stop(); pane = null; lost = true })
+  if (!gl) { fault = 'no canvas'; lost = true; return null }
+  // a phone takes the canvas away while another app is open: the next tap makes a new one
+  canvas.addEventListener('webglcontextlost', () => { if (pane?.canvas === canvas) { stop(); pane = null } lost = ++breaks > 5 })
   const make = fs => {
     const p = gl.createProgram()
     for (const [type, code] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, fs]]) {
@@ -105,10 +106,11 @@ function open() {
     for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v)
     canvas.setAttribute('aria-hidden', 'true')
     pane = { canvas, gl, programs, raf: 0 }
-  } catch (e) { console.warn(e.message); lost = true }
+  } catch (e) { fault = e.message; lost = true }
   return pane
 }
 export const warm = () => { open() }
+export const trouble = () => { open(); return fault }
 
 function stop() {
   if (!pane) return

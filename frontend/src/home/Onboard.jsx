@@ -12,6 +12,7 @@ import { useFocus, useBack } from '../hooks/useTelegram'
 import { play, CAN } from '../WordVoice'
 import CatSprite, { preloadSprites } from '../CatSprite'
 import Icon from '../Icon'
+import QuizQuestionButton from '../quiz/QuizQuestionButton'
 import { OB } from './strings'
 import './onboard.css'
 
@@ -182,8 +183,8 @@ function MiniLesson({ onNext, kanaFirst }) {
         <div className="first-card"><div className="first-kanji jp" lang="ja">{big(w)}</div></div>
         <div className="ob-choices">
           {choices.map(c => (
-            <button key={c} className={`choice ${picked && c === meaning(w) ? 'correct' : ''} ${picked === c && c !== meaning(w) ? 'wrong' : ''}`}
-              onClick={() => pick(c)} disabled={!!picked}>{c}</button>
+            <QuizQuestionButton key={c} text={c} fa={lang === 'fa'} onClick={pick} disabled={!!picked}
+              state={!picked ? 'idle' : c === meaning(w) ? (c === picked ? 'correct' : 'reveal') : c === picked ? 'wrong' : 'idle'} />
           ))}
         </div>
         {picked && <CatSprite key={i} name={picked === meaning(w) ? 'jump' : 'oops'} once size={72} className="ob-cat" />}

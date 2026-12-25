@@ -19,6 +19,30 @@ export const glowTold = el => { row = 0; ask('told', el) }                     /
 export const glowRise = (el, what) => ask('rise', el, what)                    // sparks or hearts (see rise in glow.js)
 export function glowAlong(el, lines, whole) { if (glow) glow.along(el, lines, whole); else warmGlow() }
 
+// The light of an answer button that turns green or red. state: correct | wrong | reveal, anything else is no light.
+// On the button: ref, and touch(event) in its onClick, so that the ink opens where the finger was.
+export function useAnswerLight(state) {
+  const ref = useRef(null), tap = useRef(null)
+  useEffect(warmGlow, [])
+  useEffect(() => {
+    if (state === 'correct') glowRight(ref.current)
+    else if (state === 'wrong') glowWrong(ref.current, tap.current)
+    else if (state === 'reveal') glowTold(ref.current)
+  }, [state])
+  function touch(e) {
+    const r = e.currentTarget.getBoundingClientRect()
+    tap.current = e.detail ? [e.clientX - r.left, e.clientY - r.top] : null          // by keyboard: from the middle
+  }
+  return { ref, touch }
+}
+
+// For the owner's page: what this phone refused to draw, '' when all of it works
+export async function lightsTrouble() {
+  const all = [['light', () => import('./glow')], ['ink', () => import('./ink')]]
+  const found = await Promise.all(all.map(([name, get]) => get().then(m => m.trouble(), e => e.message).then(x => x && `${name}: ${x}`)))
+  return found.filter(Boolean).join('; ')
+}
+
 // Ink (ink.js): the reviewed card and the tapped tab
 let askedInk, ink
 export function warmInk() {
