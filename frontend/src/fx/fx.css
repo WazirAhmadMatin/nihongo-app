@@ -6,6 +6,8 @@
 /* A touch of light on one element (glow.js) */
 .glow { position: absolute; z-index: 20; pointer-events: none; }
 [data-theme="dark"] .glow { mix-blend-mode: screen; }
+/* Ink: the reviewed card, and the tapped tab (ink.js) */
+.fx-ink { position: fixed; z-index: 9; pointer-events: none; }
 /* Living light in Today's town (townLight.js), over the drawing and under the signs */
 .town-light { position: absolute; inset: 0; pointer-events: none; }
 .town-light canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; animation: town-light-in 1.2s ease-out both; }

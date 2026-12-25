@@ -9,6 +9,7 @@ import Jp from './Jp'
 import { haptic, own } from './Teach'
 import { GS, patternOf, titleOf } from './strings'
 import { useVoice } from './voice'
+import { useVoiceGlow } from '../fx/spark'
 import { useMist } from '../fx/useMist'
 import './letter.css'
 import './case.css'
@@ -29,6 +30,7 @@ export default function Novel({ level, go }) {
   const [fresh, setFresh] = useState(null)                  // the page just written
   const book = useRef(null)
   const voice = useVoice()
+  const wave = useVoiceGlow(voice.now === 0)
   const no = id => lessons.findIndex(x => x.id === id) + 1
   const page = id => book.current.querySelector(`[data-page="${id}"]`)
 
@@ -89,7 +91,7 @@ export default function Novel({ level, go }) {
       </div>
       {text && <section className="nv-means">
         <div className="nv-means-top"><b>{s.lesson(num(no(at)))}</b>
-          {voice.can && <button type="button" className={`icon-btn ${voice.now === 0 ? 'is-on' : ''}`} aria-label={s.hear}
+          {voice.can && <button ref={wave} type="button" className={`icon-btn ${voice.now === 0 ? 'is-on' : ''}`} aria-label={s.hear}
             onClick={() => { haptic('tap'); voice.play([{ snd: text.snd, jp: text.segs.map(x => x[0]).join('') }]) }}><Icon name="sound" size={20} /></button>}</div>
         <p dir={lang === 'fa' ? 'rtl' : 'ltr'}>{own(text, lang)}</p>
         <button type="button" className="nv-again" onClick={() => go(at)}>{s.againNo(num(no(at)))}</button>

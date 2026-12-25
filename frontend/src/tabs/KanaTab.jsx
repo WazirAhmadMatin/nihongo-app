@@ -8,6 +8,7 @@ import { useMe } from '../levels'
 import { visit } from '../visit'
 import { useFocus, useLeaveGuard, useBack, confirmLeave } from '../hooks/useTelegram'
 import Icon from '../Icon'
+import { useVoiceGlow } from '../fx/spark'
 import BigWin, { warmFireworks } from '../fx/BigWin'
 import QuizQuestionButton from '../quiz/QuizQuestionButton'
 import { StrokeAnimator, TracePad } from '../kanji/Strokes'
@@ -41,9 +42,9 @@ function Text({ t }) {
 }
 
 function SoundBtn({ id, onClick, big = false, label }) {
-  const playing = usePlaying()
+  const playing = usePlaying(), wave = useVoiceGlow(!!playing && playing === id)
   return (
-    <button type="button" className={`a-sound ${big ? 'is-big' : ''} ${playing && playing === id ? 'is-on' : ''}`}
+    <button ref={wave} type="button" className={`a-sound ${big ? 'is-big' : ''} ${playing && playing === id ? 'is-on' : ''}`}
       onClick={e => { e.stopPropagation(); onClick() }} aria-label={label}>
       <Icon name="sound" size={big ? 26 : 18} />
     </button>

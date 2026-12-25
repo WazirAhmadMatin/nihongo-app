@@ -1,5 +1,5 @@
-// Short touches of light on one element: a light that runs around the right answer, and one that follows
-// each stroke of a kanji the learner writes. Plain WebGL. All of them share one small canvas over the
+// Short touches of light on one element: a light that runs around the right answer, one that follows
+// each stroke of a kanji the learner writes, and the waves of a voice around its button. Plain WebGL. All of them share one small canvas over the
 // element (a phone allows few WebGL canvases, and a shader is slow to compile the first time).
 // Loaded only on phones that pass canFireworks(), through spark.js.
 
@@ -59,6 +59,23 @@ void main() {
   gl_FragColor = shine(mix(last, first, smoothstep(0., .35, age)), core, glow);
 }`
 
+// A voice: waves leave the edge of its button, one after another, never quite even
+const VOICE = `${HEAD}
+uniform vec4 button; uniform float corner, power;
+void main() {
+  vec2 mid = (button.xy + button.zw) * .5, half_ = (button.zw - button.xy) * .5, p = at - mid, q = abs(p) - half_ + corner;
+  float d = length(max(q, 0.)) + min(max(q.x, q.y), 0.) - corner, a = atan(p.y, p.x);
+  float talk = .55 + .45 * sin(now * 7.3) * sin(now * 3.1 + 1.);         // louder and softer, like speech
+  float core = 0., glow = 0.;
+  for (int i = 0; i < 3; i++) {
+    float k = fract(now * .8 + float(i) / 3.), r = 1. + k * 21.;
+    float e = d - r - sin(a * 5. + now * 6. + float(i) * 2.) * 1.7 * talk * k, left = (1. - k) * (1. - k) * smoothstep(0., .12, k);
+    core += exp(-e * e / 1.3) * left * .8; glow += .5 / (1. + e * e / 9.) * left * (.5 + .7 * talk);
+  }
+  float edge = step(-.5, d) * max(0., 1. - d / ${ROOM}.);
+  gl_FragColor = shine(mix(first, last, .35 * talk), core * edge * power, glow * edge * power);
+}`
+
 const COLORS = {               // settles into, starts as
   dark: [[.12, .83, .72], [1, .82, .36]],
   light: [[.02, .62, .55], [.95, .62, .05]],
@@ -86,7 +103,7 @@ function open() {
     return { p, at: name => (name in seen ? seen[name] : (seen[name] = gl.getUniformLocation(p, name))) }
   }
   try {
-    const programs = { around: make(AROUND), along: make(ALONG) }
+    const programs = { around: make(AROUND), along: make(ALONG), voice: make(VOICE) }
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW)
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0)
@@ -199,4 +216,28 @@ export function along(el, lines, whole) {
   pane.lights.push(light(lines[lines.length - 1], now, false))
   if (whole) pane.lights.push(...lines.map(line => light(line, now + .3, true)))
   play()
+}
+
+// Waves around the button while its voice plays. Returns how to end them: they fade in a moment.
+export function voice(el) {
+  if (lost || !open()) return () => {}
+  stop(); lay(el)
+  const { w, h } = pane, style = getComputedStyle(el), corner = Math.min(parseFloat(style.borderTopLeftRadius) || 0, h / 2 - ROOM, w / 2 - ROOM)
+  let ends = Infinity
+  const light = {
+    kind: 'voice', from: 0, lasts: 20, box: [0, 0, w, h],
+    set(gl, at) {
+      const r = el.getBoundingClientRect()                       // the card may move, or the page under a bar that stays
+      Object.assign(pane.canvas.style, { left: `${r.left + window.scrollX - ROOM}px`, top: `${r.top + window.scrollY - ROOM}px` })
+      gl.uniform4f(at('button'), ROOM, ROOM, w - ROOM, h - ROOM); gl.uniform1f(at('corner'), corner)
+      gl.uniform1f(at('power'), Math.min(1, pane.t * 5, Math.max(0, (ends - pane.t) * 4)))
+    },
+  }
+  pane.lights = [light]
+  play()
+  return () => {
+    if (!pane?.lights.includes(light)) return
+    if (!el.isConnected) { stop(); return }
+    ends = pane.t + .25; light.lasts = ends
+  }
 }

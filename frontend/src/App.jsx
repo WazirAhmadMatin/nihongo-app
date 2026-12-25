@@ -18,6 +18,7 @@ import { AlphabetGate } from './kana/Ask'
 import { reloadOnce } from './update'
 import { stopAllSounds } from './sounds'
 import Loading from './Loading'
+import { inkDrop, warmInk } from './fx/spark'
 import LookUp, { preloadPages } from './LookUp'
 import { lookUp } from './lookup'
 
@@ -183,6 +184,7 @@ export default function App() {
     // A failure here only means a newer version is out: opening the tab reloads then
     const quiet = () => {}
     const id = later(async () => {
+      warmInk()
       for (const load of [() => import('./tabs/LearnTab'), () => import('./tabs/ReviewTab'), () => import('./tabs/QuizTab'), () => import('./tabs/WordsTab'), () => import('./tabs/MeTab'), () => import('./tabs/GrammarTab'), () => import('./tabs/KanjiTab'), preloadPages]) load().catch(quiet)
       // Today's reviews, the likely next tap, with the font of the first cards
       if (me.today?.due + me.today?.new > 0 && !me.kana?.first) api.soon('/deck?limit=30').then(({ items: [a, b] }) => { fontsFor([a?.word?.kanji, b?.word?.kanji], 600); fontsFor(a?.word?.example_jp, 400) }).catch(quiet)
@@ -328,7 +330,7 @@ export default function App() {
           const here = path === p || (!!path && TAB_OF[path] === p)
           return (
           <button key={icon} className="tab" aria-current={here ? 'page' : undefined}
-            onClick={() => { window.Telegram?.WebApp?.HapticFeedback?.selectionChanged?.(); open(p) }}>
+            onClick={e => { window.Telegram?.WebApp?.HapticFeedback?.selectionChanged?.(); if (p !== path) inkDrop(e.currentTarget); open(p) }}>
             {here && <m.span className="tab-pill" layoutId="tab-pill" transition={PILL} aria-hidden="true" />}
             <Icon name={icon} size={22} />
             <span>{TAB_LABELS[lang][p ?? 'home']}</span>

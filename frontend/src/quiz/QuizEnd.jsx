@@ -1,7 +1,7 @@
 // Results: a random cat GIF (or the drawn cat) that reacts to the score, then a closed "Result analysis" section
 // (score tiles, time-per-question chart, one compact row per answer) that opens on tap.
 import { useState, useRef, useEffect } from 'react'
-import { Example, Seg } from '../levels'
+import { Example, Seg, useMe } from '../levels'
 import { rescueTask } from '../badges/RescueCard'
 import { OutOfHearts } from './Hearts'
 import { useT, meaningOf, exampleOf } from '../i18n'
@@ -227,9 +227,17 @@ async function shareScore(s, t) {
   api.event('share')
 }
 
+// The kanji the lights write: from a right answer, a word met for the first time before the others
+function kanjiWon(history) {
+  const right = history.filter(h => h.correct && h.word?.kind !== 'grammar')
+  const word = right.filter(h => h.first_time).concat(right).map(h => h.word.kanji).find(k => /\p{Script=Han}/u.test(k || ''))
+  return word?.match(/\p{Script=Han}/u)[0]
+}
+
 export default function QuizEnd({ summary, rewards, onAgain, onReset, onRescueNext, onHome, trial = false, test = null, outOfHearts = null, hearts = null, level = null, planDone = false }) {
   const s = summary
   const { t, num, lang } = useT()
+  const { me } = useMe()
   const of = n => (lang === 'fa' ? ` از ${num(n)}` : `/${num(n)}`)   // the small half of "8/10"
   const hist = s.history || []
   const mistakes = hist.filter(h => !h.correct)
@@ -262,7 +270,7 @@ export default function QuizEnd({ summary, rewards, onAgain, onReset, onRescueNe
 
   return (
     <div className={`screen reveal ${s.pct >= 60 ? 'is-win' : 'is-lose'}`}>
-      {s.pct >= 60 && (s.pct >= 80 ? <BigWin count={48} show="lights" /> : <Confetti count={26} />)}
+      {s.pct >= 60 && (s.pct >= 80 ? <BigWin count={48} show="lights" kanji={kanjiWon(hist)} streak={me?.streak?.current} /> : <Confetti count={26} />)}
       {s.total > 0 && <ResultTicket s={s} hearts={hearts} level={level} onShare={() => shareScore(s, t)} />}
       <div className="reveal-hero is-small">
         <ResultCat win={s.pct >= 60} mood={mood} />

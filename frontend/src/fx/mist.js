@@ -6,6 +6,7 @@
 // The real letters are drawn once into a texture (from where the browser put them), the shader does the rest. All the
 // parts on screen are drawn in one WebGL canvas, one under the other, and each is then copied into its own small
 // canvas, so they scroll with the page.
+import { onFinger } from './hand'
 import { strike } from './capable'
 
 const ROOM = 10                // px around the text for the blur
@@ -18,7 +19,7 @@ const VS = 'attribute vec2 corner; varying vec2 uv; void main() { uv = corner; g
 const FS = `
 precision highp float;
 varying vec2 uv;
-uniform sampler2D text; uniform vec2 size; uniform float now, seed, settle, line, upright; uniform vec3 ink, light, warm;
+uniform sampler2D text; uniform vec2 size; uniform float now, seed, settle, line, upright; uniform vec3 ink, light, warm, hand;     // hand: the finger in this text, and how lately
 float rand(vec2 p) { return fract(sin(dot(p, vec2(12.99, 78.23))) * 43758.55); }
 float noise(vec2 p) {
   vec2 i = floor(p), f = p - i; f = f * f * (3. - 2. * f);
@@ -33,9 +34,11 @@ void main() {
   vec2 q = vec2(p.x + seed * 97., p.y) / 42.;
   vec2 drift = vec2(noise(q + vec2(now * .22, 0.)), noise(q * 1.3 + vec2(9., now * .3))) - .5;
   float pass = uv.x - fract(now * .11 + seed * .37) * 1.8 + .4;       // the light behind the paper
-  float lit = exp(-pass * pass * 22.);
+  vec2 away = p - hand.xy;
+  float near = hand.z * exp(-dot(away, away) / 2200.) * (1. - still);
+  float lit = min(1.2, exp(-pass * pass * 22.) + near);
   float soft = mix(3.4 + 3.2 * noise(q * 1.7 - now * .25) - .7 * lit, .0, still);
-  vec2 at = p + drift * vec2(13., 9.) * (1. - still);
+  vec2 at = p + drift * vec2(13., 9.) * (1. - still) - away / (length(away) + 1.) * near * 15.;      // the ink makes way for the finger
   float sum = 0., all = 0.;
   for (int i = 0; i < 20; i++) {
     float n = float(i), r = sqrt((n + .5) / 20.), a = n * 2.39996, w = exp(-r * r * 1.4);
@@ -104,12 +107,13 @@ export function mist(root, texts) {
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0)
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true)
   const uniform = {}
-  for (const name of ['size', 'now', 'seed', 'settle', 'line', 'upright', 'ink', 'light', 'warm']) uniform[name] = gl.getUniformLocation(program, name)
+  for (const name of ['size', 'now', 'seed', 'settle', 'line', 'upright', 'ink', 'light', 'warm', 'hand']) uniform[name] = gl.getUniformLocation(program, name)
 
   const dpr = Math.min(window.devicePixelRatio || 1, 2)
   const parts = new Map()                                   // the part's element → { canvas, … }
   let raf = 0, last = 0, t = Math.random() * 40, left = RUNS, frames = 0, spent = 0, over = false, width = root.clientWidth
 
+  const finger = { x: 0, y: 0, power: 0 }                    // on the screen
   function paint() {                                         // the theme's colours
     const css = getComputedStyle(document.documentElement), get = name => rgb(css.getPropertyValue(name).trim())
     gl.uniform3fv(uniform.light, get('--accent')); gl.uniform3fv(uniform.warm, get('--sun'))
@@ -154,6 +158,8 @@ export function mist(root, texts) {
       gl.bindTexture(gl.TEXTURE_2D, x.texture)
       gl.uniform2f(uniform.size, x.w, x.h); gl.uniform1f(uniform.now, t); gl.uniform1f(uniform.seed, x.no); gl.uniform1f(uniform.line, x.line)
       gl.uniform1f(uniform.upright, x.upright ? 1 : 0); gl.uniform3fv(uniform.ink, x.ink)
+      const r = finger.power > .01 && x.canvas.getBoundingClientRect()
+      gl.uniform3f(uniform.hand, r ? finger.x - r.left : 0, r ? finger.y - r.top : 0, r ? finger.power : 0)
       gl.uniform1f(uniform.settle, x.opened ? Math.min(1, x.age / SETTLE) : -1)
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
       x.y = y; y += x.canvas.height
@@ -183,10 +189,12 @@ export function mist(root, texts) {
     left -= s
     t += s * Math.min(1, Math.max(0, left / 2))
     for (const x of parts.values()) if (x.opened && x.ready) x.age += s
+    finger.power *= Math.exp(-s * 1.8)
     draw()
     if (left <= 0 || ![...parts.values()].some(x => x.seen)) stop()
   }
   const wake = () => { left = Math.max(left, RUNS); start() }
+  const offFinger = onFinger((x, y) => { finger.x = x; finger.y = y; finger.power = 1; wake() })
   const visible = () => (document.hidden ? stop() : start())
   const again = () => { for (const x of parts.values()) x.ready = false; left = Math.max(left, 3); start() }     // measured anew at the next frame
   const eye = new IntersectionObserver(list => { for (const e of list) { const x = parts.get(e.target); if (x) x.seen = e.isIntersecting } start() }, { rootMargin: '60px' })
@@ -196,7 +204,7 @@ export function mist(root, texts) {
     if (over) return
     over = true; stop()
     for (const el of [...parts.keys()]) drop(el)
-    eye.disconnect(); wide.disconnect(); theme.disconnect()
+    offFinger(); eye.disconnect(); wide.disconnect(); theme.disconnect()
     document.removeEventListener('visibilitychange', visible)
     document.fonts?.removeEventListener?.('loadingdone', again)
     window.removeEventListener('pointerdown', wake); window.removeEventListener('scroll', wake)

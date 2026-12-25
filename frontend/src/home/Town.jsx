@@ -6,6 +6,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useT } from '../i18n'
 import { wordLink } from '../lookup'
 import { canFireworks } from '../fx/capable'
+import { sceneOf } from '../fx/season'
 import '../fx/fx.css'
 
 // where signs hang (percent of the picture), nearest first
@@ -122,12 +123,12 @@ export function TownArt() {
 }
 
 // Moving light over the drawing, on strong phones only; it waits until the page itself is ready
-function TownLight() {
+function TownLight({ scene }) {
   const host = useRef(null)
   useEffect(() => {
-    if (!canFireworks()) return
+    if (!scene) return
     let gone = false, off
-    const later = setTimeout(() => import('../fx/townLight').then(m => { if (!gone) off = m.lightTown(host.current) }).catch(() => {}), 1200)
+    const later = setTimeout(() => import('../fx/townLight').then(m => { if (!gone) off = m.lightTown(host.current, scene) }).catch(() => {}), 1200)
     return () => { gone = true; clearTimeout(later); off?.() }
   }, [])
   return <div className="town-light" ref={host} aria-hidden="true" />
@@ -135,6 +136,7 @@ function TownLight() {
 
 export default function Town({ words = [], children }) {
   const { lang } = useT()
+  const [scene] = useState(() => (canFireworks() ? sceneOf() : null))      // the real season and hour, on strong phones
   const shown = words.slice(0, SLOTS.length)
   const slots = SLOTS.slice(0, Math.max(shown.length, 2))     // two empty signs wait for the first words
   const signs = useRef(null)
@@ -150,9 +152,9 @@ export default function Town({ words = [], children }) {
     setCovered(off)
   }, [ids, lang])
   return (
-    <div className="town">
+    <div className="town" data-season={scene?.season}>
       <TownArt />
-      <TownLight />
+      <TownLight scene={scene} />
       <div className="town-signs" ref={signs}>
         {slots.map((p, i) => {
           const w = shown[i]

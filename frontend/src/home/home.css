@@ -45,6 +45,14 @@
   --sun: #f3efd8; --star: #fff7d6; --sign: #1f252c; --sign-text: #eef2f5;
   --farwin: #ffd27a; --shop: #ffcf6b; --vsign: #10242a; --vsign-t: #4fe3cf;
 }
+/* The town in its season (fx/season.js), where the light over it runs; everywhere else it is always sakura time */
+.town[data-season="summer"] { --bloom: #8cc27a; --bloom2: #74ad66; }
+.town[data-season="autumn"] { --bloom: #ee9a4d; --bloom2: #dd6a45; }
+.town[data-season="winter"] { --sky1: #cddfe9; --sky2: #eef2f3; --roof: #e3ebf0; --roof2: #d6e1e8; --bloom: #e9f0f4; --bloom2: #d8e4eb; --pave: #eef2f4; --road: #d5dbde; }
+[data-theme="dark"] .town[data-season="summer"] { --bloom: #3f6b4a; --bloom2: #345a40; }
+[data-theme="dark"] .town[data-season="autumn"] { --bloom: #a8603a; --bloom2: #8e4534; }
+[data-theme="dark"] .town[data-season="winter"] { --sky1: #0f1a26; --sky2: #2a3846; --roof: #7d8c9b; --roof2: #6e7d8c; --bloom: #93a3b1; --bloom2: #7f909f; --pave: #46525e; --road: #232b33; }
+.town[data-season] .petals { display: none; }        /* the light draws them, and only in spring */
 .town-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .town-art .sky1 { stop-color: var(--sky1); } .town-art .sky2 { stop-color: var(--sky2); }
 .town-art .glow1 { stop-color: var(--glow1); } .town-art .glow2 { stop-color: var(--glow2); }

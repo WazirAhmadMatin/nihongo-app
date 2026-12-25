@@ -1,4 +1,4 @@
-// The celebration on a finished lesson (fireworks) or a very good quiz (light trails that write 合), on strong phones;
+// The celebration on a finished lesson (fireworks) or a very good quiz (light trails that write a kanji), on strong phones;
 // the paper confetti everywhere else (and whenever the show can't start quickly).
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -7,6 +7,7 @@ import { canFireworks, markSlow } from './capable'
 import './fx.css'
 
 const PATIENCE = 1800          // ms to wait for the download before confetti takes over
+const MOST = 14                // strokes that still read as a kanji at this size
 const SHOWS = {
   fireworks: () => import('./fireworks').then(m => m.playFireworks),
   lights: () => import('./lightTrails').then(m => m.playLights),
@@ -23,7 +24,17 @@ function aimAt() {
   return { sign: at(picture), room: picture?.offsetHeight, star: at(document.querySelector('.ticket-medal')) }
 }
 
-export default function BigWin({ count, show = 'fireworks' }) {
+// A kanji the learner has just got right, its strokes in order; none (or a slow network): the lights write 合
+const strokesFor = ch => {
+  const hex = ch?.codePointAt(0).toString(16).padStart(5, '0')
+  return Promise.race([
+    hex ? fetch(`/kanji/${hex}.json`).then(r => (r.ok ? r.json() : null)).then(d => d?.s) : null,
+    new Promise(r => setTimeout(r, 500)),
+  ]).then(s => (s?.length <= MOST ? s : undefined)).catch(() => {})
+}
+
+// kanji: the one to write; streak: days in a row, more and brighter lights up to a month
+export default function BigWin({ count, show = 'fireworks', kanji, streak = 0 }) {
   const [mode, setMode] = useState(() => (canFireworks() ? 'show' : 'paper'))
   const host = useRef(null)
   useEffect(() => {
@@ -31,10 +42,10 @@ export default function BigWin({ count, show = 'fireworks' }) {
     let gone = false, started = false, stop
     const paper = () => { if (!gone && !started) setMode('paper') }
     const late = setTimeout(paper, PATIENCE)
-    SHOWS[show]().then(async play => {
+    Promise.all([SHOWS[show](), show === 'lights' ? strokesFor(kanji) : null]).then(async ([play, strokes]) => {
       if (gone) return
       stop = await play(host.current, {
-        aim: show === 'lights' ? aimAt : undefined,
+        aim: show === 'lights' ? aimAt : undefined, strokes: strokes || undefined, power: Math.min(1, streak / 30),
         dark: document.documentElement.dataset.theme === 'dark',
         onEnd: () => { if (!gone && started) setMode('done') },
         onSlow: () => { markSlow(); started = false; paper() },

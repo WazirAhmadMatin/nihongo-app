@@ -9,6 +9,7 @@ import Jp from './Jp'
 import { haptic, own } from './Teach'
 import { GS, patternOf, titleOf } from './strings'
 import { useVoice } from './voice'
+import { useVoiceGlow } from '../fx/spark'
 import { canFireworks } from '../fx/capable'
 import { useMist } from '../fx/useMist'
 import './letter.css'
@@ -74,6 +75,7 @@ export default function Case({ level, go }) {
 
 function Clue({ L, no, clue, look, open, on, voice, onTap }) {
   const { lang } = useT()
+  const wave = useVoiceGlow(open && voice.now === 0)
   const s = GS[lang] || GS.en
   const page = id => { haptic('tap'); lookUp({ kind: 'grammar', id, label: patternOf(L.points.find(p => p.id === id), lang) }) }
   return (
@@ -91,7 +93,7 @@ function Clue({ L, no, clue, look, open, on, voice, onTap }) {
         })}</p>
         <div className="cs-mine">
           <p dir={lang === 'fa' ? 'rtl' : 'ltr'}>{own(clue, lang)}</p>
-          {voice.can && <button type="button" className={`icon-btn ${voice.now === 0 ? 'is-on' : ''}`} aria-label={s.hear}
+          {voice.can && <button ref={wave} type="button" className={`icon-btn ${voice.now === 0 ? 'is-on' : ''}`} aria-label={s.hear}
             onClick={() => { haptic('tap'); voice.play([{ snd: clue.snd, jp: clue.segs.map(x => x[0]).join('') }]) }}><Icon name="sound" size={20} /></button>}
         </div>
       </>}

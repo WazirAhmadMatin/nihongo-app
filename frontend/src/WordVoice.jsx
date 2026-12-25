@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react'
 import Icon from './Icon'
 import { track } from './track'
 import { onStopSounds } from './sounds'
+import { useVoiceGlow } from './fx/spark'
 
 const URL = 'https://raw.githubusercontent.com/WazirAhmadMatin/nihongo-app/main/backend/data/audio/'
 export const CAN = (() => { try { return !!new Audio().canPlayType('audio/ogg; codecs=opus') } catch { return false } })()
@@ -87,11 +88,11 @@ export default function WordVoice({ word, label = 'Listen', part = 'word', text 
     if (part === 'sentence') loadSplits()
     return () => { listeners.delete(setOn) }
   }, [part])
+  const key = `${word?.id}:${part}`, wave = useVoiceGlow(on === key)
   if (!CAN || !word || word.custom || !/^N[1-5]-\d+$/.test(word.id || '')) return null
   if (part === 'sentence' && (!splits || !splits[word.id])) return null
-  const key = `${word.id}:${part}`
   return (
-    <button type="button" className={`word-voice ${part === 'sentence' ? 'is-sentence' : ''} ${text ? 'is-pill' : ''} ${on === key ? 'is-on' : ''}`}
+    <button ref={wave} type="button" className={`word-voice ${part === 'sentence' ? 'is-sentence' : ''} ${text ? 'is-pill' : ''} ${on === key ? 'is-on' : ''}`}
       aria-label={label} data-track="voice"
       onClick={e => { e.stopPropagation(); play(word.id, part) }}>
       <Icon name="sound" size={part === 'sentence' && !text ? 16 : 18} />
