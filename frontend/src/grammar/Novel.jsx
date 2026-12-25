@@ -9,6 +9,7 @@ import Jp from './Jp'
 import { haptic, own } from './Teach'
 import { GS, patternOf, titleOf } from './strings'
 import { useVoice } from './voice'
+import { useMist } from '../fx/useMist'
 import './letter.css'
 import './case.css'
 import './novel.css'
@@ -42,7 +43,16 @@ export default function Novel({ level, go }) {
     setBlank(here); setFresh(now || null)
     show(now || here || lessons[0].id)
   }, [done.length])
-  useEffect(() => { if (blank && !done.includes(blank)) show(blank) }, [blank])
+  const picked = useRef(false)                              // a sheet asked for by its number: shown once it is there
+  useEffect(() => { if (picked.current && blank && !done.includes(blank)) show(blank); picked.current = false }, [blank])
+
+  // On strong phones the page to come shows through the blank sheet as drifting ink, and a new page settles out of it
+  const settled = useRef(null)
+  useMist(book, `${blank} ${fresh}`, root => {
+    const written = fresh !== settled.current && root.querySelector('.nv-page.is-fresh'), sheet = root.querySelector('.nv-blank:has(> p)')
+    settled.current = fresh
+    return [written && { host: written, settles: true }, sheet && { host: sheet }].filter(Boolean)
+  })
 
   const frame = useRef(0)
   useEffect(() => () => cancelAnimationFrame(frame.current), [])
@@ -58,7 +68,7 @@ export default function Novel({ level, go }) {
     haptic('tap'); voice.stop()
     book.current.scrollIntoView({ block: 'start', behavior: 'smooth' })   // the numbers are below it
     if (done.includes(id)) return show(id, 'smooth')
-    if (blank === id) show(id, 'smooth'); else setBlank(id)
+    if (blank === id) show(id, 'smooth'); else { picked.current = true; setBlank(id) }
   }
   const text = done.includes(at) ? it.lessons[at] : null
   const next = blank && lessons[no(blank) - 1]
@@ -74,6 +84,7 @@ export default function Novel({ level, go }) {
         {next && <section className="nv-blank" data-page={blank}>
           <div><small dir={lang === 'fa' ? 'rtl' : 'ltr'} lang={lang}>{s.lesson(num(no(blank)))}</small>
             <b dir={lang === 'fa' ? 'rtl' : 'ltr'} lang={lang}>{titleOf(next, lang)}</b></div>
+          {it.lessons[blank] && <p className="nv-ghost" aria-hidden="true">{it.lessons[blank].segs.map(x => x[0]).join('')}</p>}
         </section>}
       </div>
       {text && <section className="nv-means">

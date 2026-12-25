@@ -9,6 +9,7 @@ import { ExtraDot } from './Point'
 import { haptic } from './Teach'
 import { GS, patternOf, titleOf } from './strings'
 import { useVoice } from './voice'
+import { useMist } from '../fx/useMist'
 import './letter.css'
 
 const seen = {}                                             // {level: the parts written at the last visit}: a new one writes itself in
@@ -30,6 +31,14 @@ export default function Letter({ level, go }) {
     setFresh(now); setAt(now[0])
     paper.current.querySelector(`[data-part="${now[0]}"]`)?.scrollIntoView({ block: 'center' })
   }, [written.length])
+  // On strong phones the faint text drifts, and settles in the part that has just opened
+  const before = useRef(seen[level.level]?.length ?? written.length)
+  useMist(paper, written.length, root => {
+    const opened = written.length > before.current ? here : null
+    before.current = written.length
+    return [...root.querySelectorAll('.lt-part')].map(host => ({ host, settles: host.dataset.part === opened }))
+      .filter(x => x.settles || x.host.classList.contains('is-faint'))
+  })
   const noOf = id => lessons.findIndex(x => x.id === id) + 1
   const known = written.includes(at)
   const part = letter.parts[at]

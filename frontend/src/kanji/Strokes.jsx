@@ -2,6 +2,8 @@
 // and a pad where the learner draws it with a finger, checked stroke by stroke.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useT } from '../i18n'
+import { glowAlong, warmGlow } from '../fx/spark'
+import '../fx/fx.css'
 
 const cache = new Map()
 export function useStrokes(hex) {
@@ -31,7 +33,8 @@ function useGeometry(paths) {
       p.setAttribute('d', d); svg.appendChild(p)
       const len = p.getTotalLength()
       const pts = Array.from({ length: 9 }, (_, i) => { const q = p.getPointAtLength(len * i / 8); return [q.x, q.y] })
-      return { len, pts }
+      const fine = Array.from({ length: 17 }, (_, i) => { const q = p.getPointAtLength(len * i / 16); return [q.x / 109, q.y / 109] })
+      return { len, pts, fine }                    // fine: for the light that follows the stroke (fx/glow.js)
     })
     svg.remove()
     return out
@@ -122,6 +125,7 @@ export function TracePad({ hex, size = 260, mode = 'outline', onDone, labels }) 
   const n = data?.s.length || 0
 
   useEffect(() => { setDone(0); setMiss(0); setMissHere(0); setLine(null) }, [hex, mode])
+  useEffect(warmGlow, [])
 
   function point(e) {
     const r = svg.current.getBoundingClientRect()
@@ -146,6 +150,7 @@ export function TracePad({ hex, size = 260, mode = 'outline', onDone, labels }) 
     if (ok) {
       const next = done + 1
       setDone(next); setMissHere(0)
+      glowAlong(svg.current, geo.slice(0, next).map(g => g.fine), next >= n)
       window.Telegram?.WebApp?.HapticFeedback?.impactOccurred?.('light')
       if (next >= n) {
         const allowed = Math.max(2, Math.ceil(n / 4))

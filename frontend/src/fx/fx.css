@@ -1,5 +1,21 @@
-/* Fireworks over a win: the page stays visible, and they never catch a tap. */
+/* Fireworks or light trails over a win: the page stays visible, and they never catch a tap. */
 .fireworks { position: fixed; inset: 0; z-index: 20; pointer-events: none; overflow: hidden; }
-.fireworks canvas { position: absolute; inset: 0; display: block; }
-/* Dark theme: only the light is added (the light theme paints its sparks, see makeInk) */
+.fireworks canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* Dark theme: only the light is added (the light theme paints its sparks, see makeInk and shine) */
 [data-theme="dark"] .fireworks { mix-blend-mode: screen; }
+/* A touch of light on one element (glow.js) */
+.glow { position: absolute; z-index: 20; pointer-events: none; }
+[data-theme="dark"] .glow { mix-blend-mode: screen; }
+/* Living light in Today's town (townLight.js), over the drawing and under the signs */
+.town-light { position: absolute; inset: 0; pointer-events: none; }
+.town-light canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; animation: town-light-in 1.2s ease-out both; }
+[data-theme="dark"] .town-light { mix-blend-mode: screen; }
+@keyframes town-light-in { from { opacity: 0; } }
+/* Drifting ink over a text (mist.js); the text under it keeps its place but is not seen */
+.lt-mist { position: absolute; pointer-events: none; }
+[data-mist] > p, [data-mist] > p * { color: transparent !important; text-decoration-color: transparent !important; }
+[data-mist] > p { filter: none !important; opacity: 1 !important; animation: none !important; }
+/* The case board: a lamp over it, and light on the red string under the cards (board.js) */
+.cs-lamp { position: absolute; left: 0; pointer-events: none; mix-blend-mode: screen; }
+.cs-lamp.is-over { z-index: 2; mix-blend-mode: color-dodge; }        /* lights the paper and leaves the writing dark */
+.cs-board:has(.cs-lamp) { overflow: hidden; }

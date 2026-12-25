@@ -9,6 +9,8 @@ import Jp from './Jp'
 import { haptic, own } from './Teach'
 import { GS, patternOf, titleOf } from './strings'
 import { useVoice } from './voice'
+import { canFireworks } from '../fx/capable'
+import { useMist } from '../fx/useMist'
 import './letter.css'
 import './case.css'
 
@@ -23,14 +25,22 @@ export default function Case({ level, go }) {
   const here = lessons.find(L => L.best == null)?.id        // the lesson to do next
   const [at, setAt] = useState(here || lessons[0].id)       // the card the button at the foot is about
   const [open, setOpen] = useState(null)                    // the clue being read
+  const [fresh, setFresh] = useState(null)                  // the clue just found: its text settles out of ink
   const board = useRef(null)
   const voice = useVoice()
   useEffect(() => {                                         // runs again when the result of a lesson arrives
     const now = seen[level.level] ? done.find(id => !seen[level.level].includes(id)) : null
     seen[level.level] = done
-    if (now) { setAt(here || now); if (it.lessons[now]) setOpen(now) }
+    if (now) { setAt(here || now); if (it.lessons[now]) { setOpen(now); setFresh(now) } }
   }, [done.length])
   useEffect(() => { if (open) board.current.querySelector(`[data-clue="${open}"]`)?.scrollIntoView() }, [open])
+  useMist(board, fresh, root => [...root.querySelectorAll(`[data-clue="${fresh}"].is-open`)].map(host => ({ host, settles: true })))
+  useEffect(() => {                                         // a lamp over the board, on strong phones
+    if (!canFireworks()) return
+    let gone = false, off
+    import('../fx/board').then(m => { if (!gone && board.current) off = m.lightBoard(board.current) }).catch(() => {})
+    return () => { gone = true; off?.() }
+  }, [done.length])
   function tap(id) {
     haptic('tap'); voice.stop(); setAt(id)
     setOpen(open !== id && done.includes(id) && it.lessons[id] ? id : null)

@@ -8,7 +8,8 @@ import QuizQuestion from './QuizQuestion'
 import QuizEnd from './QuizEnd'
 import { rescuePreset } from '../badges/RescueCard'
 import { showBadges } from '../badges/BadgePopup'
-import { warmFireworks } from '../fx/BigWin'
+import { warmLights } from '../fx/BigWin'
+import { warmGlow } from '../fx/spark'
 import { prefetchCats } from './catStock'
 import { useFocus, useLeaveGuard, askConfirm } from '../hooks/useTelegram'
 import Trail from '../Trail'
@@ -71,7 +72,7 @@ export default function Quiz({ defaultLevel = 'N5', presetMissed = false, preset
     setNowPlaying(music.isOn() ? music.nowPlaying() : null)
   }, [phase])
   useEffect(() => () => music.setScene('calm'), [])
-  useEffect(() => { if (phase === 'question') warmFireworks() }, [phase])
+  useEffect(() => { if (phase === 'question') { warmLights(); warmGlow() } }, [phase])
   useEffect(() => { preloadSprites('jump', 'oops') }, [])   // the answer cats, ready for the first answer
   // opened from the streak rescue card: go straight to the challenge quiz
   useEffect(() => { if (preset) start(preset) }, [])
