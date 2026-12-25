@@ -4,6 +4,19 @@ const SLOW = 'fxSlow'          // set once the fireworks ran badly on this phone
 
 export function markSlow() { try { localStorage.setItem(SLOW, '1') } catch { /* private mode */ } }
 
+// A small effect ran badly: no more of any until the app is opened again, and none at all after the second time
+// (once can be a busy moment: a download, another app)
+const STRIKES = 'fxStrikes'
+let tired = false
+export function strike() {
+  if (tired) return
+  tired = true
+  try {
+    if (localStorage.getItem(STRIKES)) markSlow()
+    else localStorage.setItem(STRIKES, '1')
+  } catch { /* private mode */ }
+}
+
 function strongDevice() {
   const n = navigator, ua = n.userAgent || ''
   const cores = n.hardwareConcurrency || 0
@@ -31,6 +44,7 @@ function realGpu() {
 
 let answer
 export function canFireworks() {
+  if (tired) return false
   try {
     if (localStorage.getItem(SLOW)) return false
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false

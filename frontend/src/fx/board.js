@@ -2,6 +2,8 @@
 // and light runs along the red string to it. Only the part of the board on screen is drawn, 30 times a second at
 // most; it comes to rest after a while. One WebGL canvas draws two pictures: the string's light, which goes under
 // the cards, and the lamp's, which goes over them. Loaded only on phones that pass canFireworks().
+import { strike } from './capable'
+
 const RUNS = 25                // seconds until it rests; a touch or a scroll starts it again
 const FRAME = 1000 / 31
 const SLOW_FRAME = 60
@@ -99,7 +101,7 @@ export function lightBoard(board) {
     const ms = last ? now - last : FRAME
     if (ms < FRAME - 4) return
     last = now
-    if (++frames > 6 && frames <= 46) { spent += ms; if (frames === 46 && spent / 40 > SLOW_FRAME) { end(); return } }
+    if (++frames > 6 && frames <= 46) { spent += ms; if (frames === 46 && spent / 40 > SLOW_FRAME) { strike(); end(); return } }
     const s = Math.min(ms, 100) / 1000
     left -= s
     t += s * Math.min(1, Math.max(0, left / 2))

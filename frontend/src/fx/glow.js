@@ -3,6 +3,8 @@
 // element (a phone allows few WebGL canvases, and a shader is slow to compile the first time).
 // Loaded only on phones that pass canFireworks(), through spark.js.
 
+import { strike } from './capable'
+
 const ROOM = 26                // px around the element for the glow
 const POINTS = 17              // of a stroke's line
 const SLOW_FRAME = 34          // ms on average: too slow, no more of these until the app is opened again
@@ -149,7 +151,7 @@ function play() {
     pane.t += Math.min(ms, 50) / 1000
     pane.lights = pane.lights.filter(l => pane.t < l.from + l.lasts)
     if (!pane.lights.length || document.hidden) {
-      if (frames > 24 && spent / (frames - 3) > SLOW_FRAME) lost = true
+      if (frames > 12 && spent / (frames - 3) > SLOW_FRAME) { lost = true; strike() }
       stop()
       return
     }

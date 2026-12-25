@@ -6,6 +6,8 @@
 // The real letters are drawn once into a texture (from where the browser put them), the shader does the rest. All the
 // parts on screen are drawn in one WebGL canvas, one under the other, and each is then copied into its own small
 // canvas, so they scroll with the page.
+import { strike } from './capable'
+
 const ROOM = 10                // px around the text for the blur
 const RUNS = 25                // seconds until it rests; a touch or a scroll starts it again
 const FRAME = 1000 / 31
@@ -175,7 +177,7 @@ export function mist(root, texts) {
     last = now
     if (++frames > 6 && frames <= 46) {
       spent += ms
-      if (frames === 46 && spent / 40 > SLOW_FRAME) { end(); return }          // the CSS blur comes back
+      if (frames === 46 && spent / 40 > SLOW_FRAME) { strike(); end(); return }          // the CSS blur comes back
     }
     const s = Math.min(ms, 100) / 1000
     left -= s

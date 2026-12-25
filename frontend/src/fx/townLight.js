@@ -1,6 +1,8 @@
 // Living light in the town on Today, between the drawing and the word signs. Night: the lanterns, the shop
 // sign and the moon breathe and shine back from a wet road, fireflies drift. Morning: sunbeams and dust in them.
 // One shader over the picture, 30 frames a second; it comes to rest after a while and when it can't be seen.
+import { strike } from './capable'
+
 const RUNS = 25                // seconds until it rests; a touch on the page starts it again
 const FRAME = 1000 / 31
 const SLOW_FRAME = 60
@@ -96,7 +98,7 @@ export function lightTown(host) {
     last = now
     if (++frames > 4 && frames <= 44) {
       spent += ms
-      if (frames === 44 && spent / 40 > SLOW_FRAME) { slow = true; clear(); return }
+      if (frames === 44 && spent / 40 > SLOW_FRAME) { slow = true; strike(); clear(); return }
     }
     const s = Math.min(ms, 100) / 1000
     left -= s
