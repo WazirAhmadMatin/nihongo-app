@@ -8,7 +8,7 @@ import { useMe } from '../levels'
 import { visit } from '../visit'
 import { useFocus, useLeaveGuard, useBack, confirmLeave } from '../hooks/useTelegram'
 import Icon from '../Icon'
-import { useVoiceGlow } from '../fx/spark'
+import { useInkRise, useVoiceGlow } from '../fx/spark'
 import BigWin, { warmFireworks } from '../fx/BigWin'
 import QuizQuestionButton from '../quiz/QuizQuestionButton'
 import { StrokeAnimator, TracePad } from '../kanji/Strokes'
@@ -292,9 +292,10 @@ function Meet({ it, L, onNext }) {
   const fa = lang === 'fa'
   useEffect(() => { const t = setTimeout(() => sayItem(it), 250); return () => clearTimeout(t) }, [it])
   const marks = L.kind === 'marks' || (it.base && !it.hook)
+  const risen = useInkRise(it.k)
   return (
     <section className="a-meet">
-      <button className="a-glyph jp" lang="ja" onClick={() => sayItem(it)} aria-label={s.listen}>
+      <button ref={risen} className="a-glyph jp" lang="ja" onClick={() => sayItem(it)} aria-label={s.listen}>
         {marks && it.base ? <span className="a-glyph-sum"><span className="a-base">{it.base}</span><span className="a-plus">+</span><span className="a-mark">{it.mark}</span><span className="a-plus">=</span>{it.k}</span> : it.k}
       </button>
       <div className="a-sounds">

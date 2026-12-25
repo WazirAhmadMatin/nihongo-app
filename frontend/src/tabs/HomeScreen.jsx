@@ -17,6 +17,8 @@ import { titleOf } from '../grammar/strings'
 import { lookUp } from '../lookup'
 import { RS } from '../review/strings'
 import '../home/home.css'
+import { glowRise, warmGlow } from '../fx/spark'
+import '../fx/fx.css'
 import { testPreset, levelsBelow } from '../levels'
 import { reloadOnce } from '../update'
 
@@ -28,13 +30,14 @@ const Tutor = lazy(() => import('../home/Tutor').catch(reloadOnce))
 const MOVING = { home_morning: 'stretch', home_lunch: 'desk', home_study: 'desk', home_evening: 'tea',
   home_night: 'sleep', done: 'books', offline: 'cable' }
 
-function PetCat({ scene }) {
+export function PetCat({ scene }) {
   const [react, setReact] = useState(null)
   const taps = useRef({ n: 0, total: 0, timer: null, back: null })
-  function tap() {
+  function tap(e) {
     const s = taps.current
     s.n++; s.total++
     setReact(s.total >= 30 ? 'grumpy' : 'purr')
+    if (s.total < 30) glowRise(e.currentTarget, { hearts: true, many: 7, big: 11, y: .3, high: 52, lasts: 1.3 })
     clearTimeout(s.back); s.back = setTimeout(() => setReact(null), 900)
     clearTimeout(s.timer)
     const send = () => { while (s.n > 0) { const k = Math.min(10, s.n); s.n -= k; api.event('cat_tap', k) } }
@@ -52,16 +55,23 @@ function PetCat({ scene }) {
 
 // The first Home visit after the day's first study: the cat holds up a lantern for the kept
 // streak. Once a day (remembered on this phone), and gone at a tap.
-function StreakKept({ streak, s, num }) {
+export function StreakKept({ streak, s, num }) {
   const day = new Date().toDateString()
   const [show, setShow] = useState(() => {
     if (!streak?.studied_today || !streak.current) return false
     try { return localStorage.getItem('streakKept') !== day } catch { return false }   // no storage: it would show every visit
   })
+  const box = useRef(null)
   useEffect(() => { if (show) try { localStorage.setItem('streakKept', day) } catch { /* storage off */ } }, [show])
+  useEffect(() => {                          // sparks from the lantern, once the card is in its place
+    if (!show) return
+    warmGlow()
+    const id = setTimeout(() => glowRise(box.current?.querySelector('.cat-sprite'), { many: 14, x: .84, y: .7, wide: 24, high: 64, big: 4.5, lasts: 3.2 }), 700)
+    return () => clearTimeout(id)
+  }, [show])
   if (!show) return null
   return (
-    <button type="button" className="streak-kept" onClick={() => setShow(false)} role="status">
+    <button ref={box} type="button" className="streak-kept" onClick={() => setShow(false)} role="status">
       <CatSprite name="lantern" size={72} />
       <span><b>{s.streakKept(streak.current, num(streak.current))}</b><small>{s.streakKeptSub}</small></span>
     </button>

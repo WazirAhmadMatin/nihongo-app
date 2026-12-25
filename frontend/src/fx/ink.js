@@ -1,10 +1,10 @@
-// Ink, twice: a reviewed card whose paper dissolves while its words float off as ink (tabs/ReviewTab.jsx), and a drop
-// that opens behind a tapped tab and is gone (App.jsx). Plain WebGL; both share one canvas, one runs at a time.
+// Ink, three times: a reviewed card whose paper dissolves while its words float off as ink (tabs/ReviewTab.jsx), a drop
+// that opens behind a tapped tab and is gone (App.jsx), and a word that comes up out of ink on its page. Plain WebGL; both share one canvas, one runs at a time.
 // Loaded only on phones that pass canFireworks(), through spark.js.
 import { strike } from './capable'
 
 const ROOM = 34                // px around the card for the ink that leaves it
-const CARD = .75, DROP = .55   // seconds
+const CARD = .6, DROP = .55, RISE = .8   // seconds
 const SLOW_FRAME = 34          // ms on average: too slow, no more ink until the app is opened again
 
 const VS = 'attribute vec2 corner; varying vec2 uv; void main() { uv = corner; gl_Position = vec4(corner.x * 2. - 1., 1. - corner.y * 2., 0., 1.); }'
@@ -24,12 +24,12 @@ uniform sampler2D words; uniform vec4 paper; uniform vec3 sheet; uniform float r
 void main() {
   vec2 p = uv * size, mid = (paper.xy + paper.zw) * .5, half_ = (paper.zw - paper.xy) * .5;
   float side = clamp((p.x - mid.x) * way / half_.x * .5 + .5, 0., 1.);
-  float turn = cloud(p / 74.) * .42 + side * .58;                      // when this place lets go
+  float turn = cloud(p / 60.) * .34 + side * .66;                      // when this place lets go
   float gone = now * 1.75 - turn * 1.25;
   vec2 q = abs(p - mid) - half_ + round_;
   float d = length(max(q, 0.)) + min(max(q.x, q.y), 0.) - round_;
   float left = smoothstep(.5, -.5, d) * smoothstep(.03, -.03, gone);
-  float rim = (exp(-gone * gone * 900.) * .8 + exp(-gone * gone * 90.) * .22) * smoothstep(5., -8., d);         // wet ink where the paper ends
+  float rim = (exp(-gone * gone * 2600.) * .6 + exp(-gone * gone * 160.) * .2) * smoothstep(5., -8., d);         // wet ink where the paper ends
   float after = max(gone, 0.);
   vec2 drift = vec2(noise(p / 30. + now) - .5 + way * .35, noise(p / 34. + 5.) - .75) * after * 75.;
   vec4 word = vec4(0.);
@@ -38,7 +38,7 @@ void main() {
     word += texture2D(words, (p - drift + vec2(cos(a), sin(a)) * r) / size);
   }
   word /= 9.;
-  float strong = word.a * (1. - smoothstep(.02, .3, after)) * smoothstep(1., .75, now);
+  float strong = word.a * (1. - smoothstep(0., .16, after)) * smoothstep(1., .75, now);
   vec3 color = word.a > 0. ? mix(word.rgb / max(word.a, .01), ink, smoothstep(0., .1, after)) : ink;
   vec4 c = vec4(sheet, 1.) * left;
   float wet = min(.85, rim) * smoothstep(1., .7, now);
@@ -54,6 +54,25 @@ void main() {
   float body = smoothstep(26., -70., wave) * (.13 + .24 * exp(-wave * wave / 5000.));
   body *= (.7 + .6 * cloud(v / 40. - now)) * (1. - smoothstep(.35, 1., now));
   gl_FragColor = vec4(ink, 1.) * min(body, .5);
+}`
+// The words gather from drifting ink, from the first letter on, and end exactly where the page shows them
+const RISE_FS = `${HEAD}
+uniform sampler2D words; uniform vec4 paper;
+void main() {
+  vec2 p = uv * size;
+  float turn = cloud(p / 40.) * .45 + clamp((p.x - paper.x) / max(paper.z - paper.x, 1.), 0., 1.) * .3;
+  float k = smoothstep(0., 1., clamp(now * 1.7 + .06 - turn * .85, 0., 1.)), after = 1. - k;
+  vec2 drift = (vec2(noise(p / 26. + now), noise(p / 26. + 9. - now)) - .5) * after * 46.;
+  vec4 word = vec4(0.);
+  float spin = rand(floor(p * 2.)) * 6.28;                              // grain, not stripes
+  for (int i = 0; i < 12; i++) {
+    float a = float(i) * 2.4 + spin, r = sqrt(float(i) / 12.) * after * 17.;
+    word += texture2D(words, (p - drift + vec2(cos(a), sin(a)) * r) / size);
+  }
+  word /= 12.;
+  vec3 color = mix(word.rgb / max(word.a, .01), ink, after * .85);
+  float strong = word.a * smoothstep(0., .25, k);
+  gl_FragColor = vec4(color * strong, strong);
 }`
 
 const rgb = css => { const c = document.createElement('canvas').getContext('2d'); c.fillStyle = css; return [1, 3, 5].map(i => parseInt(c.fillStyle.slice(i, i + 2), 16) / 255) }
@@ -77,7 +96,7 @@ function open() {
     return { p, at: name => gl.getUniformLocation(p, name) }
   }
   try {
-    const programs = { card: make(CARD_FS), drop: make(DROP_FS) }
+    const programs = { card: make(CARD_FS), drop: make(DROP_FS), rise: make(RISE_FS) }
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW)
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0)
@@ -95,8 +114,9 @@ function stop() {
   if (!pane) return
   cancelAnimationFrame(pane.raf); pane.raf = 0
   pane.canvas.remove()
+  pane.done?.(); pane.done = null
 }
-function run(program, lasts, box, dpr, set) {
+function run(program, lasts, box, dpr, set, into = document.body) {
   const { canvas, gl, programs } = pane, { p, at } = programs[program]
   canvas.width = Math.round(box.width * dpr); canvas.height = Math.round(box.height * dpr)
   Object.assign(canvas.style, { left: `${box.left}px`, top: `${box.top}px`, width: `${box.width}px`, height: `${box.height}px` })
@@ -105,7 +125,7 @@ function run(program, lasts, box, dpr, set) {
   const clock = at('now')
   const draw = k => { gl.uniform1f(clock, k); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4) }
   draw(0)
-  document.body.append(canvas)
+  into.append(canvas)
   let last = 0, t = 0, frames = 0, spent = 0
   const tick = now => {
     const ms = last ? now - last : 0
@@ -119,7 +139,7 @@ function run(program, lasts, box, dpr, set) {
   pane.raf = requestAnimationFrame(tick)
 }
 
-// The words of the card, where the browser put them: Japanese letter by letter, other writing word by word, so Persian stays joined
+// The words of an element, where the browser put them: Japanese letter by letter, other writing word by word, so Persian stays joined
 function wordsOf(card, box, dpr) {
   const canvas = document.createElement('canvas')
   canvas.width = Math.round(box.width * dpr); canvas.height = Math.round(box.height * dpr)
@@ -152,8 +172,9 @@ export function card(el, grade) {
   canvas.className = 'fx-ink is-card'
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, wordsOf(el, box, dpr))
   run('card', CARD, box, Math.min(dpr, 1.5), (_, at) => {
-    gl.uniform3fv(at('ink'), themed(grade === 0 ? '--coral' : grade === 1 ? '--sun' : '--accent'))
-    gl.uniform3fv(at('sheet'), rgb(style.backgroundColor)); gl.uniform4f(at('paper'), ROOM, ROOM, ROOM + r.width, ROOM + r.height)
+    const sheet = rgb(style.backgroundColor), ink = themed(grade === 0 ? '--coral' : grade === 1 ? '--sun' : '--accent')
+    gl.uniform3fv(at('ink'), ink.map((c, i) => c * .7 + sheet[i] * .3))           // thinned: a missed card is no wound
+    gl.uniform3fv(at('sheet'), sheet); gl.uniform4f(at('paper'), ROOM, ROOM, ROOM + r.width, ROOM + r.height)
     gl.uniform1f(at('round_'), parseFloat(style.borderTopLeftRadius) || 0); gl.uniform1f(at('way'), grade === 0 ? -1 : 1)
   })
   return true
@@ -170,4 +191,28 @@ export function drop(el) {
     gl.uniform2f(at('from'), r.left + r.width / 2, r.top + r.height / 2)
     gl.uniform1f(at('reach'), Math.max(box.height, box.width) * .95)
   })
+}
+
+// el holds only the text. Its own letters are hidden until the ink has become them; the canvas lies inside it, so it
+// moves with a sheet that is still sliding in. Returns how to end it early.
+export function rise(el) {
+  if (lost || !open() || pane.raf) return                      // a card or a tab is still at it: the word is simply there
+  const font = getComputedStyle(el)
+  if (!document.fonts.check(`${font.fontWeight} ${font.fontSize} ${font.fontFamily}`, el.textContent)) return
+  el.classList.add('fx-risen')                                 // before measuring: it ends the element's own entrance
+  const r = el.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2)
+  const range = document.createRange(); range.selectNodeContents(el)
+  const t = range.getBoundingClientRect(), pad = 26
+  if (!t.width) return
+  const box = { left: t.left - pad, top: t.top - pad, width: t.width + pad * 2, height: t.height + pad * 2 }
+  const { canvas, gl } = pane
+  canvas.className = 'fx-ink is-in'
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, wordsOf(el, box, dpr))
+  el.classList.add('fx-rising')
+  const done = () => el.classList.remove('fx-rising')
+  pane.done = done
+  run('rise', RISE, { ...box, left: box.left - r.left - el.clientLeft, top: box.top - r.top - el.clientTop }, dpr, (_, at) => {
+    gl.uniform3fv(at('ink'), themed('--accent')); gl.uniform4f(at('paper'), pad, pad, pad + t.width, pad + t.height)
+  }, el)
+  return () => { if (pane?.done === done) stop() }
 }

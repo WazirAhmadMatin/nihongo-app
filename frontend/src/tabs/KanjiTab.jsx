@@ -6,6 +6,7 @@ import { createPortal } from 'react-dom'
 import { api } from '../api'
 import { useSaved } from '../saved'
 import { useT } from '../i18n'
+import { useInkRise } from '../fx/spark'
 import Icon from '../Icon'
 import { Sheet, tick } from '../quiz/controls'
 import { m, AnimatePresence } from 'motion/react'
@@ -498,6 +499,7 @@ export function KanjiPage({ ch, onClose, onOpen, onPractice, backTo, prev, onBac
     api.kanjiDetail(ch).then(setD).catch(e => setErr(e.message))
     box.current?.scrollTo?.(0, 0)
   }, [ch])
+  const risen = useInkRise(d?.kanji)
 
   const words = d ? d.words.filter(w => tab === 'all' || (tab === 'other' ? !w.kind : w.kind === tab)) : []
   const shown = more ? words : words.slice(0, 12)
@@ -511,7 +513,7 @@ export function KanjiPage({ ch, onClose, onOpen, onPractice, backTo, prev, onBac
         {!d && !err && <Loading className="loading jp" size={90} text={s.loading} />}
         {d && <>
           <header className="k-page-hero">
-            <div className="k-big jp" lang="ja">{d.kanji}</div>
+            <div ref={risen} className="k-big jp" lang="ja">{d.kanji}</div>
             <div>
               <Meaning k={d} main="div" className="k-kw" sub="k-fa" />
               <div className="chips">
