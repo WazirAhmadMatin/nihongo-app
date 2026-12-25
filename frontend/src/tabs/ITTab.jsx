@@ -25,7 +25,7 @@ const S = {
     tapHint: 'Tap an underlined word to see what it means.',
     check: 'Check yourself', checkAgain: 'Try the check again', back: 'Back',
     leaveCheck: 'Leave this check? Your answers so far are not saved.',
-    score: (a, b) => `${a} of ${b} right`, passed: 'Step done!', notYet: 'Almost: 2 of 3 right passes the step.',
+    score: (a, b) => `${a} of ${b} right`, passed: 'Step done!', notYet: '2 of 3 right passes the step.',
     best: p => `Best ${p}%`,
     add: 'Add to reviews', added: 'In your reviews', friends: 'Friends', polite: 'Polite', veryPolite: 'Very polite',
     subject: 'Subject', copy: 'Copy', copied: 'Copied', when: 'When',
@@ -42,7 +42,7 @@ const S = {
     tapHint: 'روی واژهٔ خط‌دار بزنید تا معنایش را ببینید.',
     check: 'خودتان را بسنجید', checkAgain: 'دوباره امتحان کنید', back: 'قبلی',
     leaveCheck: 'از این آزمون خارج می‌شوید؟ پاسخ‌هایی که تا اینجا دادید ذخیره نمی‌شوند.',
-    score: (a, b) => `${a} از ${b} درست`, passed: 'این گام انجام شد!', notYet: 'نزدیک بود: ۲ از ۳ درست کافی است.',
+    score: (a, b) => `${a} از ${b} درست`, passed: 'این گام انجام شد!', notYet: 'برای تمام کردن این گام، ۲ جواب درست از ۳ سؤال کافی است.',
     best: p => `بهترین ${p}٪`,
     add: 'افزودن به مرور', added: 'در مرورهای شما', friends: 'دوستانه', polite: 'مؤدبانه', veryPolite: 'خیلی مؤدبانه',
     subject: 'موضوع', copy: 'کپی', copied: 'کپی شد', when: 'چه وقت',
@@ -77,14 +77,15 @@ function useClips() {
 function usePlayer() {
   const audio = useRef(null)
   const queue = useRef([])
+  const gap = useRef(null)                                    // the short rest between two clips
   const [playing, setPlaying] = useState(null)
-  function stop() { queue.current = []; audio.current?.pause(); setPlaying(null) }
+  function stop() { clearTimeout(gap.current); queue.current = []; audio.current?.pause(); setPlaying(null) }
   function next() {
     const id = queue.current.shift()
     if (!id) return setPlaying(null)
     if (!audio.current) audio.current = new Audio()
     const a = audio.current
-    a.onended = () => setTimeout(next, 250)
+    a.onended = () => { gap.current = setTimeout(next, 250) }
     a.onerror = () => next()
     a.src = `/it_audio/${id}.m4a?v=2`                       // raise it when all are recorded again: phones keep a clip for a day
     setPlaying(id)
@@ -92,7 +93,7 @@ function usePlayer() {
   }
   function play(ids) { stop(); queue.current = [...ids]; next() }
   // leaving the screen (or any screen change) stops the list, so no clip starts later
-  useEffect(() => { const off = onStopSounds(stop); return () => { off(); queue.current = []; audio.current?.pause() } }, [])
+  useEffect(() => { const off = onStopSounds(stop); return () => { off(); clearTimeout(gap.current); queue.current = []; audio.current?.pause() } }, [])
   return { play, stop, playing }
 }
 

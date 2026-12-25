@@ -201,7 +201,7 @@ export const api = {
   kanjiQuiz:      (section, scope, count = 10) => post('/kanji/quiz', { section, scope, count }),
   kanjiCards:     (scope, count = 20) => get(`/kanji/cards?scope=${encodeURIComponent(scope)}&count=${count}`),
   kanjiAnswer:    (correct, kanji)   => post('/kanji/quiz/answer', { correct, kanji }),
-  kanjiFinish:    (section, scope, correct, total) => post('/kanji/quiz/finish', { section, scope, correct, total }),
+  kanjiFinish:    (section, scope, correct, total, answered) => post('/kanji/quiz/finish', { section, scope, correct, total, answered }),
 
   // grammar (its reviews are in the one deck)
   grammar:       ()                   => get('/grammar'),

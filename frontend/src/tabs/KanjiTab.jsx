@@ -895,7 +895,7 @@ function Flashcards({ scope, onDone, onOpen, onAgain }) {
     const known = Object.values(first).filter(Boolean).length
     return (
       <div className="k-done">
-        <CatSprite name="dance" size={130} />
+        <CatSprite name={known ? 'dance' : 'wave'} size={130} />
         <h2 className="it-title">{s.practiceDone}</h2>
         <p>{s.cardsDone(num(known), num(total))}</p>
         <button className="btn" onClick={onAgain}>{s.moreRound}</button>
@@ -986,8 +986,9 @@ function QuizRun({ section, scope, count, timed, speed, practice: forced, onDone
   function finish() {
     if (end || saving.current) return
     saving.current = true
-    const n = Math.max(answeredN.current, 1)
-    api.kanjiFinish(section, scope, rightN.current, n).then(setEnd).catch(() => setFailed(true))
+    // out of time or hearts: the questions not reached count as not right, or half a test could pass the whole test
+    const n = answeredN.current
+    api.kanjiFinish(section, scope, rightN.current, speed ? Math.max(n, 1) : qs.length, n).then(setEnd).catch(() => setFailed(true))
   }
 
   if (err) return <div className="empty">{err}<button className="btn" onClick={onDone}>{s.backHome}</button></div>

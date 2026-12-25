@@ -381,7 +381,7 @@ function Recall({ items, at, pool, look, onNext }) {
 
 // ── Questions ──────────────────────────────────────────────────────────────────
 // A run of questions; a missed one comes back once at the end. onEnd({ correct, total, missed, right })
-function QuizRun({ qs: first, title, onEnd, leave }) {
+function QuizRun({ qs: first, title, onEnd, leave, none }) {
   const [s] = useS()
   const { num, ratio } = useT()
   const [qs, setQs] = useState(first)
@@ -390,7 +390,7 @@ function QuizRun({ qs: first, title, onEnd, leave }) {
   const retried = useRef(new Set())
   useFocus(true)
   useLeaveGuard(qs.length > 0, leave || s.leavePractice)
-  if (!qs.length) return <div className="empty"><CatSprite name="lazy" size={120} />{s.weakEmpty}<button className="btn" onClick={() => onEnd({ correct: 0, total: 0, missed: [], right: [] })}>{s.backHome}</button></div>
+  if (!qs.length) return <div className="empty"><CatSprite name="lazy" size={120} />{none || s.weakEmpty}<button className="btn" onClick={() => onEnd({ correct: 0, total: 0, missed: [], right: [] })}>{s.backHome}</button></div>
   const q = qs[i]
   function answered(ok) {
     const sc = score.current
@@ -549,7 +549,7 @@ function Practice({ o, mode, scope, onDone, onAgain }) {
       <button className="btn-text" onClick={onDone}>{s.backHome}</button>
     </div>
   )
-  return <QuizRun qs={qs} title={s.prac[mode][0]} onEnd={r => {
+  return <QuizRun qs={qs} title={s.prac[mode][0]} none={mode === 'weak' ? s.weakEmpty : s.pracEmpty} onEnd={r => {
     if (!r.total) return onDone()
     setEnd(r)
     api.kanaFinish('practice', r.correct, r.total, r.missed, r.right).catch(() => {})

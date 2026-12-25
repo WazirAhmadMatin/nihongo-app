@@ -68,6 +68,7 @@ export default function ReviewTab({ onDone, onQuiz, kinds = null, doneLabel = nu
   const [error,   setError]   = useState(null)
   const [session, setSession] = useState({ done: 0, again: 0 })
   const [taught, setTaught] = useState(0)          // new words shown this visit (each also comes back as a check)
+  const [behind, setBehind] = useState(0)          // cards of today's share the server hasn't sent yet
   const [later, setLater] = useState(0)            // cards due that wait for the next days
   const { t, num, serverMsg, ratio } = useT()
   const rs = useRS()
@@ -95,6 +96,7 @@ export default function ReviewTab({ onDone, onQuiz, kinds = null, doneLabel = nu
     try {
       const d = await api.deck(more ? MORE : 30, kinds, more)
       setLater(d.later || 0)
+      setBehind(more ? 0 : Math.max(0, d.due + d.new - d.items.length))
       setQueue(q => {
         const have = new Set([...q.map(x => x.id), ...graded.current])
         return [...q, ...d.items.filter(x => !have.has(x.id) && canShow(x))]
@@ -235,7 +237,7 @@ export default function ReviewTab({ onDone, onQuiz, kinds = null, doneLabel = nu
     </div>
   )
 
-  const total = session.done + taught + queue.length
+  const total = session.done + taught + queue.length + behind      // the number on the button that opened it
   const pct = total ? ((session.done + taught) / total) * 100 : 0
   return (
     <div className="screen">
