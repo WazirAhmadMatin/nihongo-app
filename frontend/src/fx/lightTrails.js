@@ -9,6 +9,7 @@ const SLOW_FRAME = 34          // ms; an average above this over the first frame
 const TAIL = 0.42              // seconds a climbing light's tail takes to fade
 const STAYS = 1e3              // the tail of a written stroke: it glows until the end
 const WIDE = 20, SLIM = 9      // px of glow on each side of a stroke, and of a tail (more would fold over itself in the turns)
+const SETTLED = 1.1          // until then no light has left the spiral, so the sign can still move (LEAP before the first stroke)
 const FADE = 4.3               // when the sign starts to dissolve
 
 // 合 on a 100 × 100 grid: [light that writes it, starts at, takes, points]
@@ -224,12 +225,15 @@ export function createLights(canvas, { width, height, dpr = 1, dark = false, aim
     return { p, now: at('now'), fade: at('fade') }
   }
   const trail = program(TRAIL_VS, TRAIL_FS), head = program(HEAD_VS, HEAD_FS)
-  const { paths, heads } = choreograph(width, height, aim)
-  const strip = mesh(paths), count = strip.length / 8
-  const spots = new Float32Array(heads.length * 3)
+  let heads, count, spots
   const lines = gl.createBuffer(), points = gl.createBuffer()
-  gl.bindBuffer(gl.ARRAY_BUFFER, lines); gl.bufferData(gl.ARRAY_BUFFER, strip, gl.STATIC_DRAW)
-  gl.bindBuffer(gl.ARRAY_BUFFER, points); gl.bufferData(gl.ARRAY_BUFFER, spots.byteLength, gl.DYNAMIC_DRAW)
+  const aimAt = spot => {
+    const show = choreograph(width, height, spot), strip = mesh(show.paths)
+    heads = show.heads; count = strip.length / 8; spots = new Float32Array(heads.length * 3)
+    gl.bindBuffer(gl.ARRAY_BUFFER, lines); gl.bufferData(gl.ARRAY_BUFFER, strip, gl.STATIC_DRAW)
+    gl.bindBuffer(gl.ARRAY_BUFFER, points); gl.bufferData(gl.ARRAY_BUFFER, spots.byteLength, gl.DYNAMIC_DRAW)
+  }
+  aimAt(aim)
   const feed = (p, name, n, stride, from) => {
     const at = gl.getAttribLocation(p, name)
     gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, n, gl.FLOAT, false, stride * 4, from * 4)
@@ -240,6 +244,7 @@ export function createLights(canvas, { width, height, dpr = 1, dark = false, aim
   gl.clearColor(0, 0, 0, dark ? 1 : 0)
 
   return {
+    aimAt,
     draw(t) {
       gl.clear(gl.COLOR_BUFFER_BIT)
       gl.useProgram(trail.p); gl.uniform1f(trail.now, t)
@@ -262,8 +267,9 @@ export function createLights(canvas, { width, height, dpr = 1, dark = false, aim
 // The same promise as playFireworks: resolves to a function that ends the show
 export async function playLights(host, { dark = false, aim, onEnd, onSlow } = {}) {
   const canvas = document.createElement('canvas')
+  let spot = aim?.()
   const lights = createLights(canvas, {
-    width: host.clientWidth, height: host.clientHeight, dpr: Math.min(window.devicePixelRatio || 1, 1.5), dark, aim,
+    width: host.clientWidth, height: host.clientHeight, dpr: Math.min(window.devicePixelRatio || 1, 1.5), dark, aim: spot,
   })
   let raf = 0, over = false
   function stop() {
@@ -278,9 +284,9 @@ export async function playLights(host, { dark = false, aim, onEnd, onSlow } = {}
   host.append(canvas)
 
   let last = 0, frames = 0, spent = 0, t = 0
-  const tick = now => {
-    const ms = last ? now - last : 16
-    last = now
+  const tick = at => {
+    const ms = last ? at - last : 16
+    last = at
     if (document.hidden) { stop(); return }
     if (++frames > 6 && frames <= 36) {
       spent += ms
@@ -288,6 +294,10 @@ export async function playLights(host, { dark = false, aim, onEnd, onSlow } = {}
     }
     t += Math.min(ms, 50) / 1000
     if (t >= LENGTH) { stop(); return }
+    if (aim && t < SETTLED && frames % 6 === 0) {        // the weekly rank can still arrive and push the picture down
+      const now = aim()
+      if (now.sign && Math.abs(now.sign.y - (spot.sign?.y ?? 0)) > 2) { spot = { ...now, star: spot.star }; lights.aimAt(spot) }
+    }
     lights.draw(t)
     raf = requestAnimationFrame(tick)
   }

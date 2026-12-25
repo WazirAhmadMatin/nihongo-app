@@ -34,7 +34,7 @@ export default function BigWin({ count, show = 'fireworks' }) {
     SHOWS[show]().then(async play => {
       if (gone) return
       stop = await play(host.current, {
-        aim: show === 'lights' ? aimAt() : undefined,
+        aim: show === 'lights' ? aimAt : undefined,
         dark: document.documentElement.dataset.theme === 'dark',
         onEnd: () => { if (!gone && started) setMode('done') },
         onSlow: () => { markSlow(); started = false; paper() },
