@@ -15,9 +15,11 @@ export const Medal3D = lazy(() => import('./Medal3D').catch(() => ({ default: ({
 const Celebration = lazy(() => import('./Celebration').catch(() => ({ default: ({ onFail }) => { onFail?.(); return null } })))
 export const preload3D = () => {
   import('./Medal3D').catch(() => {})
-  import('./Celebration').catch(() => {})
-  import('./spriteCat').then(m => m.loadCat()).catch(() => {})     // the cat's pictures
+  catReady()
 }
+// Whether the cat scene can start with everything it needs: its code and the cat's first pictures
+const catReady = () => Promise.all([import('./Celebration'), import('./spriteCat').then(m => m.loadCat())]).then(() => true, () => false)
+const CAT_PATIENCE = 3000      // ms; on a slower network the card shows the coin instead, never an empty stage
 function canCelebrate() {
   try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')) } catch { return false }
 }
@@ -64,7 +66,7 @@ export default function BadgePopup() {
   const [queue, setQueue] = useState([])
   const { t, lang, num } = useT()
   const btn = useRef(null)
-  const [stage, setStage] = useState(canCelebrate)       // the 3D cat moment, or the plain card
+  const [stage, setStage] = useState(null)               // true: the 3D cat moment, false: the card with the coin, null: not known yet
   const [cardIn, setCardIn] = useState(false)              // the card waits until the cat has the coin
 
   useEffect(() => {
@@ -81,12 +83,23 @@ export default function BadgePopup() {
     return () => watch.disconnect()
   }, [])
 
-  const b = busy ? null : queue[0]
+  const waits = !busy && queue.length > 0
+  useEffect(() => {
+    if (!waits) { setStage(null); return }                 // the next medal tries the cat again
+    if (!canCelebrate()) { setStage(false); return }
+    let gone = false
+    const settle = ok => { if (!gone) setStage(was => was ?? ok) }
+    const late = setTimeout(settle, CAT_PATIENCE, false)
+    catReady().then(settle)
+    return () => { gone = true; clearTimeout(late) }
+  }, [waits])
+
+  const b = busy || stage === null ? null : queue[0]
   useEffect(() => {
     if (!b) return
     window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred?.('success')
     if (stage) { setCardIn(false); const safety = setTimeout(() => setCardIn(true), 4500); return () => clearTimeout(safety) }
-  }, [b?.id, b?.level])
+  }, [b?.id, b?.level, stage])
   useEffect(() => { if (cardIn || !stage) btn.current?.focus() }, [cardIn, stage, b])
   useEffect(() => {
     if (!b) return

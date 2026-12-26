@@ -150,7 +150,9 @@ export function createCelebration(container, { reduced = false, layout = () => '
   gl.outputColorSpace = THREE.SRGBColorSpace
   container.appendChild(gl.domElement)
   gl.domElement.className = 'cele-canvas'
+  gl.domElement.addEventListener('webglcontextlost', () => { if (!over) onFail?.() })
 
+  let over = false
   const scene = new THREE.Scene()
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100)
   scene.add(new THREE.HemisphereLight('#ffffff', '#ffd8b0', 1.5))
@@ -463,7 +465,7 @@ export function createCelebration(container, { reduced = false, layout = () => '
   function loop(ts) {
     const dt = Math.min(0.05, (ts - last) / 1000)
     last = ts
-    if (frozen == null) step(dt)
+    try { if (frozen == null) step(dt) } catch { onFail?.(); return }      // the plain card instead of a scene that stands still
     raf = requestAnimationFrame(loop)
   }
   raf = requestAnimationFrame(loop)
@@ -478,6 +480,7 @@ export function createCelebration(container, { reduced = false, layout = () => '
       gl.render(scene, camera)
     },
     dispose() {
+      over = true
       cancelAnimationFrame(raf)
       ro.disconnect()
       gl.domElement.removeEventListener('pointermove', onMove)
