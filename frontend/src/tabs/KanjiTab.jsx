@@ -717,7 +717,7 @@ function Lesson({ onDone, onOpen }) {
           </button>
         ))}
       </div>
-      <p>{s.lessonAdded(num(result?.added || 0), (result?.words_added || []).join('、'))}</p>
+      <p>{s.lessonAdded(num(result?.added || 0))}</p>
       <button className="btn" onClick={onDone}>{s.backHome}</button>
     </div>
   )
