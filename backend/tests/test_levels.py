@@ -209,15 +209,14 @@ def test_jump_ahead_test_needs_no_hearts(client, locked_user):
     assert client.post("/quiz/start", json={"test": "N4", "mode": "meaning"}, headers=h).status_code == 200
 
 
-def test_kanji_lessons_bring_words_of_the_next_level(client, locked_user):
+def test_kanji_lessons_add_no_words(client, user):
+    """A finished lesson puts its kanji in the reviews. Words join only when the learner adds them."""
     import kanji
-    uid, h = locked_user
+    uid, h = user
     client.get("/me", headers=h)
-    # a kanji whose easiest app word is N4, and one whose easiest is N3
-    first = lambda lv: next(ch for ch in kanji.ORDER if (ws := kanji.words_of(ch)) and ws[0]["level"] == lv)
-    n4, n3 = first("N4"), first("N3")
-    r = client.post("/kanji/lesson/done", json={"kanji": [n4, n3]}, headers=h).json()
+    chars = kanji.ORDER[:5]
+    assert all(kanji.words_of(ch) for ch in chars)
+    r = client.post("/kanji/lesson/done", json={"kanji": chars}, headers=h).json()
     with userdb.conn() as c:
-        levels = {vocab.BY_ID[x[0]]["level"] for x in c.execute("SELECT word_id FROM cards WHERE user_id=? AND kind='word'", (uid,))}
-    assert kanji.words_of(n4)[0]["kanji"] in r["words_added"]       # the next level's word came along
-    assert "N4" in levels and "N3" not in levels                     # but nothing from further up
+        kinds = [x[0] for x in c.execute("SELECT kind FROM cards WHERE user_id=?", (uid,))]
+    assert r["added"] == 5 and kinds == ["kanji"] * 5

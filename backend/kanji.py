@@ -292,17 +292,7 @@ def finish_lesson(uid: int, chars: list[str]) -> dict:
             if not _counter(c, uid, "kanji_start"):
                 _set(c, uid, "kanji_start", day.toordinal())
             _study(c, uid, day, len(chars), len(chars))
-    # each lesson opens the easiest app word of each kanji for the word reviews: from the open levels
-    # or the next one up, so the kanji of the next level bring their words too
-    lv = userdb.levels(uid, user)
-    opened = set(lv["unlocked"]) | ({lv["next"]} if lv["next"] else set())
-    words = []
-    for ch in chars:
-        for w in words_of(ch):
-            if w["level"] in opened and userdb.add_card(uid, w["id"]):
-                words.append(w["kanji"])
-                break
-    return {"added": added, "words_added": words, "overview": overview(uid)}
+    return {"added": added, "overview": overview(uid)}
 
 
 # ── Reviews ───────────────────────────────────────────────────────────────────
