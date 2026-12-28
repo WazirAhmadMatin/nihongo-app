@@ -38,7 +38,7 @@ export function useAnswerLight(state) {
 
 // For the owner's page: what this phone refused to draw, '' when all of it works
 export async function lightsTrouble() {
-  const all = [['light', () => import('./glow')], ['ink', () => import('./ink')]]
+  const all = [['light', () => import('./glow')], ['ink', () => import('./ink')], ['medals', () => import('./medalFoil')]]
   const found = await Promise.all(all.map(([name, get]) => get().then(m => m.trouble(), e => e.message).then(x => x && `${name}: ${x}`)))
   return found.filter(Boolean).join('; ')
 }

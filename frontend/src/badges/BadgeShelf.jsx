@@ -13,6 +13,7 @@ import { useOpenLevels, LevelTag } from '../levels'
 import { FAMILY_RIBBON, BADGE_FAMILY } from './frames'
 import { useBack, askConfirm } from '../hooks/useTelegram'
 import { visit } from '../visit'
+import { useMedalFoil } from '../fx/useMedalFoil'
 
 // "word_collector:3" means that badge at level 3 or higher
 const split = n => { const [id, lv] = n.split(':'); return [id, Number(lv || 1)] }
@@ -234,6 +235,8 @@ export default function BadgeShelf({ data, onStartQuiz }) {
   const [tab, setTab] = useState(() => (fams.includes(visit.badgeTab) ? visit.badgeTab : fams[0]))
   const pick = f => { setTab(f); visit.badgeTab = f }
   const tabsRef = useRef(null)
+  const panel = useRef(null)
+  useMedalFoil(panel, `${tab}:${Object.keys(data.owned).length}`)      // light on the earned medals of the open tab
   useEffect(() => {
     preload3D()                                // ready before a badge is tapped
     const shown = ids.filter(id => !data.catalog[id].secret || data.owned[id])
@@ -284,7 +287,7 @@ export default function BadgeShelf({ data, onStartQuiz }) {
         })}
       </div>
 
-      <div id="room-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className={`room-panel fam-${tab}`} style={{ '--fam': color }}>
+      <div id="room-panel" ref={panel} role="tabpanel" aria-labelledby={`tab-${tab}`} className={`room-panel fam-${tab}`} style={{ '--fam': color }}>
         <div className="panel-head">
           <b>{FAMILY_NAMES[lang][tab]}</b>
           <span>{tab === 'secret' ? t('secretCount', num(got)) : t('badgesCount', num(got), num(list.length))}</span>

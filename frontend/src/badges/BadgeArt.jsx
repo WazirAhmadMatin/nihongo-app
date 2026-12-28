@@ -84,6 +84,7 @@ export default function BadgeArt({ id, tier = 'bronze', size = 64, locked = fals
   const photo = usePhoto(id)
   return (
     <svg className={`badge-art tier-${tier} ${locked ? 'is-locked' : ''} ${className}`} viewBox="-8 -10 116 132"
+      data-medal={locked ? undefined : id} data-tier={tier}
       width={size} height={size * 132 / 116} aria-hidden="true">
       <defs>
         <radialGradient id={`bf-${k}`} cx="38%" cy="32%" r="75%">
@@ -162,8 +163,8 @@ export function BadgeFace({ id, tier = 'bronze', locked = false, level = 1 }) {
       {photo ? <image className="m-photo" href={photo} x="12" y="11" width="76" height="76" preserveAspectRatio="xMidYMid slice" /> : <Paw />}
       {level > 1 && !locked && (
         <g>
-          <circle cx="74" cy="74" r="9" fill={INK} />
-          <text x="74" y="78" textAnchor="middle" fontFamily="Fredoka Variable, Fredoka, sans-serif" fontWeight="700" fontSize="11" fill="#fff">{level}</text>
+          <circle cx="70" cy="70" r="8.6" fill={INK} />
+          <text x="70" y="74" textAnchor="middle" fontFamily="Fredoka Variable, Fredoka, sans-serif" fontWeight="700" fontSize="11" fill="#fff">{level}</text>
         </g>
       )}
       {locked && (

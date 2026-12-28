@@ -27,7 +27,7 @@ export default function Celebration({ id, tier, level = 1, onCard, onFail }) {
 
   useEffect(() => {
     if (!cele.current) return
-    cele.current.show({ photo: loadPhoto(id), tier, ribbon: FAMILY_RIBBON[BADGE_FAMILY[id]] || FAMILY_RIBBON.streak, ending: ending(tier) })
+    cele.current.show({ id, photo: loadPhoto(id), tier, ribbon: FAMILY_RIBBON[BADGE_FAMILY[id]] || FAMILY_RIBBON.streak, ending: ending(tier) })
   }, [id, level])
 
   return (
