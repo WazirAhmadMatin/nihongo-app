@@ -3,7 +3,7 @@ import { m } from 'motion/react'
 import { useTelegram, confirmLeave, goBack, useBackDepth, hasLeaveGuard } from './hooks/useTelegram'
 import { resetVisit, visit } from './visit'
 import './home/onboard.css'          // JoinGate's: styles stay in the first file so their order never changes
-import { api } from './api'
+import { api, phoneZone } from './api'
 import { saved } from './saved'
 import { fontsFor } from './fonts/ahead'
 import { LangContext, useDocumentLang, useT, LANGS } from './i18n'
@@ -164,12 +164,19 @@ export default function App() {
     }
   }, [])
 
+  const zoneAsked = useRef(false)
   const loadMe = useCallback(() => {
     api.me().then(d => {
       setMe(d); setError(null)
       if (LANGS[d.user?.lang]) remember(d.user.lang)
       if (d.rewards?.nap_used) showBadges([{ id: 'nap_used', level: 1 }], 600)
       if (d.levels?.just_unlocked) showBadges([{ id: 'levels_open', level: 1, lv: d.levels.just_unlocked }], 900)
+      // Their day and reminders follow this phone's time zone (asked once per visit: the server may wait for a safe moment)
+      const tz = phoneZone()
+      if (tz && d.user && tz !== d.user.tz && !d.home?.onboard && !zoneAsked.current) {
+        zoneAsked.current = true
+        api.myZone(tz).then(r => { if (r.moved) loadMe() }).catch(() => {})
+      }
     }).catch(e => setError(e.message))
   }, [])
   useEffect(() => { loadMe() }, [loadMe])

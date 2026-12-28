@@ -79,7 +79,7 @@ def onboard(uid: int, goal: str, minutes: int, reminder: str | None, exam_date: 
     values = {"new_per_day": minutes, "exam_date": exam_date or None}
     if reminder:
         values.update(reminder_time=reminder, notify=True)
-    # only here, before anything is studied: moving someone's midnight later could cost them a streak day
+    # before anything is studied; later the zone moves with care (follow_zone)
     if tz and userdb._valid_tz(tz) and needs_onboarding(uid):
         values["tz"] = tz
     user = userdb.update_settings(uid, **values)
@@ -203,3 +203,21 @@ def summary(uid: int, user: dict) -> dict:
             "goal": goal, "minutes": minutes_of(per_day), "estimate": estimate(goal, per_day, known),
             "onboard": needs_onboarding(uid), "promise": promise(uid, user, goal, known)}
 
+
+def follow_zone(uid: int, tz: str) -> bool:
+    """Move someone's day and reminders to their phone's time zone. Only at a moment that can't cost a streak day:
+    when it's the same date in both zones, or when no day is left out or lived twice by the change."""
+    user = userdb.get_user(uid)
+    if not user or tz == user["tz"] or not userdb._valid_tz(tz):
+        return False
+    old, new = userdb.today(user), userdb.today({**user, "tz": tz})
+    if new != old:
+        with conn() as c:
+            days, saved = userdb.study_days(c, uid)
+        done = old in days or old in saved
+        # to a date behind: not once today's is studied (it would be a day in the future);
+        # to a date ahead: only once today's is studied (it would become a missed yesterday)
+        if done if new < old else not done and days:
+            return False
+    userdb.update_settings(uid, tz=tz)
+    return True

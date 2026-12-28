@@ -5,7 +5,7 @@ from datetime import date, timedelta
 
 import pytest
 
-import rewards, userdb
+import kanji, rewards, userdb
 from test_rewards import D, clock, studied, run_of, counter, ids, owned   # noqa: F401  (fixtures)
 
 
@@ -184,6 +184,42 @@ def test_festival_cat(client, user, clock):
     assert "festival_cat" not in owned(client, h)
     set_counter(uid, f"seasonal:{D.year}", 4)
     assert "festival_cat" in owned(client, h)
+
+
+def test_festival_cat_counts_seasons_of_medals_from_other_years(client, user, clock):
+    """Each season medal is earned once: with three of them from last year, this year's days still count."""
+    uid, h = user
+    give(uid, "new_year_cat", "summer_festival", "jlpt_day")
+    y = D.year - 1
+    studied(uid, date(y, 1, 1), date(y, 8, 14), rewards.jlpt_days(y).pop())
+    assert client.get("/badges", headers=h).json()["progress"]["festival_cat"] == {"value": 3, "goal": 4}
+    moon = next(iter(d for d in rewards.TSUKIMI if d.year == y))
+    studied(uid, moon)
+    assert "festival_cat" in owned(client, h)
+
+
+def test_seasons_of_a_year():
+    weekends = {date(2027, 3, 6) + timedelta(days=7 * i + k) for i in range(4) for k in (0, 1)}
+    assert rewards.seasons_of(weekends) == {2027: {"weekend_warrior"}}
+    assert rewards.seasons_of(weekends - {date(2027, 3, 21)}) == {}
+    assert rewards.seasons_of({date(2027, 4, 8 + i) for i in range(7)}) == {2027: {"sakura_season"}}
+    assert rewards.seasons_of(set(), {2026}) == {2026: {"jlpt_day"}}
+
+
+def test_a_lesson_counts_as_studying_for_the_medals(client, user, clock, at):
+    """New Year Cat and Night Owl say "study": a kanji lesson is studying too."""
+    uid, h = user
+    clock(date(2027, 1, 1)); at("23:20")
+    r = client.post("/kanji/lesson/done", json={"kanji": kanji.ORDER[:2]}, headers=h).json()
+    assert {"new_year_cat", "night_owl", "first_step"} <= set(ids(r["new_badges"]))
+
+
+def test_exam_ready_shows_how_many_words(client, user, clock):
+    uid, h = user
+    play(client, h, "1" * 10)
+    client.put("/me/settings", json={"level": "N5"}, headers=h)
+    p = client.get("/badges", headers=h).json()["progress"]["exam_ready"]
+    assert p == {"value": 10, "goal": rewards.LEVEL_SIZE["N5"]}
 
 
 def test_ranks(client, user, clock):
@@ -409,7 +445,11 @@ def test_night_mode_counts_days(client, user, clock):
 def test_regular_and_anniversary(client, user, clock):
     uid, h = user
     client.get("/me", headers=h)
+    client.get("/me", headers=h)                      # asked again a moment later: the same visit
+    client.get("/me?quiet=1", headers=h)
+    assert counter(uid, "opens") == 1
     set_counter(uid, "opens", 99)
+    set_counter(uid, "opened_at", time.time() - 3600)
     with userdb.conn() as c:
         c.execute("UPDATE users SET created_at=? WHERE user_id=?", (time.time() - 400 * 86400, uid))
     got = ids(client.get("/me", headers=h).json()["new_badges"])

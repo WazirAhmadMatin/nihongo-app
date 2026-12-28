@@ -406,7 +406,7 @@ def get_me(uid: int = Depends(me), quiet: bool = False):
     userdb.fetch_ahead(home.reads(uid, user) + deck.reads(uid, user) + courses_reads(uid)
                        + [(analytics.VISITED, (uid, analytics.today())), (rewards.PAW_SUM, (uid,))])
     analytics.visit(uid)                    # for /admin: who opens the app each day
-    r = rewards.on_open(uid, user)          # first: a Nap Day may keep yesterday in the streak
+    r = rewards.on_open(uid, user, visit=not quiet)          # first: a Nap Day may keep yesterday in the streak
     levels = userdb.levels(uid, user, news=not quiet)       # before the queue: a level that isn't open is put back
     q = deck.queue(uid, limit=0)
     quizzes = rewards.quizzes_today(uid, user)
@@ -429,7 +429,8 @@ def get_me(uid: int = Depends(me), quiet: bool = False):
         "grammar": grammar_step,
         "home": today_home,
     }
-    rewards.opened(uid)
+    if not quiet:
+        rewards.opened(uid)
     return out
 
 
@@ -525,6 +526,18 @@ def put_settings(req: SettingsRequest, uid: int = Depends(me)):
             raise HTTPException(403, LOCKED_MSG)
         raise HTTPException(400, str(e))
     return {"ok": True, "user": user}
+
+
+class ZoneRequest(BaseModel):
+    tz: str
+
+
+@app.post("/me/zone")
+def follow_zone(req: ZoneRequest, uid: int = Depends(me)):
+    """The phone's time zone, when it isn't the one we have (people from before it was asked, travellers).
+    moved: whether it changed now; if a streak day could be lost, it waits for a later visit"""
+    return {"moved": home.follow_zone(uid, req.tz[:60])}
+
 
 # ── Spaced repetition ──────────────────────────────────────────────────────────
 @app.get("/deck")
@@ -658,6 +671,11 @@ def it_add_word(req: ITWordRequest, uid: int = Depends(it_user)):
     except KeyError:
         raise HTTPException(404, "Word not found.")
 
+def with_medals(res: dict, new: list) -> dict:
+    """A lesson's answer, with the medals it earned (the app shows them)"""
+    return {**res, "new_badges": new} if new else res
+
+
 # ── Hiragana and katakana (the alphabet course: see kana.py) ────────────────────
 @app.get("/kana")
 def kana_overview(uid: int = Depends(me)):
@@ -675,7 +693,8 @@ def kana_choice(req: KanaChoiceRequest, uid: int = Depends(me)):
 @app.post("/kana/finish")
 def kana_finish(req: KanaFinishRequest, uid: int = Depends(me)):
     try:
-        return kana.finish(uid, req.lesson, req.correct, req.total, req.missed, req.right)
+        res = kana.finish(uid, req.lesson, req.correct, req.total, req.missed, req.right)
+        return with_medals(res, rewards.on_lesson(uid))
     except ValueError:
         raise HTTPException(404, "Lesson not found.")
 
@@ -699,7 +718,8 @@ def grammar_lesson(lesson_id: str, uid: int = Depends(me)):
 @app.post("/grammar/lessons/{lesson_id}/finish")
 def grammar_finish(lesson_id: str, req: GrammarFinishRequest, uid: int = Depends(me)):
     try:
-        return grammar.finish(uid, lesson_id, req.right, req.missed)
+        res = grammar.finish(uid, lesson_id, req.right, req.missed)
+        return with_medals(res, rewards.on_lesson(uid))
     except KeyError:
         raise HTTPException(404, "Lesson not found.")
     except PermissionError as e:
@@ -747,7 +767,8 @@ def kanji_lesson(uid: int = Depends(me)):
 @app.post("/kanji/lesson/done")
 def kanji_lesson_done(req: KanjiLessonRequest, uid: int = Depends(me)):
     try:
-        return kanji.finish_lesson(uid, req.kanji)
+        res = kanji.finish_lesson(uid, req.kanji)
+        return with_medals(res, rewards.on_lesson(uid))
     except ValueError:
         raise HTTPException(400, "No kanji in this lesson.")
     except PermissionError:
@@ -802,6 +823,8 @@ def kanji_quiz_answer(req: KanjiQuizAnswerRequest, uid: int = Depends(me)):
 @app.post("/kanji/quiz/finish")
 def kanji_quiz_finish(req: KanjiQuizFinishRequest, uid: int = Depends(me)):
     res = kanji.finish_quiz(uid, req.section, req.scope, req.correct, req.total, req.answered)
+    if req.answered != 0:
+        res = with_medals(res, rewards.on_lesson(uid))
     res["paw"] = rewards.paw_of(uid)
     return res
 
@@ -1078,7 +1101,8 @@ def quiz_start(req: QuizStartRequest, uid: int = Depends(me)):
          "order": order, "time_limit": max(0, min(req.time_limit or 0, 300)),
          "done": 0, "correct": 0, "streak": 0, "seen": [], "history": [],
          "wrong": {k: v for k, v in wrong.items() if k in BY_ID or k in points}, "current": None}
-    q["missed_before"] = {wid: 1 for wid in order if wid in wrong}     # for Comeback Cat
+    # for Comeback Cat: words still missed, so a word that came back once doesn't count again in every quiz
+    q["missed_before"] = {wid: 1 for wid in order if wid in wrong and not history.get(wid, (0, False))[1]}
     q["level"] = req.level.upper() if req.level and not req.missed_only and req.topic is None else None
     q["path_level"] = req.level.upper() if req.level and not req.missed_only else None   # level medals
     q["trial"] = bool(req.trial)

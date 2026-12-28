@@ -168,6 +168,11 @@ def test_comeback_cat(client, user, clock):
         r = client.post("/quiz/answer", json={"answer": card["reveal"]["answer"], "ms": 900}, headers=h).json()
         card = r.get("next_card")
     assert counter(uid, "comeback") == 10
+    card = client.post("/quiz/start", json={"mode": "meaning", "missed_only": True, "total": 10}, headers=h).json()
+    for _ in range(10):
+        r = client.post("/quiz/answer", json={"answer": card["reveal"]["answer"], "ms": 900}, headers=h).json()
+        card = r.get("next_card")
+    assert counter(uid, "comeback") == 10                    # they had come back already
 
 
 # ── Review badges ──────────────────────────────────────────────────────────────
@@ -360,7 +365,8 @@ def test_never_give_up(client, user, clock):
     give_points(uid, 120)
     client.post("/rescue/pay", headers=h)
     studied(uid, D)
-    assert "never_give_up" not in owned(client, h)
+    d = client.get("/badges", headers=h).json()
+    assert "never_give_up" not in d["owned"] and d["progress"]["never_give_up"] == {"value": 7, "goal": 8}
     clock(D + timedelta(days=1))
     studied(uid, D + timedelta(days=1))
     assert "never_give_up" in owned(client, h)

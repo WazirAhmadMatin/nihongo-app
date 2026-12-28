@@ -750,8 +750,12 @@ mark { background: color-mix(in srgb, var(--sun) 45%, transparent); color: inher
 /* ── Medals, streak rescue ───────────────────────── */
 .badge-art { display: block; flex: none; }
 .badge-art.is-locked { filter: grayscale(1); opacity: .5; }
+@keyframes photo-in { from { opacity: 0 } }
+.m-photo, img.glyph-photo { animation: photo-in .25s ease-out both; }
+.paw-wait { animation: paw-wait 1.4s ease-in-out infinite alternate; }
+@keyframes paw-wait { from { opacity: .12 } to { opacity: .28 } }
 .glyph-photo { border-radius: 50%; object-fit: cover; flex: none; }
-[data-theme="dark"] .badge-art.is-locked { opacity: .42; }
+[data-theme="dark"] .badge-art.is-locked { opacity: .62; }
 .options.compact .option { min-height: 0; padding-block: 8px; }
 .options.compact .option-glyph { background: none; width: 42px; height: 42px; }
 
@@ -981,8 +985,7 @@ mark { background: color-mix(in srgb, var(--sun) 45%, transparent); color: inher
 /* the 3D coin (three.js) */
 .medal3d { position: relative; margin: -14px auto 0; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
 .medal3d:active { cursor: grabbing; }
-.medal-gl, .medal-css { position: absolute !important; inset: 0; }
-.medal-css { pointer-events: none; }
+.medal-gl, .medal-css { position: absolute !important; pointer-events: none; }      /* larger than the box (medal3d.js) */
 .medal-face { border-radius: 50%; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .medal-face svg { display: block; width: 100%; height: 100%; }
 .medal-face::after {
@@ -1270,7 +1273,6 @@ mark { background: color-mix(in srgb, var(--sun) 45%, transparent); color: inher
   animation: bp-fade .25s ease-out both;
 }
 .cele-canvas { display: block; width: 100%; height: 100%; }
-.cele-face { position: absolute; left: -9999px; top: 0; width: 100px; height: 100px; }
 .cele-card {
   position: absolute; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); width: min(380px, calc(100% - 28px));
   max-height: 54%; overflow-y: auto; transform: translate(-50%, 120%); opacity: 0; animation: none;

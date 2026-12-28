@@ -564,6 +564,16 @@ def jlpt_days(year: int) -> set:
     return out
 
 
+def _special_days(d: date) -> list:
+    """The medals for studying on this day"""
+    md = (d.month, d.day)
+    return [key for key, hit in (
+        ("new_year_cat", md == (1, 1)), ("cat_day", md == (2, 22)), ("birthday_cat", md == APP_BIRTHDAY),
+        ("summer_festival", d.month == 8 and 13 <= d.day <= 16), ("tsukimi_cat", d in TSUKIMI),
+        ("friday_13", d.day == 13 and d.weekday() == 4),
+        ("jlpt_day", d.month in (7, 12) and d.day <= 7 and d in jlpt_days(d.year))) if hit]
+
+
 def _hour(user) -> int:
     try:
         return int(userdb.now_hhmm(user)[:2])
@@ -590,12 +600,8 @@ def _study_moment(f: Facts):
         _set(f.c, f.uid, "habit_hour", h)
         _set(f.c, f.uid, "habit_last", t.toordinal())
         f.refresh()
-    md = (t.month, t.day)
-    for key, hit in (("new_year_cat", md == (1, 1)), ("cat_day", md == (2, 22)), ("birthday_cat", md == APP_BIRTHDAY),
-                     ("summer_festival", t.month == 8 and 13 <= t.day <= 16), ("tsukimi_cat", t in TSUKIMI),
-                     ("friday_13", t.day == 13 and t.weekday() == 4), ("jlpt_day", t in jlpt_days(t.year))):
-        if hit:
-            _set_once(f, key)
+    for key in _special_days(t):
+        _set_once(f, key)
 
 
 def _word_studied(f: Facts, word_id: str, correct: bool):
@@ -606,7 +612,7 @@ def _word_studied(f: Facts, word_id: str, correct: bool):
     k = (w["level"], int(w["topic_no"]))
     if _once(f.c, f.uid, f"topic:{k[0]}:{k[1]}"):
         _bump(f, "topics_n")
-    if not correct or f.n(f"tm:{k[0]}:{k[1]}"):
+    if not correct or f.n(f"once:tm:{k[0]}:{k[1]}"):
         return
     name, ids = topics()[k]
     marks = ",".join("?" * len(ids))
@@ -663,10 +669,7 @@ def _wave_rules(f: Facts, new: list):
         _award(c, uid, owned, "goal_setter", new)
     for key, bid, goal in SIMPLE:
         if f.n(key) >= goal and needs_met(owned, bid):
-            before = len(new)
             _award(c, uid, owned, bid, new)
-            if len(new) > before and bid in SEASONAL:      # Festival Cat: 4 of these in one year
-                _bump(f, f"seasonal:{f.today.year}")
     _combo_rules(f, new)
 
 
@@ -680,24 +683,39 @@ def _combo_rules(f: Facts, new: list):
             _award(c, uid, owned, bid, new)
 
 
+def seasons_of(days: set, jlpt_opened: set = frozenset()) -> dict:
+    """{year: the season medals whose condition that year's study days meet}. jlpt_opened: years the app was
+    opened on an exam day (that medal needs no study)"""
+    out = {}
+    def add(year, key):
+        out.setdefault(year, set()).add(key)
+    for y in jlpt_opened:
+        add(y, "jlpt_day")
+    for d in days:
+        for key in _special_days(d):
+            if key in SEASONAL:
+                add(d.year, key)
+    for y in {d.year for d in days}:
+        if any(all(date(y, 4, s0 + i) in days for i in range(7)) for s0 in range(1, 9)):
+            add(y, "sakura_season")
+    for d in days:                                   # d: the Sunday that ends four weekends in a row
+        if d.weekday() == 6 and all({d - timedelta(days=7 * i), d - timedelta(days=7 * i + 1)} <= days for i in range(4)):
+            add(d.year, "weekend_warrior")
+    return out
+
+
 def _calendar_rules(f: Facts):
-    """Patterns over your study days: Sakura Season, Weekend Warrior, Countdown Cat."""
+    """Patterns over your study days: special days, seasons, Countdown Cat."""
     days = set(f._days[0])
-    if not days:
-        return
-    if not f.n("sakura_season"):
-        for y in {d.year for d in days}:
-            if any(all(date(y, 4, s0 + i) in days for i in range(7)) for s0 in range(1, 9)):
-                _set_once(f, "sakura_season")
-                break
-    if not f.n("weekend_warrior"):
-        sats = sorted(d for d in days if d.weekday() == 5 and d + timedelta(days=1) in days)
-        run = 0
-        for i, d in enumerate(sats):
-            run = run + 1 if i and d - sats[i - 1] == timedelta(days=7) else 1
-            if run >= 4:
-                _set_once(f, "weekend_warrior")
-                break
+    # days of any study, lessons too: the special days, and the seasons of each year. A season counts every year
+    # it comes round (its medal is earned once), so Festival Cat stays within reach whenever someone started
+    for d in days:
+        for key in _special_days(d):
+            _set_once(f, key)
+    for y, seasons in seasons_of(days, {int(k[9:]) for k in f.counters if k.startswith("jlptopen:")}).items():
+        for key in seasons:
+            _set_once(f, key)
+        _set_once(f, f"seasonal:{y}", len(seasons))
     exam = f.user.get("exam_date")
     if exam and not f.n("countdown"):
         e = date.fromisoformat(exam)
@@ -794,15 +812,26 @@ def on_search(uid: int):
 
 
 # ── Events from the app ────────────────────────────────────────────────────────
-def on_open(uid: int, user: dict = None) -> dict:
-    """App opened (/me): settle a missed day, check every badge once a day."""
+OPEN_GAP = 600           # seconds without a word from the app before it counts as opened again (Regular)
+
+
+def _new_visit(last: int) -> bool:
+    return time.time() - last >= OPEN_GAP
+
+
+def on_open(uid: int, user: dict = None, visit: bool = True) -> dict:
+    """App opened (/me): settle a missed day, check every badge once a day. visit: False when a screen only asks again."""
     with conn() as c:
         f = Facts(c, uid, user)
         events = settle(f)
         new = []
-        f.counters["opens"] = f.n("opens") + 1        # written by opened(), at the end of the request
+        if visit and _new_visit(f.n("opened_at")):
+            f.counters["opens"] = f.n("opens") + 1    # written by opened(), at the end of the request
         t = f.today
-        if t in jlpt_days(t.year) or f.user.get("exam_date") == t.isoformat():
+        if t in jlpt_days(t.year):
+            _set_once(f, "jlpt_day")
+            _set_once(f, f"jlptopen:{t.year}")          # for Festival Cat
+        elif f.user.get("exam_date") == t.isoformat():
             _set_once(f, "jlpt_day")
         created = f.user.get("created_at") or 0
         if created and time.time() - created >= 365 * 86400:
@@ -817,9 +846,23 @@ def on_open(uid: int, user: dict = None) -> dict:
 
 
 def opened(uid: int):
-    """Count this visit. Apart from on_open and last, because a write makes the request read the counters again."""
+    """Count this visit (the app asks /me again after a quiz or a lesson: that's still the same one).
+    Apart from on_open and last, because a write makes the request read the counters again."""
     with conn() as c:
-        _add(c, uid, "opens")
+        if _new_visit(_counters(c, uid).get("opened_at", 0)):
+            _add(c, uid, "opens")
+        _set(c, uid, "opened_at", time.time())
+
+
+def on_lesson(uid: int) -> list:
+    """A lesson, or a quiz outside the word quizzes, was finished (kana, kanji, grammar): the hour and the day
+    count for the medals, like after a flashcard. Returns new medals."""
+    with conn() as c:
+        f, new = Facts(c, uid), []
+        if _once(c, uid, f"moment:{f.today.isoformat()}:{_hour(f.user)}"):
+            _study_moment(f)
+            _wave_rules(f, new)
+        return new
 
 
 def rescue_status_for(uid: int):
@@ -961,7 +1004,7 @@ def _quiz_end_waves(f: Facts, s: dict, mode: str, q: dict):
             _set_once(f, "flash100")
         if pct >= 80 and MODE_BITS.get(mode):
             _set_once(f, "modes80", f.n("modes80") | MODE_BITS[mode])
-        if pct >= 80 and mode == "reading" and level in ("N3", "N2", "N1"):
+        if pct >= 80 and mode == "reading" and plv in ("n3", "n2", "n1"):       # a topic of the level counts too
             _set_once(f, "kanji80")
         half = total // 2
         if sum(1 for x in hist[:half] if x.get("correct")) <= 2 and all(x.get("correct") for x in hist[total - half:]):
@@ -1037,6 +1080,14 @@ def on_grade(uid: int, user: dict, g: int, old_card: dict | None, new_interval: 
         return {"new_badges": new}
 
 
+def _exam_ready(f: Facts) -> dict:
+    """How many words of your level you've met, once a level is chosen"""
+    level = f.user.get("level")
+    if level not in LEVEL_SIZE or f.n("exam_ready"):
+        return {}
+    return {"exam_ready": (sum(1 for w in _vocab.filter_words(level) if w["id"] in f.met_ids), LEVEL_SIZE[level])}
+
+
 def badges(uid: int) -> dict:
     """Everything for the Badges shelf: what you own and how close you are to the rest."""
     with conn() as c:
@@ -1057,10 +1108,12 @@ def badges(uid: int) -> dict:
             "long_memory": (f.known, 100), "elephant_cat": (f.known, 1000), "old_friend": (n("old_friend"), 1),
             "phoenix_cat": (n("rescues_played"), next((g for g in PHOENIX_LEVELS if g > n("rescues_played")), PHOENIX_LEVELS[-1])),
             "dragon_cat": (n("dragon_played"), 1),
-            "never_give_up": (1 if n("never_give_up_after") else 0, 1),
+            # a rescued streak growing past the longest one (nothing to show before a rescue)
+            "never_give_up": (f.streak["current"], n("never_give_up_after") + 1) if n("never_give_up_after") else (0, 1),
             "four_seasons": (bin(n("modes80") & 15).count("1"), 4),
             "word_collector": (len(f.met_ids), next((g for g in WORD_LEVELS if g > len(f.met_ids)), WORD_LEVELS[-1])),
             **{bid: (n(k), g) for bid, (k, g) in GOAL.items()},
+            **_exam_ready(f),
             **{f"{lv}_words": (f.level_known.get(lv.upper(), 0), -(-LEVEL_SIZE[lv.upper()] * PATH_WORDS // 100))
                for lv in PATH_LEVELS},
             **{f"{lv}_ace": (n(f"ace:{lv}"), PATH_ACE) for lv in PATH_LEVELS},

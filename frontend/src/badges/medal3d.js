@@ -24,6 +24,7 @@ const DEPTH = 0.16        // frame thickness before the bevel
 const BEVEL = 0.07
 const H = DEPTH / 2 + BEVEL   // front surface of the frame
 const LIFT = 0.3          // the coin sits a little high so the ribbons fit below
+const ROOM = 1.5          // the picture is this much larger than its box, so the sunburst and the sparkles fade out before its edge
 const FACE_PX = 240       // size of the face element before CSS3D scales it
 
 const easeOutCubic = p => 1 - Math.pow(1 - p, 3)
@@ -104,18 +105,20 @@ export function createMedal(container, { id = '', face, tier = 'gold', locked = 
   // renderers: WebGL for the coin, CSS3D on top for the live face
   const gl = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' })
   gl.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
-  gl.setSize(size, size)
+  const wide = Math.round(size * ROOM)
+  gl.setSize(wide, wide)
   gl.outputColorSpace = THREE.SRGBColorSpace
   gl.toneMapping = THREE.ACESFilmicToneMapping
   gl.domElement.className = 'medal-gl'
   const css = new CSS3DRenderer()
-  css.setSize(size, size)
+  css.setSize(wide, wide)
   css.domElement.className = 'medal-css'
+  for (const el of [gl.domElement, css.domElement]) el.style.left = el.style.top = `${(size - wide) / 2}px`
   container.append(gl.domElement, css.domElement)
 
   const scene = new THREE.Scene()
   const cssScene = new THREE.Scene()
-  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100)
+  const camera = new THREE.PerspectiveCamera(2 * THREE.MathUtils.radToDeg(Math.atan(ROOM * Math.tan(Math.PI / 12))), 1, 0.1, 100)
   camera.position.set(0, 0.12, 7.7)
 
   const pmrem = new THREE.PMREMGenerator(gl)
@@ -127,9 +130,10 @@ export function createMedal(container, { id = '', face, tier = 'gold', locked = 
   const glint = new THREE.PointLight('#ffffff', 18, 12)
   scene.add(key, glint, new THREE.AmbientLight('#ffffff', 0.35))
 
-  // sunburst
-  const rays = new THREE.Mesh(keep(new THREE.PlaneGeometry(7.4, 7.4)),
-    keep(new THREE.MeshBasicMaterial({ map: keep(raysTexture(m)), transparent: true, depthWrite: false, opacity: locked ? 0 : 0.85 })))
+  // sunburst (6.4 wide: it has faded out before the edge of the picture; softer on the dark card)
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark'
+  const rays = new THREE.Mesh(keep(new THREE.PlaneGeometry(6.4, 6.4)),
+    keep(new THREE.MeshBasicMaterial({ map: keep(raysTexture(m)), transparent: true, depthWrite: false, opacity: locked ? 0 : dark ? 0.3 : 0.85 })))
   rays.position.set(0, LIFT, -1.2)
   scene.add(rays)
 

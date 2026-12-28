@@ -6,6 +6,7 @@ import { Suspense, useEffect, useRef, useState } from 'react'
 import { Medal3D, preload3D, coinSize, showBadges } from './BadgePopup'
 import { useT } from '../i18n'
 import BadgeArt, { Glyph } from './BadgeArt'
+import { loadSoon } from './photos'
 import { FAMILIES, FAMILY_NAMES, badgeText } from './badges'
 import Icon from '../Icon'
 import { useOpenLevels, LevelTag } from '../levels'
@@ -233,7 +234,12 @@ export default function BadgeShelf({ data, onStartQuiz }) {
   const [tab, setTab] = useState(() => (fams.includes(visit.badgeTab) ? visit.badgeTab : fams[0]))
   const pick = f => { setTab(f); visit.badgeTab = f }
   const tabsRef = useRef(null)
-  useEffect(() => { preload3D() }, [])         // ready before a badge is tapped
+  useEffect(() => {
+    preload3D()                                // ready before a badge is tapped
+    const shown = ids.filter(id => !data.catalog[id].secret || data.owned[id])
+    const first = shown.filter(id => data.catalog[id].family === tab)      // the open tab, then the others
+    loadSoon([...first, ...shown.filter(id => !first.includes(id))])
+  }, [])
   useEffect(() => {                            // keep the chosen tab in view
     // the strip only: scrollIntoView would also move the page down to the tabs when the shelf opens
     const row = tabsRef.current, tab = row?.querySelector('[aria-selected="true"]')
