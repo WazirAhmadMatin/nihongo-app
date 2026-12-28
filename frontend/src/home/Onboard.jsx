@@ -291,7 +291,9 @@ export default function Onboard({ onDone }) {
   async function finish() {
     setBusy(true); setFailed(false)
     try {
-      await api.onboard({ goal, minutes, reminder: remind || null, exam_date: exam || null, first })
+      let tz = null                                     // the reminder comes at this phone's time
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone } catch { /* very old phone */ }
+      await api.onboard({ tz, goal, minutes, reminder: remind || null, exam_date: exam || null, first })
       try { localStorage.setItem('guideSeen', '1') } catch { /* storage off */ }   // the rules come later, on "?"
       onDone(goal)
     } catch { setFailed(true); setBusy(false) }

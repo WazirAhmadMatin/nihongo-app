@@ -630,8 +630,8 @@ export function haptic(kind) {
 // even ones ask "which kanji means…", odd ones "what does this kanji mean".
 function recallQ(items, j) {
   const k = items[j]
-  const others = items.filter((_, n) => n !== j)
-  const pool = [k, ...others.sort(() => Math.random() - .5).slice(0, 3)].sort(() => Math.random() - .5)
+  const others = items.filter((x, n) => n !== j && !k.same?.includes(x.kanji))     // 寒 and 冷 both mean "cold": only one is offered
+  const pool = [k, ...others.filter((x, n) => !others.slice(0, n).some(y => x.same?.includes(y.kanji))).sort(() => Math.random() - .5).slice(0, 3)].sort(() => Math.random() - .5)
   const answer = pool.indexOf(k)
   if (j % 2 === 0) return { type: 'pick_kanji', kanji: k.kanji, en: k.kw, fa: k.fa, kw: k.kw, story: k.story, choices: pool.map(x => x.kanji), answer }
   return { type: 'meaning', kanji: k.kanji, kw: k.kw, fa: k.fa, story: k.story, choices: pool.map(x => ({ en: x.kw, fa: x.fa })), answer }
@@ -980,7 +980,7 @@ function QuizRun({ section, scope, count, timed, speed, practice: forced, onDone
     api.kanjiQuiz(section, scope, count).then(d => {
       setQs(d.questions)
       if (d.practice || forced) setPractice(true)
-      else api.me().then(m => setHearts(m.hearts)).catch(() => {})
+      else api.meQuiet().then(m => setHearts(m.hearts)).catch(() => {})
     }).catch(e => setErr(e.message))
   }, [section, scope, count])     // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {

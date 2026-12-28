@@ -336,7 +336,7 @@ export default function HomeScreen({ me, error, onOpen, onRescue, onReload }) {
           onStart={() => (next ? step(next) : firstKanji ? step(firstKanji) : onOpen('quiz'))}
           startLabel={next ? { word: s.goWord, cards: s.goCards, quiz: s.goQuiz, grammar: s.goGrammar, kanji: s.goKanjiLesson }[next.id]
             : firstKanji ? s.goFirstKanji : s.quizAgain}
-          startSub={next?.id === 'word' && word ? `${word.kanji} · ${meaningOf(word, lang).split(/[,،;]/)[0]}` : null}
+          startSub={next?.id === 'word' && word ? `\u2068${word.kanji}\u2069 · ${meaningOf(word, lang).split(/[,،;]/)[0]}` : null}
           startCount={next?.id === 'cards' ? todo : 0}
           extra={allDone || (home?.promise && home.promise.have >= home.promise.need) ? <ShareButton /> : null} />
       )}

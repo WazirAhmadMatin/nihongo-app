@@ -90,3 +90,16 @@ def test_options_include_look_and_sound_alikes_but_never_the_same_word():
         assert not any(same_word(w, c) for c in cs)
         hits += any(_kanji(c["kanji"]) & _kanji(w["kanji"]) or _sound(c) == _sound(w) for c in cs)
     assert hits > 150 * .6
+
+
+def test_no_option_means_the_same_as_the_answer():
+    """なぜ and どうして are both چرا: with both among the options, two would be right."""
+    from quizlib import shares_sense
+    one = lambda k: next(w for w in vocab.WORDS if w["kanji"] == k)
+    assert shares_sense(one("なぜ"), one("どうして")) and not shares_sense(one("犬"), one("価値"))
+    for k in ("なぜ", "気がつく", "価値", "必ず", "皮膚", "命令"):
+        for mode in ("meaning", "reverse"):
+            for lang in ("en", "fa"):
+                opts = make_choice_details(one(k), mode, lang=lang)
+                assert len(opts) == 4
+                assert not any(shares_sense(one(k), vocab.BY_ID[o["word_id"]]) for o in opts if not o["correct"])

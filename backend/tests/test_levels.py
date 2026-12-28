@@ -47,6 +47,8 @@ def test_three_n5_medals_open_n4_then_n4_medals_open_n3(client, locked_user):
     assert userdb.levels(uid)["unlocked"] == ["N5"]          # two medals: not yet
     d = quiz(client, h, uid, "N5", "meaning", total=20)       # 90%+ in 20 questions: N5 Graduate
     assert "grad_n5" in {b["id"] for b in d["new_badges"]}
+    client.get("/learn", headers=h)                            # other screens see it first: the message still waits
+    assert client.get("/me?quiet=1", headers=h).json()["levels"]["unlocked"] == ["N5", "N4"]
     lv = client.get("/me", headers=h).json()["levels"]
     assert lv["unlocked"] == ["N5", "N4"] and lv["just_unlocked"] == "N4" and lv["next"] == "N3"
     assert client.get("/me", headers=h).json()["levels"]["just_unlocked"] is None

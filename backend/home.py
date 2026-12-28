@@ -13,6 +13,7 @@ import math
 import random
 from datetime import date
 
+import quizlib
 import userdb
 import vocab
 from userdb import conn
@@ -69,7 +70,7 @@ def needs_onboarding(uid: int) -> bool:
 
 
 def onboard(uid: int, goal: str, minutes: int, reminder: str | None, exam_date: str | None,
-            first: dict | None = None) -> dict:
+            first: dict | None = None, tz: str | None = None) -> dict:
     """`first`: the mini lesson's check, {word_id: answered right}. Right ones count as known words
     (graded Good, back tomorrow); missed ones wait in the first review."""
     if goal not in GOALS:
@@ -78,6 +79,9 @@ def onboard(uid: int, goal: str, minutes: int, reminder: str | None, exam_date: 
     values = {"new_per_day": minutes, "exam_date": exam_date or None}
     if reminder:
         values.update(reminder_time=reminder, notify=True)
+    # only here, before anything is studied: moving someone's midnight later could cost them a streak day
+    if tz and userdb._valid_tz(tz) and needs_onboarding(uid):
+        values["tz"] = tz
     user = userdb.update_settings(uid, **values)
     import kana                                         # kana goal: the alphabet course comes first
     kana.choose(uid, "yes" if goal == "kana" else "no")
@@ -117,6 +121,7 @@ def _others(w: dict, seed: int, n: int = 2) -> list[dict]:
     """Two other words of the same level and kind, for the tutor's little questions."""
     pool = [x for x in vocab.WORDS if x["level"] == w["level"] and x["id"] != w["id"] and x.get("pos") == w.get("pos")
             and x["english"] != w["english"] and x["reading"] != w["reading"] and "〜" not in x["kanji"]
+            and not quizlib.shares_sense(x, w)
             and (x["english"].isdigit() == w["english"].isdigit())]
     pool = pool or [x for x in vocab.WORDS if x["level"] == w["level"] and x["id"] != w["id"]]
     rng = random.Random(seed)

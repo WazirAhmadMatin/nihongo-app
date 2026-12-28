@@ -136,6 +136,7 @@ export const api = {
 
   // me
   me:          ()       => get('/me'),
+  meQuiet:     ()       => get('/me?quiet=1'),      // in the middle of something: a newly opened level is told about later
   saveSettings:(values) => put('/me/settings', values),
   onboard:     (answers) => post('/onboard', answers),
   shareProgress: () => post('/share/progress'),

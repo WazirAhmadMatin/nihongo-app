@@ -239,3 +239,35 @@ def test_weak_scope_and_flashcards(client, user):
     assert sorted(c["kanji"] for c in cards) == sorted(chars)
     assert all(c["kw"] and "on" in c and "words" in c for c in cards)
     assert client.get("/kanji/cards?scope=zzz", headers=h).status_code == 400
+
+
+def test_one_right_answer_when_kanji_mean_the_same():
+    assert kanji.same_meaning("寒", "冷") and kanji.same_meaning("車", "械")        # cold; ماشین
+    assert not kanji.same_meaning("日", "月")
+    for ch in "寒冷暖温夕晩歴史尊敬車械":
+        for _ in range(5):
+            q = kanji._q_meaning(ch)
+            shown = [c["kanji"] for c in q["choices"]]
+            assert len(shown) == 4 and not any(kanji.same_meaning(a, b) for a in shown for b in shown if a != b)
+            for q in (kanji._q_kanji_for_meaning(ch), kanji._q_look_alike(ch)):
+                assert not q or not any(kanji.same_meaning(ch, c) for c in q["choices"] if c != ch)
+    board = [p["kanji"] for p in kanji._q_match(list("寒冷暖温夕晩歴史"))["pairs"]]
+    assert board == list("寒暖夕歴")
+    assert kanji._q_match(list("寒冷暖温")) is None
+
+
+def test_words_of_a_kanji_contain_it_and_options_are_not_also_right():
+    assert all(ch in w["kanji"] for ch in kanji.ORDER for w in kanji.words_of(ch))
+    dinner = next(w for w in kanji.words_of("飯") if w["kanji"] == "夕飯")
+    assert kanji._also_right("夕食", dinner) and not kanji._also_right("昼食", dinner)
+
+
+def test_a_lesson_sent_again_after_a_lost_answer(client, user):
+    _, h = user
+    done = lambda chars: client.post("/kanji/lesson/done", json={"kanji": chars}, headers=h)
+    first, second = kanji.ORDER[:5], kanji.ORDER[5:10]
+    assert done(first).json()["added"] == 5 and done(second).json()["added"] == 5
+    again = done(second)                                   # the day's two lessons are used up, but this one is saved
+    assert again.status_code == 200 and again.json()["added"] == 5
+    assert again.json()["overview"]["learned"] == 10 and again.json()["overview"]["lessons_today"] == 2
+    assert done(kanji.ORDER[10:15]).status_code == 429

@@ -27,7 +27,7 @@ export default function SettingsTab({ onSaved }) {
 
   const load = () => {
     setErr(null)
-    api.me().then(d => { setU(d.user); lastName.current = d.user.public_name || '' }).catch(e => setErr(e.message))
+    api.meQuiet().then(d => { setU(d.user); lastName.current = d.user.public_name || '' }).catch(e => setErr(e.message))
   }
   useEffect(load, [])
   useEffect(() => {                                   // the note fades after a moment

@@ -68,3 +68,15 @@ def test_old_users_skip_onboarding(client, user):
     uid, h = user
     userdb.add_card(uid, "N5-0001")
     assert client.get("/me", headers=h).json()["home"]["onboard"] is False
+
+
+def test_the_reminder_follows_the_phones_time_zone(client, user, locked_user):
+    ask = {"goal": "N5", "minutes": 10, "reminder": "20:00"}
+    uid, h = user
+    client.post("/onboard", json={**ask, "tz": "Asia/Tehran"}, headers=h)
+    assert userdb.get_user(uid)["tz"] == "Asia/Tehran"
+    client.post("/onboard", json={**ask, "tz": "Asia/Tokyo"}, headers=h)      # only the first time: later it could cost a streak day
+    assert userdb.get_user(uid)["tz"] == "Asia/Tehran"
+    uid, h = locked_user
+    assert client.post("/onboard", json={**ask, "tz": "Not/AZone"}, headers=h).status_code == 200
+    assert userdb.get_user(uid)["tz"] == "Asia/Tokyo"

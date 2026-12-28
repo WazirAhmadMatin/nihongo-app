@@ -12,7 +12,7 @@ to be close to the right one:
   • cloze: every option in the same form as the answer (飲みましょう / 買いましょう / 作りましょう),
     so only the meaning decides, never the grammar
 """
-import random, re
+import functools, random, re
 
 from vocab import WORDS, LEVELS, BY_ID, TRAPS, filter_words
 import conj, readings
@@ -166,6 +166,18 @@ def _content(w: dict) -> set:
 def _too_close(word: dict, w: dict) -> bool:
     """Shares a main English word with the answer: 開く and 開ける are both 'to open'."""
     return bool(_content(word) & _content(w))
+
+
+@functools.lru_cache(maxsize=30000)
+def _senses(text: str) -> frozenset:
+    """The meanings in a text one by one, without notes in brackets"""
+    parts = re.split(r"[,،;؛/]", re.sub(r"\([^)]*\)", "", text))
+    return frozenset({norm(p).removeprefix("to ") for p in parts} - {""})
+
+
+def shares_sense(a: dict, b: dict) -> bool:
+    """One of their meanings is the same in either language (なぜ and どうして are both چرا): both would be right."""
+    return any(_senses(a.get(k) or "") & _senses(b.get(k) or "") for k in ("english", "persian"))
 
 
 def _sound(w: dict) -> str:
@@ -371,7 +383,7 @@ def _pick_wrong(word: dict, mode: str, n: int, avoid: set, start: list | None = 
         for w in pool:
             if len(picks) >= n - 1 or got >= take:
                 break
-            if same_word(w, word):                      # another sense or spelling of it: could be right too
+            if same_word(w, word) or (mode != "reading" and shares_sense(w, word)):      # could be right too
                 continue
             before = len(picks)
             if mode == "cloze" and plain:              # the answer is the plain word: so are the others
@@ -411,7 +423,7 @@ def _pick_conjugated(word, form, same_lv, add, picks, n, lang):
     kind = conj.kind_of(word)
     trans = word.get("transitivity") or ""
     def ok(w):
-        if w["id"] == word["id"] or same_word(w, word) or conj.kind_of(w) != kind:
+        if w["id"] == word["id"] or conj.kind_of(w) != kind or same_word(w, word) or shares_sense(w, word):
             return False
         return not (kind == "verb" and trans and w.get("transitivity") and w["transitivity"] != trans)
     all_lv = [w for w in WORDS if w.get("english")]
