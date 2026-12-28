@@ -90,7 +90,7 @@ export default function Quiz({ defaultLevel = 'N5', presetMissed = false, preset
       // today's plan as it is now (the app's copy can be older than the flashcards just done)
       const [q, now] = await Promise.all([
         api.quizStart({ level, topic: missed ? null : topic, total: count, mode, missed_only: missed, time_limit: timeLimit, trial: !!s.trial, rescue: !!s.rescue, test: s.test || null, today: !!s.today, around: s.around || null }),
-        s.rescue || s.trial || s.test ? null : api.me().catch(() => null)])
+        s.rescue || s.trial || s.test ? null : api.meQuiet().catch(() => null)])
       const quizStop = now?.path?.find(x => x.id === 'quiz')
       lastStep.current = !!quizStop && !quizStop.done && now.path.every(x => x.done || x.id === 'quiz')
       cards.current = { [q.card_number]: q }

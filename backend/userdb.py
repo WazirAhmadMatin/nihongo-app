@@ -1332,13 +1332,16 @@ def word_record(user_id: int, word_id: str) -> dict:
             "last_miss": misses[-1] if misses else None}
 
 
-def levels(user_id: int, user: Optional[dict] = None) -> dict:
+def levels(user_id: int, user: Optional[dict] = None, news: bool = False) -> dict:
     """{"unlocked": [...], "next": "N4" or None, "current": "N5", "path": {"N5": [medal ids owned]…},
-    "need": 3, "just_unlocked": "N4" or None}"""
+    "need": 3, "just_unlocked": "N4" or None}
+    Any screen can be the first to see that a level opened. It is kept (counter level_news) until the one that
+    tells the learner asks with `news`, so the message is never lost and comes once."""
     user = user or get_user(user_id) or {}
     with conn() as c:
         owned = {r[0] for r in c.execute(BADGES, (user_id,))}
-        tries = {k[6:]: v for k, v in counters(c, user_id).items() if k.startswith("place:")}
+        counts = counters(c, user_id)
+    tries = {k[6:]: v for k, v in counts.items() if k.startswith("place:")}
     day = today(user).toordinal()
     tested = [lv for lv in LADDER[1:] if int(tries.get(lv) or 0) == day]
     kept = {x for x in (user.get("unlocked") or "").split(",") if x}
@@ -1357,10 +1360,18 @@ def levels(user_id: int, user: Optional[dict] = None) -> dict:
         changes["unlocked"] = ",".join(unlocked)
     if user.get("level") and user["level"] not in unlocked:     # a level that isn't open: back to the top open one
         changes["level"] = unlocked[-1]
-    if changes:
+    waiting = int(counts.get("level_news") or 0)                # LADDER index of a level not told about yet
+    keep = 0 if news else LADDER.index(just) if just else waiting
+    if news and waiting and not just:
+        just = LADDER[waiting]
+    if changes or keep != waiting:
         with _lock, conn() as c:
-            c.execute(f"UPDATE users SET {', '.join(f'{k}=?' for k in changes)} WHERE user_id=?",
-                      (*changes.values(), user_id))
+            if changes:
+                c.execute(f"UPDATE users SET {', '.join(f'{k}=?' for k in changes)} WHERE user_id=?",
+                          (*changes.values(), user_id))
+            if keep != waiting:
+                c.execute("""INSERT INTO counters(user_id, key, value) VALUES (?,'level_news',?)
+                             ON CONFLICT(user_id, key) DO UPDATE SET value=excluded.value""", (user_id, keep))
         user.update(changes)
     nxt = LADDER[len(unlocked)] if len(unlocked) < len(LADDER) else None
     return {"unlocked": unlocked, "next": nxt, "current": unlocked[-1] if nxt else None,

@@ -20,6 +20,7 @@ from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 import items
+import quizlib
 import readings
 import userdb
 import vocab
@@ -30,7 +31,8 @@ _D = json.load(open(os.path.join(HERE, "data", "kanji_learn.json"), encoding="ut
 K: dict = _D["kanji"]
 ORDER: list = _D["order"]
 POS = {ch: i for i, ch in enumerate(ORDER)}
-WORDS_OF: dict = _D["words"]
+# kanji → [[word id, "on" | "kun" | "", base reading]]; a word respelled since (臆病 for 憶病) no longer has the kanji
+WORDS_OF: dict = {ch: [x for x in ws if x[0] in vocab.BY_ID and ch in vocab.BY_ID[x[0]]["kanji"]] for ch, ws in _D["words"].items()}
 # the book units at the start of the order, as [unit, first index, count] (the journey on the kanji map)
 UNITS: list = []
 for _i, _ch in enumerate(ORDER):
@@ -40,7 +42,10 @@ for _i, _ch in enumerate(ORDER):
     if UNITS and UNITS[-1][0] == _u:
         UNITS[-1][2] += 1
     else:
-        UNITS.append([_u, _i, 1])                       # kanji → [[word id, "on" | "kun" | "", base reading]]
+        UNITS.append([_u, _i, 1])
+SPELLED: dict = {}                                       # how a word is written → the words
+for _w in vocab.WORDS:
+    SPELLED.setdefault(_w["kanji"], []).append(_w)
 PART_NAMES: dict = _D["part_names"]
 DIC = json.load(open(os.path.join(HERE, "data", "kanji.json"), encoding="utf-8"))
 
@@ -265,8 +270,9 @@ def lesson(uid: int) -> dict:
     o = overview(uid)
     if o["lesson_blocked"]:
         return {"blocked": o["lesson_blocked"], "due": o["waiting"], "kanji": []}
-    new = [{**info(x["kanji"]), "check": _q_meaning(x["kanji"], 3)} for x in o["next"]]
-    return {"blocked": None, "kanji": new, "quiz": _lesson_quiz([x["kanji"] for x in o["next"]])}
+    chars = [x["kanji"] for x in o["next"]]
+    new = [{**info(ch), "check": _q_meaning(ch, 3), "same": [x for x in chars if x != ch and same_meaning(ch, x)]} for ch in chars]
+    return {"blocked": None, "kanji": new, "quiz": _lesson_quiz(chars)}
 
 
 def finish_lesson(uid: int, chars: list[str]) -> dict:
@@ -277,9 +283,11 @@ def finish_lesson(uid: int, chars: list[str]) -> dict:
     day = userdb.today(user)
     added = 0
     with conn() as c:
+        have = _cards(c, uid)
+        if all(ch in have for ch in chars):               # sent again because the first answer got lost: already saved
+            return {"added": sum(have[ch]["added"] == day.isoformat() for ch in chars), "overview": overview(uid)}
         if _counter(c, uid, f"kanji_lessons:{day.isoformat()}") >= MAX_LESSONS_DAY:
             raise PermissionError("today")
-        have = _cards(c, uid)
         for ch in chars:
             if ch not in have:                            # learned today: the first review is tomorrow
                 userdb.save_card(c, uid, items.kanji_id(ch), {**userdb.schedule(None, 2), "interval": 1.0}, day + timedelta(days=1), day,
@@ -357,25 +365,43 @@ def _shuffle(right, wrong: list, n=4):
     return opts, opts.index(right)
 
 
-def _others(ch, n=8):
-    """Kanji to mix in: look-alikes first, then neighbours in the lesson order."""
-    like = list(K[ch].get("like", []))
+def _meanings(ch: str, field: str) -> set:
+    text = re.sub(r"\([^)]*\)", "", K[ch][field])
+    return {p.strip().lower() for p in re.split(r"[,،;؛/]", text)} - {""}
+
+
+MEANINGS = {ch: (_meanings(ch, "kw"), _meanings(ch, "fa")) for ch in K}
+
+
+def same_meaning(a: str, b: str) -> bool:
+    """寒 and 冷 both mean "cold": next to each other in a question about meaning, both would be right.
+    Judged in both languages, because a question carries both."""
+    return any(x & y for x, y in zip(MEANINGS[a], MEANINGS[b]))
+
+
+def _others(ch, n=8, meaning=False):
+    """Kanji to mix in: look-alikes first, then neighbours in the lesson order.
+    meaning: for a question about the meaning, so none that means the same."""
+    like = [x for x in K[ch].get("like", []) if not (meaning and x in K and same_meaning(ch, x))]
     i = POS[ch]
     near = ORDER[max(0, i - 30): i + 30]
-    near = [x for x in near if x != ch and x not in like]
+    near = [x for x in near if x != ch and x not in like and not (meaning and same_meaning(ch, x))]
     random.shuffle(near)
     return (like + near)[:n]
 
 
 def _q_meaning(ch, n=4):
-    others = _others(ch)
-    choices, ans = _shuffle(ch, others, n)
+    others, distinct = _others(ch, 20, meaning=True), []
+    for x in others:                                     # nor two wrong options that read the same
+        if not any(same_meaning(x, y) for y in distinct):
+            distinct.append(x)
+    choices, ans = _shuffle(ch, distinct, n)
     return {"type": "meaning", "kanji": ch, "choices": [{"kanji": x, "en": K[x]["kw"], "fa": K[x]["fa"]} for x in choices],
             "answer": ans}
 
 
 def _q_kanji_for_meaning(ch):
-    choices, ans = _shuffle(ch, _others(ch))
+    choices, ans = _shuffle(ch, _others(ch, meaning=True))
     return {"type": "pick_kanji", "kanji": ch, "en": K[ch]["kw"], "fa": K[ch]["fa"], "choices": choices, "answer": ans}
 
 
@@ -431,6 +457,11 @@ def _q_reading_of_kanji(ch, kind):
     return {"type": "reading_kanji", "kind": kind, "kanji": ch, "choices": choices, "answer": ans, "all": mine}
 
 
+def _also_right(text: str, w: dict) -> bool:
+    """A made-up option that happens to be a real word with the answer's meaning (夕飯 for 夕食)"""
+    return any(quizlib.shares_sense(x, w) for x in SPELLED.get(text, ()))
+
+
 def _q_word(ch):
     """A word's meaning → pick the word (the others use look-alike kanji)."""
     w = _pick_word(ch)
@@ -439,7 +470,7 @@ def _q_word(ch):
     wrong = []
     for x in _others(ch, 10):
         alt = w["kanji"].replace(ch, x, 1)
-        if alt != w["kanji"]:
+        if alt != w["kanji"] and not _also_right(alt, w):
             wrong.append(alt)
     choices, ans = _shuffle(w["kanji"], wrong)
     return {"type": "word", "kanji": ch, "word": w, "choices": choices, "answer": ans}
@@ -452,7 +483,7 @@ def _q_fill(ch):
         return None
     w = random.choice(ws[:12])
     shown = w["kanji"].replace(ch, "＿", 1)
-    others = [x for x in _others(ch, 12) if x not in w["kanji"]]
+    others = [x for x in _others(ch, 12) if x not in w["kanji"] and not _also_right(shown.replace("＿", x), w)]
     choices, ans = _shuffle(ch, others)
     return {"type": "fill", "kanji": ch, "word": w, "shown": shown, "choices": choices, "answer": ans}
 
@@ -537,10 +568,10 @@ def _q_write(ch, sentence=False):
 
 def _q_look_alike(ch):
     """Spot the right one among kanji that look alike (its look-alikes, else kanji sharing a part)."""
-    like = [x for x in K[ch].get("like", []) if x in K]
+    like = [x for x in K[ch].get("like", []) if x in K and not same_meaning(ch, x)]
     if len(like) < 3:
         mine = {p for p, _ in K[ch]["parts"]}
-        share = [x for x in ORDER if x != ch and x not in like and mine & {p for p, _ in K[x]["parts"]}]
+        share = [x for x in ORDER if x != ch and x not in like and not same_meaning(ch, x) and mine & {p for p, _ in K[x]["parts"]}]
         share.sort(key=lambda x: abs(POS[x] - POS[ch]))
         like += share[: 3 - len(like)]
     if len(like) < 2:
@@ -566,8 +597,12 @@ def _q_build(ch):
 
 
 def _q_match(chars):
-    """Match 4 kanji to their meanings (one board for a few kanji)."""
-    chars = list(dict.fromkeys(chars))[:4]
+    """Match 4 kanji to their meanings (one board for a few kanji): the first four that mean different things."""
+    distinct = []
+    for x in dict.fromkeys(chars):
+        if len(distinct) < 4 and not any(same_meaning(x, y) for y in distinct):
+            distinct.append(x)
+    chars = distinct
     if len(chars) < 3:
         return None
     pairs = [{"kanji": x, "en": K[x]["kw"], "fa": K[x]["fa"]} for x in chars]
@@ -650,11 +685,14 @@ def quiz(uid: int, section: str, scope: str, count: int = 10) -> dict:
     if section == "match":
         picks = random.sample(pool, len(pool))
         boards = []
-        while len(boards) < max(1, count // 4) and len(pool) >= 3:
-            b = _q_match(picks[:4] if len(picks) >= 3 else random.sample(pool, min(4, len(pool))))
-            picks = picks[4:] or random.sample(pool, len(pool))
+        while len(boards) < max(1, count // 4):
+            b = _q_match(picks) or _q_match(random.sample(pool, len(pool)))
+            if not b:                                         # fewer than three kanji that mean different things
+                break
+            used = {p["kanji"] for p in b["pairs"]}
+            picks = [x for x in picks if x not in used]
             boards.append(_enrich(b))
-        return {"questions": [b for b in boards if b], "section": section, "scope": scope, "practice": True}
+        return {"questions": boards, "section": section, "scope": scope, "practice": True}
     makers = SECTIONS[section]
     out, tries = [], 0
     picks = random.sample(pool, len(pool))

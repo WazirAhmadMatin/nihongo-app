@@ -228,6 +228,7 @@ class OnboardRequest(BaseModel):
     goal: str
     minutes: int = 10
     reminder: Optional[str] = None       # "20:00"; None = no daily reminder
+    tz: Optional[str] = None             # the phone's time zone ("Asia/Tehran"): the reminder and the day follow it
     exam_date: Optional[str] = None
     first: Optional[dict] = None         # the mini lesson's check: {word_id: answered right}
 
@@ -399,13 +400,14 @@ def courses_reads(uid: int) -> list:
 
 # ── Me / settings ──────────────────────────────────────────────────────────────
 @app.get("/me")
-def get_me(uid: int = Depends(me)):
+def get_me(uid: int = Depends(me), quiet: bool = False):
+    """Today at a glance. quiet: asked in the middle of something, so a newly opened level is told about later"""
     user = userdb.get_user(uid)
     userdb.fetch_ahead(home.reads(uid, user) + deck.reads(uid, user) + courses_reads(uid)
                        + [(analytics.VISITED, (uid, analytics.today())), (rewards.PAW_SUM, (uid,))])
     analytics.visit(uid)                    # for /admin: who opens the app each day
     r = rewards.on_open(uid, user)          # first: a Nap Day may keep yesterday in the streak
-    levels = userdb.levels(uid, user)       # before the queue: a level that isn't open is put back
+    levels = userdb.levels(uid, user, news=not quiet)       # before the queue: a level that isn't open is put back
     q = deck.queue(uid, limit=0)
     quizzes = rewards.quizzes_today(uid, user)
     kanji_step, grammar_step = kanji.today_step(uid), grammar.today_step(uid, levels)
@@ -435,7 +437,7 @@ def get_me(uid: int = Depends(me)):
 def post_onboard(req: OnboardRequest, uid: int = Depends(me)):
     """The first-run answers: goal, exam date, minutes a day, reminder time."""
     try:
-        return home.onboard(uid, req.goal, req.minutes, req.reminder, req.exam_date, req.first)
+        return home.onboard(uid, req.goal, req.minutes, req.reminder, req.exam_date, req.first, req.tz)
     except ValueError as e:
         raise HTTPException(400, str(e))
 
