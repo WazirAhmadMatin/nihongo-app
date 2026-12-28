@@ -21,8 +21,9 @@ export const preload3D = () => {
 // Whether the cat scene can start with everything it needs: its code and the cat's first pictures
 const catReady = () => Promise.all([import('./Celebration'), import('./spriteCat').then(m => m.loadCat())]).then(() => true, () => false)
 const CAT_PATIENCE = 3000      // ms; on a slower network the card shows the coin instead (a paw on it until its picture comes)
+let webgl                      // asked once: a phone allows few WebGL canvases, and each question takes one
 function canCelebrate() {
-  try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')) } catch { return false }
+  try { const c = document.createElement('canvas'); return (webgl ??= !!(c.getContext('webgl2') || c.getContext('webgl'))) } catch { return false }
 }
 
 const shown = new Set()        // the same badge from two parallel requests shows once

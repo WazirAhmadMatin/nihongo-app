@@ -8,6 +8,8 @@ import * as THREE from 'three'
 import { CSS3DRenderer, CSS3DObject } from 'three/examples/jsm/renderers/CSS3DRenderer.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { OUTLINES, RIBBON_TAIL, FAMILY_RIBBON, BADGE_FAMILY } from './frames'
+import { loadPhoto } from './photos'
+import { createMedalLight } from '../fx/medalLight'
 
 const METAL = {
   bronze: { rim: '#d3874a', light: '#f7dcc3' },
@@ -89,17 +91,37 @@ function sparkTexture() {
   })
 }
 
+// The face as a picture (the same drawing as BadgeFace): with the foil on it the face has to be in the WebGL scene
+async function faceTexture(m, id, level) {
+  const url = await loadPhoto(id)
+  if (!url) return null
+  const img = new Image()
+  img.src = url
+  await img.decode()
+  return canvasTexture(512, (g, s) => {
+    g.fillStyle = m.light; g.fillRect(0, 0, s, s)
+    g.drawImage(img, 0, 0, s, s)
+    if (level < 2) return
+    g.scale(s / 76, s / 76)
+    g.fillStyle = INK; g.beginPath(); g.arc(58, 59, 8.6, 0, Math.PI * 2); g.fill()
+    g.fillStyle = '#fff'; g.font = '700 11px "Fredoka Variable", Fredoka, sans-serif'; g.textAlign = 'center'
+    g.fillText(String(level), 58, 63)
+  })
+}
+
+let webgl                      // asked once: a phone allows few WebGL canvases, and each question takes one
 export function webglAvailable() {
   try {
     const cv = document.createElement('canvas')
-    return !!(window.WebGLRenderingContext && (cv.getContext('webgl2') || cv.getContext('webgl')))
+    return (webgl ??= !!(window.WebGLRenderingContext && (cv.getContext('webgl2') || cv.getContext('webgl'))))
   } catch { return false }
 }
 
-export function createMedal(container, { id = '', face, tier = 'gold', locked = false, intro = true, size = 220, onReady } = {}) {
+export function createMedal(container, { id = '', face, tier = 'gold', level = 1, locked = false, intro = true, size = 220, onReady } = {}) {
   const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
   const m = METAL[locked ? 'locked' : tier] || METAL.gold
   const disposables = []
+  let over = false
   const keep = x => (disposables.push(x), x)
 
   // renderers: WebGL for the coin, CSS3D on top for the live face
@@ -136,6 +158,17 @@ export function createMedal(container, { id = '', face, tier = 'gold', locked = 
     keep(new THREE.MeshBasicMaterial({ map: keep(raysTexture(m)), transparent: true, depthWrite: false, opacity: locked ? 0 : dark ? 0.3 : 0.85 })))
   rays.position.set(0, LIFT, -1.2)
   scene.add(rays)
+  // the light effects take the sunburst's place on phones that get them (fx/medalLight.js), and give it back if they fail
+  const light = locked ? null : createMedalLight(gl, { dark, onOff: () => { rays.visible = true; drawn = false } })
+  let drawn = false            // the face is in the WebGL scene, under the foil; the live one is hidden
+  if (light) {
+    light.look(id, tier)
+    const aura = light.aura(6.4)
+    aura.position.copy(rays.position)
+    keep(aura.geometry); keep(aura.material)
+    scene.add(aura)
+    rays.visible = false
+  }
 
   // the coin: a bevelled metal frame shaped by tier, ribbons behind, gems on top
   const coin = new THREE.Group()
@@ -159,6 +192,21 @@ export function createMedal(container, { id = '', face, tier = 'gold', locked = 
   back.position.z = -H - 0.003
   back.rotation.y = Math.PI
   coin.add(front, back)
+
+  if (light) {
+    light.metal(metal, R)
+    faceTexture(m, id, level).then(map => {
+      if (!map) return
+      if (over || !light.on) { map.dispose(); return }
+      const flat = new THREE.Mesh(front.geometry, keep(new THREE.MeshBasicMaterial({ map: keep(map), toneMapped: false })))
+      flat.position.z = H + 0.008
+      const foil = light.foil(RF)
+      keep(foil.geometry); keep(foil.material)
+      foil.position.z = H + 0.02
+      coin.add(flat, foil)
+      drawn = true
+    }).catch(() => {})         // the live face stays
+  }
 
   // ribbon tails in the family's colour
   const [ribbonColor] = locked ? ['#b7bcc6'] : (FAMILY_RIBBON[BADGE_FAMILY[id]] || FAMILY_RIBBON.streak)
@@ -232,12 +280,13 @@ export function createMedal(container, { id = '', face, tier = 'gold', locked = 
 
   // motion
   let t0 = performance.now(), last = t0, raf = 0
+  const born = t0              // the light's own clock: t0 moves when the coin has landed
   let introDone = !intro || still
   let spinV = 0, dragging = false, lastX = 0, moved = 0, extraSpin = 0
   function frame(now) {
     raf = requestAnimationFrame(frame)
     if (document.hidden) return
-    const t = (now - t0) / 1000, dt = Math.min(0.05, (now - last) / 1000)
+    const t = (now - t0) / 1000, ms = now - last, dt = Math.min(0.05, ms / 1000)
     last = now
     let ry = 0, rx = 0, z = 0, sc = 1
     if (!introDone) {
@@ -245,7 +294,7 @@ export function createMedal(container, { id = '', face, tier = 'gold', locked = 
       z = -9 * (1 - easeOutCubic(p))
       ry = -Math.PI * 4 * (1 - easeOutCubic(p))
       sc = 0.35 + 0.65 * easeOutBack(p)
-      if (p > 0.82 && burstAt < 0) burst(t)
+      if (p > 0.82 && burstAt < 0) { burst(t); light?.hit((now - born) / 1000) }
       if (p >= 1) { introDone = true; t0 = now - 1250 }
     } else if (!still) {
       ry = 0.22 * Math.sin(t * 1.3)
@@ -269,7 +318,7 @@ export function createMedal(container, { id = '', face, tier = 'gold', locked = 
     cssCoin.scale.copy(coin.scale)
     // the face hides when the coin shows its back
     const n = new THREE.Vector3(0, 0, 1).applyEuler(coin.rotation)
-    face.style.visibility = n.z > 0.02 ? 'visible' : 'hidden'
+    face.style.visibility = n.z > 0.02 && !drawn ? 'visible' : 'hidden'
     gems.forEach((g, i) => { g.material.emissiveIntensity = 0.25 + 0.35 * Math.max(0, Math.sin(t * 2.4 + i * 2.1)) })
     ribbons.rotation.x = still ? 0 : 0.06 * Math.sin(t * 2.2)
     // a glint sliding across the metal
@@ -286,6 +335,7 @@ export function createMedal(container, { id = '', face, tier = 'gold', locked = 
       sparkMat.size = 0.42 * (1 + 0.3 * Math.sin(age * 20))
       if (age > 1.5) burstAt = -1
     }
+    light?.tick((now - born) / 1000, ms, coin.rotation.y, sc)
     gl.render(scene, camera)
     css.render(cssScene, camera)
   }
@@ -316,6 +366,7 @@ export function createMedal(container, { id = '', face, tier = 'gold', locked = 
   return {
     spin() { spinV = 0.32 },
     dispose() {
+      over = true
       cancelAnimationFrame(raf)
       container.removeEventListener('pointerdown', onDown)
       container.removeEventListener('pointermove', onMove)

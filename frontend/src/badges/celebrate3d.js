@@ -10,6 +10,7 @@
 //   badge = { photo, tier, ribbon: [light, dark], ending: 'loaf' | 'sit' }
 import * as THREE from 'three'
 import { loadCat, makeSpriteCat } from './spriteCat'
+import { createMedalLight } from '../fx/medalLight'
 
 const METAL = {
   bronze: ['#d3874a', '#f7dcc3'], silver: ['#c3ccda', '#eef1f7'], gold: ['#f2b630', '#fff0c4'],
@@ -105,7 +106,7 @@ const backTex = (rim, light) => canvasTex(256, (g, s) => {
 })
 
 // a coin: the face is the badge, a metal rim, two ribbon tails underneath
-function makeCoin({ photo, tier = 'gold', ribbon }) {
+function makeCoin({ photo, tier = 'gold', ribbon }, shine) {
   const [rim, light] = METAL[tier] || METAL.gold
   const R = 0.32
   const g = new THREE.Group()
@@ -120,6 +121,12 @@ function makeCoin({ photo, tier = 'gold', ribbon }) {
   disc.material[2].map.center.set(0.5, 0.5); disc.material[2].map.rotation = -Math.PI / 2
   spin.add(disc)
   part(new THREE.TorusGeometry(R, 0.055, 12, 48), metal, { parent: spin, outline: 0.04 })
+  if (shine?.on) {
+    shine.metal(metal, R)
+    const foil = shine.foil(R * 0.94)
+    foil.position.z = 0.047
+    spin.add(foil)
+  }
   // ribbon tails
   if (ribbon) {
     const shape = new THREE.Shape()
@@ -159,6 +166,15 @@ export function createCelebration(container, { reduced = false, layout = () => '
   const rays = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.MeshBasicMaterial({ map: raysTex('#fff3c4'), transparent: true, depthWrite: false, opacity: 0 }))
   rays.position.set(0, 0.9, -1.6)
   scene.add(rays)
+  // on phones that get them, the light effects take the sunburst's place (fx/medalLight.js), and give it back if they fail
+  const light = createMedalLight(gl, { dark: true, onOff: () => { rays.visible = true } })
+  if (light) {
+    const aura = light.aura(6), wave = light.wave(3.2)
+    aura.position.copy(rays.position)
+    wave.rotation.x = -Math.PI / 2; wave.position.set(0.62, 0.004, 0.45)
+    scene.add(aura, wave)
+    rays.visible = false
+  }
   const spot = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 2), new THREE.MeshBasicMaterial({ map: glowTex('rgba(255,255,255,.95)'), transparent: true, depthWrite: false }))
   spot.rotation.x = -Math.PI / 2; spot.position.y = 0.001
   scene.add(spot)
@@ -240,12 +256,14 @@ export function createCelebration(container, { reduced = false, layout = () => '
 
   function show(badge) {
     if (!cat) { pending.push(badge); return }
-    const { photo, tier = 'gold', ribbon, ending: end = 'loaf' } = badge
+    const { id, photo, tier = 'gold', ribbon, ending: end = 'loaf' } = badge
     if (coin) { oldCoin = coin }
-    coin = makeCoin({ photo, tier, ribbon })
+    light?.look(id, tier)
+    coin = makeCoin({ photo, tier, ribbon }, light)
     coin.position.set(0, 6, FLOOR_COIN.z)
     coin.userData.tier = tier
     scene.add(coin)
+    if (light?.on) gl.compile(scene, camera)          // now, not in the middle of the fall
     ending = end
     rays.material.map = raysTex((METAL[tier] || METAL.gold)[1]); rays.material.needsUpdate = true
     t0 = now
@@ -274,6 +292,7 @@ export function createCelebration(container, { reduced = false, layout = () => '
     return fall
   }
   function landed() {
+    light?.hit(now)
     burst(new THREE.Vector3(coin.position.x, 0.3, coin.position.z)); startPetals(coin.userData.tier)
     window.Telegram?.WebApp?.HapticFeedback?.impactOccurred?.('light')
   }
@@ -404,7 +423,7 @@ export function createCelebration(container, { reduced = false, layout = () => '
 
   // ── frame loop ──
   let raf = 0, last = performance.now(), frozen = null
-  function step(dt) {
+  function step(dt, ms = 0) {
     now += dt
     const t = now - t0
     runTimers()
@@ -455,12 +474,14 @@ export function createCelebration(container, { reduced = false, layout = () => '
       s.material.opacity = 1 - clamp01((s.userData.t - 0.6) / 0.6)
       if (s.userData.t > 1.2) { scene.remove(s); s.material.dispose(); hearts.splice(i, 1) }
     }
+    light?.tick(now, ms, coin ? coin.userData.spin.rotation.y + Math.sin(now * 0.9) * 0.18 : 0, rays.material.opacity / 0.75)
     gl.render(scene, camera)
   }
   function loop(ts) {
+    const last0 = last
     const dt = Math.min(0.25, (ts - last) / 1000)      // real time on a slow phone too: the card waits for the coin
     last = ts
-    try { if (frozen == null) step(dt) } catch { onFail?.(); return }      // the plain card instead of a scene that stands still
+    try { if (frozen == null) step(dt, ts - last0) } catch { onFail?.(); return }      // the plain card instead of a scene that stands still
     raf = requestAnimationFrame(loop)
   }
   raf = requestAnimationFrame(loop)
