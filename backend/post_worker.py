@@ -8,10 +8,13 @@ posts a slot only once, whoever comes first.
 """
 import asyncio
 import datetime as dt
+import logging
 import os
 from typing import Any
 
 from vercel.queue import DuplicateIdempotencyKeyError, QueueClient, subscribe
+
+logging.getLogger("httpx").setLevel(logging.WARNING)     # its INFO lines hold the bot's token (bot.py does the same)
 
 # Vercel imports this file while it builds, to find post_due: the app's own modules, which open the
 # database, are imported only when they are needed.
