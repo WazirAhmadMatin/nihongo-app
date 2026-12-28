@@ -1,15 +1,11 @@
 // Badge pictures: a medallion in the tier's colour with our cat's picture on its face.
 import { OUTLINES, RIBBON_TAIL, FAMILY_RIBBON, BADGE_FAMILY, svgPath } from './frames'
+import { usePhoto, hasPhoto } from './photos'
 import pawIcon from '../art/icon_paw.webp?url'
 import pillowIcon from '../art/icon_pillow.webp?url'
 
-// The picture of each badge (tools/cut_badges.py and tools/cut_art.py cut them from the Nano Banana sheets)
-const PHOTOS = Object.fromEntries(Object.entries(
-  import.meta.glob('./art/*.webp', { eager: true, query: '?url', import: 'default' }),
-).map(([path, url]) => [path.slice(6, -5), url]))
 // the paw point coin and the Nap Day pillow (small icons from src/art)
 const ICONS = { paw_points: pawIcon, nap_icon: pillowIcon }
-export const badgePhoto = id => PHOTOS[id] || null
 
 const INK = '#3b2a1e', SAKURA = '#ff8fb5'
 
@@ -23,8 +19,23 @@ export const TIER_COLORS = {
 // Just the drawing, without the medallion (quiz setup, small places).
 export function Glyph({ id, size = 40 }) {
   if (ICONS[id]) return <img className="glyph" src={ICONS[id]} width={size} height={size} alt="" draggable={false} />
-  if (PHOTOS[id]) return <img className="glyph glyph-photo" src={PHOTOS[id]} width={size} height={size} alt="" loading="lazy" decoding="async" />
-  return null
+  return hasPhoto(id) ? <PhotoGlyph id={id} size={size} /> : null
+}
+function PhotoGlyph({ id, size }) {
+  const photo = usePhoto(id)
+  if (photo) return <img className="glyph glyph-photo" src={photo} width={size} height={size} alt="" draggable={false} />
+  return <svg className="glyph glyph-photo" viewBox="12 11 76 76" width={size} height={size} aria-hidden="true"><Paw /></svg>
+}
+
+// What the disc shows while its picture is on the way: a paw, never an empty face
+function Paw() {
+  return (
+    <g className="paw-wait" fill={INK} opacity=".22">
+      <ellipse cx="50" cy="58" rx="13" ry="10.5" />
+      <ellipse cx="33" cy="46" rx="5" ry="6.5" /><ellipse cx="43.5" cy="37" rx="5" ry="6.5" />
+      <ellipse cx="56.5" cy="37" rx="5" ry="6.5" /><ellipse cx="67" cy="46" rx="5" ry="6.5" />
+    </g>
+  )
 }
 
 // Metal for each tier's frame: light, base, shadow, base, light (a polished band)
@@ -70,6 +81,7 @@ export default function BadgeArt({ id, tier = 'bronze', size = 64, locked = fals
   const metal = METAL_STOPS[tier] || METAL_STOPS.bronze
   const [ribbon, ribbonDark] = FAMILY_RIBBON[BADGE_FAMILY[id]] || FAMILY_RIBBON.streak
   const k = `${id}-${tier}`
+  const photo = usePhoto(id)
   return (
     <svg className={`badge-art tier-${tier} ${locked ? 'is-locked' : ''} ${className}`} viewBox="-8 -10 116 132"
       width={size} height={size * 132 / 116} aria-hidden="true">
@@ -110,11 +122,9 @@ export default function BadgeArt({ id, tier = 'bronze', size = 64, locked = fals
 
       {/* face and drawing */}
       <circle cx={CX} cy={CY} r="38" fill={`url(#bf-${k})`} stroke={INK} strokeWidth="2.2" />
-      {PHOTOS[id]
-        ? <image href={PHOTOS[id]} x={CX - 37} y={CY - 37} width="74" height="74" clipPath={`url(#bp-${k})`} preserveAspectRatio="xMidYMid slice" />
-        : null}
-      {PHOTOS[id] && <circle cx={CX} cy={CY} r="37.6" fill="none" stroke={INK} strokeWidth="2.2" />}
-      <path d="M22 38 A30 30 0 0 1 46 15" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity={PHOTOS[id] ? '.35' : '.55'} />
+      {photo ? <image className="m-photo" href={photo} x={CX - 37} y={CY - 37} width="74" height="74" clipPath={`url(#bp-${k})`} preserveAspectRatio="xMidYMid slice" /> : <Paw />}
+      {photo && <circle cx={CX} cy={CY} r="37.6" fill="none" stroke={INK} strokeWidth="2.2" />}
+      <path d="M22 38 A30 30 0 0 1 46 15" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity={photo ? '.35' : '.55'} />
 
       <Gems tier={tier} />
       {tier === 'sakura' && !locked && <g fill="#fff" opacity=".9"><circle className="m-gem g2" cx="8" cy="20" r="2" /><circle className="m-gem g3" cx="94" cy="66" r="2" /></g>}
@@ -140,6 +150,7 @@ export default function BadgeArt({ id, tier = 'bronze', size = 64, locked = fals
 export function BadgeFace({ id, tier = 'bronze', locked = false, level = 1 }) {
   const [, light] = TIER_COLORS[tier] || TIER_COLORS.bronze
   const gid = `bf-${id}-${tier}`
+  const photo = usePhoto(id)
   return (
     <svg className={`badge-art ${locked ? 'is-locked' : ''}`} viewBox="12 11 76 76" aria-hidden="true">
       <defs>
@@ -148,9 +159,7 @@ export function BadgeFace({ id, tier = 'bronze', locked = false, level = 1 }) {
         </radialGradient>
       </defs>
       <circle cx="50" cy="49" r="38" fill={`url(#${gid})`} />
-      {PHOTOS[id]
-        ? <image href={PHOTOS[id]} x="12" y="11" width="76" height="76" preserveAspectRatio="xMidYMid slice" />
-        : null}
+      {photo ? <image className="m-photo" href={photo} x="12" y="11" width="76" height="76" preserveAspectRatio="xMidYMid slice" /> : <Paw />}
       {level > 1 && !locked && (
         <g>
           <circle cx="74" cy="74" r="9" fill={INK} />

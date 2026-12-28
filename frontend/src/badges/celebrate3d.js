@@ -7,7 +7,7 @@
 // coin floats away and the next one drops.
 //
 // createCelebration(container, opts) → { show(badge), skip(), tap(e), dispose(), at(t) }
-//   badge = { svg, tier, ribbon: [light, dark], ending: 'loaf' | 'sit' }
+//   badge = { photo, tier, ribbon: [light, dark], ending: 'loaf' | 'sit' }
 import * as THREE from 'three'
 import { loadCat, makeSpriteCat } from './spriteCat'
 
@@ -72,45 +72,40 @@ const heartTex = () => canvasTex(128, g => {
   g.bezierCurveTo(66, 32, 72, 22, 84, 22); g.bezierCurveTo(114, 22, 118, 70, 64, 108); g.closePath()
   g.fill(); g.stroke()
 })
-// the badge drawing (an SVG string) on a round coin face
-function faceTex(svg, light, photo) {
+// the coin's face: a paw, then the badge's own picture (photo: a promise of its address) as soon as it's here
+function faceTex(light, photo) {
   const tex = canvasTex(512, (g, s) => {
     g.fillStyle = light; g.beginPath(); g.arc(s / 2, s / 2, s / 2, 0, Math.PI * 2); g.fill()
+    g.scale(2, 2); g.globalAlpha = 0.3; paw(g, s / 4); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1
   })
-  if (photo) svg = null          // the badge's own picture (an SVG can't carry it into an image)
-  if (photo) {
+  photo?.then(async url => {
+    if (!url) return
     const img = new Image()
-    img.onload = () => {
-      const g = tex.image.getContext('2d'), s = tex.image.width
-      g.save(); g.beginPath(); g.arc(s / 2, s / 2, s / 2 - 2, 0, Math.PI * 2); g.clip()
-      g.drawImage(img, 0, 0, s, s); g.restore()
-      tex.needsUpdate = true
-    }
-    img.src = photo
-  }
-  if (svg) {
-    const img = new Image()
-    img.onload = () => {
-      const g = tex.image.getContext('2d'), s = tex.image.width
-      g.save(); g.beginPath(); g.arc(s / 2, s / 2, s / 2 - 2, 0, Math.PI * 2); g.clip()
-      g.drawImage(img, 0, 0, s, s); g.restore()
-      tex.needsUpdate = true
-    }
-    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)
-  }
+    img.src = url
+    await img.decode()
+    const g = tex.image.getContext('2d'), s = tex.image.width
+    g.save(); g.beginPath(); g.arc(s / 2, s / 2, s / 2 - 2, 0, Math.PI * 2); g.clip()
+    g.fillStyle = light; g.fillRect(0, 0, s, s)
+    g.drawImage(img, 0, 0, s, s); g.restore()
+    tex.needsUpdate = true
+  }).catch(() => {})
   return tex
+}
+// a paw print, about 90 px wide, around (c, c + 14)
+function paw(g, c) {
+  g.fillStyle = '#3b2a1e'
+  const pad = (x, y, rx, ry) => { g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); g.fill() }
+  pad(c, c + 14, 30, 24); pad(c - 34, c - 20, 11, 14); pad(c - 12, c - 40, 11, 14); pad(c + 12, c - 40, 11, 14); pad(c + 34, c - 20, 11, 14)
 }
 const backTex = (rim, light) => canvasTex(256, (g, s) => {
   const c = s / 2
   g.fillStyle = light; g.fillRect(0, 0, s, s)
   g.strokeStyle = rim; g.lineWidth = 8; g.beginPath(); g.arc(c, c, c * 0.8, 0, Math.PI * 2); g.stroke()
-  g.fillStyle = '#3b2a1e'
-  const pad = (x, y, rx, ry) => { g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); g.fill() }
-  pad(c, c + 14, 30, 24); pad(c - 34, c - 20, 11, 14); pad(c - 12, c - 40, 11, 14); pad(c + 12, c - 40, 11, 14); pad(c + 34, c - 20, 11, 14)
+  paw(g, c)
 })
 
 // a coin: the face is the badge, a metal rim, two ribbon tails underneath
-function makeCoin({ svg, photo, tier = 'gold', ribbon }) {
+function makeCoin({ photo, tier = 'gold', ribbon }) {
   const [rim, light] = METAL[tier] || METAL.gold
   const R = 0.32
   const g = new THREE.Group()
@@ -118,7 +113,7 @@ function makeCoin({ svg, photo, tier = 'gold', ribbon }) {
   g.add(spin)
   const metal = toon(rim)
   const disc = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 0.09, 48, 1),
-    [metal, new THREE.MeshBasicMaterial({ map: faceTex(svg, light, photo) }), new THREE.MeshBasicMaterial({ map: backTex(rim, light) })])
+    [metal, new THREE.MeshBasicMaterial({ map: faceTex(light, photo) }), new THREE.MeshBasicMaterial({ map: backTex(rim, light) })])
   disc.rotation.x = Math.PI / 2
   // caps: turn the face texture upright
   disc.material[1].map.center.set(0.5, 0.5); disc.material[1].map.rotation = Math.PI / 2
@@ -245,9 +240,9 @@ export function createCelebration(container, { reduced = false, layout = () => '
 
   function show(badge) {
     if (!cat) { pending.push(badge); return }
-    const { svg, photo, tier = 'gold', ribbon, ending: end = 'loaf' } = badge
+    const { photo, tier = 'gold', ribbon, ending: end = 'loaf' } = badge
     if (coin) { oldCoin = coin }
-    coin = makeCoin({ svg, photo, tier, ribbon })
+    coin = makeCoin({ photo, tier, ribbon })
     coin.position.set(0, 6, FLOOR_COIN.z)
     coin.userData.tier = tier
     scene.add(coin)
@@ -463,7 +458,7 @@ export function createCelebration(container, { reduced = false, layout = () => '
     gl.render(scene, camera)
   }
   function loop(ts) {
-    const dt = Math.min(0.05, (ts - last) / 1000)
+    const dt = Math.min(0.25, (ts - last) / 1000)      // real time on a slow phone too: the card waits for the coin
     last = ts
     try { if (frozen == null) step(dt) } catch { onFail?.(); return }      // the plain card instead of a scene that stands still
     raf = requestAnimationFrame(loop)

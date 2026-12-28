@@ -110,6 +110,11 @@ const post = (path, body) => req('POST',   path, body)
 const put  = (path, body) => req('PUT',    path, body)
 const del  = (path)       => req('DELETE', path)
 
+// "Asia/Tehran"; null on a very old phone
+export function phoneZone() {
+  try { return Intl.DateTimeFormat().resolvedOptions().timeZone || null } catch { return null }
+}
+
 export const api = {
   soon,                                             // soon('/deck?limit=30'): ask now what a screen will ask later
   channelCheck: () => post('/channel/check'),
@@ -137,6 +142,7 @@ export const api = {
   // me
   me:          ()       => get('/me'),
   meQuiet:     ()       => get('/me?quiet=1'),      // in the middle of something: a newly opened level is told about later
+  myZone:      (tz)     => post('/me/zone', { tz }),    // this phone's time zone, when the server has another
   saveSettings:(values) => put('/me/settings', values),
   onboard:     (answers) => post('/onboard', answers),
   shareProgress: () => post('/share/progress'),

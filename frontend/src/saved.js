@@ -9,7 +9,7 @@ const prefix = () => `${ROOT}${__BUILD__}:${uid()}:`
 const today = () => new Date().toDateString()
 const KEPT = ['/me', '/learn', '/stats', '/leaderboard', '/badges', '/kanji', '/kana', '/grammar', '/mistakes', '/words?mine=1&limit=30&offset=0']
 // Requests that change nothing a screen shows
-const HARMLESS = /^\/(events|track|share|tutor|quiz\/explain|mistakes|channel)\b/
+const HARMLESS = /^\/(events|track|share|tutor|quiz\/explain|mistakes|channel|me\/zone)\b/
 
 const memory = new Map()          // path → { data, day, at }
 let learnedAt = null              // when something was last learned: older copies may be out of date

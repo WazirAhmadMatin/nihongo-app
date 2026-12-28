@@ -3,6 +3,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { useT } from '../i18n'
 import BadgeArt from './BadgeArt'
+import { loadPhoto } from './photos'
 import CatSprite from '../CatSprite'
 import { badgeText, TIER } from './badges'
 import { BADGE_FAMILY } from './frames'
@@ -19,7 +20,7 @@ export const preload3D = () => {
 }
 // Whether the cat scene can start with everything it needs: its code and the cat's first pictures
 const catReady = () => Promise.all([import('./Celebration'), import('./spriteCat').then(m => m.loadCat())]).then(() => true, () => false)
-const CAT_PATIENCE = 3000      // ms; on a slower network the card shows the coin instead, never an empty stage
+const CAT_PATIENCE = 3000      // ms; on a slower network the card shows the coin instead (a paw on it until its picture comes)
 function canCelebrate() {
   try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')) } catch { return false }
 }
@@ -40,6 +41,7 @@ window.addEventListener('badges', e => {
   })
   if (!fresh.length) return
   preload3D()
+  fresh.forEach(b => loadPhoto(b.id))
   setTimeout(() => (deliver ? deliver(fresh) : waiting.push(...fresh)), delay)
 })
 
@@ -86,11 +88,11 @@ export default function BadgePopup() {
   const waits = !busy && queue.length > 0
   useEffect(() => {
     if (!waits) { setStage(null); return }                 // the next medal tries the cat again
-    if (!canCelebrate()) { setStage(false); return }
     let gone = false
     const settle = ok => { if (!gone) setStage(was => was ?? ok) }
     const late = setTimeout(settle, CAT_PATIENCE, false)
-    catReady().then(settle)
+    // the medal's own picture too: it's what the moment is about
+    Promise.all([canCelebrate() && catReady(), loadPhoto(queue[0].id)]).then(([cat]) => settle(cat))
     return () => { gone = true; clearTimeout(late) }
   }, [waits])
 

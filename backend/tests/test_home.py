@@ -1,4 +1,8 @@
 """Today screen and first-run setup: word counts, the town, the word of the day, the plan."""
+from datetime import date
+
+import pytest
+
 import home, userdb
 
 
@@ -75,8 +79,31 @@ def test_the_reminder_follows_the_phones_time_zone(client, user, locked_user):
     uid, h = user
     client.post("/onboard", json={**ask, "tz": "Asia/Tehran"}, headers=h)
     assert userdb.get_user(uid)["tz"] == "Asia/Tehran"
-    client.post("/onboard", json={**ask, "tz": "Asia/Tokyo"}, headers=h)      # only the first time: later it could cost a streak day
+    client.post("/onboard", json={**ask, "tz": "Asia/Tokyo"}, headers=h)      # only the first time: later the zone moves with care
     assert userdb.get_user(uid)["tz"] == "Asia/Tehran"
     uid, h = locked_user
     assert client.post("/onboard", json={**ask, "tz": "Not/AZone"}, headers=h).status_code == 200
     assert userdb.get_user(uid)["tz"] == "Asia/Tokyo"
+
+
+# ── People from before the phone's time zone was asked ─────────────────────────
+@pytest.mark.parametrize("tz, dates, studied, moved", [
+    ("Asia/Tehran", (28, 28), [27], True),            # the same date in both: nothing changes
+    ("Asia/Tehran", (28, 27), [26, 27], True),        # a date behind, today's not studied yet
+    ("Asia/Tehran", (28, 27), [26, 27, 28], False),   # today's is studied: it would be a day in the future
+    ("Pacific/Auckland", (28, 29), [27], False),      # a date ahead: today would turn into a missed yesterday
+    ("Pacific/Auckland", (28, 29), [27, 28], True),
+    ("Pacific/Auckland", (28, 29), [], True),
+    ("Not/AZone", (28, 28), [], False),
+    ("Asia/Tokyo", (28, 28), [], False),
+])
+def test_moving_to_the_phones_time_zone_never_costs_a_streak_day(client, user, monkeypatch, tz, dates, studied, moved):
+    uid, h = user
+    monkeypatch.setattr(userdb, "today", lambda u: date(2026, 12, dates[u["tz"] != "Asia/Tokyo"]))
+    with userdb.conn() as c:
+        for d in studied:
+            c.execute("INSERT INTO activity(user_id, day, reviews, correct, new_words) VALUES (?,?,5,5,0)", (uid, f"2026-12-{d}"))
+    before = userdb.streak(uid)["current"]
+    assert client.post("/me/zone", json={"tz": tz}, headers=h).json() == {"moved": moved}
+    assert userdb.get_user(uid)["tz"] == (tz if moved else "Asia/Tokyo")
+    assert userdb.streak(uid)["current"] == before

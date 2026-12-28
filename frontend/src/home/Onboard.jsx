@@ -7,7 +7,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { m, AnimatePresence } from 'motion/react'
 import { useT } from '../i18n'
-import { api } from '../api'
+import { api, phoneZone } from '../api'
 import { useFocus, useBack } from '../hooks/useTelegram'
 import { play, CAN } from '../WordVoice'
 import CatSprite, { preloadSprites } from '../CatSprite'
@@ -291,9 +291,8 @@ export default function Onboard({ onDone }) {
   async function finish() {
     setBusy(true); setFailed(false)
     try {
-      let tz = null                                     // the reminder comes at this phone's time
-      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone } catch { /* very old phone */ }
-      await api.onboard({ tz, goal, minutes, reminder: remind || null, exam_date: exam || null, first })
+      await api.onboard({ tz: phoneZone(),              // the reminder comes at this phone's time
+        goal, minutes, reminder: remind || null, exam_date: exam || null, first })
       try { localStorage.setItem('guideSeen', '1') } catch { /* storage off */ }   // the rules come later, on "?"
       onDone(goal)
     } catch { setFailed(true); setBusy(false) }
