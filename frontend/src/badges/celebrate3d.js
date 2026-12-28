@@ -126,6 +126,9 @@ function makeCoin({ photo, tier = 'gold', ribbon }, shine) {
     const foil = shine.foil(R * 0.94)
     foil.position.z = 0.047
     spin.add(foil)
+    const orbit = shine.orbit(R * 3.7), trail = shine.trail(1.1, 3.4)
+    orbit.position.z = -0.12; trail.position.set(0, 1.45, -0.14)
+    g.add(orbit, trail)
   }
   // ribbon tails
   if (ribbon) {
@@ -256,9 +259,11 @@ export function createCelebration(container, { reduced = false, layout = () => '
 
   function show(badge) {
     if (!cat) { pending.push(badge); return }
-    const { id, photo, tier = 'gold', ribbon, ending: end = 'loaf' } = badge
+    const { id, level, photo, tier = 'gold', ribbon, ending: end = 'loaf' } = badge
+    if (oldCoin) scene.remove(oldCoin)
     if (coin) { oldCoin = coin }
-    light?.look(id, tier)
+    light?.look(id, tier, level)
+    light?.coming(now)
     coin = makeCoin({ photo, tier, ribbon }, light)
     coin.position.set(0, 6, FLOOR_COIN.z)
     coin.userData.tier = tier
@@ -266,9 +271,12 @@ export function createCelebration(container, { reduced = false, layout = () => '
     if (light?.on) gl.compile(scene, camera)          // now, not in the middle of the fall
     ending = end
     rays.material.map = raysTex((METAL[tier] || METAL.gold)[1]); rays.material.needsUpdate = true
+    // "Next" can be tapped while the cat still cheers for the last medal: what was planned for that one is dropped
+    const here = mode === 'idle' || mode === 'next' || (mode === 'intro' && now - t0 > 1.6)
+    timers.length = 0
     t0 = now
     did = {}
-    if (mode === 'idle') { mode = 'next'; startPetals(tier) }
+    if (here) { mode = 'next'; cat.setWalk(0); cat.root.position.x = 0; startPetals(tier) }
     else mode = 'intro'
     if (reduced) skip()
   }
@@ -276,6 +284,8 @@ export function createCelebration(container, { reduced = false, layout = () => '
     if (mode === 'intro') { t0 = now - 6.5; did.skipped = 1 }
     else if (mode === 'next') t0 = now - 3.4
   }
+  // the moment of one medal is over; `own` is its `did`: a late end of the medal before it changes nothing
+  const rest = own => { if (own === did) { mode = 'idle'; idleAt = now } }
   const once = (key, fn) => { if (!did[key]) { did[key] = 1; fn() } }
   const lying = () => cat.frame.startsWith('lie')
   // the coin falls from the sky between `from` and `to`, bounces, and rests beside the cat
@@ -289,6 +299,7 @@ export function createCelebration(container, { reduced = false, layout = () => '
     coin.position.y = t < from ? 6 : lerp(5.5, rest.y, bounce(fall))
     coin.scale.setScalar(coin.scale.x + ((rest === PAWS_COIN ? 0.7 : 0.85) - coin.scale.x) * 0.15)
     coin.userData.spin.rotation.y = (1 - easeOut(fall)) * 14
+    light?.falling(t > from && fall < 0.36 ? 1 : 0)
     return fall
   }
   function landed() {
@@ -326,7 +337,7 @@ export function createCelebration(container, { reduced = false, layout = () => '
     if (t >= 1.8) once('up', () => cat.still('look-1'))           // looks up at the coin
     const fall = dropCoin(t, 1.85, 2.75)
     if (fall > 0.36) once('land', () => { landed(); cat.still('jump-1'); cat.hop(1.5) })   // cheers
-    if (t >= 3.15) once('finale', () => finale(() => { mode = 'idle'; idleAt = now }))
+    if (t >= 3.15) once('finale', () => { const own = did; finale(() => rest(own)) })
     rays.material.opacity = 0.75 * ease(seg(t, 2.4, 3.2))
     if (t > 2.9) once('card', () => onCard?.())
     if (did.skipped && !did.jumped) {                  // skipped: go straight to the end pose
@@ -356,11 +367,12 @@ export function createCelebration(container, { reduced = false, layout = () => '
       if (lying()) cat.purr(); else { cat.still('jump-1'); cat.hop(1.4) }
     })
     if (t > 1.5) once('end', () => {
+      const own = did
       // a different ending from the last badge: get up, or lie down
-      if (ending === 'loaf' && !lying()) cat.play('lie', () => { cat.still('lie-4'); mode = 'idle'; idleAt = now })
-      else if (ending !== 'loaf' && lying()) cat.play('rise', () => { cat.play('jump', () => { cat.play('wave'); setT(1.6, () => { cat.still('look-5'); mode = 'idle'; idleAt = now }) }) })
-      else if (ending !== 'loaf') { cat.play('wave'); setT(1.6, () => { cat.still('look-5'); mode = 'idle'; idleAt = now }) }
-      else { mode = 'idle'; idleAt = now }
+      if (ending === 'loaf' && !lying()) cat.play('lie', () => { cat.still('lie-4'); rest(own) })
+      else if (ending !== 'loaf' && lying()) cat.play('rise', () => { cat.play('jump', () => { cat.play('wave'); setT(1.6, () => { cat.still('look-5'); rest(own) }) }) })
+      else if (ending !== 'loaf') { cat.play('wave'); setT(1.6, () => { cat.still('look-5'); rest(own) }) }
+      else rest(own)
     })
     if (t > 0.9) once('card', () => onCard?.())
   }
@@ -410,7 +422,7 @@ export function createCelebration(container, { reduced = false, layout = () => '
     if (mode === 'intro' || mode === 'next') { skip(); return true }
     if (!cat) return false
     toNdc(e); ray.setFromCamera(ndc, camera)
-    if (coin && ray.intersectObject(coin, true).length) { coin.userData.extra = 1; return true }
+    if (coin && ray.intersectObject(coin, true).length) { coin.userData.extra = 1; light?.ring(now); return true }
     if (cat.hit(ray)) {
       if (!lying() && !cat.busy) cat.still('look-5')      // the purr face fits the front-facing frames
       cat.purr(); cat.hop(1.2); heart(); heart()

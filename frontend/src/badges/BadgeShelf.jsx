@@ -130,7 +130,8 @@ function Tile({ id, data, onOpen, size = 64 }) {
   return (
     <button className={`tile-badge ${own ? 'is-own' : 'is-locked'} ${hidden ? 'is-secret' : ''}`} onClick={() => onOpen(id)}
       aria-label={`${tx.name}${own ? '' : `, ${t('notYet')}`}`}>
-      {hidden ? <SecretArt size={size * .8} /> : <BadgeArt id={id} tier={meta.tier} size={size} locked={!own} level={own?.level || 1} />}
+      {hidden ? <SecretArt size={size * .8} /> : <BadgeArt id={id} tier={meta.tier} size={size} locked={!own} level={own?.level || 1}
+        progress={showBar ? Math.min(1, prog.value / prog.goal) : 0} />}
       <span className="tile-name">{tx.name}</span>
       <span className="tile-bar" aria-hidden="true">{showBar && <span style={{ width: pct(prog.value, prog.goal) }} />}</span>
     </button>

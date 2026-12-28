@@ -76,7 +76,7 @@ function Gems({ tier }) {
 
 // The medal: ribbon tails, a frame shaped by tier, the face with its drawing,
 // a gloss, gems, and a shine that sweeps across. `locked` draws it faded with a lock.
-export default function BadgeArt({ id, tier = 'bronze', size = 64, locked = false, level = 1, className = '' }) {
+export default function BadgeArt({ id, tier = 'bronze', size = 64, locked = false, level = 1, progress = 0, className = '' }) {
   const [, light] = TIER_COLORS[tier] || TIER_COLORS.bronze
   const metal = METAL_STOPS[tier] || METAL_STOPS.bronze
   const [ribbon, ribbonDark] = FAMILY_RIBBON[BADGE_FAMILY[id]] || FAMILY_RIBBON.streak
@@ -84,7 +84,7 @@ export default function BadgeArt({ id, tier = 'bronze', size = 64, locked = fals
   const photo = usePhoto(id)
   return (
     <svg className={`badge-art tier-${tier} ${locked ? 'is-locked' : ''} ${className}`} viewBox="-8 -10 116 132"
-      data-medal={locked ? undefined : id} data-tier={tier}
+      data-medal={locked ? undefined : id} data-tier={tier} data-far={locked && progress ? progress : undefined}
       width={size} height={size * 132 / 116} aria-hidden="true">
       <defs>
         <radialGradient id={`bf-${k}`} cx="38%" cy="32%" r="75%">

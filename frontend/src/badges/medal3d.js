@@ -162,7 +162,8 @@ export function createMedal(container, { id = '', face, tier = 'gold', level = 1
   const light = locked ? null : createMedalLight(gl, { dark, onOff: () => { rays.visible = true; drawn = false } })
   let drawn = false            // the face is in the WebGL scene, under the foil; the live one is hidden
   if (light) {
-    light.look(id, tier)
+    light.look(id, tier, level)
+    if (intro) light.coming(0); else light.hit(-9)
     const aura = light.aura(6.4)
     aura.position.copy(rays.position)
     keep(aura.geometry); keep(aura.material)
@@ -195,6 +196,10 @@ export function createMedal(container, { id = '', face, tier = 'gold', level = 1
 
   if (light) {
     light.metal(metal, R)
+    const orbit = light.orbit(R * 3.5)      // in front of the light, behind the coin
+    orbit.position.set(0, LIFT, -0.6)
+    keep(orbit.geometry); keep(orbit.material)
+    scene.add(orbit)
     faceTexture(m, id, level).then(map => {
       if (!map) return
       if (over || !light.on) { map.dispose(); return }
@@ -352,7 +357,7 @@ export function createMedal(container, { id = '', face, tier = 'gold', level = 1
   const onUp = () => {
     if (!dragging) return
     dragging = false
-    if (moved < 4) spinV = 0.32               // a tap: one quick spin
+    if (moved < 4) { spinV = 0.32; light?.ring((performance.now() - born) / 1000) }      // a tap: one quick spin
   }
   container.addEventListener('pointerdown', onDown)
   container.addEventListener('pointermove', onMove)

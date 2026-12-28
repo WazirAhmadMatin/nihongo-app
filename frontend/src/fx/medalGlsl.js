@@ -31,6 +31,12 @@ float glitter(vec2 p, float time, float lean) {
   return step(.7, n) * flash * flash * (exp(-dot(v, v) * 60.) + cross_ * .7);
 }`
 
+export const NOISE = `
+float cloud(vec2 p) {
+  vec2 i = floor(p), f = p - i; f = f * f * (3. - 2. * f);
+  return mix(mix(grain(i), grain(i + vec2(1., 0.)), f.x), mix(grain(i + vec2(0., 1.)), grain(i + vec2(1., 1.)), f.x), f.y);
+}`
+
 // Light on the foil of a medal's face, painted over the picture. p: -1 to 1 on the face, y up. lean: how far it is turned.
 // sweep: where the band of light is now, -1.6 to 1.6. Never so strong that the picture is hard to see.
 export const FOIL = `
