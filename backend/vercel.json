@@ -15,6 +15,26 @@
     },
     {
       "path": "/channel-posts/run",
+      "schedule": "0 1 * * *"
+    },
+    {
+      "path": "/channel-posts/run",
+      "schedule": "0 4 * * *"
+    },
+    {
+      "path": "/channel-posts/run",
+      "schedule": "0 7 * * *"
+    },
+    {
+      "path": "/channel-posts/run",
+      "schedule": "0 10 * * *"
+    },
+    {
+      "path": "/channel-posts/run",
+      "schedule": "0 22 * * *"
+    },
+    {
+      "path": "/channel-posts/run",
       "schedule": "5 2 * * *"
     },
     {

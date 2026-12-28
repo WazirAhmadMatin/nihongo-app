@@ -1,0 +1,24 @@
+# Read by Vercel, which takes the packages from here once this file exists: keep the list the same as
+# requirements.txt, which the tests install (tests/test_post_worker.py compares them).
+[project]
+name = "nihongo-backend"
+version = "0"
+requires-python = "==3.12.*"
+dependencies = [
+    "fastapi>=0.110.0",
+    "uvicorn[standard]>=0.29.0",
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.6.0",
+    "python-telegram-bot[job-queue]>=22.8",
+    "tzdata>=2024.1",
+    "psycopg[binary]>=3.1",
+    "psycopg-pool>=3.2",
+    "pillow>=10",
+    "fpdf2>=2.8",
+    "uharfbuzz>=0.45",
+    "vercel-queue>=0.11.6,<0.12",
+]
+
+# The function Vercel's queue calls to post in the channel at the exact time (post_worker.py)
+[[tool.vercel.subscribers]]
+entrypoint = "post_worker"
