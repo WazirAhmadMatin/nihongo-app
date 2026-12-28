@@ -9,3 +9,4 @@ psycopg-pool>=3.2
 pillow>=10
 fpdf2>=2.8
 uharfbuzz>=0.45
+vercel-queue>=0.11.6,<0.12

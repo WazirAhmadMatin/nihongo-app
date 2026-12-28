@@ -1,6 +1,7 @@
 """Five posts a day in the channel, made from the app's own words, in English.
 
-Vercel's crons call /channel-posts/run; a post goes out once per slot (CHANNEL_POST_HOURS,
+A cron in the hour before books the post for the exact time (post_worker.py), and later crons post it
+if that failed (/channel-posts/run); a post goes out once per slot (CHANNEL_POST_HOURS,
 UTC hours, default 23,2,5,8,11 = 08:00, 11:00, 14:00, 17:00 and 20:00 in Japan). See plan():
 word cards, the kanji of the day at 11:00 (how to write it, stroke by stroke, in lesson order), a fill-in-the-blank at 14:00, a phrase at 17:00,
 three words of a topic at 20:00 (Sundays: the week's words). Readers live all over the world,
@@ -190,6 +191,20 @@ def due_slot(now: dt.datetime) -> tuple[str, int, dt.datetime] | None:
                     return f"{day.isoformat()}@{h:02d}", day.toordinal() * len(hs) + i, at
                 return None
     return None
+
+
+def next_slot(now: dt.datetime) -> tuple[str, dt.datetime] | None:
+    """(slot key, slot time) of the slot that begins within the next hour, else None."""
+    for day in (now.date(), now.date() + dt.timedelta(days=1)):
+        for h in hours():
+            at = dt.datetime(day.year, day.month, day.day, h, tzinfo=dt.timezone.utc)
+            if 0 < (at - now).total_seconds() <= 3600:
+                return f"{day.isoformat()}@{h:02d}", at
+    return None
+
+
+def paused(at: dt.datetime) -> bool:
+    return PAUSE[0] <= at < PAUSE[1]
 
 
 def _claim(key: str) -> bool:
@@ -442,11 +457,11 @@ async def post(bot, kind: str = "word", look: str = "day") -> str:
 
 
 async def run(bot, now: dt.datetime | None = None) -> dict | None:
-    """Called by the crons (and the 30-minute run): posts when a slot is due and not posted yet."""
+    """Called at the slot by the queue, then by the crons (and the 30-minute run): posts when a slot is due and not posted yet."""
     if not target():
         return None
     slot = due_slot(now or dt.datetime.now(dt.timezone.utc))
-    if not slot or PAUSE[0] <= slot[2] < PAUSE[1] or not _claim(f"chanpost:{slot[0]}"):
+    if not slot or paused(slot[2]) or not _claim(f"chanpost:{slot[0]}"):
         return None
     kind, look = plan(slot[2], slot[1])
     try:

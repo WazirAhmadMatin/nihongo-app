@@ -83,7 +83,9 @@ kana course, kanji section, IT Japanese). Users must join the channel @NihongoLa
 - Kanji rows get `reviewed=1` only after a native speaker checks them.
 
 ## Channel and owner features
-- Channel: 5 posts a day at 08/11/14/17/20 JST. Never use time-of-day wording ("good morning"):
+- Channel: 5 posts a day at 08/11/14/17/20 JST. Vercel's free crons run at any minute of their hour, so the cron in the hour
+  before books the post in a Vercel Queue for the exact time (`backend/post_worker.py`); the one after it is the safety net.
+  Vercel installs from `backend/pyproject.toml`, the tests from `requirements.txt`: change both. Never use time-of-day wording ("good morning"):
   readers are worldwide.
 - IT Japanese section is owner-only (`ADMIN_CHAT_ID` / `IT_USERS`).
 - Owner bot commands: `/admin` (usage, retention, taps), `/user <@username or id>` (one person's history), `/givehearts <@username or id> [n]`, `/givehearts all [n]` (everyone, once a day).

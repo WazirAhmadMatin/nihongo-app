@@ -1401,11 +1401,18 @@ def run_backup(request: Request, key: Optional[str] = None):
 
 @app.get("/channel-posts/run")
 async def run_channel_posts(request: Request, key: Optional[str] = None):
-    """Vercel crons every 3 hours, 08:05 to 23:05 in Japan (vercel.json): the channel's post, once per slot."""
+    """Vercel crons around each slot (vercel.json): the one in the hour before books the channel's post for
+    the exact time (post_worker.py), the one after posts it if that didn't happen, once per slot."""
     _check_key(key, request)
     import channel_posts
+    booked = None
     try:
-        return {"ok": True, "posted": await channel_posts.run((await _bot_app()).bot)}
+        import post_worker
+        booked = await post_worker.book(request.headers.get("x-vercel-oidc-token"))
+    except Exception as e:                           # the cron after the slot still posts, only later
+        alerts.report("channel post on time", e, detail="the post will come up to an hour late")
+    try:
+        return {"ok": True, "booked": booked, "posted": await channel_posts.run((await _bot_app()).bot)}
     except Exception as e:
         alerts.report("channel post", e, detail="is the bot an admin of the channel, allowed to post?")
         raise HTTPException(502, "Couldn't post in the channel.")
