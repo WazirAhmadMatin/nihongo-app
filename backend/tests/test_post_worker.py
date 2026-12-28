@@ -4,6 +4,8 @@ import datetime as dt
 import json
 import os
 import re
+import subprocess
+import sys
 import tomllib
 
 import pytest
@@ -100,3 +102,10 @@ def test_vercel_and_the_tests_install_the_same_packages():
     with open(os.path.join(BACKEND, "requirements.txt"), encoding="utf-8") as f:
         here = [x.strip() for x in f if re.match(r"\w", x)]
     assert there == here
+
+
+def test_the_bots_token_stays_out_of_the_logs():
+    """In a process of its own, as on Vercel: httpx writes every address it calls at INFO, token included."""
+    code = "import logging, post_worker; print(logging.getLogger('httpx').isEnabledFor(logging.INFO))"
+    code = "import logging; logging.basicConfig(level=logging.INFO); " + code
+    assert subprocess.run([sys.executable, "-c", code], cwd=BACKEND, capture_output=True, text=True).stdout.strip() == "False"
