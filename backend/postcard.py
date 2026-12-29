@@ -8,7 +8,9 @@ render_kanji() the kanji in a word: meaning, on and kun readings, strokes
 render_kanji_day() one kanji: how to write it stroke by stroke, its readings and words
 Each has a day and a night look. Fonts in data/fonts (tools/build_card_fonts.py),
 cats from data/stickers. From 1 to 26 December (Japan time) the cards wear a Christmas look:
-snow, fairy lights, holly, presents and the Santa kitten (stickers/santa.png) (season(); CHANNEL_SEASON=off|xmas forces it).
+snow, fairy lights, holly, presents and the Santa kitten (stickers/santa.png). From 27 December to 7 January they wear a
+New Year look: first sunrise over Fuji, rice-straw rope, pine and plum, and the kitten in a haori (data/newyear, cut from the
+owner's picture; the sheep it holds is for 2027). season() picks the look; CHANNEL_SEASON=off|xmas|newyear forces it.
 """
 import datetime as dt
 import io
@@ -104,7 +106,10 @@ def _reading(w):
 def _canvas(theme, chips, right):
     """Background, blobs, dots, chips on the left, a label on the right."""
     t = THEMES[theme]
-    xmas = season() == "xmas"
+    look = season()
+    xmas = look == "xmas"
+    if look == "newyear":
+        return _newyear_canvas(chips, right)
     if xmas:
         img = _xmas_backdrop(theme)
         d = ImageDraw.Draw(img)
@@ -128,6 +133,8 @@ def _canvas(theme, chips, right):
 
 def _finish(img, theme, bot, rng, card_bottom, note="Learn with the cat", cat_size=320, overlap=60):
     """The cat on the card's corner, the way to the bot, JPEG bytes."""
+    if season() == "newyear":
+        return _newyear_finish(img, bot, card_bottom, note, cat_size, overlap)
     t = THEMES[theme]
     xmas = season() == "xmas"
     name = "santa" if xmas else rng.choice(t["cats"])         # at Christmas: the Santa kitten
@@ -153,13 +160,20 @@ def _finish(img, theme, bot, rng, card_bottom, note="Learn with the cat", cat_si
         d.text((80, fy), note, font=f, fill=t["foot"], anchor="lm")
         if bot:
             _chip(d, 80 + _w(d, note, f) + 18, fy - 31, f"@{bot}", "white", ACCENT_DEEP, chip_f)
+    return _jpeg(img)
+
+
+def _jpeg(img):
     out = io.BytesIO()
     img.convert("RGB").save(out, "JPEG", quality=90, optimize=True)
     return out.getvalue()
 
 
-def _card(d, top, bottom, stripe=True):
-    """The big white card; at Christmas with snow on top, holly on the corner and a candy-cane stripe."""
+def _card(img, d, top, bottom, stripe=True):
+    """The big white card; at Christmas with snow on top, holly on the corner and a candy-cane stripe,
+    at New Year in a red and gold frame with plum blossom and a paper-cord bow."""
+    if season() == "newyear":
+        return _newyear_card(img, top, bottom, stripe)
     _sticker_box(d, (60, top, W - 60, bottom), 54, "white")
     if season() == "xmas":
         if stripe:
@@ -201,14 +215,17 @@ BULBS = (RED, GOLD, GREEN, "#3db5e6", "#ff8fb1")
 
 
 def season(now: dt.datetime | None = None) -> str:
-    """'xmas' from 1 to 26 December in Japan, else ''. CHANNEL_SEASON=off|xmas overrides."""
+    """'xmas' from 1 to 26 December in Japan, 'newyear' from 27 December to 7 January, else ''.
+    CHANNEL_SEASON=off|xmas|newyear overrides."""
     forced = os.environ.get("CHANNEL_SEASON", "").strip().lower()
     if forced in ("off", "none", "0"):
         return ""
-    if forced == "xmas":
-        return "xmas"
+    if forced in ("xmas", "newyear"):
+        return forced
     jst = (now or dt.datetime.now(dt.timezone.utc)).astimezone(dt.timezone(dt.timedelta(hours=9)))
-    return "xmas" if jst.month == 12 and jst.day <= 26 else ""
+    if jst.month == 12:
+        return "xmas" if jst.day <= 26 else "newyear"
+    return "newyear" if jst.month == 1 and jst.day <= 7 else ""
 
 
 def _flake(d, x, y, r, color, width=3):
@@ -401,6 +418,110 @@ def _holly(d, x, y):
         d.ellipse((bx - 8, by - 10, bx - 2, by - 4), fill="white")
 
 
+# ── New Year ───────────────────────────────────────────────────────────────────
+NEWYEAR = os.path.join(HERE, "data", "newyear")
+SHU, SHU_LINE, KIN, KIN_SOFT, WASHI = "#d8403c", "#c8413d", "#cfa95c", "#e6cf9d", "#fdf6e7"
+GROUND = 1204                                            # the white strip with the footer starts here
+
+
+def _piece(name, scale=1.0):
+    im = Image.open(os.path.join(NEWYEAR, name + ".png")).convert("RGBA")
+    return im if scale == 1 else im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
+
+
+def _gold_cloud(d, x, y, w, k=2):
+    """One line that folds back twice, like the clouds on old Japanese screens (d is k times bigger)."""
+    r, c = 13, KIN_SOFT
+    line = lambda a, b, yy: d.line((a * k, yy * k, b * k, yy * k), fill=c, width=2 * k)
+    arc = lambda cx, yy, a, b: d.arc(((cx - r) * k, yy * k, (cx + r) * k, (yy + 2 * r) * k), a, b, fill=c, width=2 * k)
+    line(x, x + w, y)
+    arc(x + w, y - 1, 270, 90)
+    line(x + w * .45, x + w, y + 2 * r - 2)
+    arc(x + w * .45, y + 2 * r - 3, 90, 270)
+    line(x + w * .45, x + w * 1.5, y + 4 * r - 4)
+
+
+def _newyear_canvas(chips, right):
+    """Washi paper with gold flakes and clouds, the rice-straw rope between the chips and the number."""
+    img = Image.new("RGB", (W * 2, H * 2), WASHI)
+    d = ImageDraw.Draw(img)
+    for x, y, w in ((205, 158, 90), (-30, 420, 60), (1000, 560, 70), (-40, 815, 60), (985, 850, 80), (400, 1105, 80),
+                    (690, 1090, 70)):
+        _gold_cloud(d, x, y, w)
+    r = random.Random(7)
+    for _ in range(46):                                  # flakes of gold leaf
+        x, y, s, a = r.randrange(20, W - 20), r.randrange(130, GROUND - 15), r.choice((3, 4, 5)), r.random() * 3
+        pts = [(2 * (x + s * q * math.cos(a + i * math.pi / 2)), 2 * (y + s * q * math.sin(a + i * math.pi / 2)))
+               for i, q in enumerate((1, 1.3, .9, 1.2))]
+        d.polygon(pts, fill=r.choice((KIN, KIN_SOFT, "#e0bd72")))
+    d.rectangle((0, GROUND * 2, W * 2, H * 2), fill="white")
+    d.line((0, GROUND * 2, W * 2, GROUND * 2), fill=KIN_SOFT, width=4)
+    img = img.resize((W, H), Image.LANCZOS)
+    d = ImageDraw.Draw(img)
+    f, nf = _en(32, "SemiBold"), _en(34, "SemiBold")
+    chips = [c for c in chips if c]
+    left = 56 + sum(_w(d, c, f) + 58 for c in chips)     # where the chips end
+    label = W - 70 - (_w(d, right, nf) if right else 0)  # where the number starts
+    sun = min(832, label - 80)                           # the middle of the sun, clear of the number
+    rope = _piece("garland")
+    room = sun - 62 - left
+    scale = max(.5, min(1, room / rope.width))
+    if scale < 1:
+        rope = _piece("garland", scale)
+    img.paste(rope, (round(max(left + 6, min(W / 2 - rope.width / 2, left + room - rope.width))), 0), rope)
+    x = 70
+    for i, text in enumerate(chips):
+        x = _chip(d, x, 52, text, SHU if i == 0 else "white", "white" if i == 0 else INK, f) + 14
+    if right:
+        d.text((W - 70, 83), right, font=nf, fill="#8a6b45", anchor="rm")
+    img.info["sun"] = sun
+    return img, d
+
+
+def _newyear_card(img, top, bottom, lines=True):
+    """The first sunrise behind the card, then the card: red, red and gold lines, plum and pine, a mizuhiki bow.
+    lines=False keeps only the outer line, for a card whose content reaches the edges."""
+    sky = _piece("sunrise")
+    img.paste(sky, (round(img.info.get("sun", 832) - 149), max(218, top + 6) - sky.height), sky)
+    shade = Image.new("L", (W // 4, H // 4), 0)          # a soft shadow, blurred small
+    ImageDraw.Draw(shade).rounded_rectangle((15, top // 4 + 3, W // 4 - 15, bottom // 4 + 4), 13, fill=70)
+    img.paste("#a8885a", (0, 0), shade.filter(ImageFilter.GaussianBlur(4)).resize((W, H), Image.BILINEAR))
+    k, h = 3, bottom - top
+    face = Image.new("RGBA", (960 * k, h * k), (255, 255, 255, 0))
+    f = ImageDraw.Draw(face)
+    for inset, color, width in ((0, SHU_LINE, 5), (12, SHU_LINE, 4), (21, KIN, 3))[:3 if lines else 1]:
+        f.rounded_rectangle((inset * k, inset * k, (960 - inset) * k - 1, (h - inset) * k - 1), (52 - inset) * k,
+                            fill="white", outline=color, width=width * k)
+    face = face.resize((960, h), Image.LANCZOS)
+    img.paste(face, (60, top), face)
+    plum, bow = _piece("flowers", .92), _piece("bow")
+    img.paste(plum, (22, top - 46), plum)
+    img.paste(bow, (W - 38 - bow.width, top - 42), bow)
+
+
+def _newyear_finish(img, bot, card_bottom, note, cat_size, overlap):
+    """Mirror rice cakes and a bamboo gate piece on the left, the kitten on the right, the way to the bot below."""
+    d = ImageDraw.Draw(img)
+    fy, f, chip_f = H - 78, _en(40, "SemiBold"), _en(32, "SemiBold")
+    chip_x = 80 + _w(d, note, f) + 18
+    words_end = chip_x + (_w(d, f"@{bot}", chip_f) + 44 if bot else 0)
+    cat = _piece("cat")
+    wide = (W - 22 - words_end - 8) / .87                # its robe starts 13% in; only the waving paw reaches over the words
+    tall = min(350, wide * cat.height / cat.width, cat_size * 1.1, H - 14 - (card_bottom - max(overlap, 0)))
+    cat = cat.resize((round(cat.width * tall / cat.height), round(tall)), Image.LANCZOS)
+    gate, rice = _piece("kadomatsu"), _piece("mochi")
+    scale = max(.5, min(1, (GROUND + 24 - card_bottom + 26) / gate.height))    # over the card's edge, never its text
+    if scale < 1:
+        gate, rice = _piece("kadomatsu", scale), _piece("mochi", scale)
+    img.paste(rice, (82, GROUND + 22 - rice.height), rice)
+    img.paste(gate, (82 + rice.width + 8, GROUND + 24 - gate.height), gate)
+    d.text((80, fy), note, font=f, fill="#1f7a5c", anchor="lm")
+    if bot:
+        _chip(d, chip_x, fy - 31, f"@{bot}", "white", INK, chip_f)
+    img.paste(cat, (W - cat.width - 22, H - 14 - cat.height), cat)
+    return _jpeg(img)
+
+
 # ── one word ───────────────────────────────────────────────────────────────────
 def render(w: dict, bot: str | None = None, rng=random, theme: str = "day", number: int | None = None) -> bytes:
     img, d = _canvas(theme, [w["level"], w.get("topic_en")], f"No. {number}" if number else "Word of the moment")
@@ -426,7 +547,7 @@ def render(w: dict, bot: str | None = None, rng=random, theme: str = "day", numb
             break
     top = _top(card_h)
     card_bottom = top + card_h
-    _card(d, top, card_bottom)
+    _card(img, d, top, card_bottom)
 
     cx, y = W // 2, top + 70
     if reading:
@@ -475,7 +596,7 @@ def render_blank(w: dict, options: list[str], bot: str | None = None, rng=random
     of = _fit(d, max(options, key=lambda o: _w(d, o, _jp(50))), _jp, 50, 270, 26)
     top = _top(card_h)
     card_bottom = top + card_h
-    _card(d, top, card_bottom)
+    _card(img, d, top, card_bottom)
     y = top + 70
     for line in s_lines:                                 # the gap gets a yellow box with a "?"
         x = cx - _w(d, line, sf) / 2
@@ -517,7 +638,7 @@ def render_trio(words: list[dict], bot: str | None = None, rng=random, theme: st
     card_h = 50 + row_h * len(words) + 20
     top = _top(card_h)
     card_bottom = top + card_h
-    _card(d, top, card_bottom)
+    _card(img, d, top, card_bottom)
     y = top + 50
     for i, w in enumerate(words):
         if i:
@@ -547,7 +668,7 @@ def render_week(words: list[dict], bot: str | None = None, rng=random, theme: st
     card_h = 60 + rows * (th + gy) + 30
     top = _top(card_h)
     card_bottom = top + card_h
-    _card(d, top, card_bottom, stripe=False)   # the word tiles reach the edges
+    _card(img, d, top, card_bottom, stripe=False)   # the word tiles reach the edges
     for i, w in enumerate(words):
         x = (W - 2 * tw - gx) // 2 + (i % 2) * (tw + gx)
         y = top + 50 + (i // 2) * (th + gy)
@@ -586,7 +707,7 @@ def render_kanji(w: dict, parts: list[tuple[str, dict]], bot: str | None = None,
     card_h = head_h + row_h * len(parts) + 30
     top = _top(card_h)
     card_bottom = top + card_h
-    _card(d, top, card_bottom)
+    _card(img, d, top, card_bottom)
     y = top + 60
     if reading:
         d.text((cx, y), reading, font=_jp(44, False), fill=HINT, anchor="mt")
@@ -638,7 +759,7 @@ def render_phrase(p: dict, bot: str | None = None, rng=random, theme: str = "day
     reading = p["reading"] if p.get("reading") and p["reading"] != phrase else ""
     lines = p["dialogue"][:4]
     for k in (1, .9, .82, .75):                          # long dialogues get smaller type
-        big = _fit(d, phrase, _jp, int(150 * k), inner, 60)
+        big = _fit(d, phrase, _jp, int(150 * k), inner, 44)
         mf = _en(int(50 * k), "SemiBold")
         meaning = _wrap(d, p["meaning"], mf, inner)[:2]
         wf = _en(int(30 * k), "Regular")
@@ -656,13 +777,14 @@ def render_phrase(p: dict, bot: str | None = None, rng=random, theme: str = "day
             break
     top = _top(card_h)
     card_bottom = top + card_h
-    _card(d, top, card_bottom)
+    _card(img, d, top, card_bottom)
     if p.get("warning"):                                 # slang: a small yellow note on the corner
         tag = "Friends only" if "friend" in p["warning"].lower() else "Careful"
         f = _en(28, "SemiBold")
         tw = _w(d, tag, f) + 40
-        d.rounded_rectangle((W - 80 - tw, top - 24, W - 80, top + 26), 25, fill=SUN_SOFT, outline=INK, width=3)
-        d.text((W - 80 - tw / 2, top + 1), tag, font=f, fill=INK, anchor="mm")
+        right = W - (230 if season() == "newyear" else 80)       # beside the New Year bow, not over it
+        d.rounded_rectangle((right - tw, top - 24, right, top + 26), 25, fill=SUN_SOFT, outline=INK, width=3)
+        d.text((right - tw / 2, top + 1), tag, font=f, fill=INK, anchor="mm")
     y = top + 60
     if reading:
         d.text((cx, y), reading, font=_jp(int(40 * k), False), fill=HINT, anchor="mt")
@@ -789,7 +911,7 @@ def render_kanji_day(k: dict, strokes: dict | None, bot: str | None = None, rng=
     card_h = 60 + 330 + 40 + (50 + rows * (cell + 12) if n else 0) + 30 + len(words) * 62 + 50
     top = _top(card_h)
     card_bottom = top + card_h
-    _card(d, top, card_bottom)
+    _card(img, d, top, card_bottom)
     # the kanji, big, with its stroke numbers
     y = top + 60
     box = (100, y, 430, y + 330)
