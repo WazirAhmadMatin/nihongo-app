@@ -87,6 +87,7 @@ kana course, kanji section, IT Japanese). Users must join the channel @NihongoLa
   before books the post in a Vercel Queue for the exact time (`backend/post_worker.py`); the one after it is the safety net.
   Vercel installs from `backend/pyproject.toml`, the tests from `requirements.txt`: change both. Never use time-of-day wording ("good morning"):
   readers are worldwide.
+  Its picture cards change look by date in Japan (`postcard.season()`): Christmas 1–26 Dec, New Year 27 Dec–7 Jan, else normal.
 - IT Japanese section is owner-only (`ADMIN_CHAT_ID` / `IT_USERS`).
 - Owner bot commands: `/admin` (usage, retention, taps), `/user <@username or id>` (one person's history), `/givehearts <@username or id> [n]`, `/givehearts all [n]` (everyone, once a day).
 

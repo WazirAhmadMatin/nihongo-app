@@ -303,15 +303,16 @@ def test_join_screen_preview_shows_posts_and_real_count(client, monkeypatch):
     assert d["posts"][2]["en"] == "water" and d["posts"][2]["fa"] == "آب"
 
 
-def test_christmas_look_only_in_december(monkeypatch):
+def test_christmas_and_new_year_looks_only_on_their_days(monkeypatch):
     import io
     import postcard
     from PIL import Image
     monkeypatch.delenv("CHANNEL_SEASON", raising=False)
     jst = lambda m, d, h=0: dt.datetime(2026, m, d, h, tzinfo=dt.timezone(dt.timedelta(hours=9)))
     assert postcard.season(jst(12, 1)) == postcard.season(jst(12, 26, 23)) == "xmas"
-    assert postcard.season(jst(12, 27)) == postcard.season(jst(11, 30, 23)) == postcard.season(jst(1, 5)) == ""
-    assert postcard.season(dt.datetime(2026, 12, 26, 16, tzinfo=dt.timezone.utc)) == ""    # 27 Dec already in Japan
+    assert postcard.season(jst(11, 30, 23)) == postcard.season(jst(1, 8)) == ""
+    assert postcard.season(jst(12, 27)) == postcard.season(jst(1, 1)) == postcard.season(jst(1, 7, 23)) == "newyear"
+    assert postcard.season(dt.datetime(2026, 12, 26, 16, tzinfo=dt.timezone.utc)) == "newyear"    # 27 Dec already in Japan
     monkeypatch.setenv("CHANNEL_SEASON", "off")
     assert postcard.season(jst(12, 24)) == ""
     w = next(w for w in vocab.WORDS if w["id"] == "N5-0041")
@@ -322,6 +323,15 @@ def test_christmas_look_only_in_december(monkeypatch):
             assert Image.open(io.BytesIO(postcard.render(w, "b", random.Random(seed), theme=theme))).size == (1080, 1350)
     festive = Image.open(io.BytesIO(postcard.render(w, "b", random.Random(1))))
     assert plain.tobytes() != festive.tobytes()
+    monkeypatch.setenv("CHANNEL_SEASON", "newyear")
+    new_year = Image.open(io.BytesIO(postcard.render(w, "b", random.Random(1))))
+    assert new_year.size == (1080, 1350) and new_year.tobytes() not in (plain.tobytes(), festive.tobytes())
+    kanji = {"kanji": "議", "kw": "debate", "level": "N3", "strokes": 20, "on": ["ギ"], "kun": [], "words": []}
+    for card in (postcard.render_week(vocab.WORDS[:8], "b"), postcard.render_trio(vocab.WORDS[:3], "b", number=1204),
+                 postcard.render_blank(next(x for x in vocab.WORDS if x.get("example_target")), list("abcd"), "b"),
+                 postcard.render_phrase(cp.phrases()[0], "b"),
+                 postcard.render_kanji_day(kanji, cp.kanji_strokes("08b70"), "b")):
+        assert Image.open(io.BytesIO(card)).size == (1080, 1350)
 
 
 def test_the_bot_tries_telegram_once_more(monkeypatch):
